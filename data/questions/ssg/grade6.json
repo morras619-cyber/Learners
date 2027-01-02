@@ -407,7 +407,7 @@
         "prompt": "'n Nuusberig sê vloede het 'n dorp in Mosambiek getref. Hoe kan 'n atlas jou help om hierdie nuus te verstaan?",
         "options": {
           "a": "Dit wys die nuutste foto's van die vloede in die dorp",
-          "b": "Jy kan die dorp en die riviere en kus naby dit vind",
+          "b": "Jy kan die dorp vind, en die riviere en kus daar naby",
           "c": "Dit lys hoeveel mense deur die vloede geraak is"
         },
         "hint": "'n Atlas is gedruk voordat die vloede gebeur het.",
@@ -1319,7 +1319,7 @@
       "af": {
         "prompt": "'n Grootskaalse kaart van 'n plaas wys minder besonderhede as 'n kleinskaalse kaart van die hele Afrika.",
         "hint": "Dink hoeveel plek elke kaart vir elke gebou en pad het.",
-        "why": "Onwaar: die grootskaalse plaaskaart wys 'n klein gebied, dus is daar plek vir heinings, geboue en paadjies. Die kleinskaalse kaart van Afrika wys 'n reuse gebied met min besonderhede."
+        "why": "Onwaar: die grootskaalse plaaskaart wys 'n klein gebied, dus is daar plek vir heinings, geboue en paadjies. Die kleinskaalse kaart van Afrika wys 'n reusegebied met min besonderhede."
       },
       "answer": "false",
       "mixUps": {
@@ -1442,7 +1442,7 @@
           "b": "lynskaal"
         },
         "targets": {
-          "1": "'n liniaal-agtige lyn gemerk 0, 10, 20 km",
+          "1": "'n liniaalagtige lyn gemerk 0, 10, 20 km",
           "2": "'1 cm verteenwoordig 10 km'"
         },
         "hint": "Een gebruik woorde, die ander 'n getekende lyn.",
@@ -1463,7 +1463,7 @@
         "why": "True: roads go around hills and bends, so they are longer than a straight line."
       },
       "af": {
-        "prompt": "'n Reguitlyn-afstand op 'n kaart is gewoonlik korter as die afstand per pad.",
+        "prompt": "'n Reguitlynafstand op 'n kaart is gewoonlik korter as die afstand per pad.",
         "hint": "Paaie draai.",
         "why": "Waar: paaie gaan om heuwels en draaie, dus is hulle langer as 'n reguit lyn."
       },
@@ -1609,7 +1609,7 @@
           "d": "5 cm op die kaart staan vir 1 km",
           "e": "4 cm op die kaart staan vir 20 km"
         },
-        "hint": "Elke sentimeter op die kaart is dieselfde aantal kilometer werd.",
+        "hint": "Elke sentimeter op die kaart staan vir dieselfde aantal kilometer.",
         "why": "Vermenigvuldig sentimeter met 5: 2 cm = 10 km en 4 cm = 20 km. Deel kilometer deur 5: 15 km = 3 cm. 6 cm is 30 km (nie 6 + 5 nie), en 5 cm is 25 km."
       },
       "answer": ["a", "c", "e"]
@@ -1630,14 +1630,14 @@
         "why": "5 cm × 100 km = 500 km in a straight line."
       },
       "af": {
-        "prompt": "Op 'n lynskaal staan 1 cm vir 100 km. Durban en Johannesburg is 5 cm uitmekaar op die kaart. Wat is die reguitlyn-afstand?",
+        "prompt": "Op 'n lynskaal staan 1 cm vir 100 km. Durban en Johannesburg is 5 cm uitmekaar op die kaart. Wat is die reguitlynafstand?",
         "options": {
           "a": "500 km",
           "b": "5 km",
           "c": "105 km",
           "d": "100 km"
         },
-        "hint": "Gebruik waarvoor een sentimeter staan, een keer vir elke sentimeter wat gemeet is.",
+        "hint": "Tel die afstand waarvoor een sentimeter staan een keer vir elke sentimeter wat gemeet is.",
         "why": "5 cm × 100 km = 500 km in 'n reguit lyn."
       },
       "answer": "a",
@@ -1662,7 +1662,7 @@
         "why": "Find the places, measure, read the scale, then multiply to get the real distance."
       },
       "af": {
-        "prompt": "Rangskik die stappe om 'n reguitlyn-afstand te meet in volgorde.",
+        "prompt": "Rangskik die stappe om 'n reguitlynafstand te meet in volgorde.",
         "options": {
           "a": "Vermenigvuldig die sentimeter met die skaal",
           "b": "Vind die twee stede op die kaart",
@@ -1722,7 +1722,7 @@
         "why": "3 cm + 7 cm = 10 cm. 10 × 50 km = 500 km. (You can also do 150 km + 350 km = 500 km.)"
       },
       "af": {
-        "prompt": "Op 'n kaart verteenwoordig 1 cm 50 km. Van Bloemfontein na Kimberley meet 3 cm, en van Kimberley na Upington meet 7 cm. Hoe ver is dit van Bloemfontein na Upington via Kimberley, in twee reguit lyne?",
+        "prompt": "Op 'n kaart verteenwoordig 1 cm 50 km. Die afstand van Bloemfontein na Kimberley is 3 cm, en van Kimberley na Upington is dit 7 cm. Hoe ver is dit van Bloemfontein na Upington via Kimberley, in twee reguit lyne?",
         "options": {
           "a": "350 km",
           "b": "500 km",
@@ -1751,7 +1751,7 @@
       "af": {
         "prompt": "Op 'n kaart waar 1 cm 100 km verteenwoordig, is twee stede wat 3 cm uitmekaar is, in die werklikheid 103 km uitmekaar.",
         "hint": "Waarvoor staan elkeen van die 3 sentimeter?",
-        "why": "Onwaar: elke sentimeter staan vir 100 km, dus staan 3 cm vir 3 × 100 = 300 km. Om die twee getalle bymekaar te tel, gebruik nie die skaal nie."
+        "why": "Onwaar: elke sentimeter staan vir 100 km, dus staan 3 cm vir 3 × 100 = 300 km. As jy net die twee getalle bymekaartel, gebruik jy nie die skaal nie."
       },
       "answer": "false",
       "mixUps": {
@@ -1812,8 +1812,8 @@
           "b": "Van die middel van een stad se kolletjie tot die middel van die ander s'n",
           "c": "Van die rand van die kaart tot by elke stad, en tel dan die twee bymekaar"
         },
-        "hint": "'n Reguitlyn-afstand verbind die twee plekke self, so direk as moontlik.",
-        "why": "'n Reguitlyn-afstand word in een reguit lyn gemeet van die middel van een stad tot die middel van die ander. Om langs 'n pad te meet, gee die padafstand, en die kaart se rand het niks daarmee te doen nie."
+        "hint": "'n Reguitlynafstand verbind die twee plekke self, so direk as moontlik.",
+        "why": "'n Reguitlynafstand word in een reguit lyn gemeet van die middel van een stad tot die middel van die ander. As jy langs 'n pad meet, kry jy die padafstand, en die kaart se rand het niks daarmee te doen nie."
       },
       "answer": "b",
       "mixUps": {
@@ -1837,7 +1837,7 @@
         "why": "4 cm × 20 km = 80 km, and 0.5 cm stands for 10 km. 80 km + 10 km = 90 km."
       },
       "af": {
-        "prompt": "Twee stede is 4,5 cm uitmekaar op 'n kaart. Die woordskaal is '1 cm verteenwoordig 20 km'. Die reguitlyn-afstand tussen hulle is ___.",
+        "prompt": "Twee stede is 4,5 cm uitmekaar op 'n kaart. Die woordskaal is '1 cm verteenwoordig 20 km'. Die reguitlynafstand tussen hulle is ___.",
         "options": {
           "a": "24,5 km",
           "b": "90 km",
@@ -1920,7 +1920,7 @@
         "why": "People exchanged goods directly. This is called barter."
       },
       "af": {
-        "prompt": "Lank gelede, voor geld, hoe het mense handel gedryf?",
+        "prompt": "Hoe het mense lank gelede, voordat daar geld was, handel gedryf?",
         "options": {
           "a": "Hulle het goedere geruil, byvoorbeeld beeste vir krale",
           "b": "Hulle het bankkaarte gebruik",
@@ -2381,7 +2381,7 @@
       "af": {
         "prompt": "Lande wat net grondstowwe uitvoer, verdien gewoonlik minder as lande wat vervaardigde goedere uitvoer.",
         "hint": "Wat is meer werd: kakaobone of sjokolade?",
-        "why": "Waar: vervaardigde goedere verkoop vir meer, dus verdien die land wat hulle maak meer."
+        "why": "Waar: vervaardigde goedere word vir meer verkoop, dus verdien die land wat hulle maak meer."
       },
       "answer": "true"
     },
@@ -2401,7 +2401,7 @@
         "why": "R1 500 − R30 = R1 470 of value was added by making the T-shirts (before costs are paid)."
       },
       "af": {
-        "prompt": "1 kg rou katoen verkoop vir R30. Tien T-hemde wat daarvan gemaak is, verkoop vir R1 500. Hoeveel waarde het vervaardiging bygevoeg?",
+        "prompt": "1 kg rou katoen word vir R30 verkoop. Tien T-hemde wat daarvan gemaak is, word vir R1 500 verkoop. Hoeveel waarde het vervaardiging bygevoeg?",
         "options": {
           "a": "R1 470",
           "b": "R1 530",
@@ -2437,7 +2437,7 @@
           "d": "'n ton gebreide woltruie"
         },
         "hint": "Tel hoeveel keer werk, vaardighede en masjiene op die wol gebruik is.",
-        "why": "Elke stap (was, spin, brei) voeg werk en waarde toe, dus is die klaar truie die meeste werd. Rou wol het die minste werk gehad."
+        "why": "Elke stap (was, spin, brei) voeg werk en waarde toe, dus is die voltooide truie die meeste werd. Aan die rou wol is die minste werk gedoen."
       },
       "answer": "d",
       "mixUps": {
@@ -2458,7 +2458,7 @@
       "af": {
         "prompt": "Om 'n grondstof in 'n produk te verander, voeg waarde toe, maar dit voeg ook koste langs die pad by.",
         "hint": "Dink aan wie betaal moet word en wat in 'n fabriek gekoop moet word.",
-        "why": "Waar: werkers se lone, masjiene, elektrisiteit, vervoer en verpakking moet almal betaal word. Die produk verkoop vir meer, maar 'n deel van die ekstra geld betaal hierdie koste."
+        "why": "Waar: werkers se lone, masjiene, elektrisiteit, vervoer en verpakking moet almal betaal word. Die produk word vir meer verkoop, maar 'n deel van die ekstra geld betaal hierdie koste."
       },
       "answer": "true",
       "mixUps": {
@@ -2482,7 +2482,7 @@
         "why": "Crushing, boiling and drying, and packing all add work and make the sugar more useful, so they add value. Cut cane left lying for weeks dries out, and sugar left in a damp shed goes hard, so both lose value."
       },
       "af": {
-        "prompt": "Suikerriet word in suiker verander. Kies AL die stappe wat waarde tot die riet toevoeg.",
+        "prompt": "Suikerriet word in suiker verander. Kies AL die stappe wat waarde aan die riet toevoeg.",
         "options": {
           "a": "die riet fyndruk om sy sap te kry",
           "b": "die sap kook en tot kristalle droog",
@@ -2491,7 +2491,7 @@
           "e": "die suiker in 'n klam skuur bêre totdat dit hard word"
         },
         "hint": "Waarde word toegevoeg wanneer werk die grondstof in iets nuttigers verander.",
-        "why": "Om fyn te druk, te kook en te droog, en te verpak, voeg werk toe en maak die suiker nuttiger, dus voeg dit waarde toe. Gesnyde riet wat weke lank lê, droog uit, en suiker in 'n klam skuur word hard, dus verloor albei waarde."
+        "why": "Fyndruk, kook, droog en verpak is alles werk wat die suiker nuttiger maak, dus voeg dit waarde toe. Gesnyde riet wat weke lank lê, droog uit, en suiker in 'n klam skuur word hard, dus verloor albei waarde."
       },
       "answer": ["a", "b", "c"]
     },
@@ -2549,7 +2549,7 @@
           "d": "elke stap voeg dieselfde waarde toe"
         },
         "hint": "Bereken hoeveel die prys by elke stap styg, en vergelyk dan.",
-        "why": "Om te brand, laat die prys van R60 tot R250 styg, wat R190 toevoeg. Om kitskoffie te maak, laat dit van R250 tot R400 styg, wat R150 toevoeg. Brand voeg dus die meeste toe."
+        "why": "As die bone gebrand word, styg die prys van R60 tot R250; dit voeg R190 toe. As kitskoffie daarvan gemaak word, styg die prys van R250 tot R400; dit voeg R150 toe. Die brandstap voeg dus die meeste toe."
       },
       "answer": "b",
       "mixUps": {
@@ -2610,7 +2610,7 @@
           "d": "in Rusland"
         },
         "hint": "Kakaobome het warm, nat weer nodig.",
-        "why": "Kakao groei op warm, nat plekke naby die ewenaar. Die meeste kom van Wes-Afrika."
+        "why": "Kakao groei op warm, nat plekke naby die ewenaar. Die meeste kom uit Wes-Afrika."
       },
       "answer": "a",
       "mixUps": {
@@ -2835,12 +2835,12 @@
         "prompt": "By watter stap word goud die meeste werd?",
         "options": {
           "a": "wanneer dit in juweliersware verander en verkoop word",
-          "b": "wanneer die rots eerste uitgegrawe word",
+          "b": "wanneer die rots pas uitgegrawe is",
           "c": "voordat dit gevind word",
           "d": "wanneer dit nog met rots gemeng is"
         },
         "hint": "Elke stap voeg waarde toe.",
-        "why": "Elke stap voeg waarde toe, dus is die klaar juweliersware die meeste werd."
+        "why": "Elke stap voeg waarde toe, dus is die voltooide juweliersware die meeste werd."
       },
       "answer": "a",
       "mixUps": {
@@ -2970,7 +2970,7 @@
           "d": "Ringe word vir 'n juwelierswinkel ontwerp"
         },
         "hint": "'n Raffinadery kom ná die myn, maar voor die juwelier.",
-        "why": "By 'n raffinadery word goud van die myne van ander metale skoongemaak totdat dit baie suiwer is, en dan in stawe gegiet. Mynbou kom voor dit, en die ontwerp en verkoop van juweliersware kom daarna."
+        "why": "By 'n raffinadery word goud uit die myne van ander metale skoongemaak totdat dit baie suiwer is, en dan in stawe gegiet. Mynbou kom vroeër, en die ontwerp en verkoop van juweliersware kom daarna."
       },
       "answer": "c",
       "mixUps": {
@@ -3153,13 +3153,13 @@
         "prompt": "'n Fabriek maak goedkoop T-hemde. Kies AL die tekens dat sy werkers uitgebuit word.",
         "options": {
           "a": "hulle werk 14 uur per dag, ses dae per week",
-          "b": "hulle kry 'n middagete-pouse en veiligheidsmaskers",
+          "b": "hulle kry 'n etenspouse en veiligheidsmaskers",
           "c": "die brandnooduitgange is tydens werk gesluit",
           "d": "hulle moet ekstra ure sonder betaling werk",
           "e": "hulle word elke maand op tyd betaal"
         },
         "hint": "Uitbuiting beteken om mense onregverdig te gebruik sodat iemand anders meer wins maak.",
-        "why": "Baie lang ure, geslote brandnooduitgange en onbetaalde ekstra werk benadeel almal die werkers sodat die eienaars meer wins kan maak. Middagete-pouses, veiligheidsmaskers en betaling op tyd is tekens van regverdige behandeling."
+        "why": "Baie lang ure, geslote brandnooduitgange en onbetaalde ekstra werk benadeel almal die werkers sodat die eienaars meer wins kan maak. Etenspouses, veiligheidsmaskers en betaling op tyd is tekens van regverdige behandeling."
       },
       "answer": ["a", "c", "d"]
     },
@@ -3217,7 +3217,7 @@
           "d": "Plaas B is regverdig omdat sy tee goedkoper is"
         },
         "hint": "Kyk hoe elke plaas sy werkers behandel, nie na wat dit verkoop nie.",
-        "why": "Kinderarbeid en baie lae betaling is menslike koste van onregverdige handel, dus is Plaas B onregverdig. Plaas A behandel sy werkers regverdig. Om dieselfde produk, of teen 'n lae prys, te verkoop, maak handel nie regverdig nie."
+        "why": "Kinderarbeid en baie lae betaling is menslike koste van onregverdige handel, dus is Plaas B onregverdig. Plaas A behandel sy werkers regverdig. Handel is nie regverdig net omdat plase dieselfde produk verkoop, of omdat die prys laag is nie."
       },
       "answer": "b",
       "mixUps": {
@@ -3242,12 +3242,12 @@
         "why": "Fair trade means fair prices, no child labour and safe work, not the lowest price at any cost."
       },
       "af": {
-        "prompt": "Kies AL die dinge wat 'n regverdige-handel-projek belowe.",
+        "prompt": "Kies AL die dinge wat 'n regverdigehandel-projek belowe.",
         "options": {
           "a": "'n regverdige prys vir boere",
           "b": "geen kinderarbeid nie",
           "c": "veilige werksomstandighede",
-          "d": "die laagste prys wat ook al"
+          "d": "die laagste prys, maak nie saak wat nie"
         },
         "hint": "Regverdige handel gaan oor mense.",
         "why": "Regverdige handel beteken regverdige pryse, geen kinderarbeid nie en veilige werk, nie die laagste prys teen enige koste nie."
@@ -3269,14 +3269,14 @@
         "why": "Buying fair trade means the growers are paid fairly and work in better conditions."
       },
       "af": {
-        "prompt": "Hoekom sal 'n gesin dalk regverdige-handel-tee kies, al is dit 'n bietjie duurder?",
+        "prompt": "Hoekom sal 'n gesin dalk regverdigehandel-tee kies, al is dit 'n bietjie duurder?",
         "options": {
           "a": "Meer van die geld bereik die boere en werkers",
-          "b": "Regverdige-handel-tee is 'n invoerbelasting",
+          "b": "Regverdigehandel-tee is 'n invoerbelasting",
           "c": "Dit is 'n grondstof wat nooit opraak nie"
         },
         "hint": "Wie kry die geld?",
-        "why": "Om regverdige handel te koop beteken die kwekers word regverdig betaal en werk in beter omstandighede."
+        "why": "Wanneer jy produkte van regverdige handel koop, word die kwekers regverdig betaal en werk hulle in beter omstandighede."
       },
       "answer": "a",
       "mixUps": {
@@ -3294,9 +3294,9 @@
         "why": "True: many fair trade projects pay an extra amount that the community uses for things like schools and clinics."
       },
       "af": {
-        "prompt": "Sommige regverdige-handel-projekte gebruik ekstra geld om skole of klinieke vir die boeregemeenskap te bou.",
+        "prompt": "Sommige regverdigehandel-projekte gebruik ekstra geld om skole of klinieke vir die boeregemeenskap te bou.",
         "hint": "Regverdige handel kan 'n bonus aan die gemeenskap betaal.",
-        "why": "Waar: baie regverdige-handel-projekte betaal 'n ekstra bedrag wat die gemeenskap vir dinge soos skole en klinieke gebruik."
+        "why": "Waar: baie regverdigehandel-projekte betaal 'n ekstra bedrag wat die gemeenskap vir dinge soos skole en klinieke gebruik."
       },
       "answer": "true"
     },
@@ -3316,7 +3316,7 @@
         "why": "A fair trade label shows that the growers were paid a fair price and that rules on safe work and no child labour were checked. It does not mean cheaper or local."
       },
       "af": {
-        "prompt": "Wat sê 'n regverdige-handel-etiket op 'n pak koffie vir kopers?",
+        "prompt": "Wat sê 'n regverdigehandel-etiket op 'n pak koffie vir kopers?",
         "options": {
           "a": "Die koffie is in Suid-Afrika gekweek",
           "b": "Die koffie is die goedkoopste in die winkel",
@@ -3324,7 +3324,7 @@
           "d": "Die koffie is 'n grondstof"
         },
         "hint": "Regverdige handel gaan oor die mense aan die begin van die reis.",
-        "why": "'n Regverdige-handel-etiket wys dat die kwekers 'n regverdige prys gekry het en dat die reëls oor veilige werk en geen kinderarbeid nagegaan is. Dit beteken nie goedkoper of plaaslik nie."
+        "why": "'n Regverdigehandel-etiket wys dat die kwekers 'n regverdige prys gekry het en dat die reëls oor veilige werk en geen kinderarbeid nagegaan is. Dit beteken nie goedkoper of plaaslik nie."
       },
       "answer": "c",
       "mixUps": {
@@ -3350,7 +3350,7 @@
         "why": "Fair trade projects help farmers learn business skills, sell together to buyers overseas and farm in ways that look after the land. Fair trade sets a minimum price and does not allow child labour."
       },
       "af": {
-        "prompt": "'n Groep klein rooibosboere in die Noord-Kaap sluit by 'n regverdige-handel-projek aan. Kies AL die maniere waarop dit hulle kan help.",
+        "prompt": "'n Groep klein rooibosboere in die Noord-Kaap sluit by 'n regverdigehandel-projek aan. Kies AL die maniere waarop dit hulle kan help.",
         "options": {
           "a": "hulle leer vaardighede soos om 'n besigheid te bestuur",
           "b": "kopers kan hulle minder betaal wanneer pryse daal",
@@ -3358,8 +3358,8 @@
           "d": "hul kinders kan van die skool af tuisbly om te pluk",
           "e": "hulle kry opleiding om die grond te bewaar"
         },
-        "hint": "'n Regverdige-handel-projek wil die boere se lewe en werk op die lang duur beter maak.",
-        "why": "Regverdige-handel-projekte help boere om besigheidsvaardighede te leer, saam aan kopers oorsee te verkoop en op maniere te boer wat die grond bewaar. Regverdige handel stel 'n minimum prys en laat nie kinderarbeid toe nie."
+        "hint": "'n Regverdigehandel-projek wil die boere se lewe en werk op die lang duur beter maak.",
+        "why": "Regverdigehandel-projekte help boere om besigheidsvaardighede te leer, saam aan kopers oorsee te verkoop en op maniere te boer wat die grond bewaar. Regverdige handel stel 'n minimum prys en laat nie kinderarbeid toe nie."
       },
       "answer": ["a", "c", "e"]
     },
@@ -3373,9 +3373,9 @@
         "why": "True: fair trade buyers agree to pay at least a set minimum price, so farmers earn a steadier income even when world prices fall."
       },
       "af": {
-        "prompt": "'n Regverdige-handel-projek kan boere help om van jaar tot jaar 'n meer bestendige inkomste te verdien.",
+        "prompt": "'n Regverdigehandel-projek kan boere help om van jaar tot jaar 'n meer bestendige inkomste te verdien.",
         "hint": "Dink wat met die boere se prys gebeur wanneer wêreldpryse daal.",
-        "why": "Waar: regverdige-handel-kopers stem in om ten minste 'n vasgestelde minimum prys te betaal, dus verdien boere 'n meer bestendige inkomste, selfs wanneer wêreldpryse daal."
+        "why": "Waar: regverdigehandel-kopers stem in om ten minste 'n vasgestelde minimum prys te betaal, dus verdien boere 'n meer bestendige inkomste, selfs wanneer wêreldpryse daal."
       },
       "answer": "true",
       "mixUps": {
@@ -3398,15 +3398,15 @@
         "why": "First the farmers form a co-operative. Then it is checked against fair trade rules. Buyers then pay a fair price plus an extra amount, and the members vote on how to use that extra money."
       },
       "af": {
-        "prompt": "Rangskik die stappe van 'n regverdige-handel-projek in volgorde.",
+        "prompt": "Rangskik die stappe van 'n regverdigehandel-projek in volgorde.",
         "options": {
           "a": "Die groep stem oor hoe om die ekstra geld te bestee",
           "b": "Klein boere vorm 'n groep ('n koöperasie)",
-          "c": "Die groep word nagegaan om te sien dat dit die regverdige-handel-reëls volg",
+          "c": "Die groep word nagegaan om te sien dat dit die regverdigehandel-reëls volg",
           "d": "Kopers betaal 'n regverdige prys plus ekstra geld vir die gemeenskap"
         },
         "hint": "Die boere moet georganiseer en nagegaan word voordat hulle as regverdige handel kan verkoop.",
-        "why": "Eers vorm die boere 'n koöperasie. Dan word dit teen die regverdige-handel-reëls nagegaan. Kopers betaal dan 'n regverdige prys plus 'n ekstra bedrag, en die lede stem oor hoe om daardie ekstra geld te gebruik."
+        "why": "Eers vorm die boere 'n koöperasie. Dan word dit teen die regverdigehandel-reëls nagegaan. Kopers betaal dan 'n regverdige prys plus 'n ekstra bedrag, en die lede stem oor hoe om daardie ekstra geld te gebruik."
       },
       "answer": ["b", "c", "d", "a"]
     },
@@ -3425,10 +3425,10 @@
         "why": "One small farmer has little to sell and little say over the price. Together, farmers have more to sell, can share costs and can bargain for better prices. The crop is still a raw material, and fair trade forbids child labour."
       },
       "af": {
-        "prompt": "Hoekom verkoop klein boere in 'n regverdige-handel-projek dikwels hul oeste saam as 'n groep?",
+        "prompt": "Hoekom verkoop klein boere in 'n regverdigehandel-projek dikwels hul oeste saam as 'n groep?",
         "options": {
           "a": "Saam kan hulle meer verkoop en vir 'n beter prys onderhandel",
-          "b": "Om saam te verkoop, verander die oes in 'n vervaardigde produk",
+          "b": "As hulle saam verkoop, verander die oes in 'n vervaardigde produk",
           "c": "'n Groep mag kinderarbeid op sy plase gebruik"
         },
         "hint": "Dink wat een klein boer alleen kan doen, vergeleke met baie boere saam.",
@@ -3463,7 +3463,7 @@
           "c": "op die hoogste berge",
           "d": "in Antarktika"
         },
-        "hint": "Die son skyn die meeste direk daar.",
+        "hint": "Die son skyn daar die direkste.",
         "why": "Plekke naby die ewenaar kry die mees direkte sonlig, dus is hulle die warmste. Die pole is die koudste."
       },
       "answer": "a"
@@ -3655,7 +3655,7 @@
           "c": "Hulle wys die somer en winter van elke halfrond"
         },
         "hint": "Dink in watter seisoen Januarie en Julie is, noord en suid van die ewenaar.",
-        "why": "Januarie is somer in die suide en winter in die noorde; Julie is andersom. Om die twee kaarte te vergelyk, wys hoe temperature tussen die seisoene verander. Elke kaart wys gemiddeldes oor baie jare, nie een dag nie."
+        "why": "Januarie is somer in die suide en winter in die noorde; Julie is andersom. As jy die twee kaarte vergelyk, sien jy hoe temperature tussen die seisoene verander. Elke kaart wys gemiddeldes oor baie jare, nie een dag nie."
       },
       "answer": "c",
       "mixUps": {
@@ -3681,8 +3681,8 @@
       "af": {
         "prompt": "Kies AL die baie nat gebiede van die wêreld.",
         "options": {
-          "a": "die Amasone-kom",
-          "b": "die Kongo-kom",
+          "a": "die Amasonekom",
+          "b": "die Kongokom",
           "c": "dele van Suidoos-Asië",
           "d": "die Sahara"
         },
@@ -3872,12 +3872,12 @@
         "prompt": "Rangskik hierdie plekke van die NATSTE tot die DROOGSTE.",
         "options": {
           "a": "die Namibwoestyn se kus",
-          "b": "die Kongo-reënwoud",
+          "b": "die Kongoreënwoud",
           "c": "die Karoo",
           "d": "Johannesburg"
         },
         "hint": "Dink watter plekke reënwoud, grasveld, halfwoestyn en woestyn is.",
-        "why": "Die Kongo-reënwoud kry die meeste reën (ver oor 1 500 mm per jaar). Johannesburg kry omtrent 700 mm, die Karoo baie minder, en die Namib se kus byna niks."
+        "why": "Die Kongoreënwoud kry die meeste reën (ver oor 1 500 mm per jaar). Johannesburg kry omtrent 700 mm, die Karoo baie minder, en die Namib se kus byna niks."
       },
       "answer": ["b", "d", "c", "a"]
     },
@@ -4062,7 +4062,7 @@
         "why": "Even the driest month gets about 60 mm, so it rains every month, but much more in the wettest months. Over a year Manaus gets more than 2 000 mm, far more than a desert."
       },
       "af": {
-        "prompt": "'n Klimaatgrafiek vir Manaus, in die Amasone-reënwoud, wys omtrent 60 mm reën in sy droogste maand en omtrent 300 mm in sy natste maand. Watter stelling pas?",
+        "prompt": "'n Klimaatgrafiek vir Manaus, in die Amasonereënwoud, wys omtrent 60 mm reën in sy droogste maand en omtrent 300 mm in sy natste maand. Watter stelling pas?",
         "options": {
           "a": "Dit reën glad nie vir die helfte van die jaar nie",
           "b": "Dit reën elke maand, maar meer in sommige maande",
@@ -4156,12 +4156,12 @@
         "prompt": "Kies AL die redes hoekom reënwoude afgekap word.",
         "options": {
           "a": "om hout te verkoop",
-          "b": "om plase en beesplase te maak",
+          "b": "om landerye en beesplase aan te lê",
           "c": "om paaie en myne te bou",
           "d": "om meer reën te maak"
         },
-        "hint": "Ontbossing maak geld vir mense.",
-        "why": "Reënwoude word skoongemaak vir hout, boerdery, paaie en myne."
+        "hint": "Mense verdien geld uit ontbossing.",
+        "why": "Reënwoude word afgekap vir hout, boerdery, paaie en myne."
       },
       "answer": ["a", "b", "c"]
     },
@@ -4300,14 +4300,14 @@
         "why": "Tree roots and leaves protect the soil. On bare land, heavy rain washes the thin soil into the rivers (soil erosion), so the land soon becomes too poor to farm as well."
       },
       "af": {
-        "prompt": "'n Groot gebied van die Amasone-reënwoud word afgebrand om beesplase te maak. Dan val swaar reën op die kaal grond. Wat sal heel waarskynlik gebeur?",
+        "prompt": "'n Groot gebied van die Amasonereënwoud word afgebrand om beesplase te maak. Dan val swaar reën op die kaal grond. Wat sal heel waarskynlik gebeur?",
         "options": {
           "a": "Die grond spoel in die riviere weg",
           "b": "Nuwe reënwoud groei binne 'n jaar terug",
           "c": "Die grond verander in ys en sneeu",
           "d": "Dit hou vir altyd op reën in daardie gebied"
         },
-        "hint": "Sonder bome en wortels, wat hou die grond op sy plek?",
+        "hint": "Wat hou die grond op sy plek as daar geen bome en wortels is nie?",
         "why": "Boomwortels en blare beskerm die grond. Op kaal grond spoel swaar reën die dun grond in die riviere in (gronderosie), dus word die grond gou te arm om ook daarop te boer."
       },
       "answer": "a",
@@ -4332,7 +4332,7 @@
         "why": "Trees take in carbon dioxide, a gas that traps heat. When huge forests are cut or burnt, more of this gas stays in the air, which affects the climate everywhere. Rainforests take a very long time to grow back."
       },
       "af": {
-        "prompt": "Hoekom kan die afkap van die Amasone-reënwoud mense raak wat ver daarvandaan woon?",
+        "prompt": "Hoekom kan die afkap van die Amasonereënwoud mense raak wat ver daarvandaan woon?",
         "options": {
           "a": "Woestyne op ander plekke sal baie meer reën kry",
           "b": "Die bome help om die klimaat van die hele wêreld te beheer",
@@ -4458,7 +4458,7 @@
           "a": "die warmste van Desember tot Februarie, byna geen reën",
           "b": "die warmste van Junie tot Augustus, byna geen reën",
           "c": "omtrent 27 °C elke maand, byna elke dag reën",
-          "d": "onder 0 °C vir ses maande, sneeu in die winter"
+          "d": "ses maande lank onder 0 °C, sneeu in die winter"
         },
         "hint": "Besluit watter maande somer is noord van die ewenaar, en dink dan aan woestynreën.",
         "why": "Noord van die ewenaar is Junie tot Augustus somer, dus is die Sahara dan die warmste. Soos ander warm woestyne kry dit byna geen reën in enige maand nie."
@@ -4601,7 +4601,7 @@
         "why": "A cactus stores water, a camel can go long without drinking, and a fennec fox's large ears help it cool down."
       },
       "af": {
-        "prompt": "Pas elke woestynplant of -dier by hoe dit oorleef.",
+        "prompt": "Pas elke woestynplant of -dier by die manier waarop dit oorleef.",
         "options": {
           "a": "kaktus",
           "b": "kameel",
@@ -4784,7 +4784,7 @@
         "why": "San hunter-gatherers got water from tsamma melons and carried it in ostrich eggshells. Oasis farmers use underground water to grow date palms. Desert cities like Dubai make sea water fresh to drink."
       },
       "af": {
-        "prompt": "Pas elke groep mense by hoe hulle in 'n woestyn geleef het.",
+        "prompt": "Pas elke groep mense by die manier waarop hulle in 'n woestyn geleef het.",
         "options": {
           "a": "San-jagter-versamelaars in die Kalahari, lank gelede",
           "b": "boere by 'n oase in die Sahara",
@@ -5138,7 +5138,7 @@
       "af": {
         "prompt": "Baie nedersettings het langs riviere begin.",
         "hint": "Riviere gee water.",
-        "why": "Waar: riviere gee water vir drink, boerdery en vervoer."
+        "why": "Waar: riviere gee drinkwater en water vir boerdery en vervoer."
       },
       "answer": "true"
     },
@@ -5214,7 +5214,7 @@
       "af": {
         "prompt": "Digte woud is gewoonlik 'n maklike plek om 'n groot dorp te bou.",
         "hint": "Dink wat gedoen moet word voordat huise en paaie daar gebou kan word.",
-        "why": "Onwaar: digte woud moet eers skoongemaak word, wat harde werk is. Natuurlike plantegroei soos oop grasveld is gewoonlik makliker om op te vestig."
+        "why": "Onwaar: digte woud moet eers afgekap word, wat harde werk is. Natuurlike plantegroei soos oop grasveld is gewoonlik makliker om op te vestig."
       },
       "answer": "false",
       "mixUps": {
@@ -5242,7 +5242,7 @@
           "b": "Reisigers moes daar verby, dus het mense gebly om handel te dryf",
           "c": "Mense wou ver weg van enige reisigers woon"
         },
-        "hint": "Waar het waens en mense voor daar brûe was 'n rivier oorgesteek?",
+        "hint": "Waar het mense met hul waens 'n rivier oorgesteek voordat daar brûe was?",
         "why": "Voordat daar brûe was, moes almal wat die rivier oorsteek, die vlak plek gebruik. Mense het hulle daar gevestig om handel te dryf en voedsel en rus aan te bied, en later is brûe gebou. Die rivier het ook water gegee."
       },
       "answer": "b",
@@ -5271,7 +5271,7 @@
         "why": "A spring gives fresh water all year, a sheltered bay protects boats from storms, and a hilltop lets people see far and defend themselves."
       },
       "af": {
-        "prompt": "Pas elke natuurlike kenmerk by hoe dit 'n nedersetting help.",
+        "prompt": "Pas elke natuurlike kenmerk by die manier waarop dit 'n nedersetting help.",
         "options": {
           "a": "'n fontein met vars water",
           "b": "'n beskutte baai",
@@ -5323,7 +5323,7 @@
           "3": "diamantmynbou"
         },
         "hint": "Dink aan waarvoor elke plek bekend is.",
-        "why": "Johannesburg het uit goud gegroei, Kimberley uit diamante en Durban uit sy hawe."
+        "why": "Johannesburg het danksy goud gegroei, Kimberley danksy diamante en Durban danksy sy hawe."
       },
       "answer": {
         "a": "2",
@@ -5684,7 +5684,7 @@
           "d": "oorvol informele nedersettings in die stad"
         },
         "hint": "'n Trekfaktor is iets goeds van die nuwe plek. 'n Stootfaktor is 'n probleem in die ou plek.",
-        "why": "Beter werkskanse lok mense na die stad: 'n trekfaktor. Droogte en geen kliniek nie is probleme wat mense uit landelike gebiede stoot. Oorvol informele nedersettings is 'n probleem in die stad, nie iets wat mense lok nie."
+        "why": "Beter werkskanse lok mense na die stad: 'n trekfaktor. Droogte en die gebrek aan 'n kliniek is probleme wat mense uit landelike gebiede stoot. Oorvol informele nedersettings is 'n probleem in die stad, nie iets wat mense lok nie."
       },
       "answer": "b",
       "mixUps": {
@@ -5909,7 +5909,7 @@
           "c": "3 000 000",
           "d": "300 000"
         },
-        "hint": "Elke kolletjie is dieselfde aantal mense werd.",
+        "hint": "Elke kolletjie staan vir dieselfde aantal mense.",
         "why": "30 kolletjies × 10 000 mense = 300 000 mense."
       },
       "answer": "d",
@@ -6260,7 +6260,7 @@
         "why": "Cairo grew on the Nile, where there is water and fertile land in the middle of a desert."
       },
       "af": {
-        "prompt": "Kaïro, in Egipte, is een van Afrika se grootste stede. Hoekom het dit gegroei waar dit is?",
+        "prompt": "Kaïro, in Egipte, is een van Afrika se grootste stede. Hoekom het dit juis daar gegroei?",
         "options": {
           "a": "Dit lê aan die Nyl, wat water gee in 'n woestynland",
           "b": "Dit is in 'n reënwoud",
@@ -6324,14 +6324,14 @@
         "prompt": "Kies AL die streke van die wêreld waar baie mense dig bymekaar woon.",
         "options": {
           "a": "die ooste van China",
-          "b": "die Amasone-reënwoud",
+          "b": "die Amasonereënwoud",
           "c": "Noord-Indië, langs die Gangesrivier",
           "d": "Wes-Europa",
-          "e": "sentraal-Australië",
+          "e": "Sentraal-Australië",
           "f": "die eiland Java in Indonesië"
         },
         "hint": "Soek plekke met water, vrugbare grond en 'n klimaat wat nie te warm, droog of koud is nie.",
-        "why": "Oos-China, die Ganges-vallei in Indië, Wes-Europa en Java is dig bevolk, met vrugbare grond en water. Die Amasone-reënwoud en die droë sentraal-Australië het min mense."
+        "why": "Oos-China, die Gangesvallei in Indië, Wes-Europa en Java is dig bevolk, met vrugbare grond en water. Die Amasonereënwoud en die droë Sentraal-Australië het min mense."
       },
       "answer": ["a", "c", "d", "f"]
     },
@@ -6350,14 +6350,14 @@
         "why": "The thick forest is hard to clear, the heat and damp make life hard, and the soil is thin and poor once the trees are gone. Water is plentiful, and it is hot, not cold."
       },
       "af": {
-        "prompt": "Hoekom woon min mense in die Amasone-reënwoud, al is daar baie water?",
+        "prompt": "Hoekom woon min mense in die Amasonereënwoud, al is daar baie water?",
         "options": {
           "a": "Daar is geen skoon water om te drink nie",
           "b": "Digte woud en arm grond maak boerdery moeilik",
           "c": "Dit is te koud vir enige gewasse om te groei"
         },
         "hint": "Dink wat gedoen moet word voordat mense daar kan boer of bou.",
-        "why": "Die digte woud is moeilik om skoon te maak, die hitte en vog maak die lewe moeilik, en die grond is dun en arm sodra die bome weg is. Water is volop, en dit is warm, nie koud nie."
+        "why": "Die digte woud is moeilik om af te kap, die hitte en vog maak die lewe moeilik, en die grond is dun en arm sodra die bome weg is. Water is volop, en dit is warm, nie koud nie."
       },
       "answer": "b",
       "mixUps": {
@@ -6400,7 +6400,7 @@
         "why": "Lagos lies on the Atlantic coast and a lagoon. Its harbour made it a busy trading port, which brought jobs and people. It is not in the Sahara or in mountains."
       },
       "af": {
-        "prompt": "Lagos, in Nigerië, is een van Afrika se grootste stede. Watter rede verduidelik die beste hoekom dit gegroei het waar dit is?",
+        "prompt": "Lagos, in Nigerië, is een van Afrika se grootste stede. Watter rede verduidelik die beste hoekom dit juis daar gegroei het?",
         "options": {
           "a": "Dit lê ver weg van die see en enige riviere",
           "b": "Dit lê in die middel van die Sahara",
@@ -6440,7 +6440,7 @@
           "c": "Asië",
           "d": "Suid-Amerika"
         },
-        "hint": "Dink waar die wêreld se digste bevolkte streke is.",
+        "hint": "Dink waar die wêreld se digsbevolkte streke is.",
         "why": "Asië het meer mense as enige ander kontinent: meer as die helfte van die wêreld se bevolking, insluitend die baie groot bevolkings van Indië en China."
       },
       "answer": "c",

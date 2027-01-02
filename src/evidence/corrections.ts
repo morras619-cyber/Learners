@@ -206,6 +206,19 @@ export const CORRECTIONS: readonly Correction[] = [
   { key: "AFRHL-G2-T1-04-09-Q1", kind: "marking", source: "superseded", recorded: "2027-01-02" },
   { key: "AFRHL-G1-T2-04-24-Q2", kind: "marking", source: "superseded", recorded: "2027-01-02" },
   { key: "AFRHL-G1-T3-04-10-Q3", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  // FD-0142 (draft content version), Social Sciences: the answer could be read inside an Afrikaans name.
+  { key: "SSG-G4-T3-01-01-Q5", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "SSG-G4-T3-01-01-Q7", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "SSG-G5-T1-01-08-Q1", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "SSG-G5-T2-01-04-Q8", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  // FD-0142: a second answer was fair, or an option was open to doubt.
+  { key: "SSG-G4-T4-01-08-Q7", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "SSG-G5-T2-01-07-Q2", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "SSG-G5-T4-01-05-Q1", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "SSG-G7-T4-01-04-Q2", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "SSG-G7-T4-01-04-Q6", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  // FD-0142: the Afrikaans taught another word ("heelhartig") than the English ("generous"); the match was fair.
+  { key: "SSH-G5-T2-01-03-Q7", kind: "wording", source: "superseded", recorded: "2027-01-02" },
 ];
 
 const BY_KEY = Map.groupBy(CORRECTIONS, (c) => c.key);

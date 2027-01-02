@@ -22,7 +22,7 @@
     },
     "SLAVERY_TYPE_MIXED": {
       "en": "Mixes up slavery in West Africa before Europeans with the Atlantic plantation slavery.",
-      "af": "Verwar slawerny in Wes-Afrika voor die Europeërs met die Atlantiese plantasieslawerny."
+      "af": "Verwar slawerny in Wes-Afrika voor die koms van die Europeërs met die Atlantiese plantasieslawerny."
     },
     "STATIC_SOCIETY": {
       "en": "Thinks African societies long ago were poor, unchanging or had no learning.",
@@ -82,7 +82,7 @@
     },
     "GUERRILLA_TACTICS_MISSED": {
       "en": "Thinks frontier resistance was fought only in open battles or set-piece warfare; leaders such as Maqoma used surprise attacks and their knowledge of the land.",
-      "af": "Dink weerstand op die grens is net in oop veldslae of formele oorlogvoering gevoer; leiers soos Maqoma het verrassingsaanvalle en hul kennis van die land gebruik."
+      "af": "Dink weerstand op die grens is net in oop veldslae of formele oorlogvoering gebied; leiers soos Maqoma het verrassingsaanvalle en hul kennis van die land gebruik."
     }
   },
   "questions": [
@@ -247,7 +247,7 @@
         "options": {
           "a": "Islam het in Wes-Afrika begin, en handelaars het dit later noord oor die woestyn na Mekka geneem",
           "b": "Moslemhandelaars het in markdorpe gewoon en moskees gebou, en plaaslike handelaars en heersers het Moslems geword",
-          "c": "Karavaanhandelaars wou net sout verkoop aan mense wat reeds eers Moslems geword het"
+          "c": "Karavaanhandelaars wou net sout verkoop aan mense wat reeds Moslems was"
         },
         "hint": "Handelaars het nie net deurgery nie. Dink aan wat hulle gedoen het terwyl hulle in 'n dorp gebly het.",
         "why": "Moslemhandelaars uit Noord-Afrika het in Wes-Afrikaanse handelsdorpe gebly, gebid, moskees gebou en geleerdes en boeke gebring. Plaaslike handelaars en heersers wat met hulle handel gedryf het, het dikwels Moslems geword, dus het Islam stadig en meestal vreedsaam versprei."
@@ -315,7 +315,7 @@
           "d": "wes, oor die Atlantiese Oseaan"
         },
         "hint": "Dink aan watter lande olifante gehad het, en in watter rigting die handelsroetes geloop het.",
-        "why": "In hierdie handel het ivoor en volstruisvere van Mali en die lande suid van die Sahara gekom, dus het karavane uit Noord-Afrika die woestyn suidwaarts oorgesteek en dit noord teruggebring."
+        "why": "In hierdie handel het ivoor en volstruisvere uit Mali en die lande suid van die Sahara gekom, dus het karavane uit Noord-Afrika die woestyn suidwaarts oorgesteek en dit noord teruggebring."
       },
       "answer": "c",
       "mixUps": {
@@ -426,7 +426,7 @@
           "c": "1324",
           "d": "1831"
         },
-        "hint": "Mansa Musa se reis het lank voor die Europeërs hulle aan die Kaap gevestig het, plaasgevind.",
+        "hint": "Mansa Musa se reis het lank voordat die Europeërs hulle aan die Kaap gevestig het, plaasgevind.",
         "why": "Mansa Musa het in 1324 na Mekka vertrek, in die vroeë 14de eeu toe Mali op sy sterkste was. Die ander jare: Leo Africanus se boek (1550), die VOC aan die Kaap (1652) en Nat Turner se opstand (1831)."
       },
       "answer": "c",
@@ -471,7 +471,7 @@
         "why": "The map (the Catalan Atlas) shows Mansa Musa with gold. Its maker worked in Europe and had not been to Mali; he used reports from travellers and traders. It shows that stories of Mali's wealth had spread far, especially after the pilgrimage."
       },
       "af": {
-        "prompt": "'n Europese kaart wat in 1375 gemaak is, wys 'n Wes-Afrikaanse koning op 'n troon met 'n groot klont goud in sy hand. Wat stel hierdie bron voor?",
+        "prompt": "'n Europese kaart wat in 1375 gemaak is, wys 'n Wes-Afrikaanse koning op 'n troon met 'n groot klont goud in sy hand. Waarop dui hierdie bron?",
         "options": {
           "a": "Nuus oor Mali se groot rykdom het Europa bereik",
           "b": "Europeërs het Mali reeds teen 1375 verower",
@@ -512,7 +512,7 @@
           "d": "Dit moes goud by Noord-Afrikaanse handelaars leen"
         },
         "hint": "Watter feite wys krag en rykdom, en watter een nie?",
-        "why": "Mali het 'n groot deel van die goudhandel en stede soos Timboektoe beheer, en Mansa Musa se pelgrimstog het sy goud ten toon gestel. Mali hoef nie goud te leen nie: dit was een van die wêreld se belangrikste bronne van goud."
+        "why": "Mali het 'n groot deel van die goudhandel en stede soos Timboektoe beheer, en Mansa Musa se pelgrimstog het sy goud ten toon gestel. Mali het nie nodig gehad om goud te leen nie: dit was een van die wêreld se belangrikste bronne van goud."
       },
       "answer": ["a", "b", "c"]
     },
@@ -670,7 +670,7 @@
         "why": "Builders mixed earth, water and plant material, shaped bricks, dried them in the sun, and then built the walls and plastered them with mud, which is renewed after the rainy season."
       },
       "af": {
-        "prompt": "Rangskik die stappe om 'n moddersteenmuur, soos die mure van Timboektoe se moskees, te bou in volgorde.",
+        "prompt": "Hoe bou mens 'n moddersteenmuur soos die mure van Timboektoe se moskees? Rangskik die stappe in volgorde.",
         "options": {
           "d": "Meng grond met water en strooi of doppe",
           "b": "Vorm die modder in stene",
@@ -812,7 +812,7 @@
           "b": "Hy het dit 500 jaar ná sy besoek geskryf",
           "c": "Dit is 'n roman sonder werklike plekke"
         },
-        "hint": "Wie het dit met hul eie oë gesien?",
+        "hint": "Wie het dit met eie oë gesien?",
         "why": "'n Ooggetuieverslag vertel ons wat iemand destyds gesien het, hoewel historici dit steeds teen ander bronne toets."
       },
       "answer": "a",
@@ -886,12 +886,12 @@
         "why": "Leo Africanus visited Timbuktu twice, travelling with caravans across the Sahara. That is why his descriptions are eyewitness accounts."
       },
       "af": {
-        "prompt": "Volgens sy eie verhale, hoeveel keer het Leo Africanus Timboektoe besoek?",
+        "prompt": "Hoeveel keer het Leo Africanus volgens sy eie verhale Timboektoe besoek?",
         "options": {
           "a": "nooit nie: hy het net by handelaars daarvan gehoor",
           "b": "een keer",
           "c": "twee keer",
-          "d": "elke jaar vir 20 jaar"
+          "d": "20 jaar lank elke jaar"
         },
         "hint": "Onthou dat hy 'n ooggetuie was wat langs die karavaanroetes gereis het.",
         "why": "Leo Africanus het Timboektoe twee keer besoek en saam met karavane oor die Sahara gereis. Daarom is sy beskrywings ooggetuieverslae."
@@ -919,7 +919,7 @@
         "why": "A ruler who pays judges, doctors and scholars values law and learning. This matches other evidence, such as the manuscripts, that Timbuktu was a centre of learning."
       },
       "af": {
-        "prompt": "Leo Africanus het geskryf dat Timboektoe baie regters, dokters en geleerdes gehad het, en dat die koning vir hul onderhoud betaal het. Wat stel hierdie deel van sy boek voor?",
+        "prompt": "Leo Africanus het geskryf dat Timboektoe baie regters, dokters en geleerdes gehad het, en dat die koning vir hul onderhoud betaal het. Waarop dui hierdie deel van sy boek?",
         "options": {
           "a": "Timboektoe het geen heersers of wette gehad nie",
           "b": "Geleerdheid is hoog geag, en die heerser het geleerdes ondersteun",
@@ -971,7 +971,7 @@
         "why": "Leo described pieces of gold without a stamp for big payments, and cowrie shells for small purchases. Paper money and VOC coins did not belong to Timbuktu at that time."
       },
       "af": {
-        "prompt": "In sy beskrywing van Timboektoe, wat het Leo Africanus gesê het mense as geld gebruik?",
+        "prompt": "Wat het mense volgens Leo Africanus se beskrywing van Timboektoe as geld gebruik?",
         "options": {
           "a": "papiernote wat deur die koning se tesourie gedruk is",
           "b": "stukkies goud, en skulpe vir klein aankope",
@@ -1086,7 +1086,7 @@
           "e": "glaskrale"
         },
         "hint": "Dink aan watter goedere in Noord-Afrika en Europa gemaak is.",
-        "why": "Karavane van die Middellandse See het lap, boeke, papier en glaskrale gebring (en sout van die woestynmyne). Stofgoud en ivoor het die ander kant toe gegaan, noord uit Wes-Afrika."
+        "why": "Karavane van die Middellandse See het lap, boeke, papier en glaskrale gebring (en sout uit die woestynmyne). Stofgoud en ivoor het die ander kant toe gegaan, noord uit Wes-Afrika."
       },
       "answer": ["a", "c", "e"]
     },
@@ -1142,7 +1142,7 @@
         "options": {
           "a": "Hulle het self al die goud- en soutmyne van Wes-Afrika besit",
           "b": "Hulle het by een groep handelaars gekoop en aan 'n ander verkoop",
-          "c": "Hulle is 'n loon deur die VOC betaal om die dorp se mark te bestuur"
+          "c": "Hulle het 'n loon van die VOC gekry om die dorp se mark te bestuur"
         },
         "hint": "Dink aan Timboektoe se ligging tussen die woestyn en die rivier.",
         "why": "Timboektoe se handelaars was tussenhandelaars: hulle het sout en goedere uit die noorde gekoop en verder verkoop, en goud en ander Wes-Afrikaanse goedere vir die karavane noordwaarts gekoop, en elke keer wins gemaak."
@@ -1171,7 +1171,7 @@
       "af": {
         "prompt": "Wat het bote op die Nigerrivier hoofsaaklik uit die suide na Timboektoe gebring?",
         "options": {
-          "a": "soutblokke van die woestynmyne",
+          "a": "soutblokke uit die woestynmyne",
           "b": "boeke en lap uit Europa",
           "c": "goud, rys en manna",
           "d": "kamele vir die karavane"
@@ -1282,7 +1282,7 @@
         "options": {
           "a": "Afrika het belangrike sentrums van wetenskap en skrif gehad lank voor koloniale tye",
           "b": "Afrika het geen skrif gehad nie",
-          "c": "Geleerdheid het net van Europa gekom"
+          "c": "Geleerdheid het net uit Europa gekom"
         },
         "hint": "Dink aan die manuskripte.",
         "why": "Timboektoe wys dat Afrika-samelewings hul eie tradisies van wetenskap, skrif en geleerdheid gehad het."
@@ -1444,7 +1444,7 @@
           "d": "medisyne"
         },
         "hint": "Dink aan wat elke vak bestudeer: die liggaam, die hemel, stowwe, of die plekke op aarde?",
-        "why": "Om lande, riviere en volke te beskryf is geografie. Chemie bestudeer stowwe, sterrekunde bestudeer die hemel en medisyne bestudeer genesing."
+        "why": "'n Beskrywing van lande, riviere en volke is geografie. Chemie bestudeer stowwe, sterrekunde bestudeer die hemel en medisyne bestudeer genesing."
       },
       "answer": "b",
       "mixUps": {
@@ -1552,7 +1552,7 @@
           "d": "bokse wat spesiaal gemaak is om ou papier te bewaar",
           "e": "hitte en stof"
         },
-        "hint": "Dink aan wat ou papier laat verkrummel, vlek of opgevreet laat word.",
+        "hint": "Dink aan wat ou papier laat verkrummel, vlekke maak of papier opvreet.",
         "why": "Insekte, vog, hitte en stof beskadig almal ou papier. Koel, droë, donker stoorkamers en spesiale bewaarbokse beskerm dit; die biblioteek wat met Suid-Afrikaanse hulp gebou is, is daarvoor ontwerp."
       },
       "answer": ["a", "c", "e"]
@@ -1573,7 +1573,7 @@
         "why": "President Thabo Mbeki visited Timbuktu in 2001 and offered South Africa's help. This led to the South Africa–Mali Timbuktu Manuscripts Project, which built a new library and trained people to care for the manuscripts."
       },
       "af": {
-        "prompt": "Watter Suid-Afrikaanse president het Timboektoe in 2001 besoek en hulp aangebied om die manuskripte te beskerm, wat die Suid-Afrika–Mali-projek begin het?",
+        "prompt": "Watter Suid-Afrikaanse president het Timboektoe in 2001 besoek en hulp aangebied om die manuskripte te beskerm, en so die Suid-Afrika–Mali-projek begin?",
         "options": {
           "a": "Nelson Mandela",
           "b": "Thabo Mbeki",
@@ -1687,7 +1687,7 @@
         "why": "In West Africa many slaves had some rights and their children could be free. Plantation slavery treated people as property for life."
       },
       "af": {
-        "prompt": "Hoe het slawerny in Wes-Afrika voor die Europeërs gewoonlik verskil van slawerny op Amerikaanse plantasies?",
+        "prompt": "Hoe het slawerny in Wes-Afrika voor die koms van die Europeërs gewoonlik verskil van slawerny op Amerikaanse plantasies?",
         "options": {
           "a": "Verslaafde mense kon dikwels trou, eiendom besit en mettertyd deel van die familie word",
           "b": "Daar was geen verskil nie",
@@ -1737,7 +1737,7 @@
         "why": "People often became slaves as war captives or because of debt."
       },
       "af": {
-        "prompt": "In Wes-Afrika voor die Europeërs, hoe het mense meestal verslaaf geraak?",
+        "prompt": "Hoe het mense in Wes-Afrika voor die koms van die Europeërs meestal verslaaf geraak?",
         "options": {
           "a": "as krygsgevangenes of om skuld te betaal",
           "b": "deur aanlyn gekoop te word",
@@ -1822,9 +1822,9 @@
       "af": {
         "prompt": "Hoe het die Europese slawehandel slawerny in Wes-Afrika verander?",
         "options": {
-          "a": "Voor die Europeërs gekom het, was daar nêrens in Wes-Afrika enige soort slawerny nie",
+          "a": "Voordat die Europeërs gekom het, was daar nêrens in Wes-Afrika enige soort slawerny nie",
           "b": "Die Europeërs het alle slawerny in Wes-Afrika beëindig sodra hul skepe aangekom het",
-          "c": "Europese aanvraag het die verkoop van mense 'n reuse-handel gemaak, en gevangenes is oorsee gestuur"
+          "c": "Europese aanvraag het die verkoop van mense 'n reusehandel gemaak, en gevangenes is oorsee gestuur"
         },
         "hint": "Vergelyk die getal mense wat betrokke was, en waar hulle beland het.",
         "why": "Slawerny het voorheen in Wes-Afrika bestaan, gewoonlik op 'n kleiner skaal en dikwels binne huishoudings. Europese aanvraag het die handel in mense reusagtig gemaak, en miljoene is oor die Atlantiese Oseaan weggeneem en het nooit teruggekeer nie."
@@ -1851,12 +1851,12 @@
         "why": "At first the Portuguese traded mainly for gold, ivory and pepper, and part of the coast became known as the Gold Coast. The trade in captives also began early, but it grew much bigger later."
       },
       "af": {
-        "prompt": "Toe Portugese skepe die eerste keer in die 1400's langs die Wes-Afrikaanse kus handel gedryf het, watter goedere wou hulle hoofsaaklik hê?",
+        "prompt": "Watter goedere wou die Portugese hoofsaaklik hê toe hul skepe in die 1400's die eerste keer langs die Wes-Afrikaanse kus handel gedryf het?",
         "options": {
           "a": "katoen van Amerikaanse plantasies",
           "b": "goud, ivoor en peper",
           "c": "tee uit Indië",
-          "d": "sout van die Saharamyne"
+          "d": "sout uit die Saharamyne"
         },
         "hint": "Dink aan waarvoor Wes-Afrika reeds in die handel oor die Sahara bekend was.",
         "why": "Aanvanklik het die Portugese hoofsaaklik vir goud, ivoor en peper handel gedryf, en 'n deel van die kus het as die Goudkus bekend geword. Die handel in gevangenes het ook vroeg begin, maar het later baie groter geword."
@@ -1878,7 +1878,7 @@
         "why": "False: before the Europeans came by sea, West Africa's main trade links ran across the Sahara to North Africa, by camel caravan."
       },
       "af": {
-        "prompt": "Voor die Europeërs aangekom het, het Wes-Afrika hoofsaaklik per see met Europa handel gedryf.",
+        "prompt": "Voordat die Europeërs aangekom het, het Wes-Afrika hoofsaaklik per see met Europa handel gedryf.",
         "hint": "Dink aan die roetes waarlangs Mali se goud gereis het.",
         "why": "Onwaar: voordat die Europeërs per see gekom het, het Wes-Afrika se vernaamste handelsbande met kameelkaravane oor die Sahara na Noord-Afrika geloop."
       },
@@ -2162,7 +2162,7 @@
         "why": "Cotton grown by slaves fed British factories, and the cloth was sold worldwide."
       },
       "af": {
-        "prompt": "Rangskik die reis van katoen wat deur verslaafde mense verbou is in volgorde.",
+        "prompt": "Rangskik die reis van katoen wat deur verslaafde mense verbou is, in volgorde.",
         "options": {
           "a": "Die lap word oor die wêreld verkoop, ook in Afrika",
           "b": "Verslaafde mense pluk katoen in die Amerikaanse Suide",
@@ -2170,7 +2170,7 @@
           "d": "Fabrieke verander dit in lap"
         },
         "hint": "Eers grondstof, dan vervaardiging.",
-        "why": "Katoen wat deur slawe verbou is, het Britse fabrieke gevoed, en die lap is wêreldwyd verkoop."
+        "why": "Katoen wat deur slawe verbou is, is in Britse fabrieke verwerk, en die lap is wêreldwyd verkoop."
       },
       "answer": ["b", "c", "d", "a"]
     },
@@ -2274,7 +2274,7 @@
         "prompt": "In 1808 het die VSA verbied dat nuwe verslaafde mense uit Afrika ingebring word, maar teen 1860 was daar omtrent 4 miljoen verslaafde mense in die Suide. Hoekom?",
         "options": {
           "a": "Vry mense in die Noorde het gekies om verslaaf te word",
-          "b": "Kinders wat vir verslaafde moeders gebore is, was van geboorte af verslaaf",
+          "b": "Kinders van verslaafde moeders was van geboorte af verslaaf",
           "c": "Skepe het ná 1808 steeds wettig gevangenes uit Afrika gebring"
         },
         "hint": "Dink daaraan hoe 'n bevolking kan groei sonder dat enigiemand nuut aankom.",
@@ -2420,7 +2420,7 @@
         "why": "True: stories and songs kept memories, identity and hope alive."
       },
       "af": {
-        "prompt": "Om hul eie stories en liedere lewend te hou het verslaafde mense gehelp om aan hul kultuur vas te hou.",
+        "prompt": "Verslaafde mense het hul eie stories en liedere lewend gehou, en dit het hulle gehelp om aan hul kultuur vas te hou.",
         "hint": "Kultuur kan 'n vorm van weerstand wees.",
         "why": "Waar: stories en liedere het herinneringe, identiteit en hoop lewend gehou."
       },
@@ -2526,7 +2526,7 @@
           "c": "Weerstand kan net veg beteken, dus het stil dade nie as weerstand getel nie"
         },
         "hint": "Vergelyk wat kon gebeur met iemand wat in 'n opstand gevang is, met iemand wat net stadig gewerk het.",
-        "why": "Gewapende opstande was skaars omdat hulle wreed onderdruk is. Om stadig te werk, gereedskap te breek of siek te speel het mense elke dag met minder risiko laat weerstand bied."
+        "why": "Gewapende opstande was skaars omdat hulle wreed onderdruk is. Deur stadig te werk, gereedskap te breek of siek te speel, kon mense elke dag met minder risiko weerstand bied."
       },
       "answer": "a",
       "mixUps": {
@@ -2546,7 +2546,7 @@
       "af": {
         "prompt": "Verslaafde mense het dierestories vertel, soos die verhale oor Brer Rabbit ('n haas), waarin 'n klein, slim dier groter en sterker diere uitoorlê.",
         "hint": "Dink daaraan hoekom sulke stories vir verslaafde mense baie kon beteken.",
-        "why": "Waar: hierdie slimdier-verhale het wortels in Wes-Afrikaanse stories gehad. 'n Klein dier wat 'n sterk dier met slimheid klop, het hoop gegee en die magtiges stilweg gespot."
+        "why": "Waar: hierdie slimdier-verhale het wortels in Wes-Afrikaanse stories gehad. 'n Klein dier wat 'n sterk dier met slimheid klop, het hoop gegee en stilweg met die magtiges gespot."
       },
       "answer": "true"
     },
@@ -2790,7 +2790,7 @@
         "options": {
           "a": "Verslaafde mense het geweld gebruik om weerstand te bied teen dié wat hulle gevange gehou het",
           "b": "Dit het in die 1800's gebeur",
-          "c": "Dit het geëindig met die leier wat tereggestel is",
+          "c": "Die leier is aan die einde tereggestel",
           "d": "Dit het op see plaasgevind"
         },
         "hint": "Toets elke stelling teen albei gebeure, een op 'n slag.",
@@ -2846,7 +2846,7 @@
         "why": "Conductors guided, stations were safe houses, and passengers were the people escaping."
       },
       "af": {
-        "prompt": "Pas elke Ondergrondse Spoorweg-woord by sy betekenis.",
+        "prompt": "Pas elke woord van die Ondergrondse Spoorweg by sy betekenis.",
         "options": {
           "a": "kondukteur",
           "b": "stasie",
@@ -2876,8 +2876,8 @@
         "why": "True: it was against the law to help enslaved people escape, so helpers took great risks."
       },
       "af": {
-        "prompt": "Mense wat op die Ondergrondse Spoorweg gehelp het, het straf deur die wet gewaag.",
-        "hint": "Om ontsnaptes te help was onwettig.",
+        "prompt": "Mense wat op die Ondergrondse Spoorweg gehelp het, het die gevaar geloop om deur die wet gestraf te word.",
+        "hint": "Dit was onwettig om ontsnaptes te help.",
         "why": "Waar: dit was teen die wet om verslaafde mense te help ontsnap, dus het helpers groot risiko's geneem."
       },
       "answer": "true"
@@ -2957,7 +2957,7 @@
       "af": {
         "prompt": "Die Ondergrondse Spoorweg is openlik bestuur, en sy roetes en veilige huise is in koerante gedruk.",
         "hint": "Dink daaraan hoekom die netwerk geheim gehou moes word.",
-        "why": "Onwaar: dit was 'n informele, geheime netwerk van baie afsonderlike mense, swart en wit. Om ontsnaptes te help was teen die wet, dus is roetes en veilige huise geheim gehou."
+        "why": "Onwaar: dit was 'n informele, geheime netwerk van baie afsonderlike mense, swart en wit. Dit was teen die wet om ontsnaptes te help, dus is roetes en veilige huise geheim gehou."
       },
       "answer": "false",
       "mixUps": {
@@ -3076,7 +3076,7 @@
           "c": "Sy ontsnap na vryheid (1849)"
         },
         "hint": "Sy moes vry wees voordat sy ander kon help.",
-        "why": "As slaaf gebore, het sy in 1849 ontsnap en toe baie keer teruggegaan om ander te red."
+        "why": "Sy is as slaaf gebore, het in 1849 ontsnap en toe baie keer teruggegaan om ander te red."
       },
       "answer": ["b", "c", "a"]
     },
@@ -3199,7 +3199,7 @@
           "d": "bedags openlik op hoofpaaie reis"
         },
         "hint": "Watter keuses sou die groep moeiliker maak om te vind?",
-        "why": "Tubman het snags gereis, liedere as gekodeerde seine gebruik en vermommings gedra. Om bedags openlik te reis sou dit baie waarskynliker gemaak het dat hulle gevang word."
+        "why": "Tubman het snags gereis, liedere as gekodeerde seine gebruik en vermommings gedra. As hulle bedags openlik gereis het, sou hulle baie makliker gevang gewees het."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3307,7 +3307,7 @@
           "c": "om dit na 'n ander land te skuif",
           "d": "om liedere daaroor te skryf"
         },
-        "hint": "Afskaf = wegdoen met.",
+        "hint": "Afskaf = heeltemal laat ophou.",
         "why": "Om slawerny af te skaf beteken om dit heeltemal deur die wet te beëindig."
       },
       "answer": "a"
@@ -3624,7 +3624,7 @@
         "why": "The VOC traded mainly in spices such as pepper, cloves and nutmeg from the East Indies (today's Indonesia). Its ships passed the Cape on the way."
       },
       "af": {
-        "prompt": "Die VOC was 'n Nederlandse handelsmaatskappy wat reuse-winste hoofsaaklik gemaak het uit ___ wat uit die Ooste gebring is.",
+        "prompt": "Die VOC was 'n Nederlandse handelsmaatskappy wat reusewinste hoofsaaklik gemaak het uit ___ wat uit die Ooste gebring is.",
         "options": {
           "a": "speserye",
           "b": "goud uit Mali",
@@ -3695,7 +3695,7 @@
           "d": "Kanada"
         },
         "hint": "Hulle het van rondom die Indiese Oseaan gekom.",
-        "why": "Slawe het van Indonesië, Indië, Sri Lanka, Madagaskar en Mosambiek gekom: lande rondom die Indiese Oseaan."
+        "why": "Slawe het uit Indonesië, Indië, Sri Lanka, Madagaskar en Mosambiek gekom: lande rondom die Indiese Oseaan."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3812,7 +3812,7 @@
           "c": "Die Khoikhoi het reeds as amptenare en soldate in die fort vir die VOC gewerk"
         },
         "hint": "Dink aan wat die VOC van die Khoikhoi nodig gehad het.",
-        "why": "Die VOC se reëls het verbied dat die plaaslike mense verslaaf word, en die Kompanjie het van veehandel met die Khoikhoi afgehang, dus het dit verslaafde mense van elders gebring. Later het baie Khoikhoi hul grond verloor en is hulle in plaasarbeid ingedwing."
+        "why": "Die VOC se reëls het verbied dat die plaaslike mense verslaaf word, en die Kompanjie het van veehandel met die Khoikhoi afgehang, dus het hy verslaafde mense van elders gebring. Later het baie Khoikhoi hul grond verloor en is hulle tot plaasarbeid gedwing."
       },
       "answer": "b",
       "mixUps": {
@@ -3839,10 +3839,10 @@
         "options": {
           "a": "Die VOC het elke slaaf elke jaar 'n nuwe taal laat leer",
           "b": "Hulle is almal aan die Kaap gebore en het in verskillende dorpe grootgeword",
-          "c": "Hulle het van baie verskillende lande rondom die Indiese Oseaan en Afrika gekom"
+          "c": "Hulle het uit baie verskillende lande rondom die Indiese Oseaan en Afrika gekom"
         },
         "hint": "Dink aan die skepe wat hulle gebring het.",
-        "why": "Slawe het onder meer van Madagaskar, Mosambiek, Indië, Sri Lanka en Indonesië gekom, dus het hulle baie tale gepraat. Om mekaar te verstaan, het hulle vorme van Portugees, Maleis en Nederlands gebruik, wat gehelp het om Afrikaans te vorm."
+        "why": "Slawe het onder meer uit Madagaskar, Mosambiek, Indië, Sri Lanka en Indonesië gekom, dus het hulle baie tale gepraat. Om mekaar te verstaan, het hulle vorme van Portugees, Maleis en Nederlands gebruik, wat gehelp het om Afrikaans te vorm."
       },
       "answer": "c",
       "mixUps": {
@@ -3967,7 +3967,7 @@
           "d": "Hulle het die kolonie regeer"
         },
         "hint": "Slawe het geen vryheid gehad nie.",
-        "why": "Slawe het geen vryheid gehad nie, sonder betaling gewerk en harde straf in die gesig gestaar."
+        "why": "Slawe het geen vryheid gehad nie, het sonder betaling gewerk en is hard gestraf."
       },
       "answer": "a",
       "mixUps": {
@@ -4135,7 +4135,7 @@
         "options": {
           "a": "weghardloop na die berge, byvoorbeeld Hangklip",
           "b": "stadig werk",
-          "c": "die 1808-slawe-opstand",
+          "c": "die slawe-opstand van 1808",
           "d": "vra dat meer slawe gebring word"
         },
         "hint": "Dink aan stil en openlike maniere om terug te druk.",
@@ -4268,15 +4268,15 @@
         "why": "Soldiers stopped the march. The leaders were tried, and several, including Louis, were hanged; others were punished harshly. The authorities wanted to frighten other slaves out of rebelling."
       },
       "af": {
-        "prompt": "Wat het met die meeste leiers van die 1808-slawe-opstand aan die Kaap gebeur?",
+        "prompt": "Wat het met die meeste leiers van die slawe-opstand van 1808 aan die Kaap gebeur?",
         "options": {
           "a": "Hulle het hul eie plase gekry om verdere onrus te keer",
-          "b": "Hulle is amptenare in die kolonie se regering gemaak",
+          "b": "Hulle is as amptenare in die kolonie se regering aangestel",
           "c": "Hulle is gevang en verhoor; verskeie is tereggestel",
           "d": "Hulle het as vry mans na Mauritius teruggeseil"
         },
         "hint": "Dink daaraan hoe die owerhede gewoonlik op slawe-opstande gereageer het.",
-        "why": "Soldate het die optog gestuit. Die leiers is verhoor, en verskeie, onder wie Louis, is opgehang; ander is hard gestraf. Die owerhede wou ander slawe afskrik om in opstand te kom."
+        "why": "Soldate het die optog gestuit. Die leiers is verhoor, en verskeie, onder wie Louis, is opgehang; ander is hard gestraf. Die owerhede wou ander slawe só bang maak dat hulle nie ook in opstand kom nie."
       },
       "answer": "c",
       "mixUps": {
@@ -4325,10 +4325,10 @@
           "a": "slawe-eienaars en amptenare het in vrees vir opstande geleef",
           "b": "gewapende patrollies is uitgestuur om na weglopers te soek",
           "c": "slawerny aan die Kaap het in 1808 dadelik geëindig",
-          "d": "slawe is lone betaal sodat hulle sou ophou om weerstand te bied"
+          "d": "slawe het lone gekry sodat hulle sou ophou om weerstand te bied"
         },
         "hint": "Dink daaraan hoe eienaars en die owerhede gereageer het, en kyk na die datums.",
-        "why": "Weerstand het eienaars bang gemaak en tot patrollies, harde strawwe en strenger reëls gelei. Slawerny aan die Kaap het nie in 1808 geëindig nie, en slawe is nie lone betaal nie."
+        "why": "Weerstand het eienaars bang gemaak en tot patrollies, harde strawwe en strenger reëls gelei. Slawerny aan die Kaap het nie in 1808 geëindig nie, en slawe het nie lone gekry nie."
       },
       "answer": ["a", "b"]
     },
@@ -4753,7 +4753,7 @@
         "why": "By the 1770s trekboers had reached the area of the Fish River in the east. Here they met Xhosa farmers who also needed grazing, and conflict on the eastern frontier began."
       },
       "af": {
-        "prompt": "Teen die 1770's het trekboere wat oos getrek het, die gebied van watter rivier bereik, waar hulle Xhosa-boere ontmoet het?",
+        "prompt": "Watter rivier se gebied het trekboere wat oos getrek het, teen die 1770's bereik? Daar het hulle Xhosa-boere ontmoet.",
         "options": {
           "a": "die Liesbeekrivier",
           "b": "die Nigerrivier",
@@ -4794,7 +4794,7 @@
           "d": "hulle het meer beeste gekry"
         },
         "hint": "Onteiening beteken grond verloor.",
-        "why": "Om grond en water te verloor het hul leefwyse verbreek en baie in plaasarbeid ingedwing."
+        "why": "Die verlies van grond en water het hul leefwyse verwoes en baie van hulle tot plaasarbeid gedwing."
       },
       "answer": ["a", "b", "c"]
     },
@@ -4844,9 +4844,9 @@
         "why": "In the 1870s they wrote down thousands of pages of |Xam stories told by San people, preserving their language and beliefs."
       },
       "af": {
-        "prompt": "Hoekom is die werk van William Bleek en Lucy Lloyd belangrik?",
+        "prompt": "Hoekom is die werk van Wilhelm Bleek en Lucy Lloyd belangrik?",
         "options": {
-          "a": "Hulle het die |Xam San-taal en stories opgeteken voordat dit verlore gegaan het",
+          "a": "Hulle het die taal en stories van die |Xam-San opgeteken voordat dit verlore gegaan het",
           "b": "Hulle het goud ontdek",
           "c": "Hulle het die VOC gelei"
         },
@@ -4879,11 +4879,11 @@
         "options": {
           "a": "Robert Moffat",
           "b": "Jan van Riebeeck",
-          "c": "William Bleek",
+          "c": "Wilhelm Bleek",
           "d": "Georg Schmidt"
         },
         "hint": "Hy was 'n sendeling uit Duitsland wat onder die Khoikhoi gewerk het.",
-        "why": "Georg Schmidt, 'n Morawiese sendeling uit Duitsland, het die sending in 1738 begin. Robert Moffat het omtrent 80 jaar later na Kuruman gekom, en William Bleek het in die 1870's in Kaapstad gewerk."
+        "why": "Georg Schmidt, 'n Morawiese sendeling uit Duitsland, het die sending in 1738 begin. Robert Moffat het omtrent 80 jaar later na Kuruman gekom, en Wilhelm Bleek het in die 1870's in Kaapstad gewerk."
       },
       "answer": "d",
       "mixUps": {
@@ -4925,7 +4925,7 @@
       "af": {
         "prompt": "Hoe het Bleek en Lloyd die |Xam-stories in die 1870's versamel?",
         "options": {
-          "a": "Hulle het die storievertellers met videokameras verfilm en die films toe vir hulle teruggespeel",
+          "a": "Hulle het die storievertellers met videokameras afgeneem en die opnames toe vir hulle teruggespeel",
           "b": "Hulle het die stories uit ou gedrukte boeke oorgeskryf wat deur die |Xam geskryf is",
           "c": "|Xam-mense het by die Bleek-gesin se huis gebly en stories vertel, wat neergeskryf is"
         },
@@ -5032,7 +5032,7 @@
       "af": {
         "prompt": "Hoekom wou Brittanje beheer oor die Kaap hê?",
         "options": {
-          "a": "Dit was 'n belangrike stop op die seeroete na Indië",
+          "a": "Dit was 'n belangrike stilhouplek op die seeroete na Indië",
           "b": "Dit het in 1795 die wêreld se grootste goudmyne gehad",
           "c": "Om Timboektoe te vind"
         },
@@ -5083,7 +5083,7 @@
           "c": "Omdat die VOC Brittanje gevra het om die Kaap te koop en sy skuld af te betaal"
         },
         "hint": "Dink aan wie Brittanje se vyand was, en wat die Kaap bewaak het.",
-        "why": "Met Frankryk in beheer van Nederland was Brittanje bang dat die Franse die Hollandse Kaap sou gebruik. Om dit oor te neem het die seeroete na Indië beskerm. Slawerny is eers dekades later afgeskaf."
+        "why": "Met Frankryk in beheer van Nederland was Brittanje bang dat die Franse die Nederlandse Kaap sou gebruik. Die oorname het die seeroete na Indië beskerm. Slawerny is eers dekades later afgeskaf."
       },
       "answer": "b",
       "mixUps": {
@@ -5134,7 +5134,7 @@
         "why": "True: a peace treaty in 1802 returned the Cape to the Dutch (the Batavian Republic) in 1803. When war broke out again, Britain took the Cape back in 1806 and kept it."
       },
       "af": {
-        "prompt": "Tussen die twee Britse oornames is die Kaap vir 'n paar jaar (1803–1806) aan Nederlandse bewind teruggegee.",
+        "prompt": "Tussen die twee Britse oornames was die Kaap 'n paar jaar lank (1803–1806) weer onder Nederlandse bewind.",
         "hint": "Dink aan die vredesverdrag wat Brittanje en Frankryk in 1802 onderteken het.",
         "why": "Waar: 'n vredesverdrag in 1802 het die Kaap in 1803 aan die Nederlanders (die Bataafse Republiek) teruggegee. Toe oorlog weer uitgebreek het, het Brittanje die Kaap in 1806 teruggeneem en dit gehou."
       },
@@ -5333,11 +5333,11 @@
         "prompt": "In 1829 het die Britte Maqoma en sy mense uit die Katriviervallei verdryf. Hoekom was dit so belangrik?",
         "options": {
           "a": "Dit het Maqoma meer grond gegee om op te boer, dus het spanning op die grens afgeneem",
-          "b": "Hulle het goeie weiveld verloor, wat woede verdiep en tot nog oorlog gelei het",
+          "b": "Hulle het goeie weiveld verloor, wat woede verdiep en tot verdere oorlog gelei het",
           "c": "Dit het alle konflik op die oosgrens vir die volgende vyftig jaar beëindig"
         },
         "hint": "Dink aan wat veeboere die nodigste het.",
-        "why": "Die Katriviervallei was goeie grond met water. Om dit te verloor was een van Maqoma se vernaamste griewe en het tot die oorlog van 1834–1835 bygedra. Die kolonie het toe Khoikhoi-boere daar gevestig."
+        "why": "Die Katriviervallei was goeie grond met water. Die verlies daarvan was een van Maqoma se vernaamste griewe en het tot die oorlog van 1834–1835 bygedra. Die kolonie het toe Khoikhoi-boere daar gevestig."
       },
       "answer": "b",
       "mixUps": {
@@ -5360,7 +5360,7 @@
         "why": "Maqoma knew the land well. From strongholds such as the Waterkloof, his fighters used ambushes and quick raids (guerrilla warfare), which made them very hard for the British soldiers to defeat."
       },
       "af": {
-        "prompt": "In die oorlog van 1850–1853, hoe het Maqoma se vegters dikwels die Britse leër in die berge en woude beveg?",
+        "prompt": "Hoe het Maqoma se vegters in die oorlog van 1850–1853 dikwels in die berge en woude teen die Britse leër geveg?",
         "options": {
           "a": "in groot veldslae op oop vlaktes, met rye kanonne",
           "b": "met verrassingsaanvalle uit skuilings, waarna hulle in die bos verdwyn het",
@@ -5586,9 +5586,9 @@
         "why": "False: small plots, crop disease, drought and floods ruined many harvests, and many settlers had never farmed before. Many moved to towns such as Grahamstown and Port Elizabeth to work as traders and craftspeople."
       },
       "af": {
-        "prompt": "Boerdery het vir die meeste 1820-setlaars goed gegaan, en byna almal het op hul plase gebly.",
+        "prompt": "Die meeste 1820-setlaars se boerdery het goed gegaan, en byna almal het op hul plase gebly.",
         "hint": "Dink aan die grond, die weer en die setlaars se boerdery-ondervinding.",
-        "why": "Onwaar: klein stukke grond, plantsiektes, droogte en oorstromings het baie oeste vernietig, en baie setlaars het nog nooit geboer nie. Baie het na dorpe soos Grahamstad en Port Elizabeth getrek om as handelaars en ambagsmense te werk."
+        "why": "Onwaar: klein stukke grond, plantsiektes, droogte en oorstromings het baie oeste vernietig, en baie setlaars het nooit tevore geboer nie. Baie het na dorpe soos Grahamstad en Port Elizabeth getrek om as handelaars en ambagsmense te werk."
       },
       "answer": "false"
     },
@@ -5671,7 +5671,7 @@
       "af": {
         "prompt": "Wie was die Kora en Griekwa?",
         "options": {
-          "a": "groepe van gemengde afkoms en wegloperslawe wat op die noordgrens gewoon het",
+          "a": "groepe van gemengde afkoms en weggeloopte slawe wat op die noordgrens gewoon het",
           "b": "Britse soldate",
           "c": "VOC-amptenare",
           "d": "Xhosa-hoofmanne op die oosgrens"
@@ -5779,7 +5779,7 @@
         "why": "Living between the colony and the Tswana, with horses, wagons and a knowledge of Dutch, the Kora and Griqua could act as middlemen, carrying Cape goods north and African goods south."
       },
       "af": {
-        "prompt": "Hoekom was die Kora en Griekwa goed geplaas om handelaars op die noordgrens te wees?",
+        "prompt": "Hoekom was die Kora en Griekwa in 'n goeie posisie om handelaars op die noordgrens te wees?",
         "options": {
           "a": "Hulle het die Kaapkolonie regeer en al sy handelswette gemaak",
           "b": "Hulle het tussen die kolonie en die Tswana gewoon en Nederlands geken",
@@ -5913,7 +5913,7 @@
       "af": {
         "prompt": "Rondom 1820 was sommige Tswana-dorpe, soos Kaditshwene, so groot soos Kaapstad.",
         "hint": "Onthou Kaditshwene van Graad 5.",
-        "why": "Waar: reisigers het Tswana-klipommuurde dorpe met baie duisende mense beskryf."
+        "why": "Waar: reisigers het Tswana-dorpe met klipmure en baie duisende inwoners beskryf."
       },
       "answer": "true",
       "mixUps": {
@@ -6032,7 +6032,7 @@
           "b": "Dit kon in klavierklawers gekerf en duur verkoop word",
           "c": "Dit is by die voer van pakosse gemeng om hulle sterker te maak"
         },
-        "hint": "Dink aan hoe ivoor is, en waarvoor mense oorsee dit wou hê.",
+        "hint": "Dink aan hoe ivoor lyk en voel, en waarvoor mense oorsee dit wou hê.",
         "why": "Ivoor is hard, glad en maklik om te kerf, dus was daar groot aanvraag daarna in Europa vir dinge soos klavierklawers en kamme. Olifantjag vir ivoor het in die 1800's vinnig toegeneem."
       },
       "answer": "b",
@@ -6092,7 +6092,7 @@
           "a": "nog tabak en krale",
           "b": "pakosse van die Kaap",
           "c": "ivoor en pelse",
-          "d": "sout van die Sahara"
+          "d": "sout uit die Sahara"
         },
         "hint": "Watter goedere het die Tswana gehad wat mense aan die Kaap wou hê?",
         "why": "Die Tswana het ivoor, huide, velle, pelse, yster en koper verhandel. 'n Handelaar wat Kaapse goedere noord bring, sou dit suid terugneem om te verkoop."
@@ -6197,7 +6197,7 @@
         "why": "Moffat was born in Scotland in 1795 and was sent to southern Africa by the London Missionary Society, arriving at the Cape in 1817."
       },
       "af": {
-        "prompt": "Van watter land het Robert Moffat, wat op Kuruman gewerk het, gekom?",
+        "prompt": "Uit watter land het Robert Moffat, wat op Kuruman gewerk het, gekom?",
         "options": {
           "a": "Nederland",
           "b": "Frankryk",
@@ -6253,7 +6253,7 @@
           "a": "Die volledige Bybel in Setswana word op Kuruman gedruk",
           "b": "Hy verlaat Kuruman en keer terug na Brittanje"
         },
-        "hint": "Om 'n hele boek te vertaal, neem baie jare waarin jy 'n taal leer.",
+        "hint": "Dit neem baie jare om 'n taal te leer en dan 'n hele boek te vertaal.",
         "why": "Moffat het in 1817 aan die Kaap aangekom, in die 1820's op Kuruman begin werk, die Setswana-Bybel in 1857 klaar gedruk, en in 1870 na Brittanje vertrek."
       },
       "answer": ["d", "c", "a", "b"]

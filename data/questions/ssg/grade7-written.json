@@ -41,7 +41,7 @@
         "prompt": "Watter breedtelyn is by 0°?",
         "model": "ewenaar",
         "points": ["Skryf “ewenaar”"],
-        "accept": ["ewenaar"]
+        "accept": ["ewenaar", "die ewenaar", "ekwator", "die ekwator"]
       },
       "spellingCounts": false
     },
@@ -217,7 +217,7 @@
         "points": ["Crust (outside)", "Mantle", "Core (centre)"]
       },
       "af": {
-        "prompt": "Noem die drie lae van die Aarde, van buite na die middel.",
+        "prompt": "Noem die drie lae van die aarde, van buite na die middel.",
         "model": "Die kors, die mantel en die kern.",
         "points": ["Kors (buite)", "Mantel", "Kern (middel)"]
       }
@@ -236,10 +236,10 @@
         ]
       },
       "af": {
-        "prompt": "Wat is tektoniese plate, en waarom beweeg hulle?",
-        "model": "Hulle is groot stukke van die Aarde se kors. Hulle beweeg stadig as gevolg van strome in die warm, sagte mantel onder hulle.",
+        "prompt": "Wat is tektoniese plate, en hoekom beweeg hulle?",
+        "model": "Hulle is groot stukke van die aarde se kors. Hulle beweeg stadig as gevolg van strome in die warm, sagte mantel onder hulle.",
         "points": [
-          "Groot stukke / dele van die Aarde se kors",
+          "Groot stukke / dele van die aarde se kors",
           "Hulle beweeg as gevolg van (konveksie)strome in die mantel"
         ]
       }
@@ -365,9 +365,9 @@
       },
       "af": {
         "prompt": "Gee twee maniere waarop mense in 'n aardbewinggebied vir 'n aardbewing kan voorberei.",
-        "model": "Bou geboue wat kan buig sonder om om te val, en oefen aardbewingdrills (“val, skuil en hou vas”). Hou 'n noodpakkie met water, kos en 'n flits.",
+        "model": "Bou geboue wat kan buig sonder om om te val, en hou aardbewingoefeninge (“gaan af, skuil en hou vas”). Hou 'n noodpakkie met water, kos en 'n flits.",
         "points": [
-          "Een manier (aardbewingbestande geboue, drills, noodpakkie, waarskuwingstelsels)",
+          "Een manier (aardbewingbestande geboue, oefeninge, noodpakkie, waarskuwingstelsels)",
           "'n Tweede, ander manier"
         ]
       }
@@ -496,10 +496,10 @@
         ]
       },
       "af": {
-        "prompt": "Wat is lewensverwagting? Gee een rede waarom dit in sommige lande hoër is as in ander.",
+        "prompt": "Wat is lewensverwagting? Gee een rede hoekom dit in sommige lande hoër is as in ander.",
         "model": "Lewensverwagting is die gemiddelde aantal jare wat 'n persoon kan verwag om te lewe. Dit is hoër waar mense goeie gesondheidsorg, skoon water en genoeg kos het.",
         "points": [
-          "Die gemiddelde aantal jare wat mense verwag word om te lewe",
+          "Die gemiddelde aantal jare wat mense na verwagting sal leef",
           "'n Rede (beter gesondheidsorg, skoon water / sanitasie, genoeg kos, rykdom)"
         ]
       }
@@ -519,9 +519,9 @@
       },
       "af": {
         "prompt": "Beskryf die patroon van wêreldbevolkingsgroei van 1 n.C. tot vandag.",
-        "model": "Vir 'n baie lang tyd het die bevolking stadig gegroei. Vanaf ongeveer 1800 het dit baie vinnig begin groei, sodat die lyn op die grafiek steil opskiet.",
+        "model": "Die bevolking het baie lank stadig gegroei. Vanaf ongeveer 1800 het dit baie vinnig begin groei, sodat die lyn op die grafiek steil opskiet.",
         "points": [
-          "Stadige groei vir 'n lang tyd (tot ongeveer 1800 / die Industriële Rewolusie)",
+          "Lank stadige groei (tot ongeveer 1800 / die Industriële Rewolusie)",
           "Baie vinnige groei in die laaste 200 jaar (steil kurwe)"
         ]
       }
@@ -607,9 +607,9 @@
       },
       "af": {
         "prompt": "Gee twee wetenskaplike ontwikkelings wat mense gehelp het om langer te lewe.",
-        "model": "Entstof en medisyne soos antibiotika, en beter sanitasie (skoon water en rioolstelsels). Verkoeling het ook kos veilig gehou.",
+        "model": "Entstowwe en medisyne soos antibiotika, en beter sanitasie (skoon water en rioolstelsels). Verkoeling het ook kos veilig gehou.",
         "points": [
-          "Een ontwikkeling (entstof, antibiotika / medisyne, kennis van kieme)",
+          "Een ontwikkeling (entstowwe, antibiotika / medisyne, kennis van kieme)",
           "'n Tweede, ander ontwikkeling (sanitasie, skoon water, ingemaakte kos, verkoeling)"
         ]
       }
@@ -628,7 +628,7 @@
         ]
       },
       "af": {
-        "prompt": "Hoe verlaag beter gesondheidsorg die kindersterftesyfer?",
+        "prompt": "Hoe verlaag beter gesondheidsorg die babasterftesyfer?",
         "model": "Moeders en babas kry ondersoeke, inentings en hulp by geboorte, dus sterf minder babas voor hul eerste verjaardag.",
         "points": [
           "Klinieke / ondersoeke / inentings / opgeleide hulp by geboorte",
@@ -672,7 +672,7 @@
         ]
       },
       "af": {
-        "prompt": "Wat is bewaring, en waarom is dit belangrik?",
+        "prompt": "Wat is bewaring, en hoekom is dit belangrik?",
         "model": "Bewaring beteken om natuurlike hulpbronne, plante en diere te beskerm en verstandig te gebruik. Dit is belangrik sodat hulle nog daar sal wees vir toekomstige geslagte.",
         "points": [
           "Beskerm / versorg / verstandige gebruik van natuurlike hulpbronne",
@@ -717,7 +717,7 @@
       },
       "af": {
         "prompt": "Wat is ekotoerisme, en hoe kan dit 'n plaaslike gemeenskap help?",
-        "model": "Ekotoerisme is reise na natuurgebiede wat vir die omgewing omgee. Dit bring werk en geld vir plaaslike mense, byvoorbeeld as gidse of deur handwerk te verkoop.",
+        "model": "Ekotoerisme is toerisme na natuurgebiede wat die omgewing beskerm en respekteer. Dit bring werk en geld vir plaaslike mense, byvoorbeeld as gidse of deur handwerk te verkoop.",
         "points": [
           "Toerisme na natuurgebiede wat die omgewing beskerm / respekteer",
           "Dit skep werk / inkomste vir plaaslike mense"
@@ -738,7 +738,7 @@
         ]
       },
       "af": {
-        "prompt": "'n Sirkeldiagram wys wie Suid-Afrika se water gebruik. Watter gebruiker neem die grootste deel, en waarom het dit soveel nodig?",
+        "prompt": "'n Sirkeldiagram wys wie Suid-Afrika se water gebruik. Watter gebruiker neem die grootste deel, en hoekom het dit soveel nodig?",
         "model": "Landbou (besproeiing van gewasse) gebruik die grootste deel, omdat gewasse baie water nodig het om te groei, veral in 'n droë land.",
         "points": [
           "Landbou / boerdery / besproeiing",
@@ -805,7 +805,7 @@
         "prompt": "Wat noem ons die gebied waarvandaan reënwater in 'n rivier afloop?",
         "model": "opvanggebied",
         "points": ["Skryf “opvanggebied”"],
-        "accept": ["opvanggebied", "opvangsgebied"]
+        "accept": ["opvanggebied", "opvangsgebied", "opvanggebiede"]
       },
       "spellingCounts": false
     }

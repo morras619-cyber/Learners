@@ -279,7 +279,7 @@
         "why": "A photo is only useful when you know what it shows. Knowing when and where it was taken tells you which time and place you are learning about."
       },
       "af": {
-        "prompt": "Voordat jy 'n ou foto in 'n projek gebruik, hoekom moet jy uitvind wanneer en waar dit geneem is?",
+        "prompt": "Hoekom moet jy uitvind wanneer en waar 'n ou foto geneem is voordat jy dit in 'n projek gebruik?",
         "options": {
           "a": "Sodat jy weet van watter tyd en plek dit jou vertel",
           "b": "Sodat jy kan uitvind wat die mense daarop gedink het",
@@ -541,7 +541,7 @@
         "options": {
           "a": "Bedank die persoon",
           "b": "Skryf jou vrae neer",
-          "c": "Vra die persoon of jy 'n onderhoud met hulle mag voer",
+          "c": "Vra die persoon of jy 'n onderhoud met hom of haar mag voer",
           "d": "Vra jou vrae en luister"
         },
         "hint": "Dink aan wat jy gereed moet hê voordat jy die persoon ontmoet.",
@@ -569,7 +569,7 @@
         "options": {
           "a": "'n ouer persoon wat lank daar gewoon het",
           "b": "'n baba",
-          "c": "'n besoeker van 'n ander land",
+          "c": "'n besoeker uit 'n ander land",
           "d": "'n vriend in jou klas"
         },
         "hint": "Wie onthou daardie tyd?",
@@ -995,10 +995,10 @@
           "a": "luister na mense",
           "b": "werk saam met 'n span",
           "c": "het moed",
-          "d": "dink net aan hulself"
+          "d": "dink net aan homself of haarself"
         },
         "hint": "'n Goeie leier werk vir ander.",
-        "why": "Goeie leiers luister, werk saam met 'n span en is dapper. 'n Leier wat net aan hulself dink, is nie 'n goeie leier nie."
+        "why": "Goeie leiers luister, werk saam met 'n span en is dapper. 'n Leier wat net aan homself of haarself dink, is nie 'n goeie leier nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1071,7 +1071,7 @@
         "prompt": "Pas elke optrede by die eienskap van 'n goeie leier wat dit wys.",
         "options": {
           "a": "Praat teen 'n onregverdige reël al voel sy bang",
-          "b": "Vra elke lid vir hulle idees voordat daar besluit word",
+          "b": "Vra al die lede vir hulle idees voordat daar besluit word",
           "c": "Gee sy etenspouse op om ná 'n storm te help skoonmaak"
         },
         "targets": {
@@ -1164,7 +1164,7 @@
           "d": "sit 'n slot op die kraan sodat net haar gesin dit kan gebruik"
         },
         "hint": "Wie moet die kraan help?",
-        "why": "'n Goeie leier luister, werk saam met 'n span en is toegewyd. Om die kraan vir haar eie gesin te sluit, stel haarself eerste, nie die mense nie."
+        "why": "'n Goeie leier luister, werk saam met 'n span en is toegewyd. As sy die kraan net vir haar eie gesin hou, stel sy haarself eerste, nie die mense nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1371,7 +1371,7 @@
           "d": "help net mense wat hulle kan terugbetaal"
         },
         "hint": "Goeie leiers werk vir die beswil van ander.",
-        "why": "Om mense regverdig te behandel, ander te help en vreedsaam uit te praat, volg hulle voorbeeld. Om net te help vir betaling, stel jouself eerste."
+        "why": "As jy mense regverdig behandel, ander help en vreedsaam uitpraat, volg jy hulle voorbeeld. As jy net vir betaling help, stel jy jouself eerste."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1424,7 +1424,7 @@
         "why": "Before engines, animals such as oxen, horses and donkeys pulled carts, wagons and coaches."
       },
       "af": {
-        "prompt": "Lank gelede, wat het die meeste waens en karre getrek?",
+        "prompt": "Wat het lank gelede die meeste waens en karre getrek?",
         "options": {
           "a": "diere soos osse, perde en donkies",
           "b": "enjins",
@@ -1492,7 +1492,7 @@
       "af": {
         "prompt": "Donkiekarre word vandag nog in sommige dele van Suid-Afrika gebruik.",
         "hint": "Het jy al een gesien?",
-        "why": "Waar: in sommige landelike gebiede gebruik mense nog donkiekarre om vragte te dra."
+        "why": "Waar: in sommige landelike gebiede gebruik mense nog donkiekarre om vragte te vervoer."
       },
       "answer": "true"
     },
@@ -1566,7 +1566,7 @@
           "b": "'n Donkiekar het 'n enjin en 'n ossewa nie",
           "c": "'n Ossewa beweeg op water en 'n donkiekar op land"
         },
-        "hint": "Sien 'n donkiekar en 'n ossewa langs mekaar in jou gedagtes.",
+        "hint": "Stel jou 'n donkiekar en 'n ossewa langs mekaar voor.",
         "why": "Die meeste donkiekarre het twee wiele en die meeste ossewaens het vier. Albei is op land deur diere getrek."
       },
       "answer": "a",
@@ -1598,7 +1598,7 @@
           "c": "stopplekke langs die pad om te rus of die perde om te ruil",
           "d": "petrol"
         },
-        "hint": "Dink aan wat die koets vir baie ure aan die gang gehou het.",
+        "hint": "Dink aan wat die koets baie ure lank aan die gang gehou het.",
         "why": "'n Koets het perde, 'n drywer en stopplekke vir vars perde nodig gehad. Dit het geen enjin gehad nie, dus het dit nie petrol nodig gehad nie."
       },
       "answer": ["a", "b", "c"]
@@ -1753,7 +1753,7 @@
           "c": "Alexander Graham Bell",
           "d": "Samuel Morse"
         },
-        "hint": "Hy was 'n ingenieur van Duitsland.",
+        "hint": "Hy was 'n ingenieur uit Duitsland.",
         "why": "Karl Benz het in 1886 een van die eerste petrolmotors gebou. Die Wright-broers het vliegtuie gevlieg, Bell is bekend vir die telefoon en Morse vir die telegraafkode."
       },
       "answer": "a",
@@ -1803,7 +1803,7 @@
         "why": "False: the first cars were made by hand and cost a lot, so only a few rich people had them. Later, factories made cars more cheaply."
       },
       "af": {
-        "prompt": "Toe motors die eerste keer gemaak is, kon die meeste gesinne een bekostig.",
+        "prompt": "Toe die eerste motors gemaak is, kon die meeste gesinne een bekostig.",
         "hint": "Dink aan hoe die heel eerste motors gemaak is.",
         "why": "Onwaar: die eerste motors is met die hand gemaak en was baie duur, dus het net 'n paar ryk mense dit gehad. Later het fabrieke motors goedkoper gemaak."
       },
@@ -1916,7 +1916,7 @@
       "af": {
         "prompt": "Kies AL die maniere om minder uitlaatbesoedeling te maak.",
         "options": {
-          "a": "stap of ry fiets vir kort afstande",
+          "a": "stap of ry fiets oor kort afstande",
           "b": "ry saam",
           "c": "gebruik busse en treine",
           "d": "ry oral alleen"
@@ -2223,7 +2223,7 @@
         "why": "A dugout canoe is carved out of one tree trunk, a reed boat is made of bundles of reeds, and a raft is logs tied side by side."
       },
       "af": {
-        "prompt": "Pas elke vroeë boot by hoe dit gemaak is.",
+        "prompt": "Pas elke vroeë boot by die manier waarop dit gemaak is.",
         "options": {
           "a": "'n uitgeholde kano",
           "b": "'n rietboot",
@@ -2490,7 +2490,7 @@
       },
       "af": {
         "prompt": "Sommige vroeë stoomskepe is deur groot skeprade wat draai, vorentoe gedryf.",
-        "hint": "Sien 'n wiel met plat planke wat in die water insteek.",
+        "hint": "Stel jou 'n wiel voor met plat planke wat in die water insteek.",
         "why": "Waar: baie vroeë stoomskepe het skeprade gehad. Die stoomenjin het die wiele gedraai, en hulle planke het teen die water gestoot. Latere skepe het skroewe gebruik."
       },
       "answer": "true"
@@ -2551,7 +2551,7 @@
           "c": "Alexander Graham Bell",
           "d": "die Montgolfier-broers"
         },
-        "hint": "Twee broers van Amerika.",
+        "hint": "Twee broers uit Amerika.",
         "why": "Orville en Wilbur Wright het die eerste aangedrewe vliegtuigvlug in 1903 gemaak."
       },
       "answer": "a",
@@ -3022,7 +3022,7 @@
         "why": "Before cars and planes, people on foot, on horses or in coaches carried the post."
       },
       "af": {
-        "prompt": "Lank gelede, hoe is briewe tussen dorpe vervoer?",
+        "prompt": "Hoe is briewe lank gelede tussen dorpe vervoer?",
         "options": {
           "a": "deur hardlopers, perderuiters en koetse",
           "b": "per e-pos",
@@ -3363,7 +3363,7 @@
         "why": "Early television had only one or a few channels and was not on all day. In South Africa in 1976 there was one channel, in the evenings."
       },
       "af": {
-        "prompt": "Toe televisie die eerste keer begin het, hoe was dit anders as vandag?",
+        "prompt": "Hoe het televisie van vandag se televisie verskil toe dit pas begin het?",
         "options": {
           "a": "Daar was baie min kanale, en programme was net 'n paar uur per dag aan",
           "b": "Daar was honderde kanale",
@@ -3426,13 +3426,13 @@
       "af": {
         "prompt": "Hoe het 'n vroeë tikmasjien gewerk?",
         "options": {
-          "a": "Jy het sleutels gedruk en metaalletters het 'n inklint op papier getref",
+          "a": "Jy het toetse gedruk, en metaalletters het deur 'n inklint op die papier geslaan",
           "b": "Dit het van die internet gedruk",
           "c": "Dit het 'n skerm gebruik",
           "d": "Dit het 'n battery nodig gehad"
         },
         "hint": "Daar was geen elektrisiteit in nie.",
-        "why": "As jy 'n sleutel druk, het 'n metaalletter 'n inklint getref, wat die letter op papier gedruk het."
+        "why": "As jy 'n toets gedruk het, het 'n metaalletter teen 'n inklint geslaan en so die letter op die papier gedruk."
       },
       "answer": "a",
       "mixUps": {
@@ -3540,7 +3540,7 @@
         "prompt": "Wat het gewoonlik gebeur as iemand 'n fout op 'n vroeë tikmasjien gemaak het?",
         "options": {
           "a": "Dit was moeilik om reg te maak, en die bladsy moes dikwels oorgetik word",
-          "b": "Die persoon het 'n uitveesleutel gedruk",
+          "b": "Die persoon het 'n uitveetoets gedruk",
           "c": "Die tikmasjien het die spelling self reggemaak"
         },
         "hint": "Die letter was reeds in ink op die papier gedruk.",
@@ -3592,7 +3592,7 @@
           "d": "tik op 'n vroeë tikmasjien sonder elektrisiteit"
         },
         "hint": "Dink aan watter een elektrisiteit nodig het en watter nie.",
-        "why": "Mense het lank voor masjiene met die hand met dooppenne geskryf. Toe het tikmasjiene sonder elektrisiteit gekom, later elektriese tikmasjiene, en laaste rekenaars met drukkers."
+        "why": "Mense het lank voor masjiene met die hand met dooppenne geskryf. Toe het tikmasjiene sonder elektrisiteit gekom, later elektriese tikmasjiene, en laastens rekenaars met drukkers."
       },
       "answer": ["b", "d", "c", "a"]
     },
@@ -3618,7 +3618,7 @@
           "c": "Om die bladsy na 'n ander dorp te stuur"
         },
         "hint": "Dink aan wat daarna op die tweede vel was.",
-        "why": "Elke sleutel het sy letter op die boonste vel gedruk en die koolpapier teen die vel daaronder gedruk, dus het een keer tik twee afskrifte gemaak."
+        "why": "Elke toets het sy letter op die boonste vel gedruk en die koolpapier teen die vel daaronder gedruk, dus het een keer tik twee afskrifte gemaak."
       },
       "answer": "a",
       "mixUps": {
@@ -3958,7 +3958,7 @@
           "b": "1964",
           "c": "1904"
         },
-        "hint": "Selfone het gekom ná televisie in 1976 in Suid-Afrika begin het.",
+        "hint": "Selfone het gekom nadat televisie in 1976 in Suid-Afrika begin het.",
         "why": "Die groot selfoonnetwerke in Suid-Afrika het in 1994 begin. 1964 en 1904 was nog voordat Suid-Afrika televisie gehad het."
       },
       "answer": "a",

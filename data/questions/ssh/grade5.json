@@ -46,7 +46,7 @@
     },
     "HERITAGE_MEANING_MIXED": {
       "en": "Misses what heritage is: what we value and pass on from the past (stories, names, places, objects), not only money or museum pieces.",
-      "af": "Mis wat erfenis is: wat ons uit die verlede waardeer en oordra (stories, name, plekke, voorwerpe), nie net geld of museumstukke nie."
+      "af": "Verstaan nie wat erfenis is nie: wat ons uit die verlede waardeer en oordra (stories, name, plekke, voorwerpe), nie net geld of museumstukke nie."
     },
     "EGYPT_KNOWLEDGE_MIXED": {
       "en": "Mixes up what the ancient Egyptians knew and did in writing, mathematics, star-watching and medicine.",
@@ -54,7 +54,7 @@
     },
     "NILE_FACT_MIXED": {
       "en": "Mixes up facts about the Nile and the land around it (the yearly flood, the rich soil, the desert).",
-      "af": "Verwar feite oor die Nyl en die land rondom dit (die jaarlikse oorstroming, die ryk grond, die woestyn)."
+      "af": "Verwar feite oor die Nyl en die land rondom dit (die jaarlikse oorstroming, die vrugbare grond, die woestyn)."
     },
     "EGYPT_BUILDING_MIXED": {
       "en": "Mixes up the Sphinx, the pyramids and the temples: how they were made and what each was for.",
@@ -62,7 +62,7 @@
     },
     "ROCK_ART_MEANING": {
       "en": "Thinks rock art is only decoration with no meaning, and misses that many paintings are linked to San beliefs.",
-      "af": "Dink rotskuns is net versiering sonder betekenis, en mis dat baie tekeninge met San-gelowe verbind is."
+      "af": "Dink rotskuns is net versiering sonder betekenis, en besef nie dat baie tekeninge met San-gelowe verbind is nie."
     },
     "SHARING_MIXED": {
       "en": "Thinks San hunter-gatherers kept things for themselves or had rich bosses, instead of sharing equally in the group.",
@@ -82,7 +82,7 @@
     },
     "LIVESTOCK_USE_MIXED": {
       "en": "Misses why herders and farmers kept animals (milk, wealth, ceremonies, hides): thinks animals were killed often for meat or kept as pets.",
-      "af": "Mis hoekom herders en landbouers diere aangehou het (melk, rykdom, seremonies, velle): dink diere is dikwels vir vleis geslag of as troeteldiere aangehou."
+      "af": "Weet nie hoekom herders en landbouers diere aangehou het nie (melk, rykdom, seremonies, velle): dink diere is dikwels vir vleis geslag of as troeteldiere aangehou."
     },
     "CROP_LIVESTOCK_MIXED": {
       "en": "Mixes up crops (plants farmers grow) and livestock (animals farmers keep).",
@@ -98,11 +98,11 @@
     },
     "FARM_NEEDS_MIXED": {
       "en": "Misses what farmers needed from the land: good soil, enough rain or river water, grazing and wood.",
-      "af": "Mis wat landbouers van die grond nodig gehad het: goeie grond, genoeg reën of rivierwater, weiding en hout."
+      "af": "Weet nie wat landbouers van die grond nodig gehad het nie: goeie grond, genoeg reën of rivierwater, weiding en hout."
     },
     "STRANGERS_MIXED": {
       "en": "Misses that Iron Age leaders gained followers and power by welcoming strangers and including them.",
-      "af": "Mis dat Ystertydperk-leiers volgelinge en mag gewen het deur vreemdelinge te verwelkom en in te sluit."
+      "af": "Besef nie dat Ystertydperkleiers volgelinge en mag gewen het deur vreemdelinge te verwelkom en in te sluit nie."
     },
     "DISAPPEARED_MYTH": {
       "en": "Thinks hunter-gatherers quickly disappeared when farmers arrived, instead of sharing the land with them for a long time.",
@@ -122,7 +122,7 @@
     },
     "SOCIAL_LEVELS_MIXED": {
       "en": "Misses that ancient Egyptian society had levels: a few powerful people at the top and many farmers and workers below.",
-      "af": "Mis dat die antieke Egiptiese samelewing vlakke gehad het: 'n paar magtige mense bo en baie boere en werkers onder."
+      "af": "Besef nie dat die antieke Egiptiese samelewing vlakke gehad het nie: 'n paar magtige mense bo en baie boere en werkers onder."
     },
     "IKS_MIXED": {
       "en": "Thinks indigenous knowledge is not real knowledge, or that it comes only from modern factories or other countries.",
@@ -422,7 +422,7 @@
         "why": "We read books, observe living societies, and study objects."
       },
       "af": {
-        "prompt": "Pas elke bron by hoe ons dit gebruik.",
+        "prompt": "Pas elke bron by die manier waarop ons dit gebruik.",
         "options": {
           "a": "'n boek",
           "b": "'n lewende samelewing",
@@ -714,7 +714,7 @@
         "why": "Ostrich eggshells were used as water bottles, skins became clothing and bags, and branches and grass made simple shelters."
       },
       "af": {
-        "prompt": "Pas elke ding uit die omgewing by hoe die San dit gebruik het.",
+        "prompt": "Pas elke ding uit die omgewing by die manier waarop die San dit gebruik het.",
         "options": {
           "a": "volstruiseierdoppe",
           "b": "dierevelle",
@@ -809,7 +809,7 @@
       "af": {
         "prompt": "Hoe het die pyl en boog die San gehelp?",
         "options": {
-          "a": "Hulle kon diere van verder af, meer veilig, jag",
+          "a": "Hulle kon diere van verder af en veiliger jag",
           "b": "Dit het hulle gehelp om gewasse te verbou",
           "c": "Dit is gebruik om beeste op te pas"
         },
@@ -904,9 +904,9 @@
         "why": "False: hunter-gatherers in southern Africa used bows and arrows for many thousands of years before farmers arrived."
       },
       "af": {
-        "prompt": "Die San het die pyl en boog eers gekry by landbouers wat sowat 2 000 jaar gelede aangekom het.",
+        "prompt": "Die San het die pyl en boog vir die eerste keer gekry by landbouers wat sowat 2 000 jaar gelede aangekom het.",
         "hint": "Dink hoe lank jagter-versamelaars al in Suider-Afrika gewoon het voordat landbouers gekom het.",
-        "why": "Onwaar: jagter-versamelaars in Suider-Afrika het pyle en boë vir baie duisende jare gebruik voordat landbouers aangekom het."
+        "why": "Onwaar: jagter-versamelaars in Suider-Afrika het al baie duisende jare lank pyle en boë gebruik voordat landbouers aangekom het."
       },
       "answer": "false",
       "mixUps": {
@@ -935,7 +935,7 @@
           "c": "Hulle het hierdie maniere van jag by die beesherders geleer wat naby gewoon het"
         },
         "hint": "Dink hoe moeilik dit is om 'n eland met 'n klein pyl neer te vel.",
-        "why": "Om 'n ligte boog, gif en spoorsny te kombineer was 'n slim uitvinding wat jag baie meer doeltreffend gemaak het."
+        "why": "Die kombinasie van 'n ligte boog, gif en spoorsny was 'n slim uitvinding wat jag baie meer doeltreffend gemaak het."
       },
       "answer": "a",
       "mixUps": {
@@ -1082,7 +1082,7 @@
           "c": "'n Koning het hulle beveel"
         },
         "hint": "Nie elke jag was suksesvol nie.",
-        "why": "Deel het beteken dat niemand honger gaan nie, al was hul eie jag onsuksesvol."
+        "why": "Deel het beteken dat niemand honger gely het nie, al was hul eie jag onsuksesvol."
       },
       "answer": "a",
       "mixUps": {
@@ -1161,7 +1161,7 @@
           "c": "Niks nie; deel het mense kwaad gemaak omdat sommige minder gekry het"
         },
         "hint": "Dink wat in 'n groep kan gebeur as sommige mense baie meer as ander het.",
-        "why": "Om volgens duidelike reëls te deel het beteken dat niemand uitgelaat gevoel het nie, wat vrede in die groep gehou het."
+        "why": "Omdat daar volgens duidelike reëls gedeel is, het niemand uitgelaat gevoel nie, en so is die vrede in die groep bewaar."
       },
       "answer": "a",
       "mixUps": {
@@ -1410,7 +1410,7 @@
       "af": {
         "prompt": "Kies AL die dinge wat San-kunstenaars kon gebruik om verf op die rots te sit.",
         "options": {
-          "a": "kwaste van vere of diere-hare",
+          "a": "kwaste van vere of dierehare",
           "b": "hul vingers",
           "c": "dun stokkies of riete",
           "d": "metaalkwaste uit 'n winkel"
@@ -1670,7 +1670,7 @@
         "why": "Land belonged to the community. The chief gave families land to live on and farm."
       },
       "af": {
-        "prompt": "Aan wie het die grond, vir die eerste landbouers, behoort?",
+        "prompt": "Aan wie het die grond volgens die eerste landbouers behoort?",
         "options": {
           "a": "die hele gemeenskap, en die opperhoof het mense grond gegee om te gebruik",
           "b": "een ryk persoon wat dit kon verkoop",
@@ -1720,7 +1720,7 @@
           "c": "Hulle het net wilde diere gejag"
         },
         "hint": "Dink aan boerdery.",
-        "why": "Boere het vrugbare grond, water en gras nodig gehad, dus het hulle hulle gevestig op plekke wat dit gehad het."
+        "why": "Boere het vrugbare grond, water en gras nodig gehad, dus het hulle hulle gevestig op plekke waar dit beskikbaar was."
       },
       "answer": "a",
       "mixUps": {
@@ -1954,7 +1954,7 @@
         "why": "Leaders who accepted strangers and included them gained more followers, which made the chiefdom stronger."
       },
       "af": {
-        "prompt": "'n Khoisan-gesin kom by 'n Ystertydperk-opperhoofskap aan en vra om te bly. Wat sou 'n wyse opperhoof heel waarskynlik doen?",
+        "prompt": "'n Khoisan-gesin kom by 'n Ystertydperkopperhoofskap aan en vra om te bly. Wat sou 'n wyse opperhoof heel waarskynlik doen?",
         "options": {
           "a": "Hulle verwelkom en deel van die gemeenskap maak",
           "b": "Hulle wegstuur, omdat leiers niks by nuwelinge gewin het nie",
@@ -2015,7 +2015,7 @@
       "answer": ["a", "b"]
     },
     {
-      "id": "SSH-G5-T2-01-03-Q7",
+      "id": "SSH-G5-T2-01-03-Q7v2",
       "objective": "SSH-G5-T2-01-03",
       "format": "match",
       "en": {
@@ -2038,15 +2038,15 @@
         "options": {
           "a": "vreemdeling",
           "b": "integreer",
-          "c": "heelhartig"
+          "c": "vrygewig"
         },
         "targets": {
-          "1": "met jou hele hart, sonder om iets terug te hou",
+          "1": "gewillig om te gee en te deel",
           "2": "iemand van buite die gemeenskap",
           "3": "om iemand deel van die gemeenskap te maak"
         },
         "hint": "Dink hoe 'n opperhoof nuwelinge behandel het.",
-        "why": "'n Vreemdeling kom van buite; integreer beteken om iemand deel van die gemeenskap te maak; heelhartig beteken met jou hele hart, sonder om iets terug te hou. Ystertydperk-leiers het vreemdelinge heelhartig aanvaar en hulle geïntegreer."
+        "why": "'n Vreemdeling kom van buite; integreer beteken om iemand deel van die gemeenskap te maak; vrygewig beteken om graag te gee en te deel. Ystertydperkleiers was vrygewig teenoor vreemdelinge en het hulle geïntegreer."
       },
       "answer": {
         "a": "2",
@@ -2089,7 +2089,7 @@
         "why": "The cattle kraal was in the centre, with the houses in a circle around it."
       },
       "af": {
-        "prompt": "In 'n plaasopstal van die eerste landbouers, wat was gewoonlik in die middel?",
+        "prompt": "Wat was gewoonlik in die middel van 'n plaasopstal van die eerste landbouers?",
         "options": {
           "a": "die beeskraal",
           "b": "'n winkel",
@@ -2125,7 +2125,7 @@
           "d": "stene van 'n fabriek"
         },
         "hint": "Hulle het gebruik wat hulle naby gekry het.",
-        "why": "Huise is van houtpale, modder en grasdak gemaak. Daar was geen fabrieke nie."
+        "why": "Huise is van houtpale en modder gemaak en het grasdakke gehad. Daar was geen fabrieke nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -2363,7 +2363,7 @@
       },
       "af": {
         "prompt": "Die eerste landbouers het ysterskoffels gebruik om hul lande om te spit.",
-        "hint": "Dit is hoekom die tyd die Ystertydperk genoem word.",
+        "hint": "Daarom word die tyd die Ystertydperk genoem.",
         "why": "Waar: hulle het ystergereedskap soos skoffels vir boerdery gemaak."
       },
       "answer": "true"
@@ -2586,9 +2586,9 @@
         "why": "True: chiefdoms were flexible. People could move to another chief, so chiefdoms changed over time."
       },
       "af": {
-        "prompt": "Opperhoofskappe kon oor tyd groei, verander en verdeel.",
+        "prompt": "Opperhoofskappe kon met verloop van tyd groei, verander en verdeel.",
         "hint": "Mense kon trek as hulle ongelukkig was.",
-        "why": "Waar: opperhoofskappe was buigsaam. Mense kon na 'n ander opperhoof trek, dus het opperhoofskappe oor tyd verander."
+        "why": "Waar: opperhoofskappe was buigsaam. Mense kon na 'n ander opperhoof trek, dus het opperhoofskappe met verloop van tyd verander."
       },
       "answer": "true",
       "mixUps": {
@@ -2764,7 +2764,7 @@
         "why": "Men cared for cattle and worked iron, women farmed and made pots, boys herded, and girls fetched water and helped in the fields."
       },
       "af": {
-        "prompt": "Pas elke persoon by 'n werk wat hulle dikwels gedoen het.",
+        "prompt": "Pas elke groep mense by werk wat hulle dikwels gedoen het.",
         "options": {
           "a": "mans",
           "b": "vroue",
@@ -2826,7 +2826,7 @@
           "c": "Hulle het opgehou werk",
           "d": "Hulle het opperhoofde geword"
         },
-        "hint": "Hulle het gereed gemaak om volwassenes te wees.",
+        "hint": "Hulle het hulle gereedgemaak om volwassenes te word.",
         "why": "In hul tienerjare is jong mense geïnisieer en geleer wat volwassenes moet doen."
       },
       "answer": "a"
@@ -2871,9 +2871,9 @@
         "why": "True: clearing new land was men's work, while women did most of the hoeing, planting and harvesting."
       },
       "af": {
-        "prompt": "Mans het bosse en bome skoongekap om nuwe lande te maak, en vroue het dit dan geskoffel en geplant.",
+        "prompt": "Mans het bosse en bome uitgekap om nuwe lande te maak, en vroue het dit dan geskoffel en geplant.",
         "hint": "Dink hoe werk op die lande tussen mans en vroue verdeel is.",
-        "why": "Waar: om nuwe grond skoon te maak was mans se werk, terwyl vroue die meeste skoffel-, plant- en oeswerk gedoen het."
+        "why": "Waar: mans het die bosse en bome vir nuwe lande uitgekap, terwyl vroue die meeste skoffel-, plant- en oeswerk gedoen het."
       },
       "answer": "true",
       "mixUps": {
@@ -3195,12 +3195,12 @@
       "af": {
         "prompt": "Hoekom het die meeste antieke Egiptenare langs die Nylrivier gewoon?",
         "options": {
-          "a": "Die rivier het water gegee en sy oorstromings het ryk grond vir boerdery gelaat",
+          "a": "Die rivier het water gegee en sy oorstromings het vrugbare grond vir boerdery gelaat",
           "b": "Die woestyn was goed vir boerdery",
           "c": "Die rivier het alle reën weggehou"
         },
         "hint": "Die meeste van Egipte is woestyn.",
-        "why": "Egipte is meestal woestyn. Elke jaar het die Nyl oorstroom en ryk, swart grond gelaat waar gewasse kon groei."
+        "why": "Egipte is meestal woestyn. Elke jaar het die Nyl oorstroom en vrugbare, swart grond gelaat waar gewasse kon groei."
       },
       "answer": "a",
       "mixUps": {
@@ -3362,7 +3362,7 @@
           "c": "see"
         },
         "hint": "Dink aan wat boerdery moontlik gemaak het in 'n land met baie min reën.",
-        "why": "Egipte is 'die geskenk van die Nyl' genoem: sonder die rivier se water en ryk modder sou die land woestyn wees."
+        "why": "Egipte is 'die geskenk van die Nyl' genoem: sonder die rivier se water en vrugbare modder sou die land woestyn wees."
       },
       "answer": "a",
       "mixUps": {
@@ -3390,11 +3390,11 @@
         "options": {
           "a": "Boere oes die gesaaides",
           "b": "Die rivier oorstroom en bedek die lande",
-          "c": "Die water sak en laat ryk modder agter",
+          "c": "Die water sak en laat vrugbare modder agter",
           "d": "Boere plant saad in die nat grond"
         },
         "hint": "Begin met die gebeurtenis waarvan die hele boerderyjaar afgehang het.",
-        "why": "Elke jaar het die Nyl oorstroom, die water het gesak en ryk modder gelaat, boere het geplant, en toe het hulle geoes."
+        "why": "Elke jaar het die Nyl oorstroom, die water het gesak en vrugbare modder gelaat, boere het geplant, en toe het hulle geoes."
       },
       "answer": ["b", "c", "d", "a"]
     },
@@ -3450,7 +3450,7 @@
           "c": "Minder lande het water gekry, dus was daar minder voedsel"
         },
         "hint": "Egipte kry baie min reën. Waar het die lande hul water gekry?",
-        "why": "'n Lae oorstroming het minder lande bereik en minder ryk modder daar gelaat. Dan kon boere minder graan verbou, en daar was nie altyd genoeg voedsel nie."
+        "why": "'n Lae oorstroming het minder lande bereik en minder vrugbare modder daar gelaat. Dan kon boere minder graan verbou, en daar was nie altyd genoeg voedsel nie."
       },
       "answer": "c",
       "mixUps": {
@@ -3970,7 +3970,7 @@
           "c": "Om paaie te bou"
         },
         "hint": "Boere moes beplan.",
-        "why": "Om die sterre dop te hou het hulle gehelp om 'n kalender van 365 dae te maak en die jaarlikse oorstroming te voorspel."
+        "why": "Deur die sterre dop te hou, kon hulle 'n kalender van 365 dae maak en die jaarlikse oorstroming voorspel."
       },
       "answer": "a",
       "mixUps": {
@@ -4009,7 +4009,7 @@
         "why": "The Rosetta Stone has the same text in hieroglyphs and in Greek. Because scholars could read the Greek, they worked out the hieroglyphs."
       },
       "af": {
-        "prompt": "Watter voorwerp, in 1799 gevind, het mense in moderne tye gehelp om hiërogliewe weer te lees?",
+        "prompt": "Watter voorwerp wat in 1799 gevind is, het mense in die moderne tyd gehelp om hiërogliewe weer te lees?",
         "options": {
           "a": "die Rosetta-steen",
           "b": "Tutankhamen se goue masker",
@@ -4211,7 +4211,7 @@
           "d": "Hulle het nooit daarvan geleer nie"
         },
         "hint": "Mummies is versigtig voorberei.",
-        "why": "Om mummies te maak het hulle van die organe binne die liggaam geleer."
+        "why": "Deur mummies te maak, het hulle van die organe binne die liggaam geleer."
       },
       "answer": "a",
       "mixUps": {
@@ -4260,7 +4260,7 @@
       "af": {
         "prompt": "Egiptiese dokters het heuning op wonde gesit om hulle te help genees.",
         "hint": "Dink aan natuurlike dinge wat Egiptiese dokters as medisyne gebruik het.",
-        "why": "Waar: heuning is op wonde gebruik. Vandag weet ons heuning help om kieme te keer om te groei."
+        "why": "Waar: heuning is op wonde gebruik. Vandag weet ons heuning help keer dat kieme groei."
       },
       "answer": "true",
       "mixUps": {
@@ -4369,12 +4369,12 @@
           "c": "kliniese ondersoek (kliniese eksamen)"
         },
         "targets": {
-          "1": "'n dokter wat 'n pasiënt nagaan om uit te vind wat die siekte veroorsaak",
+          "1": "'n dokter wat 'n pasiënt ondersoek om uit te vind wat die siekte veroorsaak",
           "2": "die studie van die dele van die liggaam",
           "3": "die studie van hoe die liggaam werk"
         },
         "hint": "Dink aan hierdie woorde uit die onderwerp oor Egiptiese medisyne.",
-        "why": "Anatomie gaan oor die liggaam se dele, fisiologie oor hoe die liggaam werk, en 'n kliniese ondersoek is 'n dokter wat 'n pasiënt nagaan."
+        "why": "Anatomie gaan oor die liggaam se dele, fisiologie oor hoe die liggaam werk, en by 'n kliniese ondersoek ondersoek 'n dokter 'n pasiënt."
       },
       "answer": {
         "a": "2",
@@ -4431,7 +4431,7 @@
         "options": {
           "a": "Howard Carter",
           "b": "Nelson Mandela",
-          "c": "die Wright broers",
+          "c": "die Wright-broers",
           "d": "'n farao"
         },
         "hint": "Hy was 'n Britse argeoloog.",
@@ -4527,7 +4527,7 @@
           "c": "die antieke Egiptiese priesters"
         },
         "hint": "Om jare lank te grawe is duur; dink aan wie Carter ondersteun het.",
-        "why": "Lord Carnarvon, 'n ryk Engelse lord, het vir 'n paar jaar vir Carter se grawery betaal."
+        "why": "Lord Carnarvon, 'n ryk Engelse lord, het 'n paar jaar lank vir Carter se opgrawings betaal."
       },
       "answer": "a",
       "mixUps": {
@@ -4547,7 +4547,7 @@
       "af": {
         "prompt": "Howard Carter het Tutankhamen se graf op sy eerste dag van grawe in die Vallei van die Konings gevind.",
         "hint": "Dink hoe goed die graf weggesteek was.",
-        "why": "Onwaar: Carter het vir 'n paar jaar in die Vallei van die Konings gesoek voordat hy in November 1922 die trappe na die graf gevind het."
+        "why": "Onwaar: Carter het 'n paar jaar lank in die Vallei van die Konings gesoek voordat hy in November 1922 die trappe na die graf gevind het."
       },
       "answer": "false",
       "mixUps": {
@@ -5220,7 +5220,7 @@
       },
       "af": {
         "prompt": "Die Wieg van die Mensdom is in die Wes-Kaap, naby Kaapstad.",
-        "hint": "Dink aan die erfenis-roete se stop in elke provinsie.",
+        "hint": "Dink aan die erfenisroete se stop in elke provinsie.",
         "why": "Onwaar: die Wieg van die Mensdom is in Gauteng, noordwes van Johannesburg."
       },
       "answer": "false",
@@ -5382,9 +5382,9 @@
         "why": "Frances Baard was a trade union leader who fought for the rights of workers and women."
       },
       "af": {
-        "prompt": "Frances Baard van die Noord-Kaap word onthou vir...",
+        "prompt": "Frances Baard uit die Noord-Kaap word onthou vir...",
         "options": {
-          "a": "om vir werkers- en vroueregte te veg",
+          "a": "die stryd vir werkers- en vroueregte",
           "b": "die bou van die piramides",
           "c": "die vind van goud in Johannesburg",
           "d": "die uitvinding van die telefoon"
@@ -5584,7 +5584,7 @@
           "a": "die Verenigde Oos-Indiese Kompanjie (VOC)",
           "b": "die antieke Egiptenare",
           "c": "die San",
-          "d": "die Wright broers"
+          "d": "die Wright-broers"
         },
         "hint": "Hulle het 'n verversingspos aan die Kaap gebou.",
         "why": "Die Verenigde Oos-Indiese Kompanjie het die Kasteel tussen 1666 en 1679 gebou."
@@ -5604,7 +5604,7 @@
         "why": "True: it was a Dutch fort, then British, and is now a museum and heritage site that tells many stories."
       },
       "af": {
-        "prompt": "Die Kasteel is oor tyd deur verskillende groepe gebruik, dus het sy betekenis verander.",
+        "prompt": "Die Kasteel is met verloop van tyd deur verskillende groepe gebruik, dus het sy betekenis verander.",
         "hint": "Dit was Nederlands, toe Brits, en vandag is dit 'n museum.",
         "why": "Waar: dit was 'n Nederlandse fort, toe Brits, en is nou 'n museum en erfenisterrein wat baie stories vertel."
       },
@@ -5733,7 +5733,7 @@
           "c": "Omdat dit eers 'n paar jaar gelede gebou is en nog geen verlede het nie"
         },
         "hint": "Dink aan die verskillende groepe wie se stories met die Kasteel verbind is.",
-        "why": "Die Kasteel se betekenis het oor tyd verander en verskil vir verskillende mense. As 'n museum vertel dit nou baie van hierdie stories."
+        "why": "Die Kasteel se betekenis het met verloop van tyd verander en verskil vir verskillende mense. As 'n museum vertel dit nou baie van hierdie stories."
       },
       "answer": "a",
       "mixUps": {
@@ -5779,9 +5779,9 @@
         "why": "True: indigenous knowledge about medicine plants is passed down, which makes it heritage."
       },
       "af": {
-        "prompt": "Kennis oor genesende plante word van ouer mense na jonger mense oorgedra.",
+        "prompt": "Kennis oor geneeskragtige plante word van ouer mense na jonger mense oorgedra.",
         "hint": "Hoe leer mense van plante?",
-        "why": "Waar: inheemse kennis oor medisyneplante word oorgedra, wat dit erfenis maak."
+        "why": "Waar: inheemse kennis oor geneeskragtige plante word oorgedra, wat dit erfenis maak."
       },
       "answer": "true"
     },
@@ -5803,7 +5803,7 @@
       "af": {
         "prompt": "Wat was Kaditshwene in Noordwes?",
         "options": {
-          "a": "'n groot klip-ommuurde stad van die Bahurutshe",
+          "a": "'n groot stad van die Bahurutshe met klipmure",
           "b": "'n piramide",
           "c": "'n goudmyn",
           "d": "'n rivier"
@@ -5907,7 +5907,7 @@
           "c": "het in hutte van biesiematte gewoon wat hulle van plek tot plek gedra het",
           "d": "piramides as grafte vir hul konings gebou"
         },
-        "hint": "Dink aan 'n groot Ystertydperk-stad in Noordwes.",
+        "hint": "Dink aan 'n groot Ystertydperkstad in Noordwes.",
         "why": "Die Bahurutshe van Kaditshwene het klipmure gebou en yster en koper bewerk. Hulle het in 'n vaste stad gewoon, nie in biesiemathutte wat rondgedra is nie, en piramides is in Egipte gebou."
       },
       "answer": ["a", "b"]
@@ -6158,6 +6158,13 @@
     {
       "objective": "SSH-G5-T4-01-01",
       "why": "Introduction and baseline assessment for the heritage trail: done with the teacher in class."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "SSH-G5-T2-01-03-Q7",
+      "by": "SSH-G5-T2-01-03-Q7v2",
+      "why": "The Afrikaans taught 'heelhartig' (wholeheartedly) where the English teaches 'generous'. It now teaches 'vrygewig', with its own meaning."
     }
   ]
 }

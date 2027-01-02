@@ -170,7 +170,7 @@
     },
     "ECOTOURISM_MIXED": {
       "en": "Thinks any tourism, or any trip to nature, is eco-tourism, even when it harms nature or gives local people nothing.",
-      "af": "Dink enige toerisme, of enige uitstappie na die natuur, is eko-toerisme, selfs wanneer dit die natuur skaad of plaaslike mense niks gee nie."
+      "af": "Dink enige toerisme, of enige uitstappie na die natuur, is ekotoerisme, selfs wanneer dit die natuur skaad of plaaslike mense niks gee nie."
     },
     "WATER_NEED_MIXED": {
       "en": "Mixes up why different users need water (for example irrigation for crops, steam and cooling at power stations).",
@@ -294,7 +294,7 @@
           "a": "in die Suid-Atlantiese Oseaan, ver van land af",
           "b": "in die Middellandse See, noord van Libië",
           "c": "naby Kaapstad, Suid-Afrika",
-          "d": "in sentraal-Mosambiek"
+          "d": "in Sentraal-Mosambiek"
         },
         "hint": "S sê aan watter kant van die ewenaar; O sê aan watter kant van Greenwich.",
         "why": "34° S is ver suid van die ewenaar en 18° O is 'n bietjie oos van Greenwich. Dit is naby Kaapstad."
@@ -858,9 +858,9 @@
         "why": "True: a landmark is easy to see, so the listener can check where they are and where to turn."
       },
       "af": {
-        "prompt": "In mondelinge aanwysings help 'n baken soos 'n garage of 'n kerk die luisteraar om seker te maak hulle is op die regte roete.",
-        "hint": "Dink aan hoe 'n besoeker weet hulle het nie te ver gegaan nie.",
-        "why": "Waar: 'n baken is maklik om raak te sien, dus kan die luisteraar kyk waar hulle is en waar om te draai."
+        "prompt": "In mondelinge aanwysings help 'n baken soos 'n garage of 'n kerk luisteraars om seker te maak hulle is op die regte roete.",
+        "hint": "Dink aan hoe besoekers weet hulle het nie te ver gegaan nie.",
+        "why": "Waar: 'n baken is maklik om raak te sien, dus kan luisteraars kyk waar hulle is en waar om te draai."
       },
       "answer": "true",
       "mixUps": {
@@ -1739,7 +1739,7 @@
         "prompt": "Vir watter van hierdie moet jy eerder 'n tou as 'n liniaal gebruik om op 'n kaart te meet? Kies AL.",
         "options": {
           "a": "'n kronkelende bergpas",
-          "b": "die reguitlyn-afstand tussen twee lughawens",
+          "b": "die reguitlynafstand tussen twee lughawens",
           "c": "'n spoorlyn wat om heuwels kronkel",
           "d": "die kuslyn om 'n baai",
           "e": "die direkte afstand van 'n plaas na 'n dorp"
@@ -1853,7 +1853,7 @@
           "d": "wolke wat reën veroorsaak"
         },
         "hint": "Die kors is in stukke gebreek.",
-        "why": "Die kors is in reuse plate gebreek wat 'n paar sentimeter per jaar op die mantel beweeg."
+        "why": "Die kors is in reuseplate gebreek wat 'n paar sentimeter per jaar op die mantel beweeg."
       },
       "answer": "a",
       "mixUps": {
@@ -2232,7 +2232,7 @@
           "c": "Lawa uit die kern vloei reguit op deur die kors"
         },
         "hint": "Dink aan wat met rots diep onder die grond gebeur.",
-        "why": "Diep onder, naby die sinkende plaat, smelt rots tot magma. Die magma is ligter as die rots om dit, dus styg dit op en kan dit by die oppervlak uitbars."
+        "why": "Diep onder, naby die sinkende plaat, smelt rots tot magma. Die magma is ligter as die rots daaromheen, dus styg dit op en kan dit by die oppervlak uitbars."
       },
       "answer": "a",
       "mixUps": {
@@ -2413,7 +2413,7 @@
         "why": "True: the rock slips deep underground. The point on the surface right above it is the epicentre."
       },
       "af": {
-        "prompt": "Die episentrum van 'n aardbewing is die punt op die oppervlak reg bo die plek waar die rots eerste gegly het.",
+        "prompt": "Die episentrum van 'n aardbewing is die punt op die oppervlak reg bo die plek waar die rots begin gly het.",
         "hint": "Dink aan die plek op die oppervlak waar die skudding gewoonlik die sterkste is.",
         "why": "Waar: die rots gly diep onder die grond. Die punt op die oppervlak reg daarbo is die episentrum."
       },
@@ -2443,7 +2443,7 @@
           "b": "Verskeie plate ontmoet daar en druk teen mekaar",
           "c": "Japan se baie hoë geboue druk op die grond"
         },
-        "hint": "Dink aan wat onder die land en om dit lê.",
+        "hint": "Dink aan wat onder die land en daaromheen lê.",
         "why": "Japan lê waar verskeie plate ontmoet. Spanning bou op terwyl hulle teen mekaar druk, en wanneer die rots gly, skud die grond."
       },
       "answer": "b",
@@ -2528,13 +2528,13 @@
       "af": {
         "prompt": "Wat is 'n tsoenami?",
         "options": {
-          "a": "'n reuse seegolf wat deur 'n aardbewing onder die see veroorsaak word",
+          "a": "'n reusegolf op see wat deur 'n aardbewing onder die see veroorsaak word",
           "b": "'n soort vulkaan",
           "c": "'n sterk wind",
           "d": "'n laag van die aarde"
         },
         "hint": "Dit gebeur in die oseaan.",
-        "why": "'n Aardbewing onder die see kan die water opstoot en reuse golwe skep wat die kus oorstroom."
+        "why": "'n Aardbewing onder die see kan die water opstoot en reusegolwe skep wat die kus oorstroom."
       },
       "answer": "a",
       "mixUps": {
@@ -2605,7 +2605,7 @@
           "4": "gesinne slaap in tente nadat hul huise ingestort het",
           "2": "'n gekraakte brug sluit die hoofpad",
           "1": "'n gebreekte gaspyp vat vlam",
-          "3": "'n reuse golf oorstroom 'n kusdorp"
+          "3": "'n reusegolf oorstroom 'n kusdorp"
         },
         "hint": "Dink aan wat elke woord beteken.",
         "why": "Verplasing beteken mense moet hul huise verlaat; infrastruktuur is paaie, brûe en pype; gebreekte gaspype kan brande begin; en 'n tsoenami is 'n seegolf wat die kus oorstroom."
@@ -2799,7 +2799,7 @@
       "af": {
         "prompt": "Ná 'n aardbewing is reddingspanne, skoon water en skuiling dringende behoeftes.",
         "hint": "Dink aan mense wat vasgekeer of haweloos is.",
-        "why": "Waar: om vinnig te reageer red lewens: redding, water, mediese sorg en skuiling."
+        "why": "Waar: vinnige hulp red lewens: redding, water, mediese sorg en skuiling."
       },
       "answer": "true"
     },
@@ -2917,7 +2917,7 @@
           "b": "Die raam buig saam met die skudding in plaas van om te breek",
           "c": "Swaar staal druk die grond plat sodat dit nie kan skud nie"
         },
-        "hint": "Dink aan wat gebeur met iets stywe wanneer dit hard geskud word.",
+        "hint": "Dink aan wat gebeur met iets styfs wanneer dit hard geskud word.",
         "why": "'n Buigsame raam kan 'n bietjie buig en saam met die skudding beweeg, dus is die gebou minder geneig om te kraak en in te val. Dit kan nie die aardbewing self stop nie."
       },
       "answer": "b",
@@ -3254,7 +3254,7 @@
         "why": "Topsoil takes a very long time to form; when it is washed away, crops grow poorly."
       },
       "af": {
-        "prompt": "Hoekom kan oorstromings plase vir jare daarna beskadig?",
+        "prompt": "Hoekom kan oorstromings plase nog jare daarna beskadig?",
         "options": {
           "a": "Die vrugbare bogrond word weggespoel",
           "b": "Oorstromings maak die grond te droog",
@@ -3402,7 +3402,7 @@
       "af": {
         "prompt": "Rangskik hierdie gebeure in die volgorde waarin hulle in 'n oorstroming gebeur.",
         "options": {
-          "d": "Swaar reën val vir 'n paar dae",
+          "d": "Swaar reën val 'n paar dae lank",
           "b": "Die rivier loop oor sy walle",
           "a": "Gesinne verlaat hul oorstroomde huise",
           "c": "Siekte versprei in oorvol skuilings"
@@ -3436,7 +3436,7 @@
           "d": "kap bome langs riviere af"
         },
         "hint": "Dink aan hoe om mense uit die water se pad te hou en water te help wegloop.",
-        "why": "Veilige bouplekke, waarskuwings en skoon dreine help. Om bome te verwyder maak oorstromings erger."
+        "why": "Veilige bouplekke, waarskuwings en skoon dreine help. As bome verwyder word, word oorstromings erger."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3536,7 +3536,7 @@
           "d": "Mense van hul dakke af red"
         },
         "hint": "Voorbereiding gebeur voor 'n oorstroming; reaksie gebeur tydens en daarna.",
-        "why": "Om veilige roetes na hoër grond aan te dui, word voor enige oorstroming gedoen. Komberse uitdeel, brûe herstel en mense red is reaksies op 'n oorstroming."
+        "why": "Veilige roetes na hoër grond word aangedui voordat daar 'n oorstroming is. Komberse uitdeel, brûe herstel en mense red is reaksies op 'n oorstroming."
       },
       "answer": "b",
       "mixUps": {
@@ -3763,7 +3763,7 @@
       "af": {
         "prompt": "'n Land het 'n geboortesyfer van 22 en 'n sterftesyfer van 12 per 1 000 mense. Sy natuurlike groeikoers is 34 per 1 000 mense.",
         "hint": "Dink aan wat sterftes aan die aantal mense doen.",
-        "why": "Onwaar: geboortes voeg mense by en sterftes neem mense weg, dus is groei 22 − 12 = 10 per 1 000. 34 kom van om hulle bymekaar te tel."
+        "why": "Onwaar: geboortes voeg mense by en sterftes neem mense weg, dus is groei 22 − 12 = 10 per 1 000. Jy kry 34 as jy die getalle bymekaartel."
       },
       "answer": "false",
       "mixUps": {
@@ -3909,13 +3909,13 @@
       "af": {
         "prompt": "Wat is lewensverwagting?",
         "options": {
-          "a": "hoeveel jaar 'n persoon wat nou gebore word gemiddeld verwag word om te lewe",
+          "a": "hoeveel jaar 'n mens wat nou gebore word, na verwagting gemiddeld sal leef",
           "b": "hoeveel kinders 'n gesin het",
           "c": "die ouderdom wanneer jy skool begin",
           "d": "die geboortesyfer"
         },
         "hint": "Dink aan 'n gemiddeld vir almal wat in 'n land gebore word.",
-        "why": "Lewensverwagting is die gemiddelde aantal jare wat mense verwag word om te lewe."
+        "why": "Lewensverwagting is die gemiddelde aantal jare wat mense na verwagting sal leef."
       },
       "answer": "a",
       "mixUps": {
@@ -3976,7 +3976,7 @@
           "d": "Mense daar hou op werk op die ouderdom van 60"
         },
         "hint": "Lewensverwagting is 'n gemiddeld.",
-        "why": "Lewensverwagting is die gemiddelde aantal jare wat mense verwag word om te lewe. Party mense sterf jonger en baie leef langer as 60."
+        "why": "Lewensverwagting is die gemiddelde aantal jare wat mense na verwagting sal leef. Party mense sterf jonger en baie leef langer as 60."
       },
       "answer": "c",
       "mixUps": {
@@ -4092,7 +4092,7 @@
           "c": "geboortesyfer"
         },
         "hint": "Watter maatstaf gaan oor die aantal jare wat mense leef?",
-        "why": "Lewensverwagting is die gemiddelde aantal jare wat mense verwag word om te lewe, dus wanneer dit styg, leef mense gemiddeld langer."
+        "why": "Lewensverwagting is die gemiddelde aantal jare wat mense na verwagting sal leef, dus wanneer dit styg, leef mense gemiddeld langer."
       },
       "answer": "b",
       "mixUps": {
@@ -4118,7 +4118,7 @@
       "af": {
         "prompt": "'n Lyngrafiek van die wêreldbevolking van 1 nC tot vandag bly lank amper plat en styg dan skerp. Wanneer het dit vinnig begin styg?",
         "options": {
-          "a": "in die laaste 200 jaar of so",
+          "a": "in omtrent die laaste 200 jaar",
           "b": "rondom 1 nC",
           "c": "rondom 1000 nC",
           "d": "dit het nooit gestyg nie"
@@ -4151,7 +4151,7 @@
           "c": "omtrent 1 miljard (rondom 1800)",
           "d": "omtrent 4 miljard (rondom 1975)"
         },
-        "hint": "Die bevolking het oor tyd gegroei.",
+        "hint": "Die bevolking het met verloop van tyd gegroei.",
         "why": "Die wêreld het van omtrent 300 miljoen tot 8 miljard mense gegroei, meestal in die laaste 200 jaar."
       },
       "answer": ["b", "c", "d", "a"]
@@ -4166,9 +4166,9 @@
         "why": "True: population growth sped up enormously in modern times."
       },
       "af": {
-        "prompt": "Dit het omtrent 1 800 jaar geneem vir die wêreld om 1 miljard mense te bereik, maar net omtrent 50 jaar om van 4 tot 8 miljard te gaan.",
+        "prompt": "Dit het die wêreld omtrent 1 800 jaar geneem om 1 miljard mense te bereik, maar net omtrent 50 jaar om van 4 tot 8 miljard te gaan.",
         "hint": "Kyk hoe steil die grafiek word.",
-        "why": "Waar: bevolkingsgroei het in moderne tye geweldig versnel."
+        "why": "Waar: bevolkingsgroei het in die moderne tyd geweldig versnel."
       },
       "answer": "true"
     },
@@ -4272,9 +4272,9 @@
         "why": "Many babies were born, but illness, hunger and war also killed many people. High birth rates and high death rates meant slow growth."
       },
       "af": {
-        "prompt": "Hoekom bly die wêreldbevolkingslyn amper plat vir die meeste van die jare van 1 nC tot omtrent 1700?",
+        "prompt": "Hoekom bly die wêreldbevolkingslyn amper plat die meeste van die jare van 1 nC tot omtrent 1700?",
         "options": {
-          "a": "Baie min babas is enigsins gebore",
+          "a": "Daar is maar baie min babas gebore",
           "b": "Geboortesyfers was hoog, maar sterftesyfers ook",
           "c": "Niemand is getel nie, dus wys die lyn nul"
         },
@@ -4337,7 +4337,7 @@
         "why": "Malaria spreads by mosquitoes, TB through the air, diarrhoea through dirty water, and HIV through body fluids."
       },
       "af": {
-        "prompt": "Pas elke siekte by hoe dit hoofsaaklik versprei.",
+        "prompt": "Pas elke siekte by die manier waarop dit hoofsaaklik versprei.",
         "options": {
           "a": "malaria",
           "b": "tuberkulose (TB)",
@@ -4479,8 +4479,8 @@
         "why": "True: ARVs do not cure HIV, but they control it. As more people took them, deaths fell and life expectancy rose."
       },
       "af": {
-        "prompt": "Antiretrovirale (ARV-) medisyne help baie mense met MIV om langer en gesonder te leef.",
-        "hint": "Dink aan hoekom lewensverwagting in Suid-Afrika weer ná die middel-2000's gestyg het.",
+        "prompt": "Antiretrovirale medisyne (ARV's) help baie mense met MIV om langer en gesonder te leef.",
+        "hint": "Dink aan hoekom lewensverwagting in Suid-Afrika ná die middel-2000's weer gestyg het.",
         "why": "Waar: ARV's genees nie MIV nie, maar hulle beheer dit. Soos meer mense dit geneem het, het sterftes gedaal en lewensverwagting gestyg."
       },
       "answer": "true",
@@ -4511,7 +4511,7 @@
           "a": "vensters oopmaak sodat vars lug deurvloei",
           "b": "onder muskietnette slaap",
           "c": "die mond bedek wanneer jy hoes",
-          "d": "mense toets wat vir weke hoes",
+          "d": "mense toets wat al weke lank hoes",
           "e": "alle drinkwater kook",
           "f": "die volle kursus TB-medisyne klaarmaak"
         },
@@ -4631,7 +4631,7 @@
           "d": "albei is binne 'n maand deur 'n entstof gestop"
         },
         "hint": "Dink aan hoe elke siekte versprei het en hoe lande gereageer het.",
-        "why": "Albei het deur die lug en langs reisroetes versprei, en albei het skole en byeenkomste gesluit. Geen entstof het een van hulle binne 'n maand gestop nie."
+        "why": "Albei het deur die lug en langs reisroetes versprei, en weens albei is skole gesluit en byeenkomste verbied. Geen entstof het een van hulle binne 'n maand gestop nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -4711,7 +4711,7 @@
           "d": "Niks het verander nie, want dit was net griep"
         },
         "hint": "Dink aan of die griep geboortes of sterftes verander het.",
-        "why": "Miljoene mense het gesterf, dus het die sterftesyfer skerp gestyg en bevolkingsgroei het vir 'n tyd verlangsaam."
+        "why": "Miljoene mense het gesterf, dus het die sterftesyfer skerp gestyg en bevolkingsgroei het 'n tyd lank verlangsaam."
       },
       "answer": "b",
       "mixUps": {
@@ -4737,7 +4737,7 @@
         "why": "For COVID-19 there were tests for the virus, vaccines within about a year, and air travel that spread it fast. Both illnesses spread through the air, and both led to closures."
       },
       "af": {
-        "prompt": "Watter van hierdie was ANDERS vir die COVID-19-pandemie as vir die Spaanse griep? Kies AL.",
+        "prompt": "Watter van hierdie was by die COVID-19-pandemie ANDERS as by die Spaanse griep? Kies AL.",
         "options": {
           "a": "Wetenskaplikes kon mense toets om te sien wie die virus het.",
           "b": "Dit het van persoon tot persoon deur die lug versprei.",
@@ -4877,7 +4877,7 @@
           "c": "Dit bly dieselfde, want geboortes en sterftes het nie verander nie"
         },
         "hint": "Dink aan mense wat intrek, nie net aan geboortes en sterftes nie.",
-        "why": "Vlugtelinge wat aankom, voeg by die buurland se bevolking, selfs al verander sy geboortes en sterftes nie."
+        "why": "Vlugtelinge wat aankom, laat die buurland se bevolking groei, selfs al verander sy geboortes en sterftes nie."
       },
       "answer": "a",
       "mixUps": {
@@ -4919,7 +4919,7 @@
         "why": "During a war families are separated, many people are in danger or on the move, and health care is hard to reach, so fewer babies are born."
       },
       "af": {
-        "prompt": "Hoekom kan 'n oorlog 'n land se geboortesyfer vir 'n paar jaar verlaag?",
+        "prompt": "Hoekom kan 'n oorlog 'n land se geboortesyfer 'n paar jaar lank verlaag?",
         "options": {
           "a": "Gesinne word geskei, en baie mense is in gevaar",
           "b": "Oorlog laat mense langer leef, dus is minder babas nodig",
@@ -5019,7 +5019,7 @@
           "d": "groter stede sonder toilette"
         },
         "hint": "Dink aan wat kieme weg van mense en hul voedsel hou.",
-        "why": "Entstowwe, sanitasie en voedselpreservering het sterftes verminder, dus het bevolkings gegroei."
+        "why": "Entstowwe, sanitasie en voedselbewaring het sterftes verminder, dus het bevolkings gegroei."
       },
       "answer": ["a", "b", "c"]
     },
@@ -5045,7 +5045,7 @@
           "c": "Dit het aardbewings gestop"
         },
         "hint": "Bederfde voedsel maak mense siek.",
-        "why": "Om voedsel koud te hou vertraag die groei van kieme, dus het minder mense van bederfde voedsel siek geword."
+        "why": "As voedsel koud gehou word, groei kieme stadiger, dus het minder mense van bederfde voedsel siek geword."
       },
       "answer": "a",
       "mixUps": {
@@ -5065,7 +5065,7 @@
       "af": {
         "prompt": "Verbeterde sanitasie, soos spoeltoilette en rioolsuiwering, het siektes soos cholera verminder.",
         "hint": "Cholera versprei deur vuil water.",
-        "why": "Waar: om riool van drinkwater weg te hou het baie watergedraagde siektes gestop."
+        "why": "Waar: toe riool van drinkwater weggehou is, het baie siektes wat deur water versprei, opgehou."
       },
       "answer": "true"
     },
@@ -5087,11 +5087,11 @@
         "prompt": "Hoe het ingemaakte voedsel meer mense gehelp om te oorleef?",
         "options": {
           "a": "Inmaak het gewasse vinniger op plase laat groei",
-          "b": "Voedsel het vir maande veilig gebly om te eet",
+          "b": "Voedsel het maande lank veilig gebly om te eet",
           "c": "Ingemaakte voedsel kon siektes soos TB genees"
         },
         "hint": "Dink aan wat met vars voedsel ná 'n paar dae gebeur.",
-        "why": "Verseëlde blikke hou kieme uit, dus bly voedsel vir maande veilig en kan dit ver vervoer word, byvoorbeeld na plekke waar die oes verlore gegaan het."
+        "why": "Verseëlde blikke hou kieme uit, dus bly voedsel maande lank veilig en kan dit ver vervoer word, byvoorbeeld na plekke waar die oes verlore gegaan het."
       },
       "answer": "b",
       "mixUps": {
@@ -5119,7 +5119,7 @@
         "why": "Microscopes let scientists see germs, antibiotics kill bacteria inside the body, and heating milk (pasteurising) kills germs before people drink it."
       },
       "af": {
-        "prompt": "Pas elke wetenskaplike ontwikkeling by hoe dit gehelp het om siekte te beheer.",
+        "prompt": "Pas elke wetenskaplike ontwikkeling by die manier waarop dit gehelp het om siekte te beheer.",
         "options": {
           "a": "mikroskope",
           "b": "antibiotika",
@@ -5131,7 +5131,7 @@
           "1": "melk wat verhit word om kieme dood te maak voordat mense dit drink"
         },
         "hint": "Dink aan wat elkeen aan kieme doen.",
-        "why": "Mikroskope het wetenskaplikes kieme laat sien, antibiotika maak bakterieë binne die liggaam dood, en melk verhit (pasteuriseer) maak kieme dood voordat mense dit drink."
+        "why": "Mikroskope het wetenskaplikes kieme laat sien, antibiotika maak bakterieë binne die liggaam dood, en as melk verhit (gepasteuriseer) word, gaan die kieme dood voordat mense dit drink."
       },
       "answer": {
         "a": "2",
@@ -5338,7 +5338,7 @@
         "why": "False: if fewer people die and births stay the same, the gap between births and deaths gets bigger, so the population grows faster."
       },
       "af": {
-        "prompt": "Wanneer gesondheidsorg verbeter en die sterftesyfer daal, groei 'n bevolking geneig stadiger.",
+        "prompt": "Wanneer gesondheidsorg verbeter en die sterftesyfer daal, is 'n bevolking geneig om stadiger te groei.",
         "hint": "Dink aan geboortes min sterftes.",
         "why": "Onwaar: as minder mense sterf en geboortes dieselfde bly, word die gaping tussen geboortes en sterftes groter, dus groei die bevolking vinniger."
       },
@@ -5427,7 +5427,7 @@
           "c": "'n Verband"
         },
         "hint": "Dink aan iets wat aan gesonde kinders gegee word.",
-        "why": "'n Entstof word gegee voordat iemand siek is en beskerm hulle. Antibiotika behandel infeksies deur bakterieë nadat hulle begin het, en masels word deur 'n virus veroorsaak."
+        "why": "'n Entstof word gegee voordat iemand siek is en beskerm daardie persoon. Antibiotika behandel infeksies deur bakterieë nadat hulle begin het, en masels word deur 'n virus veroorsaak."
       },
       "answer": "a",
       "mixUps": {
@@ -5614,7 +5614,7 @@
           "d": "ou enjinolie op die grond gooi"
         },
         "hint": "Dink aan wat grond skaad of laat wegspoel.",
-        "why": "Om reguit teen 'n helling af te ploeg laat reën grond wegspoel, en gestorte enjinolie vergiftig dit. Gras plant en kompos byvoeg beskerm en verbeter grond."
+        "why": "As 'n boer reguit teen 'n helling af ploeg, spoel die reën die grond weg, en enjinolie wat uitgegooi word, vergiftig dit. Gras en kompos beskerm en verbeter die grond."
       },
       "answer": ["b", "d"]
     },
@@ -5862,7 +5862,7 @@
         "why": "Without care, soil erodes, plants and animals can disappear, less rain soaks in, and tourism jobs can be lost. Damaged land does not attract more kinds of animals."
       },
       "af": {
-        "prompt": "'n Grasveld word vir baie jare oorbewei en nie opgepas nie. Wat kan gebeur? Kies AL.",
+        "prompt": "'n Grasveld word baie jare lank oorbewei en nie versorg nie. Wat kan gebeur? Kies AL.",
         "options": {
           "a": "Die grond spoel weg.",
           "b": "Party plante en diere verdwyn uit die gebied.",
@@ -5895,7 +5895,7 @@
         "why": "Catch limits protect fish stocks, removing invasive alien plants protects water and local plants, and ranger patrols protect rhinos from poachers."
       },
       "af": {
-        "prompt": "Pas elke bedreiging vir die natuur by 'n bewaringsaksie wat dit aanspreek.",
+        "prompt": "Pas elke bedreiging vir die natuur by 'n bewaringsaksie wat dit teëwerk.",
         "options": {
           "a": "te veel visse wat gevang word",
           "b": "indringerplante wat langs riviere versprei",
@@ -6142,7 +6142,7 @@
         "why": "Conservation areas are placed to protect special habitats and the plants and animals that live there, not to be near factories or city centres."
       },
       "af": {
-        "prompt": "Hoekom word bewaringsgebiede geplaas waar hulle is? Kies AL die goeie redes.",
+        "prompt": "Hoekom word bewaringsgebiede juis op sekere plekke ingestel? Kies AL die goeie redes.",
         "options": {
           "a": "om naby besige middestede te wees",
           "b": "om 'n skaars habitat soos 'n vleiland of woud te beskerm",
@@ -6150,7 +6150,7 @@
           "d": "om diere en plante wat in daardie gebied leef, te beskerm"
         },
         "hint": "Dink aan die doel van 'n bewaringsgebied.",
-        "why": "Bewaringsgebiede word geplaas om spesiale habitatte en die plante en diere wat daar leef, te beskerm, nie om naby fabrieke of middestede te wees nie."
+        "why": "Bewaringsgebiede word ingestel om spesiale habitatte en die plante en diere wat daar leef, te beskerm, nie om naby fabrieke of middestede te wees nie."
       },
       "answer": ["b", "d"]
     },
@@ -6170,7 +6170,7 @@
         "why": "Eco-tourism lets visitors enjoy nature while protecting it and creating jobs for local people."
       },
       "af": {
-        "prompt": "Wat is eko-toerisme?",
+        "prompt": "Wat is ekotoerisme?",
         "options": {
           "a": "toerisme wat die natuur respekteer en plaaslike gemeenskappe bevoordeel",
           "b": "toerisme wat groot hotelle in vleilande bou",
@@ -6178,12 +6178,12 @@
           "d": "toerisme in fabrieke"
         },
         "hint": "'Eko' gaan oor die omgewing.",
-        "why": "Eko-toerisme laat besoekers die natuur geniet terwyl dit beskerm word en werk vir plaaslike mense geskep word."
+        "why": "Ekotoerisme laat besoekers die natuur geniet terwyl dit beskerm word en werk vir plaaslike mense geskep word."
       },
       "answer": "a"
     },
     {
-      "id": "SSG-G7-T4-01-04-Q2",
+      "id": "SSG-G7-T4-01-04-Q2v2",
       "objective": "SSG-G7-T4-01-04",
       "format": "choose_all",
       "en": {
@@ -6191,22 +6191,22 @@
         "options": {
           "a": "clearing invasive alien plants from a river",
           "b": "a community recycling project",
-          "c": "local people guiding tourists in a reserve",
+          "c": "local people planting trees together to stop soil erosion",
           "d": "dumping rubbish in a wetland"
         },
         "hint": "Think about projects where local people look after nature together.",
-        "why": "Clearing aliens, recycling and community guiding all protect nature and involve local people."
+        "why": "Clearing alien plants, recycling and planting trees against erosion all protect nature and involve local people."
       },
       "af": {
         "prompt": "Kies AL die voorbeelde van gemeenskapsbewaringsprojekte.",
         "options": {
           "a": "indringerplante uit 'n rivier verwyder",
           "b": "'n gemeenskapsherwinningsprojek",
-          "c": "plaaslike mense wat toeriste in 'n reservaat lei",
+          "c": "plaaslike mense wat saam bome plant om gronderosie te keer",
           "d": "rommel in 'n vleiland stort"
         },
         "hint": "Dink aan projekte waar plaaslike mense saam na die natuur omsien.",
-        "why": "Indringers verwyder, herwinning en gemeenskapsgidse beskerm almal die natuur en betrek plaaslike mense."
+        "why": "Om indringerplante te verwyder, te herwin en bome teen erosie te plant, beskerm alles die natuur en betrek plaaslike mense."
       },
       "answer": ["a", "b", "c"]
     },
@@ -6256,14 +6256,14 @@
         "why": "A solar-powered lodge with local guides lets visitors enjoy nature, harms it little and gives local people jobs."
       },
       "af": {
-        "prompt": "Watter van hierdie is die beste voorbeeld van eko-toerisme?",
+        "prompt": "Watter van hierdie is die beste voorbeeld van ekotoerisme?",
         "options": {
           "a": "'n gholflandgoed wat oor 'n vleiland gebou is",
           "b": "'n groot temapark in die middel van 'n stad",
           "c": "vierwielmotorfietsrenne oor kusduine",
           "d": "'n sonkraglosie met plaaslike gidse"
         },
-        "hint": "Eko-toerisme beskerm die natuur en bevoordeel plaaslike mense.",
+        "hint": "Ekotoerisme beskerm die natuur en bevoordeel plaaslike mense.",
         "why": "'n Sonkraglosie met plaaslike gidse laat besoekers die natuur geniet, skaad dit min en gee plaaslike mense werk."
       },
       "answer": "d",
@@ -6283,9 +6283,9 @@
         "why": "False: where it is built is not enough. Eco-tourism must also protect nature and benefit the local community."
       },
       "af": {
-        "prompt": "'n Hotel tel as eko-toerisme solank dit binne 'n natuurreservaat gebou is.",
-        "hint": "Dink aan wat eko-toerisme vir die natuur en vir plaaslike mense moet doen.",
-        "why": "Onwaar: waar dit gebou is, is nie genoeg nie. Eko-toerisme moet ook die natuur beskerm en die plaaslike gemeenskap bevoordeel."
+        "prompt": "'n Hotel tel as ekotoerisme solank dit binne 'n natuurreservaat gebou is.",
+        "hint": "Dink aan wat ekotoerisme vir die natuur en vir plaaslike mense moet doen.",
+        "why": "Onwaar: waar dit gebou is, is nie genoeg nie. Ekotoerisme moet ook die natuur beskerm en die plaaslike gemeenskap bevoordeel."
       },
       "answer": "false",
       "mixUps": {
@@ -6293,14 +6293,14 @@
       }
     },
     {
-      "id": "SSG-G7-T4-01-04-Q6",
+      "id": "SSG-G7-T4-01-04-Q6v2",
       "objective": "SSG-G7-T4-01-04",
       "format": "match",
       "en": {
         "prompt": "Match each example to the kind of activity it is.",
         "options": {
           "a": "local people clear alien plants from a river",
-          "b": "visitors pay to stay at a community-owned lodge",
+          "b": "visitors pay local guides to show them wild animals without disturbing the animals",
           "c": "a factory pours waste into a stream"
         },
         "targets": {
@@ -6309,22 +6309,22 @@
           "1": "abuse of a resource"
         },
         "hint": "Ask who is doing it and whether it helps or harms nature.",
-        "why": "Local people clearing a river is a community conservation project, visitors paying to stay at a community lodge is eco-tourism, and a factory polluting a stream is abuse of a resource."
+        "why": "Local people clearing a river is a community conservation project, visitors enjoying nature without harming it while local guides earn money is eco-tourism, and a factory polluting a stream is abuse of a resource."
       },
       "af": {
         "prompt": "Pas elke voorbeeld by die soort aktiwiteit wat dit is.",
         "options": {
           "a": "plaaslike mense verwyder indringerplante uit 'n rivier",
-          "b": "besoekers betaal om by 'n gemeenskapslosie te bly",
+          "b": "besoekers betaal plaaslike gidse om vir hulle wilde diere te wys sonder om die diere te steur",
           "c": "'n fabriek stort afval in 'n stroom"
         },
         "targets": {
           "2": "gemeenskapsbewaringsprojek",
-          "3": "eko-toerisme",
+          "3": "ekotoerisme",
           "1": "misbruik van 'n hulpbron"
         },
         "hint": "Vra wie dit doen en of dit die natuur help of skaad.",
-        "why": "Plaaslike mense wat 'n rivier skoonmaak, is 'n gemeenskapsbewaringsprojek, besoekers wat betaal om by 'n gemeenskapslosie te bly, is eko-toerisme, en 'n fabriek wat 'n stroom besoedel, is misbruik van 'n hulpbron."
+        "why": "Plaaslike mense wat 'n rivier skoonmaak, is 'n gemeenskapsbewaringsprojek. Besoekers wat die natuur geniet sonder om dit te skaad, terwyl plaaslike gidse geld verdien, is ekotoerisme. 'n Fabriek wat 'n stroom besoedel, is misbruik van 'n hulpbron."
       },
       "answer": {
         "a": "2",
@@ -6349,7 +6349,7 @@
         "why": "Eco-tourism creates jobs, lets people sell crafts and gives the community a reason to keep the area natural. It does not allow dumping or new mines."
       },
       "af": {
-        "prompt": "Watter van hierdie is voordele wat eko-toerisme vir 'n plaaslike gemeenskap kan bring? Kies AL.",
+        "prompt": "Watter van hierdie is voordele wat ekotoerisme vir 'n plaaslike gemeenskap kan bring? Kies AL.",
         "options": {
           "a": "werk as gidse, kokke en skoonmakers",
           "b": "toestemming om afval in die reservaat te stort",
@@ -6358,7 +6358,7 @@
           "e": "'n rede om die gebied natuurlik te hou"
         },
         "hint": "Dink aan werk, inkomste en die grond self.",
-        "why": "Eko-toerisme skep werk, laat mense handwerk verkoop en gee die gemeenskap 'n rede om die gebied natuurlik te hou. Dit laat nie storting of nuwe myne toe nie."
+        "why": "Ekotoerisme skep werk, laat mense handwerk verkoop en gee die gemeenskap 'n rede om die gebied natuurlik te hou. Dit laat nie storting of nuwe myne toe nie."
       },
       "answer": ["a", "c", "e"]
     },
@@ -6380,7 +6380,7 @@
       "af": {
         "prompt": "'n Skool, ouers en bure maak saam 'n nabygeleë vleiland skoon en plant inheemse bome. Watter soort projek is dit?",
         "options": {
-          "a": "'n eko-toerismebesigheid",
+          "a": "'n ekotoerismebesigheid",
           "b": "'n mariene reservaat",
           "c": "'n gemeenskapsbewaringsprojek",
           "d": "'n nasionale park"
@@ -6621,7 +6621,7 @@
           "2": "drink, kook en was"
         },
         "hint": "Dink aan wat elke gebruiker elke dag produseer of nodig het.",
-        "why": "Plase besproei gewasse, kragstasies gebruik water vir stoom en afkoeling, myne gebruik dit om erts te verwerk en stof te beheer, en huise gebruik dit vir drink, kook en was."
+        "why": "Plase besproei gewasse, kragstasies gebruik water vir stoom en afkoeling, myne gebruik dit om erts te verwerk en stof te beheer, en huise gebruik dit om te drink, te kook en te was."
       },
       "answer": {
         "a": "4",
@@ -6661,14 +6661,14 @@
         "why": "Gauteng's demand is far higher than its local rivers supply, so water is brought from Lesotho and elsewhere."
       },
       "af": {
-        "prompt": "Hoekom moet ons water van natter gebiede na plekke soos Gauteng pyp?",
+        "prompt": "Hoekom moet ons water met pype van natter gebiede na plekke soos Gauteng bring?",
         "options": {
           "a": "Baie mense en nywerhede is in gebiede sonder genoeg plaaslike water",
           "b": "Gauteng het te veel reën",
           "c": "Water is net vir plase"
         },
         "hint": "Gauteng het die meeste mense.",
-        "why": "Gauteng se aanvraag is baie hoër as wat sy plaaslike riviere voorsien, dus word water van Lesotho en elders gebring."
+        "why": "Gauteng het baie meer water nodig as wat sy plaaslike riviere kan voorsien, dus word water uit Lesotho en elders gebring."
       },
       "answer": "a",
       "mixUps": {
@@ -6697,10 +6697,10 @@
           "a": "herstel lekkende krane",
           "b": "stort kort",
           "c": "vang reënwater vir die tuin op",
-          "d": "gee die tuin middag in die somer water"
+          "d": "maak die tuin in die somer in die middel van die dag nat"
         },
         "hint": "Dink aan maniere om tuis minder water te verkwis.",
-        "why": "Lekke herstel, kort stort en reëntenks spaar water. Middag water gee verloor water deur verdamping."
+        "why": "Lekke herstel, kort stort en reëntenks spaar water. As jy die tuin in die middag natmaak, verdamp baie van die water."
       },
       "answer": ["a", "b", "c"]
     },
@@ -6921,7 +6921,7 @@
       "af": {
         "prompt": "Indringerbome langs riviere gebruik baie water en moet verwyder word.",
         "hint": "Dink aan die Werk vir Water-program.",
-        "why": "Waar: indringerbome soos sommige bloekoms en wattels gebruik baie meer water as plaaslike plante."
+        "why": "Waar: indringerbome soos sommige bloekoms en wattels gebruik baie meer water as inheemse plante."
       },
       "answer": "true"
     },
@@ -7031,7 +7031,7 @@
           "d": "beeste met 'n heining van die rivier se kante weghou"
         },
         "hint": "Dink aan wat die rivier vanaf die grond rondom bereik.",
-        "why": "'n Strook natuurlike plante filtreer afloopwater en hou die walle vas, en om beeste uit te hou, keer vertrapping en mis. Motors was en tuinafval stort besoedel die stroom."
+        "why": "'n Strook natuurlike plante filtreer afloopwater en hou die walle vas, en as beeste weggehou word, vertrap hulle nie die walle nie en kom hul mis nie in die water nie. Motors was en tuinafval stort besoedel die stroom."
       },
       "answer": ["b", "d"]
     },
@@ -7072,6 +7072,18 @@
     {
       "objective": "SSG-G7-T1-01-05",
       "why": "The Term 1 project: each learner draws a sketch map of their own area from their own observations."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "SSG-G7-T4-01-04-Q2",
+      "by": "SSG-G7-T4-01-04-Q2v2",
+      "why": "Guiding tourists is eco-tourism in another question of this topic, so option c was open to doubt. Local people planting trees against erosion is used instead."
+    },
+    {
+      "id": "SSG-G7-T4-01-04-Q6",
+      "by": "SSG-G7-T4-01-04-Q6v2",
+      "why": "Staying at a lodge is not eco-tourism by itself (another question of this topic says so), and it could pass for a community project. The example now shows visitors, nature and local guides."
     }
   ]
 }

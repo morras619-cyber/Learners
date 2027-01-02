@@ -182,6 +182,209 @@
       "now": "3b75a3806dc4a894",
       "why": "Afrikaans model answer: wording and word order only, same facts.",
       "decision": "FD-0140"
+    },
+    {
+      "id": "NST-G6-T4-01-06-W1",
+      "was": "3a762c6e0c2025f4",
+      "now": "7d6b34ab88e03a7b",
+      "why": "Afrikaans model answer and memo point 2: wording only (\"weerkaats\" for \"kaats\"/\"teruggekaats\"), same facts, same number of points.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-01-W1",
+      "was": "a0a862227fe536cd",
+      "now": "3b925c543e4d37fc",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-01-W2",
+      "was": "c033bcbff19f63d5",
+      "now": "7b91088023395e11",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-04-W1",
+      "was": "684e6f7f70f35de8",
+      "now": "07031fa062e3c2c8",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-05-W1",
+      "was": "1659f0a41dc3db0a",
+      "now": "b55968f0c32d118f",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-01-W1",
+      "was": "239a9e536cac9fc3",
+      "now": "c71f1d72c51f6b8a",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-04-W1",
+      "was": "16f25c3fc700e3eb",
+      "now": "6f924b4787b517f7",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-01-W1",
+      "was": "af2981d4b745b7d7",
+      "now": "a4471601a3941469",
+      "why": "Extra accepted answers, nothing removed: The other correct passive word order; the Grade 7 question already accepts it.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-02-W1",
+      "was": "58dacec6991c434d",
+      "now": "50c6d3a4d40cc03b",
+      "why": "Extra accepted answers, nothing removed: 'toneelspeler' is the everyday Afrikaans word and was marked wrong.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T4-04-01-W1",
+      "was": "6c8cfc9e9feb29b5",
+      "now": "65f672e039d20405",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T4-04-02-W1",
+      "was": "f8ea0942515e45c4",
+      "now": "959165df9828f496",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-03-W1",
+      "was": "066c3158da3e2cb3",
+      "now": "d4490cc6c4a12250",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T1-04-01-W1",
+      "was": "141091ced4ccf36f",
+      "now": "9e5c34a2139fdddc",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T1-04-01-W2",
+      "was": "5beb36fbe330d266",
+      "now": "2982eea3be74c7b5",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T1-04-04-W1",
+      "was": "5f79b4cca9ecbf93",
+      "now": "873798a24934862e",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T2-04-01-W1",
+      "was": "d3c892f3c335edf4",
+      "now": "371fb3ccf990f3e3",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T2-04-02-W2",
+      "was": "6ef03c768bd3f86b",
+      "now": "37cf5a4088b972f1",
+      "why": "Extra accepted answers, nothing removed: 'gaan' + verb is also a correct Afrikaans future.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T3-02-01-W1",
+      "was": "103ea41c51de1bc1",
+      "now": "91ee6e05ba6ba877",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T3-04-01-W1",
+      "was": "0ab08ecc60c8da35",
+      "now": "67715b5352b690b9",
+      "why": "Extra accepted answers, nothing removed: The other correct passive word order; the Grade 7 question already accepts it.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T3-04-02-W1",
+      "was": "40d4208e48a4db59",
+      "now": "7b1ca504d3f4cb01",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T4-02-03-W2",
+      "was": "efad018ba666cd72",
+      "now": "8e073ada8c2131a9",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T4-03-02-W1",
+      "was": "b5b2b5d93e5c3d54",
+      "now": "55c80ce31e9d8dab",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T4-04-01-W1",
+      "was": "1cb141c5ce7697cc",
+      "now": "5925765af4f60b58",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T4-04-02-W1",
+      "was": "fbf634c6af5952fe",
+      "now": "5d1e215573648074",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G7-T1-04-02-W1",
+      "was": "2e5782cf28b08085",
+      "now": "043e6239e5b17f7f",
+      "why": "Extra accepted answers, nothing removed: 'mislei' means the same as 'flous' and 'bedrieg'.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G7-T1-04-03-W1",
+      "was": "96dcb442c0949893",
+      "now": "0072adc295af0edd",
+      "why": "Extra accepted answers, nothing removed: Two more right opposites with the same meaning as 'nors' and 'ongeskik'.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G7-T2-02-01-W2",
+      "was": "00411fed0a7b4815",
+      "now": "caff72eff45500b9",
+      "why": "Extra accepted answers, nothing removed: Two more ways to write the same amount.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G7-T2-02-02-W1",
+      "was": "3ae0de2e17eeb76e",
+      "now": "21dcb777b935c62c",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G7-T3-02-01-W1",
+      "was": "08fafdc010ddcf98",
+      "now": "38e0f8db21a9029a",
+      "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
+      "decision": "FD-0142"
     }
   ],
   "memos": {

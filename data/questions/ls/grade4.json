@@ -20,15 +20,15 @@
         "why": "A strength is a skill or a good quality, like drawing well. Height, shoes or where you live are not strengths."
       },
       "af": {
-        "prompt": "Watter een hiervan is 'n persoonlike sterk punt?",
+        "prompt": "Watter een van hierdie is 'n persoonlike sterkpunt?",
         "options": {
           "a": "Om nuwe skoene te hê",
           "b": "Om goed te kan teken",
           "c": "Om naby die skool te woon",
           "d": "Om lank te wees"
         },
-        "hint": "'n Sterk punt is iets wat jy goed kan doen, of 'n goeie eienskap wat jy het.",
-        "why": "'n Sterk punt is 'n vaardigheid of 'n goeie eienskap, soos om goed te teken. Lengte, skoene of waar jy woon, is nie sterk punte nie."
+        "hint": "'n Sterkpunt is iets wat jy goed kan doen, of 'n goeie eienskap wat jy het.",
+        "why": "'n Sterkpunt is 'n vaardigheid of 'n goeie eienskap, soos om goed te teken. Lengte, skoene of waar jy woon, is nie sterkpunte nie."
       },
       "answer": "b"
     },
@@ -48,7 +48,7 @@
         "why": "Kindness is a good quality and maths is a skill, so both are strengths. A cap and a birthday are not."
       },
       "af": {
-        "prompt": "Sipho is vriendelik en goed in wiskunde. Wat is sy sterk punte?",
+        "prompt": "Sipho is vriendelik en goed in wiskunde. Wat is sy sterkpunte?",
         "options": {
           "a": "Wiskunde",
           "b": "Sy verjaarsdag",
@@ -56,7 +56,7 @@
           "d": "Vriendelikheid"
         },
         "hint": "Soek die eienskappe en vaardighede.",
-        "why": "Vriendelikheid is 'n goeie eienskap en wiskunde is 'n vaardigheid, so albei is sterk punte. 'n Pet en 'n verjaarsdag is nie."
+        "why": "Vriendelikheid is 'n goeie eienskap en wiskunde is 'n vaardigheid. Daarom is albei sterkpunte. 'n Pet en 'n verjaarsdag is nie."
       },
       "answer": ["a", "d"]
     },
@@ -70,9 +70,9 @@
         "why": "Every person has strengths. They are often different, which is why we can learn from each other."
       },
       "af": {
-        "prompt": "Almal het sterk punte, en ander mense se sterk punte kan anders as ons s'n wees.",
+        "prompt": "Almal het sterkpunte, en ander mense se sterkpunte kan anders as ons s'n wees.",
         "hint": "Dink aan jou klas: is almal goed in dieselfde dinge?",
-        "why": "Elke mens het sterk punte. Hulle verskil dikwels, en daarom kan ons by mekaar leer."
+        "why": "Elke mens het sterkpunte. Hulle verskil dikwels, en daarom kan ons by mekaar leer."
       },
       "answer": "true"
     },
@@ -92,15 +92,15 @@
         "why": "Being glad for a friend and learning from her shows respect. Another person's strength does not take anything away from Kabelo; he has his own strengths too."
       },
       "af": {
-        "prompt": "Kabelo is nie goed met sokker nie, maar sy vriendin Ayanda is. Wat is die mees respekvolle manier vir Kabelo om na Ayanda se sterk punt te kyk?",
+        "prompt": "Kabelo is nie goed met sokker nie, maar sy vriendin Ayanda is. Wat is die mees respekvolle manier vir Kabelo om na Ayanda se sterkpunt te kyk?",
         "options": {
-          "a": "Besluit dat hy glad geen sterk punte het nie",
+          "a": "Besluit dat hy glad geen sterkpunte het nie",
           "b": "Sê vir Ayanda sokker is 'n mors van tyd",
           "c": "Hou op om met Ayanda te speel by pouse",
           "d": "Wees bly vir Ayanda en leer wenke by haar"
         },
-        "hint": "Dink daaraan hoe mense by mekaar se sterk punte kan leer.",
-        "why": "Om bly te wees vir 'n vriendin en by haar te leer, wys respek. Iemand anders se sterk punt neem niks van Kabelo weg nie; hy het ook sy eie sterk punte."
+        "hint": "Dink daaraan hoe mense by mekaar se sterkpunte kan leer.",
+        "why": "Dit wys respek as ons bly is vir 'n vriendin en by haar leer. Iemand anders se sterkpunt neem niks van Kabelo weg nie; hy het ook sy eie sterkpunte."
       },
       "answer": "d",
       "mixUps": {
@@ -119,9 +119,9 @@
         "why": "Many strengths never win prizes: being kind, patient, honest or a good listener are strengths too."
       },
       "af": {
-        "prompt": "'n Sterk punt is gewoonlik iets waarvoor iemand 'n prys kan wen.",
-        "hint": "Dink aan die verskillende soorte sterk punte wat mense kan hê.",
-        "why": "Baie sterk punte wen nooit pryse nie: om vriendelik, geduldig, eerlik of 'n goeie luisteraar te wees, is ook sterk punte."
+        "prompt": "'n Sterkpunt is gewoonlik iets waarvoor iemand 'n prys kan wen.",
+        "hint": "Dink aan die verskillende soorte sterkpunte wat mense kan hê.",
+        "why": "Baie sterkpunte wen nooit pryse nie: om vriendelik, geduldig, eerlik of 'n goeie luisteraar te wees, is ook sterkpunte."
       },
       "answer": "false",
       "mixUps": {
@@ -150,7 +150,7 @@
         "why": "Each job uses a strength: drawing for pictures, reading aloud for the report, counting for money, patience for helping someone new."
       },
       "af": {
-        "prompt": "'n Groep maak 'n klasprojek. Pas elke persoon se sterk punt by die taak wat dit die beste gebruik.",
+        "prompt": "'n Groep maak 'n klasprojek. Pas elke persoon se sterkpunt by die taak wat dit die beste gebruik.",
         "options": {
           "a": "Goed met teken",
           "b": "Goed met hardop lees",
@@ -164,7 +164,7 @@
           "s": "Pas die koekverkoping se geld op"
         },
         "hint": "Vra watter taak elke vaardigheid of eienskap nodig het.",
-        "why": "Elke taak gebruik 'n sterk punt: teken vir prente, hardop lees vir die verslag, tel vir geld, geduld om iemand nuuts te help."
+        "why": "Elke taak gebruik 'n sterkpunt: teken vir prente, hardop lees vir die verslag, tel vir geld, geduld om iemand nuuts te help."
       },
       "answer": {
         "a": "p",
@@ -189,15 +189,15 @@
         "why": "Riding safely is a skill Zola has. Owning a bicycle, its colour or living near a shop are not strengths."
       },
       "af": {
-        "prompt": "Watter sin beskryf een van Zola se sterk punte?",
+        "prompt": "Watter sin beskryf een van Zola se sterkpunte?",
         "options": {
           "a": "Zola kan veilig fiets ry",
           "b": "Zola het 'n nuwe fiets",
           "c": "Zola se fiets is helderrooi",
           "d": "Zola woon reg langs 'n groot fietswinkel"
         },
-        "hint": "'n Sterk punt is iets wat iemand goed kan doen of 'n goeie eienskap wat hulle het.",
-        "why": "Om veilig fiets te ry, is 'n vaardigheid wat Zola het. Om 'n fiets te besit, sy kleur of om naby 'n winkel te woon, is nie sterk punte nie."
+        "hint": "'n Sterkpunt is iets wat iemand goed kan doen, of 'n goeie eienskap.",
+        "why": "Zola kan veilig fiets ry. Dit is 'n vaardigheid. Die fiets self, sy kleur en waar Zola woon, is nie sterkpunte nie."
       },
       "answer": "a",
       "mixUps": {
@@ -221,7 +221,7 @@
         "why": "Perseverance means not giving up when something is hard. Honesty is telling the truth; neatness is keeping things tidy."
       },
       "af": {
-        "prompt": "Iemand wat aanhou probeer as 'n taak moeilik is, wys die sterk punt van ___.",
+        "prompt": "Iemand wat aanhou probeer as 'n taak moeilik is, wys die sterkpunt van ___.",
         "options": {
           "a": "deursettingsvermoë",
           "b": "netheid",
@@ -257,10 +257,10 @@
           "a": "Haar nuwe rok",
           "b": "Om laaste te sing",
           "c": "Net geluk",
-          "d": "Oefen en haar sterk punt gebruik"
+          "d": "Oefen en haar sterkpunt gebruik"
         },
         "hint": "Wat het sy elke dag gedoen?",
-        "why": "Lerato het haar sterk punt, sing, gebruik en geoefen. Sukses kom dikwels wanneer ons ons sterk punte gebruik en hard werk."
+        "why": "Lerato het haar sterkpunt, sing, gebruik en geoefen. Sukses kom dikwels wanneer ons ons sterkpunte gebruik en hard werk."
       },
       "answer": "d"
     },
@@ -288,7 +288,7 @@
           "d": "'n Moeilike legkaart klaarmaak"
         },
         "hint": "'n Prestasie is iets waarvoor jy gewerk het en reggekry het.",
-        "why": "Om te leer swem, 'n moeilike legkaart klaar te maak en 'n sertifikaat te verdien, verg almal moeite. Laat slaap is nie 'n prestasie nie."
+        "why": "Dit verg moeite om te leer swem, 'n moeilike legkaart klaar te maak of 'n sertifikaat te verdien. Laat slaap is nie 'n prestasie nie."
       },
       "answer": ["a", "c", "d"]
     },
@@ -324,15 +324,15 @@
         "why": "Building a model bridge uses Bongani's strength and took effort. A lift, a party or a gift just happened to him."
       },
       "af": {
-        "prompt": "Bongani is goed daarmee om dinge te bou. Watter prestasie het heel waarskynlik uit hierdie sterk punt gekom?",
+        "prompt": "Bongani is goed daarmee om dinge te bou. Watter prestasie kom waarskynlik die meeste uit hierdie sterkpunt?",
         "options": {
           "a": "Sy modelbrug het 'n prys gewen",
           "b": "Sy ouma het vir hom 'n nuwe trui gegee",
           "c": "Hy het 'n groot verjaarsdagpartytjie gehad",
-          "d": "Hy het in die reën skool toe gery"
+          "d": "Iemand het hom in die reën skool toe gebring"
         },
-        "hint": "'n Prestasie is iets waarvoor iemand gewerk het, nie iets wat net met hulle gebeur het nie.",
-        "why": "Om 'n modelbrug te bou, gebruik Bongani se sterk punt en het moeite gekos. 'n Saamrygeleentheid, 'n partytjie of 'n geskenk het net met hom gebeur."
+        "hint": "'n Prestasie is iets waarvoor iemand gewerk het, nie iets wat net gebeur het nie.",
+        "why": "Bongani het sy sterkpunt gebruik om 'n modelbrug te bou, en dit het moeite gekos. Die ander dinge, soos 'n partytjie of 'n geskenk, het net met hom gebeur."
       },
       "answer": "a",
       "mixUps": {
@@ -367,7 +367,7 @@
           "e": "Sy het saam met haar tante brood leer bak"
         },
         "hint": "Soek dinge waaraan Thando gewerk en wat sy reggekry het.",
-        "why": "Om brood te leer bak en na 'n groentetuin om te sien, het moeite gekos, so dit is prestasies. TV kyk, 'n geskenk en laat slaap is nie."
+        "why": "Thando het moeite gedoen om brood te leer bak en na 'n groentetuin om te sien. Daarom is dit prestasies. TV kyk, 'n geskenk en laat slaap is nie."
       },
       "answer": ["d", "e"]
     },
@@ -383,7 +383,7 @@
       "af": {
         "prompt": "'n Prestasie kan iets kleins wees, soos 'n jong kind wat leer om skoenveters sonder hulp vas te maak.",
         "hint": "Dink na oor wat iets 'n prestasie maak.",
-        "why": "'n Prestasie is iets waarvoor iemand gewerk het en wat hulle reggekry het. Dit hoef nie groot te wees of 'n trofee te wen nie."
+        "why": "'n Prestasie is iets waarvoor iemand gewerk en wat die persoon reggekry het. Dit hoef nie groot te wees of 'n trofee te wen nie."
       },
       "answer": "true",
       "mixUps": {
@@ -413,8 +413,8 @@
           "c": "Sy sluit by die atletiekspan aan",
           "d": "Sy oefen drie keer per week saam met die span"
         },
-        "hint": "Sy moes eers van haar sterk punt weet voordat sy dit kon gebruik.",
-        "why": "Palesa het haar sterk punt raakgesien, by die span aangesluit, geoefen en toe haar beste tyd gehardloop. Sukses groei dikwels uit 'n sterk punt wat gebruik en geoefen word."
+        "hint": "Sy moes eers van haar sterkpunt weet voordat sy dit kon gebruik.",
+        "why": "Palesa het haar sterkpunt raakgesien, by die span aangesluit, geoefen en toe haar beste tyd gehardloop. Sukses groei dikwels uit 'n sterkpunt wat gebruik en geoefen word."
       },
       "answer": ["b", "c", "d", "a"]
     },
@@ -436,13 +436,13 @@
       "af": {
         "prompt": "Hoekom kan prestasies iemand help om meer selfvertroue te hê?",
         "options": {
-          "a": "Dit wys wat die persoon kan doen as hulle probeer",
+          "a": "Dit wys wat die persoon kan doen as hy of sy probeer",
           "b": "Dit beteken die persoon hoef nooit weer te oefen nie",
           "c": "Dit beteken die persoon sal elke keer wen",
           "d": "Dit maak die persoon beter as ander mense"
         },
-        "hint": "Dink na oor wat 'n prestasie iemand oor hulself leer.",
-        "why": "'n Prestasie wys iemand wat hulle kan doen as hulle probeer. Dit maak hulle nie beter as ander nie, en hulle sal steeds moet oefen."
+        "hint": "Dink aan wat iemand uit 'n prestasie oor homself of haarself leer.",
+        "why": "'n Prestasie wys iemand wat hy of sy kan doen as hy of sy probeer. Dit maak die persoon nie beter as ander nie, en oefening bly nodig."
       },
       "answer": "a",
       "mixUps": {
@@ -475,7 +475,7 @@
           "d": "'n Doel aanteken"
         },
         "hint": "Watter een het nie volgens plan verloop nie?",
-        "why": "Om jou woorde te vergeet, is iets wat nie goed gegaan het nie. Almal het sulke ervarings."
+        "why": "As jy jou woorde vergeet, het iets nie goed gegaan nie. Almal het sulke ervarings."
       },
       "answer": "b"
     },
@@ -549,7 +549,7 @@
           "e": "Die leeskenteken wen"
         },
         "hint": "Soek dinge wat nie uitgedraai het soos die persoon gehoop het nie.",
-        "why": "Om 'n netbalwedstryd te verloor, 'n koek wat insak en minder punte as wat gehoop is, het nie volgens plan verloop nie. 'n Kenteken wen en 'n vriend help het goed gegaan."
+        "why": "'n Verlore netbalwedstryd, 'n koek wat insak en minder punte as gehoop het nie volgens plan verloop nie. 'n Kenteken wen en 'n vriend help, het goed gegaan."
       },
       "answer": ["b", "c", "d"]
     },
@@ -576,7 +576,7 @@
           "c": "Teleurgesteld",
           "d": "Opgewonde om dit te wys"
         },
-        "hint": "Dink hoe mense dikwels voel as iets waaraan hulle hard gewerk het, sleg gaan.",
+        "hint": "Dink aan hoe mense dikwels voel as iets waaraan hulle hard gewerk het, sleg gaan.",
         "why": "Dis normaal om teleurgesteld te voel as iets sleg gaan. Die gevoel gaan gewoonlik oor, en Ruth kan leer uit wat gebeur het."
       },
       "answer": "c",
@@ -596,8 +596,8 @@
         "why": "When something goes badly, it often shows which part needs more practice. It does not mean the person cannot do it."
       },
       "af": {
-        "prompt": "'n Minder suksesvolle ervaring kan iemand wys wat hulle volgende moet oefen.",
-        "hint": "Dink wat iemand kan uitvind as iets sleg gaan.",
+        "prompt": "'n Minder suksesvolle ervaring kan iemand wys wat om volgende te oefen.",
+        "hint": "Dink aan wat iemand kan uitvind as iets sleg gaan.",
         "why": "As iets sleg gaan, wys dit dikwels watter deel meer oefening nodig het. Dit beteken nie die persoon kan dit nie doen nie."
       },
       "answer": "true",
@@ -628,7 +628,7 @@
           "c": "Mense wat dit het, het nie genoeg omgegee nie",
           "d": "Grootmense het dit nie meer nadat hulle skool klaarmaak nie"
         },
-        "hint": "Dink wat gebeur terwyl enigiemand iets nuuts leer.",
+        "hint": "Dink aan wat gebeur terwyl enigiemand iets nuuts leer.",
         "why": "Almal, op elke ouderdom, leer nog, en foute is deel van leer. Terugslae kom nie daarvan dat iemand nie omgee nie, en hulle hou nie op as mense grootword nie."
       },
       "answer": "a",
@@ -662,7 +662,7 @@
           "d": "Roosterbrood by ontbyt laat brand"
         },
         "hint": "Kyk eers waar elkeen gebeur het.",
-        "why": "Om die roosterbrood by ontbyt te laat brand, het by die huis gebeur. Die speltoets, sportdag en vergete huiswerk het almal by die skool gebeur."
+        "why": "Die roosterbrood het by die huis gebrand. Die speltoets, sportdag en vergete huiswerk het almal by die skool gebeur."
       },
       "answer": "d",
       "mixUps": {
@@ -687,7 +687,7 @@
         "why": "Using a strength (drawing) to work on something hard (reading) turns a difficulty into learning."
       },
       "af": {
-        "prompt": "Amy kan goed teken, maar vind lees moeilik. Hoe kan haar sterk punt help?",
+        "prompt": "Amy kan goed teken, maar vind lees moeilik. Hoe kan haar sterkpunt help?",
         "options": {
           "a": "Sy hou op lees",
           "b": "Sy steek haar boek weg",
@@ -695,7 +695,7 @@
           "d": "Sy teken net in die klas"
         },
         "hint": "Gebruik waarin sy goed is om te help met wat moeilik is.",
-        "why": "Om 'n sterk punt (teken) te gebruik vir iets moeiliks (lees), maak van 'n probleem 'n leerervaring."
+        "why": "Amy gebruik haar sterkpunt (teken) vir iets moeiliks (lees). So maak sy van 'n probleem 'n leerervaring."
       },
       "answer": "c"
     },
@@ -759,7 +759,7 @@
         "why": "Jabu can use his reading strength to understand each problem. Skipping, reading something else or copying does not help him learn."
       },
       "af": {
-        "prompt": "Jabu is 'n sterk leser, maar vind wiskunde-woordprobleme moeilik. Hoe kan sy sterk punt hom help?",
+        "prompt": "Jabu is 'n sterk leser, maar vind wiskunde-woordprobleme moeilik. Hoe kan sy sterkpunt hom help?",
         "options": {
           "a": "Hy lees elke probleem stadig en soek die vraag",
           "b": "Hy slaan elke woordprobleem oor en doen net die gewone somme",
@@ -767,7 +767,7 @@
           "d": "Hy skryf 'n vriend se antwoorde af"
         },
         "hint": "Gebruik waarin hy goed is om aan die moeilike deel te werk.",
-        "why": "Jabu kan sy sterk punt, lees, gebruik om elke probleem te verstaan. Om dit oor te slaan, iets anders te lees of af te skryf, help hom nie om te leer nie."
+        "why": "Jabu kan sy sterkpunt, lees, gebruik om elke probleem te verstaan. As hy dit oorslaan, iets anders lees of afskryf, leer hy niks."
       },
       "answer": "a",
       "mixUps": {
@@ -792,15 +792,15 @@
         "why": "Reading about role models shows how they kept going and gives ideas for our own goals. Their clothes or money are not what makes them role models."
       },
       "af": {
-        "prompt": "Watter is goeie redes om oor rolmodelle te lees?",
+        "prompt": "Watter van hierdie is goeie redes om oor rolmodelle te lees?",
         "options": {
           "a": "Om te leer hoe hulle aangehou het toe dinge moeilik was",
           "b": "Om idees te kry om ons eie doelwitte te bereik",
           "c": "Om die klere en haarstyle wat hulle dra, na te maak",
           "d": "Om uit te vind hoeveel geld en motors hulle het"
         },
-        "hint": "Dink wat 'n rolmodel se storie 'n leser kan leer.",
-        "why": "Om oor rolmodelle te lees, wys hoe hulle aangehou het en gee idees vir ons eie doelwitte. Hul klere of geld maak hulle nie rolmodelle nie."
+        "hint": "Dink aan wat 'n rolmodel se storie 'n leser kan leer.",
+        "why": "As ons oor rolmodelle lees, sien ons hoe hulle aangehou het en kry ons idees vir ons eie doelwitte. Hul klere of geld maak hulle nie rolmodelle nie."
       },
       "answer": ["a", "b"]
     },
@@ -814,7 +814,7 @@
         "why": "Reading for enjoyment builds reading skills, new words and ideas, even without a test."
       },
       "af": {
-        "prompt": "Om 'n storie net vir pret te lees, is 'n goeie manier om tyd te gebruik, selfs as daar nie 'n toets oor is nie.",
+        "prompt": "Dit is 'n goeie manier om tyd te gebruik as iemand 'n storie net vir pret lees, selfs al is daar nie 'n toets daaroor nie.",
         "hint": "Dink na oor wat lees vir genot vir 'n leser gee.",
         "why": "Lees vir genot bou leesvaardighede, nuwe woorde en idees, selfs sonder 'n toets."
       },
@@ -847,7 +847,7 @@
           "d": "'n Sokkerster wat opgee elke keer as sy span agter is"
         },
         "hint": "'n Rolmodel is iemand wie se dade die moeite werd is om by te leer.",
-        "why": "Die verpleegster het aangehou toe dinge moeilik was en help nou ander. Om beroemd, ryk of 'n sportster te wees, maak iemand nie 'n goeie voorbeeld nie."
+        "why": "Die verpleegster het aangehou toe dinge moeilik was en help nou ander. Iemand is nie 'n goeie voorbeeld net omdat hy of sy beroemd, ryk of 'n sportster is nie."
       },
       "answer": "c",
       "mixUps": {
@@ -917,7 +917,7 @@
         "why": "Healthy food, enough sleep and washing care for the body. Skipping breakfast every day does not."
       },
       "af": {
-        "prompt": "Watter is maniere waarop mense na hul liggame kan omsien?",
+        "prompt": "Watter van hierdie is maniere waarop mense na hul liggame kan omsien?",
         "options": {
           "a": "Gesonde voedsel eet",
           "b": "Elke dag was",
@@ -925,7 +925,7 @@
           "d": "Elke dag ontbyt oorslaan"
         },
         "hint": "Watter een hou jou sterk en gesond?",
-        "why": "Gesonde voedsel, genoeg slaap en was sorg vir die liggaam. Om elke dag ontbyt oor te slaan, doen dit nie."
+        "why": "Gesonde voedsel, genoeg slaap en gereelde was hou die liggaam gesond. As iemand elke dag ontbyt oorslaan, kry die liggaam nie wat dit nodig het nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -948,12 +948,12 @@
         "prompt": "Hoe kan jy respek vir ander mense se liggame wys?",
         "options": {
           "a": "Druk in die tou in",
-          "b": "Vra voordat jy aan iemand raak of hom drukkie gee",
+          "b": "Vra voordat jy aan iemand raak of iemand 'n drukkie gee",
           "c": "Lag oor hoe iemand lyk",
           "d": "Gryp iemand se arm in 'n speletjie"
         },
         "hint": "Respek beteken om te dink hoe die ander persoon voel.",
-        "why": "Om eers te vra, respekteer die ander persoon se keuse. Druk, gryp of lag vir iemand doen dit nie."
+        "why": "As jy eers vra, respekteer jy die ander persoon se keuse. Druk, gryp of vir iemand lag, doen dit nie."
       },
       "answer": "b"
     },
@@ -967,7 +967,7 @@
         "why": "Teasing about looks hurts people. Respect means accepting how others look."
       },
       "af": {
-        "prompt": "Om iemand te terg oor hoe hulle lyk, is 'n manier om hul liggaam te respekteer.",
+        "prompt": "As jy iemand terg oor hoe die persoon lyk, respekteer jy daardie persoon se liggaam.",
         "hint": "Hoe sou die persoon wat geterg word, voel?",
         "why": "Terg oor voorkoms maak mense seer. Respek beteken om te aanvaar hoe ander lyk."
       },
@@ -996,8 +996,8 @@
           "c": "Speel tot hy duiselig voel sodat hy fikser word",
           "d": "Drink net gaskoeldrank vir energie"
         },
-        "hint": "Dink wat die liggaam verloor as dit warm en besig is.",
-        "why": "In die hitte verloor die liggaam water deur sweet, so om water te drink en in die skaduwee te rus, sorg daarvoor. Speel tot hy duiselig is, net gaskoeldrank of geen middagete nie, skaad die liggaam."
+        "hint": "Dink aan wat die liggaam verloor as dit warm en besig is.",
+        "why": "In die hitte verloor die liggaam water deur sweet. Daarom moet Lwazi water drink en in die skaduwee rus. Dit is sleg vir die liggaam om te speel tot hy duiselig is, net gaskoeldrank te drink of middagete oor te slaan."
       },
       "answer": "b",
       "mixUps": {
@@ -1048,9 +1048,9 @@
         "why": "Each person decides about their own body. When someone says \"Stop\", stopping straight away shows respect."
       },
       "af": {
-        "prompt": "Om 'n kielie- of stoeispeletjie te stop wanneer die ander persoon \"Stop\" sê, wys respek vir hul liggaam.",
+        "prompt": "As die ander persoon in 'n kielie- of stoeispeletjie \"Stop\" sê en jy hou op, wys jy respek vir daardie persoon se liggaam.",
         "hint": "Dink na oor wie besluit wat met iemand se liggaam gebeur.",
-        "why": "Elke persoon besluit oor hul eie liggaam. As iemand \"Stop\" sê, wys dit respek om dadelik op te hou."
+        "why": "Elke persoon besluit oor sy of haar eie liggaam. As iemand \"Stop\" sê, wys dit respek as ons dadelik ophou."
       },
       "answer": "true",
       "mixUps": {
@@ -1080,7 +1080,7 @@
           "c": "Elke mens moet gemaklik voel en nie gedruk word nie",
           "d": "Mense in toue gee nie om as hulle gestamp word nie"
         },
-        "hint": "Dink hoe iemand voel as iemand te naby staan of hulle stamp.",
+        "hint": "Dink aan hoe iemand voel as 'n ander persoon te naby staan of stamp.",
         "why": "Almal moet gemaklik en veilig voel. Respek gaan oor die ander persoon se gevoelens, nie oor spoed of wie kyk nie."
       },
       "answer": "c",
@@ -1108,13 +1108,13 @@
       "af": {
         "prompt": "Naledi het al twee dae lank 'n seer tand. Wat is die beste manier vir haar om na haar liggaam om te sien?",
         "options": {
-          "a": "Sê vir 'n vertroude volwassene en gaan kliniek toe",
+          "a": "Sê vir 'n grootmens wat sy vertrou en gaan kliniek toe",
           "b": "Wag stil en hoop die pyn gaan weg",
           "c": "Kou lekkers aan die ander kant van haar mond",
           "d": "Steek die pyn weg sodat niemand bekommerd is nie"
         },
         "hint": "Wie kan haar help om die tand te laat nagaan?",
-        "why": "As Naledi 'n volwassene wat sy vertrou, vertel, kan sy by 'n kliniek of tandarts hulp kry. Wag, die pyn wegsteek of lekkers kou kan dit erger maak."
+        "why": "As Naledi vir 'n grootmens vertel wat sy vertrou, kan sy by 'n kliniek of tandarts hulp kry. Wag, die pyn wegsteek of lekkers kou kan dit erger maak."
       },
       "answer": "a",
       "mixUps": {
@@ -1147,7 +1147,7 @@
           "d": "Om gesond en veilig te bly"
         },
         "hint": "Wat gebeur as ons na onsself omsien?",
-        "why": "Om ons liggame te respekteer, hou ons gesond en veilig."
+        "why": "As ons ons liggame respekteer en daarna omsien, bly ons gesond en veilig."
       },
       "answer": "d"
     },
@@ -1161,7 +1161,7 @@
         "why": "When people respect each other's bodies, everyone can feel safe at school and at home."
       },
       "af": {
-        "prompt": "Om ander mense se liggame te respekteer, help almal om veilig te voel.",
+        "prompt": "As ons ander mense se liggame respekteer, help dit almal om veilig te voel.",
         "hint": "Dink aan 'n klaskamer waar niemand druk of gryp nie.",
         "why": "As mense mekaar se liggame respekteer, kan almal veilig voel by die skool en by die huis."
       },
@@ -1210,16 +1210,16 @@
         "why": "Hurting someone can cause pain, and respect helps people feel trusted and cared for. Prizes, chores or thinking some bodies matter more are not good reasons."
       },
       "af": {
-        "prompt": "Watter is goeie redes om ander mense se liggame te respekteer?",
+        "prompt": "Watter van hierdie is goeie redes om ander mense se liggame te respekteer?",
         "options": {
           "a": "Sodat die onderwyser 'n prys gee",
           "b": "Mense voel dan vertrou en versorg",
           "c": "Sodat ander ons take sal doen",
-          "d": "Om iemand seer te maak, kan pyn veroorsaak wat bly",
+          "d": "As ons iemand seermaak, kan die pyn lank aanhou",
           "e": "Omdat net grootmense se liggame saak maak"
         },
-        "hint": "Dink hoe mense voel en wat met hulle kan gebeur.",
-        "why": "Om iemand seer te maak, kan pyn veroorsaak, en respek help mense om vertrou en versorg te voel. Pryse, take of die idee dat sommige liggame meer saak maak, is nie goeie redes nie."
+        "hint": "Dink aan hoe mense voel en wat met hulle kan gebeur.",
+        "why": "As ons iemand seermaak, veroorsaak dit pyn. Respek help mense om vertrou en versorg te voel. Pryse, take of die idee dat sommige liggame meer saak maak, is nie goeie redes nie."
       },
       "answer": ["b", "d"]
     },
@@ -1233,9 +1233,9 @@
         "why": "Every person needs a healthy, safe body, whether they play sport or not. Respecting one's body matters for everyone."
       },
       "af": {
-        "prompt": "Om 'n mens se eie liggaam te respekteer, is belangrik vir mense wat sport speel, maar nie vir ander nie.",
+        "prompt": "Mense wat sport speel, moet hul eie liggaam respekteer, maar vir ander mense is dit nie belangrik nie.",
         "hint": "Dink na oor wie 'n gesonde, veilige liggaam nodig het.",
-        "why": "Elke mens het 'n gesonde, veilige liggaam nodig, of hulle sport speel of nie. Om die liggaam te respekteer, is vir almal belangrik."
+        "why": "Elke mens het 'n gesonde, veilige liggaam nodig, of hulle sport speel of nie. Daarom is dit vir almal belangrik om hul liggaam te respekteer."
       },
       "answer": "false",
       "mixUps": {
@@ -1265,8 +1265,8 @@
           "c": "Helmets is vanjaar die mode onder fietsryers",
           "d": "Sy beskerm haar kop teen beserings"
         },
-        "hint": "Dink wat met Tumi kan gebeur as sy van haar fiets afval.",
-        "why": "'n Helmet beskerm die kop as Tumi val. Om haar liggaam te respekteer, is belangriker as wat vriende sê."
+        "hint": "Dink aan wat met Tumi kan gebeur as sy van haar fiets afval.",
+        "why": "'n Helmet beskerm die kop as Tumi val. Dit is belangriker dat sy haar liggaam respekteer as wat haar vriende sê."
       },
       "answer": "d",
       "mixUps": {
@@ -1298,7 +1298,7 @@
           "c": "Ekstra slaap laat mense sommer oornag baie langer word",
           "d": "Die liggaam groei, herstel en kry energie as dit rus"
         },
-        "hint": "Dink wat die liggaam doen terwyl iemand slaap.",
+        "hint": "Dink aan wat die liggaam doen terwyl iemand slaap.",
         "why": "Terwyl iemand rus en slaap, groei die liggaam, herstel homself en kry energie vir die volgende dag. Slaap is elke dag nodig, nie net as iemand siek is nie."
       },
       "answer": "d",
@@ -1397,7 +1397,7 @@
         "why": "Arguing over the TV, a ball or a turn are conflicts. Sharing lunch is not."
       },
       "af": {
-        "prompt": "Watter is voorbeelde van konflik?",
+        "prompt": "Watter van hierdie is voorbeelde van konflik?",
         "options": {
           "a": "Vriende wat oor 'n bal baklei",
           "b": "Twee broers wat oor die TV stry",
@@ -1443,13 +1443,13 @@
       "af": {
         "prompt": "Watter situasie is 'n konflik?",
         "options": {
-          "a": "Albei tweelinge wil voor sit en hulle stry",
+          "a": "Die tweeling stry omdat albei voor wil sit",
           "b": "Die tweeling stem in om die laaste appel te deel",
           "c": "Die tweeling lees stil in aparte kamers",
           "d": "Die tweeling kies om die beurt 'n speletjie"
         },
         "hint": "'n Konflik is 'n meningsverskil tussen mense.",
-        "why": "Die tweeling wat oor die voorste sitplek stry, verskil, so dit is konflik. Beurte maak, deel en stil lees wys mense wat goed oor die weg kom."
+        "why": "Die tweeling stry oor die voorste sitplek. Hulle verskil, en daarom is dit konflik. Mense wat beurte maak, deel en stil lees, kom goed oor die weg."
       },
       "answer": "a",
       "mixUps": {
@@ -1480,7 +1480,7 @@
         "why": "Conflicts have different causes: hurtful words, wanting the same thing, a misunderstanding, or feeling treated unfairly."
       },
       "af": {
-        "prompt": "Pas elke konflik by wat dit veroorsaak het.",
+        "prompt": "Pas elke konflik by die oorsaak daarvan.",
         "options": {
           "a": "Lucy kry nooit 'n beurt om te kolf nie",
           "b": "Thabo skel Sam met 'n lelike naam uit",
@@ -1546,7 +1546,7 @@
           "d": "'n Klasmaat se plek vat sonder om te vra"
         },
         "hint": "Watter optrede kan 'n ander leerder ontstel of kwaad maak?",
-        "why": "Om 'n klasmaat se plek sonder vra te vat en vir 'n klasmaat te lag, kan ander ontstel en konflik begin. Dankie sê en in die ry wag doen dit nie."
+        "why": "As ons 'n klasmaat se plek vat sonder om te vra of vir 'n klasmaat lag, kan dit ander ontstel en konflik begin. Dankie sê en in die ry wag doen dit nie."
       },
       "answer": ["a", "d"]
     },
@@ -1628,11 +1628,11 @@
         "options": {
           "a": "Maak beurte, elkeen 'n swaai",
           "b": "Breek die swaai",
-          "c": "Trek die ander af",
+          "c": "Trek die ander een van die swaai af",
           "d": "Huil tot jy dit kry"
         },
         "hint": "Watter manier is regverdig vir albei?",
-        "why": "Beurte maak is regverdig, so albei vriende kry 'n kans en daar is geen rusie nie."
+        "why": "Beurte maak is regverdig. Albei vriende kry 'n kans en daar is geen rusie nie."
       },
       "answer": "a"
     },
@@ -1646,9 +1646,9 @@
         "why": "Walking away for a moment gives time to calm down, so the problem can be talked about later."
       },
       "af": {
-        "prompt": "Om weg te stap om kalm te word, kan help om 'n rusie te vermy.",
+        "prompt": "As jy wegstap om kalm te word, kan dit help om 'n rusie te vermy.",
         "hint": "Wat gebeur as mense baie kwaad is?",
-        "why": "Om vir 'n oomblik weg te stap, gee tyd om kalm te word, sodat die probleem later bespreek kan word."
+        "why": "As jy vir 'n oomblik wegstap, kry jy tyd om kalm te word. Dan kan julle die probleem later bespreek."
       },
       "answer": "true"
     },
@@ -1676,7 +1676,7 @@
           "d": "Steek die muis weg sodat niemand dit kan gebruik nie"
         },
         "hint": "Watter plan is regverdig vir albei seuns?",
-        "why": "'n Lys met 'n tyd vir elkeen is regverdig, so daar is niks om oor te baklei nie. Resies hardloop, die groter seun laat besluit of die muis wegsteek is onregverdig of begin moeilikheid."
+        "why": "'n Lys met 'n tyd vir elkeen is regverdig. Dan is daar niks om oor te baklei nie. Resies hardloop, die groter seun laat besluit of die muis wegsteek is onregverdig of begin moeilikheid."
       },
       "answer": "c",
       "mixUps": {
@@ -1696,8 +1696,8 @@
       },
       "af": {
         "prompt": "Vriendelike woorde, soos \"asseblief\" en \"mag ek\", kan help keer dat 'n meningsverskil 'n rusie word.",
-        "hint": "Dink hoe mense reageer op beleefde woorde en op onbeskofte woorde.",
-        "why": "Vriendelike, beleefde woorde help mense om kalm te bly en te luister, so 'n meningsverskil word minder maklik 'n rusie."
+        "hint": "Dink aan hoe mense reageer op beleefde woorde en op onbeskofte woorde.",
+        "why": "Vriendelike, beleefde woorde help mense om kalm te bly en te luister. Dan word 'n meningsverskil nie so maklik 'n rusie nie."
       },
       "answer": "true",
       "mixUps": {
@@ -1732,7 +1732,7 @@
           "f": "Vra voordat jy iets leen"
         },
         "hint": "Watter optrede hou mense kalm en behandel hulle regverdig?",
-        "why": "Om jammer te sê, beloftes na te kom, te vra voordat jy leen en tot tien te tel, help almal om konflik te vermy. Terg en die beste plek gryp begin konflik."
+        "why": "Almal help om konflik te vermy as hulle jammer sê, beloftes nakom, vra voordat hulle leen en tot tien tel. Terg en die beste plek gryp begin konflik."
       },
       "answer": ["a", "c", "d", "f"]
     },
@@ -1755,12 +1755,12 @@
         "prompt": "Hoekom help dit om konflik te vermy as spelers voor 'n speletjie oor die reëls ooreenkom?",
         "options": {
           "a": "Die speletjie is dan gouer klaar en niemand word moeg nie",
-          "b": "Almal weet wat regverdig is, so daar is minder rusie",
+          "b": "Almal weet wat regverdig is, en daarom is daar minder rusie",
           "c": "Niemand sal beurte hoef te maak nie",
           "d": "Dan mag die beste speler later die reëls verander"
         },
-        "hint": "Dink waaroor spelers dikwels tydens 'n speletjie stry.",
-        "why": "As almal die reëls van die begin af ken, weet hulle wat regverdig is, so daar is minder om oor te stry. Goeie reëls is vir almal dieselfde."
+        "hint": "Waaroor stry spelers dikwels tydens 'n speletjie?",
+        "why": "As almal die reëls van die begin af ken, weet hulle wat regverdig is. Dan is daar minder om oor te stry. Goeie reëls is vir almal dieselfde."
       },
       "answer": "b",
       "mixUps": {
@@ -1821,12 +1821,12 @@
         "prompt": "Iemand vat Zinhle se potlood sonder om te vra. Wat is 'n nuttige reaksie?",
         "options": {
           "a": "Vra dit kalm terug",
-          "b": "Slaan hulle",
-          "c": "Vat hulle potlood",
-          "d": "Skel hulle uit"
+          "b": "Slaan daardie persoon",
+          "c": "Vat daardie persoon se potlood",
+          "d": "Skel daardie persoon uit"
         },
         "hint": "Watter reaksie los die probleem op sonder om iemand seer te maak?",
-        "why": "Om kalm te vra, los die probleem op. Slaan, vat of uitskel begin 'n groter konflik."
+        "why": "As jy kalm vra, kan dit die probleem oplos. Slaan, vat of uitskel begin 'n groter konflik."
       },
       "answer": "a"
     },
@@ -1868,7 +1868,7 @@
         "why": "A trusted adult can help people listen to each other and find a fair answer."
       },
       "af": {
-        "prompt": "As jy nie self 'n konflik kan oplos nie, kan jy 'n onderwyser of 'n volwassene wat jy vertrou, vra om te help.",
+        "prompt": "As jy nie self 'n konflik kan oplos nie, kan jy 'n onderwyser of 'n grootmens wat jy vertrou, vra om te help.",
         "hint": "Wie kan help as vriende nie kan ooreenkom nie?",
         "why": "'n Volwassene wat jy vertrou, kan help dat mense na mekaar luister en 'n regverdige oplossing vind."
       },
@@ -1898,7 +1898,7 @@
           "d": "Wie die hardste skree, mag kies"
         },
         "hint": "Watter reaksie laat albei vriende iets kry wat hulle wil hê?",
-        "why": "Om vandag die een speletjie en môre die ander te speel, is regverdig vir albei. Die vriendskap beëindig, die luidste laat kies of name noem maak die konflik erger."
+        "why": "Dit is regverdig vir albei as hulle vandag die een speletjie en môre die ander speel. As hulle mekaar uitskel, die luidste laat kies of nie meer vriende is nie, word die konflik erger."
       },
       "answer": "a",
       "mixUps": {
@@ -1933,7 +1933,7 @@
           "e": "Maak asof niks gebeur het nie en wees nukkerig"
         },
         "hint": "Watter een help albei kante om mekaar te verstaan?",
-        "why": "Om na die ander kant te luister, jammer te sê vir jou eie deel en 'n regverdige manier te vind, help almal. Saamspan teen iemand en nukkerig wees hou die konflik aan die gang."
+        "why": "Dit help almal as jy na die ander kant luister, jammer sê vir jou eie deel en 'n regverdige manier vind. As iemand teen ander saamspan of mok, hou die konflik aan."
       },
       "answer": ["b", "c", "d"]
     },
@@ -1948,8 +1948,8 @@
       },
       "af": {
         "prompt": "In 'n konflik is die nuttigste reaksie gewoonlik om die argument te wen.",
-        "hint": "Dink hoe die ander persoon voel nadat hulle 'n argument verloor het.",
-        "why": "As een persoon die argument wen, kan die ander kwaad bly, so die konflik gaan voort. 'n Nuttige reaksie vind 'n manier wat vir albei regverdig is."
+        "hint": "Dink aan hoe die ander persoon voel as hy of sy 'n argument verloor het.",
+        "why": "As een persoon die argument wen, kan die ander kwaad bly. Dan gaan die konflik voort. 'n Nuttige reaksie vind 'n manier wat vir albei regverdig is."
       },
       "answer": "false",
       "mixUps": {
@@ -1974,13 +1974,13 @@
       "af": {
         "prompt": "Hoekom is dit nuttig om te sê \"Ek is ontsteld as my boek gevat word\" in plaas van \"Jy is 'n dief\"?",
         "options": {
-          "a": "Dit deel die gevoel sonder skeldname, so die ander luister",
+          "a": "Dit deel die gevoel sonder skeldname, en daarom luister die ander makliker",
           "b": "Dit is korter en daarom vinniger om hardop te sê",
           "c": "Dit laat die ander persoon lank sleg voel daaroor",
           "d": "Dit beteken die boek hoef nou nie meer teruggegee te word nie"
         },
-        "hint": "Dink hoe elke sin die ander persoon laat voel.",
-        "why": "Om te sê hoe jy voel, sonder om name te noem, help die ander persoon om te luister eerder as om terug te baklei. Dit beteken nie die boek bly by hulle nie."
+        "hint": "Dink aan hoe elke sin die ander persoon laat voel.",
+        "why": "As jy sê hoe jy voel, sonder om die ander persoon uit te skel, luister daardie persoon makliker en baklei nie terug nie. Dit beteken nie die persoon mag die boek hou nie."
       },
       "answer": "a",
       "mixUps": {
@@ -2013,7 +2013,7 @@
           "d": "Verfilm dit met 'n foon om vir ander te wys"
         },
         "hint": "Wie by die skool kan 'n bakleiery veilig stop?",
-        "why": "As mense seer kan kry, kan 'n onderwyser wat diens doen die bakleiery veilig stop. Om saam te baklei of te verfilm, maak dit erger, en as niemand vertel word nie, bly mense in gevaar."
+        "why": "As mense seer kan kry, kan 'n onderwyser wat diens doen die bakleiery veilig stop. Dit word erger as jy saambaklei of dit verfilm, en as jy niemand vertel nie, bly mense in gevaar."
       },
       "answer": "b",
       "mixUps": {
@@ -2046,7 +2046,7 @@
           "d": "Skree op die wenner"
         },
         "hint": "Watter manier maak niemand of niks seer nie?",
-        "why": "Om te sê hoe jy voel en diep asem te haal, is goeie maniere om woede te wys sonder om iemand seer te maak."
+        "why": "Dit is goeie maniere om woede te wys as jy sê hoe jy voel en diep asemhaal. So maak jy niemand seer nie."
       },
       "answer": "a"
     },
@@ -2074,7 +2074,7 @@
           "d": "Vertel almal sy is hartseer"
         },
         "hint": "Wat sou haar beter laat voel?",
-        "why": "Om te vra en te luister, wys dat Kagiso omgee vir haar gevoelens."
+        "why": "Kagiso vra en luister. So wys hy dat hy vir haar gevoelens omgee."
       },
       "answer": "b"
     },
@@ -2113,7 +2113,7 @@
           "r": "Trane in die oë",
           "s": "Groot oë en bewe"
         },
-        "hint": "Dink hoe gesigte lyk as mense so voel.",
+        "hint": "Dink aan hoe gesigte lyk as mense so voel.",
         "why": "Gesigte wys gevoelens: 'n glimlag vir bly, trane vir hartseer, groot oë vir bang, 'n frons vir kwaad."
       },
       "answer": {
@@ -2172,7 +2172,7 @@
         "why": "Slow breaths calm the body, and telling the teacher means Kevin can get support. Pretending to be ill or rushing without looking up does not help him handle the feeling."
       },
       "af": {
-        "prompt": "Kevin voel senuweeagtig voordat hy in die klas hardop moet lees. Watter is goeie maniere vir hom om die gevoel te hanteer?",
+        "prompt": "Kevin voel senuweeagtig voordat hy in die klas hardop moet lees. Watter van hierdie is goeie maniere vir hom om die gevoel te hanteer?",
         "options": {
           "a": "Haal 'n paar keer stadig asem voordat hy begin",
           "b": "Maak asof hy siek is sodat hy huis toe kan gaan",
@@ -2180,7 +2180,7 @@
           "d": "Sê vir sy onderwyser dat hy senuweeagtig voel"
         },
         "hint": "Watter een kalmeer die gevoel of kry ondersteuning, eerder as om daarvan weg te hardloop?",
-        "why": "Stadige asemhaling kalmeer die liggaam, en as Kevin sy onderwyser vertel, kan hy ondersteuning kry. Om voor te gee hy is siek of sonder om op te kyk deur te jaag, help hom nie om die gevoel te hanteer nie."
+        "why": "Stadige asemhaling kalmeer die liggaam, en as Kevin sy onderwyser vertel, kan hy ondersteuning kry. As hy maak of hy siek is of deur die leeswerk jaag, leer hy nie om die gevoel te hanteer nie."
       },
       "answer": ["a", "d"]
     },
@@ -2233,13 +2233,13 @@
           "d": "Bang vir 'n blaffende hond"
         },
         "targets": {
-          "p": "Beweeg kalm weg en vertel 'n volwassene",
+          "p": "Beweeg kalm weg en vertel vir 'n grootmens",
           "q": "Deel die nuus met ander",
           "r": "Neem 'n kort blaaskans en probeer dan weer",
           "s": "Vra iemand om saam te speel"
         },
-        "hint": "Dink wat iemand met elke gevoel sal help.",
-        "why": "Elke gevoel het 'n veilige, nuttige reaksie: 'n blaaskans vir frustrasie, vra om saam te speel vir eensaamheid, kalm wegbeweeg en 'n volwassene vertel vir vrees, goeie nuus deel vir opgewondenheid."
+        "hint": "Dink aan wat iemand met elke gevoel sal help.",
+        "why": "Elke gevoel het 'n veilige, nuttige reaksie: 'n blaaskans vir frustrasie, vra om saam te speel vir eensaamheid, kalm wegbeweeg en vir 'n grootmens vertel vir vrees, goeie nuus deel vir opgewondenheid."
       },
       "answer": {
         "a": "s",
@@ -2272,7 +2272,7 @@
           "d": "Hy stap weg om te speel sonder om iets te sê"
         },
         "hint": "Watter optrede sal Peter help om beter te voel?",
-        "why": "Om aan te bied om te deel, wys Siyabonga het raakgesien hoe Peter voel en wil help. Lag, die gevoel afmaak of wegstap ignoreer Peter se gevoelens."
+        "why": "Siyabonga bied aan om te deel. Dit wys hy het gesien hoe Peter voel en wil help. As hy lag, die gevoel afmaak of wegstap, steur hy hom nie aan Peter se gevoelens nie."
       },
       "answer": "a",
       "mixUps": {
@@ -2297,7 +2297,7 @@
         "why": "In a group you share ideas and work and learn from each other. One person doing everything is not teamwork."
       },
       "af": {
-        "prompt": "Watter is voordele van werk in 'n groep?",
+        "prompt": "Watter van hierdie is voordele van werk in 'n groep?",
         "options": {
           "a": "By ander leer",
           "b": "Die werk deel",
@@ -2320,7 +2320,7 @@
       },
       "af": {
         "prompt": "'n Groep kan dikwels 'n groot taak vinniger as een persoon alleen klaarmaak.",
-        "hint": "Dink aan om 'n klaskamer alleen of saam met vriende skoon te maak.",
+        "hint": "Dink aan hoe 'n klaskamer skoongemaak word: deur een persoon alleen, of deur 'n groep vriende.",
         "why": "As die werk gedeel word, word 'n groot taak vinniger gedoen."
       },
       "answer": "true"
@@ -2347,7 +2347,7 @@
           "c": "deel"
         },
         "hint": "Wat doen groeplede met idees?",
-        "why": "Groeplede deel idees, so die groep het meer idees as een persoon."
+        "why": "Groeplede deel idees. Daarom het die groep meer idees as een persoon."
       },
       "answer": "c"
     },
@@ -2371,11 +2371,11 @@
         "options": {
           "a": "Niemand in die groep hoef na iemand anders te luister nie",
           "b": "Een persoon kan al die werk alleen doen",
-          "c": "Elkeen kan die deel doen waarin hy die beste is",
+          "c": "Elkeen kan die deel doen waarin hy of sy die beste is",
           "d": "Die groep kan die beplanning van die plakkaat oorslaan"
         },
-        "hint": "Dink wat elke persoon na die groep bring.",
-        "why": "In 'n groep kan elke persoon die deel doen waarin hulle die beste is. Groepwerk het steeds luister en beplanning nodig, en dit is nie een persoon wat alles doen nie."
+        "hint": "Dink aan wat elke persoon na die groep bring.",
+        "why": "In 'n groep kan elkeen die deel doen waarin hy of sy die beste is. Lede moet steeds na mekaar luister en saam beplan, en een persoon doen nie alles nie."
       },
       "answer": "c",
       "mixUps": {
@@ -2395,7 +2395,7 @@
       },
       "af": {
         "prompt": "In 'n groep kan lede dikwels vaardighede by mekaar aanleer wat hulle nie voorheen gehad het nie.",
-        "hint": "Dink wat groeplede by mekaar kan kry.",
+        "hint": "Dink aan wat groeplede by mekaar kan kry.",
         "why": "As lede saamwerk, sien hulle hoe ander dinge doen en kan hulle nuwe vaardighede leer, soos netjiese letters of versigtige meet."
       },
       "answer": "true",
@@ -2430,7 +2430,7 @@
           "e": "Elkeen hou sy idees geheim",
           "f": "Nuwe vriende maak"
         },
-        "hint": "Dink wat mense kry as hulle goed saamwerk.",
+        "hint": "Dink aan wat mense kry as hulle goed saamwerk.",
         "why": "Nuwe vriende maak, hulp kry, luister oefen en foute raaksien is almal voordele. Idees geheim hou en die moeilike dele vir ander los, is nie spanwerk nie."
       },
       "answer": ["b", "c", "d", "f"]
@@ -2458,8 +2458,8 @@
           "c": "'n Idee tel eers as baie mense daarmee saamstem",
           "d": "Die onderwyser gee groepe meer tyd as leerders alleen"
         },
-        "hint": "Dink hoe mense in 'n groep van mekaar verskil.",
-        "why": "Groeplede weet verskillende dinge en sien probleme op verskillende maniere, so saam het hulle meer idees. Dit gaan nie oor ekstra tyd of een slim persoon nie."
+        "hint": "Dink aan hoe mense in 'n groep van mekaar verskil.",
+        "why": "Groeplede weet verskillende dinge en sien probleme op verskillende maniere. Daarom het hulle saam meer idees. Dit gaan nie oor ekstra tyd of een slim persoon nie."
       },
       "answer": "a",
       "mixUps": {
@@ -2486,13 +2486,13 @@
       "af": {
         "prompt": "Lebo is skaam, maar haar groep het haar die taak gegee om die prente te teken. Hoe het die groep Lebo gehelp?",
         "options": {
-          "a": "Sy het haar sterk punt gebruik en deel van die span gevoel",
+          "a": "Sy het haar sterkpunt gebruik en deel van die span gevoel",
           "b": "Sy het geleer dat teken nie in groepe nuttig is nie",
           "c": "Sy het op die ou end die hele plakkaat heeltemal alleen gemaak",
           "d": "Sy hoef glad niks van die werk te doen nie"
         },
-        "hint": "Dink wat Lebo in hierdie taak kon doen.",
-        "why": "Die taak het Lebo haar sterk punt laat gebruik en deel van die span laat voel. In 'n groep het almal 'n deel, en niemand doen alles alleen nie."
+        "hint": "Dink aan wat Lebo in hierdie taak kon doen.",
+        "why": "Die taak het Lebo haar sterkpunt laat gebruik en deel van die span laat voel. In 'n groep het almal 'n deel, en niemand doen alles alleen nie."
       },
       "answer": "a",
       "mixUps": {
@@ -2517,7 +2517,7 @@
         "why": "Not doing your part, disagreeing and talking at once make group work hard. Helping and listening make it easier."
       },
       "af": {
-        "prompt": "Watter kan uitdagings wees as jy in 'n groep werk?",
+        "prompt": "Watter van hierdie kan uitdagings wees as jy in 'n groep werk?",
         "options": {
           "a": "Almal help en luister",
           "b": "Almal praat gelyk",
@@ -2525,7 +2525,7 @@
           "d": "Iemand doen nie sy deel nie"
         },
         "hint": "Watter een maak groepwerk moeiliker?",
-        "why": "Om nie jou deel te doen nie, te verskil en gelyk te praat, maak groepwerk moeilik. Help en luister maak dit makliker."
+        "why": "Groepwerk is moeilik as iemand nie sy deel doen nie, as mense verskil of as almal gelyk praat. Help en luister maak dit makliker."
       },
       "answer": ["b", "c", "d"]
     },
@@ -2628,10 +2628,10 @@
         "why": "Each challenge has an effect: others do extra work, nobody is heard, ideas are lost, or the task is not finished on time."
       },
       "af": {
-        "prompt": "Pas elke groepuitdaging by waartoe dit kan lei.",
+        "prompt": "Pas elke groepuitdaging by die gevolg daarvan.",
         "options": {
           "a": "Iemand doen nie sy deel nie",
-          "b": "Een lid word uitgelos",
+          "b": "Een lid word uitgesluit",
           "c": "Almal praat gelyk",
           "d": "Die groep mors tyd met speel"
         },
@@ -2641,7 +2641,7 @@
           "r": "Ander moet ekstra werk doen",
           "s": "Die taak is nie betyds klaar nie"
         },
-        "hint": "Dink wat volgende gebeur as elke probleem nie hanteer word nie.",
+        "hint": "Dink aan wat volgende gebeur as elke probleem nie hanteer word nie.",
         "why": "Elke uitdaging het 'n gevolg: ander moet ekstra werk doen, niemand word gehoor nie, idees gaan verlore, of die taak is nie betyds klaar nie."
       },
       "answer": {
@@ -2662,8 +2662,8 @@
       },
       "af": {
         "prompt": "As groeplede nie beplan wie wat doen nie, kan dieselfde taak twee keer gedoen word.",
-        "hint": "Dink wat gebeur as niemand weet wie se taak iets is nie.",
-        "why": "Sonder 'n plan kan twee lede dieselfde taak doen terwyl 'n ander taak nie gedoen word nie. Om te beplan wie wat doen, help."
+        "hint": "Wat gebeur as niemand weet wie se taak iets is nie?",
+        "why": "Sonder 'n plan kan twee lede dieselfde taak doen terwyl 'n ander taak nie gedoen word nie. Dit help as almal vooraf beplan wie wat doen."
       },
       "answer": "true",
       "mixUps": {
@@ -2694,7 +2694,7 @@
           "d": "Lede wat oor ander dinge gesels"
         },
         "hint": "Watter een gebruik die groep se tyd sonder dat werk gedoen word?",
-        "why": "Om oor ander dinge te gesels en lank oor klein dingetjies te stry, mors tyd. Om die take aan die begin te verdeel en die tyd dop te hou, help 'n groep om klaar te maak."
+        "why": "Lede mors tyd as hulle oor ander dinge gesels en lank oor klein dingetjies stry. 'n Groep maak betyds klaar as hulle die take aan die begin verdeel en die tyd dophou."
       },
       "answer": ["a", "d"]
     },
@@ -2716,12 +2716,12 @@
       "af": {
         "prompt": "Hoekom kan groepwerk moeilik wees vir 'n baie skaam leerder?",
         "options": {
-          "a": "Dit kan vir hulle moeilik wees om voor ander te praat",
+          "a": "Dit kan vir so 'n leerder moeilik wees om voor ander te praat",
           "b": "Skaam leerders het nooit idees wat die moeite werd is om te deel nie",
           "c": "Skaam leerders mag nie in groepe werk nie",
           "d": "In groepwerk word glad nie gepraat nie"
         },
-        "hint": "Dink hoe 'n skaam persoon kan voel as 'n hele groep praat.",
+        "hint": "Dink aan hoe 'n skaam persoon kan voel as 'n hele groep praat.",
         "why": "'n Skaam leerder kan dit moeilik vind om te praat, selfs met goeie idees. Skaam leerders het wel idees, en hulle is deel van die groep soos almal anders."
       },
       "answer": "a",
@@ -2755,7 +2755,7 @@
           "d": "Praat harder as die ander"
         },
         "hint": "Hoe kan almal gehoor word?",
-        "why": "Om die beurt te praat, beteken almal kan praat en gehoor word."
+        "why": "As ons om die beurt praat, kan almal praat en gehoor word."
       },
       "answer": "b"
     },
@@ -2783,7 +2783,7 @@
           "d": "Vir idees lag"
         },
         "hint": "Wat doen goeie spanne?",
-        "why": "Om take te gee, te luister en mekaar te help, laat 'n groep goed werk. Om vir idees te lag, doen dit nie."
+        "why": "'n Groep werk goed as elkeen 'n taak het, as hulle luister en as hulle mekaar help. Dit help nie as iemand vir idees lag nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -2823,11 +2823,11 @@
         "options": {
           "a": "Vra hom vriendelik watter taak hy wil doen",
           "b": "Doen stilletjies sy deel en sê niks",
-          "c": "Sê vir hom hy is nutteloos en los hom uit",
+          "c": "Sê vir hom hy is nutteloos en sluit hom uit",
           "d": "Hou ook op werk, sodat dit regverdig is"
         },
         "hint": "Watter reaksie kan die lid saam met die groep laat werk?",
-        "why": "Om hom vriendelik te vra watter taak hy wil doen, gee hom 'n kans om deel te neem. Om sy deel stilletjies te doen, hom te beledig of self ook op te hou, los nie die probleem op nie."
+        "why": "As Kagiso hom vriendelik vra watter taak hy wil doen, kry hy 'n kans om deel te neem. Die probleem bly as Kagiso stilletjies die werk doen, hom beledig of self ophou werk."
       },
       "answer": "a",
       "mixUps": {
@@ -2847,7 +2847,7 @@
       },
       "af": {
         "prompt": "As 'n groep nie kan ooreenkom nie, is die regverdigste oplossing gewoonlik om die luidste persoon te laat kies.",
-        "hint": "Dink wie se idees gehoor word as die luidste persoon besluit.",
+        "hint": "Wie se idees word gehoor as die luidste persoon besluit?",
         "why": "As die luidste persoon kies, word die stiller lede nie gehoor nie. Regverdige maniere is om na almal te luister, 'n middeweg te vind of te stem."
       },
       "answer": "false",
@@ -2880,7 +2880,7 @@
         "prompt": "Pas elke groepuitdaging by 'n nuttige reaksie.",
         "options": {
           "a": "Twee lede stry aanmekaar",
-          "b": "Een lid word uitgelos",
+          "b": "Een lid word uitgesluit",
           "c": "Die groep se tyd raak aanhoudend op",
           "d": "Almal wil die leier wees"
         },
@@ -2926,7 +2926,7 @@
           "e": "Gee op en handig niks in nie"
         },
         "hint": "Watter een hou die groep aan die saamwerk?",
-        "why": "Om te kyk hoe dit met elkeen gaan, die onderwyser te vra as die groep vasval en goeie idees te prys, help 'n groep. Om een persoon te blameer en op te gee, help nie."
+        "why": "Dit help 'n groep as hulle kyk hoe dit met elkeen gaan, die onderwyser vra as hulle vasval en goeie idees prys. Dit help nie as hulle een persoon blameer of opgee nie."
       },
       "answer": ["a", "c", "d"]
     },
@@ -2953,7 +2953,7 @@
           "c": "Dan kan die leier al die werk vir die groep doen",
           "d": "Met 'n leier hoef die ander lede nie te dink nie"
         },
-        "hint": "Dink wat 'n goeie leier vir die ander lede doen.",
+        "hint": "Dink aan wat 'n goeie leier vir die ander lede doen.",
         "why": "'n Leier wat luister, help almal om 'n regverdige kans te kry om te praat. 'n Leier doen nie al die werk nie, dink nie vir die ander nie en kies nie net vriende se idees nie."
       },
       "answer": "a",
@@ -3022,7 +3022,7 @@
         },
         "targets": {
           "p": "Hou jouself skoon",
-          "q": "Gooi rommel in die drom",
+          "q": "Gooi rommel in die asblik",
           "r": "Gaan skool toe en doen jou werk",
           "s": "Volg veiligheidsreëls"
         },
@@ -3047,8 +3047,8 @@
       },
       "af": {
         "prompt": "Elke kind het die reg op 'n naam.",
-        "hint": "Dink wat wys wie iemand is en dat hulle behoort.",
-        "why": "'n Naam is 'n reg: dit wys wie jy is en dat jy behoort."
+        "hint": "Waaraan weet ons wie iemand is en by wie die persoon hoort?",
+        "why": "'n Naam is 'n reg: dit wys wie jy is en dat jy êrens hoort."
       },
       "answer": "true"
     },
@@ -3124,8 +3124,8 @@
           "s": "Maaltye wat die liggaam help groei",
           "t": "'n Huis wat reën en koue buite hou"
         },
-        "hint": "Dink wat elke reg vir 'n kind gee.",
-        "why": "Gesondheid beteken sorg as jy siek is, onderwys 'n plek in 'n skool, skuiling 'n huis, voedsel maaltye om te groei, en omgewing skoon lug en grond."
+        "hint": "Dink aan wat elke reg vir 'n kind gee.",
+        "why": "Gesondheid beteken sorg as jy siek is, onderwys 'n plek in 'n skool, skuiling 'n huis, voedsel maaltye om te groei, en 'n skoon omgewing skoon lug en grond."
       },
       "answer": {
         "a": "r",
@@ -3172,13 +3172,13 @@
       "af": {
         "prompt": "Watter verantwoordelikhede gaan saam met die reg op 'n skoon omgewing?",
         "options": {
-          "a": "Rommel in 'n drom gooi",
+          "a": "Rommel in 'n asblik gooi",
           "b": "'n Drupkraan toedraai",
           "c": "Die krane laat loop",
           "d": "Papier by 'n taxivenster uitgooi"
         },
         "hint": "Watter optrede hou die omgewing skoon en spaar sy hulpbronne?",
-        "why": "Om rommel in 'n drom te gooi en 'n drupkraan toe te draai, sorg vir die omgewing. Krane laat loop en papier by 'n taxivenster uitgooi, skaad dit."
+        "why": "Ons sorg vir die omgewing as ons rommel in 'n asblik gooi en 'n drupkraan toedraai. Dit skaad die omgewing as ons krane laat loop of papier by 'n taxivenster uitgooi."
       },
       "answer": ["a", "b"]
     },
@@ -3205,8 +3205,8 @@
           "c": "Die reg op 'n naam",
           "d": "Die reg op gesondheid"
         },
-        "hint": "Dink aan watter reg gaan oor sorg vir die liggaam.",
-        "why": "Om sy oë te laat toets, sorg vir Musa se gesondheid, so dit is die reg op gesondheid."
+        "hint": "Watter reg gaan oor die versorging van die liggaam?",
+        "why": "As Musa se oë getoets word, sorg dit vir sy gesondheid. Daarom is dit die reg op gesondheid."
       },
       "answer": "d",
       "mixUps": {
@@ -3231,7 +3231,7 @@
         "why": "Children's rights are in the South African Constitution (section 28), the highest law of the country."
       },
       "af": {
-        "prompt": "Waar is kinders se regte in Suid-Afrika geskryf?",
+        "prompt": "Waar staan kinders se regte in Suid-Afrika geskryf?",
         "options": {
           "a": "In 'n storieboek",
           "b": "Op 'n inkopielys",
@@ -3331,7 +3331,7 @@
       },
       "af": {
         "prompt": "Die Handves van Regte is die deel van die Grondwet wat mense se regte opnoem.",
-        "hint": "Dink waar in die Grondwet artikel 28, oor kinders, staan.",
+        "hint": "Waar in die Grondwet staan artikel 28, oor kinders?",
         "why": "Die Handves van Regte is Hoofstuk 2 van die Grondwet. Dit noem almal se regte, en artikel 28 gaan oor kinders."
       },
       "answer": "true",
@@ -3362,8 +3362,8 @@
           "c": "Elke aand 'n bietjie huiswerk doen",
           "d": "Hul eie speelgoed ná speeltyd wegpak"
         },
-        "hint": "Dink aan werk wat 'n kind kan seermaak of hulle van leer kan weghou.",
-        "why": "Die Grondwet beskerm kinders teen werk wat hul gesondheid skaad of hulle uit die skool hou. Om by die huis te help en huiswerk te doen, is normaal. 'n Kind wat skadelike werk moet doen, kan 'n volwassene wat hy vertrou, soos 'n onderwyser, vertel."
+        "hint": "Dink aan werk wat 'n kind kan seermaak of uit die skool kan hou.",
+        "why": "Die Grondwet beskerm kinders teen werk wat hul gesondheid skaad of hulle uit die skool hou. Dit is normaal om by die huis te help en huiswerk te doen. 'n Kind wat skadelike werk moet doen, kan vir 'n grootmens vertel wat hy of sy vertrou, soos 'n onderwyser."
       },
       "answer": "b",
       "mixUps": {
@@ -3392,11 +3392,11 @@
         "options": {
           "a": "Verantwoordelikhede is 'n straf omdat ons regte het",
           "b": "Regte hou op as 'n kind een keer 'n verantwoordelikheid vergeet",
-          "c": "Net grootmense het verantwoordelikhede, so dit geld nie",
-          "d": "Ander het dieselfde regte, so ons moet hulle s'n respekteer"
+          "c": "Net grootmense het verantwoordelikhede, dus geld dit nie",
+          "d": "Ander het dieselfde regte, daarom moet ons hul regte respekteer"
         },
-        "hint": "Dink wie anders dieselfde regte het.",
-        "why": "Ander mense het dieselfde regte, so elkeen moet só optree dat hulle dit respekteer. Verantwoordelikhede is nie 'n straf nie, en regte gaan nie verlore vir een klein fout nie."
+        "hint": "Wie anders het dieselfde regte?",
+        "why": "Ander mense het dieselfde regte. Daarom moet elkeen só optree dat hy of sy dit respekteer. Verantwoordelikhede is nie 'n straf nie, en regte gaan nie verlore vir een klein fout nie."
       },
       "answer": "d",
       "mixUps": {
@@ -3479,7 +3479,7 @@
         "why": "isiZulu, Sesotho and Afrikaans are official languages of South Africa. French is not."
       },
       "af": {
-        "prompt": "Watter is amptelike tale van Suid-Afrika?",
+        "prompt": "Watter van hierdie is amptelike tale van Suid-Afrika?",
         "options": {
           "a": "isiZulu",
           "b": "Frans",
@@ -3583,7 +3583,7 @@
       },
       "af": {
         "prompt": "'n Kultuurgroep is 'n groep mense wat almal ewe oud is.",
-        "hint": "Dink wat die mense in 'n kultuurgroep deel.",
+        "hint": "Dink aan wat die mense in 'n kultuurgroep deel.",
         "why": "'n Kultuurgroep deel 'n leefwyse, soos 'n taal, gebruike, oortuigings, voedsel en musiek. Mense van elke ouderdom behoort daaraan."
       },
       "answer": "false",
@@ -3659,8 +3659,8 @@
           "c": "Vra respekvolle vrae en luister",
           "d": "Besluit dat sy eie kultuur die beste is"
         },
-        "hint": "Dink waar die mees akkurate inligting vandaan sal kom.",
-        "why": "Om respekvolle vrae te vra en te luister, gee werklike inligting. Om te raai aan hoe iemand lyk, vir gebruike te lag of kulture te rangskik, is onregverdig en dikwels onwaar."
+        "hint": "Waar sal die mees akkurate inligting vandaan kom?",
+        "why": "As Ntando respekvolle vrae vra en luister, kry hy werklike inligting. Dit is onregverdig en dikwels onwaar as hy raai volgens hoe iemand lyk, vir gebruike lag of kulture met mekaar vergelyk om te sien watter een die beste is."
       },
       "answer": "c",
       "mixUps": {
@@ -3700,11 +3700,11 @@
         },
         "targets": {
           "p": "Kerrie in 'n uitgeholde brood",
-          "q": "Gevlegte deeg gebak in stroop",
+          "q": "Gevlegte deeg wat in olie gebak en in koue stroop gedoop word",
           "r": "Gekruide maalvleis met 'n eierlaag",
           "s": "Stampmielies en bone"
         },
-        "hint": "Dink hoe elke gereg lyk wanneer dit bedien word.",
+        "hint": "Dink aan hoe elke gereg lyk wanneer dit bedien word.",
         "why": "Hierdie geregte kom van verskillende Suid-Afrikaanse gemeenskappe en baie mense geniet dit."
       },
       "answer": {
@@ -3797,7 +3797,7 @@
           "s": "Gekookte wilde spinasie",
           "t": "Gedroogde, gekruide vleis"
         },
-        "hint": "Dink hoe elke gereg gekook of gemaak word.",
+        "hint": "Dink aan hoe elke gereg gekook of gemaak word.",
         "why": "Hierdie geregte word in baie Suid-Afrikaanse huise geniet: chakalaka is 'n pittige groentebykos, biltong is gedroogde vleis, morogo is gekookte blaargroente, 'n samoosa is 'n gevulde deegpakkie, en malvapoeding is 'n gebakte nagereg."
       },
       "answer": {
@@ -3852,7 +3852,7 @@
       },
       "af": {
         "prompt": "'n Spyskaart is 'n lys van die mense wat die ete gekook het.",
-        "hint": "Dink wat mense in 'n restaurant lees voordat hulle bestel.",
+        "hint": "Dink aan wat mense in 'n restaurant lees voordat hulle bestel.",
         "why": "'n Spyskaart is 'n lys van die geregte wat bedien word, dikwels gegroepeer as voorgeregte, hoofgeregte en nageregte."
       },
       "answer": "false",
@@ -3885,7 +3885,7 @@
           "d": "Malvapoeding",
           "e": "Vetkoek"
         },
-        "hint": "Dink hoe elke gereg gaargemaak word.",
+        "hint": "Dink aan hoe elke gereg gaargemaak word.",
         "why": "Vetkoek en samoosas word in warm olie gebak. Biltong word gedroog, morogo word in 'n pot gekook, en malvapoeding word in die oond gebak."
       },
       "answer": ["a", "e"]
@@ -3913,7 +3913,7 @@
           "c": "Mense mag net hul eie kultuur se geregte eet",
           "d": "Baie kulture woon hier en mense deel hul geregte"
         },
-        "hint": "Dink wie in Suid-Afrika woon.",
+        "hint": "Dink aan wie in Suid-Afrika woon.",
         "why": "Baie kultuurgroepe woon in Suid-Afrika, en om geregte te deel, is een manier waarop mense mekaar se kulture geniet. Geen kultuur se geregte is beter as 'n ander s'n nie."
       },
       "answer": "d",
@@ -4039,7 +4039,7 @@
       },
       "af": {
         "prompt": "In baie stories word die sedeles gewys deur wat met 'n karakter gebeur weens hoe hy opgetree het.",
-        "hint": "Dink hoe die einde van 'n storie skakel met wat die karakters gedoen het.",
+        "hint": "Dink aan hoe die einde van 'n storie skakel met wat die karakters gedoen het.",
         "why": "Stories wys dikwels 'n les deur die gevolge: 'n vriendelike karakter word later gehelp, 'n gulsige een kry op die ou end niks."
       },
       "answer": "true",
@@ -4115,8 +4115,8 @@
           "c": "Hoofsaaklik om tyd te verwyl as daar niks anders is om te doen nie",
           "d": "Om waardes te leer op 'n manier wat maklik is om te onthou"
         },
-        "hint": "Dink wat kinders uit hierdie stories saamneem.",
-        "why": "Stories maak waardes maklik om te onthou. Hulle gaan nie hoofsaaklik oor feite oor diere of om tyd te verwyl nie, en geen kultuur se stories is beter as 'n ander s'n nie."
+        "hint": "Dink aan wat kinders uit hierdie stories saamneem.",
+        "why": "Stories maak waardes maklik om te onthou. Hulle is nie hoofsaaklik daar om feite oor diere te leer of om die tyd te verwyl nie, en geen kultuur se stories is beter as 'n ander s'n nie."
       },
       "answer": "d",
       "mixUps": {
@@ -4148,7 +4148,7 @@
           "c": "Doen jou deel van die werk",
           "d": "Damme behoort net aan molle"
         },
-        "hint": "Dink wat Kraai anders kon gedoen het.",
+        "hint": "Dink aan wat Kraai anders kon gedoen het.",
         "why": "Die storie leer dat ons ons deel van die werk moet doen en vooruit moet beplan vir moeilike tye. Of kraaie kan swem, of wie damme besit, is nie die les nie."
       },
       "answer": ["a", "c"]
@@ -4286,7 +4286,7 @@
       },
       "af": {
         "prompt": "In 'n sinagoge word die Torarolle gewoonlik in 'n spesiale kas gehou wat die Ark genoem word.",
-        "hint": "Dink waar 'n sinagoge sy kosbaarste rolle bêre.",
+        "hint": "Dink aan waar 'n sinagoge sy kosbaarste rolle bêre.",
         "why": "Die Ark is 'n spesiale kas, gewoonlik teen die muur wat na Jerusalem kyk, waarin die Torarolle gebêre word."
       },
       "answer": "true",
@@ -4581,7 +4581,7 @@
           "d": "'n Koepel",
           "e": "'n Gebedsaal met matte"
         },
-        "hint": "Dink wat Moslems nodig het as hulle kom bid.",
+        "hint": "Dink aan wat Moslems nodig het as hulle kom bid.",
         "why": "Baie moskees het 'n koepel, 'n plek om voor gebed te was en 'n gebedsaal met matte. Kloktorings hoort by kerke, en moskees het geen beelde nie."
       },
       "answer": ["b", "d", "e"]
@@ -4808,7 +4808,7 @@
           "d": "'n Ark met Torarolle",
           "e": "Kerse, wierook en blomme as offergawes"
         },
-        "hint": "Dink wat Boeddhiste in 'n tempel eer en offer.",
+        "hint": "Dink aan wat Boeddhiste in 'n tempel eer en offer.",
         "why": "'n Beeld van die Boeddha, en offergawes soos kerse, wierook en blomme, word by baie Boeddhistiese tempels gevind. 'n Minaret hoort by 'n moskee, 'n doopvont by 'n kerk en die Ark by 'n sinagoge."
       },
       "answer": ["b", "e"]
@@ -4840,7 +4840,7 @@
           "p": "Bahá'í-geloof: tuiste van die Bahá'í-Wêreldsentrum",
           "q": "Boeddhisme: waar die Boeddha glo verligting gevind het"
         },
-        "hint": "Dink waar elke geloof begin het of sy middelpunt het.",
+        "hint": "Dink aan waar elke geloof begin het of sy middelpunt het.",
         "why": "Bodh Gaya in Indië is waar Boeddhiste glo die Boeddha verligting gevind het. Haifa in Israel is die tuiste van die Bahá'í-Wêreldsentrum."
       },
       "answer": {
@@ -4931,7 +4931,7 @@
           "c": "Dit word met die voorouers en familieseremonies verbind",
           "d": "Dit is waar die hele dorpie al sy winkels en sy mark hou"
         },
-        "hint": "Dink wie in Afrika-godsdienste geëer word.",
+        "hint": "Dink aan wie in Afrika-godsdienste geëer word.",
         "why": "In sommige Afrika-gemeenskappe word die kraal met die voorouers verbind, en familieseremonies word daar gehou. Dit is nie 'n kerkgebou of 'n mark nie."
       },
       "answer": "c",
@@ -4983,7 +4983,7 @@
           "c": "Lag vir die gebruike",
           "d": "Volg die gids se reëls oor waar om te loop"
         },
-        "hint": "Dink hoe besoekers by enige heilige plek moet optree.",
+        "hint": "Dink aan hoe besoekers by enige heilige plek moet optree.",
         "why": "Om die gids se reëls te volg en saggies te praat, wys respek. Om klippe huis toe te neem en vir die gebruike te lag, doen dit nie."
       },
       "answer": ["a", "d"]
@@ -5044,7 +5044,7 @@
           "c": "'n Simbool wat mense om die nek dra",
           "d": "'n Vakansieoord vir swem en bootry"
         },
-        "hint": "Dink waar mense in Afrika-godsdienste behalwe in geboue kan aanbid.",
+        "hint": "Dink aan waar mense in Afrika-godsdienste behalwe in geboue kan aanbid.",
         "why": "Die Fundudzi-meer is 'n heilige plek in die natuur. Baie Venda-mense verbind dit met die voorouers en behandel dit met groot respek. Dit is nie 'n gebou vir aanbidding of 'n vakansieplek nie."
       },
       "answer": "a",
@@ -5070,12 +5070,12 @@
         "why": "Running, swimming alone and diving into shallow water are dangerous. A sunhat is safe."
       },
       "af": {
-        "prompt": "Watter is gevare rondom 'n swembad?",
+        "prompt": "Watter van hierdie is gevare rondom 'n swembad?",
         "options": {
           "a": "In die vlak kant induik",
           "b": "Hardloop op die nat rand",
           "c": "'n Sonhoed dra",
-          "d": "Swem sonder dat 'n volwassene kyk"
+          "d": "Swem sonder dat 'n grootmens kyk"
         },
         "hint": "Watter een kan 'n val of verdrinking veroorsaak?",
         "why": "Hardloop, alleen swem en in vlak water duik is gevaarlik. 'n Sonhoed is veilig."
@@ -5122,7 +5122,7 @@
       "af": {
         "prompt": "Dit is veilig om alleen in 'n swembad te swem as jy goed kan swem.",
         "hint": "Selfs goeie swemmers kan 'n kramp kry.",
-        "why": "Swem altyd terwyl 'n volwassene kyk. Enigeen kan in water in die moeilikheid kom."
+        "why": "Swem altyd terwyl 'n grootmens kyk. Enigeen kan in water in die moeilikheid kom."
       },
       "answer": "false"
     },
@@ -5149,8 +5149,8 @@
           "c": "Kleuters mag nie water sien nie",
           "d": "Die emmer kan vuil word"
         },
-        "hint": "Dink hoe 'n kleuter in 'n emmer kan val.",
-        "why": "'n Kleuter wat in 'n emmer val, kan dalk nie uitklim nie, en selfs 'n bietjie water is gevaarlik. 'n Volwassene moet emmers ná gebruik leegmaak. As 'n vol emmer gelos word waar 'n klein kind dit kan bereik, sê vir 'n volwassene."
+        "hint": "Dink aan hoe 'n kleuter in 'n emmer kan val.",
+        "why": "'n Kleuter wat in 'n emmer val, kan dalk nie uitklim nie, en selfs 'n bietjie water is gevaarlik. 'n Volwassene moet emmers ná gebruik leegmaak. As 'n vol emmer gelos word waar 'n klein kind dit kan bereik, sê vir 'n grootmens."
       },
       "answer": "b",
       "mixUps": {
@@ -5170,7 +5170,7 @@
       },
       "af": {
         "prompt": "By 'n openbare swembad met 'n lewensredder is dit gewoonlik reg om langs die nat rand te hardloop.",
-        "hint": "Dink hoe 'n nat vloer rondom 'n swembad is.",
+        "hint": "Dink aan hoe 'n nat vloer rondom 'n swembad is.",
         "why": "Nat swembadrande is glad, so mense kan val en seerkry of in die water val. 'n Lewensredder maak hardloop nie veilig nie."
       },
       "answer": "false",
@@ -5243,11 +5243,11 @@
         "options": {
           "a": "'n Leë emmer wat onderstebo in die jaart staan",
           "b": "'n Swembadbedekking wat nie behoorlik toe is nie",
-          "c": "'n Vol bad met kleuters naby en geen volwassene nie",
+          "c": "'n Vol bad met kleuters naby en geen grootmens nie",
           "d": "'n Toe, gesluite swembadhek"
         },
         "hint": "Soek plekke waar 'n klein kind in water kan kom sonder dat iemand kyk.",
-        "why": "'n Swembadbedekking wat oop is en 'n vol bad sonder 'n volwassene wat kyk, kan 'n klein kind in die water laat kom. 'n Volwassene moet die bedekking toemaak, die bad leegmaak en klein kinders naby water dophou. 'n Gesluite hek en 'n leë, omgekeerde emmer is veilig."
+        "why": "'n Swembadbedekking wat oop is en 'n vol bad sonder 'n grootmens wat kyk, kan 'n klein kind in die water laat kom. 'n Volwassene moet die bedekking toemaak, die bad leegmaak en klein kinders naby water dophou. 'n Gesluite hek en 'n leë, omgekeerde emmer is veilig."
       },
       "answer": ["b", "c"]
     },
@@ -5274,7 +5274,7 @@
           "c": "In die vlak kant, waar 'n lewensredder hom kan sien",
           "d": "Ver van almal af, sodat niemand hom sien nie"
         },
-        "hint": "Dink waar hy kan staan en gesien kan word.",
+        "hint": "Dink aan waar hy kan staan en gesien kan word.",
         "why": "In die vlak kant kan hy staan, en 'n lewensredder kan hom sien. Die diep kant, die duikplek en stil hoekies is gevaarlik vir iemand wat nog leer."
       },
       "answer": "c",
@@ -5300,7 +5300,7 @@
         "why": "Currents, hidden rocks and deep muddy water make rivers and dams dangerous."
       },
       "af": {
-        "prompt": "Watter is gevare in riviere en damme?",
+        "prompt": "Watter van hierdie is gevare in riviere en damme?",
         "options": {
           "a": "Versteekte rotse",
           "b": "Sterk strome",
@@ -5328,7 +5328,7 @@
         "why": "Flooding rivers are fast and strong, so stay far away and never try to cross."
       },
       "af": {
-        "prompt": "'n Rivier is vol na swaar reën. Wat moet jy doen?",
+        "prompt": "'n Rivier is ná swaar reën in vloed. Wat moet jy doen?",
         "options": {
           "a": "Bly ver daarvan weg",
           "b": "Swem daarin",
@@ -5336,7 +5336,7 @@
           "d": "Speel op die oewer"
         },
         "hint": "Vloedwater beweeg baie vinnig.",
-        "why": "Riviere in vloed is vinnig en sterk, so bly ver weg en moet nooit probeer oorsteek nie."
+        "why": "Riviere in vloed is vinnig en sterk, bly dus ver weg en moet nooit probeer om oor te steek nie."
       },
       "answer": "a"
     },
@@ -5379,7 +5379,7 @@
           "c": "Loop vinnig oor terwyl hy 'n vriend se hand vashou",
           "d": "Steek oor as die water net tot by sy enkels kom"
         },
-        "hint": "Dink hoe sterk bewegende water kan wees, selfs as dit vlak lyk.",
+        "hint": "Dink aan hoe sterk bewegende water kan wees, selfs as dit vlak lyk.",
         "why": "Water wat vinnig vloei, kan iemand omstamp, selfs as dit vlak lyk. Thabiso moet wag of 'n ander pad vind totdat die water sak."
       },
       "answer": "a",
@@ -5400,7 +5400,7 @@
       },
       "af": {
         "prompt": "Diep onder kan damwater baie kouer as bo wees, en koue water kan swemmers gou moeg maak.",
-        "hint": "Dink waar die son 'n dam warm maak.",
+        "hint": "Dink aan waar die son 'n dam warm maak.",
         "why": "Die son maak net die boonste laag warm. Dieper water kan baie koud wees, wat die spiere moeg maak en krampe kan veroorsaak."
       },
       "answer": "true",
@@ -5463,7 +5463,7 @@
           "c": "Kalm, stil water kan swemmers maklik aan die slaap maak",
           "d": "Kalm water is altyd baie dieper as water wat vinnig beweeg"
         },
-        "hint": "Dink wat onder die oppervlak kan gebeur.",
+        "hint": "Dink aan wat onder die oppervlak kan gebeur.",
         "why": "Sterk strome kan ongesiens onder 'n kalm oppervlak vloei, en hulle kan 'n swemmer meesleur. Hoe water bo lyk, wys nie hoe veilig dit is nie."
       },
       "answer": "a",
@@ -5496,7 +5496,7 @@
           "c": "Die water kan kieme dra wat siekte veroorsaak",
           "d": "Afvalwater maak die rivier heeltemal te warm om in te swem"
         },
-        "hint": "Dink hoe dit die liggaam kan raak as iemand rivierwater insluk.",
+        "hint": "Dink aan hoe dit die liggaam kan raak as iemand rivierwater insluk.",
         "why": "Afvalwater kan kieme in die rivier dra, en as iemand daardie water insluk, kan dit siekte soos diarree veroorsaak."
       },
       "answer": "c",
@@ -5522,9 +5522,9 @@
         "why": "Swimming where someone watches, learning to swim and wearing a life jacket keep you safe. Pushing people in is dangerous."
       },
       "af": {
-        "prompt": "Watter is verantwoordelike veiligheidsmaatreëls rondom water?",
+        "prompt": "Watter van hierdie is verantwoordelike veiligheidsmaatreëls rondom water?",
         "options": {
-          "a": "Swem net waar 'n volwassene of lewensredder kyk",
+          "a": "Swem net waar 'n grootmens of lewensredder kyk",
           "b": "Stamp vriende in die water",
           "c": "Dra 'n reddingsbaadjie in 'n boot",
           "d": "Leer swem"
@@ -5553,12 +5553,12 @@
         "prompt": "Sibu sien iemand in die moeilikheid in diep water. Wat moet hy eerste doen?",
         "options": {
           "a": "Neem 'n foto",
-          "b": "Skree vir 'n volwassene en gooi iets wat dryf",
+          "b": "Skree vir 'n grootmens en gooi iets wat dryf",
           "c": "Stap weg",
           "d": "Spring self in die water"
         },
         "hint": "Bly self veilig terwyl jy help.",
-        "why": "Roep 'n volwassene en gooi iets wat dryf. As jy inspring, kan twee mense in gevaar wees."
+        "why": "Roep 'n grootmens en gooi iets wat dryf. As jy inspring, kan twee mense in gevaar wees."
       },
       "answer": "b"
     },
@@ -5594,14 +5594,14 @@
         "why": "A ring buoy floats and is made to hold a person up. A heavy chair or a glass bottle of water would sink, and shoes do not help someone float."
       },
       "af": {
-        "prompt": "Iemand sukkel in die diep kant van 'n swembad. Watter voorwerp is die beste om na hulle te gooi?",
+        "prompt": "Iemand sukkel in die diep kant van 'n swembad. Watter voorwerp is die beste om na die persoon te gooi?",
         "options": {
           "a": "'n Reddingsboei",
           "b": "'n Paar skoene",
           "c": "'n Swaar tuinstoel",
           "d": "'n Glasbottel vol water"
         },
-        "hint": "Dink wat met elke voorwerp gebeur as dit in die water land.",
+        "hint": "Dink aan wat met elke voorwerp gebeur as dit in die water land.",
         "why": "'n Reddingsboei dryf en is gemaak om iemand bo te hou. 'n Swaar stoel of 'n glasbottel vol water sal sink, en skoene help niemand om te dryf nie."
       },
       "answer": "a",
@@ -5621,9 +5621,9 @@
         "why": "A frightened person can pull a rescuer under, so jumping in can put two people in danger. Shout for an adult and throw or reach with something that floats."
       },
       "af": {
-        "prompt": "'n Kind wat goed kan swem, kan gewoonlik iemand red deur agter hulle aan in te spring.",
-        "hint": "Dink wat 'n bang persoon in diep water aan 'n redder kan doen.",
-        "why": "'n Bang persoon kan 'n redder ondertrek, so om in te spring, kan twee mense in gevaar stel. Roep 'n volwassene en gooi of reik iets uit wat dryf."
+        "prompt": "'n Kind wat goed kan swem, kan gewoonlik iemand red deur agter die persoon aan in te spring.",
+        "hint": "Dink aan wat 'n bang persoon in diep water aan 'n redder kan doen.",
+        "why": "'n Bang persoon kan 'n redder ondertrek, so om in te spring, kan twee mense in gevaar stel. Roep 'n grootmens en gooi of reik iets uit wat dryf."
       },
       "answer": "false",
       "mixUps": {
@@ -5647,7 +5647,7 @@
         "why": "Swimming between the lifeguards' flags, checking warning signs and swimming with a buddy are responsible. Going out where the waves break or swimming alone at night is dangerous."
       },
       "af": {
-        "prompt": "Watter is verantwoordelike veiligheidsmaatreëls voordat iemand by die strand swem?",
+        "prompt": "Watter van hierdie is verantwoordelike veiligheidsmaatreëls voordat iemand by die strand swem?",
         "options": {
           "a": "Swem saam met 'n maat",
           "b": "Swem saans alleen as dit stil is",
@@ -5721,7 +5721,7 @@
         "why": "Mia should check that the water is deep enough and that nobody is below her, so she does not hit the bottom or land on someone."
       },
       "af": {
-        "prompt": "Voordat Mia in 'n swembad spring, wat moet sy eerste nagaan?",
+        "prompt": "Wat moet Mia eerste nagaan voordat sy in 'n swembad spring?",
         "options": {
           "a": "Dat haar handdoek netjies op die stoel gevou is",
           "b": "Dat haar vriende kyk hoe sy inspring",
@@ -5782,7 +5782,7 @@
         "why": "Seatbelts, arms inside and not distracting the driver keep everyone safe. Standing up is dangerous."
       },
       "af": {
-        "prompt": "Watter is veilige reëls vir passasiers in 'n motor?",
+        "prompt": "Watter van hierdie is veilige reëls vir passasiers in 'n motor?",
         "options": {
           "a": "Hou arms binne die motor",
           "b": "Moenie die bestuurder se aandag aftrek nie",
@@ -5790,7 +5790,7 @@
           "d": "Staan op terwyl dit ry"
         },
         "hint": "Watter een hou passasiers en die bestuurder veilig?",
-        "why": "Gordels, arms binne en die bestuurder se aandag nie aftrek nie, hou almal veilig. Opstaan is gevaarlik."
+        "why": "Dra jou gordel, hou jou arms binne en moenie die bestuurder se aandag aftrek nie: so bly almal veilig. Opstaan is gevaarlik."
       },
       "answer": ["a", "b", "c"]
     },
@@ -5948,7 +5948,7 @@
           "c": "Die kant langs die verkeer",
           "d": "Watter kant ook al nader aan die winkel is"
         },
-        "hint": "Dink waar die bewegende verkeer is.",
+        "hint": "Dink aan waar die bewegende verkeer is.",
         "why": "As die passasier aan die sypaadjiekant uitklim, bly hulle weg van die bewegende verkeer. In Suid-Afrika is dit gewoonlik die linkerkant."
       },
       "answer": "b",
@@ -6053,7 +6053,7 @@
           "c": "'n Kleurpotlood",
           "d": "'n Sokkerbal"
         },
-        "hint": "Dink watter item aan die gesig en liggaam raak.",
+        "hint": "Dink aan watter item aan die gesig en liggaam raak.",
         "why": "'n Waslap raak aan die gesig en liggaam, so dit kan kieme van een persoon na 'n ander oordra. Boeke, balle en kleurpotlode kan gedeel word."
       },
       "answer": "a",
@@ -6102,7 +6102,7 @@
       },
       "af": {
         "prompt": "'n Lessenaar wat skoon lyk, het gewoonlik geen kieme op nie.",
-        "hint": "Dink hoe groot kieme is.",
+        "hint": "Dink aan hoe groot kieme is.",
         "why": "Kieme is te klein om te sien, so 'n lessenaar kan skoon lyk en steeds kieme hê. Om lessenaars gereeld af te vee, help."
       },
       "answer": "false",
@@ -6133,7 +6133,7 @@
           "c": "Kieme van rou vleis kan na ander voedsel versprei",
           "d": "Hoender laat 'n reuk agter wat voëls lok"
         },
-        "hint": "Dink wat rou vleis kan agterlaat.",
+        "hint": "Dink aan wat rou vleis kan agterlaat.",
         "why": "Rou hoender kan kieme dra. As die toonbank nie skoongemaak word nie, kan die kieme na ander voedsel versprei en mense siek maak."
       },
       "answer": "c",
@@ -6241,7 +6241,7 @@
           "d": "Water drink eerder as gaskoeldrank"
         },
         "hint": "Watter een beskerm jou tande?",
-        "why": "Borsel, water en tandkontroles hou tande gesond. Heeldag lekkers maak hulle seer."
+        "why": "Borsel, water en tandkontroles hou tande gesond. As jy heeldag lekkers eet, beskadig dit jou tande."
       },
       "answer": ["b", "c", "d"]
     },
@@ -6261,14 +6261,14 @@
         "why": "Sipping a sweet drink all afternoon keeps sugar on the teeth for hours, so germs make acid for a long time. Water, cheese and fruit are kinder to teeth."
       },
       "af": {
-        "prompt": "Wie sal heel waarskynlik hul tande skade aandoen?",
+        "prompt": "Wie se tande sal waarskynlik die meeste skade kry?",
         "options": {
           "a": "Pule drink gewone water deur die dag",
           "b": "Rina eet kaas en 'n appel by pouse",
           "c": "Lindo teug die hele middag stadig aan 'n soet koeldrank",
           "d": "Ann eet een klein lekkertjie ná middagete en spoel dan"
         },
-        "hint": "Dink hoe lank suiker in die mond bly.",
+        "hint": "Dink aan hoe lank suiker in die mond bly.",
         "why": "As iemand die hele middag aan 'n soet koeldrank teug, bly suiker ure lank op die tande, so kieme maak lank suur. Water, kaas en vrugte is beter vir tande."
       },
       "answer": "c",
@@ -6289,7 +6289,7 @@
       },
       "af": {
         "prompt": "Taai lekkers, soos toffies, kan tande meer skade aandoen omdat hulle langer op die tande bly.",
-        "hint": "Dink hoe lank elke soort lekker in die mond bly.",
+        "hint": "Dink aan hoe lank elke soort lekker in die mond bly.",
         "why": "Taai lekkers klou aan die tande, so die kieme het langer suiker om van te leef en maak meer suur."
       },
       "answer": "true",
@@ -6322,7 +6322,7 @@
           "d": "Sjokoladegegeurde melk",
           "e": "Gewone springmielies"
         },
-        "hint": "Dink watter een soet smaak omdat suiker bygevoeg is.",
+        "hint": "Dink aan watter een soet smaak omdat suiker bygevoeg is.",
         "why": "Versoete vrugtesap en sjokoladegegeurde melk het dikwels baie bygevoegde suiker. Gewone springmielies, wortelstokkies en gekookte eiers het nie."
       },
       "answer": ["b", "d"]
@@ -6378,7 +6378,7 @@
           "c": "Daarmee doen heeldag lekkers eet geen skade nie",
           "d": "Fluoried is hoofsaaklik daar om tande witter te maak"
         },
-        "hint": "Dink wat die buitekant van die tande aanval.",
+        "hint": "Dink aan wat die buitekant van die tande aanval.",
         "why": "Fluoried help die harde buitekant van die tande om die suur wat kieme maak, te weerstaan. Dit beteken nie dat lekkers heeldag skadeloos is nie."
       },
       "answer": "a",
@@ -6447,12 +6447,12 @@
         "prompt": "Watter een is 'n gesonde omgewing?",
         "options": {
           "a": "Lug vol rook",
-          "b": "'n Skoon skoolterrein met dromme",
+          "b": "'n Skoon skoolterrein met asblikke",
           "c": "'n Straat met rommel oral",
           "d": "'n Rivier vol plastiek"
         },
         "hint": "In watter plek sou jy wou woon?",
-        "why": "'n Skoon plek met dromme is gesond. Rommel, plastiek en rook maak plekke ongesond."
+        "why": "'n Skoon plek met asblikke is gesond. Rommel, plastiek en rook maak plekke ongesond."
       },
       "answer": "b"
     },
@@ -6571,12 +6571,12 @@
         "prompt": "Watter klaskamer is die gesondste omgewing?",
         "options": {
           "a": "Vensters altyd toe en voedselreste onder die banke",
-          "b": "Vensters oop vir vars lug en dromme elke dag leeggemaak",
+          "b": "Vensters oop vir vars lug en asblikke elke dag leeggemaak",
           "c": "'n Paraffienverwarmer wat brand met al die vensters toe",
-          "d": "Stof op elke bank en 'n vol, stinkende drom"
+          "d": "Stof op elke bank en 'n vol, stinkende asblik"
         },
         "hint": "Dink aan vars lug en wat met rommel gebeur.",
-        "why": "Vars lug en dromme wat leeggemaak word, hou 'n klaskamer gesond. Voedselreste, stof, vol dromme en dampe met die vensters toe maak dit ongesond."
+        "why": "Vars lug en asblikke wat leeggemaak word, hou 'n klaskamer gesond. Voedselreste, stof, vol asblikke en dampe met die vensters toe maak dit ongesond."
       },
       "answer": "b",
       "mixUps": {
@@ -6649,7 +6649,7 @@
           "q": "Hoes en asemhalingsprobleme",
           "r": "Maagsiektes, soos diarree"
         },
-        "hint": "Dink hoe elkeen die liggaam binnekom of bereik.",
+        "hint": "Dink aan hoe elkeen die liggaam binnekom of bereik.",
         "why": "Rook skaad asemhaling, vuil water veroorsaak maagsiektes en rommel lok rotte en vlieë."
       },
       "answer": {
@@ -6725,7 +6725,7 @@
           "c": "Die water maak die ou bande heeltemal te swaar om te skuif",
           "d": "Muskiete kan in die stilstaande water broei"
         },
-        "hint": "Dink watter klein diertjies water nodig het om hul lewe te begin.",
+        "hint": "Dink aan watter klein diertjies water nodig het om hul lewe te begin.",
         "why": "Muskiete broei in stilstaande water, en in sommige gebiede versprei hulle siektes soos malaria. Om houers leeg te maak, help."
       },
       "answer": "d",
@@ -6775,7 +6775,7 @@
         "options": {
           "a": "Snye van gebreekte glas en skerp blikke",
           "b": "Jeukerige vel ná swem in besoedelde water",
-          "c": "Sterker spiere van speel naby rommel",
+          "c": "Sterker spiere omdat kinders naby rommel speel",
           "d": "Siekte van vlieë wat op voedsel sit",
           "e": "Beter slaap naby lawaaierige, rokerige paaie"
         },
@@ -6807,7 +6807,7 @@
           "c": "Die stad kan die rommel daar binnekort wegvat",
           "d": "As hulle daar speel, word die stortingsterrein groter"
         },
-        "hint": "Dink wat in 'n hoop rommel versteek kan wees.",
+        "hint": "Dink aan wat in 'n hoop rommel versteek kan wees.",
         "why": "Stortingsterreine kan skerp voorwerpe, gif en kieme wegsteek wat kinders kan seermaak of siek maak, op enige tyd van die dag."
       },
       "answer": "a",
@@ -6868,13 +6868,13 @@
       "af": {
         "prompt": "Wat help om die omgewing gesond te hou?",
         "options": {
-          "a": "Rommel in dromme gooi",
+          "a": "Rommel in asblikke gooi",
           "b": "Bome plant",
           "c": "Plastiek verbrand",
           "d": "Papier en blikke herwin"
         },
         "hint": "Watter een maak minder rommel of skoner lug?",
-        "why": "Herwinning, bome plant en dromme gebruik hou die omgewing gesond. Plastiek verbrand besoedel die lug."
+        "why": "Herwinning, bome plant en asblikke gebruik hou die omgewing gesond. Plastiek verbrand besoedel die lug."
       },
       "answer": ["a", "b", "d"]
     },
@@ -6893,7 +6893,7 @@
         "why": "Reducing saves the most, then reusing, then recycling."
       },
       "af": {
-        "prompt": "Rangskik die drie H's in volgorde, die een wat die meeste spaar eerste.",
+        "prompt": "Hier is drie maniere om minder rommel te maak. Rangskik hulle. Begin by die een wat die meeste spaar.",
         "options": {
           "a": "Hergebruik (gebruik weer)",
           "b": "Herwin (maak iets nuuts daarvan)",
@@ -6915,7 +6915,7 @@
       },
       "af": {
         "prompt": "Bewaring beteken om die natuur te beskerm en dit versigtig te gebruik.",
-        "hint": "Dink aan wildreservate en water spaar.",
+        "hint": "Dink aan wildtuine en aan hoe ons water spaar.",
         "why": "Bewaring beteken om na die natuur om te sien: plante, diere, water en grond."
       },
       "answer": "true"
@@ -6943,8 +6943,8 @@
           "c": "Maak die personeelkamer se yskas gereeld oop om te kyk",
           "d": "Laai toestelle heelnag, elke nag"
         },
-        "hint": "Watter keuse keer dat energie verniet gebruik word?",
-        "why": "Om die ligte in 'n leë kamer af te skakel, spaar elektrisiteit. Rekenaars aan los, die yskas gereeld oopmaak en heelnag laai mors dit."
+        "hint": "Watter keuse keer dat energie onnodig gebruik word?",
+        "why": "Om die ligte in 'n leë kamer af te skakel, spaar elektrisiteit. As ons rekenaars aanlos, die yskas gereeld oopmaak of toestelle heelnag laai, mors ons elektrisiteit."
       },
       "answer": "b",
       "mixUps": {
@@ -6996,7 +6996,7 @@
       },
       "af": {
         "prompt": "Om vrugte- en groenteskille op 'n komposhoop te gooi, dra by tot grondbesoedeling.",
-        "hint": "Dink wat mettertyd met skille op 'n komposhoop gebeur.",
+        "hint": "Dink aan wat mettertyd met skille op 'n komposhoop gebeur.",
         "why": "Kompos verander skille in ryk grond vir tuine, so minder rommel gaan na die stortingsterrein. Dit help die omgewing."
       },
       "answer": "false",
@@ -7067,7 +7067,7 @@
           "c": "Bome is hoofsaaklik daar om vir papier afgekap te word",
           "d": "Boomwortels laat die grond vinniger in die reën wegspoel"
         },
-        "hint": "Dink hoe die lewende dinge rondom 'n boom daarvan afhang.",
+        "hint": "Dink aan hoe die lewende dinge rondom 'n boom daarvan afhang.",
         "why": "Bome maak die lug skoon, gee skaduwee en is huise vir diere. Hul wortels hou die grond vas, sodat dit nie wegspoel nie."
       },
       "answer": "b",
@@ -7093,7 +7093,7 @@
         "why": "Line, shape and colour are art elements (with texture, form, space and value). Glue is a material."
       },
       "af": {
-        "prompt": "Watter is kunselemente?",
+        "prompt": "Watter van hierdie is kunselemente?",
         "options": {
           "a": "Kleur",
           "b": "Vorm",
@@ -7101,7 +7101,7 @@
           "d": "Gom"
         },
         "hint": "Kunselemente is die boustene van 'n prent.",
-        "why": "Lyn, vorm en kleur is kunselemente (saam met tekstuur, vorm, ruimte en toonwaarde). Gom is 'n materiaal."
+        "why": "Lyn, vorm en kleur is kunselemente (saam met tekstuur, ruimte en toonwaarde). Gom is 'n materiaal."
       },
       "answer": ["a", "b", "c"]
     },
@@ -7221,7 +7221,7 @@
           "s": "Skadu van liggrys tot swart",
           "t": "Die growwe gevoel van skuurpapier"
         },
-        "hint": "Dink wat elke kunselement in 'n prent beskryf.",
+        "hint": "Dink aan wat elke kunselement in 'n prent beskryf.",
         "why": "'n Sigsag is 'n lyn, skuurpapier wys tekstuur, skadu van grys tot swart wys toonwaarde, die area om 'n boom is ruimte, en 'n ryp tamatie se rooi is kleur."
       },
       "answer": {
@@ -7274,7 +7274,7 @@
           "c": "Ruimte",
           "d": "Tekstuur"
         },
-        "hint": "Dink wat die drie tekeninge in gemeen het.",
+        "hint": "Dink aan wat die drie tekeninge in gemeen het.",
         "why": "Sirkels, vierkante en driehoeke is plat vorms, so sy gebruik die kunselement vorm."
       },
       "answer": "a",
@@ -7370,7 +7370,7 @@
         "why": "Orange, green and purple are secondary. Red is a primary colour."
       },
       "af": {
-        "prompt": "Watter is sekondêre kleure?",
+        "prompt": "Watter van hierdie is sekondêre kleure?",
         "options": {
           "a": "Groen",
           "b": "Rooi",
@@ -7426,7 +7426,7 @@
         "why": "When arms hang down, the fingertips reach about halfway down the thighs. A head bigger than the body, or legs shorter than arms, is out of proportion."
       },
       "af": {
-        "prompt": "In 'n tekening van 'n persoon wat staan, watter een wys goeie verhouding?",
+        "prompt": "Watter tekening van 'n persoon wat staan, wys goeie verhouding?",
         "options": {
           "a": "Die kop is groter as die hele liggaam geteken",
           "b": "Die bene is korter as die arms",
@@ -7454,7 +7454,7 @@
       },
       "af": {
         "prompt": "Verhouding is hoe die grootte van een deel vergelyk met die grootte van die ander dele of die geheel.",
-        "hint": "Dink daaraan om die grootte van 'n kop met die grootte van 'n liggaam in 'n tekening te vergelyk.",
+        "hint": "Vergelyk die grootte van 'n kop met die grootte van die liggaam in 'n tekening.",
         "why": "Verhouding vergelyk groottes, byvoorbeeld hoe groot 'n kop langs die liggaam is. Goeie verhouding laat 'n figuur eg lyk."
       },
       "answer": "true",
@@ -7497,7 +7497,7 @@
           "r": "'n Waskryttekening wat met waterige verf oorgeverf word",
           "s": "'n Prent wat gemaak word deur stukke papier of materiaal vas te plak"
         },
-        "hint": "Dink hoe elkeen gebruik word.",
+        "hint": "Dink aan hoe elkeen gebruik word.",
         "why": "Wasweerstand gebruik waskryt onder waterige verf, 'n collage plak stukke vas, 'n blinde kontoertekening word geteken terwyl jy na die voorwerp kyk, en pastelle is sagte kleurstokkies."
       },
       "answer": {
@@ -7601,7 +7601,7 @@
           "q": "Geslaan",
           "r": "Geskud"
         },
-        "hint": "Dink wat jou hande of mond doen om elkeen te speel.",
+        "hint": "Dink aan wat jou hande of mond doen om elkeen te speel.",
         "why": "'n Trom word geslaan, 'n skudder geskud en 'n fluit geblaas."
       },
       "answer": {
@@ -7626,7 +7626,7 @@
         "why": "Drums, shakers and rattles are percussion. A flute is blown, so it is a wind instrument."
       },
       "af": {
-        "prompt": "Watter is slaginstrumente?",
+        "prompt": "Watter van hierdie is slaginstrumente?",
         "options": {
           "a": "Fluit",
           "b": "Djembe-trom",
@@ -7677,7 +7677,7 @@
           "c": "Hul snare word getokkel",
           "d": "Die danser blaas daarin"
         },
-        "hint": "Dink wat die danser se bene doen.",
+        "hint": "Dink aan wat die danser se bene doen.",
         "why": "Beenratels word deur die danser se treë geskud, so hulle is slaginstrumente wat geskud word. Niks word geblaas, getokkel of met 'n stok geslaan nie."
       },
       "answer": "a",
@@ -7699,7 +7699,7 @@
       "af": {
         "prompt": "In 2/4-maat is daar vier kwartnootslae in elke maat.",
         "hint": "Kyk na die boonste getal van die maatsoort.",
-        "why": "Die boonste getal gee die slae in 'n maat, so 2/4 het twee kwartnootslae in elke maat. Dit is 4/4 wat vier het."
+        "why": "Die boonste getal gee die slae in 'n maat, so 2/4 het twee kwartnootslae in elke maat. 4/4 het vier."
       },
       "answer": "false",
       "mixUps": {
@@ -7764,7 +7764,7 @@
           "d": "Klapstokkies",
           "e": "Koedoehoring"
         },
-        "hint": "Dink hoe elke instrument gespeel word.",
+        "hint": "Dink aan hoe elke instrument gespeel word.",
         "why": "'n Trom en klapstokkies word geslaan. 'n Koedoehoring word geblaas, 'n skudder word geskud en 'n duimklavier (mbira) word getokkel."
       },
       "answer": ["b", "d"]
@@ -7867,7 +7867,7 @@
           "c": "2",
           "d": "4"
         },
-        "hint": "Dink hoeveel slae elke noot duur.",
+        "hint": "Dink aan hoeveel slae elke noot duur.",
         "why": "Twee kwartnote (1 + 1 slag) duur so lank soos een halfnoot (2 slae)."
       },
       "answer": "c"
@@ -7962,7 +7962,7 @@
       },
       "af": {
         "prompt": "Twee agtstenote duur so lank soos een kwartnoot.",
-        "hint": "Dink hoe lank een agtstenoot duur.",
+        "hint": "Dink aan hoe lank een agtstenoot duur.",
         "why": "'n Agtstenoot duur 'n halwe slag, so twee agtstenote duur een slag, net so lank soos 'n kwartnoot."
       },
       "answer": "true",
@@ -8133,7 +8133,7 @@
           "c": "Die staaf in die middel",
           "d": "Die kortste staaf"
         },
-        "hint": "Dink hoe die grootte van 'n staaf sy klank verander.",
+        "hint": "Dink aan hoe die grootte van 'n staaf sy klank verander.",
         "why": "Langer stawe tril stadiger en speel laer note. Korter stawe speel hoër note, en elke staaf speel 'n ander noot."
       },
       "answer": "a",
@@ -8181,9 +8181,9 @@
         "why": "Going up from doh the notes are doh, ray, me, fah, soh, so soh is higher than me."
       },
       "af": {
-        "prompt": "In tonika-solfa is so laer as mi.",
+        "prompt": "In tonika-solfa is die noot 'so' laer as die noot 'mi'.",
         "hint": "Sing van do af op, trap vir trap.",
-        "why": "Van do af op is die note do, re, mi, fa, so. Dus is so hoër as mi."
+        "why": "Van do af op is die note do, re, mi, fa, so. Dus is 'so' hoër as 'mi'."
       },
       "answer": "false",
       "mixUps": {
@@ -8206,7 +8206,7 @@
         "why": "Doh, ray, me, fah, soh: that is 5 notes. This is called the range of a fifth."
       },
       "af": {
-        "prompt": "Hoeveel verskillende note is daar van do op tot so, as do en so albei getel word?",
+        "prompt": "Hoeveel verskillende note is daar van 'do' op tot by 'so' as ons 'do' en 'so' albei tel?",
         "options": {
           "a": "5",
           "b": "4",
@@ -8244,8 +8244,8 @@
           "b": "hoër",
           "c": "laer"
         },
-        "hint": "Dink hoe vinnig 'n styf rekkie tril.",
-        "why": "'n Stywer rekkie tril vinniger, so sy toonhoogte word hoër. Hoe hard dit getokkel word, verander die hardheid, nie die toonhoogte nie."
+        "hint": "Dink aan hoe vinnig 'n styf rekkie tril.",
+        "why": "'n Stywer rekkie tril vinniger, so sy toonhoogte word hoër. Hoe hard dit getokkel word, verander hoe hard dit klink, nie die toonhoogte nie."
       },
       "answer": "b",
       "mixUps": {
@@ -8383,14 +8383,14 @@
         "why": "As the train speeds up, the \"ch-ch\" should get faster and faster to match it."
       },
       "af": {
-        "prompt": "In 'n klankprent van 'n trein wat 'n stasie verlaat, hoe moet die \"tjoe-tjoe\"-klank verander as die trein vinniger ry?",
+        "prompt": "'n Klas maak 'n klankprent van 'n trein wat 'n stasie verlaat. Hoe moet die \"tjoe-tjoe\"-klank verander as die trein vinniger ry?",
         "options": {
           "a": "Dit word hoër, soos 'n voël",
           "b": "Dit hou dadelik op",
           "c": "Dit word al hoe stadiger",
           "d": "Dit word al hoe vinniger"
         },
-        "hint": "Dink hoe die klank moet naboots wat die trein doen.",
+        "hint": "Dink aan hoe die klank moet naboots wat die trein doen.",
         "why": "As die trein vinniger ry, moet die \"tjoe-tjoe\" al hoe vinniger word om daarby te pas."
       },
       "answer": "d",
@@ -8483,7 +8483,7 @@
           "q": "'n Egalige \"tjoe-tjoe\" met borsels op 'n tafel",
           "r": "'n Hoë \"oeee\" met die stem"
         },
-        "hint": "Dink hoe elke deel van 'n trein klink.",
+        "hint": "Dink aan hoe elke deel van 'n trein klink.",
         "why": "'n Fluit is 'n hoë klank, so 'n hoë \"oeee\" met die stem pas. Die wiele maak 'n egalige ritme, en skreeuende remme maak 'n skraapklank."
       },
       "answer": {
@@ -8628,7 +8628,7 @@
           "q": "Tekstuur",
           "r": "Lyn"
         },
-        "hint": "Dink wat die meeste uitstaan as jy na elkeen kyk of daaraan raak.",
+        "hint": "Dink aan wat die meeste uitstaan as jy na elkeen kyk of daaraan raak.",
         "why": "Boombas is grof (tekstuur), sebrastrepe is lyne, en 'n sonsonderlug gaan hoofsaaklik oor kleur."
       },
       "answer": {
@@ -8712,7 +8712,7 @@
           "c": "Blou met geel",
           "d": "Rooi met wit"
         },
-        "hint": "Dink wat 'n kleur donkerder maak.",
+        "hint": "Dink aan wat 'n kleur donkerder maak.",
         "why": "'n Skakering is 'n kleur met swart bygevoeg, so groen met 'n bietjie swart maak 'n skakering van groen. Wit maak 'n tint, en blou met geel maak net gewone groen."
       },
       "answer": "a",
@@ -8771,7 +8771,7 @@
           "b": "Kwartnoot",
           "c": "Halfnoot"
         },
-        "hint": "Dink hoeveel slae elke noot duur.",
+        "hint": "Dink aan hoeveel slae elke noot duur.",
         "why": "'n Agtstenoot ('n halwe slag) is die kortste, dan 'n kwartnoot (1), dan 'n halfnoot (2)."
       },
       "answer": ["a", "b", "c"]
@@ -8876,7 +8876,7 @@
       },
       "af": {
         "prompt": "Agtstenote wat langs mekaar staan, word gewoonlik met 'n lyn, 'n balk, verbind.",
-        "hint": "Dink hoe twee agtstenote dikwels lyk as hulle langs mekaar geskryf word.",
+        "hint": "Dink aan hoe twee agtstenote dikwels lyk as hulle langs mekaar geskryf word.",
         "why": "Agtstenote langs mekaar word dikwels met 'n balk verbind in plaas daarvan dat elkeen sy eie vlag het."
       },
       "answer": "true",
@@ -8909,7 +8909,7 @@
           "d": "Agtstenootrus",
           "e": "Kwartnoot"
         },
-        "hint": "Dink watter simbole vir 'n musikant sê om geen klank te maak nie.",
+        "hint": "Dink aan watter simbole vir 'n musikant sê om geen klank te maak nie.",
         "why": "'n Halfnootrus en 'n agtstenootrus is stiltes. 'n Kwartnoot en 'n halfnoot is note wat klank maak, en die notebalk is die vyf lyne waarop musiek geskryf word."
       },
       "answer": ["c", "d"]
@@ -8937,7 +8937,7 @@
           "c": "Sodat die gehoor steeds die akteurs kan hoor",
           "d": "Sodat die akteurs kan rus"
         },
-        "hint": "Dink wat nog op die verhoog gebeur terwyl die musiek speel.",
+        "hint": "Dink aan wat nog op die verhoog gebeur terwyl die musiek speel.",
         "why": "Agtergrondmusiek speel tydens die handeling, so dit word sag gehou om die stemming te skep terwyl die gehoor steeds die akteurs kan hoor."
       },
       "answer": "c",
@@ -9116,8 +9116,8 @@
       "af": "Verwar materiale of gereedskap met kunselemente."
     },
     "AVOID_THE_HARD_PART": {
-      "en": "Avoids the hard task instead of using a strength to work on it.",
-      "af": "Vermy die moeilike taak in plaas daarvan om 'n sterk punt te gebruik om daaraan te werk."
+      "en": "Chose an answer in which someone avoids the hard task instead of using a strength to work on it.",
+      "af": "Het 'n antwoord gekies waarin iemand die moeilike taak vermy in plaas daarvan om 'n sterk punt te gebruik om daaraan te werk."
     },
     "BAR_FILL_MISCOUNT": {
       "en": "Adds the note values incorrectly, so the bar has too many or too few beats.",
@@ -9128,12 +9128,12 @@
       "af": "Verwar die egalige slag met die ritmepatroon."
     },
     "BLAME_OTHERS": {
-      "en": "Blames other people for every setback instead of looking at what can be learnt.",
-      "af": "Blameer ander mense vir elke terugslag in plaas daarvan om te kyk wat geleer kan word."
+      "en": "Chose an answer in which someone blames other people for a setback.",
+      "af": "Het 'n antwoord gekies waarin iemand ander mense vir 'n terugslag blameer."
     },
     "BODY_CARE_HARMFUL_HABIT": {
-      "en": "Picks a habit that harms health as a way of caring for the body.",
-      "af": "Kies 'n gewoonte wat gesondheid skaad as 'n manier om na die liggaam om te sien."
+      "en": "Chose an answer with a habit that is bad for the body.",
+      "af": "Het 'n antwoord gekies met 'n gewoonte wat ongesond is vir die liggaam."
     },
     "BODY_NEEDS_MISREAD": {
       "en": "Has a mistaken idea about what the body needs to stay healthy.",
@@ -9152,8 +9152,8 @@
       "af": "Verwar gewone help by die huis met werk wat 'n kind skade aandoen."
     },
     "CONFLICT_ESCALATE": {
-      "en": "Chooses something that makes a conflict worse or starts a new one.",
-      "af": "Kies iets wat 'n konflik erger maak of 'n nuwe een begin."
+      "en": "Chose an answer that would make a conflict worse or start a new one.",
+      "af": "Het 'n antwoord gekies wat 'n konflik erger sal maak of 'n nuwe een sal begin."
     },
     "CONFLICT_NOT_RECOGNISED": {
       "en": "Does not tell apart a disagreement (conflict) from people getting along.",
@@ -9172,12 +9172,12 @@
       "af": "Ken nog nie die betekenis van die woord 'konflik' nie."
     },
     "CONFLICT_WALKOUT": {
-      "en": "Ends the friendship or walks off for good instead of solving the problem.",
-      "af": "Beëindig die vriendskap of stap vir altyd weg in plaas daarvan om die probleem op te los."
+      "en": "Chose an answer in which someone ends the friendship instead of solving the problem.",
+      "af": "Het 'n antwoord gekies waarin iemand die vriendskap beëindig in plaas daarvan om die probleem op te los."
     },
     "CONFLICT_WIN_LOSE": {
-      "en": "Thinks solving a conflict means one side must win.",
-      "af": "Dink om 'n konflik op te los, beteken een kant moet wen."
+      "en": "Chose an answer that says one side must win to solve a conflict.",
+      "af": "Het 'n antwoord gekies wat sê dat een kant moet wen om 'n konflik op te los."
     },
     "CONSERVATION_MISREAD": {
       "en": "Mistakes an action that harms the environment for one that helps it, or the other way round.",
@@ -9188,40 +9188,40 @@
       "af": "Dink dinge wat eenders lyk, wys kontras, in plaas van dinge wat baie verskil."
     },
     "COPY_INSTEAD_OF_LEARN": {
-      "en": "Gets the answer from someone else instead of learning to do it.",
-      "af": "Kry die antwoord by iemand anders in plaas daarvan om te leer hoe om dit te doen."
+      "en": "Chose an answer in which someone gets the answer from another person instead of learning how.",
+      "af": "Het 'n antwoord gekies waarin iemand die antwoord by 'n ander persoon kry in plaas daarvan om te leer hoe."
     },
     "COUNTS_NOTES_NOT_BEATS": {
       "en": "Counts the number of notes instead of adding up their beats.",
       "af": "Tel die aantal note in plaas daarvan om hul slae bymekaar te tel."
     },
     "CULTURE_FROM_LOOKS": {
-      "en": "Thinks a person's culture can be told from how they look.",
-      "af": "Dink 'n mens kan iemand se kultuur raai aan hoe hulle lyk."
+      "en": "Chose an answer that says we can guess someone's culture from how the person looks.",
+      "af": "Het 'n antwoord gekies wat sê dat ons iemand se kultuur kan raai aan hoe die persoon lyk."
     },
     "CULTURE_MEANING_MISREAD": {
       "en": "Does not yet know that a culture is a shared way of life: language, customs, beliefs, food and more.",
       "af": "Weet nog nie dat 'n kultuur 'n gedeelde leefwyse is nie: taal, gebruike, oortuigings, voedsel en meer."
     },
     "CULTURE_RANKED": {
-      "en": "Ranks or makes fun of a culture instead of respecting it.",
-      "af": "Rangskik of spot met 'n kultuur in plaas daarvan om dit te respekteer."
+      "en": "Chose an answer in which one culture is called better than another, or someone laughs at a culture.",
+      "af": "Het 'n antwoord gekies waarin een kultuur beter as 'n ander genoem word, of waarin iemand vir 'n kultuur lag."
     },
     "CULTURE_SEPARATE": {
-      "en": "Thinks people should keep only to their own culture's things.",
-      "af": "Dink mense moet net by hul eie kultuur se dinge hou."
+      "en": "Chose an answer that says people should keep only to their own culture's things.",
+      "af": "Het 'n antwoord gekies wat sê dat mense net by hul eie kultuur se dinge moet bly."
     },
     "DRAMA_TERM_MIXUP": {
       "en": "Mixes up drama and music words like tableau, interlude and underscoring.",
       "af": "Verwar drama- en musiekwoorde soos tablo, tussenspel en agtergrondmusiek."
     },
     "EMOTION_FEELING_IS_BAD": {
-      "en": "Thinks some feelings, like anger, are bad to have, instead of learning safe ways to show them.",
-      "af": "Dink sommige gevoelens, soos woede, is sleg om te hê, in plaas daarvan om veilige maniere te leer om dit te wys."
+      "en": "Chose an answer that says a feeling, such as anger, is bad to have.",
+      "af": "Het 'n antwoord gekies wat sê dat 'n gevoel, soos woede, sleg is om te hê."
     },
     "EMOTION_HIDE": {
-      "en": "Thinks feelings must be hidden instead of shown in a safe, kind way.",
-      "af": "Dink gevoelens moet weggesteek word in plaas daarvan om dit op 'n veilige, vriendelike manier te wys."
+      "en": "Chose an answer in which someone hides a feeling instead of showing it safely.",
+      "af": "Het 'n antwoord gekies waarin iemand 'n gevoel wegsteek in plaas daarvan om dit veilig te wys."
     },
     "FEELING_MISMATCH": {
       "en": "Picks a feeling that does not fit what happened.",
@@ -9252,24 +9252,24 @@
       "af": "Herken nie 'n probleem wat groepwerk moeiliker maak nie."
     },
     "GROUP_FREE_RIDE": {
-      "en": "Thinks being in a group means some people do not need to do their part.",
-      "af": "Dink om in 'n groep te wees, beteken sommige mense hoef nie hul deel te doen nie."
+      "en": "Chose an answer that says some members of a group need not do their part.",
+      "af": "Het 'n antwoord gekies wat sê dat sommige lede van 'n groep nie hul deel hoef te doen nie."
     },
     "GROUP_LOUDEST_WINS": {
-      "en": "Thinks the loudest or strongest person should decide for the group.",
-      "af": "Dink die luidste of sterkste persoon moet vir die groep besluit."
+      "en": "Chose an answer that says the loudest or strongest person should decide for the group.",
+      "af": "Het 'n antwoord gekies wat sê dat die luidste of sterkste persoon vir die groep moet besluit."
     },
     "GROUP_ONE_DOES_ALL": {
-      "en": "Thinks group work means one person does everything.",
-      "af": "Dink groepwerk beteken een persoon doen alles."
+      "en": "Chose an answer that says one person in a group does everything.",
+      "af": "Het 'n antwoord gekies wat sê dat een persoon in 'n groep alles doen."
     },
     "GROUP_PROBLEM_COPIED": {
-      "en": "Copies the problem behaviour instead of solving it.",
-      "af": "Doen dieselfde as die probleemgedrag in plaas daarvan om dit op te los."
+      "en": "Chose an answer in which someone does the same wrong thing instead of solving the problem.",
+      "af": "Het 'n antwoord gekies waarin iemand dieselfde verkeerde ding doen in plaas daarvan om die probleem op te los."
     },
     "GROUP_PROBLEM_HIDDEN": {
-      "en": "Hides or ignores a group problem instead of dealing with it.",
-      "af": "Steek 'n groepprobleem weg of ignoreer dit in plaas daarvan om dit te hanteer."
+      "en": "Chose an answer in which someone hides or ignores a group problem.",
+      "af": "Het 'n antwoord gekies waarin iemand 'n groepprobleem wegsteek of ignoreer."
     },
     "GROUP_RULE_MISREAD": {
       "en": "Has a mistaken idea about how group work is meant to work.",
@@ -9280,28 +9280,28 @@
       "af": "Sien nie wat 'n plek skoon en gesond maak nie."
     },
     "HIDES_PROBLEM_FROM_ADULT": {
-      "en": "Keeps a problem to themselves or waits, instead of telling a trusted adult.",
-      "af": "Hou 'n probleem vir hulself of wag, in plaas daarvan om 'n volwassene wat hulle vertrou, te vertel."
+      "en": "Chose an answer in which someone keeps a problem quiet instead of telling a trusted adult.",
+      "af": "Het 'n antwoord gekies waarin iemand 'n probleem stilhou in plaas daarvan om dit vir 'n grootmens te vertel."
     },
     "HYGIENE_REASON_MISREAD": {
       "en": "Gives a reason about looks or smell instead of germs.",
       "af": "Gee 'n rede oor voorkoms of reuk in plaas van kieme."
     },
     "IGNORES_CONSENT": {
-      "en": "Does not see that a person's 'no' or 'stop' about their body must be respected.",
-      "af": "Sien nie dat iemand se 'nee' of 'stop' oor hul liggaam gerespekteer moet word nie."
+      "en": "Chose an answer in which someone's 'no' or 'stop' about their own body is not respected.",
+      "af": "Het 'n antwoord gekies waarin iemand se 'nee' of 'stop' oor die eie liggaam nie gerespekteer word nie."
     },
     "IGNORES_OTHERS_FEELINGS": {
-      "en": "Does not think about how the other person feels.",
-      "af": "Dink nie daaraan hoe die ander persoon voel nie."
+      "en": "Chose an answer that does not take into account how the other person feels.",
+      "af": "Het 'n antwoord gekies wat nie in ag neem hoe die ander persoon voel nie."
     },
     "INSTRUMENT_SOUND_MIXUP": {
       "en": "Mixes up how an instrument makes its sound (hit, shaken, blown, plucked).",
       "af": "Verwar hoe 'n instrument sy klank maak (geslaan, geskud, geblaas, getokkel)."
     },
     "LIFEGUARD_MEANS_SAFE": {
-      "en": "Thinks an adult or lifeguard nearby makes risky behaviour safe.",
-      "af": "Dink 'n volwassene of lewensredder naby maak gevaarlike gedrag veilig."
+      "en": "Chose an answer that says risky behaviour is safe as long as an adult or lifeguard is near.",
+      "af": "Het 'n antwoord gekies wat sê dat gevaarlike gedrag veilig is solank 'n grootmens of lewensredder naby is."
     },
     "MENU_COURSE_MIXUP": {
       "en": "Does not yet know what each course on a menu is, or which dish fits it.",
@@ -9328,20 +9328,20 @@
       "af": "Verwar hoeveel slae 'n noot of rus duur."
     },
     "NO_ADULT_HELP": {
-      "en": "Does not tell a trusted adult when people could get hurt.",
-      "af": "Vertel nie 'n volwassene wat hulle vertrou nie, wanneer mense seergemaak kan word."
+      "en": "Chose an answer in which nobody tells a trusted adult, although someone could get hurt.",
+      "af": "Het 'n antwoord gekies waarin niemand 'n grootmens vertel nie, al kan iemand seerkry."
     },
     "NO_STRENGTHS_BELIEF": {
-      "en": "Thinks a person who is not good at one thing has no strengths at all.",
-      "af": "Dink iemand wat nie goed is in een ding nie, het glad geen sterk punte nie."
+      "en": "Chose an answer that says a person who struggles with one thing has no strengths.",
+      "af": "Het 'n antwoord gekies wat sê dat iemand wat met een ding sukkel, geen sterk punte het nie."
     },
     "OTHERS_STRENGTH_THREAT": {
-      "en": "Sees someone else's strength as a threat, so puts them down or pulls away.",
-      "af": "Sien iemand anders se sterk punt as 'n bedreiging, en kleineer hulle of trek terug."
+      "en": "Chose an answer in which someone puts down another person's strength or pulls away.",
+      "af": "Het 'n antwoord gekies waarin iemand 'n ander persoon se sterk punt kleineer of onttrek."
     },
     "PASSENGER_RULE_IGNORED": {
-      "en": "Does not follow a rule that keeps passengers safe.",
-      "af": "Volg nie 'n reël wat passasiers veilig hou nie."
+      "en": "Chose an answer in which a passenger breaks a safety rule.",
+      "af": "Het 'n antwoord gekies waarin 'n passasier 'n veiligheidsreël verbreek."
     },
     "PEDESTRIAN_SIDE_MIXUP": {
       "en": "Does not yet know that walkers should face the oncoming cars when there is no pavement.",
@@ -9357,7 +9357,7 @@
     },
     "PITCH_LOUDNESS_MIXUP": {
       "en": "Mixes up pitch (high or low) with loudness (loud or soft).",
-      "af": "Verwar toonhoogte (hoog of laag) met hardheid (hard of sag)."
+      "af": "Verwar toonhoogte (hoog of laag) met hoe hard of sag dit klink."
     },
     "PITCH_SIZE_MIXUP": {
       "en": "Mixes up which size of bar, string or drum makes a higher or lower sound.",
@@ -9412,28 +9412,28 @@
       "af": "Verwar 'n gebou met 'n simbool of 'n voorwerp wat in aanbidding gebruik word."
     },
     "RESCUE_JUMP_IN": {
-      "en": "Thinks jumping in is the way to rescue someone, which puts the rescuer in danger too.",
-      "af": "Dink om in te spring is die manier om iemand te red, wat die redder ook in gevaar stel."
+      "en": "Chose an answer in which someone jumps in to help, which puts two people in danger.",
+      "af": "Het 'n antwoord gekies waarin iemand self in die water spring om te help, wat twee mense in gevaar stel."
     },
     "RESPECT_FOR_REWARD": {
-      "en": "Thinks respect is only for prizes, rules or when an adult is watching.",
-      "af": "Dink respek is net vir pryse, reëls of wanneer 'n volwassene kyk."
+      "en": "Chose an answer that says respect is only for prizes, rules or when an adult is watching.",
+      "af": "Het 'n antwoord gekies wat sê dat respek net is vir pryse, vir reëls of wanneer 'n grootmens kyk."
     },
     "RESPECT_MISREAD_PRACTICAL": {
-      "en": "Thinks respect for bodies is about speed or rules, not about how the other person feels.",
-      "af": "Dink respek vir liggame gaan oor spoed of reëls, nie oor hoe die ander persoon voel nie."
+      "en": "Chose an answer about speed or rules, not about how the other person feels.",
+      "af": "Het 'n antwoord gekies wat oor spoed of reëls gaan, nie oor hoe die ander persoon voel nie."
     },
     "RESPECT_ONLY_SOME": {
-      "en": "Thinks caring for and respecting the body matters only for some people.",
-      "af": "Dink om na die liggaam om te sien en dit te respekteer, is net vir sommige mense belangrik."
+      "en": "Chose an answer that says only some people need to care for and respect the body.",
+      "af": "Het 'n antwoord gekies wat sê dat net sommige mense hul liggaam hoef te versorg en te respekteer."
     },
     "RIGHTS_CAN_BE_LOST": {
-      "en": "Thinks a child's rights can be taken away for a small mistake.",
-      "af": "Dink 'n kind se regte kan weggeneem word vir 'n klein fout."
+      "en": "Chose an answer that says a child's rights can be taken away for a small mistake.",
+      "af": "Het 'n antwoord gekies wat sê dat 'n kind se regte vir 'n klein fout weggeneem kan word."
     },
     "RIGHTS_FOR_SOME": {
-      "en": "Thinks rights belong only to some children, not to every child.",
-      "af": "Dink regte behoort net aan sommige kinders, nie aan elke kind nie."
+      "en": "Chose an answer that says only some children have rights.",
+      "af": "Het 'n antwoord gekies wat sê dat net sommige kinders regte het."
     },
     "RIGHTS_RESP_LINK_MISSED": {
       "en": "Does not see that responsibilities protect the same rights for other people.",
@@ -9452,20 +9452,20 @@
       "af": "Verwar iets wat lekker is om te hê ('n wens) met 'n reg wat elke kind nodig het."
     },
     "RIGHT_NO_RESPONSIBILITY": {
-      "en": "Thinks children have rights but no responsibilities.",
-      "af": "Dink kinders het regte, maar geen verantwoordelikhede nie."
+      "en": "Chose an answer that says children have rights but no responsibilities.",
+      "af": "Het 'n antwoord gekies wat sê dat kinders regte het, maar geen verantwoordelikhede nie."
     },
     "RIVER_LOOKS_MISREAD": {
       "en": "Judges how safe water is by how it looks on top.",
       "af": "Oordeel hoe veilig water is aan hoe dit bo-op lyk."
     },
     "ROAD_CHECK_INCOMPLETE": {
-      "en": "Does not check both ways, and again, before crossing.",
-      "af": "Kyk nie albei kante toe, en weer, voordat hulle oorsteek nie."
+      "en": "Chose an answer in which someone does not look both ways, and again, before crossing.",
+      "af": "Het 'n antwoord gekies waarin iemand nie albei kante toe, en dan weer, kyk voordat hy of sy oorsteek nie."
     },
     "ROLE_MODEL_IS_FAME": {
-      "en": "Thinks being famous or rich makes someone a role model, whatever they do.",
-      "af": "Dink om beroemd of ryk te wees, maak iemand 'n rolmodel, maak nie saak wat hulle doen nie."
+      "en": "Chose an answer that says someone is a role model just for being famous or rich.",
+      "af": "Het 'n antwoord gekies wat sê dat iemand 'n rolmodel is net omdat die persoon beroemd of ryk is."
     },
     "SAFETY_CHECK_MISSED": {
       "en": "Checks something unimportant and misses the check that keeps people safe.",
@@ -9480,20 +9480,20 @@
       "af": "Dink net sommige mense, of net kinders, het dinge wat sleg gaan."
     },
     "SETBACK_BLAME_SELF": {
-      "en": "Thinks setbacks happen only to people who do not care or try.",
-      "af": "Dink terugslae gebeur net met mense wat nie omgee of probeer nie."
+      "en": "Chose an answer that says setbacks happen only to people who do not try.",
+      "af": "Het 'n antwoord gekies wat sê dat terugslae net gebeur met mense wat nie probeer nie."
     },
     "SETBACK_MEANS_NOT_ABLE": {
-      "en": "Thinks something that went badly shows a person cannot do it or is not clever.",
-      "af": "Dink iets wat sleg gegaan het, wys iemand kan dit nie doen nie of is nie slim nie."
+      "en": "Chose an answer that says someone cannot do a thing because it went badly once.",
+      "af": "Het 'n antwoord gekies wat sê dat iemand iets nie kan doen nie omdat dit een keer sleg gegaan het."
     },
     "SHADE_VS_MIX": {
       "en": "Mixes up making a new colour from two primary colours with making a shade.",
       "af": "Verwar om 'n nuwe kleur uit twee primêre kleure te meng met om 'n skakering te maak."
     },
     "SHY_MEANS_NO_IDEAS": {
-      "en": "Thinks quiet or shy people have no ideas to give.",
-      "af": "Dink stil of skaam mense het geen idees om te gee nie."
+      "en": "Chose an answer that says quiet or shy people have no ideas.",
+      "af": "Het 'n antwoord gekies wat sê dat stil of skaam mense geen idees het nie."
     },
     "SIGNIFICANT_PLACE_MIXUP": {
       "en": "Links a significant place to a different religion.",
@@ -9540,8 +9540,8 @@
       "af": "Dink net vaardighede wat pryse of medaljes wen, tel as sterk punte."
     },
     "STRENGTH_RANKS_PEOPLE": {
-      "en": "Thinks strengths or successes make someone better than other people.",
-      "af": "Dink sterk punte of suksesse maak iemand beter as ander mense."
+      "en": "Chose an answer that says a strength or success makes someone better than others.",
+      "af": "Het 'n antwoord gekies wat sê dat 'n sterk punt of sukses iemand beter as ander maak."
     },
     "STRONG_BEAT_MISREAD": {
       "en": "Does not yet know that the first beat of a bar is usually the strongest.",
@@ -9568,8 +9568,8 @@
       "af": "Verwar tinte (kleur plus wit) en skakerings (kleur plus swart)."
     },
     "UNFAIR_RULE": {
-      "en": "Picks a rule that is unfair to one side, which can start a fight.",
-      "af": "Kies 'n reël wat onregverdig is teenoor een kant, wat 'n rusie kan begin."
+      "en": "Chose an answer with a rule that is unfair to one side.",
+      "af": "Het 'n antwoord gekies met 'n reël wat teenoor een kant onregverdig is."
     },
     "WATER_DANGER_MISREAD": {
       "en": "Does not see the real danger in a water situation.",
@@ -9580,8 +9580,8 @@
       "af": "Sien 'n versteekte gevaar in riviere of damme mis, soos diepte, koue, strome of voorwerpe onder die water."
     },
     "WATER_SKILL_OVERCONFIDENCE": {
-      "en": "Thinks a little swimming skill makes deep or open water safe.",
-      "af": "Dink 'n bietjie swemvaardigheid maak diep of oop water veilig."
+      "en": "Chose an answer that says a little swimming skill makes deep or open water safe.",
+      "af": "Het 'n antwoord gekies wat sê dat 'n bietjie swemvaardigheid diep of oop water veilig maak."
     },
     "WORSHIP_PLACE_MIXUP": {
       "en": "Links a place of worship to a different religion.",

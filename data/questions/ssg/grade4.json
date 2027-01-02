@@ -306,7 +306,7 @@
         "why": "A village has a few homes and a few services, like one shop, a school and a clinic, and people often farm nearby. A town and a city are much bigger. A farm is usually one family's home with fields."
       },
       "af": {
-        "prompt": "'n Plek het 'n paar huise naby mekaar, een klein winkel, 'n laerskool en 'n kliniek. Die meeste mense boer op die grond rondom dit. Watter soort plek is dit?",
+        "prompt": "'n Plek het 'n paar huise naby mekaar, een klein winkel, 'n laerskool en 'n kliniek. Die meeste mense boer op die grond daaromheen. Watter soort plek is dit?",
         "options": {
           "a": "'n stad",
           "b": "'n boeredorpie",
@@ -534,7 +534,7 @@
         "why": "Office workers, taxi drivers and shop assistants work in cities. Sheep shearers work on farms."
       },
       "af": {
-        "prompt": "Kies AL die werke wat mense dikwels in 'n stad doen.",
+        "prompt": "Kies AL die soorte werk wat mense dikwels in 'n stad doen.",
         "options": {
           "a": "kantoorwerker",
           "b": "taxibestuurder",
@@ -601,7 +601,7 @@
         "why": "Mechanics fix cars at a garage, cashiers take money in a shop, machine operators run machines in a factory and fruit pickers pick fruit on a farm."
       },
       "af": {
-        "prompt": "Pas elke werker by die plek waar hulle gewoonlik werk.",
+        "prompt": "Pas elke werker by die plek waar daardie persoon gewoonlik werk.",
         "options": {
           "a": "werktuigkundige",
           "b": "kassier",
@@ -732,12 +732,12 @@
           "c": "treinstasie"
         },
         "targets": {
-          "1": "om op en af treine te klim",
+          "1": "om in en uit treine te klim",
           "2": "om siek mense te help",
           "3": "om saam te bid"
         },
         "hint": "Dink aan wat binne gebeur.",
-        "why": "'n Kliniek help siek mense, mense bid by 'n plek van aanbidding, en by 'n treinstasie klim mense op en af treine."
+        "why": "'n Kliniek help siek mense, mense bid by 'n plek van aanbidding, en by 'n treinstasie klim mense in en uit treine."
       },
       "answer": {
         "a": "2",
@@ -1332,7 +1332,7 @@
       "af": {
         "prompt": "As jy by een hoek links draai en dan by die volgende hoek regs draai, kyk jy in dieselfde rigting as toe jy begin het.",
         "hint": "Probeer self die twee draaie, een ná die ander.",
-        "why": "Waar: 'n draai na links en dan 'n draai na regs kanselleer mekaar, dus kyk jy in dieselfde rigting as aan die begin, net verder aan."
+        "why": "Waar: 'n draai na links en dan 'n draai na regs hef mekaar op, dus kyk jy in dieselfde rigting as aan die begin, net verder aan."
       },
       "answer": "true",
       "mixUps": {
@@ -1360,7 +1360,7 @@
           "b": "regs",
           "c": "om"
         },
-        "hint": "Sien Thabo in jou gedagtes loop met die hek langs hom.",
+        "hint": "Stel jou voor hoe Thabo met die hek langs hom loop.",
         "why": "Die hek is aan Thabo se linkerkant, dus draai hy links om daardeur te gaan."
       },
       "answer": "a",
@@ -1390,7 +1390,7 @@
         "options": {
           "a": "Stap reguit verby die groot watertoring.",
           "b": "Draai regs in Nkosistraat.",
-          "c": "Gaan daardie kant toe vir 'n ruk.",
+          "c": "Gaan 'n ruk lank daardie kant toe.",
           "d": "Draai êrens ná 'n paar huise.",
           "e": "Dit is naby 'n paar bome, dink ek."
         },
@@ -1468,7 +1468,7 @@
       },
       "af": {
         "prompt": "Mense in 'n stad en mense op 'n plaas het albei water en voedsel nodig.",
-        "hint": "Verander behoeftes volgens waar jy woon?",
+        "hint": "Hang behoeftes af van waar jy woon?",
         "why": "Waar: alle mense het water en voedsel nodig, waar hulle ook al woon. Hulle kry dit dalk op verskillende maniere."
       },
       "answer": "true"
@@ -1748,7 +1748,7 @@
           "d": "paraffien",
           "e": "kerse"
         },
-        "hint": "Watter een gee genoeg hitte om 'n pot voedsel te kook?",
+        "hint": "Watter van hulle gee genoeg hitte om 'n pot kos te kook?",
         "why": "Elektrisiteit, gas, vuurmaakhout en paraffien gee genoeg hitte om te kook. Kerse gee lig, maar nie genoeg hitte om 'n maaltyd te kook nie."
       },
       "answer": ["a", "b", "c", "d"]
@@ -1798,7 +1798,7 @@
       "af": {
         "prompt": "'n Gemeenskapsgesondheidswerker wat siek mense by hul huise besoek, help hulle om in hul behoefte aan gesondheid te voorsien.",
         "hint": "Dink aan wat die gesondheidswerker by elke besoek doen.",
-        "why": "Waar: gemeenskapsgesondheidswerkers besoek huise, gaan siek mense na en help hulle om behandeling te kry, dus help hulle om in die behoefte aan gesondheid te voorsien."
+        "why": "Waar: gemeenskapsgesondheidswerkers besoek huise, kyk hoe dit met siek mense gaan en help hulle om behandeling te kry, dus help hulle om in die behoefte aan gesondheid te voorsien."
       },
       "answer": "true",
       "mixUps": {
@@ -1969,7 +1969,7 @@
           "c": "'n vierkant binne 'n groter vierkant",
           "d": "'n lang, dun reghoek"
         },
-        "hint": "Sien in jou gedagtes hoe jy reg van bo af op die hoed neerkyk.",
+        "hint": "Stel jou voor jy kyk reg van bo af op die hoed neer.",
         "why": "Van bo sien jy die ronde bokant van die hoed binne die ronde rand: 'n klein sirkel binne 'n groter sirkel. 'n Bult op 'n lyn is hoe die hoed van die kant af lyk."
       },
       "answer": "a",
@@ -2002,7 +2002,7 @@
           "c": "'n ronde etebord wat op 'n tafel lê",
           "d": "'n blikkie boontjies wat regop staan"
         },
-        "hint": "Sien in jou gedagtes hoe jy reg van bo af op elke voorwerp neerkyk.",
+        "hint": "Stel jou voor jy kyk reg van bo af op elke voorwerp neer.",
         "why": "Van bo is 'n toe boek 'n reghoek. 'n Bal, 'n bord en 'n blikkie wat regop staan, lyk almal van bo soos sirkels. 'n Blikkie lyk net van die kant af soos 'n reghoek."
       },
       "answer": "b",
@@ -2147,7 +2147,7 @@
       "af": {
         "prompt": "Hoekom gebruik kaarte simbole?",
         "options": {
-          "a": "Klein prentjies of letters neem minder plek as woorde",
+          "a": "Klein prentjies of letters neem minder plek op as woorde",
           "b": "Om die kaart swaarder te maak",
           "c": "Omdat kaarte nie woorde kan hê nie",
           "d": "Om inligting weg te steek"
@@ -2300,10 +2300,10 @@
           "a": "'n klein, eenvoudige tekening van 'n bus",
           "b": "die woorde 'Hier is die bushalte' voluit",
           "c": "'n gedetailleerde foto van die bushalte",
-          "d": "'n groot blou kol kleur"
+          "d": "'n groot blou kol"
         },
         "hint": "'n Simbool moet klein en maklik om te verstaan wees.",
-        "why": "'n Simbool moet klein, eenvoudig en maklik herkenbaar wees, soos 'n klein busie. Lang woorde en foto's neem te veel plek, en blou word gewoonlik vir water gebruik."
+        "why": "'n Simbool moet klein, eenvoudig en maklik herkenbaar wees, soos 'n klein busie. Lang woorde en foto's neem te veel plek op, en blou word gewoonlik vir water gebruik."
       },
       "answer": "a",
       "mixUps": {
@@ -2578,7 +2578,7 @@
         "why": "An alpha-numeric grid reference gives the letter first, then the number: B3."
       },
       "af": {
-        "prompt": "Op 'n ruitkaart, hoe skryf jy die blok in kolom B en ry 3?",
+        "prompt": "Hoe skryf jy die blok in kolom B en ry 3 op 'n ruitkaart?",
         "options": {
           "a": "B3",
           "b": "3B",
@@ -2663,7 +2663,7 @@
           "c": "B2",
           "d": "2D"
         },
-        "hint": "Sien die ruitnet in jou gedagtes: in watter rigting loop die letters, en in watter rigting die syfers?",
+        "hint": "Stel jou die ruitnet voor: in watter rigting loop die letters, en in watter rigting die syfers?",
         "why": "Die letters loop van links na regs, dus is een blok regs van kolom C kolom D. Die ry bly 2, dus is die antwoord D2."
       },
       "answer": "a",
@@ -2804,7 +2804,7 @@
         "why": "Maps are usually drawn with north at the top."
       },
       "af": {
-        "prompt": "Op die meeste kaarte, watter rigting is bo?",
+        "prompt": "Watter rigting is op die meeste kaarte bo?",
         "options": {
           "a": "noord",
           "b": "suid",
@@ -2843,7 +2843,7 @@
           "d": "in die middel"
         },
         "hint": "Gaan kloksgewys: N, O, S, W.",
-        "why": "Kloksgewys na noord kom oos, wat regs is."
+        "why": "Kloksgewys ná noord kom oos, wat regs is."
       },
       "answer": "a",
       "mixUps": {
@@ -2944,7 +2944,7 @@
           "b": "noord",
           "c": "suid"
         },
-        "hint": "Sien 'n kompas met N bo, en gaan dan in die rondte.",
+        "hint": "Stel jou 'n kompas met N bo voor, en gaan dan in die rondte.",
         "why": "Noord en suid is teenoor mekaar, en oos en wes is teenoor mekaar."
       },
       "answer": "a",
@@ -2975,7 +2975,7 @@
         "why": "With north at the top, above is north, below is south, right is east and left is west. So the dam is north, the clinic south, the shop east and the church west of the school."
       },
       "af": {
-        "prompt": "'n Kaart het noord bo. Die skool is in die middel. Die dam is bo die skool, die kliniek onder dit, die winkel regs daarvan en die kerk links daarvan. Pas elke plek by sy rigting van die skool af.",
+        "prompt": "'n Kaart het noord bo. Die skool is in die middel. Die dam is bo die skool, die kliniek onder die skool, die winkel regs daarvan en die kerk links daarvan. Pas elke plek by sy rigting van die skool af.",
         "options": {
           "a": "dam",
           "b": "kliniek",
@@ -3265,7 +3265,7 @@
           "c": "die ooste",
           "d": "die weste"
         },
-        "hint": "Sien die kaart in jou gedagtes: waar is die blou dele?",
+        "hint": "Stel jou die kaart voor: waar is die blou dele?",
         "why": "Die Atlantiese Oseaan is in die weste, en die Indiese Oseaan in die suide en ooste. In die noorde grens Suid-Afrika aan ander lande, soos Botswana en Zimbabwe, dus is daar geen see nie."
       },
       "answer": "a",
@@ -3385,7 +3385,7 @@
           "c": "Oos-Kaap",
           "d": "Vrystaat"
         },
-        "hint": "Sien die boonste deel van 'n kaart van Suid-Afrika in jou gedagtes.",
+        "hint": "Stel jou die boonste deel van 'n kaart van Suid-Afrika voor.",
         "why": "Limpopo is die noordelikste provinsie. Dit grens aan Zimbabwe, Botswana en Mosambiek."
       },
       "answer": "a",
@@ -3510,7 +3510,7 @@
           "2": "aan die ooskus, langs die Indiese Oseaan",
           "3": "in die weste, langs die Atlantiese Oseaan"
         },
-        "hint": "Sien die kaart van Suid-Afrika met sy twee oseane in jou gedagtes.",
+        "hint": "Stel jou die kaart van Suid-Afrika met sy twee oseane voor.",
         "why": "KwaZulu-Natal lê aan die ooskus langs die Indiese Oseaan, die Noord-Kaap in die weste langs die Atlantiese Oseaan, en die Vrystaat in die middel sonder 'n kus."
       },
       "answer": {
@@ -3871,30 +3871,30 @@
       "answer": ["a", "b", "c"]
     },
     {
-      "id": "SSG-G4-T3-01-01-Q5",
+      "id": "SSG-G4-T3-01-01-Q5v2",
       "objective": "SSG-G4-T3-01-01",
       "format": "choose_one",
       "en": {
-        "prompt": "Which crop is samp made from?",
+        "prompt": "Which crop are raisins made from?",
         "options": {
-          "a": "maize",
+          "a": "grapes",
           "b": "wheat",
           "c": "beef",
           "d": "sugar cane"
         },
-        "hint": "Samp is made from the crushed, dried kernels of a tall crop.",
-        "why": "Samp is made from dried maize kernels that are crushed. Maize is a plant, so samp is a food from a plant."
+        "hint": "Raisins are dried in the sun until they are small, wrinkled and sweet.",
+        "why": "Raisins are grapes that have been dried. Grapes grow on a plant, so raisins are a food from a plant."
       },
       "af": {
-        "prompt": "Van watter gewas word stampmielies gemaak?",
+        "prompt": "Van watter gewas word rosyntjies gemaak?",
         "options": {
-          "a": "mielies",
+          "a": "druiwe",
           "b": "koring",
           "c": "beesvleis",
           "d": "suikerriet"
         },
-        "hint": "Stampmielies word van die fyngestampte, droë pitte van 'n hoë gewas gemaak.",
-        "why": "Stampmielies word van droë mieliepitte gemaak wat fyngestamp word. Mielies is 'n plant, dus is stampmielies voedsel van 'n plant."
+        "hint": "Rosyntjies word in die son gedroog totdat hulle klein, gerimpel en soet is.",
+        "why": "Rosyntjies is druiwe wat gedroog is. Druiwe groei aan 'n plant, dus is rosyntjies voedsel van 'n plant."
       },
       "answer": "a",
       "mixUps": {
@@ -3923,42 +3923,42 @@
       }
     },
     {
-      "id": "SSG-G4-T3-01-01-Q7",
+      "id": "SSG-G4-T3-01-01-Q7v2",
       "objective": "SSG-G4-T3-01-01",
       "format": "match",
       "en": {
         "prompt": "Match each food to the plant or animal it comes from.",
         "options": {
-          "a": "sugar",
-          "b": "chips",
-          "c": "mutton",
+          "a": "chocolate",
+          "b": "hot chips",
+          "c": "beef mince",
           "d": "bread"
         },
         "targets": {
           "1": "potatoes",
           "2": "wheat",
-          "3": "sugar cane",
-          "4": "sheep"
+          "3": "cocoa trees",
+          "4": "cattle"
         },
         "hint": "Think about what each food is made from.",
-        "why": "Sugar comes from sugar cane, chips from potatoes, mutton from sheep and bread from wheat."
+        "why": "Chocolate is made from the beans of cocoa trees, hot chips from potatoes, beef mince from the meat of cattle and bread from wheat."
       },
       "af": {
         "prompt": "Pas elke voedsel by die plant of dier waarvan dit kom.",
         "options": {
-          "a": "suiker",
-          "b": "aartappelskyfies",
-          "c": "skaapvleis",
+          "a": "sjokolade",
+          "b": "slaptjips",
+          "c": "maalvleis",
           "d": "brood"
         },
         "targets": {
           "1": "aartappels",
           "2": "koring",
-          "3": "suikerriet",
-          "4": "skape"
+          "3": "kakaobome",
+          "4": "beeste"
         },
         "hint": "Dink aan waarvan elke voedsel gemaak word.",
-        "why": "Suiker kom van suikerriet, aartappelskyfies van aartappels, skaapvleis van skape en brood van koring."
+        "why": "Sjokolade word van die bone van kakaobome gemaak, slaptjips van aartappels, maalvleis van beeste se vleis en brood van koring."
       },
       "answer": {
         "a": "3",
@@ -4056,7 +4056,7 @@
         "why": "Taking food that grows wild, like berries, is collecting."
       },
       "af": {
-        "prompt": "Om wilde bessies in die veld te pluk word genoem:",
+        "prompt": "Wat word dit genoem as jy wilde bessies in die veld pluk?",
         "options": {
           "a": "versamel",
           "b": "koop",
@@ -4064,7 +4064,7 @@
           "d": "jag"
         },
         "hint": "Niemand het die bessies geplant nie.",
-        "why": "Om voedsel te neem wat wild groei, soos bessies, is versamel."
+        "why": "As mense voedsel neem wat wild groei, soos bessies, versamel hulle dit."
       },
       "answer": "a"
     },
@@ -4134,7 +4134,7 @@
         "why": "Marula fruit and wild spinach grow by themselves in the veld, so picking them is collecting. Buying, planting and catching fish are other ways of getting food."
       },
       "af": {
-        "prompt": "Kies AL die voorbeelde van voedsel VERSAMEL.",
+        "prompt": "Kies AL die voorbeelde van mense wat voedsel VERSAMEL.",
         "options": {
           "a": "wilde maroelas in die veld pluk",
           "b": "wilde spinasie (morogo) in die veld bymekaarmaak",
@@ -4187,9 +4187,9 @@
         "why": "True: many families buy some food, grow some in a garden and may also fish or collect wild plants."
       },
       "af": {
-        "prompt": "Een gesin kan sy voedsel op meer as een manier kry, byvoorbeeld deur van dit te verbou en van dit te koop.",
+        "prompt": "Een gesin kan sy voedsel op meer as een manier kry, byvoorbeeld deur 'n deel daarvan te verbou en 'n deel te koop.",
         "hint": "Dink aan 'n gesin met 'n groentetuin wat steeds winkel toe gaan.",
-        "why": "Waar: baie gesinne koop van hul voedsel, verbou van dit in 'n tuin en vang dalk ook vis of versamel wilde plante."
+        "why": "Waar: baie gesinne koop 'n deel van hul voedsel, verbou 'n deel in 'n tuin en vang dalk ook vis of versamel wilde plante."
       },
       "answer": "true",
       "mixUps": {
@@ -4212,7 +4212,7 @@
         "why": "Planting maize and harvesting the cobs later is growing food. Picking wild figs is collecting, buying at a stall is buying, and catching fish is fishing."
       },
       "af": {
-        "prompt": "Watter een is 'n voorbeeld van voedsel VERBOU?",
+        "prompt": "Watter een is 'n voorbeeld van iemand wat voedsel VERBOU?",
         "options": {
           "a": "wilde vye pluk wat langs 'n rivier groei",
           "b": "ryp tamaties en uie by 'n straatstalletjie koop",
@@ -4220,7 +4220,7 @@
           "d": "vis in 'n dam vang"
         },
         "hint": "Dink aan watter voedsel iemand geplant en versorg het.",
-        "why": "Om mielies te plant en die koppe later te oes, is voedsel verbou. Wilde vye pluk is versamel, by 'n stalletjie koop is koop, en vis vang is visvang."
+        "why": "As jy mielies plant en die koppe later oes, verbou jy voedsel. Wilde vye pluk is versamel, by 'n stalletjie koop is koop, en vis vang is visvang."
       },
       "answer": "c",
       "mixUps": {
@@ -4360,7 +4360,7 @@
           "a": "'n groot boord wat appels na supermarkte stuur",
           "b": "'n klein gesinstuin met boontjies om te eet",
           "c": "'n melkplaas wat sy melk aan 'n groot fabriek in die dorp verkoop",
-          "d": "'n reuse suikerrietplaas wat 'n suikermeule voorsien"
+          "d": "'n reusagtige suikerrietplaas wat 'n suikermeule voorsien"
         },
         "hint": "Wie eet die voedsel van elke plaas?",
         "why": "'n Klein stuk grond waar 'n gesin boontjies vir sy eie maaltye verbou, is bestaansboerdery. Die boord, die melkplaas en die suikerrietplaas verbou almal voedsel om te verkoop, dus is hulle kommersiële plase."
@@ -4471,7 +4471,7 @@
         "options": {
           "a": "kommersiële boerdery",
           "b": "bestaansboerdery",
-          "c": "versameling",
+          "c": "versamel",
           "d": "jag"
         },
         "hint": "Die boer verkoop die koring.",
@@ -4550,7 +4550,7 @@
           "d": "'n skooltuin wat spinasie vir middagetes verbou"
         },
         "hint": "Dink daaraan of die voedsel hoofsaaklik verbou word om te verkoop.",
-        "why": "'n Plaas wat sy eiers aan winkels verkoop, boer om te verkoop, en dit is kommersiële boerdery. Die ander voorbeelde verbou voedsel hoofsaaklik om te eet, nie om te verkoop nie."
+        "why": "'n Plaas wat sy eiers aan winkels verkoop, boer om te verkoop, en dit is kommersiële boerdery. In die ander voorbeelde word voedsel hoofsaaklik verbou om te eet, nie om te verkoop nie."
       },
       "answer": "b",
       "mixUps": {
@@ -4601,7 +4601,7 @@
       "af": {
         "prompt": "'n Klein groentetuin op 'n balkon in 'n stad is 'n voorbeeld van kommersiële boerdery.",
         "hint": "Word die voedsel hoofsaaklik verbou om te verkoop?",
-        "why": "Onwaar: 'n klein balkontuin verbou voedsel hoofsaaklik vir die gesin. Kommersiële boerdery produseer groot hoeveelhede gewasse of diere om te verkoop."
+        "why": "Onwaar: in 'n klein balkontuin word voedsel hoofsaaklik vir die gesin verbou. Kommersiële boerdery produseer groot hoeveelhede gewasse of diere om te verkoop."
       },
       "answer": "false",
       "mixUps": {
@@ -4628,7 +4628,7 @@
         "options": {
           "a": "Hul landerye is so groot dat handwerk te lank sou neem",
           "b": "Gewasse wat masjiene pluk, smaak soeter as gewasse wat met die hand gepluk word",
-          "c": "Klein gesinstuine het dieselfde reuse masjiene nodig om die grond om te spit",
+          "c": "Klein gesinstuine het dieselfde reusemasjiene nodig om die grond om te spit",
           "d": "Masjiene bring reën na die landerye"
         },
         "hint": "Dink aan die grootte van 'n kommersiële plaas.",
@@ -4723,7 +4723,7 @@
           "d": "Noordwes"
         },
         "hint": "Dink aan watter provinsie koue, nat winters het.",
-        "why": "Die Wes-Kaap verbou baie van Suid-Afrika se appels, pere en druiwe."
+        "why": "Baie van Suid-Afrika se appels, pere en druiwe word in die Wes-Kaap verbou."
       },
       "answer": "a"
     },
@@ -5233,7 +5233,7 @@
         "why": "True: caring for animals means giving them water, food, shelter and health care."
       },
       "af": {
-        "prompt": "'n Goeie veeboer maak seker die diere het water, voedsel en skuiling.",
+        "prompt": "'n Goeie veeboer sorg dat die diere water, voedsel en skuiling het.",
         "hint": "Diere het sorg nodig.",
         "why": "Waar: om diere te versorg beteken om hulle water, voedsel, skuiling en gesondheidsorg te gee."
       },
@@ -5263,7 +5263,7 @@
           "d": "katoen"
         },
         "hint": "Elke dier se hare het sy eie naam.",
-        "why": "Die hare van angorabokke word sybokhaar genoem. Baie van die wêreld se sybokhaar kom van Suid-Afrika, meestal uit die Oos-Kaap. Wol kom van skape."
+        "why": "Die hare van angorabokke word sybokhaar genoem. Baie van die wêreld se sybokhaar kom uit Suid-Afrika, meestal uit die Oos-Kaap. Wol kom van skape."
       },
       "answer": "b",
       "mixUps": {
@@ -5577,10 +5577,10 @@
         "why": "The key says green dots mean wheat and brown triangles mean sheep. The green dots are near the coast and the brown triangles inland, so wheat is farmed near the coast and sheep in the Karoo."
       },
       "af": {
-        "prompt": "'n Boerderykaart se sleutel wys: groen kolletjie = koringboerdery, bruin driehoek = skaapboerdery. In die Wes-Kaap is groen kolletjies naby die kus geteken en bruin driehoeke verder binneland in, in die Karoo. Wat is waar?",
+        "prompt": "'n Boerderykaart se sleutel wys: groen kolletjie = koringboerdery, bruin driehoek = skaapboerdery. In die Wes-Kaap is groen kolletjies naby die kus geteken en bruin driehoeke verder die binneland in, in die Karoo. Wat is waar?",
         "options": {
-          "a": "Koring word naby die kus verbou, en skape binneland aangehou",
-          "b": "Skape word naby die kus aangehou, en koring binneland verbou",
+          "a": "Koring word naby die kus verbou, en skape word in die binneland aangehou",
+          "b": "Skape word naby die kus aangehou, en koring word in die binneland verbou",
           "c": "Net koring word in die Wes-Kaap verbou",
           "d": "Daar word glad nie in die Karoo geboer nie"
         },
@@ -5820,11 +5820,11 @@
         "options": {
           "a": "drink en kook",
           "b": "die motor was",
-          "c": "'n plaswatertjie volmaak",
+          "c": "'n kinderswembadjie volmaak",
           "d": "die grasperk natlei"
         },
         "hint": "Watter gebruike hou mense lewendig en gesond?",
-        "why": "Drink en kook kom eerste, want mense het dit nodig om lewendig en gesond te bly. 'n Motor was, 'n plaswatertjie volmaak en 'n grasperk natlei kan wag."
+        "why": "Drink en kook kom eerste, want mense het dit nodig om lewendig en gesond te bly. 'n Motor was, 'n kinderswembadjie volmaak en 'n grasperk natlei kan wag."
       },
       "answer": "a",
       "mixUps": {
@@ -6031,7 +6031,7 @@
           "3": "met 'n seilboot op 'n dam vaar"
         },
         "hint": "Dink aan waar elke voorbeeld plaasvind.",
-        "why": "Seil op 'n dam is ontspanning, blomme in 'n park natlei is 'n tuingebruik, en sproeiers op 'n aartappelland word in boerdery gebruik."
+        "why": "Seil op 'n dam is ontspanning, blomme in 'n park natlei hoort by tuine, en sproeiers op 'n aartappelland word in boerdery gebruik."
       },
       "answer": {
         "a": "3",
@@ -6055,7 +6055,7 @@
         "why": "A swimming pool is a want. Drinking water, cooking and handwashing keep people alive and healthy, so they are needs and must be kept."
       },
       "af": {
-        "prompt": "'n Dorp het baie min water tydens 'n droogte. Watter gebruik van water moet eerste gestaak word?",
+        "prompt": "'n Dorp het baie min water tydens 'n droogte. Watter gebruik van water moet eerste gestop word?",
         "options": {
           "a": "privaat swembaddens volmaak",
           "b": "drinkwater by die kliniek",
@@ -6234,7 +6234,7 @@
       "af": {
         "prompt": "Die watersiklus eindig wanneer reën op die land val.",
         "hint": "Dink aan waarheen reënwater gaan nadat dit geval het.",
-        "why": "Onwaar: nadat reën geval het, dra riviere die water terug na die see, en die son verhit dit weer. Die siklus gaan aanhoudend rond."
+        "why": "Onwaar: nadat reën geval het, dra riviere die water terug na die see, en die son verhit dit weer. Die siklus hou nooit op nie."
       },
       "answer": "false",
       "mixUps": {
@@ -6425,7 +6425,7 @@
         "why": "False: open water can collect dust, insects and germs. Covering stored water helps to keep it clean and safe."
       },
       "af": {
-        "prompt": "Drinkwater wat in 'n emmer gestoor word, moet oop gelaat word sodat dit skoon bly.",
+        "prompt": "Drinkwater wat in 'n emmer gestoor word, moet oopgelaat word sodat dit skoon bly.",
         "hint": "Dink aan wat in 'n oop emmer kan val.",
         "why": "Onwaar: oop water kan stof, insekte en kieme opvang. As gestoorde water toegemaak word, help dit om dit skoon en veilig te hou."
       },
@@ -6703,7 +6703,7 @@
         "prompt": "Watter een is 'n probleem vir mense wat elke dag water van 'n rivier af moet dra?",
         "options": {
           "a": "Dit neem baie tyd, en die houers is swaar",
-          "b": "Rivierwater is heeltemal te sout om voor te kook of mee te was",
+          "b": "Rivierwater is heeltemal te sout om mee te kook of te was",
           "c": "Riviere het net snags water in, nooit bedags nie"
         },
         "hint": "Dink aan die stap na die rivier en terug.",
@@ -6918,7 +6918,7 @@
           "d": "'n Put is 'n muur wat oor 'n rivier gebou is."
         },
         "hint": "Dink aan waar 'n put se water vandaan kom en hoe dit veilig gehou word.",
-        "why": "'n Put word afgegrawe om ondergrondse water te bereik, en 'n deksel hou vuil en diere uit. Putte hou nie seewater nie, en 'n muur oor 'n rivier is 'n dam."
+        "why": "'n Put word diep gegrawe om ondergrondse water te bereik, en 'n deksel hou vuil en diere uit. Putte hou nie seewater nie, en 'n muur oor 'n rivier is 'n dam."
       },
       "answer": ["a", "b"]
     },
@@ -7042,7 +7042,7 @@
       "af": {
         "prompt": "Watter plek sal heel waarskynlik water van 'n watervragmotor nodig hê?",
         "options": {
-          "a": "'n voorstad met 'n kraan in elke huis en erf",
+          "a": "'n voorstad met 'n kraan in elke huis en op elke erf",
           "b": "'n nuwe nedersetting sonder krane of boorgate",
           "c": "'n plaas met 'n boorgat en windpomp wat werk",
           "d": "'n skool met vol reënwatertenks en krane"
@@ -7293,7 +7293,7 @@
           "d": "Die krane in die huise gee sout water"
         },
         "hint": "Volg die water se pad van die reservoir na die huise.",
-        "why": "Water kom deur pype van die reservoir by die krane uit. As daardie pyp breek, kan water nie by daardie huise uitkom totdat dit herstel is nie. Die dam en die aanleg werk aan."
+        "why": "Water kom deur pype van die reservoir by die krane uit. As daardie pyp breek, kan water nie by daardie huise uitkom totdat dit herstel is nie. Die dam en die aanleg werk steeds."
       },
       "answer": "b",
       "mixUps": {
@@ -7322,11 +7322,11 @@
       }
     },
     {
-      "id": "SSG-G4-T4-01-08-Q7",
+      "id": "SSG-G4-T4-01-08-Q7v2",
       "objective": "SSG-G4-T4-01-08",
       "format": "choose_all",
       "en": {
-        "prompt": "Choose ALL the things a town needs so that clean water reaches people's taps.",
+        "prompt": "A town gets its water from a river, through pipes. Choose ALL the things that are part of this water system.",
         "options": {
           "a": "a dam to store water",
           "b": "a purification plant",
@@ -7336,20 +7336,20 @@
           "f": "a borehole in every yard"
         },
         "hint": "Follow the water from the river to the tap.",
-        "why": "Water is stored in a dam, cleaned at a purification plant, kept in a reservoir and carried through pipes to taps. Trucks and boreholes are other ways of getting water."
+        "why": "The river water is stored in a dam, cleaned at a purification plant, kept in a reservoir and carried through pipes to taps. Trucks and boreholes are other ways of getting water."
       },
       "af": {
-        "prompt": "Kies AL die dinge wat 'n dorp nodig het sodat skoon water by mense se krane uitkom.",
+        "prompt": "'n Dorp kry sy water uit 'n rivier, deur pype. Kies AL die dinge wat deel van hierdie waterstelsel is.",
         "options": {
           "a": "'n dam om water te stoor",
           "b": "'n suiweringsaanleg",
           "c": "'n reservoir",
           "d": "pype",
           "e": "'n watervragmotor by elke huis",
-          "f": "'n boorgat in elke erf"
+          "f": "'n boorgat op elke erf"
         },
         "hint": "Volg die water van die rivier na die kraan.",
-        "why": "Water word in 'n dam gestoor, by 'n suiweringsaanleg skoongemaak, in 'n reservoir gehou en deur pype na krane gedra. Vragmotors en boorgate is ander maniere om water te kry."
+        "why": "Die rivierwater word in 'n dam gestoor, by 'n suiweringsaanleg skoongemaak, in 'n reservoir gehou en deur pype na die krane gelei. Vragmotors en boorgate is ander maniere om water te kry."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -7388,6 +7388,23 @@
     {
       "objective": "SSG-G4-T1-01-01",
       "why": "Orientation to Grade 4 Social Sciences (Geography): the teacher introduces the subject and how it is assessed."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "SSG-G4-T3-01-01-Q5",
+      "by": "SSG-G4-T3-01-01-Q5v2",
+      "why": "The Afrikaans word 'stampmielies' contains the answer 'mielies', so the right answer could be read from the question. Asked about raisins instead, in both languages."
+    },
+    {
+      "id": "SSG-G4-T3-01-01-Q7",
+      "by": "SSG-G4-T3-01-01-Q7v2",
+      "why": "Three Afrikaans pairs shared a word with their answer (suiker/suikerriet, aartappelskyfies/aartappels, skaapvleis/skape). Other foods are used now, in both languages."
+    },
+    {
+      "id": "SSG-G4-T4-01-08-Q7",
+      "by": "SSG-G4-T4-01-08-Q7v2",
+      "why": "Some towns get their water from boreholes and have no dam, so 'needs' had more than one fair answer. The question now describes one town's pipe system."
     }
   ]
 }

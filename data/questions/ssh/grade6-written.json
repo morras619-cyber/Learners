@@ -60,7 +60,7 @@
       },
       "af": {
         "prompt": "Hoekom het die koning van Mapungubwe bo-op Mapungubwe-heuwel gewoon?",
-        "model": "Om op die heuwel te woon het gewys dat die koning belangriker as gewone mense was (heilige leierskap). Dit het hom ook apart en veilig gehou van die mense wat onder gewoon het.",
+        "model": "Dat hy op die heuwel gewoon het, het gewys dat die koning belangriker as gewone mense was (heilige leierskap). Dit het hom ook apart en veilig gehou van die mense wat onder gewoon het.",
         "points": [
           "Dit het die koning se belangrikheid / mag / heilige leierskap gewys",
           "Dit het hom apart van (of bo) gewone mense gehou, of veilig"
@@ -204,7 +204,7 @@
         "prompt": "Die tydperk van nuwe idees in kuns en wetenskap in Europa in die 15de en 16de eeu word die ___ genoem.",
         "model": "Renaissance",
         "points": ["Skryf “Renaissance”"],
-        "accept": ["Renaissance"]
+        "accept": ["Renaissance", "die Renaissance", "Renessanse"]
       },
       "spellingCounts": false
     },
@@ -223,7 +223,7 @@
       },
       "af": {
         "prompt": "Kies Leonardo da Vinci of Galileo. Noem een ding wat hierdie persoon gedoen het en hoekom dit belangrik was.",
-        "model": "Galileo het die teleskoop verbeter en gewys dat die Aarde om die Son beweeg, wat verander het hoe mense die heelal gesien het. (Of: Leonardo da Vinci het die Mona Lisa geskilder en ontwerpe vir masjiene soos 'n vliegmasjien geteken.)",
+        "model": "Galileo het die teleskoop verbeter en gewys dat die aarde om die son beweeg, wat verander het hoe mense die heelal gesien het. (Of: Leonardo da Vinci het die Mona Lisa geskilder en ontwerpe vir masjiene soos 'n vliegmasjien geteken.)",
         "points": [
           "Noem 'n korrekte bydrae van die gekose persoon",
           "Sê hoekom dit belangrik of nuut was"
@@ -278,7 +278,7 @@
       },
       "af": {
         "prompt": "Hoekom was die karveel 'n goeie skip om mee te verken?",
-        "model": "Dit was lig en vinnig, en sy driehoekige (latynse) seile het dit teen die wind laat seil, so dit kon ver langs onbekende kuste reis.",
+        "model": "Dit was lig en vinnig, en sy driehoekige (Latynse) seile het dit teen die wind laat seil, dus kon dit ver langs onbekende kuste reis.",
         "points": [
           "Dit was lig/vinnig/maklik om te stuur",
           "Sy seile het dit teen die wind laat seil"
@@ -300,7 +300,7 @@
         ]
       },
       "af": {
-        "prompt": "Gee drie redes waarom Europeërs in die 15de eeu die wêreld verken het.",
+        "prompt": "Gee drie redes hoekom Europeërs in die 15de eeu die wêreld verken het.",
         "model": "Hulle was nuuskierig oor die wêreld, hulle wou handel dryf (veral in speserye) en wins maak, en hulle wou die Christelike geloof versprei.",
         "points": [
           "Nuuskierigheid oor die wêreld",
@@ -471,7 +471,7 @@
         ]
       },
       "af": {
-        "prompt": "Wat is 'n demokrasie? Noem een manier hoe burgers daaraan deelneem.",
+        "prompt": "Wat is 'n demokrasie? Noem een manier waarop burgers daaraan deelneem.",
         "model": "'n Demokrasie is 'n manier van regeer waarin die mense hul regering kies. Burgers neem deel deur in verkiesings te stem.",
         "points": [
           "Die mense kies hul regering (regering deur die mense)",
@@ -494,7 +494,7 @@
         "prompt": "Watter liggaam in ons nasionale regering maak die wette?",
         "model": "Parlement",
         "points": ["Skryf “Parlement”"],
-        "accept": ["Parlement", "wetgewer"]
+        "accept": ["Parlement", "wetgewer", "die Parlement", "die wetgewer"]
       },
       "spellingCounts": false
     },
@@ -617,9 +617,9 @@
       },
       "af": {
         "prompt": "Noem twee nasionale simbole van Suid-Afrika.",
-        "model": "Die nasionale vlag en die wapen. (Ook reg: die volkslied.)",
+        "model": "Die nasionale vlag en die landswapen. (Ook reg: die volkslied.)",
         "points": [
-          "Een nasionale simbool (vlag, wapen of volkslied)",
+          "Een nasionale simbool (vlag, landswapen of volkslied)",
           "'n Tweede, ander nasionale simbool"
         ]
       }
@@ -769,7 +769,7 @@
       },
       "af": {
         "prompt": "Noem twee ontdekkings wat moderne chirurgie moontlik gemaak het, en sê hoe een daarvan gehelp het.",
-        "model": "Narkose en X-strale. Narkose laat die pasiënt slaap sodat hulle geen pyn tydens 'n operasie voel nie.",
+        "model": "Narkose en X-strale. Narkose laat die pasiënt slaap sodat hy of sy geen pyn tydens 'n operasie voel nie.",
         "points": [
           "Noem twee ontdekkings (narkose, infeksie vermy/antiseptika, bloedoortappings, X-strale)",
           "Sê korrek hoe een daarvan gehelp het"

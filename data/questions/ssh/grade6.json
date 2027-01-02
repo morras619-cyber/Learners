@@ -86,7 +86,7 @@
     },
     "GERM_IDEA_MIXED": {
       "en": "Holds older ideas about disease (bad air, bad luck, things going off by themselves) instead of germs.",
-      "af": "Hou vas aan ouer idees oor siekte (slegte lug, slegte geluk, dinge wat vanself bederf) in plaas van kieme."
+      "af": "Hou vas aan ouer idees oor siekte (slegte lug, teëspoed, dinge wat vanself bederf) in plaas van kieme."
     },
     "GERM_SPREAD_MIXED": {
       "en": "Mixes up how germs spread from person to person.",
@@ -194,7 +194,7 @@
         "why": "Over these centuries the societies grew bigger, more organised and more complex, leading to Mapungubwe."
       },
       "af": {
-        "prompt": "Tussen 900 nC en 1300 nC, hoe het samelewings in die Limpopo-vallei verander?",
+        "prompt": "Hoe het samelewings in die Limpopovallei tussen 900 nC en 1300 nC verander?",
         "options": {
           "a": "Hulle het groter, meer georganiseerd en meer kompleks geword",
           "b": "Hulle het presies dieselfde gebly",
@@ -220,7 +220,7 @@
         "why": "True: trade brought wealth, which leaders used to gain power."
       },
       "af": {
-        "prompt": "Handel het die samelewings van die Limpopo-vallei gehelp om ryker en magtiger te word.",
+        "prompt": "Handel het die samelewings van die Limpopovallei gehelp om ryker en magtiger te word.",
         "hint": "Hulle het goud en ivoor verhandel.",
         "why": "Waar: handel het rykdom gebring, wat leiers gebruik het om mag te kry."
       },
@@ -300,14 +300,14 @@
         "why": "First there were small farming villages. Then bigger settlements grew rich from trade with the coast. Then a king ruled thousands of people from a hilltop at Mapungubwe."
       },
       "af": {
-        "prompt": "Rangskik hierdie fases van verandering in die Limpopo-vallei in volgorde, van die vroegste tot die laaste.",
+        "prompt": "Rangskik hierdie fases van verandering in die Limpopovallei in volgorde, van die vroegste tot die laaste.",
         "options": {
-          "a": "'n Koning regeer duisende mense van 'n hoofstad op 'n heuweltop",
+          "a": "'n Koning regeer duisende mense uit 'n hoofstad op 'n heuweltop",
           "b": "Klein dorpies van boere en beeswagters",
           "c": "Groter nedersettings word ryk deur handel met die kus"
         },
         "hint": "Die samelewings het stap vir stap gegroei.",
-        "why": "Eers was daar klein boerderydorpies. Toe het groter nedersettings ryk geword deur handel met die kus. Toe het 'n koning duisende mense van 'n heuweltop by Mapungubwe regeer."
+        "why": "Eers was daar klein boerderydorpies. Toe het groter nedersettings ryk geword deur handel met die kus. Toe het 'n koning duisende mense van 'n heuweltop by Mapungubwe af regeer."
       },
       "answer": ["b", "c", "a"]
     },
@@ -361,12 +361,12 @@
       "af": {
         "prompt": "Argeoloë vind dat latere nedersettings in die vallei baie meer huise en baie meer handelsgoedere as vroeëres gehad het. Wat wys hierdie bewyse?",
         "options": {
-          "a": "Die gemeenskap het oor tyd groter en ryker geword",
-          "b": "Die gemeenskap het oor tyd kleiner geword",
+          "a": "Die gemeenskap het met verloop van tyd groter en ryker geword",
+          "b": "Die gemeenskap het met verloop van tyd kleiner geword",
           "c": "Die lewe in die vallei het honderde jare dieselfde gebly"
         },
         "hint": "Vergelyk die vroeëre en die latere nedersettings.",
-        "why": "Meer huise beteken meer mense, en meer handelsgoedere beteken meer rykdom. Die gemeenskap het oor tyd groter en ryker geword."
+        "why": "Meer huise beteken meer mense, en meer handelsgoedere beteken meer rykdom. Die gemeenskap het met verloop van tyd groter en ryker geword."
       },
       "answer": "a",
       "mixUps": {
@@ -394,7 +394,7 @@
         "why": "Bigger: more people lived together. More organised: leaders made rules and decisions for many people. More complex: people did many different jobs and had different amounts of wealth."
       },
       "af": {
-        "prompt": "Samelewings in die Limpopo-vallei het groter, meer georganiseerd en meer kompleks geword. Pas elke woord by wat dit daar beteken het.",
+        "prompt": "Samelewings in die Limpopovallei het groter, meer georganiseerd en meer kompleks geword. Pas elke woord by wat dit daar beteken het.",
         "options": {
           "a": "groter",
           "b": "meer georganiseerd",
@@ -515,7 +515,7 @@
           "d": "die Tugela en die Buffels"
         },
         "hint": "Vandag kom drie lande op hierdie plek bymekaar: Suid-Afrika, Botswana en Zimbabwe.",
-        "why": "Die nedersettings was naby waar die Shashe-rivier in die Limpoporivier invloei, waar Suid-Afrika, Botswana en Zimbabwe vandag bymekaarkom."
+        "why": "Die nedersettings was naby waar die Shasherivier in die Limpoporivier invloei, waar Suid-Afrika, Botswana en Zimbabwe vandag bymekaarkom."
       },
       "answer": "a",
       "mixUps": {
@@ -539,14 +539,14 @@
         "why": "The rivers gave water for people and cattle, and the flood plains had rich soil for growing crops."
       },
       "af": {
-        "prompt": "Hoekom het boere verkies om in die Limpopo-vallei, naby die riviere, te woon?",
+        "prompt": "Hoekom het boere verkies om in die Limpopovallei, naby die riviere, te woon?",
         "options": {
-          "a": "Water uit die riviere, en ryk grond vir gewasse",
+          "a": "Water uit die riviere, en vrugbare grond vir gewasse",
           "b": "Skepe uit Europa het op die riviere gestop om handel te dryf",
           "c": "Die vallei het glad geen water gehad nie, dus wou geen ander groep daar woon nie"
         },
         "hint": "Wat het boere en hul beeste nodig?",
-        "why": "Die riviere het water vir mense en beeste gegee, en die vloedvlaktes het ryk grond gehad om gewasse te kweek."
+        "why": "Die riviere het water vir mense en beeste gegee, en die vloedvlaktes het vrugbare grond gehad om gewasse te kweek."
       },
       "answer": "a",
       "mixUps": {
@@ -659,7 +659,7 @@
         "why": "The king lived on the hilltop, above and apart from ordinary people. This showed his special status."
       },
       "af": {
-        "prompt": "By Mapungubwe, waar het die koning gewoon?",
+        "prompt": "Waar het die koning van Mapungubwe gewoon?",
         "options": {
           "a": "bo-op Mapungubwe-heuwel",
           "b": "in die vallei saam met almal anders",
@@ -693,7 +693,7 @@
           "c": "Dit was die enigste plek met water"
         },
         "hint": "Hoogte het status gewys.",
-        "why": "Om hoog te woon het heilige leierskap gewys: die koning is beskou as naby die voorouers en bo die mense."
+        "why": "Dat die koning hoog bo gewoon het, het sy heilige leierskap gewys: die koning is beskou as naby die voorouers en bo die mense."
       },
       "answer": "a",
       "mixUps": {
@@ -711,7 +711,7 @@
         "why": "True: stone walls were built around the royal area on the hill."
       },
       "af": {
-        "prompt": "Mapungubwe het die eerste klip-ommuurde paleis in Suider-Afrika gehad.",
+        "prompt": "Mapungubwe het die eerste paleis met klipmure in Suider-Afrika gehad.",
         "hint": "Klipmure het die koninklike gebied afgebaken.",
         "why": "Waar: klipmure is om die koninklike gebied op die heuwel gebou."
       },
@@ -739,7 +739,7 @@
           "c": "Die mense het nie meer 'n leier gehad nie"
         },
         "hint": "Dink aan die afstand tussen die leier en almal anders.",
-        "why": "Deur bo-op die heuwel te gaan woon, is die koning apart van en bo gewone mense geplaas. Leierskap het magtiger en meer spesiaal geword."
+        "why": "Toe die koning bo-op die heuwel gaan woon het, is hy apart van en bo gewone mense geplaas. Leierskap het magtiger en meer spesiaal geword."
       },
       "answer": "a",
       "mixUps": {
@@ -844,12 +844,12 @@
       "af": {
         "prompt": "Die meeste mense by Mapungubwe het in huise van klei en gras gewoon. Hoekom het die koning se paleis klipmure gehad?",
         "options": {
-          "a": "Klipmure het baie werk gekos om te bou, dus het dit die koning se mag gewys",
+          "a": "Dit het baie werk gekos om klipmure te bou, dus het hulle die koning se mag gewys",
           "b": "Klipmure is net gebou om die beeste in te hou",
           "c": "Almal in die vallei het met klip gebou, dus het die koning ook"
         },
         "hint": "Om met klip te bou, vat baie werkers en 'n lang tyd.",
-        "why": "Klipmure was sterk en het baie werk gekos om te bou, dus kon net 'n magtige heerser dit hê. Dit het die koning se mag en belangrikheid gewys."
+        "why": "Klipmure was sterk en dit het baie werk gekos om hulle te bou, dus kon net 'n magtige heerser dit hê. Dit het die koning se mag en belangrikheid gewys."
       },
       "answer": "a",
       "mixUps": {
@@ -903,7 +903,7 @@
         "prompt": "Hoekom sê historici Mapungubwe het duidelike sosiale klasse gehad?",
         "options": {
           "a": "Die koninklike familie het apart op die heuwel gewoon, terwyl gewone mense onder gewoon het",
-          "b": "Almal het presies dieselfde gewoon",
+          "b": "Almal het op presies dieselfde manier gewoon",
           "c": "Daar was geen leiers nie"
         },
         "hint": "Wie het waar gewoon?",
@@ -1034,7 +1034,7 @@
       "af": {
         "prompt": "Party mense by Mapungubwe het 'n bestaan gemaak as vakmanne, soos goudsmede en ivoorsnyers, in plaas daarvan om te boer.",
         "hint": "Dink aan wie die goue renoster en die gekerfde ivoor gemaak het wat daar gevind is.",
-        "why": "Waar: in die dorp het nie almal geboer nie. Vakkundige vakmanne soos goudsmede en ivoorsnyers het goedere gemaak, wat 'n komplekse samelewing met baie verskillende werk wys."
+        "why": "Waar: in die dorp het nie almal geboer nie. Bekwame vakmanne soos goudsmede en ivoorsnyers het goedere gemaak, wat 'n komplekse samelewing met baie verskillende werk wys."
       },
       "answer": "true",
       "mixUps": {
@@ -1101,19 +1101,19 @@
         "why": "Mapungubwe sent gold and ivory to the coast and received beads and porcelain from India, the Middle East and China."
       },
       "af": {
-        "prompt": "Pas elke handelsitem by waar dit vandaan gekom het.",
+        "prompt": "Pas elke handelsitem by die plek waarvandaan dit gekom het.",
         "options": {
           "a": "goud en ivoor",
           "b": "glaskrale",
           "c": "porselein"
         },
         "targets": {
-          "1": "van China",
-          "2": "van Mapungubwe",
-          "3": "van Indië en die Midde-Ooste"
+          "1": "uit China",
+          "2": "uit Mapungubwe",
+          "3": "uit Indië en die Midde-Ooste"
         },
         "hint": "Mapungubwe het grondstowwe uitgestuur.",
-        "why": "Mapungubwe het goud en ivoor na die kus gestuur en krale en porselein van Indië, die Midde-Ooste en China ontvang."
+        "why": "Mapungubwe het goud en ivoor na die kus gestuur en krale en porselein uit Indië, die Midde-Ooste en China ontvang."
       },
       "answer": {
         "a": "2",
@@ -1145,7 +1145,7 @@
           "d": "per vragmotor"
         },
         "hint": "Dit was 800 jaar gelede.",
-        "why": "Mense het lang afstande geloop met goedere, en gevare soos wilde diere en oorstromende riviere gehad."
+        "why": "Mense het lang afstande geloop met goedere, en gevare soos wilde diere en oorstromende riviere teëgekom."
       },
       "answer": "a",
       "mixUps": {
@@ -1222,7 +1222,7 @@
         "why": "On foot they faced wild animals, rivers in flood and running out of food and water. Storms at sea were a danger for sailors, not for people walking over land."
       },
       "af": {
-        "prompt": "Handelaars het weke lank geloop om goedere tussen Mapungubwe en die kus te dra. Kies AL die gevare wat hulle op pad gehad het.",
+        "prompt": "Handelaars het weke lank geloop om goedere tussen Mapungubwe en die kus te dra. Kies AL die gevare wat hulle op pad teëgekom het.",
         "options": {
           "a": "wilde diere soos leeus",
           "b": "riviere in vloed",
@@ -1327,7 +1327,7 @@
         "why": "Great Zimbabwe took over as the centre of trade after Mapungubwe declined."
       },
       "af": {
-        "prompt": "Ná Mapungubwe, watter plek het die hoofsentrum van handel met die Ooskus geword?",
+        "prompt": "Watter plek het ná Mapungubwe die hoofsentrum van handel met die Ooskus geword?",
         "options": {
           "a": "Groot Zimbabwe",
           "b": "Kaapstad",
@@ -1381,7 +1381,7 @@
         "why": "True: the centre changed (change), but trade with the coast went on (continuity)."
       },
       "af": {
-        "prompt": "Die handelsentrum het oor tyd van plek tot plek geskuif, maar die handel self het voortgegaan.",
+        "prompt": "Die handelsentrum het met verloop van tyd van plek tot plek geskuif, maar die handel self het voortgegaan.",
         "hint": "Mapungubwe, dan Groot Zimbabwe.",
         "why": "Waar: die sentrum het verander (verandering), maar handel met die kus het voortgegaan (kontinuïteit)."
       },
@@ -1407,7 +1407,7 @@
         "why": "Change is something that became different over time. Continuity is something that stayed the same. Decline means becoming less powerful or smaller, as Mapungubwe did after about 1300."
       },
       "af": {
-        "prompt": "Historici gebruik hierdie woorde wanneer hulle handel oor tyd bestudeer. Pas elke woord by sy betekenis.",
+        "prompt": "Historici gebruik hierdie woorde wanneer hulle handel deur die jare bestudeer. Pas elke woord by sy betekenis.",
         "options": {
           "a": "verandering",
           "b": "kontinuïteit",
@@ -1415,11 +1415,11 @@
         },
         "targets": {
           "1": "om minder magtig of kleiner te word",
-          "2": "iets wat oor tyd anders geword het",
-          "3": "iets wat oor tyd dieselfde gebly het"
+          "2": "iets wat met verloop van tyd anders geword het",
+          "3": "iets wat deur die jare dieselfde gebly het"
         },
         "hint": "Twee van die woorde is teenoorgesteldes.",
-        "why": "Verandering is iets wat oor tyd anders geword het. Kontinuïteit is iets wat dieselfde gebly het. Agteruitgang beteken om minder magtig of kleiner te word, soos Mapungubwe ná omtrent 1300."
+        "why": "Verandering is iets wat met verloop van tyd anders geword het. Kontinuïteit is iets wat dieselfde gebly het. Agteruitgang beteken om minder magtig of kleiner te word, soos Mapungubwe ná omtrent 1300."
       },
       "answer": {
         "a": "2",
@@ -1985,7 +1985,7 @@
         "why": "The compass showed direction, the caravel could sail into the wind, and gunpowder was used in weapons."
       },
       "af": {
-        "prompt": "Pas elke uitvinding by hoe dit Europese ontdekkingsreisigers gehelp het.",
+        "prompt": "Pas elke uitvinding by die manier waarop dit Europese ontdekkingsreisigers gehelp het.",
         "options": {
           "a": "magnetiese kompas",
           "b": "karaveel",
@@ -2021,7 +2021,7 @@
         "why": "Both were invented in China and reached Europe through trade."
       },
       "af": {
-        "prompt": "Waar is kruit en die magnetiese kompas eerste uitgevind?",
+        "prompt": "Waar is kruit en die magnetiese kompas die eerste keer uitgevind?",
         "options": {
           "a": "China",
           "b": "Portugal",
@@ -2049,7 +2049,7 @@
       "af": {
         "prompt": "Die driehoekige seile van die karaveel was gebaseer op seile wat Arabiese seevaarders gebruik het.",
         "hint": "Europa het by ander plekke geleer.",
-        "why": "Waar: die driehoekige seil kom van Arabiese skepe, wat invloed op Europa van elders wys."
+        "why": "Waar: die driehoekige seil kom van Arabiese skepe, wat wys dat ander wêrelddele Europa beïnvloed het."
       },
       "answer": "true",
       "mixUps": {
@@ -2157,7 +2157,7 @@
       },
       "af": {
         "prompt": "Idees en uitvindings uit China en die Arabiese wêreld het gehelp om Europese ontdekkingsreise moontlik te maak.",
-        "hint": "Dink aan waar elk van die ontdekkingsreisigers se uitvindings eerste vandaan gekom het.",
+        "hint": "Dink aan waar elk van die ontdekkingsreisigers se uitvindings oorspronklik vandaan gekom het.",
         "why": "Waar: kruit en die magnetiese kompas het uit China gekom, en die karaveel se driehoekige seile was gebaseer op Arabiese seile. Europa het by ander dele van die wêreld geleer."
       },
       "answer": "true",
@@ -2218,7 +2218,7 @@
           "c": "om wins te maak",
           "d": "om van die Renaissance te ontsnap"
         },
-        "hint": "Watter een maak nie sin nie?",
+        "hint": "Watter een is nie 'n sinvolle rede nie?",
         "why": "Nuuskierigheid, handel en wins het Europese ontdekkingsreise aangedryf."
       },
       "answer": ["a", "b", "c"]
@@ -2687,7 +2687,7 @@
         "why": "True: the Cape lies about halfway between Europe and India by sea."
       },
       "af": {
-        "prompt": "Die Kaap was 'n nuttige halfpad-stop op die Europese handelsroete na die Ooste.",
+        "prompt": "Die Kaap was 'n nuttige halfpadstop op die Europese handelsroete na die Ooste.",
         "hint": "Kyk na 'n kaart van die roete.",
         "why": "Waar: die Kaap lê omtrent halfpad tussen Europa en Indië per see."
       },
@@ -2739,7 +2739,7 @@
         "why": "Ships sailed down the Atlantic Ocean, rounded the Cape, and then crossed the Indian Ocean to reach India."
       },
       "af": {
-        "prompt": "Nadat 'n skip uit Europa om die Kaap gegaan het, watter oseaan het dit oorgesteek om Indië te bereik?",
+        "prompt": "Watter oseaan het 'n skip uit Europa oorgesteek om Indië te bereik nadat dit om die Kaap geseil het?",
         "options": {
           "a": "die Indiese Oseaan",
           "b": "die Atlantiese Oseaan",
@@ -2747,7 +2747,7 @@
           "d": "die Noordelike Yssee"
         },
         "hint": "Voor die Kaap het die skip in die Atlantiese Oseaan geseil.",
-        "why": "Skepe het af in die Atlantiese Oseaan geseil, om die Kaap gegaan, en toe die Indiese Oseaan oorgesteek om Indië te bereik."
+        "why": "Skepe het suidwaarts deur die Atlantiese Oseaan geseil, om die Kaap gegaan, en toe die Indiese Oseaan oorgesteek om Indië te bereik."
       },
       "answer": "a",
       "mixUps": {
@@ -2796,8 +2796,8 @@
           "b": "Die weer daar was altyd kalm en goed",
           "c": "Goud is by die kaap gevind"
         },
-        "hint": "Wat kon skepe doen nadat hulle daar verby geseil het?",
-        "why": "Om om die kaap te kom, het hoop gegee dat 'n seeroete na Indië en die Ooste gevind is."
+        "hint": "Wat kon skepe doen nadat hulle daar verbygeseil het?",
+        "why": "Toe skepe om die kaap kon kom, was daar hoop dat 'n seeroete na Indië en die Ooste gevind is."
       },
       "answer": "a",
       "mixUps": {
@@ -2849,7 +2849,7 @@
         "why": "Dias and his crew met Khoikhoi herders who were grazing their cattle at Mossel Bay."
       },
       "af": {
-        "prompt": "In 1488, wie het Bartolomeu Dias en sy bemanning by Mosselbaai ontmoet?",
+        "prompt": "Wie het Bartolomeu Dias en sy bemanning in 1488 by Mosselbaai teëgekom?",
         "options": {
           "a": "Khoikhoi-herders",
           "b": "die VOC",
@@ -3100,7 +3100,7 @@
         "why": "Sailors lived in cramped, dirty spaces, suffered scurvy from no fresh food, and faced storms."
       },
       "af": {
-        "prompt": "Kies AL die swaarkry van die lewe vir 'n seeman op 'n VOC-skip.",
+        "prompt": "Kies AL die dinge wat die lewe vir 'n seeman op 'n VOC-skip swaar gemaak het.",
         "options": {
           "a": "nou, vuil slaapplekke",
           "b": "siekte soos skeurbuik",
@@ -3108,7 +3108,7 @@
           "d": "vars vrugte elke dag"
         },
         "hint": "Watter een sou seevaarders help gesond bly?",
-        "why": "Seevaarders het in nou, vuil ruimtes gewoon, aan skeurbuik gely weens geen vars voedsel, en storms trotseer."
+        "why": "Seevaarders het in nou, vuil ruimtes gewoon, aan skeurbuik gely omdat daar nie vars voedsel was nie, en storms trotseer."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3277,7 +3277,7 @@
       "af": {
         "prompt": "Wat is 'n demokrasie?",
         "options": {
-          "a": "'n stelsel waar die mense hul regering deur te stem kies",
+          "a": "'n stelsel waar die mense stem om hul regering te kies",
           "b": "'n stelsel waar een koning vir altyd regeer",
           "c": "'n stelsel sonder wette",
           "d": "'n soort hof"
@@ -3443,7 +3443,7 @@
         "why": "Before 1994, most South Africans were not allowed to vote because of apartheid. In 1994, for the first time, adult citizens of every race could vote."
       },
       "af": {
-        "prompt": "Suid-Afrika het lank voor 1994 'n parlement en 'n regering gehad. Hoekom word die 1994-regering die EERSTE demokratiese een genoem?",
+        "prompt": "Suid-Afrika het lank voor 1994 'n parlement en 'n regering gehad. Hoekom word die regering van 1994 die EERSTE demokratiese een genoem?",
         "options": {
           "a": "Volwassenes van elke ras kon vir die eerste keer stem",
           "b": "Dit was die eerste keer dat Suid-Afrika enige soort parlement gehad het",
@@ -3662,7 +3662,7 @@
         "why": "False: voters chose political parties to represent them in Parliament. Judges are not chosen by voters."
       },
       "af": {
-        "prompt": "In die 1994 nasionale verkiesing het kiesers die regters van die Konstitusionele Hof gekies.",
+        "prompt": "In die nasionale verkiesing van 1994 het kiesers die regters van die Konstitusionele Hof gekies.",
         "hint": "Dink aan wat op die stembrief gedruk was.",
         "why": "Onwaar: kiesers het politieke partye gekies om hulle in die Parlement te verteenwoordig. Regters word nie deur kiesers gekies nie."
       },
@@ -3697,7 +3697,7 @@
           "e": "Merk die stembrief in die geheim"
         },
         "hint": "Begin voor die verkiesingsdag.",
-        "why": "Eers registreer 'n persoon as kieser. Op die verkiesingsdag wys hy sy ID, merk die stembrief in die geheim, en sit dit in die stembus. Nadat stemming sluit, word die stemme getel."
+        "why": "Eers registreer 'n persoon as kieser. Op die verkiesingsdag wys hy sy ID, merk die stembrief in die geheim, en sit dit in die stembus. Nadat die stemlokale gesluit het, word die stemme getel."
       },
       "answer": ["b", "d", "e", "a", "c"]
     },
@@ -4139,7 +4139,7 @@
           "3": "beskerm mense se besittings"
         },
         "hint": "Vra: wie beskerm elkeen, en hoe?",
-        "why": "Om 'n veiligheidsgordel te dra, hou mense veilig. 'n Wet teen steel beskerm mense se besittings. Om beurte te maak om in 'n vergadering te praat, behandel mense regverdig."
+        "why": "Om 'n veiligheidsgordel te dra, hou mense veilig. 'n Wet teen steel beskerm mense se besittings. As almal 'n beurt kry om in 'n vergadering te praat, word mense regverdig behandel."
       },
       "answer": {
         "a": "2",
@@ -4473,7 +4473,7 @@
         "why": "True: your rights come with the responsibility to respect the rights and dignity of others."
       },
       "af": {
-        "prompt": "Om die reg op vryheid van spraak te hê, beteken ook om verantwoordelikheid te neem om nie haat oor ander te versprei nie.",
+        "prompt": "As jy die reg op vryheid van spraak het, het jy ook die verantwoordelikheid om nie haat teen ander te versprei nie.",
         "hint": "Regte moet ander mense se regte respekteer.",
         "why": "Waar: jou regte kom met die verantwoordelikheid om die regte en waardigheid van ander te respekteer."
       },
@@ -4726,12 +4726,12 @@
       "af": {
         "prompt": "Party leerders terg Lerato elke dag oor die taal wat sy by die huis praat. Watter reg van haar word nie gerespekteer nie?",
         "options": {
-          "a": "die reg om met waardigheid behandel en nie gediskrimineer te word nie",
+          "a": "die reg om met waardigheid behandel te word, sonder dat iemand teen jou diskrimineer",
           "b": "die reg om in verkiesings te stem",
           "c": "die reg om President te word"
         },
         "hint": "Dink aan regte wat elke kind het.",
-        "why": "Elke kind het die reg om met waardigheid behandel te word en nie gediskrimineer te word nie, byvoorbeeld oor hul taal."
+        "why": "Elke kind het die reg om met waardigheid behandel te word sonder dat iemand teen hom of haar diskrimineer, byvoorbeeld oor taal."
       },
       "answer": "a",
       "mixUps": {
@@ -5118,7 +5118,7 @@
       },
       "af": {
         "prompt": "Sommige medisyne wat maatskappye vandag verkoop, is eers uit inheemse plante ontdek.",
-        "hint": "Genesers het plante vir geslagte lank geken.",
+        "hint": "Genesers het plante al geslagte lank geken.",
         "why": "Waar: maatskappye vind steeds mediese gebruike vir plante wat inheemse genesers al lank gebruik."
       },
       "answer": "true"
@@ -5152,10 +5152,10 @@
         "targets": {
           "1": "aan 'n mediese skool in moderne wetenskap opgelei",
           "2": "werk met die geestelike wêreld en die voorouers",
-          "3": "het diep kennis van medisinale plante"
+          "3": "het grondige kennis van medisinale plante"
         },
         "hint": "Dink aan waar elke geneser se kennis vandaan kom.",
-        "why": "'n Sangoma werk met die geestelike wêreld en die voorouers. 'n Inyanga het diep kennis van medisinale plante ('n kruiedokter). 'n Westerse dokter is aan 'n mediese skool in moderne wetenskap opgelei."
+        "why": "'n Sangoma werk met die geestelike wêreld en die voorouers. 'n Inyanga het grondige kennis van medisinale plante ('n kruiedokter). 'n Westerse dokter is aan 'n mediese skool in moderne wetenskap opgelei."
       },
       "answer": {
         "a": "2",
@@ -5348,7 +5348,7 @@
       },
       "af": {
         "prompt": "Danksy inenting is pokke regoor die wêreld uitgeroei.",
-        "hint": "Dit is in 1980 as verdwene verklaar.",
+        "hint": "Daar is in 1980 verklaar dat die siekte verdwyn het.",
         "why": "Waar: in 1980 is die wêreld vry van pokke verklaar, danksy inenting."
       },
       "answer": "true"
@@ -5595,7 +5595,7 @@
       },
       "af": {
         "prompt": "Voor Louis Pasteur se werk het die meeste dokters al geweet dat klein kiempies siekte veroorsaak.",
-        "hint": "Dink aan wat baie mense toe vir siekte geblameer het.",
+        "hint": "Dink aan waaraan baie mense siekte toe toegeskryf het.",
         "why": "Onwaar: baie mense het toe geglo dat siekte van slegte lug of slegte reuke kom. Pasteur se eksperimente het gehelp wys dat kieme siekte veroorsaak."
       },
       "answer": "false",
@@ -5687,7 +5687,7 @@
         "prompt": "Pasteur het sop gekook in 'n fles met 'n lang, gebuigde nek, sodat kieme uit die lug nie by die sop kon kom nie. Die sop het vars gebly. Wat het dit gewys?",
         "options": {
           "a": "Voedsel bederf omdat kieme van buite af daarin kom, nie vanself nie",
-          "b": "Sop bederf weens slegte geluk",
+          "b": "Sop bederf weens teëspoed",
           "c": "Kieme groei vanself uit die sop"
         },
         "hint": "Wat is van die sop weggehou?",
@@ -5810,9 +5810,9 @@
       "af": {
         "prompt": "Hoekom was Koch se ontdekking belangrik?",
         "options": {
-          "a": "Om die kiem te ken het wetenskaplikes gehelp om maniere te vind om TB te toets en te behandel",
+          "a": "Toe wetenskaplikes die kiem ken, kon hulle maniere vind om vir TB te toets en dit te behandel",
           "b": "Dit het alle siektes beëindig",
-          "c": "Dit het gewys dat TB deur ongeluk veroorsaak word"
+          "c": "Dit het gewys dat TB deur teëspoed veroorsaak word"
         },
         "hint": "Jy moet die vyand ken om dit te beveg.",
         "why": "Toe die kiem bekend was, kon dokters vir TB toets en later behandelings ontwikkel."
@@ -5896,7 +5896,7 @@
           "a": "'n klein kiempie wat 'n bakterie genoem word",
           "b": "om slegte reuke in te asem",
           "c": "koue weer",
-          "d": "slegte geluk"
+          "d": "teëspoed"
         },
         "hint": "Koch het die oorsaak onder 'n mikroskoop gesien.",
         "why": "TB word veroorsaak deur 'n klein kiempie, 'n soort bakterie. Koch het dit gevind en onder die mikroskoop gewys."
@@ -5953,13 +5953,13 @@
         "why": "Robert Koch was a German doctor. Louis Pasteur, who also studied germs, was French."
       },
       "af": {
-        "prompt": "Robert Koch, wat die TB-kiem gevind het, was 'n dokter van ___.",
+        "prompt": "Robert Koch, wat die TB-kiem gevind het, was 'n dokter uit ___.",
         "options": {
           "a": "Duitsland",
           "b": "Frankryk",
           "c": "Portugal"
         },
-        "hint": "Pasteur was van 'n ander land.",
+        "hint": "Pasteur het uit 'n ander land gekom.",
         "why": "Robert Koch was 'n Duitse dokter. Louis Pasteur, wat ook kieme bestudeer het, was 'n Fransman."
       },
       "answer": "a",
@@ -5990,7 +5990,7 @@
         "why": "Anaesthetics stop pain, antiseptics prevent infection, transfusions replace blood and X-rays show the inside of the body."
       },
       "af": {
-        "prompt": "Pas elke ontdekking by hoe dit chirurgie moontlik gemaak het.",
+        "prompt": "Pas elke ontdekking by die manier waarop dit chirurgie moontlik gemaak het.",
         "options": {
           "a": "narkose",
           "b": "antiseptika",
@@ -6028,7 +6028,7 @@
         "why": "Without anaesthetics patients felt everything, so surgeons operated as quickly as possible."
       },
       "af": {
-        "prompt": "Hoekom moes chirurge voor narkose baie vinnig werk?",
+        "prompt": "Hoekom moes chirurge baie vinnig werk voordat daar narkose was?",
         "options": {
           "a": "Pasiënte was wakker en in groot pyn",
           "b": "Hospitale het vroeg gesluit",
@@ -6055,7 +6055,7 @@
       "af": {
         "prompt": "Voordat dokters kieme verstaan het, het baie pasiënte ná operasies baie siek geword van infeksies.",
         "hint": "Instrumente is nie skoongemaak nie.",
-        "why": "Waar: vuil hande en instrumente het infeksies veroorsaak totdat antiseptika en skoonmaak gebruik is."
+        "why": "Waar: vuil hande en instrumente het infeksies veroorsaak totdat antiseptika gebruik en instrumente skoongemaak is."
       },
       "answer": "true"
     },
@@ -6198,7 +6198,7 @@
           "d": "so vinnig moontlik opereer terwyl die pasiënt wakker is"
         },
         "hint": "Dink aan pyn, kieme en bloedverlies.",
-        "why": "Narkose keer pyn, skoon (steriele) instrumente keer infeksie, en bloed van die regte groep vervang verlore bloed. Om vinnig op 'n wakker pasiënt te opereer, hoort by die tyd voor narkose."
+        "why": "Narkose keer pyn, skoon (steriele) instrumente keer infeksie, en bloed van die regte groep vervang verlore bloed. Om vinnig op 'n wakker pasiënt te opereer, hoort by die tyd voordat daar narkose was."
       },
       "answer": ["a", "b", "c"]
     },
@@ -6376,8 +6376,8 @@
           "c": "Röntgen ontdek X-strale",
           "d": "Pasteur wys dat kieme voedsel laat bederf en siekte veroorsaak"
         },
-        "hint": "Elke ontdekking het die wat daarna gekom het, gehelp.",
-        "why": "Jenner se pokke-entstof was eerste (1796), toe Pasteur se werk oor kieme (1860's), toe X-strale (1895), en laaste die eerste hartoorplanting (1967)."
+        "hint": "Elke ontdekking het dié wat daarna gekom het, gehelp.",
+        "why": "Jenner se pokke-entstof was eerste (1796), toe Pasteur se werk oor kieme (1860's), toe X-strale (1895), en laastens die eerste hartoorplanting (1967)."
       },
       "answer": ["b", "d", "c", "a"]
     },

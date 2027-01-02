@@ -128,7 +128,7 @@
           "d": "2024"
         },
         "hint": "'n Tydlyn begin lank gelede.",
-        "why": "2016 is die vroegste van hierdie jare, so dit kom eerste op 'n tydlyn."
+        "why": "2016 is die vroegste van hierdie jare. Daarom kom dit eerste op 'n tydlyn."
       },
       "answer": "b",
       "mixUps": {
@@ -149,7 +149,7 @@
       "af": {
         "prompt": "Datums help ons tydlyne lees.",
         "hint": "Dink aan wat vir ons sê wanneer iets gebeur het.",
-        "why": "Datums wys wanneer elke gebeurtenis plaasgevind het, so ons kan sien wat eerste en wat later gekom het."
+        "why": "Datums wys wanneer elke gebeurtenis plaasgevind het. So kan ons sien wat eerste en wat later gekom het."
       },
       "answer": "true",
       "mixUps": {
@@ -178,7 +178,7 @@
           "c": "vrug"
         },
         "hint": "Dink daaraan hoe 'n plant begin.",
-        "why": "'n Plant begin as 'n saadjie. Die blom en die vrug kom later, so hulle kom later op sy tydlyn."
+        "why": "'n Plant begin as 'n saadjie. Die blom en die vrug kom later. Daarom kom hulle ook later op sy tydlyn."
       },
       "answer": "b",
       "mixUps": {
@@ -210,7 +210,7 @@
           "d": "Het in Graad 1 begin"
         },
         "hint": "'n Tydlyn het dinge nodig wat op 'n sekere tyd gebeur het.",
-        "why": "Om in Graad 1 te begin en om te leer fiets ry, het op 'n sekere tyd gebeur, so dit gaan op 'n tydlyn. Om van blou te hou en vriendelik te wees, is nie gebeure met 'n datum nie."
+        "why": "Thabo het op 'n sekere tyd in Graad 1 begin en leer fiets ry. Daarom gaan dit op 'n tydlyn. Dat hy van blou hou en vriendelik is, is nie gebeure met 'n datum nie."
       },
       "answer": ["c", "d"]
     },
@@ -279,7 +279,7 @@
           "q": "Lebo speel heeltemal alleen",
           "r": "Ana het haar biblioteekboek verloor"
         },
-        "hint": "Dink hoe elke kind voel.",
+        "hint": "Dink aan hoe elke kind voel.",
         "why": "'n Harde storm kan ons bang maak, alleen speel kan eensaam voel, 'n verlore boek kan ons bekommerd maak."
       },
       "answer": {
@@ -304,7 +304,7 @@
         "why": "Nomsa feels sad because she misses her dog."
       },
       "af": {
-        "prompt": "Nomsa mis haar hond. Sy voel...",
+        "prompt": "Nomsa se hond verdwyn. Sy voel...",
         "options": {
           "a": "hartseer",
           "b": "bly",
@@ -440,7 +440,7 @@
           "d": "bang"
         },
         "hint": "Dink aan wat stamp en skree dikwels wys.",
-        "why": "Om met die voete te stamp en te skree, is leidrade dat Sipho kwaad voel."
+        "why": "As iemand met die voete stamp en skree, is dit 'n leidraad dat die persoon kwaad voel."
       },
       "answer": "b",
       "mixUps": {
@@ -506,7 +506,7 @@
           "c": "Slaan iemand",
           "d": "Breek goed"
         },
-        "hint": "Watter maak niemand seer nie?",
+        "hint": "Watter van hulle maak niemand seer nie?",
         "why": "Praat en diep asemhaal help. Slaan en breek maak seer."
       },
       "answer": ["a", "b"]
@@ -523,7 +523,7 @@
       "af": {
         "prompt": "Praat oor gevoelens help.",
         "hint": "Wie kan luister?",
-        "why": "Om met iemand wat ons vertrou te praat, help met groot gevoelens."
+        "why": "Dit help met groot gevoelens as ons praat met iemand wat ons vertrou."
       },
       "answer": "true"
     },
@@ -551,7 +551,7 @@
           "d": "Boeke skeur"
         },
         "hint": "Iemand wat kan help.",
-        "why": "Om vir 'n grootmens te vertel, is 'n goeie manier om hartseer te deel."
+        "why": "As ons vir 'n grootmens vertel dat ons hartseer is, dra ons dit nie alleen nie."
       },
       "answer": "a"
     },
@@ -579,7 +579,7 @@
           "d": "Gryp die klas se bal"
         },
         "hint": "Dink aan 'n manier wat lekker is en niemand seermaak nie.",
-        "why": "Om te glimlag en hande te klap, wys opgewondenheid sonder om iemand seer te maak of te steur."
+        "why": "Zodwa glimlag en klap hande. So wys sy sy is opgewonde sonder dat sy iemand seermaak of steur."
       },
       "answer": "c",
       "mixUps": {
@@ -600,7 +600,7 @@
       "af": {
         "prompt": "Wegsteek maak 'n bekommernis kleiner.",
         "hint": "Dink aan wat gewoonlik met 'n bekommernis help.",
-        "why": "'n Bekommernis wat weggesteek word, bly dikwels of word groter. Om met iemand te praat wat ons vertrou, help dit gewoonlik kleiner voel."
+        "why": "'n Bekommernis wat ons wegsteek, bly dikwels of word groter. As ons praat met iemand wat ons vertrou, voel dit gewoonlik kleiner."
       },
       "answer": "false",
       "mixUps": {
@@ -631,7 +631,7 @@
           "d": "Dit laat die kwaai gevoel groei"
         },
         "hint": "Dink aan wat 'n kort ruskans doen.",
-        "why": "Om stadig te tel, gee ons 'n bietjie tyd om rustig te word voordat ons praat of iets doen."
+        "why": "As ons stadig tel, kry ons tyd om rustig te word voordat ons praat of iets doen."
       },
       "answer": "b",
       "mixUps": {
@@ -664,7 +664,7 @@
           "d": "\"Gaan weg, ek wil jou nooit sien nie!\""
         },
         "hint": "Dink aan watter woorde nie 'n bakleiery sal begin nie.",
-        "why": "Om te sê 'Ek voel kwaad as jy stoot', sê vir die ander persoon hoe ons voel sonder om hulle seer te maak."
+        "why": "'Ek voel kwaad as jy stoot' sê vir die ander persoon hoe ons voel, sonder om daardie persoon seer te maak."
       },
       "answer": "a",
       "mixUps": {
@@ -696,8 +696,8 @@
           "c": "Huil 'n rukkie",
           "d": "Teken hoe dit voel"
         },
-        "hint": "Watter maak niemand en niks seer nie?",
-        "why": "Om te praat, 'n rukkie te huil en te teken, is gesonde maniere om hartseer uit te laat. Om goed te breek, maak skade en help nie."
+        "hint": "Watter van hulle maak niemand en niks seer nie?",
+        "why": "Dit is gesond om te praat, 'n rukkie te huil of te teken as ons hartseer is. As ons goed breek, maak dit skade en help dit nie."
       },
       "answer": ["a", "c", "d"]
     },
@@ -745,15 +745,15 @@
         "why": "A good apology: say sorry, look at the person, try to fix it."
       },
       "af": {
-        "prompt": "Wat is 'n goeie verskoning?",
+        "prompt": "Hoe vra ons opreg om verskoning?",
         "options": {
           "a": "Sê jammer",
           "b": "Kyk na die persoon",
           "c": "Probeer dit regmaak",
           "d": "Lag"
         },
-        "hint": "Watter wys ons gee om?",
-        "why": "'n Goeie verskoning: sê jammer, kyk na die persoon, probeer dit regmaak."
+        "hint": "Watter van hulle wys ons gee om?",
+        "why": "So vra ons opreg om verskoning: sê jammer, kyk na die persoon en probeer dit regmaak."
       },
       "answer": ["a", "b", "c"]
     },
@@ -797,7 +797,7 @@
           "d": "\"Nou goed. Jammer. Wat ook al.\""
         },
         "hint": "'n Opregte verskoning is eerlik en aanvaar die skuld.",
-        "why": "'Jammer ek het jou potlood gebreek' sê wat gebeur het en is eerlik. Die ander blameer, lag of is nie eerlik nie."
+        "why": "'Jammer ek het jou potlood gebreek' sê wat gebeur het en is eerlik. In die ander antwoorde kry iemand anders die skuld, lag die persoon of is die jammer nie opreg nie."
       },
       "answer": "b",
       "mixUps": {
@@ -847,7 +847,7 @@
           "c": "loop weg"
         },
         "hint": "Dink daaraan hoe Lebo dinge beter kan maak.",
-        "why": "'n Goeie verskoning probeer regmaak wat gebeur het, so Lebo maak dit skoon."
+        "why": "'n Goeie verskoning probeer regmaak wat gebeur het. Daarom maak Lebo die boek skoon."
       },
       "answer": "b",
       "mixUps": {
@@ -873,7 +873,7 @@
       "af": {
         "prompt": "Hoekom sê ons jammer?",
         "options": {
-          "a": "Om te wys ons gee om oor die seer",
+          "a": "Om te wys ons gee om dat iemand seergekry het",
           "b": "Om vinnig uit die moeilikheid te kom",
           "c": "Sodat ons dieselfde weer kan doen",
           "d": "Want die woord maak alles reg"
@@ -912,7 +912,7 @@
           "d": "\"Sê dit harder, tien keer!\""
         },
         "hint": "Dink daaraan hoe 'n vriendskap kan herstel.",
-        "why": "Om 'n opregte verskoning vriendelik te aanvaar, help albei maats om beter te voel en vrede te maak."
+        "why": "As ons 'n opregte verskoning vriendelik aanvaar, voel albei maats beter en kan hulle vrede maak."
       },
       "answer": "a",
       "mixUps": {
@@ -972,7 +972,7 @@
           "c": "Lê plat",
           "d": "Spring op en af"
         },
-        "hint": "Bly stil.",
+        "hint": "Sit stil.",
         "why": "Sit, leun vorentoe en knyp die sagte deel van die neus."
       },
       "answer": "a"
@@ -987,7 +987,7 @@
         "why": "Always tell an adult about an animal bite. It may need a nurse or doctor."
       },
       "af": {
-        "prompt": "Hondebyte? Sê vir 'n grootmens.",
+        "prompt": "'n Grootmens moet van hondebyte weet.",
         "hint": "Byte kan besmet raak.",
         "why": "Sê altyd vir 'n grootmens van 'n dierbyt. Dit kan 'n verpleegkundige of dokter nodig hê."
       },
@@ -1008,7 +1008,7 @@
         "why": "First wash the cut, then pat it dry, then cover it with a plaster. An adult can help."
       },
       "af": {
-        "prompt": "Orden: sorg vir 'n klein snytjie.",
+        "prompt": "Hoe sorg ons vir 'n snytjie?",
         "options": {
           "a": "Was dit met skoon water",
           "b": "Plak 'n pleister op",
@@ -1164,7 +1164,7 @@
           "r": "Deel die speelgoed"
         },
         "hint": "Elke reg kom met 'n plig.",
-        "why": "Ons het die reg om te leer, so ons luister; om veilig te wees, so ons hou reëls; om te speel, so ons deel."
+        "why": "Ons het die reg om te leer, daarom luister ons. Ons het die reg om veilig te wees, daarom hou ons ons by die reëls. Ons het die reg om te speel, daarom deel ons."
       },
       "answer": {
         "a": "p",
@@ -1232,7 +1232,7 @@
         "why": "Every child has the right to be safe, to have a name and to learn. Staying up all night is a want, not a right."
       },
       "af": {
-        "prompt": "Watter is kinders se regte?",
+        "prompt": "Wat is kinders se regte?",
         "options": {
           "a": "Om heelnag op te bly",
           "b": "Om veilig te wees",
@@ -1240,7 +1240,7 @@
           "d": "Om 'n naam te hê"
         },
         "hint": "'n Reg is iets wat elke kind nodig het, nie net wil hê nie.",
-        "why": "Elke kind het die reg om veilig te wees, 'n naam te hê en te leer. Om heelnag op te bly, is 'n wens, nie 'n reg nie."
+        "why": "Elke kind het die reg om veilig te wees, 'n naam te hê en te leer. Heelnag opbly is 'n wens, nie 'n reg nie."
       },
       "answer": ["b", "c", "d"]
     },
@@ -1281,13 +1281,13 @@
       "af": {
         "prompt": "Almal mag praat. Daarom...",
         "options": {
-          "a": "praat ons oor ander",
+          "a": "praat ons terwyl ander praat",
           "b": "praat ons die hele les",
-          "c": "neem ons beurte om te praat",
+          "c": "praat ons om die beurt",
           "d": "lag ons vir antwoorde"
         },
         "hint": "As almal 'n beurt kry, wat moet elkeen doen?",
-        "why": "Almal het die reg om gehoor te word, so ons neem beurte. Dan kry almal 'n kans."
+        "why": "Almal het die reg om gehoor te word, daarom praat ons om die beurt. Dan kry almal 'n kans."
       },
       "answer": "c",
       "mixUps": {
@@ -1311,14 +1311,14 @@
         "why": "Being on time is something a learner must do, so it is a responsibility."
       },
       "af": {
-        "prompt": "Om betyds by die skool te wees, is 'n leerder se ___.",
+        "prompt": "Betyds by die skool wees, is 'n leerder se ___.",
         "options": {
           "a": "beloning",
           "b": "reg",
           "c": "verantwoordelikheid"
         },
         "hint": "Is dit iets wat ons kry, of iets wat ons moet doen?",
-        "why": "Om betyds te wees, is iets wat 'n leerder moet doen, so dit is 'n verantwoordelikheid."
+        "why": "'n Leerder moet betyds wees. Dit is iets wat ons moet doen, en daarom is dit 'n verantwoordelikheid."
       },
       "answer": "c",
       "mixUps": {
@@ -1411,7 +1411,7 @@
       "af": {
         "prompt": "Almal moet parke skoon hou.",
         "hint": "Parke behoort aan almal.",
-        "why": "Om die gemeenskap skoon te hou, is almal se plig."
+        "why": "Dit is almal se plig om die gemeenskap skoon te hou."
       },
       "answer": "true"
     },
@@ -1439,7 +1439,7 @@
           "d": "geen behoeftes"
         },
         "hint": "Net soos ons.",
-        "why": "Ander mense het ook regte, so ons respekteer hulle."
+        "why": "Ander mense het ook regte. Daarom respekteer ons hulle."
       },
       "answer": "a"
     },
@@ -1467,7 +1467,7 @@
           "d": "skree by haar venster"
         },
         "hint": "Ons bure het die reg om te rus.",
-        "why": "Om stil te speel, respekteer die buurvrou se reg om te rus. Harde geraas en klop doen dit nie."
+        "why": "As ons stil speel, respekteer ons die buurvrou se reg om te rus. Harde geraas en klop doen dit nie."
       },
       "answer": "a",
       "mixUps": {
@@ -1556,15 +1556,15 @@
         "why": "Waiting in the line is fair to everyone. Pushing, taking and shouting take away other people's rights."
       },
       "af": {
-        "prompt": "Wat respekteer ander by die skool?",
+        "prompt": "Wat wys respek vir ander?",
         "options": {
           "a": "Wag in die ry",
           "b": "Vat iemand se middagete",
           "c": "Skree tydens lees",
-          "d": "Stoot na voor"
+          "d": "Druk voor in"
         },
         "hint": "Dink daaraan om regverdig teenoor almal te wees.",
-        "why": "Om in die ry te wag, is regverdig teenoor almal. Stoot, vat en skree neem ander mense se regte weg."
+        "why": "Dit is regverdig teenoor almal as ons in die ry wag. Stoot, vat en skree neem ander mense se regte weg."
       },
       "answer": "a",
       "mixUps": {
@@ -1597,7 +1597,7 @@
           "d": "hou hulle vir altyd"
         },
         "hint": "Ander lesers wag vir dieselfde boeke.",
-        "why": "Biblioteekboeke behoort aan almal, so ons bring hulle betyds terug en hou hulle netjies vir die volgende leser."
+        "why": "Biblioteekboeke behoort aan almal. Daarom bring ons hulle betyds terug en hou ons hulle netjies vir die volgende leser."
       },
       "answer": "c",
       "mixUps": {
@@ -1628,7 +1628,7 @@
         "why": "Apple: vitamins. Bread: carbohydrates. Egg: protein. Milk: dairy."
       },
       "af": {
-        "prompt": "Pas die voedsel by sy groep.",
+        "prompt": "Pas elke kos by sy groep.",
         "options": {
           "a": "Appel",
           "b": "Brood",
@@ -1742,8 +1742,8 @@
           "c": "eier",
           "d": "kaas"
         },
-        "hint": "Dink aan voedsel wat van melk gemaak word.",
-        "why": "Kaas word van melk gemaak, so dit is suiwel. 'n Eier is 'n proteïen, 'n wortel gee vitamiene en brood is 'n koolhidraat."
+        "hint": "Dink aan kos wat van melk gemaak word.",
+        "why": "Kaas word van melk gemaak. Daarom is dit suiwel. 'n Eier is 'n proteïen, 'n wortel gee vitamiene en brood is 'n koolhidraat."
       },
       "answer": "d",
       "mixUps": {
@@ -1774,7 +1774,7 @@
         "why": "Broccoli and oranges are a vegetable and a fruit, so they give us vitamins. Cheese is dairy and bread is a carbohydrate."
       },
       "af": {
-        "prompt": "Watter gee vir ons vitamiene?",
+        "prompt": "Watter kosse gee vir ons vitamiene?",
         "options": {
           "a": "brood",
           "b": "lemoen",
@@ -1782,7 +1782,7 @@
           "d": "broccoli"
         },
         "hint": "Dink aan die vrugte- en groentegroep.",
-        "why": "Broccoli en lemoene is 'n groente en 'n vrug, so hulle gee vir ons vitamiene. Kaas is suiwel en brood is 'n koolhidraat."
+        "why": "Broccoli is 'n groente en 'n lemoen is 'n vrug. Daarom gee hulle vir ons vitamiene. Kaas is suiwel en brood is 'n koolhidraat."
       },
       "answer": ["b", "d"],
       "pictures": {
@@ -1803,7 +1803,7 @@
       },
       "af": {
         "prompt": "Boontjies behoort by die proteïene.",
-        "hint": "Dink aan die voedsel wat die liggaam help groei en herstel.",
+        "hint": "Dink aan die kos wat die liggaam help groei en herstel.",
         "why": "Boontjies is proteïene, soos eiers, vleis en neute. Proteïen kom nie net van diere af nie."
       },
       "answer": "true",
@@ -1833,7 +1833,7 @@
           "c": "vitamiene"
         },
         "hint": "Dink aan waarvan jogurt gemaak word.",
-        "why": "Jogurt word van melk gemaak, so dit behoort by die suiwelgroep saam met melk en kaas."
+        "why": "Jogurt word van melk gemaak. Daarom hoort dit by die suiwelgroep, saam met melk en kaas."
       },
       "answer": "a",
       "mixUps": {
@@ -1861,7 +1861,7 @@
         "why": "Nuts are proteins, mielie meal is a carbohydrate and spinach is a vegetable that gives vitamins."
       },
       "af": {
-        "prompt": "In watter groep is elke voedsel?",
+        "prompt": "By watter groep hoort elke kos?",
         "options": {
           "a": "Neute",
           "b": "Spinasie",
@@ -1893,7 +1893,7 @@
       "af": {
         "prompt": "'n Gebalanseerde dieet het baie voedselgroepe.",
         "hint": "Gebalanseerd beteken 'n bietjie van elk.",
-        "why": "'n Gebalanseerde dieet het voedsel uit al die groepe."
+        "why": "'n Gebalanseerde dieet het kos uit al die groepe."
       },
       "answer": "true"
     },
@@ -1949,7 +1949,7 @@
           "d": "brood"
         },
         "hint": "Te veel suiker is nie gesond nie.",
-        "why": "Lekkers is iets vir soms; ons eet net 'n bietjie."
+        "why": "Lekkers eet ons net soms, en net 'n bietjie."
       },
       "answer": "a",
       "pictures": {
@@ -1983,7 +1983,7 @@
           "d": "'n Gaskoeldrank"
         },
         "hint": "Watter voedselgroep ontbreek op die bord?",
-        "why": "Pap is 'n koolhidraat en vleis is 'n proteïen. Spinasie voeg vitamiene by, so die ete het meer voedselgroepe."
+        "why": "Pap is 'n koolhidraat en vleis is 'n proteïen. Spinasie gee ook vitamiene. Dan het die ete meer voedselgroepe."
       },
       "answer": "a",
       "mixUps": {
@@ -2002,9 +2002,9 @@
         "why": "A balanced diet has food from different groups. One food all day leaves out the other groups."
       },
       "af": {
-        "prompt": "Net een voedsel heeldag is gebalanseerd.",
+        "prompt": "Net een kos heeldag is gebalanseerd.",
         "hint": "Dink aan wat 'gebalanseerd' vir etes beteken.",
-        "why": "'n Gebalanseerde dieet het voedsel uit verskillende groepe. Een voedsel heeldag laat die ander groepe uit."
+        "why": "'n Gebalanseerde dieet het kos uit verskillende groepe. Net een soort kos heeldag laat die ander groepe uit."
       },
       "answer": "false",
       "mixUps": {
@@ -2034,8 +2034,8 @@
           "c": "Pakkie lekkers",
           "d": "Appel"
         },
-        "hint": "Kies voedsel uit verskillende groepe.",
-        "why": "'n Toebroodjie, 'n appel en jogurt gee koolhidrate, vitamiene en suiwel. Lekkers is iets vir soms en is nie nodig nie."
+        "hint": "Kies kos uit verskillende groepe.",
+        "why": "'n Toebroodjie, 'n appel en jogurt gee koolhidrate, vitamiene en suiwel. Lekkers eet ons net soms, en ons het dit nie nodig nie."
       },
       "answer": ["a", "b", "d"]
     },
@@ -2063,7 +2063,7 @@
           "d": "Want een groep gee alles wat die liggaam nodig het"
         },
         "hint": "Dink aan wat elke groep doen.",
-        "why": "Elke voedselgroep help die liggaam op sy eie manier, so ons het 'n bietjie van elkeen nodig."
+        "why": "Elke voedselgroep help die liggaam op sy eie manier. Daarom het ons 'n bietjie van elkeen nodig."
       },
       "answer": "a",
       "mixUps": {
@@ -2094,7 +2094,7 @@
           "c": "gebalanseerd"
         },
         "hint": "Dink aan die voedselgroepe in sy etes.",
-        "why": "As hy net skyfies eet, laat hy die meeste voedselgroepe uit, so sy dieet is nie gebalanseerd nie."
+        "why": "As Thabo net skyfies eet, laat hy die meeste voedselgroepe uit. Dan is sy dieet nie gebalanseerd nie."
       },
       "answer": "c",
       "mixUps": {
@@ -2118,15 +2118,15 @@
         "why": "An insect has six legs."
       },
       "af": {
-        "prompt": "Hoeveel bene het 'n insek?",
+        "prompt": "Hoeveel pote het 'n insek?",
         "options": {
           "a": "Ses",
           "b": "Agt",
           "c": "Vier",
           "d": "Twee"
         },
-        "hint": "Tel 'n mier se bene.",
-        "why": "'n Insek het ses bene."
+        "hint": "Tel 'n mier se pote.",
+        "why": "'n Insek het ses pote."
       },
       "answer": "a"
     },
@@ -2145,13 +2145,13 @@
         "why": "An insect has three body parts: head, thorax, abdomen."
       },
       "af": {
-        "prompt": "Orden 'n insek se liggaamsdele.",
+        "prompt": "Rangskik die dele van 'n insek.",
         "options": {
           "a": "Kop",
           "b": "Borsstuk",
           "c": "Agterlyf"
         },
-        "hint": "Die middelste deel dra die bene.",
+        "hint": "Begin voor. Die middelste deel dra die pote.",
         "why": "'n Insek het drie liggaamsdele: kop, borsstuk, agterlyf."
       },
       "answer": ["a", "b", "c"]
@@ -2167,8 +2167,8 @@
       },
       "af": {
         "prompt": "'n Spinnekop is 'n insek.",
-        "hint": "Tel sy bene.",
-        "why": "'n Spinnekop het agt bene, so dit is nie 'n insek nie."
+        "hint": "Tel sy pote.",
+        "why": "'n Spinnekop het agt pote. Daarom is dit nie 'n insek nie."
       },
       "answer": "false"
     },
@@ -2196,7 +2196,7 @@
           "d": "Twee"
         },
         "hint": "Dink aan 'n mier en tel sy dele.",
-        "why": "'n Insek het drie liggaamsdele: kop, borsstuk en agterlyf. Dit het ses bene."
+        "why": "'n Insek het drie liggaamsdele: kop, borsstuk en agterlyf. Dit het ses pote."
       },
       "answer": "b",
       "mixUps": {
@@ -2240,7 +2240,7 @@
         "why": "All six legs grow from the thorax, the middle body part."
       },
       "af": {
-        "prompt": "Waar is 'n insek se bene?",
+        "prompt": "Waar is 'n insek se pote?",
         "options": {
           "a": "Aan die kop",
           "b": "Aan die vlerke",
@@ -2248,7 +2248,7 @@
           "d": "Aan die borsstuk"
         },
         "hint": "Dink aan 'n kewer van die kant af.",
-        "why": "Al ses bene groei aan die borsstuk, die middelste liggaamsdeel."
+        "why": "Al ses pote groei aan die borsstuk, die middelste liggaamsdeel."
       },
       "answer": "d",
       "mixUps": {
@@ -2275,13 +2275,13 @@
       "af": {
         "prompt": "Wat het elke insek?",
         "options": {
-          "a": "Agt bene",
+          "a": "Agt pote",
           "b": "Drie liggaamsdele",
           "c": "'n Stert",
-          "d": "Ses bene"
+          "d": "Ses pote"
         },
         "hint": "Dink aan die reëls om 'n insek te wees.",
-        "why": "Elke insek het ses bene en drie liggaamsdele. Agt bene hoort by spinnekoppe, en 'n stert is nie een van die insekreëls nie."
+        "why": "Elke insek het ses pote en drie liggaamsdele. Agt pote hoort by spinnekoppe, en 'n stert is nie een van die insekreëls nie."
       },
       "answer": ["b", "d"]
     },
@@ -2296,8 +2296,8 @@
       },
       "af": {
         "prompt": "'n Erdwurm is 'n insek.",
-        "hint": "Dink aan bene en liggaamsdele.",
-        "why": "'n Erdwurm het geen bene nie en 'n lang lyf met baie ringe, so dit is nie 'n insek nie."
+        "hint": "Dink aan pote en liggaamsdele.",
+        "why": "'n Erdwurm het geen pote nie en 'n lang lyf met baie ringe. Daarom is dit nie 'n insek nie."
       },
       "answer": "false",
       "mixUps": {
@@ -2327,7 +2327,7 @@
           "c": "muskiet",
           "d": "spinnekop"
         },
-        "hint": "Tel elke dier se bene.",
+        "hint": "Tel elke dier se pote.",
         "why": "Miere, bye en muskiete is insekte. 'n Spinnekop nie."
       },
       "answer": ["a", "b", "c"],
@@ -2361,7 +2361,7 @@
           "c": "spinnekop",
           "d": "krap"
         },
-        "hint": "Dit het ses bene.",
+        "hint": "Dit het ses pote.",
         "why": "'n Lieweheersbesie is 'n kewer, en kewers is insekte."
       },
       "answer": "a",
@@ -2383,8 +2383,8 @@
       },
       "af": {
         "prompt": "'n Skoenlapper is 'n insek.",
-        "hint": "Ses bene, drie liggaamsdele.",
-        "why": "'n Skoenlapper het ses bene en drie liggaamsdele."
+        "hint": "Ses pote, drie liggaamsdele.",
+        "why": "'n Skoenlapper het ses pote en drie liggaamsdele."
       },
       "answer": "true"
     },
@@ -2404,15 +2404,15 @@
         "why": "A crab has ten legs and a hard shell, so it is not an insect. Butterflies, mosquitoes and ants are insects."
       },
       "af": {
-        "prompt": "Watter een is geen insek nie?",
+        "prompt": "Wat is nie 'n insek nie?",
         "options": {
           "a": "krap",
           "b": "muskiet",
           "c": "skoenlapper",
           "d": "mier"
         },
-        "hint": "Tel bene en liggaamsdele.",
-        "why": "'n Krap het tien bene en 'n harde dop, so dit is nie 'n insek nie. Skoenlappers, muskiete en miere is insekte."
+        "hint": "Tel pote en liggaamsdele.",
+        "why": "'n Krap het tien pote en 'n harde dop. Daarom is dit nie 'n insek nie. Skoenlappers, muskiete en miere is insekte."
       },
       "answer": "a",
       "mixUps": {
@@ -2458,12 +2458,12 @@
         },
         "targets": {
           "p": "Harde, blink vlerkdoppe",
-          "q": "Sit op vullis en voedsel",
+          "q": "Sit op vullis en kos",
           "r": "Byt en zoem snags",
           "s": "Groot, kleurvolle vlerke"
         },
         "hint": "Dink aan wat elke insek anders maak.",
-        "why": "'n Kewer het harde vlerkdoppe, 'n muskiet byt snags, 'n skoenlapper het groot kleurvolle vlerke en 'n vlieg sit op vullis en voedsel."
+        "why": "'n Kewer het harde vlerkdoppe, 'n muskiet byt snags, 'n skoenlapper het groot kleurvolle vlerke en 'n vlieg sit op vullis en kos."
       },
       "answer": {
         "a": "q",
@@ -2484,7 +2484,7 @@
       "af": {
         "prompt": "Klein miertjies is nie insekte nie.",
         "hint": "Dink aan wat 'n dier 'n insek maak.",
-        "why": "Grootte maak nie saak nie. 'n Mier het ses bene en drie liggaamsdele, so dit is 'n insek."
+        "why": "Grootte maak nie saak nie. 'n Mier het ses pote en drie liggaamsdele. Daarom is dit 'n insek."
       },
       "answer": "false",
       "mixUps": {
@@ -2548,13 +2548,13 @@
       "af": {
         "prompt": "Hoekom is 'n vlieg 'n insek?",
         "options": {
-          "a": "Dit het ses bene en drie liggaamsdele",
+          "a": "Dit het ses pote en drie liggaamsdele",
           "b": "Want dit woon naby mense se huise",
           "c": "Want alles wat vlieg, is 'n insek",
           "d": "Want dit is baie klein en donker"
         },
         "hint": "Dink aan die reëls om 'n insek te wees.",
-        "why": "'n Vlieg het ses bene en drie liggaamsdele, so dit is 'n insek. Voëls vlieg ook, en baie klein diertjies is nie insekte nie."
+        "why": "'n Vlieg het ses pote en drie liggaamsdele. Daarom is dit 'n insek. Voëls vlieg ook, maar hulle is nie insekte nie, en baie klein diertjies is ook nie almal insekte nie."
       },
       "answer": "a",
       "mixUps": {
@@ -2609,7 +2609,7 @@
       "af": {
         "prompt": "Bye help blomme saad maak.",
         "hint": "Hulle dra stuifmeel.",
-        "why": "Bye dra stuifmeel van blom tot blom, so plante kan saad en vrugte maak."
+        "why": "Bye dra stuifmeel van blom tot blom. So kan plante saad en vrugte maak."
       },
       "answer": "true"
     },
@@ -2684,9 +2684,9 @@
         "why": "Mopane worms are caterpillars, so they are young insects. Many people in southern Africa cook and eat them."
       },
       "af": {
-        "prompt": "Mense eet mopaniewurms as voedsel.",
+        "prompt": "Mense eet mopaniewurms as kos.",
         "hint": "Dink aan maniere waarop insekte vir mense nuttig kan wees.",
-        "why": "Mopaniewurms is ruspes, so hulle is jong insekte. Baie mense in suidelike Afrika kook en eet hulle."
+        "why": "Mopaniewurms is ruspes. Dit beteken hulle is jong insekte. Baie mense in suidelike Afrika kook en eet hulle."
       },
       "answer": "true",
       "mixUps": {
@@ -2773,10 +2773,10 @@
         "options": {
           "a": "water",
           "b": "huise",
-          "c": "voedsel"
+          "c": "kos"
         },
         "hint": "Wat kry voëls en akkedisse as hulle insekte eet?",
-        "why": "Baie diere eet insekte, so insekte is voedsel vir hulle."
+        "why": "Baie diere eet insekte. Daarom is insekte kos vir hulle."
       },
       "answer": "c",
       "mixUps": {
@@ -2828,9 +2828,9 @@
         "why": "Flies land on dirt and then on food, carrying germs."
       },
       "af": {
-        "prompt": "Vlieë dra kieme na voedsel.",
+        "prompt": "Vlieë dra kieme na kos.",
         "hint": "Waar sit vlieë?",
-        "why": "Vlieë sit op vuilgoed en dan op voedsel, en dra kieme."
+        "why": "Vlieë sit op vuilgoed en dan op kos. So dra hulle kieme na die kos."
       },
       "answer": "true"
     },
@@ -2973,10 +2973,10 @@
         "targets": {
           "p": "Byt en kan malaria versprei",
           "q": "Eet oeste op",
-          "r": "Dra kieme na voedsel"
+          "r": "Dra kieme na kos"
         },
-        "hint": "Dink aan oeste, voedsel en byte.",
-        "why": "Sprinkane eet oeste op, vlieë dra kieme na voedsel en muskiete byt en kan malaria versprei."
+        "hint": "Dink aan oeste, kos en byte.",
+        "why": "Sprinkane eet oeste op, vlieë dra kieme na kos en muskiete byt en kan malaria versprei."
       },
       "answer": {
         "a": "p",
@@ -3008,7 +3008,7 @@
           "d": "Skoenlapper"
         },
         "hint": "Dink aan die insek wat hoë miershope bou.",
-        "why": "Termiete eet hout, so hulle kan houtdeure, vloere en heinings beskadig."
+        "why": "Termiete eet hout. Daarom kan hulle houtdeure, vloere en heinings beskadig."
       },
       "answer": "a",
       "mixUps": {
@@ -3056,8 +3056,8 @@
       },
       "af": {
         "prompt": "'n Lewensiklus herhaal.",
-        "hint": "Volwassenes kry kleintjies.",
-        "why": "Volwassenes kry kleintjies, wat grootword en ook kleintjies kry."
+        "hint": "Ouers kry kleintjies.",
+        "why": "Ouers kry kleintjies. Die kleintjies word groot en kry ook kleintjies."
       },
       "answer": "true"
     },
@@ -3081,7 +3081,7 @@
         "why": "A puppy grows into a dog, a chick into a chicken, a tadpole into a frog."
       },
       "af": {
-        "prompt": "Pas die kleintjie by die volwassene.",
+        "prompt": "Pas die kleintjie by die ouer.",
         "options": {
           "a": "Hondjie",
           "b": "Kuiken",
@@ -3117,15 +3117,15 @@
         "why": "A person is a baby, then a child, then a teenager, then an adult."
       },
       "af": {
-        "prompt": "Orden die stadiums van 'n mens.",
+        "prompt": "Rangskik hoe 'n mens groei.",
         "options": {
           "a": "Baba",
           "b": "Tiener",
-          "c": "Volwassene",
+          "c": "Grootmens",
           "d": "Kind"
         },
         "hint": "Dink daaraan hoe mense ouer word.",
-        "why": "'n Mens is 'n baba, dan 'n kind, dan 'n tiener en dan 'n volwassene."
+        "why": "'n Mens is 'n baba, dan 'n kind, dan 'n tiener en dan 'n grootmens."
       },
       "answer": ["a", "d", "b", "c"]
     },
@@ -3180,7 +3180,7 @@
       "af": {
         "prompt": "Lewende dinge verander soos hulle groei.",
         "hint": "Dink aan 'n paddavis of 'n ruspe.",
-        "why": "Lewende dinge verander soos hulle groei: 'n paddavis kry bene en 'n ruspe word 'n skoenlapper."
+        "why": "Lewende dinge verander soos hulle groei: 'n paddavis kry pote en 'n ruspe word 'n skoenlapper."
       },
       "answer": "true",
       "mixUps": {
@@ -3264,7 +3264,7 @@
         "why": "Egg, caterpillar, pupa, butterfly."
       },
       "af": {
-        "prompt": "Orden 'n skoenlapper se lewensiklus.",
+        "prompt": "Rangskik 'n skoenlapper se lewensiklus.",
         "options": {
           "a": "Eier",
           "b": "Ruspe",
@@ -3292,7 +3292,7 @@
         "why": "Egg, tadpole, froglet, frog."
       },
       "af": {
-        "prompt": "Orden 'n padda se lewensiklus.",
+        "prompt": "Rangskik 'n padda se lewensiklus.",
         "options": {
           "a": "Eier",
           "b": "Paddavis",
@@ -3319,7 +3319,7 @@
         "why": "Egg, chick, chicken."
       },
       "af": {
-        "prompt": "Orden 'n hoender se lewensiklus.",
+        "prompt": "Rangskik 'n hoender se lewensiklus.",
         "options": {
           "a": "Eier",
           "b": "Kuiken",
@@ -3346,7 +3346,7 @@
         "why": "A puppy is born, drinks its mother's milk, grows into a young dog and becomes an adult that can have puppies."
       },
       "af": {
-        "prompt": "Orden 'n hond se lewensiklus.",
+        "prompt": "Rangskik 'n hond se lewensiklus.",
         "options": {
           "a": "Hondjie word gebore",
           "b": "Jong hond groei",
@@ -3382,7 +3382,7 @@
           "d": "Dik pels"
         },
         "hint": "'n Paddatjie is tussen 'n paddavis en 'n padda.",
-        "why": "'n Paddatjie het bene, maar het nog 'n stert van toe dit 'n paddavis was. Die stert verdwyn stadig."
+        "why": "'n Paddatjie het pote, maar het nog 'n stert van toe dit 'n paddavis was. Die stert verdwyn stadig."
       },
       "answer": "b",
       "mixUps": {
@@ -3510,7 +3510,7 @@
         "why": "Most rubbish goes to a dump (landfill)."
       },
       "af": {
-        "prompt": "Waarheen gaan meeste vullis?",
+        "prompt": "Waarheen gaan die meeste vullis?",
         "options": {
           "a": "'n Ashoop",
           "b": "Die see",
@@ -3518,7 +3518,7 @@
           "d": "Die lug"
         },
         "hint": "Die vragmotor vat dit.",
-        "why": "Meeste vullis gaan na 'n ashoop (stortingsterrein)."
+        "why": "Die meeste vullis gaan na 'n ashoop (stortingsterrein)."
       },
       "answer": "a"
     },
@@ -3587,7 +3587,7 @@
         "why": "We put rubbish in the bin, a truck collects it and it is taken to the dump."
       },
       "af": {
-        "prompt": "Orden: die vullis se reis.",
+        "prompt": "Rangskik die vullis se reis.",
         "options": {
           "a": "In die asblik gegooi",
           "b": "Na die ashoop geneem",
@@ -3610,7 +3610,7 @@
       "af": {
         "prompt": "Ashope raak mettertyd vol.",
         "hint": "Dink aan wat gebeur as vragmotors elke week meer vullis bring.",
-        "why": "Vragmotors bring elke week meer vullis en baie daarvan vrot nie, so ashope raak vol. Dan is nuwe grond nodig."
+        "why": "Vragmotors bring elke week meer vullis, en baie daarvan vrot nie. Daarom raak ashope vol. Dan is nuwe grond nodig."
       },
       "answer": "true",
       "mixUps": {
@@ -3641,7 +3641,7 @@
           "d": "varser lug"
         },
         "hint": "Dink aan waarheen reënwater moet gaan.",
-        "why": "Rommel verstop dreine, so reënwater kan nie wegloop nie en die strate kan oorstroom."
+        "why": "Rommel verstop dreine. Dan kan reënwater nie wegloop nie, en die strate kan oorstroom."
       },
       "answer": "c",
       "mixUps": {
@@ -3699,10 +3699,10 @@
           "a": "Ashope is warm soos oonde",
           "b": "Rotte maak vir ons skoon",
           "c": "Rotte hou van die reuk van plastiek",
-          "d": "Rotte kry voedselreste daar"
+          "d": "Rotte kry kosreste daar"
         },
         "hint": "Dink aan waarna rotte soek.",
-        "why": "Ashope het dikwels ou voedselreste, en rotte kom om dit te eet. Daarom moet vullis toegemaak word."
+        "why": "Ashope het dikwels ou kosreste, en rotte kom om dit te eet. Daarom moet vullis toegemaak word."
       },
       "answer": "d",
       "mixUps": {
@@ -3778,7 +3778,7 @@
           "c": "'n Boks",
           "d": "'n Gebruikte snesie"
         },
-        "hint": "Watter is nog skoon en heel?",
+        "hint": "Watter van hulle is nog skoon en heel?",
         "why": "Blikkies, flesse en bokse kan weer gebruik word. 'n Gebruikte snesie gaan in die asblik."
       },
       "answer": ["a", "b", "c"]
@@ -3799,12 +3799,12 @@
         "why": "Cutting an old T-shirt into cleaning cloths uses it again. Throwing away or burning does not, and a factory remaking it is recycling."
       },
       "af": {
-        "prompt": "Wat hergebruik 'n ou T-hemp?",
+        "prompt": "Hoe hergebruik ons 'n ou T-hemp?",
         "options": {
-          "a": "Verbrand dit in die jaart",
+          "a": "Verbrand dit in die agterplaas",
           "b": "Stuur dit na 'n fabriek om oor te maak",
           "c": "Gooi dit in die asblik",
-          "d": "Sny dit in skoonmaaklappe"
+          "d": "Sny dit op vir skoonmaaklappe"
         },
         "hint": "Hergebruik beteken ons gebruik dit self weer op 'n nuwe manier.",
         "why": "As ons 'n ou T-hemp in skoonmaaklappe sny, gebruik ons dit weer. Weggooi of verbrand doen dit nie, en as 'n fabriek dit oormaak, is dit herwinning."
@@ -3828,7 +3828,7 @@
       "af": {
         "prompt": "Hergebruik beteken iets nuuts maak.",
         "hint": "Dink aan die verskil tussen hergebruik en herwinning.",
-        "why": "Hergebruik beteken om dieselfde ding weer te gebruik, soos 'n fles vir potlode. Om iets nuuts van gebruikte goed te maak, is herwinning."
+        "why": "As ons dieselfde ding weer gebruik, soos 'n fles vir potlode, is dit hergebruik. As iets nuuts van gebruikte goed gemaak word, is dit herwinning."
       },
       "answer": "false",
       "mixUps": {
@@ -3897,7 +3897,7 @@
           "c": "mors"
         },
         "hint": "Dink aan wat met die bottel self gebeur.",
-        "why": "Om dieselfde bottel weer te gebruik, is hergebruik. Herwinning sou dit in iets nuuts verander."
+        "why": "Sy gebruik dieselfde bottel weer. Dit is hergebruik. Herwinning sou die bottel in iets nuuts verander."
       },
       "answer": "a",
       "mixUps": {
@@ -3929,7 +3929,7 @@
           "d": "Sodat die ashoop vinniger vol raak"
         },
         "hint": "Dink aan die asblik en die ashoop.",
-        "why": "As ons dinge weer gebruik, gooi ons minder weg, so daar is minder vullis op die ashoop."
+        "why": "As ons dinge weer gebruik, gooi ons minder weg. Dan is daar minder vullis op die ashoop."
       },
       "answer": "c",
       "mixUps": {
@@ -3959,10 +3959,10 @@
           "a": "Papier",
           "b": "Glas",
           "c": "Blikkies",
-          "d": "Voedselreste"
+          "d": "Kosreste"
         },
-        "hint": "Watter kan 'n fabriek in iets nuuts verander?",
-        "why": "Papier, glas en blikkies kan herwin word. Voedselreste gaan na kompos."
+        "hint": "Waarvan kan 'n fabriek iets nuuts maak?",
+        "why": "Papier, glas en blikkies kan herwin word. Kosreste gaan na kompos."
       },
       "answer": ["a", "b", "c"]
     },
@@ -4078,7 +4078,7 @@
         "why": "The can goes in the recycling bin, is taken to a factory, is melted down and is made into a new can."
       },
       "af": {
-        "prompt": "Orden: 'n blikkie herwin.",
+        "prompt": "Rangskik hoe 'n blikkie herwin word.",
         "options": {
           "a": "Gooi dit in die herwinningsblik",
           "b": "Dit word gesmelt",
@@ -4106,7 +4106,7 @@
         "why": "Taking cans to a depot and putting paper in the paper bin send them to be made into new things. Using a jar for pencils is re-using, and throwing bottles in the veld is littering."
       },
       "af": {
-        "prompt": "Watter is herwinning?",
+        "prompt": "Watter van hulle is herwinning?",
         "options": {
           "a": "Blikkies na 'n depot neem",
           "b": "Bottels in die veld gooi",
@@ -4139,7 +4139,7 @@
           "a": "Ou papier word glas",
           "b": "Dit maak die papier vuiler",
           "c": "Sodat die ashoop groter word",
-          "d": "Minder bome hoef afgekap te word"
+          "d": "Sodat minder bome afgekap word"
         },
         "hint": "Dink aan waarvan nuwe papier gemaak word.",
         "why": "Nuwe papier word van bome gemaak. As ons ou papier herwin, hoef minder bome afgekap te word."
@@ -4167,15 +4167,15 @@
         "why": "Closing the tap means using less water."
       },
       "af": {
-        "prompt": "Watter een is minder gebruik?",
+        "prompt": "Hoe gebruik ons minder?",
         "options": {
           "a": "Die kraan toedraai",
           "b": "Ligte aan los",
           "c": "Baie sakke gebruik",
-          "d": "Voedsel mors"
+          "d": "Kos mors"
         },
         "hint": "Spaar water.",
-        "why": "Om die kraan toe te draai, beteken ons gebruik minder water."
+        "why": "As ons die kraan toedraai, gebruik ons minder water."
       },
       "answer": "a"
     },
@@ -4191,7 +4191,7 @@
       "af": {
         "prompt": "Ligte afskakel spaar elektrisiteit.",
         "hint": "Minder gebruik.",
-        "why": "Om ligte af te skakel wat ons nie nodig het nie, spaar elektrisiteit."
+        "why": "As ons ligte afskakel wat ons nie nodig het nie, spaar ons elektrisiteit."
       },
       "answer": "true"
     },
@@ -4218,7 +4218,7 @@
           "c": "Ligte heelnag aan",
           "d": "Kraan wat loop"
         },
-        "hint": "Watter spaar water, papier of krag?",
+        "hint": "Watter van hulle spaar water, papier of krag?",
         "why": "Kort storte en aan albei kante druk, gebruik minder."
       },
       "answer": ["a", "b"]
@@ -4292,12 +4292,12 @@
       "af": {
         "prompt": "Skep net op wat ons kan eet, om minder ___ te mors.",
         "options": {
-          "a": "voedsel",
+          "a": "kos",
           "b": "papier",
           "c": "water"
         },
         "hint": "Wat is op die bord?",
-        "why": "As ons net opskep wat ons kan eet, word minder voedsel weggegooi."
+        "why": "As ons net opskep wat ons kan eet, word minder kos weggegooi."
       },
       "answer": "a",
       "mixUps": {
@@ -4329,7 +4329,7 @@
           "d": "Maak gordyne oop vir daglig"
         },
         "hint": "Dink aan wat krag gebruik as niemand dit nodig het nie.",
-        "why": "Oop gordyne gebruik daglig en om die TV af te skakel, spaar krag. 'n Verwarmer wat aan bly en 'n oop yskas gebruik meer."
+        "why": "Oop gordyne gebruik daglig, en 'n TV wat af is, spaar krag. 'n Verwarmer wat aanbly en 'n oop yskas gebruik meer."
       },
       "answer": ["a", "d"]
     },
@@ -4357,7 +4357,7 @@
           "d": "Want net grootmense gebruik water en krag"
         },
         "hint": "Dink aan wat ons spaar.",
-        "why": "Om minder te gebruik, spaar water, elektrisiteit en geld, en laat minder vullis."
+        "why": "As ons minder gebruik, spaar ons water, elektrisiteit en geld. Daar is dan ook minder vullis."
       },
       "answer": "b",
       "mixUps": {
@@ -4404,9 +4404,9 @@
         "why": "Paper with grease or food on it usually cannot be recycled."
       },
       "af": {
-        "prompt": "Vetterige pizzabokse herwin goed.",
+        "prompt": "Ons kan vetterige pizzabokse herwin.",
         "hint": "Vet bederf papier.",
-        "why": "Papier met vet of voedsel daarop kan gewoonlik nie herwin word nie."
+        "why": "Papier met vet of kos daarop kan gewoonlik nie herwin word nie."
       },
       "answer": "false"
     },
@@ -4434,7 +4434,7 @@
           "d": "'n Kartondoos"
         },
         "hint": "Dit is vuil.",
-        "why": "Vuil papier kan nie herwin word nie, so dit gaan in die gewone asblik."
+        "why": "Vuil papier kan nie herwin word nie. Daarom gaan dit in die gewone asblik."
       },
       "answer": "a"
     },
@@ -4462,7 +4462,7 @@
           "d": "'n Ou ontbytgraanboks"
         },
         "hint": "Dink aan watter een vuil is ná gebruik.",
-        "why": "'n Gebruikte servet is vuil van voedsel, so dit kan nie herwin word nie. Skoon blikkies, flesse en bokse kan herwin word."
+        "why": "'n Gebruikte servet is vuil van kos. Daarom kan dit nie herwin word nie. Skoon blikkies, flesse en bokse kan herwin word."
       },
       "answer": "c",
       "mixUps": {
@@ -4483,7 +4483,7 @@
       "af": {
         "prompt": "Stukkende porseleinbekers is nie herwinbaar nie.",
         "hint": "Dink aan waarvan 'n beker gemaak is.",
-        "why": "Bekers is van gebakte klei (porselein) gemaak, nie van bottelglas nie, so hulle kan nie in die glasblik gaan nie."
+        "why": "Bekers is van gebakte klei (porselein) gemaak, nie van bottelglas nie. Daarom kan hulle nie in die glasblik gaan nie."
       },
       "answer": "true",
       "mixUps": {
@@ -4538,11 +4538,11 @@
         "options": {
           "a": "Sodat die vragmotor minder dra",
           "b": "Sodat hulle blink in die blik lyk",
-          "c": "Voedselreste bederf die herwinning",
+          "c": "Kosreste bederf die ander herwinbare goed",
           "d": "Water maak plastiek sterker"
         },
         "hint": "Dink aan wat in 'n gebruikte bakkie oorbly.",
-        "why": "Voedselreste kan 'n hele vrag herwinning bederf, so ons spoel bakkies en blikkies eers af."
+        "why": "Kosreste kan 'n hele vrag herwinbare goed bederf. Daarom spoel ons bakkies en blikkies eers af."
       },
       "answer": "c",
       "mixUps": {
@@ -4583,7 +4583,7 @@
           "r": "Komposhoop"
         },
         "hint": "Vrot dit, word dit herwin, of geen van die twee nie?",
-        "why": "'n Appelkern vrot, so dit gaan op die komposhoop. 'n Skoon blikkie word herwin. 'n Gebruikte snesie gaan in die gewone asblik."
+        "why": "'n Appelkern vrot. Daarom gaan dit op die komposhoop. 'n Skoon blikkie word herwin. 'n Gebruikte snesie gaan in die gewone asblik."
       },
       "answer": {
         "a": "r",
@@ -4648,7 +4648,7 @@
         "targets": {
           "p": "Papierblik",
           "q": "Glasblik",
-          "r": "Blikblik"
+          "r": "Blikkiesblik"
         },
         "hint": "Waarvan is elkeen gemaak?",
         "why": "Koerant by papier, 'n bottel by glas, 'n blikkie by blik."
@@ -4806,11 +4806,11 @@
         "prompt": "Hou by die huis 'n aparte sak vir herwinbare ___.",
         "options": {
           "a": "blikkies",
-          "b": "voedselreste",
+          "b": "kosreste",
           "c": "gebruikte snesies"
         },
         "hint": "Watter een kan 'n fabriek in iets nuuts verander?",
-        "why": "Skoon blikkies kan herwin word. Voedselreste gaan op die komposhoop en gebruikte snesies in die gewone asblik."
+        "why": "Skoon blikkies kan herwin word. Kosreste gaan op die komposhoop en gebruikte snesies in die gewone asblik."
       },
       "answer": "a",
       "mixUps": {
@@ -4885,7 +4885,7 @@
           "c": "ring",
           "d": "sleutel"
         },
-        "hint": "Voedsel vrot.",
+        "hint": "Kos vrot.",
         "why": "'n Piesangskil vrot. Blikkies, ringe en sleutels nie."
       },
       "answer": "a",
@@ -4912,7 +4912,7 @@
         "why": "Collect peels and leaves, pile them up, wait while they rot, then dig the compost into the soil."
       },
       "af": {
-        "prompt": "Orden: maak 'n komposhoop.",
+        "prompt": "Rangskik hoe ons 'n komposhoop maak.",
         "options": {
           "a": "Maak 'n hoop in 'n hoek",
           "b": "Versamel skille en blare",
@@ -5000,7 +5000,7 @@
           "d": "blaar"
         },
         "hint": "Goed wat gegroei het, kan vrot.",
-        "why": "'n Blaar en wortelskille vrot, so hulle kan in kompos gaan. 'n Lepel en 'n blikkie vrot nie."
+        "why": "'n Blaar en 'n wortel vrot. Daarom kan hulle in kompos gaan. 'n Lepel en 'n blikkie vrot nie."
       },
       "answer": ["b", "d"],
       "pictures": {
@@ -5108,7 +5108,7 @@
           "d": "Water is swaar"
         },
         "hint": "Suid-Afrika is droog.",
-        "why": "Suid-Afrika is droog, so water is skaars en baie waardevol."
+        "why": "Suid-Afrika is droog. Daarom is water skaars en baie waardevol."
       },
       "answer": "a"
     },
@@ -5136,7 +5136,7 @@
           "d": "Spuit elke dag die plaveisel nat"
         },
         "hint": "Hergebruik beteken dieselfde water word 'n tweede keer gebruik.",
-        "why": "Om met badwater te spoel en 'n fiets met spoelwater te was, gebruik die water 'n tweede keer. Om dit weg te gooi of elke dag nat te spuit, mors water."
+        "why": "As ons die toilet met badwater spoel en 'n fiets met spoelwater was, gebruik ons die water 'n tweede keer. As ons dit weggooi of elke dag nat spuit, mors ons water."
       },
       "answer": ["b", "c"]
     },
@@ -5181,7 +5181,7 @@
           "c": "visbak"
         },
         "hint": "Waar is 'n bietjie seep nie 'n probleem nie?",
-        "why": "Stortwater het 'n bietjie seep in, so dit is goed vir die tuin, nie om te drink of vir visse nie."
+        "why": "Stortwater het 'n bietjie seep in. Daarom is dit goed vir die tuin, maar nie om te drink of vir visse nie."
       },
       "answer": "b",
       "mixUps": {
@@ -5204,7 +5204,7 @@
         "why": "Rinse the vegetables in a bowl, keep that water, then pour it on the plants."
       },
       "af": {
-        "prompt": "Orden: hergebruik groentewater.",
+        "prompt": "Rangskik hoe ons groentewater hergebruik.",
         "options": {
           "a": "Hou die spoelwater",
           "b": "Spoel groente in 'n bak af",
@@ -5449,7 +5449,7 @@
         "why": "Saying no and walking away keeps Ben safe. A dare does not make a dangerous place safe."
       },
       "af": {
-        "prompt": "Uitgedaag na die spoor, moet Ben...",
+        "prompt": "'Hardloop oor die spoor!' Ben moet...",
         "options": {
           "a": "dit doen sodat niemand lag nie",
           "b": "gaan as 'n maat saamgaan",
@@ -5457,7 +5457,7 @@
           "d": "nee sê en wegstap"
         },
         "hint": "'n Regte maat wil nie hê Ben moet seerkry nie.",
-        "why": "Om nee te sê en weg te stap, hou Ben veilig. 'n Uitdaging maak nie 'n gevaarlike plek veilig nie."
+        "why": "Ben sê nee en stap weg. So bly hy veilig. 'n Uitdaging maak nie 'n gevaarlike plek veilig nie."
       },
       "answer": "d",
       "mixUps": {
@@ -5489,7 +5489,7 @@
           "c": "Hang by deure uit",
           "d": "Spring van treine wat ry"
         },
-        "hint": "Watter hou ons weg van 'n trein wat ry?",
+        "hint": "Watter van hulle hou ons weg van 'n trein wat ry?",
         "why": "Staan agter die geel lyn en wag dat die deure oopgaan."
       },
       "answer": ["a", "b"]
@@ -5611,7 +5611,7 @@
           "d": "Op die trappe speel"
         },
         "hint": "Dink aan wat gebeur as die trein skielik beweeg of stop.",
-        "why": "Om aan 'n paal vas te hou en van die deure weg te bly, hou ons veilig. Trappe en oop deure is gevaarlik."
+        "why": "Ons bly veilig as ons aan 'n paal vashou en van die deure af wegbly. Trappe en oop deure is gevaarlik."
       },
       "answer": ["b", "c"]
     },
@@ -5639,7 +5639,7 @@
           "d": "Die sitplekke breek as ons beweeg"
         },
         "hint": "Dink aan die persoon wat bestuur.",
-        "why": "As ons rondskuif, kan die bestuurder se aandag van die pad af gaan. Om stil te sit met 'n gordel aan, hou almal veiliger."
+        "why": "As ons rondskuif, kan die bestuurder se aandag van die pad af gaan. Almal is veiliger as ons stilsit met 'n gordel aan."
       },
       "answer": "b",
       "mixUps": {
@@ -5691,7 +5691,7 @@
         "why": "Water and electricity together are very dangerous."
       },
       "af": {
-        "prompt": "Ons raak proppe met nat hande.",
+        "prompt": "Nat hande mag aan proppe raak.",
         "hint": "Water en elektrisiteit...",
         "why": "Water en elektrisiteit saam is baie gevaarlik."
       },
@@ -5746,9 +5746,9 @@
           "a": "bly weg en sê vir 'n grootmens",
           "b": "tel dit op",
           "c": "spring daaroor",
-          "d": "steek daaraan"
+          "d": "druk met 'n stok daaraan"
         },
-        "hint": "Moet nooit raak nie.",
+        "hint": "Moet nooit daaraan raak nie.",
         "why": "Bly weg van afgevalle drade en sê dadelik vir 'n grootmens."
       },
       "answer": "a"
@@ -5823,13 +5823,13 @@
       "af": {
         "prompt": "Wat is veilig met elektrisiteit?",
         "options": {
-          "a": "Droog hande voor ons 'n skakelaar raak",
+          "a": "Droog hande voor ons aan 'n skakelaar raak",
           "b": "Gebruik 'n radio in die bad",
           "c": "Klim teen 'n kragmas op om rond te kyk",
           "d": "Trek aan die prop, nie die koord nie"
         },
-        "hint": "Dink aan water en om aan drade te trek.",
-        "why": "Droë hande en om aan die prop self te trek, is veilig. 'n Radio by die bad en om teen 'n kragmas te klim, is baie gevaarlik."
+        "hint": "Dink aan water, en aan drade waaraan ons trek.",
+        "why": "Dit is veilig as ons hande droog is en ons aan die prop self trek. 'n Radio by die bad is baie gevaarlik. Dit is ook baie gevaarlik om teen 'n kragmas op te klim."
       },
       "answer": ["a", "d"]
     },
@@ -5854,8 +5854,8 @@
           "b": "trek",
           "c": "haal"
         },
-        "hint": "Dink daaraan om enigiets naby 'n kraglyn te raak.",
-        "why": "Ons los die vlieër en sê vir 'n grootmens. Om dit te trek of te gaan haal, kan 'n baie gevaarlike skok gee."
+        "hint": "Mag ons aan iets naby 'n kraglyn raak?",
+        "why": "Ons los die vlieër en sê vir 'n grootmens. As ons daaraan trek of dit gaan haal, kan ons 'n baie gevaarlike skok kry."
       },
       "answer": "a",
       "mixUps": {
@@ -5992,7 +5992,7 @@
           "d": "Toegesluit, hoog bo"
         },
         "hint": "Dink aan waar klein kinders nie kan bykom nie.",
-        "why": "Bleikmiddel is giftig, so dit word toegesluit en hoog gebêre, waar kinders nie kan bykom nie."
+        "why": "Bleikmiddel is giftig. Daarom word dit toegesluit en hoog gebêre, waar kinders nie kan bykom nie."
       },
       "answer": "d",
       "mixUps": {
@@ -6133,12 +6133,12 @@
         "prompt": "Wat beteken 'n doodskopteken?",
         "options": {
           "a": "Gif",
-          "b": "Voedsel",
+          "b": "Kos",
           "c": "Toilet",
           "d": "Swembad"
         },
         "hint": "Dit waarsku teen gevaar.",
-        "why": "'n Doodskop en gekruiste bene beteken gif."
+        "why": "'n Doodskop met twee gekruiste beendere beteken gif."
       },
       "answer": "a"
     },
@@ -6222,7 +6222,7 @@
           "d": "loop versigtig"
         },
         "hint": "Wat gebeur met voete op 'n nat vloer?",
-        "why": "'n Nat vloer is glad, so die teken sê ons moet versigtig loop."
+        "why": "'n Nat vloer is glad. Daarom sê die teken ons moet versigtig loop."
       },
       "answer": "d",
       "mixUps": {
@@ -6471,7 +6471,7 @@
           "d": "Net wetenskaplikes"
         },
         "hint": "Dink aan wie rommel en rook maak.",
-        "why": "Almal maak 'n bietjie afval, so almal kan help om besoedeling te keer."
+        "why": "Almal maak 'n bietjie afval. Daarom kan almal help om besoedeling te keer."
       },
       "answer": "a",
       "mixUps": {
@@ -6502,7 +6502,7 @@
           "c": "reinig"
         },
         "hint": "Dink aan die rook wat by ou motors uitkom.",
-        "why": "Uitlaatgasse maak die lug vuil, so hulle besoedel dit."
+        "why": "Uitlaatgasse maak die lug vuil. So besoedel hulle dit."
       },
       "answer": "a",
       "mixUps": {
@@ -6722,7 +6722,7 @@
           "d": "Bottels op die strand"
         },
         "hint": "Watter een hoor ons eerder as wat ons dit sien?",
-        "why": "'n Harde boor heeldag is klank wat mense steur, so dit is geraasbesoedeling."
+        "why": "'n Harde boor maak heeldag 'n klank wat mense steur. Dit is geraasbesoedeling."
       },
       "answer": "a",
       "mixUps": {
@@ -6743,7 +6743,7 @@
       "af": {
         "prompt": "Rommel in die park is lugbesoedeling.",
         "hint": "Waar lê die rommel?",
-        "why": "Rommel wat in 'n park lê, maak die land vuil, so dit is landbesoedeling."
+        "why": "Rommel wat in 'n park lê, maak die land vuil. Dit is landbesoedeling."
       },
       "answer": "false",
       "mixUps": {
@@ -6766,14 +6766,14 @@
         "why": "Tyres dumped in the veld and plastic bags on a field dirty the land. Smoke is air pollution and barking is noise."
       },
       "af": {
-        "prompt": "Watter is landbesoedeling?",
+        "prompt": "Watter van hulle is landbesoedeling?",
         "options": {
           "a": "'n Blaffende hond snags",
           "b": "Ou bande in die veld gestort",
           "c": "Rook van 'n vuur",
           "d": "Plastieksakke op die veld"
         },
-        "hint": "Watter maak die grond vuil?",
+        "hint": "Watter van hulle maak die grond vuil?",
         "why": "Bande wat in die veld gestort is en plastieksakke op 'n veld maak die land vuil. Rook is lugbesoedeling en blaf is geraas."
       },
       "answer": ["b", "d"]
@@ -6868,7 +6868,7 @@
         "why": "Very loud noise can harm our ears."
       },
       "af": {
-        "prompt": "Harde geraas kan ... seermaak.",
+        "prompt": "Harde geraas is sleg vir ons...",
         "options": {
           "a": "oor",
           "b": "neus",
@@ -6931,7 +6931,7 @@
       "af": {
         "prompt": "Helder rivierwater: veilig om te drink.",
         "hint": "Kan ons kieme sien?",
-        "why": "Kieme is te klein om te sien, so helder rivierwater kan mense steeds siek maak. Dit moet eers gekook of skoongemaak word."
+        "why": "Kieme is te klein om te sien. Helder rivierwater kan mense dus steeds siek maak. Dit moet eers gekook of skoongemaak word."
       },
       "answer": "false",
       "mixUps": {
@@ -6985,12 +6985,12 @@
         "prompt": "Hoekom kook ons rivierwater eers?",
         "options": {
           "a": "Kook maak dit soet",
-          "b": "Kook raak ontslae van kieme",
+          "b": "Kook maak die kieme dood",
           "c": "Koue water maak ons tande seer",
           "d": "Kook maak meer water"
         },
         "hint": "Dink aan die piepklein goed in die water.",
-        "why": "Kook raak ontslae van kieme wat ons siek kan maak, so die water is veiliger om te drink."
+        "why": "Kook maak die kieme dood wat ons siek kan maak. Dan is die water veiliger om te drink."
       },
       "answer": "b",
       "mixUps": {
@@ -7022,8 +7022,8 @@
           "c": "moeg",
           "d": "langer"
         },
-        "hint": "Dink daaraan om te probeer slaap met harde geraas.",
-        "why": "Harde geraas heelnag keer dat mense goed slaap, so hulle voel moeg."
+        "hint": "Dink aan iemand wat met harde geraas probeer slaap.",
+        "why": "As daar heelnag harde geraas is, kan mense nie goed slaap nie. Dan voel hulle moeg."
       },
       "answer": "c",
       "mixUps": {
@@ -7097,10 +7097,10 @@
           "a": "Tel rommel op",
           "b": "Herwin",
           "c": "Plant bome",
-          "d": "Brand plastiek"
+          "d": "Verbrand plastiek"
         },
-        "hint": "Watter hou lug, land en water skoon?",
-        "why": "Rommel optel, herwin en bome plant help. Plastiek brand besoedel."
+        "hint": "Watter van hulle hou lug, land en water skoon?",
+        "why": "Rommel optel, herwin en bome plant help. As ons plastiek verbrand, besoedel dit die lug."
       },
       "answer": ["a", "b", "c"]
     },
@@ -7127,8 +7127,8 @@
           "c": "word die sakke gras",
           "d": "gee hulle meer melk"
         },
-        "hint": "Plastiek is nie voedsel nie.",
-        "why": "Diere kan nie plastiek verteer nie, so bokke wat plastieksakke eet, kan siek word."
+        "hint": "Plastiek is nie kos nie.",
+        "why": "Diere kan nie plastiek verteer nie. Daarom kan bokke wat plastieksakke eet, siek word."
       },
       "answer": "b",
       "mixUps": {
@@ -7149,7 +7149,7 @@
       "af": {
         "prompt": "Besoedelde water skaad rivierplante.",
         "hint": "Dink aan wat plante uit die water opneem.",
-        "why": "Rivierplante neem die water om hulle op, so olie, seep en vullis in die water skaad hulle."
+        "why": "Rivierplante neem die water om hulle op. Daarom skaad olie, seep en vullis in die water hulle."
       },
       "answer": "true",
       "mixUps": {
@@ -7179,7 +7179,7 @@
           "c": "Visse word siek in vuil water",
           "d": "Riviere word skoner"
         },
-        "hint": "Watter is sleg vir lewende dinge?",
+        "hint": "Watter van hulle is sleg vir lewende dinge?",
         "why": "Visse kan siek word in vuil water en voëls kan in plastiek vasraak. Rook help nie bome nie, en besoedeling maak nie riviere skoon nie."
       },
       "answer": ["a", "c"]
@@ -7199,14 +7199,14 @@
         "why": "Oil makes feathers sticky and heavy, so the bird cannot fly well."
       },
       "af": {
-        "prompt": "Olie op 'n voël se vere keer dat dit kan ___.",
+        "prompt": "Met olie aan sy vere kan 'n voël nie ___ nie.",
         "options": {
           "a": "sing",
           "b": "sien",
           "c": "vlieg"
         },
         "hint": "Dink aan wat vere 'n voël help doen.",
-        "why": "Olie maak vere taai en swaar, so die voël kan nie goed vlieg nie."
+        "why": "Olie maak vere taai en swaar. Daarom kan die voël nie goed vlieg nie."
       },
       "answer": "c",
       "mixUps": {
@@ -7484,7 +7484,7 @@
           "c": "'n Skoffel",
           "d": "'n Skootrekenaar"
         },
-        "hint": "Watter werk sonder elektrisiteit?",
+        "hint": "Watter van hulle werk sonder elektrisiteit?",
         "why": "'n Skoffel en 'n byl is lank gelede gebruik, en baie mense gebruik dit steeds. Skootrekenaars en selfone is nuut."
       },
       "answer": ["b", "c"]
@@ -7618,7 +7618,7 @@
       "af": {
         "prompt": "Ossewaens was vinniger as motors.",
         "hint": "Dink daaraan hoe vinnig osse loop.",
-        "why": "Osse loop stadig, so ossewaens was baie stadiger as motors. Reis het baie vinniger geword soos dinge verander het."
+        "why": "Osse loop stadig. Daarom was ossewaens baie stadiger as motors. Mense reis nou baie vinniger as lank gelede."
       },
       "answer": "false",
       "mixUps": {
@@ -7669,7 +7669,7 @@
         "why": "People first used fire for light, then candles, then paraffin lamps and then electric lights."
       },
       "af": {
-        "prompt": "Orden lig van oudste tot nuutste.",
+        "prompt": "Rangskik ligte van oudste tot nuutste.",
         "options": {
           "a": "Paraffienlamp",
           "b": "Vuur",
@@ -7698,12 +7698,12 @@
       "af": {
         "prompt": "Lank gelede en nou het mense ___ nodig om te lewe.",
         "options": {
-          "a": "voedsel",
+          "a": "kos",
           "b": "motors",
           "c": "tablette"
         },
         "hint": "Dink aan iets wat elke mens nog altyd nodig gehad het.",
-        "why": "Party dinge verander nooit nie: mense lank gelede en vandag het voedsel nodig om te lewe."
+        "why": "Party dinge verander nooit nie: mense lank gelede en vandag het kos nodig om te lewe."
       },
       "answer": "a",
       "mixUps": {
@@ -7727,7 +7727,7 @@
         "why": "From space, Earth shows land, sea and clouds."
       },
       "af": {
-        "prompt": "Wat wys die aarde van bo?",
+        "prompt": "Wat sien ons uit die ruimte?",
         "options": {
           "a": "Land",
           "b": "See",
@@ -7762,8 +7762,8 @@
           "c": "pienk",
           "d": "swart"
         },
-        "hint": "Meeste van die aarde is see.",
-        "why": "Die aarde lyk meestal blou, want meeste daarvan is see."
+        "hint": "Die grootste deel van die aarde is see.",
+        "why": "Die aarde lyk meestal blou, want die grootste deel daarvan is see."
       },
       "answer": "a"
     },
@@ -7840,7 +7840,7 @@
           "d": "Sterre"
         },
         "hint": "Dink aan die wit kolke op ruimtefoto's.",
-        "why": "Wolke sweef bo die land en die see, so hulle kan dele van die land op ruimtefoto's wegsteek."
+        "why": "Wolke sweef bo die land en die see. Daarom kan hulle dele van die land op ruimtefoto's wegsteek."
       },
       "answer": "b",
       "mixUps": {
@@ -7861,7 +7861,7 @@
       "af": {
         "prompt": "Huise lyk duidelik uit die ruimte.",
         "hint": "Dink daaraan hoe klein dinge van baie ver af lyk.",
-        "why": "Die ruimte is baie ver weg, so huise is te klein om duidelik te sien. Ons sien land, see en wolke."
+        "why": "Die ruimte is baie ver weg. Daarom is huise te klein om duidelik te sien. Ons sien land, see en wolke."
       },
       "answer": "false",
       "mixUps": {
@@ -7932,7 +7932,7 @@
           "d": "Die grootte van die aarde"
         },
         "hint": "Vergelyk 'n foto van die aarde van vandag met een van volgende week.",
-        "why": "Wolke beweeg en verander heeltyd, so elke ruimtefoto wys hulle op nuwe plekke. Die land, die see en die grootte van die aarde bly dieselfde."
+        "why": "Wolke beweeg en verander heeltyd. Daarom wys elke ruimtefoto hulle op nuwe plekke. Die land, die see en die grootte van die aarde bly dieselfde."
       },
       "answer": "a",
       "mixUps": {
@@ -8056,7 +8056,7 @@
           "d": "Hulle is gate in die lug"
         },
         "hint": "Dink aan hoe groot 'n bus ver in die pad lyk.",
-        "why": "Sterre is reusagtig, maar hulle is baie, baie ver weg, so hulle lyk soos klein kolletjies."
+        "why": "Sterre is reusagtig, maar hulle is baie, baie ver weg. Daarom lyk hulle soos klein kolletjies."
       },
       "answer": "b",
       "mixUps": {
@@ -8081,7 +8081,7 @@
         "why": "The sun and the other stars make their own light. The moon and Earth only shine when sunlight falls on them."
       },
       "af": {
-        "prompt": "Watter gee hul eie lig?",
+        "prompt": "Wat maak sy eie lig?",
         "options": {
           "a": "Die son",
           "b": "Ander sterre",
@@ -8148,7 +8148,7 @@
           "c": "Dit is 'n gat in die lug"
         },
         "hint": "Dink daaraan hoekom die maan snags skyn.",
-        "why": "Venus is 'n planeet, so dit maak nie sy eie lig nie. Dit skyn omdat sonlig daarop val, net soos die maan en die aarde."
+        "why": "Venus is 'n planeet. Daarom maak dit nie sy eie lig nie. Dit skyn omdat sonlig daarop val, net soos die maan en die aarde."
       },
       "answer": "a",
       "mixUps": {
@@ -8208,7 +8208,7 @@
           "d": "Die maan"
         },
         "hint": "Planete beweeg om die son.",
-        "why": "Mars, Jupiter en Saturnus is planete. Die maan beweeg om die aarde, so dit is nie 'n planeet nie."
+        "why": "Mars, Jupiter en Saturnus is planete. Die maan beweeg om die aarde. Daarom is dit nie 'n planeet nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -8272,7 +8272,7 @@
           "r": "Maan"
         },
         "hint": "'n Ster maak sy eie lig. 'n Maan beweeg om 'n planeet.",
-        "why": "Venus is 'n planeet. Die son is 'n ster wat sy eie lig maak. Die maan beweeg om die aarde, so dit is 'n maan."
+        "why": "Venus is 'n planeet. Die son is 'n ster wat sy eie lig maak. Die maan beweeg om die aarde. Daarom is dit 'n maan."
       },
       "answer": {
         "a": "r",
@@ -8324,7 +8324,7 @@
         "why": "From the sun outwards: Mercury, Venus, Earth, then Mars."
       },
       "af": {
-        "prompt": "Orden planete vanaf die son.",
+        "prompt": "Rangskik die planete vanaf die son.",
         "options": {
           "a": "Mars",
           "b": "Venus",
@@ -8390,7 +8390,7 @@
           "d": "visse onder water"
         },
         "hint": "Dink aan dinge wat baie ver weg is.",
-        "why": "'n Teleskoop laat ver dinge nader lyk, so ons gebruik dit om na planete en sterre te kyk. Piepklein kieme het 'n mikroskoop nodig."
+        "why": "'n Teleskoop laat ver dinge nader lyk. Daarom gebruik ons dit om na planete en sterre te kyk. Piepklein kieme het 'n mikroskoop nodig."
       },
       "answer": "b",
       "mixUps": {
@@ -8494,12 +8494,12 @@
         "prompt": "Wat neem ruimtevaarders saam ruimte toe?",
         "options": {
           "a": "'n Ruimtepak",
-          "b": "Voedsel en water",
+          "b": "Kos en water",
           "c": "'n Sambreel vir reën",
           "d": "Lug om in te asem"
         },
         "hint": "Dink aan wat mense nodig het om veilig en gesond te bly.",
-        "why": "Ruimtevaarders het 'n ruimtepak, lug om in te asem, en voedsel en water nodig. Dit reën nie in die ruimte nie, so 'n sambreel is nie nodig nie."
+        "why": "Ruimtevaarders het 'n ruimtepak, lug om in te asem, en kos en water nodig. Dit reën nie in die ruimte nie. Daarom het hulle nie 'n sambreel nodig nie."
       },
       "answer": ["a", "b", "d"]
     },
@@ -8515,7 +8515,7 @@
       "af": {
         "prompt": "Ruimtevaarders sweef in 'n ruimtestasie.",
         "hint": "Dink aan video's van ruimtevaarders in die ruimte.",
-        "why": "In 'n ruimtestasie sweef ruimtevaarders en hul goed rond, so hulle hou aan relings vas en maak hulself vas om te slaap."
+        "why": "In 'n ruimtestasie sweef ruimtevaarders en hul goed rond. Daarom hou hulle aan relings vas en maak hulle hulself vas om te slaap."
       },
       "answer": "true",
       "mixUps": {
@@ -8571,7 +8571,7 @@
         "why": "Countdown, blast off, reach space, and at the end return to Earth."
       },
       "af": {
-        "prompt": "Orden 'n vuurpylreis.",
+        "prompt": "Rangskik 'n vuurpyl se reis.",
         "options": {
           "a": "Keer terug aarde toe",
           "b": "Bereik die ruimte",
@@ -8700,7 +8700,7 @@
       "af": {
         "prompt": "Die maan is 'n natuurlike satelliet.",
         "hint": "'n Satelliet is enigiets wat om 'n planeet beweeg.",
-        "why": "Die maan beweeg om die aarde, so dit is die aarde se natuurlike satelliet. Mense bou die ander satelliete."
+        "why": "Die maan beweeg om die aarde. Daarom is dit die aarde se natuurlike satelliet. Mense bou die ander satelliete."
       },
       "answer": "true",
       "mixUps": {
@@ -8794,7 +8794,7 @@
           "d": "Hulle is baie hoog bo die aarde"
         },
         "hint": "Dink aan die uitsig van bo-op 'n hoë heuwel.",
-        "why": "Satelliete is baie hoog bo die aarde, so hulle kan 'n groot deel daarvan op een slag sien, soos van 'n baie hoë heuwel af."
+        "why": "Satelliete is baie hoog bo die aarde. Daarom kan hulle 'n groot deel daarvan op een slag sien, soos van 'n baie hoë heuwel af."
       },
       "answer": "d",
       "mixUps": {
@@ -8859,7 +8859,7 @@
         "why": "Cut, crush for juice, boil the juice, then dry the sugar crystals."
       },
       "af": {
-        "prompt": "Orden: suikerriet na suiker.",
+        "prompt": "Rangskik hoe suikerriet suiker word.",
         "options": {
           "a": "Sny die riet",
           "b": "Druk die sap uit",
@@ -8889,13 +8889,13 @@
       "af": {
         "prompt": "Wat kry ons van plante?",
         "options": {
-          "a": "Voedsel",
+          "a": "Kos",
           "b": "Hout",
           "c": "Katoen",
           "d": "Glas"
         },
         "hint": "Dink aan wat op landerye en in woude groei.",
-        "why": "Plante gee ons voedsel, hout en katoen. Glas word van sand gemaak."
+        "why": "Plante gee ons kos, hout en katoen. Glas word van sand gemaak."
       },
       "answer": ["a", "b", "c"]
     },
@@ -9050,7 +9050,7 @@
         "options": {
           "a": "Sodat water verdamp en suiker oorbly",
           "b": "Om die grond af te was",
-          "c": "Om die riet weer te laat groei",
+          "c": "Sodat die riet weer kan groei",
           "d": "Om dit in 'n koeldrank vir mense te verander"
         },
         "hint": "Dink aan 'n pot wat baie lank kook.",
@@ -9107,7 +9107,7 @@
         "why": "Dig, mix with water, shape, then bake the bricks."
       },
       "af": {
-        "prompt": "Orden: klei na baksteen.",
+        "prompt": "Rangskik hoe klei 'n baksteen word.",
         "options": {
           "a": "Grawe die klei",
           "b": "Meng met water",
@@ -9247,7 +9247,7 @@
         "why": "Gold is made into rings and jewellery, coal is burnt in power stations and clay is shaped into pots and bowls."
       },
       "af": {
-        "prompt": "Pas elkeen by wat dit maak.",
+        "prompt": "Pas elkeen by sy gebruik.",
         "options": {
           "a": "Goud",
           "b": "Klei",
@@ -9290,7 +9290,7 @@
           "c": "Sout",
           "d": "Diamante"
         },
-        "hint": "Watter kom van onder die grond?",
+        "hint": "Watter van hulle kom van onder die grond?",
         "why": "Sout, yster en diamante word uit die aarde gegrawe of gemyn. Leer kom van diere."
       },
       "answer": ["b", "c", "d"]
@@ -9486,7 +9486,7 @@
           "d": "Speel met 'n aansteker"
         },
         "hint": "Dink aan vuurhoutjies, kerse, aanstekers en paraffien.",
-        "why": "Om vuurhoutjies hoog te hou en kerse nooit alleen te laat brand nie, help om brande te voorkom. Aanstekers en paraffien by die stoof veroorsaak brande."
+        "why": "Brande kan voorkom word as vuurhoutjies hoog gebêre word en kerse nooit alleen brand nie. Aanstekers, en paraffien by die stoof, veroorsaak brande."
       },
       "answer": ["a", "c"]
     },
@@ -9514,7 +9514,7 @@
           "d": "Kruip is vinniger as hardloop"
         },
         "hint": "Dink aan waarheen rook in 'n kamer gaan.",
-        "why": "Warm rook styg op, so die skoner lug is naby die vloer. As ons laag kruip, kan ons asemhaal terwyl ons uitgaan."
+        "why": "Warm rook styg op. Daarom is die skoner lug naby die vloer. As ons laag kruip, kan ons asemhaal terwyl ons uitgaan."
       },
       "answer": "b",
       "mixUps": {
@@ -9572,7 +9572,7 @@
         "why": "Go indoors in a lightning storm. Trees, water and kites are dangerous."
       },
       "af": {
-        "prompt": "In 'n weerligstorm...",
+        "prompt": "In 'n donderstorm...",
         "options": {
           "a": "gaan ons binne",
           "b": "staan ons onder 'n boom",
@@ -9580,7 +9580,7 @@
           "d": "vlieg ons 'n vlieër"
         },
         "hint": "Soek skuiling.",
-        "why": "Gaan binne in 'n weerligstorm. Bome, water en vlieërs is gevaarlik."
+        "why": "Gaan binne in 'n donderstorm. Bome, water en vlieërs is gevaarlik."
       },
       "answer": "a"
     },
@@ -9716,7 +9716,7 @@
           "d": "Klim in 'n boom om te kyk"
         },
         "hint": "Dink aan goed wat kan omwaai of deur die lug kan vlieg.",
-        "why": "Om binne te bly en weg van los dakplate te bly, hou ons veilig. Bome kan omval en vlieërs kan ons omtrek."
+        "why": "Ons bly veilig as ons binne bly, weg van los dakplate. Bome kan omval en 'n vlieër kan ons omtrek."
       },
       "answer": ["b", "c"]
     },
@@ -9766,7 +9766,7 @@
         "why": "Dark clouds gather, lightning flashes, thunder rumbles, and when the storm has passed the sky clears."
       },
       "af": {
-        "prompt": "Orden: 'n donderstorm kom.",
+        "prompt": "Rangskik hoe 'n donderstorm kom.",
         "options": {
           "a": "Donker wolke pak saam",
           "b": "Donderweer rommel",
@@ -10015,11 +10015,11 @@
         "options": {
           "a": "Bye kan nie meer heuning maak nie",
           "b": "Heuning is te swaar om te dra",
-          "c": "Bye het ook heuning as voedsel nodig",
+          "c": "Bye het ook heuning as kos nodig",
           "d": "Heuning word sleg in flesse"
         },
         "hint": "Dink aan wat die bye self eet.",
-        "why": "Bye eet heuning, veral in die winter, so imkers los 'n bietjie in die korf vir hulle."
+        "why": "Bye eet heuning, veral in die winter. Daarom los imkers 'n bietjie in die korf vir hulle."
       },
       "answer": "c",
       "mixUps": {
@@ -10060,7 +10060,7 @@
           "r": "Vind goed deur te ruik"
         },
         "hint": "Lei, oppas of ruik.",
-        "why": "Gidshonde lei blindes, waghonde pas op, snuffelhonde vind goed deur te ruik."
+        "why": "Gidshonde lei blinde mense, waghonde pas op, snuffelhonde vind goed deur te ruik."
       },
       "answer": {
         "a": "p",
@@ -10157,7 +10157,7 @@
       "af": {
         "prompt": "Werkende gidshonde moet gestreel word.",
         "hint": "Dink aan waarop 'n gidshond moet aandag gee.",
-        "why": "'n Werkende gidshond moet sy aandag hou by om sy eienaar veilig te lei, so ons streel of roep dit nie."
+        "why": "'n Gidshond wat werk, moet net daaraan dink om sy eienaar veilig te lei. Daarom streel of roep ons dit nie."
       },
       "answer": "false",
       "mixUps": {
@@ -10260,7 +10260,7 @@
           "d": "'n Kar trek"
         },
         "hint": "Dink aan trek en dra.",
-        "why": "Perde kan karre trek en ruiters dra. Om blindes te lei en goed uit te snuffel, is werk vir honde."
+        "why": "Perde kan karre trek en ruiters dra. Honde lei blinde mense en snuffel goed uit."
       },
       "answer": ["a", "d"]
     }
@@ -10937,12 +10937,12 @@
       "af": "Het verwar waar 'n padda in elke stadium van sy lewensiklus leef."
     },
     "ANGER_HURTS_BACK": {
-      "en": "Chose to threaten or hurt back instead of saying how they feel.",
-      "af": "Het gekies om terug te dreig of seer te maak in plaas daarvan om te sê hoe hulle voel."
+      "en": "Chose an answer in which someone threatens or hurts back instead of saying how it feels.",
+      "af": "Het 'n antwoord gekies waarin iemand terugdreig of ander seermaak in plaas daarvan om die gevoel in woorde te sê."
     },
     "ANGER_IS_BAD": {
-      "en": "Thinks feeling angry makes someone bad. Anger is a normal feeling; what matters is how we show it.",
-      "af": "Dink om kwaad te voel, maak iemand sleg. Woede is 'n gewone gevoel; wat saak maak, is hoe ons dit wys."
+      "en": "Chose an answer that says it is bad to feel angry. Anger is a normal feeling; what matters is how we show it.",
+      "af": "Het 'n antwoord gekies wat sê dat dit sleg is om kwaad te voel. Woede is 'n gewone gevoel; wat saak maak, is hoe ons dit wys."
     },
     "ANIMAL_FOR_PLANT": {
       "en": "Picked something that comes from an animal, not a plant.",
@@ -10953,36 +10953,36 @@
       "af": "Het verwar watter dier ons watter produk gee."
     },
     "APOLOGY_BLAMES": {
-      "en": "Thinks an apology can blame the other person. A real apology takes our own part of the blame.",
-      "af": "Dink 'n verskoning kan die ander persoon blameer. 'n Opregte verskoning aanvaar ons eie deel van die skuld."
+      "en": "Chose an answer in which someone says sorry but blames the other person.",
+      "af": "Het 'n antwoord gekies waarin iemand jammer sê, maar die ander persoon die skuld gee."
     },
     "APOLOGY_HIDES_HARM": {
-      "en": "Chose to hide the damage instead of fixing it.",
-      "af": "Het gekies om die skade weg te steek in plaas daarvan om dit reg te maak."
+      "en": "Chose an answer in which someone hides the damage instead of fixing it.",
+      "af": "Het 'n antwoord gekies waarin iemand die skade wegsteek in plaas daarvan om dit reg te maak."
     },
     "APOLOGY_JUST_WORD": {
-      "en": "Thinks the word 'sorry' alone fixes things. Saying what we did and trying to fix it matter too.",
-      "af": "Dink die woord 'jammer' alleen maak dinge reg. Om te sê wat ons gedoen het en dit te probeer regmaak, tel ook."
+      "en": "Chose an answer that says the word 'sorry' alone fixes everything.",
+      "af": "Dink die woord 'jammer' maak op sy eie alles reg. Dit tel ook dat ons sê wat ons gedoen het en dit probeer regmaak."
     },
     "APOLOGY_NOT_MEANT": {
-      "en": "Did not yet see that an apology must be meant, not said while laughing or brushing it off.",
-      "af": "Het nog nie gesien dat 'n verskoning gemeen moet word nie, nie gesê terwyl ons lag of dit afmaak nie."
+      "en": "Chose an answer in which someone says sorry without meaning it (for example while laughing).",
+      "af": "Het 'n antwoord gekies waarin iemand jammer sê sonder om dit te bedoel (byvoorbeeld terwyl die persoon lag)."
     },
     "APOLOGY_NO_REPAIR": {
       "en": "Did not see that a good apology tries to make things right.",
       "af": "Het nie gesien dat 'n goeie verskoning probeer om dinge reg te maak nie."
     },
     "APOLOGY_PUNISH": {
-      "en": "Wants to punish the person or get something before accepting an apology.",
-      "af": "Wil die persoon straf of iets kry voordat 'n verskoning aanvaar word."
+      "en": "Chose an answer in which someone wants something, or wants to punish the other person, before accepting an apology.",
+      "af": "Het 'n antwoord gekies waarin iemand eers iets wil hê of die ander persoon wil straf voordat 'n verskoning aanvaar word."
     },
     "APOLOGY_TO_ESCAPE": {
-      "en": "Thinks we say sorry mainly to get out of trouble, not because we care about the hurt.",
-      "af": "Dink ons sê hoofsaaklik jammer om uit die moeilikheid te kom, nie omdat ons omgee oor die seer nie."
+      "en": "Chose an answer that says we say sorry to get out of trouble.",
+      "af": "Het 'n antwoord gekies wat sê dat ons jammer sê om uit die moeilikheid te kom."
     },
     "BALANCE_IS_COOKING": {
       "en": "Thinks a balanced diet is about whether food is cooked.",
-      "af": "Dink 'n gebalanseerde dieet gaan oor of voedsel gaar is."
+      "af": "Dink 'n gebalanseerde dieet gaan daaroor of die kos gaar is."
     },
     "BALANCE_IS_TASTE": {
       "en": "Thinks a balanced diet is about taste.",
@@ -10997,12 +10997,12 @@
       "af": "Het 'n rede gegee om water te kook wat nie oor kieme gaan nie."
     },
     "BOTTLE_UP_HELPS": {
-      "en": "Thinks hiding a worry makes it go away. Talking to someone we trust usually helps more.",
-      "af": "Dink om 'n bekommernis weg te steek, laat dit verdwyn. Om met iemand te praat wat ons vertrou, help gewoonlik meer."
+      "en": "Chose an answer that says a worry goes away when we hide it.",
+      "af": "Dink 'n bekommernis verdwyn as ons dit wegsteek. Dit help gewoonlik meer as ons praat met iemand wat ons vertrou."
     },
     "BURNS_WASTE": {
-      "en": "Chose to burn waste, which pollutes the air.",
-      "af": "Het gekies om vullis te verbrand, wat die lug besoedel."
+      "en": "Chose an answer in which someone burns waste, which pollutes the air.",
+      "af": "Het 'n antwoord gekies waarin iemand vullis verbrand, wat die lug besoedel."
     },
     "CALMING_AS_THREAT": {
       "en": "Thinks a calming step is a warning or a threat to others.",
@@ -11041,8 +11041,8 @@
       "af": "Dink 'siklus' gaan oor vinnig beweeg."
     },
     "DAMAGES_SHARED_THINGS": {
-      "en": "Chose to damage something that belongs to everyone.",
-      "af": "Het gekies om iets te beskadig wat aan almal behoort."
+      "en": "Chose an answer in which someone damages something that belongs to everyone.",
+      "af": "Het 'n antwoord gekies waarin iemand iets beskadig wat aan almal behoort."
     },
     "DANGER_REASON_MISSED": {
       "en": "Gave a reason that is not about the danger.",
@@ -11057,8 +11057,8 @@
       "af": "Het verwar wat elke soort ramp veroorsaak."
     },
     "DISRESPECTS_OTHERS": {
-      "en": "Chose an action that does not respect other people.",
-      "af": "Het 'n aksie gekies wat ander mense nie respekteer nie."
+      "en": "Chose an answer in which someone does not show respect for other people.",
+      "af": "Het 'n antwoord gekies waarin iemand nie respek vir ander mense wys nie."
     },
     "DOG_JOB_MIXED": {
       "en": "Mixed up what a working dog does or where it works.",
@@ -11089,12 +11089,12 @@
       "af": "Dink alles vrot. Net goed wat eens geleef het, vrot tot kompos."
     },
     "FEELING_DISTURBS_OTHERS": {
-      "en": "Chose a way of showing a feeling that disturbs others, like shouting in a quiet place.",
-      "af": "Het 'n manier gekies om 'n gevoel te wys wat ander steur, soos om op 'n stil plek te skree."
+      "en": "Chose an answer in which someone shows a feeling in a way that disturbs others.",
+      "af": "Het 'n antwoord gekies waarin iemand 'n gevoel wys op 'n manier wat ander steur."
     },
     "FEELING_HURTS_OTHERS": {
-      "en": "Chose a way of showing a feeling that can hurt other people.",
-      "af": "Het 'n manier gekies om 'n gevoel te wys wat ander mense kan seermaak."
+      "en": "Chose an answer in which someone shows a feeling in a way that can hurt others.",
+      "af": "Het 'n antwoord gekies waarin iemand 'n gevoel wys op 'n manier wat ander kan seermaak."
     },
     "FEELING_MISREAD": {
       "en": "Chose a feeling that does not fit what happened in the story.",
@@ -11125,8 +11125,8 @@
       "af": "Het 'n rede gegee wat niks met die versorging van die besering te doen het nie."
     },
     "FIXES_ELECTRICS_SELF": {
-      "en": "Would try to fix a broken electrical thing without an adult.",
-      "af": "Sal probeer om 'n stukkende elektriese ding sonder 'n grootmens reg te maak."
+      "en": "Chose an answer in which someone tries to fix a broken electrical thing without a grown-up.",
+      "af": "Het 'n antwoord gekies waarin iemand 'n stukkende elektriese ding sonder 'n grootmens probeer regmaak."
     },
     "FLAMMABLE_MEANING": {
       "en": "Not yet sure what 'flammable' means: it catches fire easily.",
@@ -11142,23 +11142,23 @@
     },
     "FOOD_GROUP_MIXED": {
       "en": "Mixed up which food group a food belongs to.",
-      "af": "Het verwar by watter voedselgroep 'n voedsel behoort."
+      "af": "Verwar by watter voedselgroep 'n soort kos hoort."
     },
     "FOOD_SCRAPS_RECYCLE": {
       "en": "Mixed up compost (for food scraps) with recycling.",
-      "af": "Het kompos (vir voedselreste) met herwinning verwar."
+      "af": "Verwar kompos (vir kosreste) met herwinning."
     },
     "HELPER_HARMER_MIXED": {
       "en": "Mixed up an insect that can harm us with one that helps us, or the other way round.",
       "af": "Het 'n insek wat ons skade kan doen, verwar met een wat ons help, of andersom."
     },
     "HOLDS_GRUDGE": {
-      "en": "Chose to stay cross after a real apology instead of accepting it.",
-      "af": "Het gekies om kwaad te bly ná 'n opregte verskoning in plaas daarvan om dit te aanvaar."
+      "en": "Chose an answer in which someone stays cross after a real apology.",
+      "af": "Het 'n antwoord gekies waarin iemand ná 'n opregte verskoning kwaad bly."
     },
     "IGNORES_OTHERS_RIGHTS": {
-      "en": "Chose an action that ignores other people's right to rest, safety or fairness.",
-      "af": "Het 'n aksie gekies wat ander mense se reg op rus, veiligheid of regverdigheid ignoreer."
+      "en": "Chose an answer in which someone ignores other people's right to rest, safety or fairness.",
+      "af": "Het 'n antwoord gekies waarin iemand nie ander mense se reg op rus, veiligheid of regverdigheid in ag neem nie."
     },
     "INSECT_BY_PLACE": {
       "en": "Thinks where an animal lives decides whether it is an insect.",
@@ -11190,19 +11190,19 @@
     },
     "INSECT_PARTS_UNKNOWN": {
       "en": "Not yet sure of an insect's body parts (head, thorax, abdomen, legs, feelers).",
-      "af": "Nog nie seker van 'n insek se liggaamsdele nie (kop, borsstuk, agterlyf, bene, voelers)."
+      "af": "Nog nie seker van 'n insek se liggaamsdele nie (kop, borsstuk, agterlyf, pote, voelers)."
     },
     "LEGS_FOR_PARTS": {
       "en": "Gave a number of legs instead of the number of body parts.",
-      "af": "Het 'n getal bene gegee in plaas van die getal liggaamsdele."
+      "af": "Het die getal pote gegee in plaas van die getal liggaamsdele."
     },
     "LIGHTNING_TARGET_MIXED": {
       "en": "Did not know that lightning often strikes the tallest thing nearby.",
       "af": "Het nie geweet dat weerlig dikwels die hoogste ding naby tref nie."
     },
     "LITTERS": {
-      "en": "Chose to leave rubbish lying around.",
-      "af": "Het gekies om vullis te laat rondlê."
+      "en": "Chose an answer in which someone leaves rubbish lying around.",
+      "af": "Het 'n antwoord gekies waarin iemand vullis laat rondlê."
     },
     "LITTER_HARMLESS": {
       "en": "Thinks litter does no harm once it is out of sight.",
@@ -11250,15 +11250,15 @@
     },
     "ONE_FOOD_ENOUGH": {
       "en": "Thinks one food or one food group is enough for a balanced diet.",
-      "af": "Dink een voedsel of een voedselgroep is genoeg vir 'n gebalanseerde dieet."
+      "af": "Dink een soort kos of een voedselgroep is genoeg vir 'n gebalanseerde dieet."
     },
     "OTHER_ANIMAL_CYCLE": {
       "en": "Mixed up the life cycles of two different animals.",
       "af": "Het die lewensiklusse van twee verskillende diere verwar."
     },
     "PEER_PRESSURE": {
-      "en": "Went along with a dare instead of saying no to something dangerous.",
-      "af": "Het saamgegaan met 'n uitdaging in plaas daarvan om nee te sê vir iets gevaarliks."
+      "en": "Chose an answer in which someone takes up a dangerous dare instead of saying no.",
+      "af": "Het 'n antwoord gekies waarin iemand 'n gevaarlike uitdaging aanvaar in plaas daarvan om nee te sê."
     },
     "PLANET_IS_STAR": {
       "en": "Mixed up planets with stars.",
@@ -11297,8 +11297,8 @@
       "af": "Dink besoedeling gaan net oor hoe 'n plek lyk."
     },
     "POLLUTION_SOMEONE_ELSE": {
-      "en": "Thinks stopping pollution is only someone else's job.",
-      "af": "Dink om besoedeling te keer, is net iemand anders se werk."
+      "en": "Chose an answer that says stopping pollution is only other people's job.",
+      "af": "Het 'n antwoord gekies wat sê dat net ander mense besoedeling moet keer."
     },
     "POLLUTION_TYPE_MIXED": {
       "en": "Mixed up the type of pollution (water, land, air or noise).",
@@ -11353,8 +11353,8 @@
       "af": "Het nie die aksie gekoppel aan die ding wat dit spaar nie."
     },
     "RESPONSIBILITY_AS_REWARD": {
-      "en": "Thinks a responsibility is a reward we receive.",
-      "af": "Dink 'n verantwoordelikheid is 'n beloning wat ons kry."
+      "en": "Chose an answer that calls a responsibility a reward.",
+      "af": "Het 'n antwoord gekies wat 'n verantwoordelikheid 'n beloning noem."
     },
     "REUSE_REASON_MISSED": {
       "en": "Gave a reason for re-using that is not about making less rubbish.",
@@ -11365,12 +11365,12 @@
       "af": "Dink om iets weer te gebruik, is om dit te mors."
     },
     "RIGHTS_ONLY_FOR_SOME": {
-      "en": "Thinks some people, such as newcomers, have fewer rights than others.",
-      "af": "Dink party mense, soos nuwelinge, het minder regte as ander."
+      "en": "Chose an answer that says some people, such as newcomers, have fewer rights than others.",
+      "af": "Het 'n antwoord gekies wat sê dat party mense, soos nuwelinge, minder regte as ander het."
     },
     "RIGHT_HARMS_OTHERS": {
-      "en": "Thinks doing whatever we like, even if it harms others, is a right.",
-      "af": "Dink om te doen wat ons wil, selfs as dit ander skade doen, is 'n reg."
+      "en": "Chose an answer that says we have the right to do whatever we like, even if it harms others.",
+      "af": "Het 'n antwoord gekies wat sê dat ons die reg het om te doen wat ons wil, selfs al doen dit ander skade."
     },
     "RIGHT_IS_WANT": {
       "en": "Mixed up a right (something every child needs) with a want (something nice to have).",
@@ -11381,8 +11381,8 @@
       "af": "Het 'n reg (iets wat ons kry) met 'n verantwoordelikheid (iets wat ons moet doen) verwar."
     },
     "RIGHT_WITHOUT_RESPONSIBILITY": {
-      "en": "Used their own right in a way that takes away other people's rights.",
-      "af": "Het hul eie reg gebruik op 'n manier wat ander mense se regte wegneem."
+      "en": "Chose an answer in which one person's right takes away other people's rights.",
+      "af": "Het 'n antwoord gekies waarin een persoon se reg ander mense se regte wegneem."
     },
     "ROAD_DANGER_IGNORED": {
       "en": "Chose an action that puts someone near moving traffic.",
@@ -11405,12 +11405,12 @@
       "af": "Dink satelliete kan dinge sien wat hulle nie kan nie, soos gedagtes of die binnekant van dinge."
     },
     "SHUTS_OUT_OTHERS": {
-      "en": "Chose words that push the other person away for good instead of sorting out the problem.",
-      "af": "Het woorde gekies wat die ander persoon vir altyd wegstoot in plaas daarvan om die probleem op te los."
+      "en": "Chose an answer with words that push the other person away instead of solving the problem.",
+      "af": "Het 'n antwoord gekies met woorde wat die ander persoon wegstoot in plaas daarvan om die probleem op te los."
     },
     "SIGN_IGNORED": {
-      "en": "Chose to ignore a warning sign instead of keeping safe.",
-      "af": "Het gekies om 'n waarskuwingsteken te ignoreer in plaas daarvan om veilig te bly."
+      "en": "Chose an answer in which someone ignores a warning sign.",
+      "af": "Het 'n antwoord gekies waarin iemand 'n waarskuwingsteken ignoreer."
     },
     "SIGN_MISREAD": {
       "en": "Read the meaning of the sign differently from what it warns.",
@@ -11422,7 +11422,7 @@
     },
     "SKY_IDEA_MIXED": {
       "en": "Has a made-up idea of what stars or planets are.",
-      "af": "Het 'n opgemaakte idee van wat sterre of planete is."
+      "af": "Het 'n versinde idee gekies van wat sterre of planete is."
     },
     "SMALL_CREATURE_IS_INSECT": {
       "en": "Thinks every small crawling creature is an insect.",
@@ -11501,8 +11501,8 @@
       "af": "Het 'n latere gebeurtenis of jaar eerste gesit. 'n Tydlyn begin by wat die vroegste gebeur het."
     },
     "TOUCHES_POWER_LINE": {
-      "en": "Would touch or pull something on a power line.",
-      "af": "Sal aan iets op 'n kraglyn raak of trek."
+      "en": "Chose an answer in which someone touches or pulls something on a power line.",
+      "af": "Het 'n antwoord gekies waarin iemand aan iets op 'n kraglyn raak of trek."
     },
     "TRAIN_STOPS_FAST": {
       "en": "Thinks a train can stop quickly. Trains need a long way to stop.",

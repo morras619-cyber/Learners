@@ -15,8 +15,8 @@
         "points": ["Salt went south (into Mali)", "Gold went north (out of Mali / to North Africa)"]
       },
       "af": {
-        "prompt": "Noem twee goedere wat oor die Sahara-woestyn verhandel is, en sê in watter rigting elkeen gegaan het.",
-        "model": "Sout het suid van die Sahara na Mali gegaan, en goud het noord van Mali na Noord-Afrika en Europa gegaan.",
+        "prompt": "Noem twee goedere wat oor die Saharawoestyn verhandel is, en sê in watter rigting elkeen gegaan het.",
+        "model": "Sout het suid uit die Sahara na Mali gegaan, en goud het noord uit Mali na Noord-Afrika en Europa gegaan.",
         "points": [
           "Sout het suid gegaan (na Mali)",
           "Goud het noord gegaan (uit Mali / na Noord-Afrika)"
@@ -60,7 +60,7 @@
         "prompt": "Wat noem ons 'n groep handelaars en kamele wat saam deur die woestyn reis?",
         "model": "karavaan",
         "points": ["Skryf “karavaan”"],
-        "accept": ["karavaan", "karavane", "kameelkaravaan"]
+        "accept": ["karavaan", "karavane", "kameelkaravaan", "'n karavaan", "die karavaan"]
       },
       "spellingCounts": false
     },
@@ -163,7 +163,7 @@
         ]
       },
       "af": {
-        "prompt": "Gee twee redes waarom Timboektoe 'n belangrike handelsentrum geword het.",
+        "prompt": "Gee twee redes hoekom Timboektoe 'n belangrike handelsentrum geword het.",
         "model": "Dit was op die karavaanroete oor die Sahara, en naby die Nigerrivier, sodat goedere per kameel en per boot kon kom. Sout van die noorde is daar vir goud van die suide verhandel.",
         "points": [
           "Op / aan die einde van die karavaanroete oor die Sahara",
@@ -186,9 +186,9 @@
       },
       "af": {
         "prompt": "Timboektoe was 'n sentrum van geleerdheid. Noem twee vakke wat geleerdes daar bestudeer het.",
-        "model": "Wiskunde en sterrekunde (ook medisyne, regte, geskiedenis, aardrykskunde en Islamitiese studies).",
+        "model": "Wiskunde en sterrekunde (ook medisyne, regte, geskiedenis, geografie en Islamitiese studies).",
         "points": [
-          "Een vak (wiskunde, sterrekunde, medisyne, regte, geskiedenis, aardrykskunde, chemie, fisika, godsdiens)",
+          "Een vak (wiskunde, sterrekunde, medisyne, regte, geskiedenis, geografie, chemie, fisika, godsdiens)",
           "'n Tweede, ander vak"
         ]
       }
@@ -251,8 +251,8 @@
         ]
       },
       "af": {
-        "prompt": "Hoe het slawerny in Wes-Afrika voor die Europeërs verskil van slawerny op Amerikaanse plantasies?",
-        "model": "In Wes-Afrika kon slawe dikwels trou, goed besit en deel van die familie word, en hul kinders kon vry wees. Op plantasies was slawe lewenslank eiendom, en so ook hul kinders.",
+        "prompt": "Hoe het slawerny in Wes-Afrika voor die koms van die Europeërs verskil van slawerny op Amerikaanse plantasies?",
+        "model": "In Wes-Afrika kon slawe dikwels trou, eiendom besit en deel van die familie word, en hul kinders kon vry wees. Op plantasies was slawe lewenslank eiendom, en so ook hul kinders.",
         "points": [
           "Wes-Afrika: slawe kon regte kry / vry word / deel van die huishouding wees",
           "Plantasies: slawe was lewenslank eiendom, en hul kinders ook"
@@ -422,7 +422,7 @@
         "accept": ["Nat Turner", "Turner", "Nathaniel Turner"]
       },
       "af": {
-        "prompt": "Wie het die slawe-opstand in Virginia in 1831 gelei?",
+        "prompt": "Wie het die slawe-opstand in Virginië in 1831 gelei?",
         "model": "Nat Turner",
         "points": ["Nat Turner"],
         "accept": ["Nat Turner", "Turner", "Nathaniel Turner"]
@@ -509,7 +509,7 @@
         ]
       },
       "af": {
-        "prompt": "Hoekom het die Verenigde Oos-Indiese Kompanjie (VOC) in 1652 'n stasie aan die Kaap gestig?",
+        "prompt": "Hoekom het die Verenigde Oos-Indiese Kompanjie (VOC) in 1652 'n pos aan die Kaap gestig?",
         "model": "Om sy skepe, wat tussen Europa en die Ooste gevaar het, vars water, groente en vleis te gee, en 'n plek om skepe te herstel en siek seelui te versorg.",
         "points": [
           "'n Verversingspos vir skepe op pad na / van die Ooste",
@@ -550,7 +550,7 @@
         ]
       },
       "af": {
-        "prompt": "Hoekom is slawe na die Kaap gebring, en noem twee plekke waarvandaan hulle gekom het.",
+        "prompt": "Hoekom is slawe na die Kaap gebring? Noem ook twee plekke waarvandaan hulle gekom het.",
         "model": "Die Kaap het arbeid nodig gehad en die VOC het nie toegelaat dat die plaaslike Khoikhoi verslaaf word nie. Slawe het gekom van plekke soos Indonesië (Oos-Indië), Indië, Madagaskar en Mosambiek (Oos-Afrika).",
         "points": [
           "Daar was 'n tekort aan werkers / arbeid",
@@ -572,7 +572,7 @@
         ]
       },
       "af": {
-        "prompt": "Gee twee maniere waarop slawe aan die Kaap 'n blywende nalatenskap in Suid-Afrika gelaat het.",
+        "prompt": "Gee twee maniere waarop slawe aan die Kaap 'n blywende nalatenskap in Suid-Afrika nagelaat het.",
         "model": "Hulle het gehelp om Islam na Suid-Afrika te bring, en hulle het gehelp om die Afrikaanse taal te vorm. Hulle het ook hul vaardighede in bou, kook en handwerk saamgebring.",
         "points": [
           "Islam aan die Kaap",
@@ -616,8 +616,8 @@
         ]
       },
       "af": {
-        "prompt": "Wie was die vryburgers, en waarom het die VOC hulle geskep?",
-        "model": "Hulle was VOC-werknemers wat uit diens ontslaan is om op hul eie grond te boer. Die VOC wou hê hulle moet meer kos kweek om aan die Kompanjie se skepe te verkoop.",
+        "prompt": "Wie was die vryburgers, en hoekom het die VOC hierdie groep laat ontstaan?",
+        "model": "Hulle was VOC-werknemers wat uit diens vrygestel is om op hul eie grond te boer. Die VOC wou hê hulle moet meer kos kweek om aan die Kompanjie se skepe te verkoop.",
         "points": [
           "Oud-VOC-werkers wat vrygestel is om vir hulself te boer",
           "Om meer kos vir die skepe / die Kompanjie te produseer"
@@ -639,7 +639,7 @@
         "prompt": "Wat is die Franse Protestante genoem wat in 1688 na die Kaap gekom het?",
         "model": "Hugenote",
         "points": ["Skryf “Hugenote”"],
-        "accept": ["Hugenote", "Hugenoot"]
+        "accept": ["Hugenote", "Hugenoot", "die Hugenote", "Franse Hugenote"]
       },
       "spellingCounts": false
     },
@@ -702,9 +702,9 @@
       },
       "af": {
         "prompt": "Hoekom is die werk van Wilhelm Bleek en Lucy Lloyd vandag belangrik?",
-        "model": "Hulle het in die 1870's die stories, gelowe en taal van die /Xam-San neergeskryf. Sonder hul notaboeke sou baie van hierdie kennis verlore gegaan het.",
+        "model": "Hulle het in die 1870's die stories, gelowe en taal van die |Xam-San neergeskryf. Sonder hul notaboeke sou baie van hierdie kennis verlore gegaan het.",
         "points": [
-          "Hulle het die taal en stories van die /Xam (San) aangeteken",
+          "Hulle het die taal en stories van die |Xam (San) aangeteken",
           "Dit het kennis bewaar wat andersins verlore sou gaan"
         ]
       }
@@ -745,7 +745,7 @@
         "prompt": "Gee twee redes vir die oorloë aan die oosgrens van die Kaapkolonie.",
         "model": "Die Xhosa en die koloniste het albei dieselfde grond en water vir hul beeste wou hê, en daar was veediefstal aan albei kante.",
         "points": [
-          "Kompetisie om grond / weiding / water",
+          "Mededinging om grond / weiding / water",
           "Veediefstal, of Britse pogings om die Xhosa terug te dryf"
         ]
       }
@@ -764,7 +764,7 @@
         ]
       },
       "af": {
-        "prompt": "Wie was Hoofman Maqoma, en waarom word hy onthou?",
+        "prompt": "Wie was Hoofman Maqoma, en hoekom word hy onthou?",
         "model": "Hy was 'n Xhosa-hoofman (van die Rharhabe) wat Xhosa-verset teen Britse bewind in die grensoorloë gelei het. Hy was 'n bekwame militêre leier wat geveg het om sy mense se grond te behou.",
         "points": [
           "'n Xhosa-hoofman / -leier",
@@ -878,8 +878,8 @@
         ]
       },
       "af": {
-        "prompt": "Skryf op papier 'n kort paragraafopstel (omtrent 10 reëls): “Slawerny aan die Kaap het die lewens van baie mense verander.” Skryf oor waarom slawe gebring is, hoe hul lewens was, en een manier waarop hulle verset getoon het.",
-        "model": "'n Inleiding wat die onderwerp stel; waarom slawe gebring is (tekort aan arbeid, van Oos-Indië, Indië, Madagaskar, Oos-Afrika); die lewe as slaaf (harde werk, straf, geen vryheid, families geskei); verset (wegloop, opstand van 1808); 'n slot met die nalatenskap (Islam, Afrikaans).",
+        "prompt": "Skryf op papier 'n kort paragraafopstel (omtrent 10 reëls): “Slawerny aan die Kaap het die lewens van baie mense verander.” Skryf oor hoekom slawe gebring is, hoe hul lewens was, en een manier waarop hulle verset getoon het.",
+        "model": "'n Inleiding wat die onderwerp stel; hoekom slawe gebring is (tekort aan arbeid, uit Oos-Indië, Indië, Madagaskar, Oos-Afrika); die lewe as slaaf (harde werk, straf, geen vryheid, families geskei); verset (wegloop, opstand van 1808); 'n slot met die nalatenskap (Islam, Afrikaans).",
         "points": [
           "Inleiding wat die onderwerp stel",
           "Hoekom slawe na die Kaap gebring is",

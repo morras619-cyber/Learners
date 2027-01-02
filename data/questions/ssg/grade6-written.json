@@ -34,7 +34,9 @@
           "die inhoudsopgawe",
           "inhoudsopgawe",
           "die inhoud",
-          "inhoud"
+          "inhoud",
+          "die inhoudsbladsy",
+          "inhoudsbladsy"
         ]
       },
       "spellingCounts": false
@@ -51,10 +53,10 @@
         "accept": ["equator"]
       },
       "af": {
-        "prompt": "Watter breedtelyn is 0° en verdeel die Aarde in die noordelike en suidelike halfrond?",
+        "prompt": "Watter breedtelyn is 0° en verdeel die aarde in die noordelike en suidelike halfrond?",
         "model": "ewenaar",
         "points": ["Skryf “ewenaar”"],
-        "accept": ["ewenaar"]
+        "accept": ["ewenaar", "die ewenaar", "ekwator", "die ekwator"]
       },
       "spellingCounts": false
     },
@@ -187,7 +189,7 @@
       "af": {
         "prompt": "Noem een soort skaal wat op kaarte gebruik word.",
         "model": "'n lynskaal",
-        "points": ["Enige een: lynskaal, woordskaal, verhouding- (getal)skaal"],
+        "points": ["Enige een: lynskaal, woordskaal, verhoudingskaal (getalskaal)"],
         "accept": [
           "'n lynskaal",
           "lynskaal",
@@ -198,7 +200,9 @@
           "'n getalskaal",
           "getalskaal",
           "'n lineêre skaal",
-          "lineêre skaal"
+          "lineêre skaal",
+          "'n staafskaal",
+          "staafskaal"
         ]
       },
       "spellingCounts": false
@@ -345,10 +349,10 @@
       },
       "af": {
         "prompt": "Hoekom is 'n vervaardigde produk gewoonlik meer werd as die grondstof waarvan dit gemaak is?",
-        "model": "Werk, vaardighede, masjiene en energie word bygevoeg om die grondstof in 'n produk te verander, en dit kos alles geld, so die produk verkoop vir meer.",
+        "model": "Werk, vaardighede, masjiene en energie word bygevoeg om die grondstof in 'n produk te verander, en dit kos alles geld, dus word die produk vir meer verkoop.",
         "points": [
           "Werk/vaardighede/masjiene/energie word bygevoeg om dit te maak",
-          "Hierdie koste laat die produk vir meer verkoop (waarde word bygevoeg)"
+          "Hierdie koste maak dat die produk vir meer verkoop word (waarde word bygevoeg)"
         ]
       }
     },
@@ -374,7 +378,7 @@
         ]
       },
       "af": {
-        "prompt": "Sjokolade word van die bone van watter plant gemaak?",
+        "prompt": "Van watter plant se bone word sjokolade gemaak?",
         "model": "kakao",
         "points": ["Kakao"],
         "accept": [
@@ -426,8 +430,8 @@
         ]
       },
       "af": {
-        "prompt": "Goud word in Suid-Afrika gemyn. Gee twee redes waarom dit waardevol is.",
-        "model": "Goud is skaars en moeilik om te myn (diep onder die grond), en dit is mooi en roes nie, so dit word gebruik vir juweliersware, geld en elektronika.",
+        "prompt": "Goud word in Suid-Afrika gemyn. Gee twee redes hoekom dit waardevol is.",
+        "model": "Goud is skaars en moeilik om te myn (diep onder die grond), en dit is mooi en roes nie, dus word dit vir juweliersware, geld en elektronika gebruik.",
         "points": [
           "Dit is skaars / moeilik en duur om te myn",
           "Dit word gebruik vir juweliersware, geld of elektronika / roes nie"
@@ -470,7 +474,7 @@
         ]
       },
       "af": {
-        "prompt": "Hoe help billike handel boere en werkers?",
+        "prompt": "Hoe help regverdige handel boere en werkers?",
         "model": "Hulle word 'n billike prys vir hul goedere en 'n billike loon vir hul werk betaal. Hulle werk ook in veilige toestande, en van die geld gaan na hul gemeenskap, byvoorbeeld vir skole.",
         "points": [
           "'n Billike prys / billike loon",
@@ -537,7 +541,7 @@
       },
       "af": {
         "prompt": "Noem die grootste tropiese reënwoud in die wêreld.",
-        "model": "die Amasone-reënwoud",
+        "model": "die Amasonereënwoud",
         "points": ["Die Amasone(-reënwoud)"],
         "accept": [
           "die Amasone-reënwoud",
@@ -546,7 +550,9 @@
           "Amasonereënwoud",
           "Amasone reënwoud",
           "Amasone-woud",
-          "Amazon"
+          "Amazon",
+          "die Amasone-oerwoud",
+          "Amasone-oerwoud"
         ]
       },
       "spellingCounts": false
@@ -585,7 +591,7 @@
         ]
       },
       "af": {
-        "prompt": "Gee een rede waarom reënwoude afgekap word en twee gevolge van ontbossing.",
+        "prompt": "Gee een rede hoekom reënwoude afgekap word en twee gevolge van ontbossing.",
         "model": "Bome word afgekap vir hout of om plek vir plase te maak. Gevolglik verloor diere hul tuistes (habitat) en die grond spoel weg (erosie). (Ook reg: minder suurstof, klimaatsverandering, plante en diere sterf uit.)",
         "points": [
           "'n Rede: hout, boerdery, mynbou, paaie of dorpe",
@@ -673,7 +679,7 @@
         ]
       },
       "af": {
-        "prompt": "Beskryf die klimaat van 'n naaldwoud, en een manier hoe die bome daarby aangepas is.",
+        "prompt": "Beskryf die klimaat van 'n naaldwoud, en een manier waarop die bome daarby aangepas is.",
         "model": "Winters is lank en baie koud met sneeu, en somers is kort en matig. Die bome is keëlvormig met naaldblare, sodat sneeu afgly.",
         "points": [
           "Lang, baie koue winters (sneeu) en kort somers",
@@ -721,7 +727,7 @@
         ]
       },
       "af": {
-        "prompt": "Gee twee natuurlike redes waarom mense nedersettings gebou het waar hulle dit gedoen het.",
+        "prompt": "Gee twee natuurlike redes hoekom mense hulle op sekere plekke gevestig het.",
         "model": "Naby 'n bron van vars water ('n rivier) en waar die grond vrugbaar is vir boerdery. (Ook reg: 'n matige klimaat, plat land, 'n veilige plek om te verdedig.)",
         "points": [
           "Een natuurlike rede (bv. water naby)",
@@ -787,7 +793,7 @@
         ]
       },
       "af": {
-        "prompt": "Gee twee redes waarom mense van landelike gebiede na dorpe en stede trek.",
+        "prompt": "Gee twee redes hoekom mense van landelike gebiede na dorpe en stede trek.",
         "model": "Om werk te soek en om beter dienste soos skole, klinieke en hospitale te kry.",
         "points": [
           "Een rede (bv. werk)",
@@ -869,7 +875,7 @@
         ]
       },
       "af": {
-        "prompt": "Kies 'n groot stad in die wêreld. Gee twee redes waarom dit gegroei het waar dit is.",
+        "prompt": "Kies 'n groot stad in die wêreld. Gee twee redes hoekom dit juis daar gegroei het.",
         "model": "Kaïro het langs die Nylrivier gegroei, wat vars water en vrugbare grond vir boerdery gee, en die rivier was 'n handelsroete. (Enige groot stad met korrekte redes is reg.)",
         "points": [
           "Noem 'n groot stad",

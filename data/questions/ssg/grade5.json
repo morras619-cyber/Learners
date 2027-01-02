@@ -1205,7 +1205,7 @@
           "c": "Mosambiek",
           "d": "Namibië"
         },
-        "hint": "Kyk na 'n kaart van Suid-Afrika en die lande om dit.",
+        "hint": "Kyk na 'n kaart van Suid-Afrika en die lande daaromheen.",
         "why": "Lesotho is 'n klein bergland wat heeltemal deur Suid-Afrika omring word."
       },
       "answer": "a",
@@ -1542,7 +1542,7 @@
           "c": "Oos-Afrika",
           "d": "Suider-Afrika"
         },
-        "hint": "Dink aan in watter lande hulle is, en kry dan daardie lande op 'n kaart.",
+        "hint": "Dink in watter lande hulle is, en kry dan daardie lande op 'n kaart.",
         "why": "Albei berge is in Oos-Afrika: Kilimanjaro in Tanzanië en Berg Kenia in Kenia."
       },
       "answer": "c",
@@ -1583,7 +1583,7 @@
       "answer": ["b", "c", "e"]
     },
     {
-      "id": "SSG-G5-T1-01-08-Q1",
+      "id": "SSG-G5-T1-01-08-Q1v2",
       "objective": "SSG-G5-T1-01-08",
       "format": "match",
       "en": {
@@ -1591,30 +1591,30 @@
         "options": {
           "a": "the Sahara",
           "b": "the Nile",
-          "c": "Victoria Falls"
+          "c": "Kilimanjaro"
         },
         "targets": {
-          "1": "a waterfall",
+          "1": "a mountain",
           "2": "a desert",
           "3": "a river"
         },
-        "hint": "Desert, river or waterfall?",
-        "why": "The Sahara is a desert, the Nile is a river and Victoria Falls is a waterfall."
+        "hint": "Desert, river or mountain?",
+        "why": "The Sahara is a desert, the Nile is a river and Kilimanjaro is a mountain, the highest in Africa."
       },
       "af": {
         "prompt": "Pas elke verskynsel by wat dit is.",
         "options": {
           "a": "die Sahara",
           "b": "die Nyl",
-          "c": "Victoria-waterval"
+          "c": "Kilimanjaro"
         },
         "targets": {
-          "1": "'n waterval",
+          "1": "'n berg",
           "2": "'n woestyn",
           "3": "'n rivier"
         },
-        "hint": "Woestyn, rivier of waterval?",
-        "why": "Die Sahara is 'n woestyn, die Nyl is 'n rivier en Victoria-waterval is 'n waterval."
+        "hint": "Woestyn, rivier of berg?",
+        "why": "Die Sahara is 'n woestyn, die Nyl is 'n rivier en Kilimanjaro is 'n berg, die hoogste in Afrika."
       },
       "answer": {
         "a": "2",
@@ -2013,7 +2013,7 @@
         "prompt": "Verbeel jou jy sny Suid-Afrika middeldeur en kyk van die kant af daarna. Watter beskrywing pas die beste?",
         "options": {
           "a": "lae land by die kus en hoë land in die middel",
-          "b": "plat land ewe hoog van kus tot kus",
+          "b": "plat land wat van kus tot kus ewe hoog is",
           "c": "hoë land by die kus en lae land in die middel"
         },
         "hint": "Dink aan hoe hoog die land by die kus en in die middel van die land is.",
@@ -2078,7 +2078,7 @@
         "why": "The Highveld is high grassland, the Lowveld is low and hot, and the Great Karoo is dry."
       },
       "af": {
-        "prompt": "Pas elke streek by hoe dit is.",
+        "prompt": "Pas elke streek by sy beskrywing.",
         "options": {
           "a": "Hoëveld",
           "b": "Laeveld",
@@ -2408,7 +2408,7 @@
         "why": "Algoa Bay is in the Eastern Cape at Gqeberha. The other cities are inland."
       },
       "af": {
-        "prompt": "Algoabaai is aan die kus naby watter stad?",
+        "prompt": "Naby watter stad aan die kus lê Algoabaai?",
         "options": {
           "a": "Gqeberha (Port Elizabeth)",
           "b": "Polokwane",
@@ -2496,9 +2496,9 @@
         "why": "False: Cape Point is at the tip of the Cape Peninsula near Cape Town, but Cape Agulhas, further east, is the most southern point of Africa."
       },
       "af": {
-        "prompt": "Kaappunt is die mees suidelike punt van Afrika.",
-        "hint": "Kyk na 'n kaart van Afrika se hele suidkus en kry sy mees suidelike punt.",
-        "why": "Onwaar: Kaappunt is aan die punt van die Kaapse Skiereiland naby Kaapstad, maar Kaap Agulhas, verder oos, is die mees suidelike punt van Afrika."
+        "prompt": "Kaappunt is die suidelikste punt van Afrika.",
+        "hint": "Kyk na 'n kaart van Afrika se hele suidkus en kry sy suidelikste punt.",
+        "why": "Onwaar: Kaappunt is aan die punt van die Kaapse Skiereiland naby Kaapstad, maar Kaap Agulhas, verder oos, is die suidelikste punt van Afrika."
       },
       "answer": "false",
       "mixUps": {
@@ -2536,42 +2536,42 @@
       "answer": ["b", "c", "e"]
     },
     {
-      "id": "SSG-G5-T2-01-04-Q8",
+      "id": "SSG-G5-T2-01-04-Q8v2",
       "objective": "SSG-G5-T2-01-04",
       "format": "match",
       "en": {
         "prompt": "Match each place to the kind of physical feature it is.",
         "options": {
-          "a": "the Waterberg",
-          "b": "Algoa Bay",
-          "c": "the Augrabies Falls",
-          "d": "Cape Point"
+          "a": "the Great Karoo",
+          "b": "the Vaal",
+          "c": "Augrabies",
+          "d": "Agulhas"
         },
         "targets": {
           "1": "a waterfall",
           "2": "a cape",
-          "3": "a bay",
-          "4": "a mountain range"
+          "3": "a river",
+          "4": "a dry, flat area inland"
         },
         "hint": "Think about what you would see if you visited each place.",
-        "why": "The Waterberg is a mountain range, Algoa Bay is a bay, the Augrabies Falls is a waterfall and Cape Point is a cape."
+        "why": "The Great Karoo is a dry, flat area inland, the Vaal is a river, Augrabies is a waterfall and Agulhas is a cape, at the southernmost tip of Africa."
       },
       "af": {
         "prompt": "Pas elke plek by die soort fisiese verskynsel wat dit is.",
         "options": {
-          "a": "die Waterberg",
-          "b": "Algoabaai",
-          "c": "die Augrabies-waterval",
-          "d": "Kaappunt"
+          "a": "die Groot-Karoo",
+          "b": "die Vaal",
+          "c": "Augrabies",
+          "d": "Agulhas"
         },
         "targets": {
           "1": "'n waterval",
           "2": "'n kaap",
-          "3": "'n baai",
-          "4": "'n bergreeks"
+          "3": "'n rivier",
+          "4": "'n droë, plat gebied in die binneland"
         },
         "hint": "Dink aan wat jy sou sien as jy elke plek besoek.",
-        "why": "Die Waterberg is 'n bergreeks, Algoabaai is 'n baai, die Augrabies-waterval is 'n waterval en Kaappunt is 'n kaap."
+        "why": "Die Groot-Karoo is 'n droë, plat gebied in die binneland, die Vaal is 'n rivier, Augrabies is 'n waterval en Agulhas is 'n kaap, by die suidelikste punt van Afrika."
       },
       "answer": {
         "a": "4",
@@ -3032,7 +3032,7 @@
       "af": {
         "prompt": "Hoekom woon baie mense langs riviere?",
         "options": {
-          "a": "Hulle kan water vir drink en boerdery kry",
+          "a": "Hulle kan water kry om te drink en mee te boer",
           "b": "Riviere hou reën weg",
           "c": "Land naby riviere is altyd hoog"
         },
@@ -3046,7 +3046,7 @@
       }
     },
     {
-      "id": "SSG-G5-T2-01-07-Q2",
+      "id": "SSG-G5-T2-01-07-Q2v2",
       "objective": "SSG-G5-T2-01-07",
       "format": "match",
       "en": {
@@ -3057,12 +3057,12 @@
           "c": "steep mountain slopes"
         },
         "targets": {
-          "1": "hiking",
+          "1": "rock climbing",
           "2": "growing crops",
-          "3": "tourism"
+          "3": "swimming in the sea"
         },
         "hint": "What do people do in each place?",
-        "why": "Flat valleys are good for crops, beaches bring tourists, and mountains are good for hiking."
+        "why": "Flat, fertile valleys are good for crops, people swim in the sea at a beach, and steep mountain slopes are good for rock climbing."
       },
       "af": {
         "prompt": "Pas elke fisiese verskynsel by 'n menslike aktiwiteit daar.",
@@ -3072,12 +3072,12 @@
           "c": "steil berghange"
         },
         "targets": {
-          "1": "stap",
+          "1": "rotsklim",
           "2": "gewasse verbou",
-          "3": "toerisme"
+          "3": "in die see swem"
         },
         "hint": "Wat doen mense op elke plek?",
-        "why": "Plat valleie is goed vir gewasse, strande lok toeriste, en berge is goed vir stap."
+        "why": "Plat, vrugbare valleie is goed vir gewasse, mense swem by 'n strand in die see, en steil berghange is goed vir rotsklim."
       },
       "answer": {
         "a": "2",
@@ -3122,8 +3122,8 @@
           "b": "Die berge kry glad nie reën of sneeu nie",
           "c": "Dit is die hele jaar baie warm daar, dus bly mense weg"
         },
-        "hint": "Dink aan huise bou en boer op steil, hoë land.",
-        "why": "Hoë, steil hange is koud in die winter en moeilik om op te bou of te boer, dus woon min mense daar. Baie besoek dit eerder om te stap."
+        "hint": "Dink hoe dit sou wees om op steil, hoë land huise te bou en te boer.",
+        "why": "Hoë, steil hange is koud in die winter en moeilik om op te bou of te boer, dus woon min mense daar. Baie mense gaan eerder daarheen om te stap."
       },
       "answer": "a",
       "mixUps": {
@@ -3175,7 +3175,7 @@
       },
       "af": {
         "prompt": "Steil, rotsagtige berghange is die maklikste plekke om groot stede te bou.",
-        "hint": "Dink aan paaie, huise en fabrieke bou op steil land.",
+        "hint": "Dink hoe dit sou wees om paaie, huise en fabrieke op steil land te bou.",
         "why": "Onwaar: groot stede is makliker om op platter land te bou, met water naby. Steil, rotsagtige hange maak bou moeilik."
       },
       "answer": "false",
@@ -3233,7 +3233,7 @@
         "why": "The grassy Highveld with summer rain suits maize, the dry Karoo with small bushes suits sheep, and the warm, wet KwaZulu-Natal coast suits sugar cane."
       },
       "af": {
-        "prompt": "Pas elke plek by 'n boerdery-aktiwiteit wat by sy land en klimaat pas.",
+        "prompt": "Pas elke plek by 'n boerderyaktiwiteit wat by sy land en klimaat pas.",
         "options": {
           "a": "die Hoëveld",
           "b": "die Karoo",
@@ -3375,7 +3375,7 @@
       "af": {
         "prompt": "'n Plaas is aan die rivier 'n ent ONDER 'n nuwe dam. Watter verandering sal die boer heel waarskynlik opmerk?",
         "options": {
-          "a": "Die plaas raak onder die dam se meer toe",
+          "a": "Die plaas kom onder die dam se water te lê",
           "b": "Die rivier oorstroom minder dikwels as voorheen",
           "c": "Die rivier oorstroom die plaas meer dikwels",
           "d": "Die rivier vloei nou agteruit teen die vallei op"
@@ -3401,8 +3401,8 @@
       },
       "af": {
         "prompt": "'n Dam verander die landskap bo sowel as onder die damwal.",
-        "hint": "Dink aan die vallei agter die wal en die rivier voor dit.",
-        "why": "Waar: bo die wal word land deur die dam se meer oorstroom; onder die wal dra die rivier minder water."
+        "hint": "Dink aan die vallei agter die wal en die rivier voor die wal.",
+        "why": "Waar: bo die wal word land deur die dam se water oorstroom; onder die wal dra die rivier minder water."
       },
       "answer": "true",
       "mixUps": {
@@ -3673,7 +3673,7 @@
           "d": "temperatuur"
         },
         "hint": "Dit is een van die vier elemente van weer.",
-        "why": "Wolkdekking vertel ons hoeveel van die lug deur wolke bedek is, byvoorbeeld skoon lug, gedeeltelik bewolk of bewolk."
+        "why": "Wolkdekking vertel ons hoeveel van die lug deur wolke bedek is, byvoorbeeld helder, gedeeltelik bewolk of bewolk."
       },
       "answer": "a",
       "mixUps": {
@@ -3761,13 +3761,13 @@
       "af": {
         "prompt": "'n Weerberig sê 'n koue front met swaar reën kom. Kies AL die verstandige dinge om te doen.",
         "options": {
-          "a": "neem 'n reënjas",
+          "a": "neem 'n reënjas saam",
           "b": "trek warm klere aan",
           "c": "bly weg van riviere wat kan oorstroom",
           "d": "beplan om by die strand te swem"
         },
         "hint": "Dink aan wat mense droog, warm en veilig hou.",
-        "why": "Reënjasse, warm klere en wegbly van oorstromende riviere maak sin. Dit is nie strandweer nie."
+        "why": "Reënjasse, warm klere en wegbly van oorstromende riviere is verstandig. Dit is nie strandweer nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3904,11 +3904,11 @@
         "targets": {
           "1": "gedeeltelik bewolk",
           "2": "donderstorms",
-          "3": "skoon lug en sonnig",
+          "3": "helder en sonnig",
           "4": "reën"
         },
         "hint": "Dink aan die weerberig op televisie.",
-        "why": "'n Son beteken skoon, sonnige lug; 'n son half agter 'n wolk beteken gedeeltelik bewolk; 'n wolk met reëndruppels beteken reën; en 'n wolk met 'n weerligstraal beteken donderstorms."
+        "why": "'n Son beteken helder, sonnige weer; 'n son half agter 'n wolk beteken gedeeltelik bewolk; 'n wolk met reëndruppels beteken reën; en 'n wolk met 'n weerligstraal beteken donderstorms."
       },
       "answer": {
         "a": "3",
@@ -3943,7 +3943,7 @@
           "e": "hou die lang wedlope middagtyd in die volle son"
         },
         "hint": "Dink aan wat sterk son en hitte aan die liggaam doen.",
-        "why": "In baie warm, sonnige weer maak dit sin om baie water te drink en in die skaduwee te rus. Reënjasse en dik baadjies pas by koue, nat weer, en lang wedlope in die middagson kan kinders siek maak."
+        "why": "In baie warm, sonnige weer is dit verstandig om baie water te drink en in die skaduwee te rus. Reënjasse en dik baadjies pas by koue, nat weer, en lang wedlope in die middagson kan kinders siek maak."
       },
       "answer": ["b", "d"]
     },
@@ -4424,7 +4424,7 @@
         "why": "Thick leaves store water, which helps the plants survive long dry periods. This is an adaptation to the climate."
       },
       "af": {
-        "prompt": "Baie Karoo-plante het dik, vlesige blare. Hoekom?",
+        "prompt": "Baie Karooplante het dik, vlesige blare. Hoekom?",
         "options": {
           "a": "Hulle stoor water vir die droë tye",
           "b": "Dit reën elke dag in die Karoo",
@@ -4462,7 +4462,7 @@
         "prompt": "Pas elke soort natuurlike plantegroei by waar dit groei.",
         "options": {
           "a": "fynbos",
-          "b": "savanna-grasveld",
+          "b": "savannagrasveld",
           "c": "klein Karoobossies"
         },
         "targets": {
@@ -4756,9 +4756,9 @@
         "why": "False: gold took millions of years to form. Once it is mined out, it is gone, so gold is a non-renewable resource."
       },
       "af": {
-        "prompt": "As 'n goudmyn sy goud uitgemyn het, vorm nuwe goud daar binne 'n paar jaar.",
+        "prompt": "As 'n goudmyn al sy goud ontgin het, vorm nuwe goud daar binne 'n paar jaar.",
         "hint": "Hoe lank het dit geneem vir die goud om in die eerste plek te vorm?",
-        "why": "Onwaar: goud het miljoene jare geneem om te vorm. As dit eers uitgemyn is, is dit weg, dus is goud 'n nie-hernieubare hulpbron."
+        "why": "Onwaar: goud het miljoene jare geneem om te vorm. As dit eers ontgin is, is dit weg, dus is goud 'n nie-hernieubare hulpbron."
       },
       "answer": "false",
       "mixUps": {
@@ -4859,7 +4859,7 @@
           "b": "Myne kan meer goud maak wanneer dit ook al nodig is",
           "c": "Hulle sal opraak, dus beteken hergebruik minder mynbou"
         },
-        "hint": "Dink aan wat met minerale gebeur as hulle eers uitgemyn is.",
+        "hint": "Dink aan wat met minerale gebeur as hulle eers ontgin is.",
         "why": "Minerale is nie-hernieubaar. As ons die goud en koper wat ons reeds het, hergebruik, hoef minder ontgin te word, dus hou hulle langer."
       },
       "answer": "c",
@@ -4886,13 +4886,13 @@
       "af": {
         "prompt": "Rangskik die stappe van hoe steenkool vorm in volgorde.",
         "options": {
-          "a": "Oor miljoene jare verander druk en hitte hulle in steenkool",
+          "a": "Met verloop van miljoene jare verander druk en hitte hulle in steenkool",
           "b": "Plante groei in moerasse",
           "c": "Die plante sterf en val in die water",
           "d": "Lae modder en sand bedek hulle"
         },
         "hint": "Steenkool begin as plante.",
-        "why": "Steenkool vorm uit plantoorblyfsels wat begrawe en vir miljoene jare saamgepers word."
+        "why": "Steenkool vorm uit plantoorblyfsels wat begrawe en miljoene jare lank saamgepers word."
       },
       "answer": ["b", "c", "d", "a"]
     },
@@ -5012,7 +5012,7 @@
       "af": {
         "prompt": "Steenkool het uit die bene van dinosourusse gevorm.",
         "hint": "Dink aan die stappe van hoe steenkool vorm.",
-        "why": "Onwaar: steenkool het gevorm uit die oorblyfsels van plante wat begrawe en vir miljoene jare saamgepers is, nie uit dierebene nie."
+        "why": "Onwaar: steenkool het gevorm uit die oorblyfsels van plante wat begrawe en miljoene jare lank saamgepers is, nie uit dierebene nie."
       },
       "answer": "false",
       "mixUps": {
@@ -5194,7 +5194,7 @@
         "why": "Kimberley grew after diamonds were found there. The Big Hole was dug to reach them."
       },
       "af": {
-        "prompt": "Kimberley, in die Noord-Kaap, het vinnig gegroei nadat mense wat daar gevind het?",
+        "prompt": "Kimberley, in die Noord-Kaap, het vinnig gegroei. Wat het mense daar gevind wat die dorp so laat groei het?",
         "options": {
           "a": "goud",
           "b": "diamante",
@@ -5255,7 +5255,7 @@
       },
       "af": {
         "prompt": "Emalahleni (Witbank), in Mpumalanga, het as 'n steenkoolmyndorp gegroei.",
-        "hint": "Dink aan watter ontginde hulpbron Mpumalanga bekend voor is.",
+        "hint": "Dink vir watter ontginde hulpbron Mpumalanga bekend is.",
         "why": "Waar: Emalahleni word deur steenkoolmyne omring, en sy naam beteken 'plek van steenkool'."
       },
       "answer": "true",
@@ -5285,7 +5285,7 @@
           "c": "Niks verander nie, want myne raak nie waar mense woon nie"
         },
         "hint": "Dink aan hoekom mense in die eerste plek daar kom woon het.",
-        "why": "Mense het hulle daar gevestig vir werk by die myne. As die myne sluit, verloor baie hul werk en sommige trek weg, dus kan die dorp krimp."
+        "why": "Mense het hulle daar gevestig vir werk by die myne. As die myne sluit, verloor baie mense hul werk en sommige trek weg, dus kan die dorp krimp."
       },
       "answer": "b",
       "mixUps": {
@@ -5308,7 +5308,7 @@
         "why": "Power stations burn huge amounts of heavy coal, so it is cheaper and easier to build them near the mines than to carry the coal far."
       },
       "af": {
-        "prompt": "'n Kaart wys baie steenkoolmyne in Mpumalanga, met groot kragstasies naby hulle. Hoekom word die kragstasies naby die myne gebou?",
+        "prompt": "'n Kaart wys baie steenkoolmyne in Mpumalanga, met groot kragstasies daar naby. Hoekom word die kragstasies naby die myne gebou?",
         "options": {
           "a": "Kragstasies maak nuwe steenkool vir die myne",
           "b": "Elektrisiteit kan net 'n kort ent beweeg van waar dit opgewek word",
@@ -5452,11 +5452,11 @@
         "options": {
           "a": "Tonnels word sywaarts na die rots met die mineraal gegrawe.",
           "b": "Die rots word teen die skag op na die oppervlak gehys.",
-          "c": "'n Skag word reguit in die grond afgegrawe.",
+          "c": "'n Skag word reguit af in die grond gegrawe.",
           "d": "Die rots met die mineraal word uitgebreek."
         },
         "hint": "Mynwerkers het eers 'n manier nodig om by die rots af te kom.",
-        "why": "Eers word 'n skag afgegrawe, dan word tonnels sywaarts na die rots met die mineraal gegrawe, die rots word uitgebreek, en dit word teen die skag op na die oppervlak gehys."
+        "why": "Eers word 'n skag gegrawe, dan word tonnels sywaarts na die rots met die mineraal gegrawe, die rots word uitgebreek, en dit word teen die skag op na die oppervlak gehys."
       },
       "answer": ["c", "a", "d", "b"]
     },
@@ -5501,7 +5501,7 @@
           "d": "motors in 'n fabriek bou",
           "e": "rots teen 'n mynskag ophys"
         },
-        "hint": "Gaan die aktiwiteit oor die hulpbron uit die grond kry, of oor die latere gebruik daarvan?",
+        "hint": "Gaan die aktiwiteit daaroor om die hulpbron uit die grond te kry, of oor die latere gebruik daarvan?",
         "why": "Rots skiet, steenkool uitgrawe en rots teen 'n skag ophys is mynbou. Juwele maak en motors bou gebruik minerale later, in fabrieke en werkswinkels."
       },
       "answer": ["b", "c", "e"]
@@ -5524,11 +5524,11 @@
         "prompt": "Goud lê 2 km onder die grond. Hoekom word dit deur 'n skag ontgin en nie uit 'n oopmyn nie?",
         "options": {
           "a": "Oopmyne kan net vir goud gebruik word, en nie vir enige ander minerale nie",
-          "b": "'n Oopmyn so diep sou beteken dat veels te veel rots verskuif moet word",
+          "b": "So 'n diep oopmyn sou beteken dat veels te veel rots verskuif moet word",
           "c": "'n Skag laat die goud teruggroei nadat dit ontgin is"
         },
         "hint": "Stel jou voor hoe groot 'n oop gat van 2 km diep sou moes wees.",
-        "why": "'n Oopmyn van 2 km diep sou beteken dat 'n reuse hoeveelheid rots en grond weggegrawe moet word. 'n Skag gaan reguit af na die goud."
+        "why": "'n Oopmyn van 2 km diep sou beteken dat 'n reusehoeveelheid rots en grond weggegrawe moet word. 'n Skag gaan reguit af na die goud."
       },
       "answer": "b",
       "mixUps": {
@@ -5537,7 +5537,7 @@
       }
     },
     {
-      "id": "SSG-G5-T4-01-05-Q1",
+      "id": "SSG-G5-T4-01-05-Q1v2",
       "objective": "SSG-G5-T4-01-05",
       "format": "choose_all",
       "en": {
@@ -5545,7 +5545,7 @@
         "options": {
           "a": "dust in the air",
           "b": "dirty water flowing into rivers",
-          "c": "smoke from machines and power stations",
+          "c": "smoke from the machines at the mine",
           "d": "more rain"
         },
         "hint": "Pollution makes the air, water or land dirty or harmful.",
@@ -5556,11 +5556,11 @@
         "options": {
           "a": "stof in die lug",
           "b": "vuil water wat in riviere invloei",
-          "c": "rook van masjiene en kragstasies",
+          "c": "rook uit die masjiene by die myn",
           "d": "meer reën"
         },
         "hint": "Besoedeling maak die lug, water of grond vuil of skadelik.",
-        "why": "Stof, besoedelde water en rook is besoedeling van mynbou. Reën is weer."
+        "why": "Stof, besoedelde water en rook is besoedeling deur mynbou. Reën is weer."
       },
       "answer": ["a", "b", "c"]
     },
@@ -5626,7 +5626,7 @@
         "why": "Polluted water from mines can carry metals and acid into rivers, turning the water orange and harming fish."
       },
       "af": {
-        "prompt": "'n Rivier onder 'n myn het oranje geword, en visse daarin gaan dood. Wat is die mees waarskynlike oorsaak?",
+        "prompt": "'n Rivier onder 'n myn het oranje geword, en visse daarin gaan dood. Wat is die waarskynlikste oorsaak?",
         "options": {
           "a": "Die visse is te oud om stroomop te swem",
           "b": "Te veel reën het laas somer in die gebied geval",
@@ -5667,7 +5667,7 @@
           "d": "maak vragmotors wat rots dra toe"
         },
         "hint": "Lugbesoedeling van myne is meestal stof en rook.",
-        "why": "Om water op stowwerige paaie te spuit en vragmotors wat rots dra, toe te maak, hou stof uit die lug. Om afval te brand maak rook, en vinniger ry skop meer stof op."
+        "why": "As 'n myn water op stowwerige paaie spuit en vragmotors wat rots dra, toemaak, bly die stof uit die lug. As afval gebrand word, maak dit rook, en as vragmotors vinniger ry, skop hulle meer stof op."
       },
       "answer": ["b", "d"]
     },
@@ -5847,7 +5847,7 @@
           "c": "Om plante en diere te help om weer daar te lewe"
         },
         "hint": "Dink aan hoe die land voor die myn was.",
-        "why": "Om die land te bedek en weer te beplant, help dit om te herstel, sodat plante en diere weer daar kan lewe."
+        "why": "As die land bedek en weer beplant word, herstel dit beter, sodat plante en diere weer daar kan lewe."
       },
       "answer": "c",
       "mixUps": {
@@ -5983,7 +5983,7 @@
         "why": "Deep mines are hot and dusty, and rocks can fall. There is no sunlight underground."
       },
       "af": {
-        "prompt": "Kies AL die uitdagings om in 'n diep goudmyn te werk.",
+        "prompt": "Kies AL die uitdagings van werk in 'n diep goudmyn.",
         "options": {
           "a": "groot hitte",
           "b": "rotsstortings",
@@ -6228,6 +6228,28 @@
     {
       "objective": "SSG-G5-T3-01-05",
       "why": "The weather project (continued): learners record wind direction and comment on their own observations."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "SSG-G5-T1-01-08-Q1",
+      "by": "SSG-G5-T1-01-08-Q1v2",
+      "why": "The Afrikaans name 'Victoria-waterval' contains the answer 'waterval' (the English one does too). Kilimanjaro, a mountain, is used instead."
+    },
+    {
+      "id": "SSG-G5-T2-01-04-Q8",
+      "by": "SSG-G5-T2-01-04-Q8v2",
+      "why": "Every Afrikaans place name contained its answer (Waterberg, Algoabaai, Augrabies-waterval, Kaappunt). Places whose names do not give the answer are used now."
+    },
+    {
+      "id": "SSG-G5-T2-01-07-Q2",
+      "by": "SSG-G5-T2-01-07-Q2v2",
+      "why": "Tourism also fits mountain slopes, so a fair second matching was marked wrong. Each activity now fits only one place."
+    },
+    {
+      "id": "SSG-G5-T4-01-05-Q1",
+      "by": "SSG-G5-T4-01-05-Q1v2",
+      "why": "A power station is not mining, so a careful child could fairly leave option c out. It now names only the machines at the mine."
     }
   ]
 }

@@ -71,7 +71,7 @@ describe("questions of the other subjects that share a way of thinking", () => {
     ["LS-G3-T2-04-04-Q6", "less food: not water"],
     ["LS-G1-T3-05-01-Q1", "what is food at all"],
     // Taken out after the audit of 1 January 2027.
-    ["SSG-G4-T3-01-01-Q5", "which crop, not plant or animal"],
+    ["SSG-G4-T3-01-01-Q5v2", "which crop, not plant or animal"],
     ["SSG-G5-T2-01-06-Q2", "which ocean is a fact to know"],
     ["SSG-G5-T2-01-06-Q4", "which ocean is a fact to know"],
     ["SSG-G6-T4-01-06-Q3", "which province comes first is a fact to know"],
