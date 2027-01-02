@@ -193,7 +193,7 @@
     "t2-resep": {
       "af": {
         "title": "Piesangbrood (8 snye)",
-        "text": "Bestanddele\n3 ryp piesangs\n2 eiers\n125 ml suiker\n80 ml olie\n500 ml koekmeel\n10 ml bakpoeier\n'n knippie sout\n\nMetode\n1. Verhit die oond tot 180 °C en smeer 'n broodpan met botter.\n2. Druk die piesangs met 'n vurk fyn in 'n groot bak.\n3. Klits die eiers, suiker en olie by die piesangs in.\n4. Sif die koekmeel, bakpoeier en sout by en meng liggies.\n5. Gooi die beslag in die pan en bak dit vir 50 minute.\n6. Laat die brood 10 minute in die pan afkoel voordat jy dit uithaal.\n\nWenk: Vra 'n grootmens om te help wanneer jy die warm oond gebruik."
+        "text": "Bestanddele\n3 ryp piesangs\n2 eiers\n125 ml suiker\n80 ml olie\n500 ml koekmeel\n10 ml bakpoeier\n'n knippie sout\n\nMetode\n1. Verhit die oond tot 180 °C en smeer 'n broodpan met botter.\n2. Druk die piesangs met 'n vurk fyn in 'n groot bak.\n3. Klits die eiers, suiker en olie by die piesangs in.\n4. Sif die koekmeel, bakpoeier en sout by en meng liggies.\n5. Gooi die beslag in die pan en bak dit 50 minute lank.\n6. Laat die brood 10 minute in die pan afkoel voordat jy dit uithaal.\n\nWenk: Vra 'n grootmens om te help wanneer jy die warm oond gebruik."
       }
     },
     "t2-storie": {
@@ -597,7 +597,7 @@
           "d": "Hy het weer na die kaart gekyk"
         },
         "hint": "Lees die volgende sin. Wat het Ruan verwag, en wat het hy gekry?",
-        "why": "Ruan het goud verwag en net prente gekry, so sy gesig het betrek: hy het teleurgesteld gelyk. Eers later het hy begin glimlag."
+        "why": "Ruan het goud verwag en net prente gekry, dus het sy gesig betrek: hy het teleurgesteld gelyk. Eers later het hy begin glimlag."
       },
       "answer": "c",
       "mixUps": {
@@ -691,7 +691,7 @@
         "options": {
           "a": "'n vraag wat jy nie hoef te antwoord nie ('Moeg vir 'n seer rug?')",
           "b": "'n laer prys wat net vir 'n kort tyd geld",
-          "c": "wat 'n kind wat die sak gebruik, sê",
+          "c": "die woorde van 'n kind wat die sak gebruik",
           "d": "'n resep",
           "e": "'n kaart van die winkel"
         },
@@ -1593,7 +1593,7 @@
           "c": "is"
         },
         "hint": "Gaan die opvoering nog gebeur, of het dit al gebeur?",
-        "why": "Volgende Vrydag is nog in die toekoms, so ons gebruik die toekomende tyd met 'sal': die Graad 6's sal die toneelstuk opvoer."
+        "why": "Volgende Vrydag is nog in die toekoms, dus gebruik ons die toekomende tyd met 'sal': die Graad 6's sal die toneelstuk opvoer."
       },
       "answer": "a",
       "mixUps": {
@@ -1847,7 +1847,7 @@
           "c": "'n woord wat 'n geluid naboots",
           "d": "'n vergelyking met 'soos'"
         },
-        "hint": "Dink aan 'n reël soos 'die maan staan kaal en vaal'. Watter klank herhaal daar, en waar in die woorde?",
+        "hint": "Dink aan 'n reël soos 'die maan staan kaal en vaal'. Watter klank word daar herhaal, en waar in die woorde?",
         "why": "Assonansie is die herhaling van dieselfde klinkerklank, bv. 'die maan kaal en vaal'. Alliterasie herhaal die beginkonsonant."
       },
       "answer": "a",
@@ -1886,7 +1886,7 @@
           "c": "bo"
         },
         "hint": "Waar kan niemand die kat sien nie?",
-        "why": "Onder is die voorsetsel wat wys die kat is onder die bed, uit sig."
+        "why": "Onder is die voorsetsel wat wys dat die kat onder die bed is, waar niemand hom sien nie."
       },
       "answer": "a",
       "mixUps": {
@@ -1942,8 +1942,8 @@
       "format": "true_false",
       "af": {
         "prompt": "In die reël 'Die rooi rugsak rol' is daar assonansie.",
-        "hint": "Watter klank herhaal hier: 'n klinker of 'n medeklinker, en waar in die woorde staan dit?",
-        "why": "Nie waar nie: die r aan die begin herhaal: alliterasie. Geen klinkerklank herhaal nie. Assonansie is die herhaling van dieselfde klinkerklank."
+        "hint": "Watter klank word hier herhaal: 'n klinker of 'n medeklinker, en waar in die woorde staan dit?",
+        "why": "Nie waar nie: die r aan die begin word herhaal: alliterasie. Geen klinkerklank word herhaal nie. Assonansie is die herhaling van dieselfde klinkerklank."
       },
       "answer": "false",
       "mixUps": {
@@ -1982,7 +1982,7 @@
           "b": "Druk die piesangs fyn",
           "c": "Klits die eiers, suiker en olie in",
           "d": "Sif die koekmeel by",
-          "e": "Bak die beslag vir 50 minute"
+          "e": "Bak die beslag 50 minute lank"
         },
         "hint": "Wat moet eerste warm word? Wat gebeur heel laaste?",
         "why": "Verhit die oond, druk die piesangs fyn, klits die eiers in, sif die meel by en bak dan."
@@ -2764,7 +2764,7 @@
           "c": "boumateriaal",
           "d": "herbouing"
         },
-        "hint": "Soek eers die stamwoord in elke woord. Wat staan voor dit, en wat staan agter dit?",
+        "hint": "Soek eers die stamwoord in elke woord. Wat staan daarvoor, en wat staan daaragter?",
         "why": "Her-bou-ing: her- is 'n voorvoegsel en -ing 'n agtervoegsel. Herbou het net 'n voorvoegsel, bouer net 'n agtervoegsel, en boumateriaal is 'n samestelling."
       },
       "answer": "d",
@@ -2950,7 +2950,7 @@
           "c": "word"
         },
         "hint": "Wanneer was die wedstryd? Watter hulpwerkwoord pas by daardie tyd?",
-        "why": "Gister is verby, so ons gebruik die verlede tyd: het ... gewen. Sal is vir die toekoms."
+        "why": "Gister is verby, dus gebruik ons die verlede tyd: het ... gewen. Sal is vir die toekoms."
       },
       "answer": "a",
       "mixUps": {
@@ -3078,7 +3078,7 @@
           "d": "persoonlike voornaamwoord as onderwerp"
         },
         "hint": "Wie het die ouma aangetrek? Staan daar 'n naamwoord ná 'haar'?",
-        "why": "Die ouma het haarself aangetrek: 'haar' verwys terug na die onderwerp. Dit is 'n refleksiewe voornaamwoord, nie besitlik nie, want daar is geen naamwoord ná dit nie."
+        "why": "Die ouma het haarself aangetrek: 'haar' verwys terug na die onderwerp. Dit is 'n refleksiewe voornaamwoord, nie besitlik nie, want daar is geen naamwoord daarna nie."
       },
       "answer": "a",
       "mixUps": {
@@ -3121,7 +3121,7 @@
           "c": "albei betekenisse"
         },
         "hint": "Wat moet die bouers met die balke doen? Watter betekenis kan dit doen?",
-        "why": "Die bouers moet swaar balke optel, so die kraan is hier 'n masjien wat swaar dinge optel: betekenis 2."
+        "why": "Die bouers moet swaar balke optel, dus is die kraan hier 'n masjien wat swaar dinge optel: betekenis 2."
       },
       "answer": "b",
       "mixUps": {
@@ -3406,12 +3406,12 @@
       "af": {
         "prompt": "Hoekom het niemand 'n waarskuwing gehoor toe die arend kom nie?",
         "options": {
-          "a": "Mosa het sy pos verlaat, so niemand het wag gestaan nie",
+          "a": "Mosa het sy pos verlaat, dus het niemand wag gestaan nie",
           "b": "Die arend was te stil",
           "c": "Die meerkatte het geslaap"
         },
         "hint": "Wie moes wag gestaan het?",
-        "why": "Mosa het van die rots afgeklim om 'n kewer te vang, so niemand het wag gestaan nie."
+        "why": "Mosa het van die rots afgeklim om 'n kewer te vang, dus het niemand wag gestaan nie."
       },
       "answer": "a",
       "mixUps": {
@@ -3599,7 +3599,7 @@
           "d": "'n staafgrafiek"
         },
         "hint": "Watter voorstelling wys wat eerste, tweede en derde gebeur?",
-        "why": "'n Vloeidiagram wys stap vir stap wat na mekaar gebeur. 'n Breinkaart wys idees rondom een onderwerp."
+        "why": "'n Vloeidiagram wys stap vir stap wat ná mekaar gebeur. 'n Breinkaart wys idees rondom een onderwerp."
       },
       "answer": "a"
     },
@@ -4213,7 +4213,7 @@
           "c": "Die tent is deur die wind omgewaai.",
           "d": "Die tent het die wind omgewaai."
         },
-        "hint": "Wat is omgewaai? Begin daarmee, en hou die tyd verby.",
+        "hint": "Wat is omgewaai? Begin daarmee, en hou die sin in die verlede tyd.",
         "why": "Die tent is omgewaai, dus staan dit eerste. 'Het omgewaai' is verby, daarom kom 'is' en nie 'word' nie."
       },
       "answer": "c",
@@ -4358,7 +4358,7 @@
           "c": "Gister"
         },
         "hint": "In watter tyd is die sin? Watter bywoord van tyd pas by daardie tyd?",
-        "why": "'Het ... gesing' is die verlede tyd, so die bywoord moet na die verlede verwys: Gister."
+        "why": "'Het ... gesing' is die verlede tyd, dus moet die bywoord na die verlede verwys: Gister."
       },
       "answer": "c",
       "mixUps": {
@@ -4371,14 +4371,14 @@
       "objective": "AFRHL-G6-T3-04-02",
       "format": "match",
       "af": {
-        "prompt": "Pas elke grafiese voorstelling by waarvoor dit die beste werk wanneer jy navorsing organiseer.",
+        "prompt": "Pas elke grafiese voorstelling by die werk waarvoor dit die beste is wanneer jy navorsing organiseer.",
         "options": {
           "a": "breinkaart",
           "b": "vloeidiagram",
           "c": "tabel"
         },
         "targets": {
-          "1": "stappe of gebeure wat na mekaar volg",
+          "1": "stappe of gebeure wat ná mekaar volg",
           "2": "twee of meer dinge naas mekaar vergelyk",
           "3": "idees rondom een onderwerp"
         },
@@ -4808,7 +4808,7 @@
           "c": "Waar"
         },
         "hint": "Lees die antwoord ná die vraag. Waarna vra die vraag: 'n persoon, 'n plek of 'n ding wat gebruik word?",
-        "why": "Die antwoord is 'Met 'n skerp mes', so die vraag vra na die ding wat gebruik word: Waarmee sny die kok die brood?"
+        "why": "Die antwoord is 'Met 'n skerp mes', dus vra die vraag na die ding wat gebruik word: Waarmee sny die kok die brood?"
       },
       "answer": "b",
       "mixUps": {
@@ -5015,7 +5015,7 @@
           "d": "Ayanda het die prent geteken."
         },
         "hint": "Wie het die handeling gedoen? Let ook op wanneer dit gebeur het.",
-        "why": "In die bedrywende vorm kom die doener (Ayanda) eerste. 'Is ... geteken' is verlede tyd, so die bedrywende sin is ook verlede tyd: Ayanda het die prent geteken."
+        "why": "In die bedrywende vorm kom die doener (Ayanda) eerste. 'Is ... geteken' is verlede tyd, dus is die bedrywende sin ook verlede tyd: Ayanda het die prent geteken."
       },
       "answer": "d",
       "mixUps": {
@@ -5675,7 +5675,7 @@
           "c": "ou"
         },
         "hint": "Die woord staan voor 'n naamwoord. Hoe sê ons dit in 'n gewone sin oor 'n bejaarde man?",
-        "why": "Voor 'n naamwoord word oud verboë tot ou: die ou man. Ná die werkwoord sê ons: die man is oud. Oue gebruik ons net in vaste uitdrukkings, soos 'die oue'."
+        "why": "Voor 'n naamwoord word 'oud' verbuig tot 'ou': die ou man. Ná die werkwoord sê ons: die man is oud. Oue gebruik ons net in vaste uitdrukkings, soos 'die oue'."
       },
       "answer": "c",
       "mixUps": {
@@ -5884,7 +5884,7 @@
           "d": "Die son glimlag oor die veld."
         },
         "hint": "Dink aan wat elke soort beeldspraak met die son doen, en watter sin glad nie figuurlik is nie.",
-        "why": "Net mense kan glimlag, so 'Die son glimlag' is personifikasie. 'So warm soos 'n oond' is 'n vergelyking, 'n goue munt is 'n metafoor, en die son skyn regtig."
+        "why": "Net mense kan glimlag, dus is 'Die son glimlag' personifikasie. 'So warm soos 'n oond' is 'n vergelyking, 'n goue munt is 'n metafoor, en die son skyn regtig."
       },
       "answer": "d",
       "mixUps": {

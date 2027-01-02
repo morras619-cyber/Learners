@@ -727,12 +727,12 @@
         "prompt": "Pas elke deel van die strokiesprent by wat dit vir die leser wys.",
         "options": {
           "a": "die spraakborrel in prent 1",
-          "b": "Nadia se frons in prent 2",
+          "b": "Emma se frons in prent 2",
           "c": "Bongi se oop mond in prent 3"
         },
         "targets": {
           "1": "dat sy verbaas is oor iets wat sy sien",
-          "2": "wat Nadia hardop sê",
+          "2": "wat Emma hardop sê",
           "3": "dat sy nie tevrede is met die foto nie"
         },
         "hint": "Dink aan wat woorde, gesigsuitdrukkings en lyftaal in 'n strokiesprent elk wys.",
@@ -876,13 +876,13 @@
       "af": {
         "prompt": "Wat sal waarskynlik Saterdag gebeur?",
         "options": {
-          "a": "Die span sal saam hard teen Rivierkant probeer.",
+          "a": "Die span sal saam hul bes doen teen Rivierkant.",
           "b": "Die span sal opgee en nie Saterdag speel nie.",
           "c": "Afrigter Mabaso sal vir elke speler nuwe skoene koop.",
           "d": "Jaco sal Saterdag vir Rivierkant gaan speel."
         },
         "hint": "Wat doen die spelers in die laaste paragraaf? Wat sê dit oor hoe hulle Saterdag sal speel?",
-        "why": "Al die spelers sit hul hande op die afrigter s'n: hulle staan saam. Daarom sal hulle waarskynlik saam hard probeer. Die teks sê niks van opgee of nuwe skoene nie."
+        "why": "Al die spelers sit hul hande op die afrigter s'n: hulle staan saam. Daarom sal hulle waarskynlik saam hul bes doen. Die teks sê niks van opgee of nuwe skoene nie."
       },
       "answer": "a",
       "passage": "t1-roman",
@@ -928,7 +928,7 @@
           "d": "Omdat Rivierkant verlede jaar al hul wedstryde verloor het"
         },
         "hint": "Jaco het pas gesê die span gaan pak kry. Wat wil die afrigter met sy antwoord bereik?",
-        "why": "Die afrigter antwoord op Jaco se moedeloosheid. Hy wil die span moed gee: Rivierkant het nog nooit teen hulle gespeel nie, so alles is moontlik."
+        "why": "Die afrigter antwoord op Jaco se moedeloosheid. Hy wil die span moed gee: Rivierkant het nog nooit teen hulle gespeel nie. Alles is dus moontlik."
       },
       "answer": "c",
       "passage": "t1-roman",
@@ -1588,7 +1588,7 @@
           "d": "Waar, is Thabo se tas"
         },
         "hint": "Kyk na die leesteken aan die einde van die vraag.",
-        "why": "'Waar is Thabo se tas?' is 'n vraag, so dit eindig met 'n vraagteken."
+        "why": "'Waar is Thabo se tas?' is 'n vraag. Daarom eindig dit met 'n vraagteken."
       },
       "answer": "a"
     },
@@ -2136,7 +2136,7 @@
           "d": "Honde het voedsel en water nodig."
         },
         "hint": "Watter sin probeer jou laat iets voel?",
-        "why": "Die woorde 'arme', 'eensame' en 'smeek' wil die leser jammer laat kry: dit is emotiewe taal."
+        "why": "Die woorde 'arme', 'eensame' en 'smeek' wil hê die leser moet die hondjies jammer kry: dit is emotiewe taal."
       },
       "answer": "a",
       "mixUps": {
@@ -2691,7 +2691,7 @@
           "d": "Om te wys dat die man se horlosie stukkend is"
         },
         "hint": "Vergelyk die man in die motor met die seun op die fiets. Wat wil die tekenaar hê die leser moet raaksien?",
-        "why": "Die motors staan stil, maar die seun ry vinnig verby. Die tekenaar wil laat dink: soms is 'n fiets in spitsuur vinniger as 'n motor."
+        "why": "Die motors staan stil, maar die seun ry vinnig verby. Die tekenaar wil die leser laat dink: soms is 'n fiets in spitsuur vinniger as 'n motor."
       },
       "answer": "a",
       "passage": "t2-spotprent",
@@ -3155,7 +3155,7 @@
           "d": "voet-pad"
         },
         "hint": "As twee klinkers bots en die woord moeilik leesbaar word, gebruik ons 'n koppelteken.",
-        "why": "Na-aap: die twee a's bots, so ons gebruik 'n koppelteken."
+        "why": "Na-aap: die twee a's bots. Daarom gebruik ons 'n koppelteken."
       },
       "answer": "a"
     },
@@ -3326,7 +3326,7 @@
       "objective": "AFRFAL-G7-T2-04-03",
       "format": "choose_one",
       "af": {
-        "prompt": "'Sy loop skool toe.' Watter sin is die verlede tyd?",
+        "prompt": "'Sy loop skool toe.' Watter sin is in die verlede tyd?",
         "options": {
           "a": "Sy het skool toe geloop.",
           "b": "Sy sal skool toe loop.",
@@ -3584,7 +3584,7 @@
           "d": "Die verteller is siek."
         },
         "hint": "Kan die luisteraars die verhoog sien?",
-        "why": "In 'n radiodrama kan die luisteraars niks sien nie: die klanke help hulle om te verbeel wat gebeur."
+        "why": "In 'n radiodrama kan die luisteraars niks sien nie: die klanke help hulle om hulle voor te stel wat gebeur."
       },
       "answer": "a",
       "mixUps": {
@@ -3682,7 +3682,7 @@
       "objective": "AFRFAL-G7-T3-02-01",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat wys die toneelaanwysing '(lag van verligting)' oor Ruan?",
+        "prompt": "Wat wys die toneelaanwysing '(lag van verligting)' oor Jamie?",
         "options": {
           "a": "Hy is kwaad vir Kaptein, want die kat het hom wakker gemaak.",
           "b": "Hy is nie meer bekommerd nie, want dit was net die kat.",
@@ -3690,7 +3690,7 @@
           "d": "Hy wil nou ook die ou boks met trofeë oopmaak."
         },
         "hint": "Wat beteken 'verligting'? Hoe voel 'n mens as iets waaroor jy bekommerd was, niks ernstigs is nie?",
-        "why": "Verligting is die goeie gevoel as 'n bekommernis verdwyn. Ruan lag, want die geluid was net Kaptein, die koshuiskat."
+        "why": "Verligting is die goeie gevoel as 'n bekommernis verdwyn. Jamie lag, want die geluid was net Kaptein, die koshuiskat."
       },
       "answer": "b",
       "passage": "t3-radio",
@@ -4107,7 +4107,7 @@
       "format": "choose_one",
       "passage": "t1-verhaal",
       "af": {
-        "prompt": "Hersiening: In 'Die fiets', watter soort karakter is Arjun aan die begin, volgens Themba?",
+        "prompt": "Hersiening: Watter soort karakter is Arjun volgens Themba aan die begin van 'Die fiets'?",
         "options": {
           "a": "'n dief",
           "b": "'n vriend",
@@ -4284,7 +4284,7 @@
       "format": "choose_one",
       "passage": "t3-infografika",
       "af": {
-        "prompt": "Volgens die infografika, waarheen gaan die meeste water in Suid-Afrika?",
+        "prompt": "Waarheen gaan die meeste water in Suid-Afrika volgens die infografika?",
         "options": {
           "a": "landbou",
           "b": "huise en stede",
@@ -4310,7 +4310,7 @@
           "d": "Water is gratis."
         },
         "hint": "Dit is 'n hutsmerk (hashtag) vir sosiale media.",
-        "why": "Dit beteken dat elke klein bietjie water belangrik is om te spaar."
+        "why": "Dit beteken dat dit belangrik is om elke klein bietjie water te spaar."
       },
       "answer": "a",
       "mixUps": {
@@ -4375,7 +4375,7 @@
       "objective": "AFRFAL-G7-T3-02-05",
       "format": "choose_one",
       "af": {
-        "prompt": "Volgens die kolomgrafiek, hoeveel liter uit elke 10 liter gaan meer na landbou as na fabrieke en myne?",
+        "prompt": "Kyk na die kolomgrafiek. Hoeveel liter meer uit elke 10 liter gaan na landbou as na fabrieke en myne?",
         "options": {
           "a": "5 liter",
           "b": "6 liter",
@@ -4507,7 +4507,7 @@
       "objective": "AFRFAL-G7-T3-04-01",
       "format": "match",
       "af": {
-        "prompt": "Skryf elke woord in die meervoud: pas elke woord by sy meervoudsvorm.",
+        "prompt": "Pas elke woord by sy meervoud.",
         "options": {
           "a": "seun",
           "b": "hand",
@@ -4780,7 +4780,7 @@
           "d": "Die skool het spesiale skêre vir linkshandige leerders."
         },
         "hint": "Vooroordeel is 'n mening oor mense voordat jy hulle ken.",
-        "why": "Sin a oordeel oor 'n hele groep sonder bewys: vooroordeel. Die ander sinne is feite."
+        "why": "Die sin wat sê linkshandige mense kan nie netjies skryf nie, oordeel oor 'n hele groep sonder bewys: vooroordeel. Die ander sinne is feite."
       },
       "answer": "a",
       "mixUps": {
@@ -5299,7 +5299,7 @@
           "d": "eers suid na die eetsaal, dan oos na die swembad"
         },
         "hint": "Waar is die meisies se slaapsale teenoor die eetsaal? En waar is die swembad teenoor die eetsaal?",
-        "why": "Die meisies se slaapsale is noord van die eetsaal, so Amahle loop suid na die eetsaal. Die swembad is oos van die eetsaal."
+        "why": "Die meisies se slaapsale is noord van die eetsaal. Dus loop Amahle suid na die eetsaal. Die swembad is oos van die eetsaal."
       },
       "answer": "d",
       "passage": "t4-kaart",
@@ -5710,7 +5710,7 @@
           "d": "die weer"
         },
         "hint": "Wat doen die span aan die einde saam?",
-        "why": "Die uittreksel gaan oor spangees en om in jouself te glo, al is die kanse teen jou."
+        "why": "Die uittreksel gaan oor spangees en om in jouself te glo, al lyk dit of jy gaan verloor."
       },
       "answer": "a",
       "mixUps": {
@@ -5725,7 +5725,7 @@
       "format": "choose_one",
       "passage": "t1-gedig",
       "af": {
-        "prompt": "Eksamenhersiening: In 'Ma se kombuis', wat beteken 'die winter teen die venster klop'?",
+        "prompt": "Eksamenhersiening: Wat beteken 'die winter teen die venster klop' in 'Ma se kombuis'?",
         "options": {
           "a": "Die koue wind en reën slaan teen die venster.",
           "b": "Iemand klop aan die venster.",
@@ -5750,7 +5750,7 @@
         "options": {
           "a": "Hulle het die reënboog gemis.",
           "b": "Sy was moeg.",
-          "c": "Sy wou ook 'n selfie saam met Nadia by die waterval hê.",
+          "c": "Sy wou ook 'n selfie saam met Emma by die waterval hê.",
           "d": "Die waterval was te koud."
         },
         "hint": "Kyk na prent 4.",
@@ -5806,12 +5806,12 @@
         "prompt": "Eksamenhersiening: Watter sin is die beste opsomming van 'Die fiets'?",
         "options": {
           "a": "Oom Piet gooi ou onderdele by sy werkswinkel weg.",
-          "b": "Themba dink eers Kevin het sy fiets gesteel, maar hulle word vriende en bou saam nog een.",
+          "b": "Themba dink eers Arjun het sy fiets gesteel, maar hulle word vriende en bou saam nog een.",
           "c": "Themba los sy fiets voor die winkel terwyl hy melk koop.",
-          "d": "Kevin kry vir sy verjaarsdag 'n nuwe fiets by sy ouers."
+          "d": "Arjun kry vir sy verjaarsdag 'n nuwe fiets by sy ouers."
         },
         "hint": "'n Goeie opsomming gee die begin, die probleem en die einde van die storie kort weer.",
-        "why": "Die storie gaan oor Themba se verlore fiets, die rusie met Kevin en hoe hulle vriende word. Die ander sinne is klein besonderhede."
+        "why": "Die storie gaan oor Themba se verlore fiets, die rusie met Arjun en hoe hulle vriende word. Die ander sinne is klein besonderhede."
       },
       "answer": "b",
       "passage": "t1-verhaal",

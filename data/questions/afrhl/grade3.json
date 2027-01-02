@@ -103,7 +103,7 @@
     },
     "vrugte": {
       "af": {
-        "title": "Ons klas se gunsteling vrugte",
+        "title": "Ons klas se gunstelingvrugte",
         "text": "Appels: ■■■■■■ (6)\nPiesangs: ■■■■■■■■■ (9)\nLemoene: ■■■■ (4)\nDruiwe: ■■■■■■■ (7)"
       }
     },
@@ -128,7 +128,7 @@
     "woordeboek-k": {
       "af": {
         "title": "Uit 'n woordeboek",
-        "text": "kraal: 'n Kampie waarin boere diere aanhou. Die koeie slaap in die kraal.\nkrap (1): 'n Seedier met tien pote en twee knypers.\nkrap (2): Om met jou naels oor iets te trek. Die hond krap sy oor.\nkrul: 'n Stukkie hare wat rond draai."
+        "text": "kraal: 'n Kampie waarin boere diere aanhou. Die koeie slaap in die kraal.\nkrap (1): 'n Seedier met tien pote en twee knypers.\nkrap (2): Om met jou naels oor iets te trek. Die hond krap sy oor.\nkrul: 'n Stukkie hare wat ronddraai."
       }
     },
     "toneel": {
@@ -828,7 +828,7 @@
           "b": "hont"
         },
         "hint": "Sê die meervoud: een hond, twee honde. Hoor jy 'n d?",
-        "why": "Een hond, twee honde. Ons hoor d in honde, so ons skryf hond met d."
+        "why": "Een hond, twee honde. Ons hoor d in honde, dus skryf ons hond met d."
       },
       "answer": "a"
     },
@@ -843,7 +843,7 @@
           "b": "hant"
         },
         "hint": "Sê die meervoud: twee hande.",
-        "why": "Twee hande: ons hoor d, so ons skryf hand."
+        "why": "Twee hande: ons hoor d, dus skryf ons hand."
       },
       "answer": "a"
     },
@@ -858,7 +858,7 @@
           "b": "voede"
         },
         "hint": "Sê dit hardop. Hoor jy t of d?",
-        "why": "Een voet, twee voete. Ons hoor t, so voet eindig met t."
+        "why": "Een voet, twee voete. Ons hoor t, dus eindig voet met t."
       },
       "answer": "a"
     },
@@ -873,7 +873,7 @@
           "b": "broot"
         },
         "hint": "Sê die meervoud: brode. Hoor jy t of d?",
-        "why": "Een brood, twee brode. Ons hoor d, so ons skryf brood."
+        "why": "Een brood, twee brode. Ons hoor d, dus skryf ons brood."
       },
       "answer": "a"
     },
@@ -924,7 +924,7 @@
       "af": {
         "prompt": "Ons skryf ruit met 'n t.",
         "hint": "Sê die meervoud: ruite.",
-        "why": "Een ruit, twee ruite. Ons hoor t, so ruit eindig met t."
+        "why": "Een ruit, twee ruite. Ons hoor t, dus eindig ruit met t."
       },
       "answer": "true"
     },
@@ -1410,7 +1410,7 @@
           "d": "t"
         },
         "hint": "Sê die prent se naam stadig. Soek elke klank.",
-        "why": "Eend: ee-n-d. Meer as een is eende, so ons skryf d."
+        "why": "Eend: ee-n-d. Meer as een is eende, dus skryf ons d."
       },
       "answer": "eend",
       "picture": "duck",
@@ -1487,7 +1487,7 @@
           "e": "o"
         },
         "hint": "Sê die prent se naam stadig. Soek elke klank.",
-        "why": "Brood: br-oo-d. Meer as een is brode, so ons skryf d."
+        "why": "Brood: br-oo-d. Meer as een is brode, dus skryf ons d."
       },
       "answer": "brood",
       "picture": "bread",
@@ -1505,7 +1505,7 @@
           "c": "vrient"
         },
         "hint": "Dink aan die meervoud: vriende.",
-        "why": "Vriend: v-r-ie-n-d. Meer as een is vriende, so ons skryf d."
+        "why": "Vriend: v-r-ie-n-d. Meer as een is vriende, dus skryf ons d."
       },
       "answer": "a"
     },
@@ -1537,7 +1537,7 @@
           "c": "taafel"
         },
         "hint": "Sê die woord stadig: ta-fel.",
-        "why": "Tafel: ta-fel. Die a staan aan die einde van ta-, so ons skryf net een a."
+        "why": "Tafel: ta-fel. Die a staan aan die einde van ta-, dus skryf ons net een a."
       },
       "answer": "a"
     },
@@ -1707,7 +1707,7 @@
           "c": "tas"
         },
         "hint": "Kyk na die eerste letter van elke woord.",
-        "why": "p kom voor r en t, so pen kom eerste."
+        "why": "p kom voor r en t, dus kom pen eerste."
       },
       "answer": "a"
     },
@@ -1723,7 +1723,7 @@
           "c": "nes"
         },
         "hint": "Watter eerste letter is die naaste aan z?",
-        "why": "w kom ná a en n, so wolk kom laaste."
+        "why": "w kom ná a en n, dus kom wolk laaste."
       },
       "answer": "a"
     },
@@ -1992,7 +1992,7 @@
           "d": "Naledi en Ouma stap verder."
         },
         "hint": "Wat gebeur eerste in die storie?",
-        "why": "Eers hoor Naledi die hondjie, dan bel Ouma, dan kom Daniël, en laaste stap hulle verder."
+        "why": "Eers hoor Naledi die hondjie, dan bel Ouma, dan kom Daniël, en laastens stap hulle verder."
       },
       "answer": ["a", "b", "c", "d"],
       "passage": "hondjie"
@@ -2117,7 +2117,7 @@
       "objective": "AFRHL-G3-T1-03-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat doen jy ná jy wegpak?",
+        "prompt": "Wat doen jy nadat jy weggepak het?",
         "options": {
           "a": "Was jou hande",
           "b": "Stap uit die klas",
@@ -2559,7 +2559,7 @@
           "c": "!"
         },
         "hint": "Is dit 'n vraag?",
-        "why": "Dit is 'n vraag, so dit eindig met 'n vraagteken."
+        "why": "Dit is 'n vraag, dus eindig dit met 'n vraagteken."
       },
       "answer": "a"
     },
@@ -2607,7 +2607,7 @@
           "c": "see"
         },
         "hint": "Watter een is die naam van 'n plek?",
-        "why": "Kaapstad is die naam van 'n plek, so dit kry 'n hoofletter."
+        "why": "Kaapstad is die naam van 'n plek, dus kry dit 'n hoofletter."
       },
       "answer": "a"
     },
@@ -2651,7 +2651,7 @@
           "c": "Ma vra: Waar is die tas?\""
         },
         "hint": "Ma vra iets. Kyk na die aanhalingstekens en die teken aan die einde.",
-        "why": "Ma vra 'n vraag, so daar is 'n vraagteken, en haar woorde staan tussen aanhalingstekens."
+        "why": "Ma vra 'n vraag, dus is daar 'n vraagteken, en haar woorde staan tussen aanhalingstekens."
       },
       "answer": "a"
     },
@@ -2750,7 +2750,7 @@
           "c": "taks"
         },
         "hint": "Die a in tak is kort. Wat gebeur met die k?",
-        "why": "Tak het 'n kort a, so die k word dubbel: takke."
+        "why": "Tak het 'n kort a, dus word die k dubbel: takke."
       },
       "answer": "a"
     },
@@ -2766,7 +2766,7 @@
           "c": "busses"
         },
         "hint": "Die u in bus is kort. Wat gebeur met die s?",
-        "why": "Bus het 'n kort u, so die s word dubbel: busse."
+        "why": "Bus het 'n kort u, dus word die s dubbel: busse."
       },
       "answer": "a"
     },
@@ -2823,7 +2823,7 @@
       "objective": "AFRHL-G3-T1-04-11",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter sin het reeds gebeur?",
+        "prompt": "Watter sin sê dat iets reeds gebeur het?",
         "options": {
           "a": "Ek het gesing.",
           "b": "Ek sing.",
@@ -2839,7 +2839,7 @@
       "objective": "AFRHL-G3-T1-04-11",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter sin gaan nog gebeur?",
+        "prompt": "Watter sin sê dat iets nog gaan gebeur?",
         "options": {
           "a": "Hy sal swem.",
           "b": "Hy swem.",
@@ -2855,7 +2855,7 @@
       "objective": "AFRHL-G3-T1-04-11",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter sin gebeur nou?",
+        "prompt": "Watter sin sê wat nou gebeur?",
         "options": {
           "a": "Sy lees 'n boek.",
           "b": "Sy het 'n boek gelees.",
@@ -2889,7 +2889,7 @@
       "af": {
         "prompt": "\"Ons het gespeel\" is verlede tyd.",
         "hint": "Soek het en ge-.",
-        "why": "Ons het gespeel: dit het reeds gebeur, so dit is verlede tyd."
+        "why": "Ons het gespeel: dit het reeds gebeur, dus is dit verlede tyd."
       },
       "answer": "true"
     },
@@ -3024,7 +3024,7 @@
       "af": {
         "prompt": "Seekoei hoort onder die letter k.",
         "hint": "Kyk na die eerste letter, nie na die einde nie.",
-        "why": "Seekoei begin met s, so dit hoort onder s."
+        "why": "Seekoei begin met s, dus hoort dit onder s."
       },
       "answer": "false"
     },
@@ -4292,7 +4292,7 @@
           "c": "Oupa het dit gebak"
         },
         "hint": "Wat het gebeur terwyl die koek in die oond was?",
-        "why": "Ma het lank gepraat, so die koek was te lank in die oond."
+        "why": "Ma het lank gepraat, dus was die koek te lank in die oond."
       },
       "answer": "a",
       "passage": "koek"
@@ -4308,7 +4308,7 @@
           "b": "Dit is pienk",
           "c": "Dit is nat"
         },
-        "hint": "Lees die sin ná Ma die koek uithaal.",
+        "hint": "Lees wat gebeur nadat Ma die koek uithaal.",
         "why": "Die bokant is swart omdat dit gebrand het."
       },
       "answer": "a",
@@ -4978,7 +4978,7 @@
           "c": "Die boom sou geval het"
         },
         "hint": "Kon Kameelperd self loskom?",
-        "why": "Hy kon nie self loskom nie, so hy sou vasgesit het."
+        "why": "Hy kon nie self loskom nie, dus sou hy vasgesit het."
       },
       "answer": "a",
       "passage": "kameelperd"
@@ -5005,7 +5005,7 @@
       "objective": "AFRHL-G3-T2-03-08",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoe weet ons Kameelperd het verander?",
+        "prompt": "Hoe weet ons dat Kameelperd verander het?",
         "options": {
           "a": "Hy sê dankie en dat hulle mekaar nodig het",
           "b": "Hy word korter",
@@ -5045,7 +5045,7 @@
           "c": "!"
         },
         "hint": "Is dit 'n vraag?",
-        "why": "Dit is 'n vraag, so dit eindig met 'n vraagteken."
+        "why": "Dit is 'n vraag, dus eindig dit met 'n vraagteken."
       },
       "answer": "a"
     },
@@ -5077,7 +5077,7 @@
           "c": "Lerato woon in pretoria."
         },
         "hint": "Name van mense en plekke kry hoofletters.",
-        "why": "Lerato en Pretoria is name, so albei kry 'n hoofletter."
+        "why": "Lerato en Pretoria is name, dus kry albei 'n hoofletter."
       },
       "answer": "a"
     },
@@ -5266,7 +5266,7 @@
           "c": "'n Selfstandige naamwoord"
         },
         "hint": "Hard sê hoe Mpho sing.",
-        "why": "Hard sê hoe Mpho sing, so dit is 'n bywoord."
+        "why": "Hard sê hoe Mpho sing, dus is dit 'n bywoord."
       },
       "answer": "a"
     },
@@ -5296,7 +5296,7 @@
           "b": "kate"
         },
         "hint": "Die a in kat is kort.",
-        "why": "Kat het 'n kort a, so die t word dubbel: katte."
+        "why": "Kat het 'n kort a, dus word die t dubbel: katte."
       },
       "answer": "a"
     },
@@ -5558,7 +5558,7 @@
           "c": "krap"
         },
         "hint": "Kyk na die eerste woord van die nuus.",
-        "why": "Gister is die eerste woord van die sin, so dit kry 'n hoofletter."
+        "why": "Gister is die eerste woord van die sin, dus kry dit 'n hoofletter."
       },
       "answer": "a",
       "passage": "tumi"
@@ -6004,7 +6004,7 @@
           "c": "Skape is diere"
         },
         "hint": "Klap die woord: ska-pe.",
-        "why": "Die lang a staan aan die einde van die lettergreep ska-, so een a is genoeg."
+        "why": "Die lang a staan aan die einde van die lettergreep ska-, dus is een a genoeg."
       },
       "answer": "a"
     },
@@ -6037,7 +6037,7 @@
           "c": "pottes"
         },
         "hint": "Die o in pot is kort.",
-        "why": "Pot het 'n kort o, so die t word dubbel: potte."
+        "why": "Pot het 'n kort o, dus word die t dubbel: potte."
       },
       "answer": "a"
     },
@@ -6053,7 +6053,7 @@
           "c": "koppes"
         },
         "hint": "Die o in kop is kort.",
-        "why": "Kop het 'n kort o, so die p word dubbel: koppe."
+        "why": "Kop het 'n kort o, dus word die p dubbel: koppe."
       },
       "answer": "a"
     },
@@ -6069,7 +6069,7 @@
           "c": "viss"
         },
         "hint": "Die i in vis is kort.",
-        "why": "Vis het 'n kort i, so die s word dubbel: visse."
+        "why": "Vis het 'n kort i, dus word die s dubbel: visse."
       },
       "answer": "a"
     },
@@ -6085,7 +6085,7 @@
           "c": "balles"
         },
         "hint": "Die a in bal is kort.",
-        "why": "Bal het 'n kort a, so die l word dubbel: balle."
+        "why": "Bal het 'n kort a, dus word die l dubbel: balle."
       },
       "answer": "a"
     },
@@ -6113,7 +6113,7 @@
       "af": {
         "prompt": "Die meervoud van hut is hutte.",
         "hint": "Die u in hut is kort.",
-        "why": "Hut het 'n kort u, so die t word dubbel: hutte."
+        "why": "Hut het 'n kort u, dus word die t dubbel: hutte."
       },
       "answer": "true"
     },
@@ -6392,7 +6392,7 @@
       "af": {
         "prompt": "Die verkleinwoord van ring is rinkie.",
         "hint": "Ring het net een lettergreep.",
-        "why": "Ring het een lettergreep, so dit kry -etjie: ringetjie. Net langer woorde kry -inkie."
+        "why": "Ring het een lettergreep, dus kry dit -etjie: ringetjie. Net langer woorde kry -inkie."
       },
       "answer": "false"
     },
@@ -6516,7 +6516,7 @@
           "d": "katjie"
         },
         "hint": "Twee is reg. Watter woorde eindig op m?",
-        "why": "Raam en duim eindig op m, so hulle kry -pie."
+        "why": "Raam en duim eindig op m, dus kry hulle -pie."
       },
       "answer": ["a", "b"]
     },
@@ -6532,7 +6532,7 @@
           "c": "bustjie"
         },
         "hint": "Die u in bus is kort.",
-        "why": "Bus het 'n kort u, so die s word dubbel: bussie."
+        "why": "Bus het 'n kort u, dus word die s dubbel: bussie."
       },
       "answer": "a"
     },
@@ -6548,7 +6548,7 @@
           "c": "kastjie"
         },
         "hint": "Die a in kas is kort.",
-        "why": "Kas het 'n kort a, so die s word dubbel: kassie."
+        "why": "Kas het 'n kort a, dus word die s dubbel: kassie."
       },
       "answer": "a"
     },
@@ -6564,7 +6564,7 @@
           "c": "taktjie"
         },
         "hint": "Die a in tak is kort.",
-        "why": "Tak het 'n kort a, so die k word dubbel: takkie."
+        "why": "Tak het 'n kort a, dus word die k dubbel: takkie."
       },
       "answer": "a"
     },
@@ -6580,7 +6580,7 @@
           "c": "roktjie"
         },
         "hint": "Rok + ie. Die o is kort.",
-        "why": "Rok het 'n kort o, so die k word dubbel: rokkie."
+        "why": "Rok het 'n kort o, dus word die k dubbel: rokkie."
       },
       "answer": "a"
     },
@@ -6596,7 +6596,7 @@
           "c": "poptjie"
         },
         "hint": "Pop + ie. Die o is kort.",
-        "why": "Pop het 'n kort o, so die p word dubbel: poppie."
+        "why": "Pop het 'n kort o, dus word die p dubbel: poppie."
       },
       "answer": "a"
     },
@@ -6614,7 +6614,7 @@
           "e": "e"
         },
         "hint": "Die i in vis is kort. Hoeveel s'e het jy nodig?",
-        "why": "Vis het 'n kort i, so die s word dubbel: vissie."
+        "why": "Vis het 'n kort i, dus word die s dubbel: vissie."
       },
       "answer": "vissie"
     },
@@ -6625,7 +6625,7 @@
       "af": {
         "prompt": "Die verkleinwoord van sak is sakie.",
         "hint": "Die a in sak is kort.",
-        "why": "Sak het 'n kort a, so die k word dubbel: sakkie."
+        "why": "Sak het 'n kort a, dus word die k dubbel: sakkie."
       },
       "answer": "false"
     },
@@ -7380,14 +7380,14 @@
       "objective": "AFRHL-G3-T3-03-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat wys die wind is ondeund?",
+        "prompt": "Watter woord wys dat die wind ondeund is?",
         "options": {
           "a": "stout",
           "b": "blare",
           "c": "grond"
         },
         "hint": "Watter woord beskryf die wind?",
-        "why": "Stout wys die wind is ondeund."
+        "why": "Stout wys dat die wind ondeund is."
       },
       "answer": "a",
       "passage": "wind"
@@ -7604,7 +7604,7 @@
           "d": "Die klas maak sop."
         },
         "hint": "Wat gebeur eerste in die tuin?",
-        "why": "Eers die klippe, dan plant hulle, dan kom die slakke, en laaste maak hulle sop."
+        "why": "Eers die klippe, dan plant hulle, dan kom die slakke, en laastens maak hulle sop."
       },
       "answer": ["a", "b", "c", "d"],
       "passage": "skooltuin"
@@ -7637,7 +7637,7 @@
           "b": "Sy vang die slakke",
           "c": "Sy pluk die spinasie"
         },
-        "hint": "Wat doen Elmarie ná sy 'n plan het?",
+        "hint": "Wat doen Elmarie nadat sy 'n plan kry?",
         "why": "Sy strooi fyn eierdoppe om die plante, en die slakke bly weg."
       },
       "answer": "a",
@@ -7895,7 +7895,7 @@
       "af": {
         "prompt": "Krul is 'n seedier.",
         "hint": "Lees die laaste reël.",
-        "why": "'n Krul is 'n stukkie hare wat rond draai."
+        "why": "'n Krul is 'n stukkie hare wat ronddraai."
       },
       "answer": "false",
       "passage": "woordeboek-k"
@@ -7946,7 +7946,7 @@
           "c": "Kyk na die prente"
         },
         "hint": "Hoe is die woorde in 'n woordeboek gerangskik?",
-        "why": "Woorde staan in alfabetiese volgorde, so jy begin by die eerste letter."
+        "why": "Woorde staan in alfabetiese volgorde, dus begin jy by die eerste letter."
       },
       "answer": "a"
     },
@@ -8224,7 +8224,7 @@
           "c": "Gaan huis toe, Sipho!"
         },
         "hint": "'n Vraagsin vra iets en eindig met 'n vraagteken.",
-        "why": "Waar woon Sipho? vra iets. Dit is 'n vraagsin."
+        "why": "'Waar woon Sipho?' vra iets. Dit is 'n vraagsin."
       },
       "answer": "a"
     },
@@ -8240,7 +8240,7 @@
           "c": "Is die deur toe?"
         },
         "hint": "'n Bevelsin sê vir iemand wat om te doen.",
-        "why": "Maak die deur toe. sê vir iemand wat om te doen."
+        "why": "'Maak die deur toe.' sê vir iemand wat om te doen."
       },
       "answer": "a"
     },
@@ -8256,7 +8256,7 @@
           "c": "Slaap die hond?"
         },
         "hint": "'n Stelsin vertel iets.",
-        "why": "Die hond slaap. vertel net iets. Dit is 'n stelsin."
+        "why": "'Die hond slaap.' vertel net iets. Dit is 'n stelsin."
       },
       "answer": "a"
     },
@@ -8272,7 +8272,7 @@
           "c": "Stelsin"
         },
         "hint": "Sê die sin vir iemand wat om te doen?",
-        "why": "Sit stil! is 'n bevel."
+        "why": "'Sit stil!' is 'n bevel."
       },
       "answer": "a"
     },
@@ -8288,7 +8288,7 @@
           "c": "Stelsin"
         },
         "hint": "Kyk na die teken aan die einde.",
-        "why": "Is jy klaar? vra iets. Dit is 'n vraagsin."
+        "why": "'Is jy klaar?' vra iets. Dit is 'n vraagsin."
       },
       "answer": "a"
     },
@@ -8304,7 +8304,7 @@
           "c": "Bevelsin"
         },
         "hint": "Vertel die sin net iets?",
-        "why": "Die son skyn. vertel iets. Dit is 'n stelsin."
+        "why": "'Die son skyn.' vertel iets. Dit is 'n stelsin."
       },
       "answer": "a"
     },
@@ -8395,7 +8395,7 @@
           "c": "winter"
         },
         "hint": "Dae van die week kry 'n hoofletter.",
-        "why": "Donderdag is 'n dag van die week, so dit kry 'n hoofletter."
+        "why": "Donderdag is 'n dag van die week, dus kry dit 'n hoofletter."
       },
       "answer": "a"
     },
@@ -8422,7 +8422,7 @@
           "c": ","
         },
         "hint": "Vra die kind iets?",
-        "why": "Dit is 'n vraag, so dit eindig met 'n vraagteken."
+        "why": "Dit is 'n vraag, dus eindig dit met 'n vraagteken."
       },
       "answer": "a"
     },
@@ -8455,7 +8455,7 @@
           "d": "Ek, eet brood."
         },
         "hint": "Twee is reg.",
-        "why": "Help my! en Hoe laat is dit? is reg geskryf."
+        "why": "'Help my!' en 'Hoe laat is dit?' is reg geskryf."
       },
       "answer": ["a", "b"]
     },
@@ -8851,7 +8851,7 @@
           "c": "boks"
         },
         "hint": "Die o in bok is kort.",
-        "why": "Bok het 'n kort o, so die k word dubbel: bokke."
+        "why": "Bok het 'n kort o, dus word die k dubbel: bokke."
       },
       "answer": "a"
     },
@@ -8942,7 +8942,7 @@
       "af": {
         "prompt": "Ons skryf hande met 'n d.",
         "hint": "Een hand, twee ...",
-        "why": "Hand eindig met d, so hande het ook d."
+        "why": "Hand eindig met d, dus het hande ook d."
       },
       "answer": "true"
     },
@@ -8958,7 +8958,7 @@
           "c": "Dit klink soos t"
         },
         "hint": "Sê die meervoud.",
-        "why": "In die meervoud honde hoor ons die d, so ons skryf hond met d."
+        "why": "In die meervoud honde hoor ons die d, dus skryf ons hond met d."
       },
       "answer": "a"
     },
@@ -9052,7 +9052,7 @@
           "c": "boom"
         },
         "hint": "Al drie begin met b. Kyk na die tweede letter.",
-        "why": "Ba- kom voor be- en bo-, so bal staan eerste."
+        "why": "Ba- kom voor be- en bo-, dus staan bal eerste."
       },
       "answer": "a"
     },
@@ -9198,7 +9198,7 @@
           "c": "Kyk na die trein!"
         },
         "hint": "'n Stelling vertel iets.",
-        "why": "Die trein is laat. vertel iets: dit is 'n stelling."
+        "why": "'Die trein is laat.' vertel iets: dit is 'n stelling."
       },
       "answer": "a"
     },
@@ -9380,7 +9380,7 @@
       "af": {
         "prompt": "In ta-fel is ta oop.",
         "hint": "Eindig ta met 'n vokaal?",
-        "why": "Ta eindig met die vokaal a, so dit is 'n oop lettergreep."
+        "why": "Ta eindig met die vokaal a, dus is dit 'n oop lettergreep."
       },
       "answer": "true"
     },
@@ -9439,7 +9439,7 @@
           "c": "Ons hoor 'n kort o"
         },
         "hint": "Verdeel die woord: bo-me.",
-        "why": "In 'n oop lettergreep is die vokaal lank, so een o is genoeg."
+        "why": "In 'n oop lettergreep is die vokaal lank, dus is een o genoeg."
       },
       "answer": "a"
     },
@@ -9531,7 +9531,7 @@
       "af": {
         "prompt": "Reën kry 'n deelteken.",
         "hint": "Sê die woord: re-ën.",
-        "why": "Reën: die ë begin 'n nuwe lettergreep, so dit kry 'n deelteken."
+        "why": "Reën: die ë begin 'n nuwe lettergreep, dus kry dit 'n deelteken."
       },
       "answer": "true"
     },
@@ -10017,7 +10017,7 @@
           "d": "Mevrou Dlamini is bly."
         },
         "hint": "Wat gebeur eerste?",
-        "why": "Eers kry hulle die beursie, dan wil Ricardo lekkers koop, dan stap hulle soontoe en laaste is Mevrou Dlamini bly."
+        "why": "Eers kry hulle die beursie, dan wil Ricardo lekkers koop, dan stap hulle soontoe en laastens is Mevrou Dlamini bly."
       },
       "answer": ["a", "b", "c", "d"],
       "passage": "beursie"
@@ -10170,14 +10170,14 @@
       "objective": "AFRHL-G3-T4-03-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat wys dit is vir grootmense?",
+        "prompt": "Wat wys dat dit vir grootmense is?",
         "options": {
           "a": "Kinders onder 12 nie toegelaat nie",
           "b": "'n Warm swembad",
           "c": "In die berge"
         },
         "hint": "Wie mag nie kom nie?",
-        "why": "Kinders onder 12 word nie toegelaat nie, so dit is vir grootmense."
+        "why": "Kinders onder 12 word nie toegelaat nie, dus is dit vir grootmense."
       },
       "answer": "a",
       "passage": "rusoord"
@@ -10296,7 +10296,7 @@
           "c": "Lui"
         },
         "hint": "Hy sien die kraal is leeg.",
-        "why": "Sy skape is weg, so hy is seker bekommerd."
+        "why": "Sy skape is weg, dus is hy seker bekommerd."
       },
       "answer": "a",
       "passage": "hek"
@@ -10342,7 +10342,7 @@
           "c": "Riviere is lekker"
         },
         "hint": "Wat het gebeur omdat Oom Karel nie die hek toegemaak het nie?",
-        "why": "Een klein vergeet het groot moeite gegee. Ons moet ons werk doen, al is ons moeg."
+        "why": "Een klein vergissing het baie moeite veroorsaak. Ons moet ons werk doen, al is ons moeg."
       },
       "answer": "a",
       "passage": "hek"
@@ -10489,7 +10489,7 @@
           "d": "Sny dit in twee."
         },
         "hint": "Hoe maak jy 'n toebroodjie?",
-        "why": "Eers botter, dan kaas, dan die ander sny, en laaste sny jy dit."
+        "why": "Eers botter, dan kaas, dan die ander sny, en laastens sny jy dit."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -10501,7 +10501,7 @@
         "prompt": "Watter opskrif pas die beste?",
         "options": {
           "a": "Hoe om 'n boom te plant",
-          "b": "Die gunsteling kos",
+          "b": "Die gunstelingkos",
           "c": "Die weer vandag"
         },
         "hint": "Waaroor gaan al die sinne?",
@@ -10657,7 +10657,7 @@
           "c": "?"
         },
         "hint": "Dit is 'n waarskuwing. Die volgende woord begin met 'n hoofletter.",
-        "why": "Pas op! is 'n waarskuwing, so ons gebruik 'n uitroepteken."
+        "why": "'Pas op!' is 'n waarskuwing, dus gebruik ons 'n uitroepteken."
       },
       "answer": "a"
     },
@@ -10733,7 +10733,7 @@
           "c": "!"
         },
         "hint": "Begin die sin met 'n vraagwoord?",
-        "why": "Wanneer vra iets, so die sin eindig met 'n vraagteken."
+        "why": "Wanneer vra iets, dus eindig die sin met 'n vraagteken."
       },
       "answer": "a"
     },
@@ -11177,7 +11177,7 @@
           "b": "muis"
         },
         "hint": "Kyk na die tweede letter: a en u.",
-        "why": "a kom voor u, so maan kom eerste."
+        "why": "a kom voor u, dus kom maan eerste."
       },
       "answer": "a"
     },
@@ -11192,7 +11192,7 @@
           "b": "brood"
         },
         "hint": "Kyk na die tweede letter: o en r.",
-        "why": "o kom voor r, so bord kom eerste."
+        "why": "o kom voor r, dus kom bord eerste."
       },
       "answer": "a"
     },

@@ -385,7 +385,7 @@
       "passage": "t2-roman",
       "af": {
         "prompt": "“Die wind het sy oë laat traan, het hy vir homself gesê.” Wat was die eintlike rede vir Sipho se trane?",
-        "model": "Hy het gehuil omdat hy bang en bekommerd was oor sy pa wie se boot laat was, maar hy wou dit nie erken nie.",
+        "model": "Hy het gehuil omdat hy bang en bekommerd was oor sy pa, wie se boot laat was, maar hy wou dit nie erken nie.",
         "points": ["Hy was bang / bekommerd oor sy pa", "Hy wou nie erken dat hy huil nie"]
       },
       "pointsEn": [
@@ -592,7 +592,7 @@
       "marks": 2,
       "passage": "t3-infografika",
       "af": {
-        "prompt": "Volgens die infografika, wie gebruik die meeste water in Suid-Afrika, en watter wenk word gegee?",
+        "prompt": "Wie gebruik volgens die infografika die meeste water in Suid-Afrika, en watter wenk word gegee?",
         "model": "Landbou gebruik die meeste (6 uit elke 10 liter). Wenk: draai die kraan toe as jy tande borsel.",
         "points": [
           "Landbou (6 uit 10 liter)",

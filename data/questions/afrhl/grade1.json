@@ -134,7 +134,7 @@
     "swem": {
       "af": {
         "title": "Nomsa gaan swem",
-        "text": "Nomsa gaan swem. Sy trek haar swembroek aan. Sy spring in die water. Na die swem eet sy 'n toebroodjie."
+        "text": "Nomsa gaan swem. Sy trek haar swembroek aan. Sy spring in die water. Ná die swem eet sy 'n toebroodjie."
       }
     },
     "kat-boom": {
@@ -246,7 +246,7 @@
           "b": "son",
           "c": "maan"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "sneeu + man = sneeuman."
       },
       "answer": "a",
@@ -351,7 +351,7 @@
           "b": "seekoei",
           "c": "seekat"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "see + kat = seekat."
       },
       "answer": "c",
@@ -372,7 +372,7 @@
       "format": "true_false",
       "af": {
         "prompt": "boek + rak = boektas",
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "boek + rak = boekrak. Boektas is boek + tas."
       },
       "answer": "false",
@@ -391,7 +391,7 @@
           "b": "skool",
           "c": "boektas"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "skool + tas = skooltas."
       },
       "answer": "a",
@@ -411,7 +411,7 @@
           "b": "boom",
           "c": "boot"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "reën + boog = reënboog."
       },
       "answer": "a",
@@ -525,7 +525,7 @@
           "b": "lemoen",
           "c": "waatlemoen"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "suur + lemoen = suurlemoen."
       },
       "answer": "a",
@@ -551,7 +551,7 @@
           "b": "handdoek",
           "c": "handskoene"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "hand + doek = handdoek."
       },
       "answer": "b",
@@ -1007,7 +1007,7 @@
           "c": "s"
         },
         "hint": "Watter een vertel vir ons iets?",
-        "why": "Die son skyn. is 'n sin. Son is 'n woord en s is 'n letter."
+        "why": "'Die son skyn.' is 'n sin. Son is 'n woord en s is 'n letter."
       },
       "answer": "a",
       "mixUps": {
@@ -1128,7 +1128,7 @@
           "z": "k"
         },
         "hint": "'n Sin het 'n paar woorde. 'n Woord het 'n paar letters.",
-        "why": "Die kat sit. is 'n sin, kat is 'n woord en k is 'n letter."
+        "why": "'Die kat sit.' is 'n sin, kat is 'n woord en k is 'n letter."
       },
       "answer": {
         "a": "x",
@@ -1169,7 +1169,7 @@
           "c": "hond"
         },
         "hint": "Dink aan wat op 'n flitskaart staan.",
-        "why": "Hond is 'n woord. H is 'n letter en Die hond blaf. is 'n sin."
+        "why": "Hond is 'n woord. H is 'n letter en 'Die hond blaf.' is 'n sin."
       },
       "answer": "c",
       "mixUps": {
@@ -1254,7 +1254,7 @@
           "c": "Almal klim vinnig in."
         },
         "hint": "Ons begin bo, links.",
-        "why": "Die bus is laat. is die eerste sin: dit staan bo en links."
+        "why": "'Die bus is laat.' is die eerste sin: dit staan bo en links."
       },
       "answer": "a",
       "mixUps": {
@@ -1401,7 +1401,7 @@
           "c": "Die maan skyn."
         },
         "hint": "Kyk na die einde van elke sin.",
-        "why": "Net Die maan skyn. eindig met 'n punt."
+        "why": "Net 'Die maan skyn.' eindig met 'n punt."
       },
       "answer": "c",
       "mixUps": {
@@ -1758,7 +1758,7 @@
           "b": "mos",
           "c": "sem"
         },
-        "hint": "Sê elke klank. Sê dit dan vinnig na mekaar.",
+        "hint": "Sê elke klank. Sê dit dan vinnig ná mekaar.",
         "why": "m-e-s maak mes."
       },
       "answer": "a",
@@ -1836,7 +1836,7 @@
           "b": "appel",
           "c": "leeu"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "o-li-fant is olifant."
       },
       "answer": "a",
@@ -1899,7 +1899,7 @@
           "b": "kameelperd",
           "c": "krokodil"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "kan-ga-roe is kangaroe."
       },
       "answer": "a",
@@ -1951,7 +1951,7 @@
           "b": "das",
           "c": "dam"
         },
-        "hint": "Sê elke klank. Sê dit dan vinnig na mekaar.",
+        "hint": "Sê elke klank. Sê dit dan vinnig ná mekaar.",
         "why": "d-a-m maak dam."
       },
       "answer": "c",
@@ -2024,7 +2024,7 @@
           "b": "kameelperd",
           "c": "olifant"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "kro-ko-dil is krokodil."
       },
       "answer": "a",
@@ -2116,7 +2116,7 @@
           "b": "spinnerak",
           "c": "sonneblom"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "spin-ne-kop is spinnekop."
       },
       "answer": "a",
@@ -2142,7 +2142,7 @@
           "b": "eekhoring",
           "c": "renoster"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "eek-ho-ring is eekhoring."
       },
       "answer": "b",
@@ -3256,7 +3256,7 @@
           "b": "rem",
           "c": "mar"
         },
-        "hint": "Sê elke klank. Sê dit dan vinnig na mekaar.",
+        "hint": "Sê elke klank. Sê dit dan vinnig ná mekaar.",
         "why": "r-a-m maak ram."
       },
       "answer": "a",
@@ -3607,7 +3607,7 @@
           "c": "Hulle wag."
         },
         "hint": "Lees die laaste sin.",
-        "why": "Laaste eet almal 'n stuk koek."
+        "why": "Op die ou end eet almal 'n stuk koek."
       },
       "answer": "b",
       "mixUps": {
@@ -3717,7 +3717,7 @@
           "b": "Lerato",
           "c": "lepel"
         },
-        "hint": "Wie kan 'n kind wees?",
+        "hint": "Watter woord kan 'n kind se naam wees?",
         "why": "Lerato is 'n naam. Name begin met 'n hoofletter."
       },
       "answer": "b",
@@ -4363,7 +4363,7 @@
       "objective": "AFRHL-G1-T2-04-24",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoe begin 'n sin?",
+        "prompt": "Waarmee begin 'n sin?",
         "options": {
           "a": "'n Hoofletter",
           "b": "'n Punt",
@@ -4379,7 +4379,7 @@
       "objective": "AFRHL-G1-T2-04-24",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter woord kom eerste?",
+        "prompt": "Waar staan die eerste woord?",
         "options": {
           "a": "Links",
           "b": "Regs",
@@ -4419,7 +4419,7 @@
           "c": "Sy slaap in sy bed."
         },
         "hint": "Ons lees van bo na onder. Waar eindig die storie?",
-        "why": "Gouelokkies hardloop weg. is die laaste sin."
+        "why": "'Gouelokkies hardloop weg.' is die laaste sin."
       },
       "answer": "b",
       "mixUps": {
@@ -4614,7 +4614,7 @@
           "c": "Die hond blaf."
         },
         "hint": "Lees elkeen hardop. Watter een klink reg?",
-        "why": "Die hond blaf. is in die regte volgorde."
+        "why": "'Die hond blaf.' is in die regte volgorde."
       },
       "answer": "c",
       "mixUps": {
@@ -4716,7 +4716,7 @@
           "c": "5"
         },
         "hint": "Tel die punte.",
-        "why": "Daar is vyf punte, so die storie het vyf sinne."
+        "why": "Daar is vyf punte, dus het die storie vyf sinne."
       },
       "answer": "c",
       "mixUps": {
@@ -4802,7 +4802,7 @@
           "c": "Links"
         },
         "hint": "Ons lees van bo na onder.",
-        "why": "Ons lees 'n bladsy van bo na onder, so ons eindig onder."
+        "why": "Ons lees 'n bladsy van bo na onder, dus eindig ons onder."
       },
       "answer": "a"
     },
@@ -4875,7 +4875,7 @@
           "c": "Ek kan lees."
         },
         "hint": "Kyk na die eerste letter en die punt.",
-        "why": "Ek kan lees. en Sy kan skryf. begin met 'n hoofletter en eindig met 'n punt."
+        "why": "'Ek kan lees.' en 'Sy kan skryf.' begin met 'n hoofletter en eindig met 'n punt."
       },
       "answer": ["a", "c"]
     },
@@ -5098,7 +5098,7 @@
           "c": "Die kat slaap."
         },
         "hint": "Soek die vraagteken.",
-        "why": "Waar is die kat? is 'n vraag. Dit eindig met 'n vraagteken."
+        "why": "'Waar is die kat?' is 'n vraag. Dit eindig met 'n vraagteken."
       },
       "answer": "a"
     },
@@ -5131,7 +5131,7 @@
           "c": "?"
         },
         "hint": "Vra die sin iets, of vertel dit iets?",
-        "why": "Wie is dit? is 'n vraag, so dit eindig met 'n vraagteken."
+        "why": "'Wie is dit?' is 'n vraag, dus eindig dit met 'n vraagteken."
       },
       "answer": "c",
       "mixUps": {
@@ -5151,7 +5151,7 @@
           "c": "Max slaap."
         },
         "hint": "Kyk na die teken aan die einde.",
-        "why": "Wie is jy? en Waar is Max? eindig met 'n vraagteken."
+        "why": "'Wie is jy?' en 'Waar is Max?' eindig met 'n vraagteken."
       },
       "answer": ["a", "b"]
     },
@@ -5179,7 +5179,7 @@
       "af": {
         "prompt": "Dit is 'n vraag: Wie lag?",
         "hint": "Kyk na die teken aan die einde.",
-        "why": "Wie lag? eindig met 'n vraagteken: dit is 'n vraag."
+        "why": "'Wie lag?' eindig met 'n vraagteken: dit is 'n vraag."
       },
       "answer": "true",
       "mixUps": {
@@ -5218,7 +5218,7 @@
           "c": "hoe oud is jy?"
         },
         "hint": "Kyk na die eerste letter en die laaste teken.",
-        "why": "Hoe oud is jy? Dit is 'n vraag, so dit eindig met 'n vraagteken."
+        "why": "Hoe oud is jy? Dit is 'n vraag, dus eindig dit met 'n vraagteken."
       },
       "answer": "a"
     },
@@ -5287,7 +5287,7 @@
           "c": ","
         },
         "hint": "Vra die sin iets, of vertel dit iets?",
-        "why": "Sipho is ses. vertel iets, so dit eindig met 'n punt."
+        "why": "'Sipho is ses.' vertel iets, dus eindig dit met 'n punt."
       },
       "answer": "b",
       "mixUps": {
@@ -5325,7 +5325,7 @@
           "c": "Die kat is honger"
         },
         "hint": "Lees die tweede sin.",
-        "why": "Die kat kan nie afkom nie, so Pa bring 'n leer."
+        "why": "Die kat kan nie afkom nie, dus bring Pa 'n leer."
       },
       "answer": "a",
       "mixUps": {
@@ -5409,7 +5409,7 @@
           "c": "Waar slaap die kat?"
         },
         "hint": "Kyk na die teken aan die einde.",
-        "why": "Waar slaap die kat? eindig met 'n vraagteken."
+        "why": "'Waar slaap die kat?' eindig met 'n vraagteken."
       },
       "answer": "c",
       "mixUps": {
@@ -5485,7 +5485,7 @@
           "c": "Ons speel."
         },
         "hint": "Kyk na die teken aan die einde.",
-        "why": "Die son skyn. en Ons speel. eindig met 'n punt. Kom jy? is 'n vraag."
+        "why": "'Die son skyn.' en 'Ons speel.' eindig met 'n punt. 'Kom jy?' is 'n vraag."
       },
       "answer": ["b", "c"]
     },
@@ -5501,7 +5501,7 @@
           "c": "Swem is lekker."
         },
         "hint": "Soek die vraagteken.",
-        "why": "Kan jy swem? is 'n vraag."
+        "why": "'Kan jy swem?' is 'n vraag."
       },
       "answer": "a"
     },
@@ -5550,7 +5550,7 @@
           "c": "Kom saam, Lien."
         },
         "hint": "'n Vraagteken lyk so: ?",
-        "why": "Kom jy saam? het 'n vraagteken."
+        "why": "'Kom jy saam?' het 'n vraagteken."
       },
       "answer": "a",
       "mixUps": {
@@ -5671,7 +5671,7 @@
           "c": "Die kinders wag."
         },
         "hint": "Lees die laaste sin.",
-        "why": "Laaste klim almal vinnig in die bus."
+        "why": "Op die ou end klim almal vinnig in die bus."
       },
       "answer": "a",
       "passage": "bus"
@@ -5682,14 +5682,14 @@
       "format": "choose_one",
       "passage": "swem",
       "af": {
-        "prompt": "Wat eet Nomsa na die swem?",
+        "prompt": "Wat eet Nomsa ná die swem?",
         "options": {
           "a": "roomys",
           "b": "toebroodjie",
           "c": "waatlemoen"
         },
         "hint": "Lees die laaste sin.",
-        "why": "Na die swem eet Nomsa 'n toebroodjie."
+        "why": "Ná die swem eet Nomsa 'n toebroodjie."
       },
       "answer": "b",
       "pictures": {
@@ -5714,7 +5714,7 @@
           "c": "Kan ek speel?"
         },
         "hint": "Kyk na die begin en die einde.",
-        "why": "Kan ek speel? is 'n vraag."
+        "why": "'Kan ek speel?' is 'n vraag."
       },
       "answer": "c",
       "mixUps": {
@@ -5734,7 +5734,7 @@
           "c": "Ek kom nou."
         },
         "hint": "'n Komma lyk so: ,",
-        "why": "Ja, ek kom. en Nee, dankie. het 'n komma."
+        "why": "'Ja, ek kom.' en 'Nee, dankie.' het 'n komma."
       },
       "answer": ["a", "b"]
     },
@@ -5904,7 +5904,7 @@
       "objective": "AFRHL-G1-T2-05-07",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter een wys ons gee om?",
+        "prompt": "Watter een wys dat ons omgee?",
         "options": {
           "a": "Kyk net hoe Ouma die sak dra",
           "b": "Help Ouma met die sak",
@@ -6572,7 +6572,7 @@
           "c": "Dit"
         },
         "hint": "Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding?",
-        "why": "Ouma is 'n vrou, so ons sê sy."
+        "why": "Ouma is 'n vrou, dus sê ons sy."
       },
       "answer": "b",
       "mixUps": {
@@ -8468,7 +8468,7 @@
           "c": "Banger"
         },
         "hint": "Wat doen Klasie aan die einde?",
-        "why": "Klasie sê jammer en gee die kryt terug, so Lien voel beter."
+        "why": "Klasie sê jammer en gee die kryt terug, dus voel Lien beter."
       },
       "answer": "a",
       "passage": "klasie"
@@ -8549,7 +8549,7 @@
       "af": {
         "prompt": "Riyaad wag lank vir die trein.",
         "hint": "Is die trein betyds of laat?",
-        "why": "Die trein is laat, so Riyaad wag lank."
+        "why": "Die trein is laat, dus wag Riyaad lank."
       },
       "answer": "true",
       "mixUps": {
@@ -8562,7 +8562,7 @@
       "format": "choose_all",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Wat wys Riyaad wag lank?",
+        "prompt": "Wat wys dat Riyaad lank wag?",
         "options": {
           "a": "Riyaad kyk op sy horlosie.",
           "b": "Riyaad glimlag.",
@@ -8728,7 +8728,7 @@
       "objective": "AFRHL-G1-T3-04-05",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoe voel die hond eerste?",
+        "prompt": "Hoe voel die hond aan die begin?",
         "options": {
           "a": "Honger en dors",
           "b": "Vol en bly",
@@ -8745,7 +8745,7 @@
       "objective": "AFRHL-G1-T3-04-05",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat wys die hond is bly?",
+        "prompt": "Wat wys dat die hond bly is?",
         "options": {
           "a": "Hy kwispel",
           "b": "Hy huil",
@@ -9145,7 +9145,7 @@
           "c": "Mag ek verby, asseblief?"
         },
         "hint": "Watter een is vriendelik?",
-        "why": "Mag ek verby, asseblief? is beleefd."
+        "why": "'Mag ek verby, asseblief?' is beleefd."
       },
       "answer": "c",
       "mixUps": {
@@ -9647,7 +9647,7 @@
           "c": "Die kat kyk"
         },
         "hint": "Wat doen Ben elke oggend?",
-        "why": "Ben gee elke oggend vir die vis voedsel, so die vis is gesond."
+        "why": "Ben gee elke oggend vir die vis voedsel, dus is die vis gesond."
       },
       "answer": "a",
       "passage": "vis"
@@ -9830,7 +9830,7 @@
           "c": "?"
         },
         "hint": "Vra die sin iets, of vertel dit iets?",
-        "why": "Waar is Zoë? is 'n vraag, so dit eindig met 'n vraagteken."
+        "why": "'Waar is Zoë?' is 'n vraag, dus eindig dit met 'n vraagteken."
       },
       "answer": "c",
       "mixUps": {
@@ -9870,7 +9870,7 @@
           "c": "Waar is Zoë?"
         },
         "hint": "Kyk na die hoofletters en die teken aan die einde.",
-        "why": "Waar is Zoë? en Zoë is buite. is reg geskryf."
+        "why": "'Waar is Zoë?' en 'Zoë is buite.' is reg geskryf."
       },
       "answer": ["a", "c"]
     },
@@ -9977,7 +9977,7 @@
           "c": "Ons speel."
         },
         "hint": "'n Komma lyk so: ,",
-        "why": "Kom, ons speel. en Mama, kyk hier! het 'n komma."
+        "why": "'Kom, ons speel.' en 'Mama, kyk hier!' het 'n komma."
       },
       "answer": ["a", "b"]
     },
@@ -10044,7 +10044,7 @@
           "c": "Hy was"
         },
         "hint": "Lees die eerste sin.",
-        "why": "Dit reën, so sy voete word nat."
+        "why": "Dit reën, dus word sy voete nat."
       },
       "answer": "a",
       "passage": "reen"
@@ -10056,7 +10056,7 @@
       "af": {
         "prompt": "'Ek is moeg.' is 'n vraag.",
         "hint": "Kyk na die laaste teken.",
-        "why": "Ek is moeg. eindig met 'n punt: dit is nie 'n vraag nie."
+        "why": "'Ek is moeg.' eindig met 'n punt: dit is nie 'n vraag nie."
       },
       "answer": "false"
     },
@@ -10166,7 +10166,7 @@
           "c": "'n Vraagteken"
         },
         "hint": "Vertel die sin iets, of vra dit iets?",
-        "why": "Die sin vertel iets, so dit eindig met 'n punt."
+        "why": "Die sin vertel iets, dus eindig dit met 'n punt."
       },
       "answer": "a",
       "mixUps": {
@@ -10201,7 +10201,7 @@
           "b": "boom",
           "c": "boot"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "palm + boom = palmboom."
       },
       "answer": "a",
@@ -10259,7 +10259,7 @@
           "b": "kaap",
           "c": "skaap"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "sk + aap = skaap."
       },
       "answer": "c",
@@ -10351,7 +10351,7 @@
           "b": "vuur",
           "c": "vliegtuig"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "vuur + pyl = vuurpyl."
       },
       "answer": "a",
@@ -10429,7 +10429,7 @@
           "b": "sak",
           "c": "sakdoek"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "sak + doek = sakdoek."
       },
       "answer": "c",
@@ -10499,7 +10499,7 @@
           "b": "koek",
           "c": "melk"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "room + ys = roomys."
       },
       "answer": "a",
@@ -10582,7 +10582,7 @@
           "y": "weer",
           "z": "arts"
         },
-        "hint": "Sê die twee dele vinnig na mekaar.",
+        "hint": "Sê die twee dele vinnig ná mekaar.",
         "why": "Skoolhek, brandweer en tandarts."
       },
       "answer": {
@@ -10596,7 +10596,7 @@
       "objective": "AFRHL-G1-T3-04-17",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter twee het die woordjie son?",
+        "prompt": "Watter twee het die woordjie son in?",
         "options": {
           "a": "sonneblom",
           "b": "seun",
@@ -10648,7 +10648,7 @@
           "b": "rok",
           "c": "hemp"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "kort + broek = kortbroek."
       },
       "answer": "a",
@@ -10726,7 +10726,7 @@
           "b": "melktert",
           "c": "tert"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "melk + tert = melktert."
       },
       "answer": "b",
@@ -10798,7 +10798,7 @@
           "b": "hand",
           "c": "sokkies"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "hand + skoene = handskoene."
       },
       "answer": "a",
@@ -10876,7 +10876,7 @@
           "b": "bom",
           "c": "blok"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "bl + om = blom."
       },
       "answer": "a",
@@ -10946,7 +10946,7 @@
           "b": "blikkie",
           "c": "bal"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "as + blik = asblik."
       },
       "answer": "a",
@@ -11090,7 +11090,7 @@
           "b": "helikopter",
           "c": "trein"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "vlieg + tuig = vliegtuig."
       },
       "answer": "a",
@@ -11168,7 +11168,7 @@
           "b": "dop",
           "c": "eierdop"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "eier + dop = eierdop."
       },
       "answer": "c",
@@ -11240,7 +11240,7 @@
           "b": "perd",
           "c": "olifant"
         },
-        "hint": "Sê die twee woorddele vinnig na mekaar.",
+        "hint": "Sê die twee woorddele vinnig ná mekaar.",
         "why": "kameel + perd = kameelperd."
       },
       "answer": "a",
@@ -11352,7 +11352,7 @@
           "b": "tent",
           "c": "trein"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "tr + ein = trein."
       },
       "answer": "c",
@@ -11489,7 +11489,7 @@
           "c": "Hulle"
         },
         "hint": "Oor hoeveel mense gaan die sin?",
-        "why": "Pa en Ma is twee mense, so ons sê hulle."
+        "why": "Pa en Ma is twee mense, dus sê ons hulle."
       },
       "answer": "c",
       "mixUps": {
@@ -11719,7 +11719,7 @@
           "b": "kwaad",
           "c": "bang"
         },
-        "hint": "Hoe voel 'n kind na 'n drukkie?",
+        "hint": "Hoe voel 'n kind ná 'n drukkie?",
         "why": "'n Drukkie maak ons bly."
       },
       "answer": "a",
@@ -11781,7 +11781,7 @@
           "c": "bang"
         },
         "hint": "Hoe voel ons as ons wen?",
-        "why": "Sipho wen, so hy is bly."
+        "why": "Sipho wen, dus is hy bly."
       },
       "answer": "b",
       "pictures": {
@@ -11884,7 +11884,7 @@
       "objective": "AFRHL-G1-T3-05-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter woord is 'n dorp?",
+        "prompt": "Watter woord is 'n dorp se naam?",
         "options": {
           "a": "pannekoek",
           "b": "Paarl",
@@ -11956,7 +11956,7 @@
           "c": "'n Komma"
         },
         "hint": "Is Durban 'n plek se naam?",
-        "why": "Durban is 'n plek se naam, so dit kry 'n hoofletter."
+        "why": "Durban is 'n plek se naam, dus kry dit 'n hoofletter."
       },
       "answer": "b",
       "mixUps": {
@@ -12009,7 +12009,7 @@
           "b": "'n Kat",
           "c": "'n Boek"
         },
-        "hint": "Wie kom met 'n blou motor?",
+        "hint": "Wie ry met 'n blou lig op die motor?",
         "why": "Die polisie help ons as ons in gevaar is."
       },
       "answer": "a"
@@ -12026,7 +12026,7 @@
           "c": "Gee dit!"
         },
         "hint": "Watter een is vriendelik?",
-        "why": "Dankie vir jou hulp! is 'n dankie-boodskap."
+        "why": "'Dankie vir jou hulp!' is 'n dankie-boodskap."
       },
       "answer": "a"
     },
@@ -12109,7 +12109,7 @@
       "af": {
         "prompt": "Kaapstad begin met 'n hoofletter.",
         "hint": "Is Kaapstad 'n plek se naam?",
-        "why": "Kaapstad is 'n plek se naam, so dit kry 'n hoofletter."
+        "why": "Kaapstad is 'n plek se naam, dus kry dit 'n hoofletter."
       },
       "answer": "true",
       "mixUps": {
@@ -12160,7 +12160,7 @@
           "c": "Dit"
         },
         "hint": "Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding?",
-        "why": "Lerato is 'n meisie, so ons sê sy."
+        "why": "Lerato is 'n meisie, dus sê ons sy."
       },
       "answer": "a"
     },
@@ -12176,7 +12176,7 @@
           "c": "Dit"
         },
         "hint": "Oor hoeveel mense gaan die sin?",
-        "why": "Die kinders is baie mense, so ons sê hulle."
+        "why": "Die kinders is baie mense, dus sê ons hulle."
       },
       "answer": "b",
       "mixUps": {
@@ -12295,7 +12295,7 @@
           "c": "Dit"
         },
         "hint": "Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding?",
-        "why": "'n Suster is 'n meisie, so ons sê sy."
+        "why": "'n Suster is 'n meisie, dus sê ons sy."
       },
       "answer": "a"
     },
@@ -12351,7 +12351,7 @@
           "c": "Hulle"
         },
         "hint": "Is daar een by of meer as een?",
-        "why": "Daar is twee bye, so ons sê hulle."
+        "why": "Daar is twee bye, dus sê ons hulle."
       },
       "answer": "c",
       "mixUps": {
@@ -12572,7 +12572,7 @@
           "c": "is"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Gister het ek 'n saadjie geplant. Gister is verby, so ons gebruik het."
+        "why": "Gister het ek 'n saadjie geplant. Gister is verby, dus gebruik ons het."
       },
       "answer": "a"
     },
@@ -12640,7 +12640,7 @@
           "c": "Mia sal môre die saadjie plant."
         },
         "hint": "Watter sin vertel van iets wat verby is?",
-        "why": "Mia het die saadjie geplant. vertel van iets wat al gebeur het."
+        "why": "'Mia het die saadjie geplant.' vertel van iets wat al gebeur het."
       },
       "answer": "b",
       "mixUps": {
@@ -12844,7 +12844,7 @@
           "c": "Hy"
         },
         "hint": "Oor wie gaan die sin? 'n Man of 'n vrou?",
-        "why": "Oupa is 'n man, so ons sê hy."
+        "why": "Oupa is 'n man, dus sê ons hy."
       },
       "answer": "c",
       "mixUps": {
@@ -12972,7 +12972,7 @@
           "c": "Sy"
         },
         "hint": "Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding?",
-        "why": "Ayesha is 'n meisie, so ons sê sy."
+        "why": "Ayesha is 'n meisie, dus sê ons sy."
       },
       "answer": "c",
       "mixUps": {
@@ -14424,7 +14424,7 @@
           "c": "plaashuis"
         },
         "targets": {
-          "x": "Baie huise in een gebou",
+          "x": "'n Huis in 'n groot gebou",
           "y": "Op 'n plaas",
           "z": "Rond, met 'n grasdak"
         },
@@ -14814,7 +14814,7 @@
           "c": "Hy sien die kat."
         },
         "hint": "Lees die eerste sin.",
-        "why": "Eerste sien die muis die kaas."
+        "why": "Eers sien die muis die kaas."
       },
       "answer": "a",
       "passage": "muis"
@@ -14831,7 +14831,7 @@
           "c": "Om weg te kruip"
         },
         "hint": "Waar is die kaas?",
-        "why": "Die kaas is op die tafel, so die muis klim op die stoel."
+        "why": "Die kaas is op die tafel, dus klim die muis op die stoel."
       },
       "answer": "a",
       "passage": "muis"
@@ -14866,7 +14866,7 @@
           "c": "Die pan is te warm"
         },
         "hint": "Lees die tweede sin.",
-        "why": "Die pan word te warm, so die pannekoek brand."
+        "why": "Die pan word te warm, dus brand die pannekoek."
       },
       "answer": "c",
       "mixUps": {
@@ -14994,7 +14994,7 @@
           "c": "Hulle is bang"
         },
         "hint": "Hoe lank het hulle gewag?",
-        "why": "Die bus was laat, so almal klim vinnig in."
+        "why": "Die bus was laat, dus klim almal vinnig in."
       },
       "answer": "a",
       "passage": "bus"
@@ -15111,7 +15111,7 @@
           "c": "Die huis is klaar"
         },
         "hint": "Lees die eerste sin.",
-        "why": "Eerste bou Pa en Ma die huis."
+        "why": "Eers bou Pa en Ma die huis."
       },
       "answer": "a",
       "passage": "huis"
@@ -15158,7 +15158,7 @@
           "c": "'n Boom"
         },
         "hint": "Lees die tweede sin.",
-        "why": "Eerste sien hulle spore in die modder."
+        "why": "Eers sien hulle spore in die modder."
       },
       "answer": "b",
       "mixUps": {
@@ -15374,7 +15374,7 @@
           "c": "Leo die leeu"
         },
         "hint": "Kyk na die prent op die voorblad.",
-        "why": "Die voorblad wys 'n leeu, so Leo die leeu pas."
+        "why": "Die voorblad wys 'n leeu, dus pas Leo die leeu."
       },
       "answer": "c",
       "picture": "lion",
@@ -15645,7 +15645,7 @@
           "c": "Die huis verf"
         },
         "hint": "Waar is haar ballon nou?",
-        "why": "Die ballon het weggevlieg, so Zoë sal dalk 'n nuwe een vra."
+        "why": "Die ballon het weggevlieg, dus sal Zoë dalk 'n nuwe een vra."
       },
       "answer": "a",
       "mixUps": {
@@ -15697,7 +15697,7 @@
           "b": "papegaai",
           "c": "uil"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "pik-ke-wyn is pikkewyn."
       },
       "answer": "a",
@@ -15755,7 +15755,7 @@
           "b": "baar",
           "c": "laar"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "bl + aar = blaar."
       },
       "answer": "a",
@@ -15841,7 +15841,7 @@
           "b": "pikkewyn",
           "c": "eend"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "pa-pe-gaai is papegaai."
       },
       "answer": "a",
@@ -15939,7 +15939,7 @@
           "b": "tap",
           "c": "rap"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "tr + ap = trap."
       },
       "answer": "a",
@@ -15953,7 +15953,7 @@
       "objective": "AFRHL-G1-T4-04-11",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter twee het die woordjie boom?",
+        "prompt": "Watter twee het die woordjie boom in?",
         "options": {
           "a": "palmboom",
           "b": "boot",
@@ -15991,7 +15991,7 @@
           "b": "perd",
           "c": "sebra"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "ka-meel-perd is kameelperd."
       },
       "answer": "a",
@@ -16104,7 +16104,7 @@
       "format": "true_false",
       "af": {
         "prompt": "Kl en ip maak klip.",
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "kl + ip = klip."
       },
       "answer": "true",
@@ -16139,7 +16139,7 @@
           "b": "seekoei",
           "c": "olifant"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "re-nos-ter is renoster."
       },
       "answer": "a",
@@ -16283,7 +16283,7 @@
           "b": "lekkers",
           "c": "koek"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "sjo-ko-la-de is sjokolade."
       },
       "answer": "a",
@@ -16361,7 +16361,7 @@
           "b": "peel",
           "c": "spel"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "sp + eel = speel."
       },
       "answer": "a",
@@ -16433,7 +16433,7 @@
           "b": "appel",
           "c": "peer"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "pie-sang is piesang."
       },
       "answer": "a",
@@ -16546,7 +16546,7 @@
           "b": "gas",
           "c": "ras"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "gr + as = gras."
       },
       "answer": "a",
@@ -16582,7 +16582,7 @@
           "b": "by",
           "c": "mier"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "lie-we-heers-be-sie is lieweheersbesie."
       },
       "answer": "a",
@@ -16727,7 +16727,7 @@
           "b": "sneeu",
           "c": "maan"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "sneeu-man is sneeuman."
       },
       "answer": "a",
@@ -16806,7 +16806,7 @@
           "b": "snoek",
           "c": "noek"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "sn + oek = snoek."
       },
       "answer": "b",
@@ -16876,7 +16876,7 @@
           "b": "hoed",
           "c": "reën"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "sam-breel is sambreel."
       },
       "answer": "a",
@@ -16991,7 +16991,7 @@
           "b": "skool",
           "c": "sool"
         },
-        "hint": "Sê die stukkies vinnig na mekaar.",
+        "hint": "Sê die stukkies vinnig ná mekaar.",
         "why": "sk + ool = skool."
       },
       "answer": "b",
@@ -17360,7 +17360,7 @@
           "c": "Ons sal môre speel."
         },
         "hint": "Watter sin vertel van iets wat al verby is?",
-        "why": "Ons het gespeel. vertel van iets wat al gebeur het."
+        "why": "'Ons het gespeel.' vertel van iets wat al gebeur het."
       },
       "answer": "a",
       "mixUps": {
@@ -17841,11 +17841,11 @@
         "prompt": "Wanneer gee ons die tuin water?",
         "options": {
           "a": "Saans as dit koel is",
-          "b": "Middag in die son",
+          "b": "Smiddags in die son",
           "c": "Elke uur"
         },
         "hint": "Wanneer droog die water nie gou op nie?",
-        "why": "Saans is dit koel, so die water droog nie gou op nie."
+        "why": "Saans is dit koel, dus droog die water nie gou op nie."
       },
       "answer": "a",
       "mixUps": {
@@ -18243,7 +18243,7 @@
           "c": "juffrouw"
         },
         "hint": "Kyk na die middel en die einde van die woord.",
-        "why": "Ons skryf juffrou met twee f-e."
+        "why": "Ons skryf juffrou met twee f'e."
       },
       "answer": "b",
       "mixUps": {
@@ -19286,7 +19286,7 @@
       "af": "Is nog nie seker hoe ons vir 'n troeteldier sorg nie."
     },
     "TYD_VERWAR": {
-      "af": "Het die verlede tyd, die hede en die toekoms verwar (het, is, sal)."
+      "af": "Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal)."
     },
     "VALS_RYM": {
       "af": "Dink twee woorde rym omdat hulle met dieselfde letter eindig, maar die klank voor dit verskil."

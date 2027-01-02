@@ -313,7 +313,7 @@
     "t2-handewas": {
       "af": {
         "title": "Hoe om jou hande goed te was",
-        "text": "Jy het nodig: skoon water, seep en 'n skoon handdoek.\n\n1. Maak jou hande nat onder skoon, lopende water.\n2. Smeer seep aan jou hande.\n3. Vryf jou handpalms teen mekaar.\n4. Skrop die rugkant van jou hande, tussen jou vingers en onder jou naels.\n5. Hou aan vryf vir ten minste 20 sekondes. Sing twee keer 'Veels geluk' in jou kop!\n6. Spoel die seep goed af.\n7. Droog jou hande met 'n skoon handdoek af.\n\nOnthou: Was jou hande voor jy eet en nadat jy die toilet gebruik het."
+        "text": "Jy het nodig: skoon water, seep en 'n skoon handdoek.\n\n1. Maak jou hande nat onder skoon, lopende water.\n2. Smeer seep aan jou hande.\n3. Vryf jou handpalms teen mekaar.\n4. Skrop die rugkant van jou hande, tussen jou vingers en onder jou naels.\n5. Hou ten minste 20 sekondes lank aan met vryf. Sing twee keer 'Veels geluk' in jou kop!\n6. Spoel die seep goed af.\n7. Droog jou hande met 'n skoon handdoek af.\n\nOnthou: Was jou hande voor jy eet en nadat jy die toilet gebruik het."
       }
     },
     "t3-legende": {
@@ -1649,7 +1649,7 @@
           "c": "treyn"
         },
         "hint": "Ei en y klink dieselfde. Watter spelling het hierdie woord?",
-        "why": "'Trein' word met ei gespel. Ei en y klink dieselfde, so jy moet die woord se spelling ken."
+        "why": "'Trein' word met ei gespel. Ei en y klink dieselfde, dus moet jy die woord se spelling ken."
       },
       "answer": "a",
       "mixUps": {
@@ -2236,7 +2236,7 @@
       "af": {
         "prompt": "In die sin 'Ons gaan vanaand fliek' is 'vanaand' 'n bywoord van plek.",
         "hint": "Vra: sê die woord wanneer, waar of hoe?",
-        "why": "Onwaar: 'vanaand' sê wanneer, so dit is 'n bywoord van tyd."
+        "why": "Onwaar: 'vanaand' sê wanneer, dus is dit 'n bywoord van tyd."
       },
       "answer": "false",
       "mixUps": {
@@ -2677,7 +2677,7 @@
       "objective": "AFRHL-G4-T2-02-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat het Maandag en Vrydag in gemeen?",
+        "prompt": "Wat het Maandag en Vrydag gemeen?",
         "options": {
           "a": "Albei dae se hoogste temperatuur is 27 °C",
           "b": "Albei dae het geen kans vir reën nie",
@@ -2985,7 +2985,7 @@
       "af": {
         "prompt": "Rangskik die instruksies in die regte volgorde.",
         "options": {
-          "a": "Vryf en skrop vir 20 sekondes.",
+          "a": "Vryf en skrop 20 sekondes lank.",
           "b": "Droog die hande met 'n skoon handdoek af.",
           "c": "Maak die hande nat onder lopende water.",
           "d": "Spoel die seep af.",
@@ -3010,7 +3010,7 @@
           "d": "2 minute"
         },
         "hint": "Soek die stap met die woorde 'ten minste'.",
-        "why": "Stap 5 sê: Hou aan vryf vir ten minste 20 sekondes. Daar is 7 stappe, en jy sing 2 keer."
+        "why": "Stap 5 sê: Hou ten minste 20 sekondes lank aan met vryf. Daar is 7 stappe, en jy sing 2 keer."
       },
       "answer": "c",
       "passage": "t2-handewas",
@@ -3301,7 +3301,7 @@
       "af": {
         "prompt": "Die sin 'Waar is my skoene' moet met 'n vraagteken eindig.",
         "hint": "Vra die sin iets?",
-        "why": "Waar: dit is 'n vraagsin, so dit eindig met 'n vraagteken."
+        "why": "Waar: dit is 'n vraagsin, dus eindig dit met 'n vraagteken."
       },
       "answer": "true"
     },
@@ -4236,7 +4236,7 @@
           "d": "babas"
         },
         "hint": "Watter soort skoene word geadverteer?",
-        "why": "Dit adverteer skoolskoene, so dit praat met skoolkinders en hul ouers."
+        "why": "Dit adverteer skoolskoene, dus praat dit met skoolkinders en hul ouers."
       },
       "answer": "a",
       "mixUps": {
@@ -6414,7 +6414,7 @@
           "d": "Ma word die koek gebak."
         },
         "hint": "In die bedrywende vorm kom die doener eerste.",
-        "why": "Ma doen die bak, so sy kom eerste: Ma bak die koek."
+        "why": "Ma doen die bak, dus kom sy eerste: Ma bak die koek."
       },
       "answer": "a",
       "mixUps": {

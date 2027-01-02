@@ -182,7 +182,7 @@
     "nuwemaat": {
       "af": {
         "title": "Die nuwe meisie",
-        "text": "Kayla is nuut in die klas. Sy ken niemand nie. Kim sê: \"Kom sit by my.\" Kim wys vir Kayla waar die toilette is. Met pouse speel hulle saam. Na skool waai Kayla vir Kim. Nou het sy 'n maat."
+        "text": "Kayla is nuut in die klas. Sy ken niemand nie. Kim sê: \"Kom sit by my.\" Kim wys vir Kayla waar die toilette is. Met pouse speel hulle saam. Ná skool waai Kayla vir Kim. Nou het sy 'n maat."
       }
     },
     "biblioteek": {
@@ -230,7 +230,7 @@
     "tuin": {
       "af": {
         "title": "Oupa se groentetuin",
-        "text": "Sipho help Oupa in die tuin. Eers grawe hulle die grond om. Toe plant hulle wortelsaad in 'n ry. Sipho gee elke dag water. Na 'n week sien hy klein groen blaartjies. \"Ons wortels groei!\" roep hy."
+        "text": "Sipho help Oupa in die tuin. Eers grawe hulle die grond om. Toe plant hulle wortelsaad in 'n ry. Sipho gee elke dag water. Ná 'n week sien hy klein groen blaartjies. \"Ons wortels groei!\" roep hy."
       }
     },
     "droogte": {
@@ -278,7 +278,7 @@
     "swaeltjie": {
       "af": {
         "title": "Die swaeltjies",
-        "text": "In die somer bou die swaeltjies neste onder die dak. Dan word dit herfs en koud. Daar is nie meer genoeg insekte nie, so die swaeltjies het min voedsel. Hulle vlieg ver weg na warm lande. In die lente kom hulle terug na hul neste."
+        "text": "In die somer bou die swaeltjies neste onder die dak. Dan word dit herfs en koud. Daar is nie meer genoeg insekte nie, dus het die swaeltjies min voedsel. Hulle vlieg ver weg na warm lande. In die lente kom hulle terug na hul neste."
       }
     },
     "wewer": {
@@ -290,7 +290,7 @@
     "renoster": {
       "af": {
         "title": "Die renoster",
-        "text": "Die renoster is groot en swaar. Hy het twee horings op sy neus. Hy eet gras en blare. Die renoster sien nie goed nie, maar hy kan baie goed ruik en hoor. Daar is nie meer baie renosters nie, so ons moet hulle beskerm."
+        "text": "Die renoster is groot en swaar. Hy het twee horings op sy neus. Hy eet gras en blare. Die renoster sien nie goed nie, maar hy kan baie goed ruik en hoor. Daar is nie meer baie renosters nie, dus moet ons hulle beskerm."
       }
     },
     "skilpadjie": {
@@ -1955,7 +1955,7 @@
       "objective": "AFRHL-G2-T1-04-01",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat doen jy om te praat?",
+        "prompt": "Jy wil praat. Wat doen jy?",
         "options": {
           "a": "Steek my hand op",
           "b": "Skree hard",
@@ -2114,7 +2114,7 @@
       "objective": "AFRHL-G2-T1-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Wie vertel hulle?",
+        "prompt": "Vir wie vertel hulle?",
         "options": {
           "a": "Juffrou",
           "b": "Jan se ma",
@@ -2198,7 +2198,7 @@
           "c": "'n Hond"
         },
         "hint": "Kyk goed na die prent.",
-        "why": "Die prent wys 'n bril, so die storie gaan seker oor iemand met 'n bril."
+        "why": "Die prent wys 'n bril, dus gaan die storie seker oor iemand met 'n bril."
       },
       "answer": "b",
       "mixUps": {
@@ -2382,7 +2382,7 @@
           "c": "'n Trein"
         },
         "hint": "Die titel sê waaroor die storie gaan.",
-        "why": "'Die verlore hond' gaan oor 'n Hond wat weg is."
+        "why": "'Die verlore hond' gaan oor 'n hond wat weg is."
       },
       "answer": "a"
     },
@@ -2398,7 +2398,7 @@
           "c": "Die maan"
         },
         "hint": "Die titel sê waaroor die storie gaan.",
-        "why": "'Ons gaan kamp' gaan oor 'n Uitstappie met 'n tent."
+        "why": "'Ons gaan kamp' gaan oor 'n uitstappie met 'n tent."
       },
       "answer": "a"
     },
@@ -2414,7 +2414,7 @@
           "c": "Die see"
         },
         "hint": "Die prent op die voorblad help ons raai.",
-        "why": "'n Bal op die voorblad wys die storie gaan oor 'n speletjie."
+        "why": "'n Bal op die voorblad wys dat die storie oor 'n speletjie gaan."
       },
       "answer": "a"
     },
@@ -2430,7 +2430,7 @@
           "c": "'n Reis in die ruimte"
         },
         "hint": "Kyk goed na die prent.",
-        "why": "'n Vuurpyl op die voorblad wys die storie gaan seker oor 'n reis in die ruimte."
+        "why": "'n Vuurpyl op die voorblad wys dat die storie seker oor 'n reis in die ruimte gaan."
       },
       "answer": "c",
       "mixUps": {
@@ -2887,7 +2887,7 @@
           "c": "Alleen"
         },
         "hint": "Sy ken niemand nie.",
-        "why": "Kayla ken niemand nie, so sy voel seker alleen."
+        "why": "Kayla ken niemand nie, dus voel sy seker alleen."
       },
       "answer": "c",
       "passage": "nuwemaat",
@@ -2930,7 +2930,7 @@
           "d": "Kayla waai vir Kim."
         },
         "hint": "Wat gebeur eerste in die dag?",
-        "why": "Eers sit hulle saam, toe wys Kim die toilette, toe speel hulle met pouse, en na skool waai Kayla."
+        "why": "Eers sit hulle saam, toe wys Kim die toilette, toe speel hulle met pouse, en ná skool waai Kayla."
       },
       "answer": ["a", "b", "c", "d"],
       "passage": "nuwemaat"
@@ -3119,7 +3119,7 @@
       "objective": "AFRHL-G2-T1-04-09",
       "format": "choose_one",
       "af": {
-        "prompt": "Amy luister nie. Wat gebeur dan?",
+        "prompt": "Sê nou Zola luister nie. Wat gebeur dan?",
         "options": {
           "a": "Zola sal hartseer bly",
           "b": "Zola sal lag",
@@ -4421,7 +4421,7 @@
       "af": {
         "prompt": "Hoed kom voor bal in ABC-volgorde.",
         "hint": "Watter letter kom eerste: h of b?",
-        "why": "B kom voor h, so bal kom voor hoed."
+        "why": "B kom voor h, dus kom bal voor hoed."
       },
       "answer": "false",
       "mixUps": {
@@ -4456,7 +4456,7 @@
           "c": "kat"
         },
         "hint": "Kyk na die eerste letter. Watter een kom laaste in die alfabet?",
-        "why": "Vis: v kom na d en k."
+        "why": "Vis: v kom ná d en k."
       },
       "answer": "a"
     },
@@ -4560,7 +4560,7 @@
       "af": {
         "prompt": "In ABC-volgorde kom maat voor speel.",
         "hint": "Watter letter kom eerste: m of s?",
-        "why": "M kom voor s in die alfabet, so maat kom voor speel."
+        "why": "M kom voor s in die alfabet, dus kom maat voor speel."
       },
       "answer": "true",
       "mixUps": {
@@ -4613,7 +4613,7 @@
           "c": "speel"
         },
         "hint": "Watter woord is 'n naam?",
-        "why": "Sipho is 'n naam, so dit kry 'n hoofletter."
+        "why": "Sipho is 'n naam, dus kry dit 'n hoofletter."
       },
       "answer": "a"
     },
@@ -4978,7 +4978,7 @@
           "b": "blink",
           "c": "brink"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "bl + ink = blink."
       },
       "answer": "b",
@@ -5621,7 +5621,7 @@
           "b": "haai",
           "c": "hooi"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "h + ooi = hooi."
       },
       "answer": "c",
@@ -6037,7 +6037,7 @@
           "b": "raai",
           "c": "drooi"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "dr + aai = draai."
       },
       "answer": "a",
@@ -6176,7 +6176,7 @@
           "b": "fink",
           "c": "frink"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "fl + ink = flink."
       },
       "answer": "a",
@@ -6315,7 +6315,7 @@
           "2": "sneeu",
           "3": "leeu"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "l + eeu = leeu, m + eeu = meeu, sn + eeu = sneeu."
       },
       "answer": {
@@ -6525,7 +6525,7 @@
           "b": "bruin",
           "c": "bluin"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "br + uin = bruin."
       },
       "answer": "b",
@@ -6807,7 +6807,7 @@
           "d": "Klein blaartjies kom op."
         },
         "hint": "Wat doen hulle eerste?",
-        "why": "Eers grawe, toe plant, dan elke dag water, en na 'n week kom die blaartjies op."
+        "why": "Eers grawe, toe plant, dan elke dag water, en ná 'n week kom die blaartjies op."
       },
       "answer": ["a", "b", "c", "d"],
       "passage": "tuin"
@@ -6819,12 +6819,12 @@
       "af": {
         "prompt": "Wanneer kom die blaartjies op?",
         "options": {
-          "a": "Na 'n dag",
-          "b": "Na 'n jaar",
-          "c": "Na 'n week"
+          "a": "Ná 'n dag",
+          "b": "Ná 'n jaar",
+          "c": "Ná 'n week"
         },
         "hint": "Lees die tweede laaste sin.",
-        "why": "Na 'n week sien hy klein groen blaartjies."
+        "why": "Ná 'n week sien hy klein groen blaartjies."
       },
       "answer": "c",
       "passage": "tuin",
@@ -6906,7 +6906,7 @@
           "c": "Die kraan was oop"
         },
         "hint": "Lees die eerste sin.",
-        "why": "Dit het lank nie gereën nie, so die dam is amper leeg."
+        "why": "Dit het lank nie gereën nie, dus is die dam amper leeg."
       },
       "answer": "a",
       "passage": "droogte",
@@ -7379,7 +7379,7 @@
           "c": "Hoekom ontbyt belangrik is"
         },
         "hint": "Wat verander vir Joshua?",
-        "why": "Toe Joshua ontbyt eet, kon hy beter luister en speel. Die storie wys ontbyt is belangrik."
+        "why": "Toe Joshua ontbyt eet, kon hy beter luister en speel. Die storie wys dat ontbyt belangrik is."
       },
       "answer": "c",
       "passage": "ontbyt",
@@ -7480,7 +7480,7 @@
           "c": "Die brood is klein"
         },
         "hint": "Wie het haar gehelp om te plant?",
-        "why": "Niemand wou help nie, so sy eet die brood self."
+        "why": "Niemand wou help nie, dus eet sy die brood self."
       },
       "answer": "a",
       "passage": "hennetjie"
@@ -7537,7 +7537,7 @@
           "c": "Die son is warm"
         },
         "hint": "Waar los Mia die roomys?",
-        "why": "Die roomys lê in die warm son, so dit smelt."
+        "why": "Die roomys lê in die warm son, dus smelt dit."
       },
       "answer": "c",
       "passage": "roomys",
@@ -7619,7 +7619,7 @@
           "d": "Want die roomys sal nie so gou smelt nie."
         },
         "hint": "Wat het die son met die roomys gedoen?",
-        "why": "In die koelte is dit nie so warm nie, so die roomys smelt nie so gou nie."
+        "why": "In die koelte is dit nie so warm nie, dus smelt die roomys nie so gou nie."
       },
       "answer": "d",
       "passage": "roomys",
@@ -7658,7 +7658,7 @@
           "c": "Die blare val"
         },
         "hint": "Hoe is die somer?",
-        "why": "In die somer is dit warm, so ons swem."
+        "why": "In die somer is dit warm, dus swem ons."
       },
       "answer": "a",
       "passage": "seisoene"
@@ -7692,7 +7692,7 @@
           "c": "Dit het die hele nag gereën"
         },
         "hint": "Lees die eerste sin.",
-        "why": "Dit het die hele nag gereën, so die paadjie is nat."
+        "why": "Dit het die hele nag gereën, dus is die paadjie nat."
       },
       "answer": "c",
       "passage": "reendag",
@@ -7960,11 +7960,11 @@
         "prompt": "Hoekom vlieg party voëls weg?",
         "options": {
           "a": "Dit is koud",
-          "b": "Hulle is honger vir lekkers",
+          "b": "Hulle is lus vir lekkers",
           "c": "Dit is somer"
         },
         "hint": "Lees die eerste twee sinne.",
-        "why": "Dit is koud in die winter, so hulle vlieg na warm plekke."
+        "why": "Dit is koud in die winter, dus vlieg hulle na warm plekke."
       },
       "answer": "a",
       "passage": "winter"
@@ -8075,7 +8075,7 @@
           "c": "Saad"
         },
         "hint": "Lees die derde sin.",
-        "why": "Daar is nie genoeg insekte nie, so hulle het min voedsel. Swaeltjies eet insekte."
+        "why": "Daar is nie genoeg insekte nie, dus het hulle min voedsel. Swaeltjies eet insekte."
       },
       "answer": "b",
       "passage": "swaeltjie",
@@ -8236,7 +8236,7 @@
           "d": "Want die voël wil drink."
         },
         "hint": "Lees die vierde sin.",
-        "why": "Slange kan nie maklik by die nes kom nie, so die eiers is veilig."
+        "why": "Slange kan nie maklik by die nes kom nie, dus is die eiers veilig."
       },
       "answer": "b",
       "passage": "wewer",
@@ -8341,7 +8341,7 @@
           "c": "Die kraan is groen."
         },
         "hint": "'n Plakkaat oor water wil iets vir almal sê.",
-        "why": "Elke druppel tel! sê vir almal hulle moet water spaar."
+        "why": "'Elke druppel tel!' sê vir almal hulle moet water spaar."
       },
       "answer": "a",
       "mixUps": {
@@ -8794,7 +8794,7 @@
       "af": {
         "prompt": "In ABC-volgorde kom slaap voor dans.",
         "hint": "Watter letter kom eerste: s of d?",
-        "why": "D kom voor s, so dans kom voor slaap."
+        "why": "D kom voor s, dus kom dans voor slaap."
       },
       "answer": "false",
       "mixUps": {
@@ -8874,7 +8874,7 @@
           "c": "ons het Durban toe gegaan."
         },
         "hint": "Kyk na die hoofletter en die teken aan die einde.",
-        "why": "Durban is 'n plek se naam, so dit kry 'n hoofletter."
+        "why": "Durban is 'n plek se naam, dus kry dit 'n hoofletter."
       },
       "answer": "a"
     },
@@ -8981,7 +8981,7 @@
       "af": {
         "prompt": "Knysna kry 'n hoofletter.",
         "hint": "Is Knysna 'n naam?",
-        "why": "Knysna is 'n plek se naam, so dit kry 'n hoofletter."
+        "why": "Knysna is 'n plek se naam, dus kry dit 'n hoofletter."
       },
       "answer": "true",
       "mixUps": {
@@ -9270,7 +9270,7 @@
           "c": "Ons eet sop in die winter."
         },
         "hint": "Kyk na die begin en die einde van elke sin.",
-        "why": "Die sin begin met 'n hoofletter. Winter is nie 'n naam nie, so dit kry nie 'n hoofletter nie."
+        "why": "Die sin begin met 'n hoofletter. Winter is nie 'n naam nie, dus kry dit nie 'n hoofletter nie."
       },
       "answer": "c",
       "mixUps": {
@@ -9444,9 +9444,9 @@
       "af": {
         "prompt": "Watter sin is reg?",
         "options": {
-          "a": "My gunsteling dier is die koei.",
-          "b": "my gunsteling dier is die koei.",
-          "c": "My gunsteling dier is die koei"
+          "a": "My gunstelingdier is die koei.",
+          "b": "my gunstelingdier is die koei.",
+          "c": "My gunstelingdier is die koei"
         },
         "hint": "Kyk na die hoofletter en die teken aan die einde.",
         "why": "'n Sin begin met 'n hoofletter en eindig met 'n punt."
@@ -9582,7 +9582,7 @@
           "b": "room",
           "c": "doom"
         },
-        "hint": "Sê die twee dele vinnig na mekaar.",
+        "hint": "Sê die twee dele vinnig ná mekaar.",
         "why": "dr + oom = droom."
       },
       "answer": "a"
@@ -9767,7 +9767,7 @@
           "b": "skeur",
           "c": "sneeu"
         },
-        "hint": "Sê die twee dele vinnig na mekaar.",
+        "hint": "Sê die twee dele vinnig ná mekaar.",
         "why": "skr + eeu = skreeu."
       },
       "answer": "a"
@@ -9825,7 +9825,7 @@
           "b": "stoom",
           "c": "troom"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "str + oom = stroom."
       },
       "answer": "a",
@@ -9947,7 +9947,7 @@
           "b": "gond",
           "c": "krond"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "gr + ond = grond."
       },
       "answer": "a",
@@ -10238,7 +10238,7 @@
           "b": "plaat",
           "c": "praat"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "pr + aat = praat."
       },
       "answer": "c",
@@ -10433,7 +10433,7 @@
           "b": "soen",
           "c": "sloen"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "sk + oen = skoen."
       },
       "answer": "a",
@@ -10541,7 +10541,7 @@
           "b": "smaak",
           "c": "snaak"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "sm + aak = smaak."
       },
       "answer": "b",
@@ -10696,7 +10696,7 @@
           "b": "spat",
           "c": "stat"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "sp + at = spat."
       },
       "answer": "b",
@@ -10851,7 +10851,7 @@
           "b": "swem",
           "c": "stem"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "sw + em = swem."
       },
       "answer": "b",
@@ -11058,7 +11058,7 @@
           "b": "twek",
           "c": "trek"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "tr + ek = trek."
       },
       "answer": "c",
@@ -11386,7 +11386,7 @@
           "d": "Want hulle is klein en lig."
         },
         "hint": "Lees die laaste sin.",
-        "why": "Daar is nie meer baie renosters nie, so ons moet hulle beskerm."
+        "why": "Daar is nie meer baie renosters nie, dus moet ons hulle beskerm."
       },
       "answer": "c",
       "passage": "renoster",
@@ -11682,7 +11682,7 @@
           "c": "Mense wat motors wil koop"
         },
         "hint": "Wie kom gratis in?",
-        "why": "Kinders onder 6 kom gratis in, so die plakkaat praat veral met gesinne met kinders."
+        "why": "Kinders onder 6 kom gratis in, dus praat die plakkaat veral met gesinne met kinders."
       },
       "answer": "b",
       "passage": "akwarium",
@@ -14559,7 +14559,7 @@
           "b": "spuit",
           "c": "sruit"
         },
-        "hint": "Sê die twee dele vinnig na mekaar.",
+        "hint": "Sê die twee dele vinnig ná mekaar.",
         "why": "spr + uit = spruit."
       },
       "answer": "a"
@@ -14575,7 +14575,7 @@
           "b": "kryf",
           "c": "spryf"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "skr + yf = skryf."
       },
       "answer": "a",
@@ -14677,7 +14677,7 @@
           "b": "stooi",
           "c": "rooi"
         },
-        "hint": "Sê die twee dele vinnig na mekaar.",
+        "hint": "Sê die twee dele vinnig ná mekaar.",
         "why": "str + ooi = strooi."
       },
       "answer": "a"
@@ -14709,7 +14709,7 @@
           "b": "krop",
           "c": "strop"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "skr + op = skrop."
       },
       "answer": "a",
@@ -14754,7 +14754,7 @@
           "2": "strik",
           "3": "spraak"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "spr + aak = spraak, skr + aap = skraap, str + ik = strik."
       },
       "answer": {
@@ -15212,7 +15212,7 @@
           "b": "swaan",
           "c": "staan"
         },
-        "hint": "Sê die dele vinnig na mekaar.",
+        "hint": "Sê die dele vinnig ná mekaar.",
         "why": "st + aan = staan."
       },
       "answer": "c",
@@ -16041,7 +16041,7 @@
       "objective": "AFRHL-G2-T4-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Wanneer is ons vlag eerste gehys?",
+        "prompt": "Wanneer is ons vlag die eerste keer gehys?",
         "options": {
           "a": "1994",
           "b": "1984",
@@ -16124,7 +16124,7 @@
           "a": "Want dit het mooi kleure.",
           "b": "Want dit is groot.",
           "c": "Want dit waai in die wind.",
-          "d": "Want dit wys ons is saam een land."
+          "d": "Omdat dit wys dat ons saam een land is."
         },
         "hint": "Wat wys die Y?",
         "why": "Die vlag wys dat verskillende mense saam een land is."
@@ -16354,12 +16354,12 @@
       "af": {
         "prompt": "Hoekom skryf Pieter 'n brief?",
         "options": {
-          "a": "Oupa hou nie van foon nie",
+          "a": "Oupa hou nie van fone nie",
           "b": "Daar is nie selfoonsein nie",
           "c": "Ma sê hy moet"
         },
         "hint": "Lees die tweede sin.",
-        "why": "Op die plaas is daar nie selfoonsein nie, so hy skryf 'n brief."
+        "why": "Op die plaas is daar nie selfoonsein nie, dus skryf hy 'n brief."
       },
       "answer": "b",
       "passage": "oupabrief",
@@ -17442,7 +17442,7 @@
           "d": "Sny dit in die helfte."
         },
         "hint": "Wat doen ons eerste?",
-        "why": "Eers botter, dan kaas, dan die ander sny, en laaste sny ons dit."
+        "why": "Eers botter, dan kaas, dan die ander sny, en laastens sny ons dit."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -17974,7 +17974,7 @@
           "c": "ons kuier by Ouma in Bloemfontein."
         },
         "hint": "Kyk na die hoofletter en die teken aan die einde.",
-        "why": "Ouma en Bloemfontein is name, so hulle kry hoofletters."
+        "why": "Ouma en Bloemfontein is name, dus kry hulle hoofletters."
       },
       "answer": "a"
     },
@@ -19331,7 +19331,7 @@
       "af": "Kies 'n woord wat net dieselfde begin. Woorde rym as hulle aan die einde dieselfde klink."
     },
     "RHYME_VOWEL": {
-      "af": "Die einde lyk amper dieselfde, maar die klinker verskil, so die woorde rym nie."
+      "af": "Die einde lyk amper dieselfde, maar die klinker verskil, dus rym die woorde nie."
     },
     "SPELL_BY_SOUND": {
       "af": "Skryf die woord net soos dit klink en nie soos ons dit spel nie (soos hont vir hond)."

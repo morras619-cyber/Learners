@@ -540,7 +540,7 @@
       "af": {
         "prompt": "Hoekom het die fotograaf waarskynlik juis leerders met modderige hande en 'n groot pampoen afgeneem?",
         "options": {
-          "a": "Omdat die leerders die pampoen na die foto by die skool wou verkoop",
+          "a": "Omdat die leerders die pampoen ná die foto by die skool wou verkoop",
           "b": "Omdat die skool nie skoon klere vir die leerders gehad het nie",
           "c": "Omdat dit wys dat die leerders se harde werk iets goeds opgelewer het",
           "d": "Omdat die berig oor 'n kompetisie vir die grootste pampoen gaan"
@@ -1449,7 +1449,7 @@
           "d": "son-skyn"
         },
         "hint": "As twee dele van 'n woord met dieselfde klinker bots, sit ons 'n koppelteken.",
-        "why": "See + eend: twee e's bots, so ons skryf see-eend."
+        "why": "See + eend: twee e's bots. Daarom skryf ons see-eend."
       },
       "answer": "a"
     },
@@ -2065,7 +2065,7 @@
         "options": {
           "a": "Ouma se tuin is 'n reënboog in die lente.",
           "b": "Ouma se tuin is so kleurryk soos 'n reënboog.",
-          "c": "Die blomme in ouma se tuin knik vir die son.",
+          "c": "Die blomme in Ouma se tuin knik vir die son.",
           "d": "Ouma se tuin het blomme in baie kleure."
         },
         "hint": "'n Metafoor sê een ding IS 'n ander ding, sonder 'soos'.",
@@ -2721,7 +2721,7 @@
       "format": "choose_one",
       "passage": "t2-weer",
       "af": {
-        "prompt": "Hoe is Durban en Johannesburg se weer dieselfde?",
+        "prompt": "Wat is dieselfde aan die weer in Durban en Johannesburg?",
         "options": {
           "a": "Albei is sonnig.",
           "b": "Albei is reënerig.",
@@ -2953,7 +2953,7 @@
           "c": "jy"
         },
         "hint": "Neo praat met Lebo. Watter vorm staan alleen aan die einde van die sin?",
-        "why": "Joune is 'n besitlike voornaamwoord: die boek is Lebo s'n, so Neo sê 'dit is joune'."
+        "why": "Joune is 'n besitlike voornaamwoord: die boek is Lebo s'n. Dus sê Neo 'dit is joune'."
       },
       "answer": "a",
       "mixUps": {
@@ -3206,7 +3206,7 @@
           "b": "'n"
         },
         "hint": "Daar is net een maan.",
-        "why": "Ons praat van een bepaalde maan, so ons gebruik die bepaalde lidwoord die."
+        "why": "Ons praat van een bepaalde maan. Daarom gebruik ons die bepaalde lidwoord die."
       },
       "answer": "a"
     },
@@ -3427,7 +3427,7 @@
           "d": "leer"
         },
         "hint": "Al die woorde begin met l. Vergelyk die tweede en derde letters.",
-        "why": "La- kom voor le-, so leer kom ná lamp. Lee- kom voor lep-, so leer kom voor lepel. Laai kom voor lamp, en lig en loop kom ná lepel."
+        "why": "La- kom voor le-. Dus kom leer ná lamp. Lee- kom voor lep-. Dus kom leer voor lepel. Laai kom voor lamp, en lig en loop kom ná lepel."
       },
       "answer": "d",
       "mixUps": {
@@ -3579,7 +3579,7 @@
           "d": "Die slot van die kas is stukkend."
         },
         "hint": "Lees elke sin. Watter betekenis van 'slot' pas in elkeen?",
-        "why": "In die tweede sin is die slot die einde van die storie. In die ander sinne hou 'n slot iets toe."
+        "why": "In die sin oor die storie is die slot die einde daarvan. In die ander sinne hou 'n slot iets toe."
       },
       "answer": "a",
       "mixUps": {
@@ -4729,7 +4729,7 @@
           "c": "want"
         },
         "hint": "Lees die sin met elke woord. Hoe hang die twee dele saam?",
-        "why": "Want gee 'n rede: hulle bly binne, want dit reën. Ná 'want' bly die woordorde gewoon, so dit is 'n saamgestelde sin."
+        "why": "Want gee 'n rede: hulle bly binne, want dit reën. Ná 'want' bly die woordorde gewoon. Dus is dit 'n saamgestelde sin."
       },
       "answer": "c",
       "mixUps": {
@@ -4890,7 +4890,7 @@
           "b": "ly"
         },
         "hint": "Die twee woorde klink dieselfde, maar word anders gespel.",
-        "why": "Lei beteken om iemand te wys waarheen om te gaan. Ly (seer kry) klink dieselfde: hulle is homofone."
+        "why": "Lei beteken om iemand te wys waarheen om te gaan. Ly (seerkry) klink dieselfde: hulle is homofone."
       },
       "answer": "a",
       "mixUps": {

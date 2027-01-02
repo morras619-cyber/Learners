@@ -393,7 +393,7 @@
       "passage": "t2-resep",
       "af": {
         "prompt": "Hoekom mag mens NOOIT die water uit hierdie filter drink nie?",
-        "model": "Die filter maak die water net helderder. Dit maak nie kieme dood nie, so die water kan jou siek maak.",
+        "model": "Die filter maak die water net helderder. Dit maak nie kieme dood nie, dus kan die water jou siek maak.",
         "points": [
           "Dit maak water net helderder",
           "Dit maak nie kieme dood nie (die water kan mens siek maak)"
@@ -570,7 +570,7 @@
       "passage": "t3-radiodrama",
       "af": {
         "prompt": "Hoe help die klankeffekte die luisteraar om te weet waar en wanneer die drama afspeel? Gee een voorbeeld.",
-        "model": "Die luisteraar kan niks sien nie, so klanke skep die toneel. Die huilende wind en klappende deur wys dit is 'n stormnag.",
+        "model": "Die luisteraar kan niks sien nie, dus skep klanke die toneel. Die huilende wind en klappende deur wys dit is 'n stormnag.",
         "points": [
           "Die luisteraar kan nie sien nie; klanke skep die toneel",
           "'n Korrekte voorbeeld (wind, deur, radio wat kraak, voetstappe, musiek)"

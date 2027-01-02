@@ -101,7 +101,7 @@
       "passage": "t1-novelle",
       "spellingCounts": false,
       "af": {
-        "prompt": "Hoekom ken Oupa Daniel elke tonnel?",
+        "prompt": "Hoekom ken oupa Daniel elke tonnel?",
         "model": "hy het vroeër in die myn gewerk",
         "points": ["Hy het vroeër in die myn gewerk"],
         "accept": [
@@ -141,7 +141,7 @@
       "marks": 2,
       "passage": "t1-oortuig",
       "af": {
-        "prompt": "Noem twee maniere hoe jy volgens Teks A water kan spaar.",
+        "prompt": "Noem twee maniere waarop jy volgens Teks A water kan spaar.",
         "model": "Draai die kraan toe terwyl jy tande borsel, en stort net vyf minute lank. (Ook reg: gebruik badwater vir die tuin.)",
         "points": ["Een manier uit die plakkaat", "'n Tweede, ander manier"]
       },
@@ -184,7 +184,7 @@
       "af": {
         "prompt": "Skryf die meervoud van \"kind\".",
         "model": "kinders",
-        "points": ["Writes “kinders”"],
+        "points": ["Skryf “kinders”"],
         "accept": ["kinders"]
       },
       "pointsEn": ["Writes “kinders”"]
@@ -199,7 +199,7 @@
       "af": {
         "prompt": "Skryf die verkleinwoord van \"hond\".",
         "model": "hondjie",
-        "points": ["Writes “hondjie”"],
+        "points": ["Skryf “hondjie”"],
         "accept": ["hondjie"]
       },
       "pointsEn": ["Writes “hondjie”"]
@@ -214,7 +214,7 @@
       "af": {
         "prompt": "Skryf die antoniem (teenoorgestelde) van \"warm\".",
         "model": "koud",
-        "points": ["Writes “koud”"],
+        "points": ["Skryf “koud”"],
         "accept": ["koud", "koel"]
       },
       "pointsEn": ["Writes “koud”"]
@@ -229,7 +229,7 @@
       "af": {
         "prompt": "Skryf een voorbeeld van onomatopee (klanknabootsing) uit die gedig \"Die stad word wakker\".",
         "model": "toet-toet",
-        "points": ["Writes “toet-toet”"],
+        "points": ["Skryf “toet-toet”"],
         "accept": ["toet-toet", "toet"]
       },
       "pointsEn": ["Writes “toet-toet”"]
@@ -386,7 +386,7 @@
       "af": {
         "prompt": "Voeg 'n voorvoegsel by om die teenoorgestelde van \"eerlik\" te maak.",
         "model": "oneerlik",
-        "points": ["Writes “oneerlik”"],
+        "points": ["Skryf “oneerlik”"],
         "accept": ["oneerlik"]
       },
       "pointsEn": ["Writes “oneerlik”"]
@@ -415,7 +415,7 @@
       "af": {
         "prompt": "Vul die vraende voornaamwoord in: \"___ het die tekkies gekoop?\" (Wie / Wat)",
         "model": "Wie",
-        "points": ["Writes “Wie”"],
+        "points": ["Skryf “Wie”"],
         "accept": ["Wie"]
       },
       "pointsEn": ["Writes “Wie”"]
@@ -466,7 +466,7 @@
       "passage": "t3-navorsing",
       "spellingCounts": false,
       "af": {
-        "prompt": "Volgens die notas, wat is verhoogaanwysings?",
+        "prompt": "Wat is verhoogaanwysings volgens die notas?",
         "model": "woorde tussen hakies wat sê wat die akteurs doen",
         "points": ["Woorde tussen hakies wat sê wat die akteurs doen / hoe hulle praat"],
         "accept": [
@@ -555,7 +555,7 @@
       "af": {
         "prompt": "Skryf een woord vir: iemand wat in 'n toneelstuk speel.",
         "model": "akteur",
-        "points": ["Writes “akteur”"],
+        "points": ["Skryf “akteur”"],
         "accept": ["akteur", "aktrise", "speler"]
       },
       "pointsEn": ["Writes “akteur”"]
@@ -645,7 +645,7 @@
       "af": {
         "prompt": "Skryf die vergrotende trap van \"groot\".",
         "model": "groter",
-        "points": ["Writes “groter”"],
+        "points": ["Skryf “groter”"],
         "accept": ["groter"]
       },
       "pointsEn": ["Writes “groter”"]
@@ -660,7 +660,7 @@
       "af": {
         "prompt": "Watter woord is die voorsetsel? \"Die boek lê op die tafel.\"",
         "model": "op",
-        "points": ["Writes “op”"],
+        "points": ["Skryf “op”"],
         "accept": ["op"]
       },
       "pointsEn": ["Writes “op”"]

@@ -300,7 +300,7 @@
     },
     "t4-grafiek": {
       "af": {
-        "title": "Graad 5B se gunsteling-vrugte",
+        "title": "Graad 5B se gunstelingvrugte",
         "text": "Ons het elke leerder gevra: Watter vrug hou jy die meeste van? Elke leerder kon net een vrug kies.\n\nGrafiek (een ■ = een leerder)\nappel | ■■■■■■ (6)\npiesang | ■■■■■■■■■ (9)\nlemoen | ■■■■ (4)\nmango | ■■■■■■■■■■■ (11)\ndruiwe | ■■■■■■ (6)\n\nAltesaam: 36 leerders"
       }
     },
@@ -782,7 +782,7 @@
           "3": "Die vlieër haak in 'n boom vas."
         },
         "hint": "Wat gebeur daarna?",
-        "why": "Die harde wind laat die tou breek; die tou breek, so die vlieër haak in die boom vas; Kagiso kan nie klim nie, so oom Willem bring 'n leer."
+        "why": "Die harde wind laat die tou breek; die tou breek en dan haak die vlieër in die boom vas; Kagiso kan nie klim nie, dus bring oom Willem 'n leer."
       },
       "answer": {
         "a": "2",
@@ -1960,7 +1960,7 @@
           "b": "'n"
         },
         "hint": "Daar is net een son.",
-        "why": "Ons praat van een bepaalde son, so ons gebruik die bepaalde lidwoord die."
+        "why": "Ons praat van een bepaalde son. Daarom gebruik ons die bepaalde lidwoord die."
       },
       "answer": "a"
     },
@@ -2019,7 +2019,7 @@
           "d": "Wat 'n mooi dag"
         },
         "hint": "Watter sin vra iets?",
-        "why": "'Hoe oud is Sipho' vra iets, so dit kry 'n vraagteken."
+        "why": "'Hoe oud is Sipho' vra iets. Dus kry dit 'n vraagteken."
       },
       "answer": "a"
     },
@@ -2409,7 +2409,7 @@
           "d": "donker en bewolk"
         },
         "hint": "Lees die reël voor dit. Wat het die wind net gedoen?",
-        "why": "Die wind lê stil, so die aand is stil en sag: fyn beteken hier sag en rustig."
+        "why": "Die wind lê stil. Daarom is die aand stil en sag: fyn beteken hier sag en rustig."
       },
       "answer": "b",
       "passage": "t2-gedig",
@@ -3368,8 +3368,8 @@
           "c": "Die tafel word gedek.",
           "d": "Sipho word deur die tafel gedek."
         },
-        "hint": "In die bedrywende vorm kom die doener eerste. Wie doen die bak?",
-        "why": "Sipho doen die werk, so hy kom eerste: Sipho dek die tafel. Die sin bly in die teenwoordige tyd."
+        "hint": "In die bedrywende vorm kom die doener eerste. Wie doen die werk?",
+        "why": "Sipho doen die werk. Dus kom hy eerste: Sipho dek die tafel. Die sin bly in die teenwoordige tyd."
       },
       "answer": "b",
       "mixUps": {
@@ -4133,7 +4133,7 @@
       "format": "choose_one",
       "passage": "t3-navorsing",
       "af": {
-        "prompt": "Volgens die notas, watter soort volksverhaal is 'Hoekom die uil snags wakker is'?",
+        "prompt": "Watter soort volksverhaal is 'Hoekom die uil snags wakker is' volgens die notas?",
         "options": {
           "a": "'n mite",
           "b": "'n fabel",
@@ -4500,7 +4500,7 @@
           "d": "Omdat die son die wekker afgesit het"
         },
         "hint": "Watter soort oggend is dit? Hoekom het 'n mens dan nie 'n wekker nodig nie?",
-        "why": "Dit is Saterdagoggend: daar is nie skool nie, so die wekker hoef nie te lui nie."
+        "why": "Dit is Saterdagoggend: daar is nie skool nie. Daarom hoef die wekker nie te lui nie."
       },
       "answer": "b",
       "passage": "t3-gedig",
@@ -4650,7 +4650,7 @@
           "d": "Hoekom"
         },
         "hint": "Die antwoord is 'n datum.",
-        "why": "Die antwoord is 'n datum, so ons vra Wanneer?"
+        "why": "Die antwoord is 'n datum. Daarom vra ons: Wanneer?"
       },
       "answer": "a"
     },
@@ -5360,7 +5360,7 @@
           "d": "breeder"
         },
         "hint": "Die sin vergelyk twee dinge. Watter trap gebruik ons dan, en hoe word die woord gespel?",
-        "why": "Ons vergelyk twee dinge, so ons gebruik die vergrotende trap: breed - breër (die d val weg en ë kom in)."
+        "why": "Ons vergelyk twee dinge. Daarom gebruik ons die vergrotende trap: breed - breër (die d val weg en ë kom in)."
       },
       "answer": "c",
       "mixUps": {
@@ -5543,7 +5543,7 @@
       "af": {
         "prompt": "''n Dapper held' is 'n oksimoron.",
         "hint": "Pas die twee woorde by mekaar, of gaan hulle teen mekaar in?",
-        "why": "Onwaar. 'n Held is dapper, so die twee woorde pas goed saam. In 'n oksimoron gaan die woorde teen mekaar in, soos 'n bang held."
+        "why": "Onwaar. 'n Held is dapper. Die twee woorde pas dus goed saam. In 'n oksimoron gaan die woorde teen mekaar in, soos 'n bang held."
       },
       "answer": "false",
       "mixUps": {
@@ -5676,7 +5676,7 @@
           "d": "Hulle het mooi begin blom."
         },
         "hint": "Wat het met die rivier gebeur net voor die mielies verlep het?",
-        "why": "Die rivier het opgedroog, so die mielies het nie water gekry nie. Hulle het droog en slap geword."
+        "why": "Die rivier het opgedroog. Daarom het die mielies nie water gekry nie. Hulle het droog en slap geword."
       },
       "answer": "c",
       "passage": "t4-legende",

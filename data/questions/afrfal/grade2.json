@@ -33,7 +33,7 @@
       "af": "Ken dalk nog nie die Afrikaanse woord vir dié prent of ding nie. Dit is 'n taalgaping, nie 'n leesprobleem nie."
     },
     "VOCAB_MEANING": {
-      "af": "Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem."
+      "af": "Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem."
     },
     "SENTENCE_SENSE": {
       "af": "Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie."
@@ -111,7 +111,7 @@
       "af": "Kies 'n woord wat net dieselfde begin. Woorde wat rym, klink aan die einde dieselfde."
     },
     "RHYME_VOWEL": {
-      "af": "Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, so dit rym nie."
+      "af": "Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, dus rym dit nie."
     },
     "RHYME_NOT_HEARD": {
       "af": "Sê twee woorde rym nie, al klink hulle aan die einde dieselfde. Hoor dalk nog nie die rym nie."
@@ -157,7 +157,7 @@
     "g2t3-kos": {
       "af": {
         "title": "Tannie Rina se kombuis",
-        "text": "Tannie Rina kook in die kombuis van die skool. Vandag is daar pap, eiers en groente. Eiers het proteïen. Dit maak die liggaam sterk. Vir 'n happie eet die kinders 'n appel. Tannie Rina sê: “Lekkers is ongesond. Eet dit net soms.” Na ete is die kinders nie meer honger nie."
+        "text": "Tannie Rina kook in die kombuis van die skool. Vandag is daar pap, eiers en groente. Eiers het proteïen. Dit maak die liggaam sterk. Vir 'n happie eet die kinders 'n appel. Tannie Rina sê: “Lekkers is ongesond. Eet dit net soms.” Ná ete is die kinders nie meer honger nie."
       }
     },
     "g2t3-spinnekop": {
@@ -187,7 +187,7 @@
     "g2t4-energie": {
       "af": {
         "title": "Ons spaar energie",
-        "text": "Graad 2 maak 'n plakkaat oor energie. Hulle skryf drie reëls:\n\n1. Skakel die lig af as jy uitgaan.\n2. Skakel die rekenaar af na skool.\n3. Maak die yskas se deur vinnig toe.\n\nDie kinders sit die plakkaat by die deur. Nou spaar die hele skool energie."
+        "text": "Graad 2 maak 'n plakkaat oor energie. Hulle skryf drie reëls:\n\n1. Skakel die lig af as jy uitgaan.\n2. Skakel die rekenaar af ná skool.\n3. Maak die yskas se deur vinnig toe.\n\nDie kinders sit die plakkaat by die deur. Nou spaar die hele skool energie."
       }
     },
     "g2t4-kaartjie": {
@@ -483,7 +483,7 @@
       "objective": "AFRFAL-G2-T1-02-32",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter is anders as die prent?",
+        "prompt": "Watter prente is anders?",
         "options": {
           "a": "hond",
           "b": "muis",
@@ -1024,7 +1024,7 @@
           "c": "uitnodiging"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Lebo weet nie daarvan nie, so die partytjie is 'n verrassing."
+        "why": "Lebo weet nie daarvan nie. Dus is die partytjie 'n verrassing."
       },
       "answer": "a",
       "mixUps": {
@@ -1082,7 +1082,7 @@
           "b": "onthou"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Thabo sing vir Lebo, so hy onthou haar verjaarsdag."
+        "why": "Thabo het haar verjaarsdag onthou. Daarom sing hy vir haar."
       },
       "answer": "b",
       "mixUps": {
@@ -1835,7 +1835,7 @@
       "objective": "AFRFAL-G2-T1-05-03",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter begin met b?",
+        "prompt": "Watter prente begin met b?",
         "options": {
           "a": "bed",
           "b": "bok",
@@ -2139,7 +2139,7 @@
       "objective": "AFRFAL-G2-T2-02-21",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter is speelgoed?",
+        "prompt": "Wat is speelgoed?",
         "options": {
           "a": "aartappel",
           "b": "stoel",
@@ -2487,7 +2487,7 @@
           "b": "skoner"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Neo het opgeruim, so die kamer is nou skoner."
+        "why": "Neo het opgeruim. Daarom is die kamer nou skoner."
       },
       "answer": "b",
       "mixUps": {
@@ -2549,7 +2549,7 @@
           "c": "koud"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Zola het gewen, so haar ma is trots op haar."
+        "why": "Zola het gewen. Daarom is haar ma trots op haar."
       },
       "answer": "a",
       "mixUps": {
@@ -2602,7 +2602,7 @@
           "b": "maklik"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Thabo kan dit nog nie doen nie, so die som is moeilik."
+        "why": "Thabo kan dit nog nie doen nie. Dus is die som moeilik."
       },
       "answer": "a",
       "mixUps": {
@@ -2695,7 +2695,7 @@
           "c": "bang"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Ons gaap as ons moeg is."
+        "why": "Ons oë wil toegaan as ons moeg is."
       },
       "answer": "a",
       "mixUps": {
@@ -2772,7 +2772,7 @@
           "c": "teleurgestel"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Zola kan nie swem nie, so sy is teleurgestel."
+        "why": "Zola kan nie swem nie. Daarom is sy teleurgestel."
       },
       "answer": "c",
       "mixUps": {
@@ -2830,7 +2830,7 @@
           "c": "nat"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Die son is nog nie op nie, so Lerato staan vroeg op."
+        "why": "Die son is nog nie op nie. Lerato staan dus vroeg op."
       },
       "answer": "a"
     },
@@ -3329,7 +3329,7 @@
           "c": "dra"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Dit is koud, so Sipho dra 'n serp."
+        "why": "Dit is koud. Daarom dra Sipho 'n serp."
       },
       "answer": "c",
       "mixUps": {
@@ -5066,7 +5066,7 @@
       "objective": "AFRFAL-G2-T2-04-01",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter het die a-klank?",
+        "prompt": "Watter prente het die a-klank?",
         "options": {
           "a": "bed",
           "b": "kat",
@@ -6701,7 +6701,7 @@
       "objective": "AFRFAL-G2-T3-02-22",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter is klere?",
+        "prompt": "Wat is klere?",
         "options": {
           "a": "hemp",
           "b": "kortbroek",
@@ -7145,7 +7145,7 @@
           "c": "eet"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Lebo vind haar pen. Nou het sy dit. Soek is as ons dit nog nie het nie."
+        "why": "Lebo vind haar pen. Nou het sy dit. As ons soek, het ons dit nog nie."
       },
       "answer": "a",
       "mixUps": {
@@ -7318,7 +7318,7 @@
       "objective": "AFRFAL-G2-T3-02-26",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter is instrumente?",
+        "prompt": "Watter prente wys instrumente?",
         "options": {
           "a": "sokkies",
           "b": "tamatie",
@@ -7477,7 +7477,7 @@
       "objective": "AFRFAL-G2-T3-02-27",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter het baie proteïen?",
+        "prompt": "Watter kos het baie proteïen?",
         "options": {
           "a": "wortel",
           "b": "hoender",
@@ -7578,7 +7578,7 @@
           "c": "dors"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Na ete is ons vol."
+        "why": "Ná ete is ons vol."
       },
       "answer": "a"
     },
@@ -7866,14 +7866,14 @@
       "objective": "AFRFAL-G2-T3-02-30",
       "format": "word_bank",
       "af": {
-        "prompt": "Die baba ___ want hy is honger.",
+        "prompt": "Die baba ___, want hy is honger.",
         "options": {
           "a": "huil",
           "b": "lag",
           "c": "dans"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Die baba huil want hy is honger."
+        "why": "Die baba huil, want hy is honger."
       },
       "answer": "a"
     },
@@ -9613,7 +9613,7 @@
           "b": "gelukkig",
           "c": "gelukkiger"
         },
-        "hint": "Wat kom na gelukkiger?",
+        "hint": "Wat kom ná gelukkiger?",
         "why": "Gelukkig, gelukkiger, gelukkigste."
       },
       "answer": "a"
@@ -9629,7 +9629,7 @@
           "b": "groot",
           "c": "groter"
         },
-        "hint": "Wat kom na groter?",
+        "hint": "Wat kom ná groter?",
         "why": "Groot, groter, grootste."
       },
       "answer": "a"
@@ -9661,7 +9661,7 @@
           "b": "agter"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Lebo is eerste, so Sipho staan agter haar."
+        "why": "Lebo is eerste. Dus staan Sipho agter haar."
       },
       "answer": "b",
       "mixUps": {
@@ -9911,7 +9911,7 @@
       "objective": "AFRFAL-G2-T4-02-22",
       "format": "choose_one",
       "af": {
-        "prompt": "Wie sê wat die span doen?",
+        "prompt": "Wie besluit vir die span?",
         "options": {
           "a": "Die leier",
           "b": "Die bal",
@@ -10165,7 +10165,7 @@
           "c": "sterre"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Die park is vol vullis, so ons maak dit skoon."
+        "why": "Die park is vol vullis. Daarom maak ons dit skoon."
       },
       "answer": "a",
       "mixUps": {
@@ -10228,7 +10228,7 @@
           "c": "terg"
         },
         "hint": "Lees die sin. Watter woord maak sin?",
-        "why": "Die skoene is te klein, so hulle pas nie."
+        "why": "Die skoene is te klein. Daarom pas hulle nie."
       },
       "answer": "b",
       "mixUps": {
@@ -12583,14 +12583,14 @@
       "objective": "AFRFAL-G2-T4-05-06",
       "format": "word_bank",
       "af": {
-        "prompt": "Neo is ___ na die lang dag.",
+        "prompt": "Neo is ___ ná die lang dag.",
         "options": {
           "a": "moeg",
           "b": "koek",
           "c": "soek"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Na 'n lang dag is Neo moeg."
+        "why": "Ná 'n lang dag is Neo moeg."
       },
       "answer": "a",
       "mixUps": {
@@ -13603,7 +13603,7 @@
       "af": {
         "prompt": "Die kinders is nog honger.",
         "hint": "Lees die laaste sin.",
-        "why": "Die teks sê: “Na ete is die kinders nie meer honger nie.”"
+        "why": "Die teks sê: “Ná ete is die kinders nie meer honger nie.”"
       },
       "answer": "false",
       "mixUps": {
@@ -14134,7 +14134,7 @@
       "af": {
         "prompt": "Wanneer terg Riaan vir Zanele?",
         "options": {
-          "a": "na skool",
+          "a": "ná skool",
           "b": "met pouse",
           "c": "in die klas"
         },
@@ -14333,11 +14333,11 @@
         "prompt": "Wanneer skakel jy die rekenaar af?",
         "options": {
           "a": "voor skool",
-          "b": "na skool",
+          "b": "ná skool",
           "c": "met pouse"
         },
         "hint": "Lees reël 2.",
-        "why": "Reël 2: “Skakel die rekenaar af na skool.”"
+        "why": "Reël 2: “Skakel die rekenaar af ná skool.”"
       },
       "answer": "b",
       "mixUps": {
@@ -14366,7 +14366,7 @@
       "format": "true_false",
       "passage": "g2t4-energie",
       "af": {
-        "prompt": "Lig bly aan as jy uitgaan.",
+        "prompt": "Die lig bly aan as jy uitgaan.",
         "hint": "Lees reël 1.",
         "why": "Reël 1: “Skakel die lig af as jy uitgaan.”"
       },

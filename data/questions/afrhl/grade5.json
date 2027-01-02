@@ -232,7 +232,7 @@
     "t3-gedig": {
       "af": {
         "title": "Wintermôre",
-        "text": "Die ryp lê wit oor die veld,\ndie gras kraak onder my voet.\nMy asem maak 'n wolkie\nwat die opkomende son groet.\n\nMy vingers is soos yskasblokkies,\nmy neus is rooi en nat,\nmaar in my maag is Ma se pap\n'n warm, tevrede kat."
+        "text": "Die ryp lê wit oor die veld,\ndie gras kraak onder my voet.\nMy asem maak 'n wolkie\nwat die opkomende son groet.\n\nMy vingers is soos ysblokkies,\nmy neus is rooi en nat,\nmaar in my maag is Ma se pap\n'n warm, tevrede kat."
       }
     },
     "t4-fabel": {
@@ -459,7 +459,7 @@
         "options": {
           "a": "kort boodskappe",
           "b": "die tyd by elke boodskap",
-          "c": "die naam van wie die boodskap stuur",
+          "c": "die naam van die persoon wat die boodskap stuur",
           "d": "'n onderwerpreël bo-aan",
           "e": "'n opskrif in groot hoofletters"
         },
@@ -1164,7 +1164,7 @@
           "d": "Dit wys dat die dak van die huis stukkend is"
         },
         "hint": "Lees die woorde hardop. Waaraan laat die klank 'n mens dink?",
-        "why": "'Tik-tik-tik' klink soos druppels op 'n sinkdak, so die leser kan die reën amper hoor."
+        "why": "'Tik-tik-tik' klink soos druppels op 'n sinkdak, dus kan die leser die reën amper hoor."
       },
       "answer": "a",
       "passage": "t1-reen",
@@ -1576,7 +1576,7 @@
           "c": "of"
         },
         "hint": "Pas die twee dele by mekaar, of werk hulle teen mekaar?",
-        "why": "Die twee dele werk teen mekaar (sy wou speel, maar dit het gereën), so ons gebruik 'maar'. Ná 'omdat' sou die werkwoord aan die einde moes staan."
+        "why": "Die twee dele werk teen mekaar (sy wou speel, maar dit het gereën), dus gebruik ons 'maar'. Ná 'omdat' sou die werkwoord aan die einde moes staan."
       },
       "answer": "a",
       "mixUps": {
@@ -1613,7 +1613,7 @@
       "af": {
         "prompt": "Watter woord het vier lettergrepe?",
         "options": {
-          "a": "watermeloen",
+          "a": "televisie",
           "b": "olifant",
           "c": "sonneblom",
           "d": "skoolbus"
@@ -1724,7 +1724,7 @@
           "d": "Hulle bak nou 'n koek."
         },
         "hint": "Die toekomende tyd praat van wat nog gaan gebeur.",
-        "why": "Hulle sal 'n koek bak: 'sal' kom na die onderwerp en 'bak' aan die einde."
+        "why": "Hulle sal 'n koek bak: 'sal' kom ná die onderwerp en 'bak' aan die einde."
       },
       "answer": "a",
       "mixUps": {
@@ -2030,7 +2030,7 @@
       "af": {
         "prompt": "Die sin 'Wanneer begin die konsert' moet met 'n vraagteken eindig.",
         "hint": "Vra die sin iets, of sê dit iets?",
-        "why": "Waar: die sin begin met die vraagwoord 'Wanneer' en vra iets, so dit eindig met 'n vraagteken."
+        "why": "Waar: die sin begin met die vraagwoord 'Wanneer' en vra iets, dus eindig dit met 'n vraagteken."
       },
       "answer": "true",
       "mixUps": {
@@ -3083,7 +3083,7 @@
           "d": "P.B."
         },
         "hint": "Voorletters is die eerste letters van die voorname.",
-        "why": "Die voorname is Johannes Petrus, so die voorletters is J.P. (J.P. Botha)."
+        "why": "Die voorname is Johannes Petrus, dus is die voorletters J.P. (J.P. Botha)."
       },
       "answer": "a"
     },
@@ -3199,7 +3199,7 @@
       "af": {
         "prompt": "Die sin 'Die hond blaf hard.' is 'n saamgestelde sin.",
         "hint": "Tel hoeveel keer iemand of iets in die sin iets doen.",
-        "why": "Nie waar nie: die sin het net een gesegde (blaf), so dit is 'n enkelvoudige sin."
+        "why": "Nie waar nie: die sin het net een gesegde (blaf), dus is dit 'n enkelvoudige sin."
       },
       "answer": "false",
       "mixUps": {
@@ -3507,7 +3507,7 @@
           "d": "Die hond blaf."
         },
         "hint": "Luister na die klinkers, nie die eerste letters nie.",
-        "why": "Saans, staan, maan, laag: die aa-klank herhaal. 'Bennie bak bruin brood' is alliterasie."
+        "why": "Saans, staan, maan, laag: die aa-klank word herhaal. 'Bennie bak bruin brood' is alliterasie."
       },
       "answer": "a",
       "mixUps": {
@@ -3573,7 +3573,7 @@
           "d": "Die herfsblare is geel soos botter."
         },
         "hint": "Luister na die eerste klank van die woorde in elke reël.",
-        "why": "Sewe, sakke, suiker, staan, stoor: die s-klank herhaal aan die begin van woorde. Dit is alliterasie."
+        "why": "Sewe, sakke, suiker, staan, stoor: die s-klank word herhaal aan die begin van woorde. Dit is alliterasie."
       },
       "answer": "b",
       "mixUps": {
@@ -3711,7 +3711,7 @@
           "d": "\"Pa sê\" hy sal laat wees."
         },
         "hint": "In direkte rede staan Pa se presiese woorde tussen aanhalingstekens.",
-        "why": "Pa praat self, so 'hy' word 'ek', en sy woorde kom tussen aanhalingstekens."
+        "why": "Pa praat self, dus word 'hy' 'ek', en sy woorde kom tussen aanhalingstekens."
       },
       "answer": "a",
       "mixUps": {
@@ -4005,7 +4005,7 @@
           "d": "hees en seer geword"
         },
         "hint": "Lees die volgende sin: wat kon almal vir die eerste keer doen?",
-        "why": "In die stil nag het Uil se stem oor die hele vallei geklink, so almal kon hom hoor: dit het weergalm."
+        "why": "In die stil nag het Uil se stem oor die hele vallei geklink, dus kon almal hom hoor: dit het weergalm."
       },
       "answer": "a",
       "passage": "t3-uil",
@@ -4085,7 +4085,7 @@
       "format": "choose_one",
       "passage": "t3-navorsing",
       "af": {
-        "prompt": "In wat word 'n drama verdeel?",
+        "prompt": "Waarin word 'n drama verdeel?",
         "options": {
           "a": "tonele",
           "b": "strofes",
@@ -4114,7 +4114,7 @@
           "c": "'n tabel met temperature",
           "d": "'n landkaart"
         },
-        "hint": "Watter een wys stappe of gebeure met pyltjies na mekaar?",
+        "hint": "Watter een wys stappe of gebeure met pyltjies ná mekaar?",
         "why": "'n Vloeidiagram (volgordegrafiek) wys gebeure in volgorde, met pyltjies van een na die volgende."
       },
       "answer": "a"
@@ -4419,14 +4419,14 @@
       "format": "choose_one",
       "passage": "t3-gedig",
       "af": {
-        "prompt": "'My vingers is soos yskasblokkies.' Wat sê dit oor die spreker se vingers?",
+        "prompt": "'My vingers is soos ysblokkies.' Wat sê dit oor die spreker se vingers?",
         "options": {
           "a": "Hulle is baie koud",
           "b": "Hulle is vierkantig",
           "c": "Hulle is in die yskas",
           "d": "Hulle is warm"
         },
-        "hint": "Hoe voel 'n yskasblokkie?",
+        "hint": "Hoe voel 'n ysblokkie?",
         "why": "Die vergelyking wys die vingers is ysig koud. Dit is nie regtig ysblokkies nie."
       },
       "answer": "a",
@@ -4666,7 +4666,7 @@
           "d": "ooge"
         },
         "hint": "Dink aan 'n woord soos 'hoog': ons sê 'hoë berge'.",
-        "why": "Oog word oë: die g val weg en die trema (ë) wys waar die nuwe lettergreep begin."
+        "why": "Oog word oë: die g val weg en die deelteken (ë) wys waar die nuwe lettergreep begin."
       },
       "answer": "c",
       "mixUps": {
@@ -5127,7 +5127,7 @@
       "af": {
         "prompt": "'Vol' en 'leeg' is antonieme.",
         "hint": "Is die betekenisse dieselfde of teenoorgesteld?",
-        "why": "Waar: 'n vol bottel en 'n leë bottel is teenoorgesteldes, so 'vol' en 'leeg' is antonieme."
+        "why": "Waar: 'n vol bottel en 'n leë bottel is teenoorgesteldes, dus is 'vol' en 'leeg' antonieme."
       },
       "answer": "true",
       "mixUps": {
@@ -5166,7 +5166,7 @@
           "c": "Die kinders sal vinnig huis toe loop.",
           "d": "Die kinders het vinnig huis toe loop."
         },
-        "hint": "In die verlede tyd kom 'het' na die onderwerp. Waar staan die ander werkwoord?",
+        "hint": "In die verlede tyd kom 'het' ná die onderwerp. Waar staan die ander werkwoord?",
         "why": "Die kinders het vinnig huis toe geloop: 'het' kom ná die onderwerp, en 'geloop' (met ge-) staan aan die einde."
       },
       "answer": "b",
@@ -5386,7 +5386,7 @@
       "af": {
         "prompt": "In die sin \"Die hoender lê 'n eier.\" is \"die hoender\" die onderwerp.",
         "hint": "Vra: wie doen die handeling in die sin?",
-        "why": "Waar: die hoender doen die handeling (lê), so 'die hoender' is die onderwerp. Die voorwerp is 'n eier."
+        "why": "Waar: die hoender doen die handeling (lê), dus is 'die hoender' die onderwerp. Die voorwerp is 'n eier."
       },
       "answer": "true",
       "mixUps": {
@@ -5482,7 +5482,7 @@
           "c": "Dit het die hele nag; gereën."
         },
         "hint": "'n Kommapunt verbind twee volledige sinne wat bymekaar hoort.",
-        "why": "Albei dele is volledige sinne oor dieselfde idee, so 'n kommapunt kan hulle verbind."
+        "why": "Albei dele is volledige sinne oor dieselfde idee, dus kan 'n kommapunt hulle verbind."
       },
       "answer": "a"
     },
@@ -5520,7 +5520,7 @@
           "c": "klein"
         },
         "hint": "'n Oksimoron sit twee woorde saam wat teen mekaar werk.",
-        "why": "'n Reus is baie groot, so 'klein reus' sit twee teenoorgestelde idees saam. 'Groot' en 'sterk' pas net by 'n reus."
+        "why": "'n Reus is baie groot, dus sit 'klein reus' twee teenoorgestelde idees saam. 'Groot' en 'sterk' pas net by 'n reus."
       },
       "answer": "c",
       "mixUps": {
@@ -5982,7 +5982,7 @@
       "af": {
         "prompt": "Wat sal die gesin die meeste help om minder water te gebruik?",
         "options": {
-          "a": "Korter storte neem, want stort gebruik die meeste water",
+          "a": "Korter stort, want stort gebruik die meeste water",
           "b": "Minder water drink, want dit gebruik die meeste",
           "c": "Ophou om skottelgoed te was, want dit gebruik die meeste"
         },
@@ -6229,7 +6229,7 @@
           "d": "het gehou"
         },
         "hint": "Vra: wie het die handeling gedoen? Die onderwerp staan nie altyd eerste nie.",
-        "why": "Die bure het die partytjie gehou, so 'die bure' is die onderwerp. 'Gister' sê net wanneer."
+        "why": "Die bure het die partytjie gehou, dus is 'die bure' die onderwerp. 'Gister' sê net wanneer."
       },
       "answer": "a",
       "mixUps": {
@@ -6408,7 +6408,7 @@
       "af": {
         "prompt": "'Begin' en 'eindig' is sinonieme.",
         "hint": "Beteken die twee woorde dieselfde, of die teenoorgestelde?",
-        "why": "Nie waar nie: 'begin' en 'eindig' het teenoorgestelde betekenisse, so hulle is antonieme."
+        "why": "Nie waar nie: 'begin' en 'eindig' het teenoorgestelde betekenisse, dus is hulle antonieme."
       },
       "answer": "false",
       "mixUps": {

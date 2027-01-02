@@ -506,7 +506,7 @@
           "a": "'n prent van hul troeteldiere teken",
           "b": "'n hond koop",
           "c": "na die dieretuin gaan",
-          "d": "'n nuwe opname oor gunsteling-sporte maak"
+          "d": "'n nuwe opname oor gunstelingsportsoorte maak"
         },
         "hint": "Lees die laaste sin.",
         "why": "Die klas gaan 'n prent van hul troeteldiere teken."
@@ -1658,7 +1658,7 @@
           "2": "katjie",
           "3": "boompie"
         },
-        "hint": "Klein dinge kry -ie, -tjie of -pie.",
+        "hint": "Klein dinge kry -jie, -tjie of -pie.",
         "why": "kat - katjie, boom - boompie, hond - hondjie."
       },
       "answer": {
@@ -2206,7 +2206,7 @@
           "c": "Die kinders sal klas toe stap.",
           "d": "Die kinders het klas toe stap."
         },
-        "hint": "Die klok is klaar gelui. Soek nog 'n sin wat verby is.",
+        "hint": "Die klok het klaar gelui. Soek nog 'n sin wat verby is.",
         "why": "'Het' en 'gestap' pas by 'het gelui'. Albei is verby."
       },
       "answer": "a",
@@ -3727,8 +3727,8 @@
           "a": "hard",
           "b": "hart"
         },
-        "hint": "Twee woorde klink amper dieselfde. Dink aan wat elkeen beteken.",
-        "why": "Die hart klop. 'Hard' beteken nie sag nie: dit klink amper dieselfde, maar beteken iets anders."
+        "hint": "Die twee woorde klink dieselfde. Dink aan wat elkeen beteken.",
+        "why": "Die hart klop. 'Hard' beteken nie sag nie: dit klink dieselfde, maar beteken iets anders."
       },
       "answer": "b",
       "mixUps": {
@@ -3925,7 +3925,7 @@
           "d": "Juffrou sê vir Sipho dat sy laat is."
         },
         "hint": "Oor wie praat Juffrou? En waar staan die werkwoord ná 'dat'?",
-        "why": "Juffrou praat met Sipho, so 'jy' word 'hy'. Ná 'dat' staan die werkwoord aan die einde: dat hy laat is."
+        "why": "Juffrou praat met Sipho. Dus word 'jy' 'hy'. Ná 'dat' staan die werkwoord aan die einde: dat hy laat is."
       },
       "answer": "c",
       "mixUps": {
@@ -4178,7 +4178,7 @@
       "objective": "AFRFAL-G4-T3-02-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Volgens die notas, wat is 'n moraal?",
+        "prompt": "Wat is 'n moraal volgens die notas?",
         "options": {
           "a": "die eerste sin van 'n storie",
           "b": "'n dier wat soos 'n mens praat",
@@ -4986,7 +4986,7 @@
           "d": "Lerato sê: Ek het die boek gelees."
         },
         "hint": "In die direkte rede staan die spreker se eie woorde tussen aanhalingstekens. Hoe sou Lerato oor haarself praat?",
-        "why": "Lerato praat oor haarself, so 'sy' word 'ek'. Ná 'sê' kom 'n dubbelpunt, en haar woorde staan tussen aanhalingstekens."
+        "why": "Lerato praat oor haarself. Dus word 'sy' 'ek'. Ná 'sê' kom 'n dubbelpunt, en haar woorde staan tussen aanhalingstekens."
       },
       "answer": "a",
       "mixUps": {
@@ -5371,7 +5371,7 @@
           "d": "Ma word deur die koek gebak."
         },
         "hint": "In die bedrywende vorm begin die sin met die een wat die werk doen.",
-        "why": "Ma doen die werk, so sy kom eerste: Ma bak die koek."
+        "why": "Ma doen die werk. Dus kom sy eerste: Ma bak die koek."
       },
       "answer": "c",
       "mixUps": {
@@ -6706,7 +6706,7 @@
           "b": "die"
         },
         "hint": "Is dit 'n bepaalde appel, of net een appel?",
-        "why": "Ons praat van enige appel, so ons gebruik die onbepaalde lidwoord 'n."
+        "why": "Ons praat van enige appel. Daarom gebruik ons die onbepaalde lidwoord 'n."
       },
       "answer": "a"
     },
@@ -6821,7 +6821,7 @@
           "d": "Ons gespeel het sokker."
         },
         "hint": "In die verlede tyd het die sin twee werkwoorddele. Waar staan elkeen?",
-        "why": "Verlede tyd: Ons het sokker gespeel. 'Het' kom na die onderwerp, en die werkwoord kry ge- en staan aan die einde."
+        "why": "Verlede tyd: Ons het sokker gespeel. 'Het' kom ná die onderwerp, en die werkwoord kry ge- en staan aan die einde."
       },
       "answer": "c",
       "mixUps": {

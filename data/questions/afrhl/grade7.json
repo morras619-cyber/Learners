@@ -178,7 +178,7 @@
     "t1-toespraak": {
       "af": {
         "title": "Toespraak deur die hoofleier",
-        "text": "Goeiemôre, meneer die skoolhoof, onderwysers en mede-leerders.\n\nVerlede jaar het ons skool meer as 4 000 plastiekbottels weggegooi. Dit is genoeg om die hele saal te vul.\n\nEk glo ons kan beter doen. Ons is nie te klein om 'n verskil te maak nie, en ons is beslis nie te jonk nie.\n\nVanaf Maandag sal daar by elke klas 'n blou herwinningsdrom staan. Die munisipaliteit sal dit elke Vrydag kom haal. Die klas wat aan die einde van die kwartaal die meeste herwin, wen 'n piekniek.\n\nSommige mense sê herwinning is te veel moeite. Ek sê: wat is moeiliker, om 'n bottel in die regte drom te gooi, of om in 'n wêreld vol plastiek te woon?\n\nEk vra elkeen van julle: begin vandag. Dankie."
+        "text": "Goeiemôre, meneer die skoolhoof, onderwysers en medeleerders.\n\nVerlede jaar het ons skool meer as 4 000 plastiekbottels weggegooi. Dit is genoeg om die hele saal te vul.\n\nEk glo ons kan beter doen. Ons is nie te klein om 'n verskil te maak nie, en ons is beslis nie te jonk nie.\n\nVanaf Maandag sal daar by elke klas 'n blou herwinningsdrom staan. Die munisipaliteit sal dit elke Vrydag kom haal. Die klas wat aan die einde van die kwartaal die meeste herwin, wen 'n piekniek.\n\nSommige mense sê herwinning is te veel moeite. Ek sê: wat is moeiliker, om 'n bottel in die regte drom te gooi, of om in 'n wêreld vol plastiek te woon?\n\nEk vra elkeen van julle: begin vandag. Dankie."
       }
     },
     "t2-plakkaat": {
@@ -359,7 +359,7 @@
       "af": {
         "prompt": "Wat is die konflik in die kortverhaal?",
         "options": {
-          "a": "Anke moet kies tussen die toets en die ou man help",
+          "a": "Anke moet kies: betyds wees vir die toets, of die ou man help",
           "b": "Anke baklei met die skoolhoof",
           "c": "Die bus breek op pad skool toe",
           "d": "Die ou man wil nie hê sy moet help nie"
@@ -1119,7 +1119,7 @@
       "format": "choose_one",
       "passage": "t1-toespraak",
       "af": {
-        "prompt": "Watter soort taal gebruik die spreker in die eerste reël, 'Goeiemôre, meneer die skoolhoof, onderwysers en mede-leerders'?",
+        "prompt": "Watter soort taal gebruik die spreker in die eerste reël, 'Goeiemôre, meneer die skoolhoof, onderwysers en medeleerders'?",
         "options": {
           "a": "formele taal",
           "b": "informele taal, soos met 'n maat",
@@ -1167,7 +1167,7 @@
           "d": "personifikasie"
         },
         "hint": "Lees die opskrif hardop. Het die bottels regtig bankies geword, of word hulle net met bankies vergelyk?",
-        "why": "Bottels en bankies begin albei met 'n b: dit is alliterasie. Die bottels word regtig bankies, so dit is nie beeldspraak nie."
+        "why": "Bottels en bankies begin albei met 'n b: dit is alliterasie. Die bottels word regtig bankies, dus is dit nie beeldspraak nie."
       },
       "answer": "c",
       "passage": "t1-berig",
@@ -1380,7 +1380,7 @@
           "c": "word"
         },
         "hint": "Wanneer gaan die wedstryd plaasvind?",
-        "why": "Môre is in die toekoms, so ons gebruik die toekomende tyd met 'sal': die span sal speel."
+        "why": "Môre is in die toekoms, dus gebruik ons die toekomende tyd met 'sal': die span sal speel."
       },
       "answer": "b",
       "mixUps": {
@@ -1579,7 +1579,7 @@
           "c": "!"
         },
         "hint": "Is die sin 'n vraag, of wys dit 'n sterk gevoel?",
-        "why": "Die sin is 'n uitroep van bewondering, so dit eindig met 'n uitroepteken."
+        "why": "Die sin is 'n uitroep van bewondering, dus eindig dit met 'n uitroepteken."
       },
       "answer": "c",
       "mixUps": {
@@ -1786,7 +1786,7 @@
           "d": "Die kaptein bedank nou die skare."
         },
         "hint": "'Bedank' lyk in meer as een tydsvorm dieselfde. Waaraan ken jy die tyd dan?",
-        "why": "'Bedank' kry nooit 'ge-' nie, so net die helper wys die tyd: 'sal' wys vooruit."
+        "why": "'Bedank' kry nooit 'ge-' nie, dus wys net die helper die tyd: 'sal' wys vooruit."
       },
       "answer": "b",
       "mixUps": {
@@ -2074,7 +2074,7 @@
       "objective": "AFRHL-G7-T1-04-05",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter sin gebruik emotiewe taal om jou te laat voel?",
+        "prompt": "Watter sin gebruik emotiewe taal wat jou gevoelens wil roer?",
         "options": {
           "a": "Kyk na hierdie hartverskeurende foto van 'n hulpelose hondjie!",
           "b": "Die hondjie is drie maande oud.",
@@ -2378,7 +2378,7 @@
           "d": "fyn sand"
         },
         "hint": "Lees stap 3: wat gaan eerste in?",
-        "why": "Die houtskool gaan eerste in, so dit lê heel onder op die lap."
+        "why": "Die houtskool gaan eerste in, dus lê dit heel onder op die lap."
       },
       "answer": "a"
     },
@@ -2479,7 +2479,7 @@
           "e": "reëls wat aan die einde rym"
         },
         "hint": "Vergelyk dit met die resep vir die waterfilter. Wat het albei, en wat het net die resep?",
-        "why": "Die rigtingaanwysing het genommerde stappe, bevelsinne en 'n wenk. Dit het nie 'n lys van benodighede soos 'n resep nie, en dit rym nie."
+        "why": "Die rigtingaanwysing het genommerde stappe, bevelsinne en 'n wenk. Dit het nie 'n lys van benodigdhede soos 'n resep nie, en dit rym nie."
       },
       "answer": ["a", "b", "c"],
       "passage": "t2-roete"
@@ -3039,7 +3039,7 @@
       "objective": "AFRHL-G7-T2-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "'Die span het die beker gewen.' Watter sin is in die lydende vorm?",
+        "prompt": "'Die span het die beker gewen.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?",
         "options": {
           "a": "Die beker is deur die span gewen.",
           "b": "Die beker het die span gewen.",
@@ -3199,7 +3199,7 @@
           "d": "met die rooi hoed"
         },
         "hint": "Watter woordgroep beskryf 'n naamwoord in die sin?",
-        "why": "'met die rooi hoed' sê watter meisie: dit beskryf die naamwoord, so dit is 'n byvoeglike frase. 'in die koor' sê waar sy sing."
+        "why": "'met die rooi hoed' sê watter meisie: dit beskryf die naamwoord, dus is dit 'n byvoeglike frase. 'in die koor' sê waar sy sing."
       },
       "answer": "d",
       "mixUps": {
@@ -3307,7 +3307,7 @@
           "d": "breed"
         },
         "hint": "Twee dinge word vergelyk. Watter trap gebruik ons, en hoe spel ons dit?",
-        "why": "Ons vergelyk twee dinge, so ons gebruik die vergrotende trap: breed word breër (met 'n deelteken, nie drie e's nie)."
+        "why": "Ons vergelyk twee dinge, dus gebruik ons die vergrotende trap: breed word breër (met 'n deelteken, nie drie e's nie)."
       },
       "answer": "a",
       "mixUps": {
@@ -3563,7 +3563,7 @@
           "d": "Om die drama langer te maak"
         },
         "hint": "Wat kan die luisteraar nie doen nie?",
-        "why": "Die luisteraar kan niks sien nie, so die klankeffekte (wind, die deur, voetstappe) wys waar en wat gebeur."
+        "why": "Die luisteraar kan niks sien nie, dus wys die klankeffekte (wind, die deur, voetstappe) waar en wat gebeur."
       },
       "answer": "a",
       "mixUps": {
@@ -3989,7 +3989,7 @@
           "d": "Die spreker se naam moet in hoofletters met 'n dubbelpunt staan"
         },
         "hint": "Koppel Tak 1 en Tak 3: wat kan 'n luisteraar nie doen nie?",
-        "why": "Die luisteraar kan niks sien nie (Tak 1), so elke karakter se stem moet anders klink sodat hy weet wie praat en nie deurmekaar raak nie (Tak 3)."
+        "why": "Die luisteraar kan niks sien nie (Tak 1), dus moet elke karakter se stem anders klink sodat hy weet wie praat en nie deurmekaar raak nie (Tak 3)."
       },
       "answer": "b",
       "passage": "t3-navorsing",
@@ -4031,7 +4031,7 @@
           "d": "Tak 4 - Konvensies van die teks"
         },
         "hint": "Lees die punte onder elke tak. By watter tak se punte pas die nuwe punt die beste?",
-        "why": "Die verteller vertel wat die luisteraar nie kan sien of hoor nie, so die punt pas onder Tak 2."
+        "why": "Die verteller vertel wat die luisteraar nie kan sien of hoor nie, dus pas die punt onder Tak 2."
       },
       "answer": "c",
       "passage": "t3-navorsing",
@@ -4607,7 +4607,7 @@
           "d": "Dit is 'n spelfout"
         },
         "hint": "'Hoeke afsny' is 'n idioom, maar 'n haarsalon sny ook regtig.",
-        "why": "Dit is woordspeling: 'hoeke afsny' beteken jou werk haastig en slordig doen, maar 'n haarsalon sny ook letterlik hare."
+        "why": "Dit is woordspeling: (new joke with a real Afrikaans idiom, for example iemand se vlerke knip), maar 'n haarsalon sny ook letterlik hare."
       },
       "answer": "a",
       "mixUps": {
@@ -4883,7 +4883,7 @@
           "d": "R10",
           "e": "skoolsaal"
         },
-        "hint": "Watter woorde gee inligting, en watter woorde wil jou laat lus kry?",
+        "hint": "Watter woorde gee inligting, en watter woorde wil jou lus maak?",
         "why": "Onweerstaanbare en heerlike is oorredende gevoelstaal. Die prys en die plek is net inligting."
       },
       "answer": ["b", "c"]
@@ -5134,7 +5134,7 @@
       "objective": "AFRHL-G7-T3-04-05",
       "format": "word_bank",
       "af": {
-        "prompt": "My naam staan op die blou fles, so almal weet die fles is ___.",
+        "prompt": "My naam staan op die blou fles, dus weet almal die fles is ___.",
         "options": {
           "a": "my",
           "b": "ek",
@@ -5450,7 +5450,7 @@
           "d": "Dit is 'n storie"
         },
         "hint": "Wanneer word die notule gelees?",
-        "why": "'n Notule is 'n verslag van wat by 'n vergadering gebeur het, so dit word in die verlede tyd geskryf."
+        "why": "'n Notule is 'n verslag van wat by 'n vergadering gebeur het, dus word dit in die verlede tyd geskryf."
       },
       "answer": "a",
       "mixUps": {
@@ -5711,7 +5711,7 @@
       "format": "choose_one",
       "passage": "t4-grafiek",
       "af": {
-        "prompt": "Hoeveel leerders lees die meeste storieboeke?",
+        "prompt": "Hoeveel leerders lees meestal storieboeke?",
         "options": {
           "a": "8",
           "b": "14",
@@ -5767,7 +5767,7 @@
       "objective": "AFRHL-G7-T4-02-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoeveel leerders lees die meeste storieboeke of tydskrifte?",
+        "prompt": "Hoeveel leerders lees meestal storieboeke of tydskrifte?",
         "options": {
           "a": "8",
           "b": "5",
@@ -5790,7 +5790,7 @@
       "objective": "AFRHL-G7-T4-02-04",
       "format": "true_false",
       "af": {
-        "prompt": "Volgens die grafiek lees meer leerders niks nie as wat nuus lees.",
+        "prompt": "Volgens die grafiek is daar meer leerders wat niks lees nie as leerders wat nuus lees.",
         "hint": "Vergelyk die stawe vir 'Nuus' en 'Niks nie'.",
         "why": "Onwaar: 3 leerders lees nuus, en net 2 lees niks nie."
       },
@@ -6055,7 +6055,7 @@
       "objective": "AFRHL-G7-T4-04-01",
       "format": "word_bank",
       "af": {
-        "prompt": "Die tee was ___, so Sipho het gewag dat dit eers afkoel.",
+        "prompt": "Die tee was ___, dus het Sipho gewag dat dit eers afkoel.",
         "options": {
           "a": "warmste",
           "b": "louwarm",
@@ -6119,7 +6119,7 @@
       "af": {
         "prompt": "In die sin 'Die Drakensberg is hoog' is 'Drakensberg' 'n eienaam.",
         "hint": "Is dit die naam van een bepaalde plek, of van enige berg?",
-        "why": "Waar: die Drakensberg is die naam van 'n bepaalde bergreeks, so dit is 'n eienaam en kry 'n hoofletter."
+        "why": "Waar: die Drakensberg is die naam van 'n bepaalde bergreeks, dus is dit 'n eienaam en kry 'n hoofletter."
       },
       "answer": "true",
       "mixUps": {
@@ -6211,7 +6211,7 @@
       "objective": "AFRHL-G7-T4-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "'Die nuus word deur die omroeper gelees.' Watter sin is in die bedrywende vorm?",
+        "prompt": "'Die nuus word deur die omroeper gelees.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd?",
         "options": {
           "a": "Die omroeper lees die nuus.",
           "b": "Die omroeper het die nuus gelees.",
@@ -6354,7 +6354,7 @@
       "objective": "AFRHL-G7-T4-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "'Die brief is deur Zanele geskryf.' Watter sin is in die bedrywende vorm?",
+        "prompt": "'Die brief is deur Zanele geskryf.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd?",
         "options": {
           "a": "Zanele skryf die brief.",
           "b": "Die brief het Zanele geskryf.",
@@ -6362,7 +6362,7 @@
           "d": "Zanele is die brief geskryf."
         },
         "hint": "Wie doen die handeling? In watter tyd is die oorspronklike sin?",
-        "why": "Zanele is die doener, so sy word die onderwerp. 'Is ... geskryf' is verlede tyd, so ons skryf: Zanele het die brief geskryf."
+        "why": "Zanele is die doener, dus word sy die onderwerp. 'Is ... geskryf' is verlede tyd, so ons skryf: Zanele het die brief geskryf."
       },
       "answer": "c",
       "mixUps": {
