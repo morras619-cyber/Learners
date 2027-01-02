@@ -1804,7 +1804,7 @@ const negative: WordLesson = {
       "they [eat] = they [do eat]",
       "he [ate] = he [did eat]",
     ),
-    keep("Lwazi eats fish.", "Take it out and add 'not'. Which one is right?", [
+    tryOut("Take out 'does' and add 'not'. Which one is right?", [
       card(
         "Lwazi does not eat fish.",
         true,

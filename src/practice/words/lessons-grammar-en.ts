@@ -21,7 +21,7 @@ const comma: WordLesson[] = [
         "First find the things in the list. How many are there?",
         "Mia packed [socks] [shirts] and [shoes].",
       ),
-      keep("Mia packed socks shirts and shoes.", "Where does a comma do its job?", [
+      tryOut("Where does a comma do its job?", [
         card(
           "Mia packed socks, shirts and shoes.",
           true,
@@ -83,7 +83,7 @@ const colon: WordLesson = {
       "A colon says: here it comes! What stands before it must make sense alone.",
       "[Pack two things]: ...",
     ),
-    keep("Pack two things a towel and a cap.", "Read up to the colon and stop. Which one works?", [
+    tryOut("Read up to the colon and stop. Which one works?", [
       card(
         "Pack two things: a towel and a cap.",
         true,
