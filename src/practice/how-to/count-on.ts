@@ -66,7 +66,8 @@ export function howToCountOn(s: Setting): HowTo | null {
         newOnes(all, step) === crosses);
     return ok ? all : null;
   };
-  const nums = search(find(false)) ?? search(find(true));
+  const ownRow = own[3] < 0 ? null : own;
+  const nums = s.exact ? ownRow : (search(find(false)) ?? search(find(true)));
   if (!nums) return null;
   const w = words7(s).countOn;
   const [, b, c, d] = nums;

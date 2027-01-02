@@ -35,32 +35,34 @@ export function howToDivide(s: Setting): HowTo | null {
   // ÷ 20 is like ÷ 30, not like ÷ 43; if the level has such a number.
   const tens = (k: number) => k % 10 === 0;
   const canBeAlike = !list || list.some((k) => k !== d && k !== 10 && tens(k) === tens(d));
-  const x = search<Sum>(() => {
-    const by = power
-      ? d
-      : list
-        ? list[randomInt(s.rng, 0, list.length - 1)]
-        : randomInt(s.rng, Math.max(2, size), size * 10 - 1);
-    const q = randomInt(s.rng, long === 1 ? 2 : long + 1, long * 10 - 1);
-    const r = mine.r ? randomInt(s.rng, 1, by - 1) : 0;
-    const total = by * q + r;
-    if (
-      (by === d && !power) ||
-      (zerosOfPower(by) > 0 && !power) ||
-      q === mine.q ||
-      total > most ||
-      total === n
-    )
-      return null;
-    if (zeros(q) !== zeros(mine.q) || (r && r === mine.r)) return null;
-    if (canBeAlike && tens(by) !== tens(d)) return null;
-    // Digits that move must be told apart: 1 100 ÷ 100 has two the same.
-    const seen = String(q);
-    if (power && new Set(seen).size < seen.length) return null;
-    // 36 ÷ 4 is a times table: not harder, so not an example for 72 ÷ 4.
-    if (!r && by <= 10 && q <= 10) return null;
-    return { n: total, d: by, q, r };
-  }, 3000);
+  const x = s.exact
+    ? mine
+    : search<Sum>(() => {
+        const by = power
+          ? d
+          : list
+            ? list[randomInt(s.rng, 0, list.length - 1)]
+            : randomInt(s.rng, Math.max(2, size), size * 10 - 1);
+        const q = randomInt(s.rng, long === 1 ? 2 : long + 1, long * 10 - 1);
+        const r = mine.r ? randomInt(s.rng, 1, by - 1) : 0;
+        const total = by * q + r;
+        if (
+          (by === d && !power) ||
+          (zerosOfPower(by) > 0 && !power) ||
+          q === mine.q ||
+          total > most ||
+          total === n
+        )
+          return null;
+        if (zeros(q) !== zeros(mine.q) || (r && r === mine.r)) return null;
+        if (canBeAlike && tens(by) !== tens(d)) return null;
+        // Digits that move must be told apart: 1 100 ÷ 100 has two the same.
+        const seen = String(q);
+        if (power && new Set(seen).size < seen.length) return null;
+        // 36 ÷ 4 is a times table: not harder, so not an example for 72 ÷ 4.
+        if (!r && by <= 10 && q <= 10) return null;
+        return { n: total, d: by, q, r };
+      }, 3000);
   if (!x) return null;
   const answer = x.r ? s.m.mq.remainder(f(x.q), f(x.r)) : f(x.q);
   const second = sharing(s, x) ?? (s.grade >= 6 && x.q >= 10 ? longWay(s, x) : trying(s, x));
@@ -299,7 +301,7 @@ function trying(s: Setting, x: Sum): DoStep[] {
   const { n, d, q, r } = x;
   const ten = 10 ** (String(q).length - 1);
   // Easy numbers to try; never the child's own answer.
-  const mine = Number(plainNumber(s.own.answer));
+  const mine = s.exact ? 0 : Number(plainNumber(s.own.answer));
   const easy = [5, 2, 1].filter((k) => k !== mine);
   const low = q < 10 ? (easy.find((k) => k < q) ?? 1) : Math.floor(q / ten) * ten;
   const lo = low === q ? (q < 10 ? 1 : low - ten || ten / 2) : low;

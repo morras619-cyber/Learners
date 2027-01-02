@@ -6,7 +6,7 @@
 import { randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { W, box, disc, drawn, open, ringBox, text, type P, type Part } from "./draw";
-import { f, line, numbersIn, say, search, type HowTo, type Setting } from "./kit";
+import { f, line, numbersIn, say, search, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { digits, likeNumber, stepOn, words6, worths } from "./kit-6";
 import { movingDigits, zerosOfPower } from "./moving";
@@ -29,11 +29,16 @@ export function howToMultiply(s: Setting): HowTo | null {
   // × 100 stays × 100: then the digits move.
   const power = zerosOfPower(b) ? b : zerosOfPower(a) ? a : 0;
   if (power) {
-    const p = search(() => {
-      const n = likeNumber(s, power === b ? a : b, 3);
-      const fresh = n % 10 > 0 && n !== a && n !== b && n > 10;
-      return fresh && worths(n).length > 1 && front(worths(n)[0]) > 1 ? n : null;
-    });
+    const ownN = power === b ? a : b;
+    const p = ownOr(
+      s,
+      () => ownN,
+      () => {
+        const n = likeNumber(s, power === b ? a : b, 3);
+        const fresh = n % 10 > 0 && n !== a && n !== b && n > 10;
+        return fresh && worths(n).length > 1 && front(worths(n)[0]) > 1 ? n : null;
+      },
+    );
     // 40 × 100 or 7 × 100: another number of two digits.
     const n = p ?? randomInt(s.rng, 2, 9) * 10 + randomInt(s.rng, 2, 9);
     const [left, right] = power === b ? [n, power] : [power, n];
@@ -45,16 +50,20 @@ export function howToMultiply(s: Setting): HowTo | null {
     };
   }
   if ([a, b].every((n) => n < 100 && n % 10 === 0)) return tensByTens(s, own);
-  const x = search(() => {
-    const [p, q] = [likeNumber(s, a, 3), likeNumber(s, b, 3)];
-    const lead = front(worths(p)[0]) * front(worths(q)[0]);
-    // The zeros of the first block are only those of the tens and hundreds.
-    if (lead % 10 === 0 || lead < 4 || own.includes(p) || own.includes(q) || p === q) return null;
-    if (q % 10 === 1 || (worths(p).length === 1 && worths(q).length === 1)) return null;
-    // "How much is the 7 in 77 worth?" would have two answers.
-    if (s.grade > 5 && new Set(digits(q)).size < digits(q).length) return null;
-    return s.grade <= 5 && linesFor(q) === null ? null : { p, q };
-  }, 2000);
+  const ownPair = () => ({ p: a, q: b });
+  const x = s.exact
+    ? ownPair()
+    : search(() => {
+        const [p, q] = [likeNumber(s, a, 3), likeNumber(s, b, 3)];
+        const lead = front(worths(p)[0]) * front(worths(q)[0]);
+        // The zeros of the first block are only those of the tens and hundreds.
+        if (lead % 10 === 0 || lead < 4 || own.includes(p) || own.includes(q) || p === q)
+          return null;
+        if (q % 10 === 1 || (worths(p).length === 1 && worths(q).length === 1)) return null;
+        // "How much is the 7 in 77 worth?" would have two answers.
+        if (s.grade > 5 && new Set(digits(q)).size < digits(q).length) return null;
+        return s.grade <= 5 && linesFor(q) === null ? null : { p, q };
+      }, 2000);
   if (!x) return null;
   return {
     prompt: `${f(x.p)} × ${f(x.q)} = □`,
@@ -67,12 +76,16 @@ export function howToMultiply(s: Setting): HowTo | null {
 /** 40 × 6: six rows of 4 tens. */
 function inTens(s: Setting, ownBig: number, ownFew: number, bigFirst: boolean): HowTo | null {
   const w = words6(s).multiply;
-  const x = search(() => {
-    const t = randomInt(s.rng, 2, 9);
-    const n = randomInt(s.rng, 3, 9);
-    if (t * 10 === ownBig) return null;
-    return n === ownFew || (t * n) % 10 === 0 || linesFor(n) === null ? null : { t, n };
-  });
+  const x = ownOr(
+    s,
+    () => ({ t: ownBig / 10, n: ownFew }),
+    () => {
+      const t = randomInt(s.rng, 2, 9);
+      const n = randomInt(s.rng, 3, 9);
+      if (t * 10 === ownBig) return null;
+      return n === ownFew || (t * n) % 10 === 0 || linesFor(n) === null ? null : { t, n };
+    },
+  );
   if (!x) return null;
   const { t, n } = x;
   const [a, all] = [t * 10, t * n];
@@ -117,7 +130,7 @@ function tensByTens(s: Setting, own: number[]): HowTo | null {
   if (!half) return null;
   const [a, n] = numbersIn(half.prompt);
   const [b, start, end] = [n * 10, a * n, a * n * 10];
-  if (own.includes(a) || own.includes(b) || a === b) return null;
+  if (!s.exact && (own.includes(a) || own.includes(b) || a === b)) return null;
   const [whole, last] = [`${f(a)} × ${f(b)}`, `${f(start)} × 10 = ${f(end)}`];
   const split = w.tensTens(f(b), f(n), `${f(a)} × ${f(n)}`);
   const moving = movingDigits(s, start, 10, true).slice(0, -1);
@@ -252,7 +265,9 @@ function listFor(used: number[]): number[] {
 
 function byDoubling(s: Setting, a: number, b: number, said?: string): DoStep[] {
   const w = words6(s).multiply;
-  const used = linesFor(b)!;
+  const used = linesFor(b);
+  // Too many lines for one list: only with the child's own number, where there is the other way.
+  if (!used) return [];
   const list = listFor(used);
   const n = list.length;
   const how = (k: number) =>

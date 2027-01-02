@@ -36,7 +36,16 @@ export function howToTimes(s: Setting): HowTo | null {
   const closest = [...every].sort(
     (a, b) => Math.abs(a.u * a.k - ownSize) - Math.abs(b.u * b.k - ownSize),
   );
-  const options = same.length ? same : near.length ? near : closest.slice(0, 1);
+  // The child's own sum, once it is finished. Nothing times 0 can be put in groups.
+  const ownSum = { u: table, k: divide ? mine : first };
+  if (s.exact && (ownSum.u < 1 || ownSum.k < 1)) return null;
+  const options = s.exact
+    ? [ownSum]
+    : same.length
+      ? same
+      : near.length
+        ? near
+        : closest.slice(0, 1);
   if (!options.length) return null;
   const picked = pick(s.rng, options);
   const { u, k } = picked;
@@ -99,7 +108,7 @@ export function howToTimes(s: Setting): HowTo | null {
       array(w.putRows(groups, size)),
       turn(w.turn(size, groups)),
       // Counted the other way too, unless the child's own answer would be said there.
-      ...(multiples(k, u).includes(mine)
+      ...(!s.exact && multiples(k, u).includes(mine)
         ? []
         : [point(turn(w.countOther(groups, runOf(k))), { on: "rows", by: k })]),
       fresh(

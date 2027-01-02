@@ -144,6 +144,7 @@ export const ownSolutionAf: OwnSolutionMessages = {
     so: (sum) => `Dus is ${sum}.`,
     soCheck: (sum, back, first) =>
       `Dus is ${sum}. Toets: ${back}. Dit is die ${first} waarmee ons begin het.`,
+    check: (back, first) => `Toets: ${back}. Dit is die ${first} waarmee ons begin het.`,
     simpler: (k, sum) => `Deel die boonste en die onderste getal deur ${k}: ${sum}.`,
     lookAtBoth: "Sit die twee getalle onder mekaar, en vergelyk hulle.",
     sameCount: (n) => `Tel tot ${n}, en tel weer tot ${n}. Jy stop by dieselfde getal.`,

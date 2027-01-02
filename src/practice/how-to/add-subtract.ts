@@ -499,11 +499,23 @@ function addSubtract(s: Setting): HowTo | null {
   const close = !add && isClose(own[0], own[1]);
   // From 100 in Grade 4: counters in a place value table, with the digits in columns under them.
   const trades = !close && s.grade >= 4 && Math.max(big, ...own) >= 100;
-  const picked = close
-    ? pickClose(s, max, own)
-    : small
-      ? pickSmall(s, add, max, own)
-      : pickLike(s, add, max, own, trades ? 4 : 3);
+  // CAPS Grade 3 takes away in parts along a line; opening a hundred comes with Grade 4.
+  const fromJumps = (...nums: number[]) =>
+    close || Math.max(...nums) < 100 || nums[1] < 10 || s.grade <= 3;
+  /** The child's own numbers; the bigger one first where the lesson jumps from there. */
+  const ownSum = (): Sum => {
+    const [a, b] = own;
+    const answer = add ? a + b : a - b;
+    const swap = isSwapped(s, add) && fromJumps(b, a, answer);
+    return { ...(swap ? { x: b, y: a } : { x: a, y: b }), add, answer };
+  };
+  const picked = s.exact
+    ? ownSum()
+    : close
+      ? pickClose(s, max, own)
+      : small
+        ? pickSmall(s, add, max, own)
+        : pickLike(s, add, max, own, trades ? 4 : 3);
   if (!picked) return null;
   const { x, y, answer } = picked;
   const passes = passesTen(x, y, add);
@@ -523,8 +535,7 @@ function addSubtract(s: Setting): HowTo | null {
           : add
             ? addApart(s, picked)
             : takeApart(s, picked);
-  // CAPS Grade 3 takes away in parts along a line; opening a hundred comes with Grade 4.
-  const jumpsFirst = close || Math.max(x, y, answer) < 100 || y < 10 || s.grade <= 3;
+  const jumpsFirst = fromJumps(x, y, answer);
   const swapped = jumpsFirst && isSwapped(s, add);
   const [left, right] = swapped ? [y, x] : [x, y];
   return {

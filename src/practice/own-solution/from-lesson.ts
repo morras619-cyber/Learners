@@ -190,7 +190,11 @@ export function fromLesson(kind: string, q: Finished, words: Words): Solution | 
       const back = `${nice(q.answer)} ${BACK[sum.op]} ${f(sum.b)} = ${f(sum.a)}`;
       const undone = { "+": answer - sum.b, "−": answer + sum.b, "×": answer / sum.b }[sum.op];
       if ((undone ?? answer * sum.b) !== sum.a) return steps;
-      return [...steps, say(t.soCheck(filled, back, f(sum.a)), line(filled))];
+      // The sum is said once.
+      const words = last.includes(filled)
+        ? t.check
+        : (...said: [string, string]) => t.soCheck(filled, ...said);
+      return [...steps, say(words(back, f(sum.a)), line(filled))];
     }
     if (!/□/.test(whole) || !/=/.test(whole) || last.includes(filled)) return steps;
     return [...steps, say(t.filled(filled), line(filled))];

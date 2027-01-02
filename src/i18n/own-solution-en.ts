@@ -167,6 +167,7 @@ export const ownSolutionEn = {
     so: (sum: S) => `So ${sum}.`,
     soCheck: (sum: S, back: S, first: S) =>
       `So ${sum}. Check: ${back}. That is the ${first} we started with.`,
+    check: (back: S, first: S) => `Check: ${back}. That is the ${first} we started with.`,
     simpler: (k: S, sum: S) => `Divide the top and the bottom by ${k}: ${sum}.`,
     lookAtBoth: "Put the two numbers under each other, and compare them.",
     sameCount: (n: S) => `Count to ${n}, and count to ${n} again. You stop at the same number.`,
