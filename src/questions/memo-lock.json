@@ -385,6 +385,13 @@
       "now": "38e0f8db21a9029a",
       "why": "Afrikaans wording of the memo only, same facts and the same accepted answers.",
       "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-04-W1",
+      "was": "07031fa062e3c2c8",
+      "now": "b751263cb7c18709",
+      "why": "Extra accepted answer, nothing removed: yskoud, which the Grade 7 question already accepts.",
+      "decision": "FD-0142"
     }
   ],
   "memos": {

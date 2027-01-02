@@ -215,7 +215,7 @@
         "prompt": "Skryf die antoniem (teenoorgestelde) van \"warm\".",
         "model": "koud",
         "points": ["Skryf “koud”"],
-        "accept": ["koud", "koel"]
+        "accept": ["koud", "koel", "yskoud"]
       },
       "pointsEn": ["Writes “koud”"]
     },
