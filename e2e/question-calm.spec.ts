@@ -469,7 +469,7 @@ test("pictures to tap with larger text: every picture and word stays inside its 
 
 for (const [grade, afrikaans, kind] of [
   [2, false, "typed"],
-  [3, true, "typed"],
+  [7, true, "ems.total-cost"],
   [7, false, "ems.total-cost"],
 ] as const)
   test(`Grade ${grade} ${afrikaans ? "Afrikaans" : "English"}: on a phone on its side no answer in a story lesson is covered, and the story can be read`, async ({
@@ -529,6 +529,151 @@ for (const [grade, afrikaans, kind] of [
     }
     expect(asked, "answers were looked at").toBeGreaterThan(0);
   });
+
+test("the story of a lesson can be reached with the keyboard as soon as the phone is turned", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const id = await childOf(page, 2);
+  const [round] = rounds(id, "round", "typed");
+  await openRound(page, round);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await button(page, "Show me how").click();
+  const lesson = page.getByTestId("tutor-do");
+  const story = lesson.getByTestId("tutor-prompt");
+  const scrolls = () => story.evaluate((x) => x.scrollHeight > x.clientHeight + 1);
+  const next = lesson.getByRole("button", { name: /^Next/ });
+  const showMe = lesson.getByTestId("act-show-me");
+  // To a step where the child does something: then the story gives up room on a phone on its side.
+  while (!(await showMe.count())) await next.click();
+  await expect(story).not.toHaveAttribute("tabindex");
+  // Narrow enough that the story takes more than the two lines it gets.
+  await page.setViewportSize({ width: 568, height: 320 });
+  expect(await scrolls()).toBe(true);
+  await expect(story).toHaveAttribute("tabindex", "0");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(story).not.toHaveAttribute("tabindex");
+});
+
+/** The things to choose in a science, geography, history, technology or money lesson. */
+async function everyAnswerInSight(page: Page, grade: number, afrikaans: boolean, key: string) {
+  const id = await childOf(page, grade, afrikaans);
+  const [round] = rounds(id, "round", `id:${key}`);
+  await openRound(page, round);
+  const hint = button(page, /^(Hint|Wenk)$/);
+  if (await hint.count()) await hint.click();
+  await button(page, /^(Show me how|Wys my hoe)$/).click();
+  const lesson = page.getByTestId("subject-tutor");
+  await expect(lesson).toBeVisible();
+  // Answers and compass letters; a place in the picture is part of the picture.
+  const answers = lesson.locator("[data-act]:not([data-spot])");
+  const next = lesson.getByRole("button", { name: /^(Next|Volgende)/ });
+  let asked = 0;
+  const look = async (when: string) => {
+    for (const size of [
+      { width: 844, height: 390 },
+      { width: 667, height: 375 },
+    ]) {
+      await page.setViewportSize(size);
+      const found = await lesson.evaluate((d) => {
+        const foot = d.querySelector(".sticky")!.getBoundingClientRect().top;
+        const out: string[] = [];
+        for (const b of d.querySelectorAll<HTMLElement>("[data-act]:not([data-spot])")) {
+          // After the right answer a low screen leaves out the others.
+          if (!b.checkVisibility()) continue;
+          const r = b.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > foot + 1) out.push(`behind the buttons: ${b.innerText}`);
+          if (r.width < 47.5 || r.height < 47.5) out.push(`too small to tap: ${b.innerText}`);
+        }
+        const picture = d.querySelector("[data-testid=tutor-scene] svg")!.getBoundingClientRect();
+        if (picture.height < 75 || picture.bottom > foot + 1) out.push("the picture");
+        return out;
+      });
+      expect(found, `${size.width}px, ${when}`).toEqual([]);
+    }
+  };
+  for (let step = 1; step < 15; step++) {
+    const count = await answers.count();
+    if (count) {
+      asked++;
+      await look(`step ${step}`);
+      // After an answer: the reply may be longer than the question.
+      await answers.first().click();
+      if (await answers.count()) await look(`step ${step}, after an answer`);
+      const run = lesson.getByTestId("run");
+      if (await run.count()) await run.click();
+    }
+    const showMe = lesson.getByTestId("act-show-me");
+    if (await showMe.count()) await showMe.click();
+    if (!(await next.count())) break;
+    await next.click();
+  }
+  expect(asked, "steps with answers were looked at").toBeGreaterThan(0);
+}
+
+for (const [what, grade, afrikaans, key] of [
+  ["science, three long answers", 6, false, "NST-G6-T3-01-03-Q2"],
+  ["science in Afrikaans", 6, true, "NST-G6-T3-01-03-Q2"],
+  ["the letters of the compass in Afrikaans", 4, true, "SSG-G4-T2-01-04-Q5"],
+] as const)
+  test(`a phone on its side: every answer of a subject lesson is in sight (${what})`, async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    await everyAnswerInSight(page, grade, afrikaans, key);
+  });
+
+test.describe("with the new screens switched off", () => {
+  test.use({ baseURL: "http://localhost:3100" });
+  test("a phone on its side: every answer of a science lesson is in sight", async ({ page }) => {
+    test.setTimeout(150_000);
+    await everyAnswerInSight(page, 6, false, "NST-G6-T3-01-03-Q2");
+  });
+});
+
+test("large text: the child's own question stays on its board at the end of a lesson", async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  const id = await childOf(page, 2);
+  const [round] = rounds(id, "round", "typed");
+  await openRound(page, round);
+  await button(page, "Show me how").click();
+  const lesson = page.getByTestId("tutor-do");
+  const own = lesson.locator("[data-testid=tutor-scene] [data-fit]");
+  const ready = lesson.getByRole("button", { name: "I'm ready!" });
+  const next = lesson.getByRole("button", { name: /^Next/ });
+  const showMe = lesson.getByTestId("act-show-me");
+  for (let i = 0; i < 20 && !(await ready.count()); i++) {
+    if (await showMe.count()) await showMe.click();
+    await next.click();
+  }
+  expect((await own.innerText()).length).toBeGreaterThan(90);
+  for (const [width, height, percent] of [
+    [320, 568, 150],
+    [375, 553, 200],
+    [390, 844, 200],
+    [844, 390, 150],
+    [375, 553, 100],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate((p) => (document.documentElement.style.fontSize = `${p}%`), percent);
+    const over = () =>
+      lesson.evaluate((d) => {
+        const board = d.querySelector("[data-testid=tutor-scene]")!.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(d.querySelector("[data-testid=tutor-scene] [data-fit]")!);
+        return [...range.getClientRects()].filter(
+          (r) =>
+            r.top < board.top - 1 ||
+            r.bottom > board.bottom + 1 ||
+            r.left < board.left ||
+            r.right > board.right,
+        ).length;
+      });
+    await expect.poll(over, `${width}px, ${percent}% text`).toBe(0);
+  }
+});
 
 /** Presses Tab often enough to go round, and says what got the focus outside the window. */
 async function tabsOutside(page: Page, window: string) {

@@ -162,11 +162,17 @@ export function TutorDo(props: Props) {
   // A long story that scrolls in its own place can be reached with the keyboard too.
   const story = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    const el = story.current;
-    if (!el) return;
-    if (el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY === "auto")
-      el.tabIndex = 0;
-    else el.removeAttribute("tabindex");
+    const check = () => {
+      const el = story.current;
+      if (!el) return;
+      if (el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY === "auto")
+        el.tabIndex = 0;
+      else el.removeAttribute("tabindex");
+    };
+    check();
+    // A phone that is turned, a window that is made smaller.
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
   }, [i, doing, second]);
   // The keyboard goes where the work is: the place to tap, then "Next".
   useEffect(() => {
@@ -354,7 +360,7 @@ export function TutorDo(props: Props) {
             style={{ "--room": keys ? "27dvh" : "34dvh" } as CSSProperties}
             className={`relative min-h-28 w-full flex-1 ${look.scene(older)}`}
           >
-            <FitPicture>
+            <FitPicture words={mine && !!own}>
               {mine && own && ownVisual && (empty || isOwn) ? (
                 <div
                   data-testid="own-question"
