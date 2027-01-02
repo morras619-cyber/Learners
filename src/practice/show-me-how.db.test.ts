@@ -337,7 +337,9 @@ describe("why the answer is right (src/practice/why)", () => {
       expect(reloaded.explained.tutor).toBeNull();
       const later = await told(h, reloaded.explained);
       expect(later.workedStep).toBe(live.workedStep);
-      expect(later).not.toHaveProperty("handsOn");
+      // Both kinds have a worked solution: after a reload the child gets the same steps again.
+      expect(later.tutor).toEqual(live.tutor);
+      expect(JSON.stringify(later.tutor)).toContain(last.explained.correctAnswer);
     },
   );
 

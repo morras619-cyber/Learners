@@ -4,22 +4,44 @@ Date: 2 January 2027. Counted from the code and the question files by
 `npx tsx --tsconfig tsconfig.json scripts/review/own-question-solutions.ts`. Nothing here is
 teacher-reviewed, and nothing here measures learning.
 
-**In short:** two of the 99 kinds of maths question now walk through the child's own question step
-by step. Most maths gets a short explanation with the child's own numbers. No other subject has
-steps for the child's own question: the child gets one stored text of about 8 to 21 words.
+**In short:** 62 of the 99 kinds of maths question now walk through the child's own question step
+by step; 794 of the 1 054 question links are of such a kind. In a sweep of 89 160 drawn questions of
+the 60 kinds added last, 94% had their steps; the others keep the short explanation. No other subject
+has steps for the child's own question: the child gets one stored text of about 8 to 21 words.
 
 ## Maths (99 kinds made by code, 1 054 question links, Grades 1 to 7)
 
-| What the child gets about the own question                                  | Kinds | Question links |
-| --------------------------------------------------------------------------- | ----- | -------------- |
-| The whole question worked through, a second way and a check (prime factors) | 1     | 2              |
-| Steps of it with the lesson's method (ordering numbers, built earlier)      | 1     | 49             |
-| A short why only, usually about three sentences, with the own numbers       | 91    | 897            |
-| Only the line stored with the question, usually one sentence                | 6     | 106            |
+| What the child gets about the own question                                                                                         | Kinds | Question links |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ----- | -------------- |
+| The whole question worked through: prime factors, ordering numbers, and 60 kinds by the lesson of that kind with their own numbers | 62    | 794            |
+| A short why only, usually about three sentences, with the own numbers                                                              | 35    | 257            |
+| Only the line stored with the question, usually one sentence                                                                       | 2     | 3              |
 
-The six are `count-on`, `place-value`, `add-zero`, `multiple-of`, `factor-of` and
-`shape-property-problem`. Some of their lines do hold a reason ("72 ÷ 12 = 6 with nothing left
-over"). Of these 97 kinds without own steps, 87 have a lesson, but it works **another** example.
+The two are `add-zero` and `shape-property-problem`.
+
+### How a lesson becomes the solution of the child's own question
+
+`src/practice/own-solution/from-lesson.ts` gives the lesson of that kind the child's numbers in place
+of drawn ones. It is used only when the lesson ends with the stored answer, every number of the
+question is in it, and it fits a small phone; else the short why stays, as for about one question in
+sixteen. Least often served: whole numbers below zero (a third: only numbers up to 11 and small sums),
+data summary (half: not the mode), simple interest (six in ten) and factors (seven in ten).
+`from-lesson.test.ts` checks every template, level and language.
+
+29 lesson kinds stay with the short why. In nine the lesson is about its own picture and the child's
+picture has to be read instead (graphs, tallies, pie charts, counting, patterns in shapes). Fifteen are
+short recall (names of shapes, angles and lines, odd or even, calendar). Five lessons cannot take any
+numbers they are given (`powers-mixed`, `number-properties`, `add-zero`, `enlargement`,
+`share-equally`).
+
+A picture is refused, and with it that way of working, when its smallest words would be under about
+10 pixels high on the smallest phone (375 by 553). Where the second way is refused, the first stands
+alone.
+
+After "Show me the answer" one new question of the same kind follows for every kind that is switched
+on, also when this one question itself had only the short why: then the child sees the answer, the
+short why and "Try a new one". About one question in a hundred has no fair new one (counting in 5s in
+Grade 1, for example: the numbers run out); the way on is then the next question.
 
 ### What prime factors now does
 
@@ -31,7 +53,7 @@ over"). Of these 97 kinds without own steps, 87 have a lesson, but it works **an
   steps wait behind their button, as before. Looking is not recorded.
 - After "Show me the answer" one new question of the same kind follows, to try alone, on website and
   phone. Before, only a second wrong answer brought one. It is stored as a try after help, so it never
-  counts as the child's own work, and nothing follows it. Every other kind stays as it was.
+  counts as the child's own work, and nothing follows it.
 - Taken as known, not proved: the short list of first primes that the lesson starts with, and that a
   number ending in 0 or 5 is the only kind that 5 fits into. Only a last number that is not on the
   list is proved prime.
