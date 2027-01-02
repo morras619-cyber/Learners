@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -64,7 +65,7 @@ async function BackLink({ params }: { params: Promise<{ childId: string }> }) {
 export default function ChildPage({ params }: PageProps<"/account/children/[childId]/edit">) {
   return (
     <Page title={<ParentText of={(w) => w.titles.childProfile} />}>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <EditChild params={params} />
       </Suspense>
       <Suspense>

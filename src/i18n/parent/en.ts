@@ -519,7 +519,10 @@ export const parentEn = {
     back: "Back to progress",
     saved: "Saved.",
     none: "Not chosen",
-    weeks: (w: string) => `(Week${/^\d+$/.test(w) ? "" : "s"} ${w})`,
+    // "Not given in CAPS" is no week.
+    weeks: (w: string) => (/\d/.test(w) ? `(Week${/^\d+$/.test(w) ? "" : "s"} ${w})` : ""),
+    /** Under the form, where a topic has no Afrikaans name yet; never in English. */
+    englishNames: "",
     save: "Save",
   },
 

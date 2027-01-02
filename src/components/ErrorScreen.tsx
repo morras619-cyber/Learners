@@ -6,6 +6,7 @@
  * No server-only code, so the client error pages can use it.
  */
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 export function ErrorScreen({
   title,
@@ -13,13 +14,15 @@ export function ErrorScreen({
   code,
   homeHref = "/",
   homeLabel = "Go to the home page",
+  retryLabel = "Try again",
   onRetry,
 }: {
-  title: string;
-  message: string;
+  title: ReactNode;
+  message: ReactNode;
   code?: string;
   homeHref?: string;
   homeLabel?: string;
+  retryLabel?: string;
   onRetry?: () => void;
 }) {
   return (
@@ -49,7 +52,7 @@ export function ErrorScreen({
             onClick={onRetry}
             className="min-h-12 rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white hover:bg-blue-800"
           >
-            Try again
+            {retryLabel}
           </button>
         )}
         <Link

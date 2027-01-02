@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -127,7 +128,7 @@ export default function MissionsPage({
 }: PageProps<"/account/children/[childId]/missions">) {
   return (
     <Page title={<ParentText of={(w) => w.titles.missions} />}>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Missions params={params} searchParams={searchParams as Promise<{ notice?: string }>} />
       </Suspense>
     </Page>

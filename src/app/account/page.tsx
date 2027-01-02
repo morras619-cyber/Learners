@@ -11,7 +11,7 @@ import {
   parentTitle,
 } from "@/components/ParentLanguage";
 import { ChosenNow } from "@/components/parent/ChosenNow";
-import { ParentBody, ParentHead, ParentPage } from "@/components/parent/ParentPage";
+import { ParentBody, ParentHead, ParentPage, ParentLoading } from "@/components/parent/ParentPage";
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { familyOverview } from "@/dashboard/dashboard";
@@ -550,7 +550,7 @@ function Account({ searchParams }: PageProps<"/account">) {
   if (getConfig().intelligentHome)
     return (
       <ParentPage>
-        <Suspense fallback={<p className="p-6 text-base">Loading...</p>}>
+        <Suspense fallback={<ParentLoading />}>
           <AccountPanel searchParams={searchParams as Promise<Search>} />
         </Suspense>
       </ParentPage>
@@ -563,7 +563,7 @@ function Account({ searchParams }: PageProps<"/account">) {
         </Suspense>
       }
     >
-      <Suspense fallback={<p className="text-base">Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <AccountPanel searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </Page>

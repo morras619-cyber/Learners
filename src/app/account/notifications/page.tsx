@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PushButton } from "@/components/PushButton";
@@ -186,7 +187,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Search> }) {
 export default function NotificationsPage({ searchParams }: PageProps<"/account/notifications">) {
   return (
     <Page title={<ParentText of={(w) => w.notify.title} />}>
-      <Suspense fallback={<p className="text-base">Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Panel searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </Page>

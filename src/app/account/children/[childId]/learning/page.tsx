@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ParentPage, ParentWaiting } from "@/components/parent/ParentPage";
+import { ParentPage, ParentWaiting, ParentLoading } from "@/components/parent/ParentPage";
 import { Page } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { htmlLang } from "@/i18n/languages";
@@ -74,9 +74,7 @@ export default function LearningPage(props: Props) {
     <Suspense
       fallback={
         <Page title="Wraggies">
-          <p>
-            Loading... <span lang="af-ZA">Laai tans...</span>
-          </p>
+          <ParentLoading />
         </Page>
       }
     >

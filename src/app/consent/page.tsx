@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -18,7 +19,7 @@ export default function ConsentPage() {
       <p className="text-base">
         To use Wraggies you need to agree to the current Terms and Privacy Notice.
       </p>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Gate />
       </Suspense>
       <p className="text-base">

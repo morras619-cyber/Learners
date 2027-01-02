@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -103,7 +104,7 @@ async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
 export default function EditEventPage({ params }: PageProps<"/account/calendar/event/[eventId]">) {
   return (
     <Page title={<ParentText of={(w) => w.event.changeTitle} />}>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <EditEvent params={params} />
       </Suspense>
       <Link href="/account/calendar" className="min-h-12 text-blue-700 underline">

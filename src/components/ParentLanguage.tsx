@@ -1,6 +1,6 @@
 /**
  * LE8.25: the parts every parent page shares to be in the parent's language. The language is only
- * known once the request is read, so a page's title and links wait for it (English until then).
+ * known once the request is read, so a page's title and links wait for it.
  */
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
@@ -10,18 +10,20 @@ import { parentWords, type ParentWords } from "@/i18n/parent";
 import { getConfig } from "@/lib/config";
 import { parentLanguage } from "@/lib/parent-language";
 
-type Of = (w: ParentWords) => string;
+type Of = (w: ParentWords, language: Language) => string;
 
 async function Words({ of }: { of: Of }) {
   const language = await parentLanguage();
-  const text = of(parentWords(language));
+  const text = of(parentWords(language), language);
   return language === "en" ? text : <span lang={htmlLang(language)}>{text}</span>;
 }
 
 /** One title or link text outside the page's own waiting part. */
 export function ParentText({ of }: { of: Of }) {
+  // Until the language is known: dots, never an English title on an Afrikaans page.
+  const waiting = getConfig().intelligentHome ? "•••" : of(parentWords("en"), "en");
   return (
-    <Suspense fallback={of(parentWords("en"))}>
+    <Suspense fallback={waiting}>
       <Words of={of} />
     </Suspense>
   );
@@ -29,7 +31,8 @@ export function ParentText({ of }: { of: Of }) {
 
 /** The browser tab's title. */
 export async function parentTitle(of: Of): Promise<Metadata> {
-  return { title: `${of(parentWords(await parentLanguage()))} - Wraggies` };
+  const language = await parentLanguage();
+  return { title: `${of(parentWords(language), language)} - Wraggies` };
 }
 
 /** Marks a page's words as Afrikaans for screen readers; nothing in English (the site's own). */

@@ -706,7 +706,7 @@ const WORDS = [
         introCentre: (n) =>
           `Oefentoetse wat ${n} in die Eksamensentrum gedoen het, of voor 'n toets of eksamen op die kalender. Dit word apart gehou van gewone oefening en verander nie ${n} se vordering nie. Dit bly hier totdat u dit uitvee.`,
         noneCentre: (n) =>
-          `Nog geen oefentoetse nie. ${n} kan een in die Eksamensentrum begin, of by 'n toets of eksamen op hul kalender, oor onderwerpe met vrae in die toep.`,
+          `Nog geen oefentoetse nie. ${n} kan een in die Eksamensentrum begin, of by 'n toets of eksamen op hul kalender, oor onderwerpe met vrae in Wraggies.`,
         quick: "Vinnige toets: ",
         marks: (got, of) => `${got} uit ${of} punte`,
         notFinished: (n, of) => `Nie klaar nie (${n} van ${of} beantwoord)`,
@@ -722,7 +722,7 @@ const WORDS = [
           `Tyd gebruik: ${s(n, "minuut", "minute")} (voorgestel omtrent ${about}).`,
         suggested: (about) => `Voorgestelde tyd: omtrent ${about} minute.`,
         guide:
-          "Die toep merk 'n antwoord self net wanneer dit seker is. Geskrewe antwoorde waaroor dit nie seker kan wees nie, moet u met die nasienriglyn nagaan. Die toets is 'n riglyn, nie die skool se punt nie, en een toets is nie genoeg om te sê 'n onderwerp is moeilik nie.",
+          "Wraggies merk 'n antwoord self net wanneer dit seker is. Geskrewe antwoorde waaroor dit nie seker kan wees nie, moet u met die nasienriglyn nagaan. Die toets is 'n riglyn, nie die skool se punt nie, en een toets is nie genoeg om te sê 'n onderwerp is moeilik nie.",
         metBefore: (k, n) =>
           `${k} van hierdie vrae was nie vir ${n} nuut nie. 'n Toets vra eers nuwe vrae en gebruik vroeëre vrae wanneer daar nie genoeg is nie. 'n Regte antwoord op 'n vraag wat al gesien is, wys dalk net dat ${n} dit onthou.`,
         perTopic: "Punte per onderwerp",
@@ -737,7 +737,7 @@ const WORDS = [
         notIn: "Nie in hierdie oefentoets nie",
         onPaper: "Die skooltoets het ook dele wat op papier gedoen word:",
         noQuestions:
-          "Hierdie gemerkte onderwerpe het nog geen vrae in die toep nie (hersien uit die skoolboek):",
+          "Hierdie gemerkte onderwerpe het nog geen vrae in Wraggies nie (hersien uit die skoolboek):",
         partsNotAsked: "Gemerkte dele wat hierdie oefentoets nie gevra het nie:",
         every: "Elke antwoord",
         answer: (n) => `${n} se antwoord:`,
@@ -748,7 +748,7 @@ const WORDS = [
         waitingFor: (marks) => `Wag dat u dit nagaan (${s(marks, "punt", "punte")}).`,
         outOf: (got, of) => `${got} uit ${of}`,
         byYou: "(deur u nagegaan)",
-        byApp: "(deur die toep gemerk)",
+        byApp: "(deur Wraggies gemerk)",
         slip: "Dit lyk soos 'n spelfout van",
         slipCounts: "Hierdie vraag toets spelling, so skoolmemo's sou nie die punt gee nie.",
         slipFine:

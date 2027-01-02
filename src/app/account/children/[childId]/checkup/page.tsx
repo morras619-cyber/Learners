@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
 import { ChosenNow } from "@/components/parent/ChosenNow";
-import { ParentBody, ParentHead, ParentPage } from "@/components/parent/ParentPage";
+import { ParentBody, ParentHead, ParentPage, ParentLoading } from "@/components/parent/ParentPage";
 import { Page } from "@/components/ui";
 import { namesForParent } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
@@ -392,14 +392,14 @@ function CheckupReport({ params }: PageProps<"/account/children/[childId]/checku
   if (getConfig().intelligentHome)
     return (
       <ParentPage>
-        <Suspense fallback={<p className="p-6">Loading...</p>}>
+        <Suspense fallback={<ParentLoading />}>
           <Checkup params={params} />
         </Suspense>
       </ParentPage>
     );
   return (
     <Page title={<ParentText of={(w) => w.titles.checkup} />}>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Checkup params={params} />
       </Suspense>
     </Page>

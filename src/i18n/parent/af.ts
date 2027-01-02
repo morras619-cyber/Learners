@@ -239,7 +239,7 @@ export const parentAf: ParentWords = {
     remind: "Herinner ons",
     noReminder: "Geen herinnering nie",
     before: { 1: "1 dag voor die tyd", 2: "2 dae voor die tyd", 7: "'n Week voor die tyd" },
-    remindHint: "Word in die toep gewys, op u rekeningblad en u kind se tuisblad.",
+    remindHint: "Word in Wraggies gewys, op u rekeningblad en u kind se tuisblad.",
     also: "Voeg dit ook by vir (opsioneel)",
     youChose: (n) =>
       `U het ${s(n, "onderwerp", "onderwerpe")} gekies. Net die onderwerpe wat u merk en stoor, word gebruik.`,
@@ -441,10 +441,10 @@ export const parentAf: ParentWords = {
     changeTopics: "verander onderwerpe",
     resting: (x) => `${x} rus vir eers, so niks word daarvoor beplan nie.`,
     noTopics:
-      "Die onderwerpe wat vir hierdie toets gekies is, is nie meer in die toep nie. Maak die toets in die kalender oop om weer onderwerpe te kies.",
+      "Die onderwerpe wat vir hierdie toets gekies is, is nie meer in Wraggies nie. Maak die toets in die kalender oop om weer onderwerpe te kies.",
     noDays:
       "Daar is geen studiedae oor voor hierdie toets nie. Voeg hieronder 'n ekstra dag by as u wil.",
-    book: " (hersien uit die skoolboek: nog geen oefening in die toep nie)",
+    book: " (hersien uit die skoolboek: nog geen oefening in Wraggies nie)",
     reads: " (lees in hul eie boek)",
     onlyParts: " (net die dele wat u gemerk het)",
     general: " (algemene hersiening, nie uit die toets nie)",
@@ -481,9 +481,9 @@ export const parentAf: ParentWords = {
     introCentre: (n) =>
       `Oefentoetse wat ${n} in die Eksamensentrum gedoen het, of voor 'n toets of eksamen op die kalender. Dit word apart gehou van gewone oefening en verander nie ${n} se vordering nie. Dit bly hier totdat u dit uitvee.`,
     none: (n) =>
-      `Nog geen oefentoetse nie. ${n} kan een begin by 'n toets of eksamen op hul kalender, sodra dit onderwerpe met vrae in die toep het.`,
+      `Nog geen oefentoetse nie. ${n} kan een begin by 'n toets of eksamen op hul kalender, sodra dit onderwerpe met vrae in Wraggies het.`,
     noneCentre: (n) =>
-      `Nog geen oefentoetse nie. ${n} kan een in die Eksamensentrum begin, of by 'n toets of eksamen op hul kalender, oor onderwerpe met vrae in die toep.`,
+      `Nog geen oefentoetse nie. ${n} kan een in die Eksamensentrum begin, of by 'n toets of eksamen op hul kalender, oor onderwerpe met vrae in Wraggies.`,
     quick: "Vinnige toets: ",
     marks: (got, of) => `${got} uit ${of} punte`,
     notFinished: (n, of) => `Nie klaar nie (${n} van ${of} beantwoord)`,
@@ -501,7 +501,7 @@ export const parentAf: ParentWords = {
     taken: (n, about) => `Tyd gebruik: ${s(n, "minuut", "minute")} (voorgestel omtrent ${about}).`,
     suggested: (about) => `Voorgestelde tyd: omtrent ${about} minute.`,
     guide:
-      "Die toep merk 'n antwoord self net wanneer dit seker is. Geskrewe antwoorde waaroor dit nie seker kan wees nie, moet u met die nasienriglyn nagaan. Die toets is 'n riglyn, nie die skool se punt nie, en een toets is nie genoeg om te sê 'n onderwerp is moeilik nie.",
+      "Wraggies merk 'n antwoord self net wanneer dit seker is. Geskrewe antwoorde waaroor dit nie seker kan wees nie, moet u met die nasienriglyn nagaan. Die toets is 'n riglyn, nie die skool se punt nie, en een toets is nie genoeg om te sê 'n onderwerp is moeilik nie.",
     metBefore: (k, n) =>
       `${k} van hierdie vrae was nie vir ${n} nuut nie. 'n Toets vra eers nuwe vrae en gebruik vroeëre vrae wanneer daar nie genoeg is nie. 'n Regte antwoord op 'n vraag wat al gesien is, wys dalk net dat ${n} dit onthou.`,
     perTopic: "Punte per onderwerp",
@@ -516,7 +516,7 @@ export const parentAf: ParentWords = {
     notIn: "Nie in hierdie oefentoets nie",
     onPaper: "Die skooltoets het ook dele wat op papier gedoen word:",
     noQuestions:
-      "Hierdie gemerkte onderwerpe het nog geen vrae in die toep nie (hersien uit die skoolboek):",
+      "Hierdie gemerkte onderwerpe het nog geen vrae in Wraggies nie (hersien uit die skoolboek):",
     partsNotAsked: "Gemerkte dele wat hierdie oefentoets nie gevra het nie:",
     every: "Elke antwoord",
     answer: (n) => `${n} se antwoord:`,
@@ -528,7 +528,7 @@ export const parentAf: ParentWords = {
     waitingFor: (marks) => `Wag dat u dit nagaan (${s(marks, "punt", "punte")}).`,
     outOf: (got, of) => `${got} uit ${of}`,
     byYou: "(deur u nagegaan)",
-    byApp: "(deur die toep gemerk)",
+    byApp: "(deur Wraggies gemerk)",
     slip: "Dit lyk soos 'n spelfout van",
     slipCounts: "Hierdie vraag toets spelling, so skoolmemo's sou nie die punt gee nie.",
     slipFine:
@@ -549,7 +549,9 @@ export const parentAf: ParentWords = {
     back: "Terug na vordering",
     saved: "Gestoor.",
     none: "Nie gekies nie",
-    weeks: (w) => `(${/^\d+$/.test(w) ? "Week" : "Weke"} ${w})`,
+    weeks: (w) => (/\d/.test(w) ? `(${/^\d+$/.test(w) ? "Week" : "Weke"} ${w})` : ""),
+    englishNames:
+      "Sommige onderwerpe staan nog in Engels, omdat ons nog nie hul Afrikaanse naam in die skoolplan het nie.",
     save: "Stoor",
   },
 

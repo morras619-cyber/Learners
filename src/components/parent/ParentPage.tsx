@@ -45,8 +45,8 @@ export function ParentHead({
   under?: ReactNode;
   back?: { href: string; text: string };
   language: Language;
-  /** This page's own address, to come back to in the other language. */
-  here: string;
+  /** This page's own address, to come back to in the other language; none: no choice is offered. */
+  here?: string;
   /** Something on the page is not approved yet. */
   draft: boolean;
   width?: keyof typeof WIDTH;
@@ -70,7 +70,7 @@ export function ParentHead({
               <span className="flex min-h-12 items-center text-base font-semibold">Wraggies</span>
             )}
             <div className="[&_button]:text-white [&_button]:underline-offset-4 [&_strong]:sr-only">
-              <LanguageLinks language={language} href={here} />
+              {here && <LanguageLinks language={language} href={here} />}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -108,16 +108,27 @@ export const ParentBody = ({
   </div>
 );
 
-/** While the page is read: the language is not known yet, so the waiting line has both. */
+/**
+ * While a part of a page is read, its language is not known yet: dots for the eye, and for a
+ * screen reader the words in both languages. So no English stands on an Afrikaans page.
+ */
+export const ParentLoading = () => (
+  <p className="p-2 text-2xl leading-none text-zinc-600">
+    <span aria-hidden="true">•••</span>
+    <span className="sr-only">
+      Loading... <span lang="af-ZA">Laai tans...</span>
+    </span>
+  </p>
+);
+
+/** The whole page while it is read. */
 export const ParentWaiting = () => (
   <ParentPage>
     <header className="bg-brand-teal-dark text-white">
       <h1 className="mx-auto w-full max-w-5xl px-4 py-5 text-2xl font-bold sm:px-6">Wraggies</h1>
     </header>
     <ParentBody>
-      <p>
-        Loading... <span lang="af-ZA">Laai tans...</span>
-      </p>
+      <ParentLoading />
     </ParentBody>
   </ParentPage>
 );

@@ -12,7 +12,7 @@ import {
   parentTitle,
 } from "@/components/ParentLanguage";
 import { ChosenNow } from "@/components/parent/ChosenNow";
-import { ParentBody, ParentHead, ParentPage } from "@/components/parent/ParentPage";
+import { ParentBody, ParentHead, ParentPage, ParentLoading } from "@/components/parent/ParentPage";
 import { saidAtAGlance } from "@/dashboard/parent-story";
 import { Glance } from "./progress/Glance";
 import { Alert, Page } from "@/components/ui";
@@ -566,14 +566,14 @@ function ChildPage({ params, searchParams }: Props) {
   if (getConfig().intelligentHome)
     return (
       <ParentPage>
-        <Suspense fallback={<p className="p-6">Loading...</p>}>
+        <Suspense fallback={<ParentLoading />}>
           <Progress params={params} searchParams={searchParams} />
         </Suspense>
       </ParentPage>
     );
   return (
     <Page title={parentWords("en").child.title}>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Progress params={params} searchParams={searchParams} />
       </Suspense>
       <Link href="/account" className="min-h-12 text-blue-700 underline">

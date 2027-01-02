@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -43,7 +44,7 @@ async function Gate({ searchParams }: { searchParams: Search }) {
 export default function PhoneSignInPage({ searchParams }: PageProps<"/account/phone-sign-in">) {
   return (
     <Page title="Wraggies">
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Gate searchParams={searchParams as Search} />
       </Suspense>
     </Page>

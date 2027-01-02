@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
@@ -30,7 +31,7 @@ async function Panel() {
 export default function LinkPhonePage() {
   return (
     <Page title={<ParentText of={(w) => w.titles.linkPhone} />}>
-      <Suspense fallback={<p className="text-base">Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Panel />
       </Suspense>
     </Page>

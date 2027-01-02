@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import Link from "next/link";
 import { Suspense } from "react";
 import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
@@ -31,7 +32,7 @@ async function Gate() {
 export default function NewChildPage() {
   return (
     <Page title={<ParentText of={(w) => w.titles.addChild} />}>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Gate />
       </Suspense>
       <Link href="/account" className="text-blue-700 underline">

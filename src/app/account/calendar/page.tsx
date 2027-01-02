@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -148,7 +149,7 @@ async function Calendar({
 export default function CalendarPage({ searchParams }: PageProps<"/account/calendar">) {
   return (
     <Page title={<ParentText of={(w) => w.calendar.title} />}>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Calendar searchParams={searchParams as Promise<{ notice?: string; weeks?: string }>} />
       </Suspense>
       <Link href="/account" className="min-h-12 text-blue-700 underline">

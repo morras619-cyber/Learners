@@ -124,7 +124,7 @@ const af: PracticeExamMessages = {
   leftOut: "’n Deel van die werk is vir eers uitgelaat.",
   notEveryTopic: "Nie elke onderwerp is in hierdie vraestel nie.",
   missing: "Ons het nog geen vrae vir:",
-  missingTopics: "Hierdie onderwerpe het nog geen vrae in die toep nie:",
+  missingTopics: "Hierdie onderwerpe het nog geen vrae in Wraggies nie:",
   otherTerms: "Nie deel van hierdie werk nie:",
   open: "Maak die oefenvraestel oop",
   carryOn: (n, of) => `Gaan aan: ${n} van ${of} beantwoord`,
@@ -150,13 +150,13 @@ const af: PracticeExamMessages = {
     otherTerms: "Dele van die patroon waarvan die werk nie in hierdie kwartale is nie:",
     notAsked: "Onderwerpe van hierdie kwartale wat nie in hierdie vraestel gevra is nie:",
     missingTopics:
-      "Hierdie onderwerpe het nog geen vrae in die toep nie (hersien uit die skoolboek):",
-    missing: "Dele waarvoor die toep nog geen vrae het nie:",
+      "Hierdie onderwerpe het nog geen vrae in Wraggies nie (hersien uit die skoolboek):",
+    missing: "Dele waarvoor Wraggies nog geen vrae het nie:",
     onPaper: "Die konsep-patroon wat dit volg, het ook dele wat op papier gedoen word:",
     leftOut: "’n Deel van die werk is uitgelaat omdat Wraggies dit vir eers laat rus.",
     thinking: "Soorte denke (konsep)",
     thinkingNote:
-      "Die toep het dit volgens die soort vraag uitgewerk. Geen onderwyser het dit al nagegaan nie.",
+      "Wraggies het dit volgens die soort vraag uitgewerk. Geen onderwyser het dit al nagegaan nie.",
     wanted: (marks, of, wanted) =>
       `${marks} van ${of} punte (die patroon vra omtrent ${wanted} van ${of})`,
     notPlaced: (marks, of) => `Nog nie ingedeel nie: ${marks} van ${of} punte`,

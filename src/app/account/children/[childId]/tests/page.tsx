@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import { overviewWords } from "@/app/account/children/[childId]/progress/overview-words";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -114,7 +115,7 @@ export default function TestsPage({
 }: PageProps<"/account/children/[childId]/tests">) {
   return (
     <Page title={<ParentText of={(w) => w.tests.title} />}>
-      <Suspense fallback={<p>Loading...</p>}>
+      <Suspense fallback={<ParentLoading />}>
         <Tests params={params} searchParams={searchParams as Promise<{ notice?: string }>} />
       </Suspense>
     </Page>

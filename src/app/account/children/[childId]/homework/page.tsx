@@ -1,3 +1,4 @@
+import { ParentLoading } from "@/components/parent/ParentPage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,9 +92,7 @@ export default function HomeworkForParentsPage(props: Props) {
     <Suspense
       fallback={
         <Page title="Wraggies">
-          <p>
-            Loading... <span lang="af-ZA">Laai tans...</span>
-          </p>
+          <ParentLoading />
         </Page>
       }
     >

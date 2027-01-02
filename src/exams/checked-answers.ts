@@ -9,7 +9,14 @@
  */
 import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
-import { practiceTestReport, practiceTestsForParent, readPlan, testResult } from "./practice-test";
+import type { Language } from "@/i18n/languages";
+import {
+  type Plan,
+  practiceTestReport,
+  practiceTestsForParent,
+  readPlan,
+  testResult,
+} from "./practice-test";
 import { isRealSlip, testsLanguageItself } from "./slip-note";
 
 /**
@@ -17,6 +24,10 @@ import { isRealSlip, testsLanguageItself } from "./slip-note";
  * Stage 31d; what is new is that they must be checked. Not yet confirmed: open question 70.
  */
 export const MIN_CHECKED = 2;
+
+/** What its questions are written in: a language subject's own language, else the child's. */
+const questionLanguage = (subject: string, child: Language): Language =>
+  subject.startsWith("ENG") ? "en" : subject.startsWith("AFR") ? "af" : child;
 
 type Report = NonNullable<Awaited<ReturnType<typeof practiceTestReport>>>;
 type Counted = Pick<Report["answers"][number], "topicId" | "marks" | "marksAwarded">;
@@ -57,18 +68,11 @@ export function onlyChecked<
 }
 
 /** The sections of a practice exam, each with the number of its answers that still wait. */
-async function withWaiting<S>(
-  db: Db,
-  id: string,
+function withWaiting<S>(
+  { items, paper }: Pick<Plan, "items" | "paper">,
   sections: S[],
   answers: (Counted & { index: number })[],
 ) {
-  // practiceTestReport has already checked that this is the parent's own child's test.
-  const { plan } = await db.practiceTest.findUniqueOrThrow({
-    where: { id },
-    select: { plan: true },
-  });
-  const { items, paper } = readPlan(plan);
   return sections.map((s, i) => ({
     ...s,
     waiting: answers.filter((a) => waits(a) && items[a.index].section === paper?.sections[i].key)
@@ -81,9 +85,15 @@ export async function checkedTestReport(...args: Parameters<typeof practiceTestR
   const r = await practiceTestReport(...args);
   if (!r) return null;
   const c = onlyChecked(r);
+  // practiceTestReport has already checked that this is the parent's own child's test.
+  const stored = await args[0].practiceTest.findUniqueOrThrow({
+    where: { id: r.test.id },
+    select: { plan: true, subject: { select: { code: true } } },
+  });
+  const plan = readPlan(stored.plan);
   const exam = r.exam && {
     ...r.exam,
-    sections: await withWaiting(args[0], r.test.id, r.exam.sections, r.answers),
+    sections: withWaiting(plan, r.exam.sections, r.answers),
   };
   const ofLanguage = await testsLanguageItself(
     args[0],
@@ -91,6 +101,8 @@ export async function checkedTestReport(...args: Parameters<typeof practiceTestR
   );
   return {
     ...r,
+    subjectCode: stored.subject.code,
+    questionLanguage: questionLanguage(stored.subject.code, plan.language),
     test: { ...r.test, marksChecked: c.marksChecked },
     exam,
     perTopic: c.perTopic,
