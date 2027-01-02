@@ -144,15 +144,16 @@ async function Topic({
             }
             title={topicName(topic.title)}
             avatar={learner.avatarKey}
-          />
-          {offers.star && (
-            <p data-testid="mastery-star" className={sk.eyebrow}>
-              <span aria-hidden className="text-3xl text-[#e0a100]">
-                ★
-              </span>
-              {a.starLabel}
-            </p>
-          )}
+          >
+            {offers.star && (
+              <p data-testid="mastery-star" className={sk.eyebrow}>
+                <span aria-hidden className="text-3xl text-[#e0a100]">
+                  ★
+                </span>
+                {a.starLabel}
+              </p>
+            )}
+          </SketchHead>
           {resting && (
             <p role="status" data-testid="resting" className={`${sk.card} text-lg font-bold`}>
               {resting}

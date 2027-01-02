@@ -219,6 +219,70 @@ test.describe("switch on", () => {
     expect(lions).toEqual([]);
   });
 
+  test("the buddy at the top of a page stands on a real card, and no card is empty", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await childAtHome(page, "ihomestand", "4");
+    await page.goto("/kids/subjects/MATH");
+    const topic = page.locator('main ul a[href^="/kids/topics/"]').first();
+    await expect(topic).toBeVisible();
+    for (const path of [
+      "/kids/subjects/MATH",
+      "/kids/subjects/LS",
+      (await topic.getAttribute("href"))!,
+      "/kids/calendar",
+      "week", // The link to next week, a page with other cards.
+      "/kids/progress",
+      "/kids/homework",
+    ]) {
+      if (path === "week") {
+        await page.locator('nav a[href*="week="]').last().click();
+        await expect(page).toHaveURL(/week=/);
+        await expect(page.getByRole("heading", { name: /^Week of/ })).toBeVisible();
+      } else await page.goto(path);
+      const head = page.locator("main header").filter({ visible: true });
+      await expect(head.getByRole("heading", { level: 1 })).toBeVisible();
+      for (const size of [
+        { width: 390, height: 844 },
+        { width: 1440, height: 900 },
+      ]) {
+        await page.setViewportSize(size);
+        const found = () =>
+          head.evaluate((header) => {
+            const white = "rgb(255, 255, 255)";
+            const cards = [...header.closest("main")!.querySelectorAll<HTMLElement>("*")].filter(
+              (el) => {
+                const s = getComputedStyle(el);
+                return (
+                  el.checkVisibility() &&
+                  el.offsetWidth > 100 &&
+                  (s.backgroundColor === white ||
+                    (parseFloat(s.borderBottomWidth) >= 3 && s.borderBottomColor === white))
+                );
+              },
+            );
+            const has = (el: HTMLElement) =>
+              /\S/.test(el.innerText) || el.matches("input") || !!el.querySelector("input");
+            const buddy = header.querySelector("img")?.getBoundingClientRect();
+            return {
+              empty: cards.filter((el) => !has(el)).length,
+              stands:
+                !buddy ||
+                cards.some(
+                  (el) =>
+                    !header.contains(el) &&
+                    has(el) &&
+                    Math.abs(el.getBoundingClientRect().top - buddy.bottom) < 2,
+                ),
+            };
+          });
+        // Waits while the card is still settling into its place.
+        await expect.poll(found, `${path} ${size.width}px`).toEqual({ empty: 0, stands: true });
+      }
+    }
+  });
+
   test("with text twice as large, no word of the invitation is cut off", async ({ page }) => {
     await childAtHome(page, "ihomebig", "2");
     const card = page.locator("[data-board]").filter({ visible: true });

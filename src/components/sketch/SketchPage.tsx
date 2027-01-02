@@ -90,13 +90,16 @@ export function SketchTop({
 
 /**
  * The head of a page: its name on the mint, with the child's own buddy standing behind the first
- * card below. A page that is mostly a game leaves the buddy out, so the game starts high.
+ * white card below. So a white card comes straight after a head with a buddy: words that belong
+ * before that card (its heading) go in as `children`, beside the buddy. No card: no buddy.
+ * A page that is mostly a game leaves the buddy out too, so the game starts high.
  */
 export function SketchHead({
   title,
   eyebrow,
   icon,
   avatar,
+  children,
 }: {
   title: string;
   /** What the page belongs to, above its name. */
@@ -105,6 +108,7 @@ export function SketchHead({
   icon?: ReactNode;
   /** The child's own buddy (`learner.avatarKey`). */
   avatar?: string;
+  children?: ReactNode;
 }) {
   const buddy = avatar ? buddyArt(avatar) : null;
   return (
@@ -119,6 +123,7 @@ export function SketchHead({
           )}
           <span>{title}</span>
         </h1>
+        {children && <div className={sk.headMore}>{children}</div>}
       </div>
       {buddy && (
         <Image

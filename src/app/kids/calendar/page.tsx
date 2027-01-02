@@ -179,8 +179,11 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   // Grades 1 to 3 see what is coming; their week opens with a tap (and in any other week, where
   // it is all there is, it is simply shown).
   const behindTap = sketch && grades === "young" && monday === thisMonday;
-  const weekBody = (
-    <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="week">
+  // In the new look the heading of the first section stands in the page's head, beside the buddy,
+  // so that the buddy stands on that section's first card.
+  const weekOnly = sketch && monday !== thisMonday;
+  const weekHead = (
+    <>
       <h2 id="week" className={behindTap || nothingAtAll ? "sr-only" : h2}>
         {heading(monday === thisMonday ? c.thisWeek : c.weekOf(formatDay(monday, lang)))}
       </h2>
@@ -189,8 +192,24 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           {schoolPeriodLine(period, learner.language)}
         </p>
       )}
+    </>
+  );
+  const studyHead = (
+    <h2 id="todays-study" className={h2}>
+      {heading(m.study.title)}
+    </h2>
+  );
+  const soonHead = (
+    <h2 id="coming-up" className={h2}>
+      {heading(c.comingUp)}
+    </h2>
+  );
+  const studyFirst = !!(study && sessionOffers && session);
+  const weekBody = (
+    <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="week">
+      {!weekOnly && weekHead}
       {emptyWeek && !nothingAtAll && (
-        <p className={sk.free} data-testid="empty-week">
+        <p className={weekOnly ? sk.card : sk.free} data-testid="empty-week">
           {cp.emptyWeek}
         </p>
       )}
@@ -274,7 +293,13 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
       {sketch ? (
         <>
           <SketchTop href="/kids/home" label={m.kids.back} draft={draft} />
-          <SketchHead title={c.title} avatar={learner.avatarKey} />
+          {/* A week with nothing to list has no card for the buddy to stand on. */}
+          <SketchHead
+            title={c.title}
+            avatar={weekOnly && !emptyWeek && listed.length === 0 ? undefined : learner.avatarKey}
+          >
+            {weekOnly ? weekHead : studyFirst ? studyHead : soonHead}
+          </SketchHead>
         </>
       ) : (
         <TopBar back={<BackButton href="/kids/home" label={m.kids.back} />}>
@@ -292,9 +317,6 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           aria-labelledby="todays-study"
           data-testid="calendar-study"
         >
-          <h2 id="todays-study" className={h2}>
-            {heading(m.study.title)}
-          </h2>
           <StudySession
             data={study}
             offers={sessionOffers}
@@ -310,9 +332,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
 
       {monday === thisMonday && (
         <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="coming-up">
-          <h2 id="coming-up" className={h2}>
-            {heading(c.comingUp)}
-          </h2>
+          {(!sketch || studyFirst) && soonHead}
           {soon.length === 0 ? (
             sketch ? (
               <div className={sk.taped}>

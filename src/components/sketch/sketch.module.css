@@ -224,18 +224,10 @@
   gap: 10px;
 }
 
+/* The buddy stands on the card below: no gap between them. */
 .head[data-buddy] {
   min-height: 112px;
-  border-bottom: 5px solid #fff;
-  border-radius: 0 0 8px 0;
-  box-shadow: 0 5px 8px -6px rgba(39, 53, 50, 0.28);
-}
-
-.head[data-buddy]:has(+ .taped),
-.head[data-buddy]:has(+ * > .taped:first-child) {
   margin-bottom: -20px;
-  border-bottom: 0;
-  box-shadow: none;
 }
 
 /* These pages keep to one column in the middle, also on a very wide screen. */
@@ -254,6 +246,17 @@
   align-self: center;
   gap: 4px;
   padding-block: 2px 14px;
+}
+
+/* The heading of the first card, beside the buddy. */
+.headMore {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.headMore .heading::after {
+  display: none;
 }
 
 /* A long word gets smaller letters, so it stays in one piece beside the buddy. */
@@ -321,13 +324,7 @@
     --hello: 42px;
   }
 
-  /* Without a card to stand behind, the mint ends where the buddy stands. */
   .paper:has(.head) {
-    --curves: 256px;
-  }
-
-  .paper:has(.head + .taped),
-  .paper:has(.head + * > .taped:first-child) {
     --curves: 300px;
   }
 

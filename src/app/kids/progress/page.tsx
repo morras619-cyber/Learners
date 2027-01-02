@@ -58,7 +58,11 @@ async function Progress() {
           label={messagesFor(learner.language).kids.back}
           draft={draft}
         />
-        <SketchHead title={p.title} avatar={learner.avatarKey} />
+        {/* The buddy stands on the first card; without one this page begins with a heading. */}
+        <SketchHead
+          title={p.title}
+          avatar={did || data.subjects.length === 0 ? learner.avatarKey : undefined}
+        />
         {did && (
           <section className={sk.taped} aria-labelledby="progress-did" data-testid="what-i-did">
             <h2 id="progress-did" className={sk.tapedLine}>
