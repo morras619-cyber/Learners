@@ -495,6 +495,7 @@ describe("fresh papers", () => {
     const of = marked.reduce((s, a) => s + a.marks, 0);
     const progress = await parentProgress(db, f.parentId, f.childId, {
       ...opts,
+      language: "en",
       teachingEngine: false,
     });
     expect(progress.finished).toMatchObject([{ waiting: 1, marks: got, of }]);

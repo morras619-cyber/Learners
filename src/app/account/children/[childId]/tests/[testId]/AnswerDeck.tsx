@@ -269,12 +269,12 @@ export function AnswerDeck({
             {items.map((x) => {
               const here = x.n === current;
               const look =
-                "flex min-h-14 w-12 flex-col items-center justify-center gap-0.5 rounded-xl text-sm";
+                "flex min-h-14 w-13 flex-col items-center justify-center gap-0.5 rounded-xl text-sm md:w-12";
               return (
                 <li
                   key={x.n}
                   hidden={missed && !x.missed}
-                  className="shrink-0 first:ml-auto last:mr-auto"
+                  className="relative shrink-0 first:ml-auto last:mr-auto"
                 >
                   {x.card ? (
                     <a
@@ -299,29 +299,31 @@ export function AnswerDeck({
           </ol>
         </nav>
       </div>
-      <div className="@container relative">
-        {arrow(-1, "absolute top-24 left-2 z-10 hidden h-14 w-14 md:grid")}
-        {arrow(1, "absolute top-24 right-2 z-10 hidden h-14 w-14 md:grid")}
-        <div
-          ref={track}
-          role="region"
-          aria-label={words.cards}
-          tabIndex={0}
-          data-testid="cards"
-          className="snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-2xl motion-safe:transition-[height] motion-safe:duration-200"
-          onChange={(e) => {
-            const form = (e.target as Element).closest("form");
-            const id = form?.closest("li")?.id;
-            if (form && id)
-              unsaved.set(
-                `${testId}:${id}`,
-                boxes(form).flatMap((b) => (b.checked ? [b.value] : [])),
-              );
-          }}
-          onSubmit={(e) => unsaved.delete(`${testId}:${(e.target as Element).closest("li")?.id}`)}
-        >
-          {children}
+      <div className="md:grid md:grid-cols-[3.5rem_minmax(0,1fr)_3.5rem] md:gap-x-6">
+        {arrow(-1, "mt-20 hidden h-14 w-14 md:grid")}
+        <div className="@container min-w-0">
+          <div
+            ref={track}
+            role="region"
+            aria-label={words.cards}
+            tabIndex={0}
+            data-testid="cards"
+            className="snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-2xl motion-safe:transition-[height] motion-safe:duration-200"
+            onChange={(e) => {
+              const form = (e.target as Element).closest("form");
+              const id = form?.closest("li")?.id;
+              if (form && id)
+                unsaved.set(
+                  `${testId}:${id}`,
+                  boxes(form).flatMap((b) => (b.checked ? [b.value] : [])),
+                );
+            }}
+            onSubmit={(e) => unsaved.delete(`${testId}:${(e.target as Element).closest("li")?.id}`)}
+          >
+            {children}
+          </div>
         </div>
+        {arrow(1, "mt-20 hidden h-14 w-14 md:grid")}
       </div>
       <p className="sr-only" aria-live="polite" data-testid="said">
         {said}

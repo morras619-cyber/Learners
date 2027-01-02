@@ -415,7 +415,7 @@ async function Report({
                 missed: rw.onlyMissed,
               }}
             >
-              <ol className="flex w-max items-start gap-3 py-3.5 pl-0.5 md:gap-6 md:px-[calc((100cqi-min(42rem,100cqi-10rem))/2)]">
+              <ol className="flex w-max items-start gap-3 py-3.5 pl-0.5 md:gap-6 md:px-[calc((100cqi-min(42rem,100cqi-6rem))/2)]">
                 {r.answers.map((a) => {
                   const state = answerState(a);
                   const own = { a, state, name, language, lang };
@@ -428,7 +428,7 @@ async function Report({
                         a.markedBy === "waiting" ? "waiting" : a.correct ? "right" : "wrong"
                       }
                       data-state={state}
-                      className={`${card} w-[calc(100cqi-2.25rem)] shrink-0 snap-start p-5 text-base inert:opacity-60 motion-safe:transition-opacity md:w-[min(42rem,100cqi-10rem)] md:snap-center md:p-7`}
+                      className={`${card} relative w-[calc(100cqi-2.25rem)] shrink-0 snap-start p-5 text-base inert:opacity-60 motion-safe:transition-opacity md:w-[min(42rem,100cqi-6rem)] md:snap-center md:p-7`}
                     >
                       <div
                         role="group"
@@ -543,7 +543,7 @@ async function Report({
               const mine = r.answers.filter((a) => a.topicId === p.id).map(answerState);
               return (
                 <li key={p.id} className={`${card} flex flex-col gap-2 p-4 text-base`}>
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-start sm:justify-between">
                     <h3 className="min-w-0 leading-snug font-bold wrap-break-word">
                       {displayTitle(p.title)}
                     </h3>
