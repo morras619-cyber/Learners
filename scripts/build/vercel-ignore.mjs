@@ -2,7 +2,11 @@
  * Vercel "Ignored Build Step" (vercel.json ignoreCommand). Exit 0 = skip this build,
  * exit 1 = build. Phase 0, founder approval 12 December 2026.
  *
- * A build is skipped when the branch is one the website is never built from, or when every
+ * Second layer only. The first is vercel.json (git.deploymentEnabled): no deployment is created
+ * for any branch but integration and main (founder, 1 January 2027, FD-0132). A build skipped
+ * here still uses up one of the day's deployments; a branch switched off there does not.
+ *
+ * A build is skipped when the branch is not one the website is built from, or when every
  * changed file is documentation or belongs to the native phone app, which Vercel does not build. When in doubt (no previous commit to compare with,
  * any git error), it builds. Plain Node with no packages: it runs before npm install.
  */
@@ -20,20 +24,15 @@ export function isBuildIrrelevant(file) {
 }
 
 /**
- * Branches the website is never built from (founder, 12 December 2026). The native phone app's
- * branch is built by its own workflows; a website build from it used to import its older
- * question files into the shared database. The CRA work branch and the WUI unified candidate
- * are isolated work in progress (founder, WUI2, 17 December 2026): never built or deployed.
- * vercel.json switches their deployments off as well.
+ * The only branches the website is built from (founder, FD-0132, permanent). A special testing
+ * branch is added here and in vercel.json only with the founder's explicit approval, and taken
+ * out again afterwards (docs/deployment-safety.md, section 12).
  */
-export const NEVER_BUILD_BRANCHES = [
-  "learners-mobile-development",
-  "learners-cra5a-academic-calendar",
-  "wraggies-unified-candidate",
-];
+export const BUILD_BRANCHES = ["integration", "main"];
 
+/** An unknown branch (Vercel did not say) is not refused here; it can never write to a database. */
 export function isNeverBuiltBranch(branch) {
-  return NEVER_BUILD_BRANCHES.includes(branch ?? "");
+  return Boolean(branch) && !BUILD_BRANCHES.includes(branch);
 }
 
 export function shouldBuild(changedFiles) {
