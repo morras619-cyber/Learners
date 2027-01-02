@@ -146,3 +146,6 @@ export function countedOf(work: readonly Omit<DayWork, "day" | "subject">[]): Co
     },
   };
 }
+
+/** So many finished tests the dashboard names; the test pages list them all. */
+export const FINISHED_SHOWN = 5;

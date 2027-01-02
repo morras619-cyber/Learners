@@ -110,13 +110,16 @@ const EN = {
   finished: "Finished in Wraggies",
   finishedNone: "No practice test finished yet.",
   finishedNote:
-    "These are not school marks. One test shows one day. The next step looks at all the work, so Wraggies can suggest more practice after a good mark too.",
+    "Not school marks. One test does not show everything your child knows. More practice can still follow.",
   finishedKind: (kind: "test" | "exam" | "check", calendarTitle: string | null): string =>
     kind === "check"
-      ? "Short check, to see where to start"
+      ? "Where are we? check, to see where to start"
       : calendarTitle
         ? `Practice test for: ${calendarTitle}`
         : "Practice test",
+  /** What its questions were about: one or two by name, and how many more. */
+  finishedAbout: (names: string, more: number) =>
+    `About: ${names}${more > 0 ? ` and ${more} more` : ""}.`,
   finishedMarks: (marks: number, of: number) => `${marks} of ${of} marks`,
   finishedSoFar: (marks: number, of: number) => `${marks} of ${of} marks so far`,
   finishedUnmarked: "No marks yet",
@@ -262,13 +265,14 @@ const AF: DashboardWords = {
   finished: "In Wraggies voltooi",
   finishedNone: "Nog geen oefentoets voltooi nie.",
   finishedNote:
-    "Dit is nie skoolpunte nie. Een toets wys een dag. Die volgende stap kyk na al die werk, daarom kan Wraggies ook ná 'n goeie punt nog oefening voorstel.",
+    "Nie skoolpunte nie. Een toets wys nie alles wat u kind ken nie. Nog oefening kan steeds volg.",
   finishedKind: (kind, calendarTitle) =>
     kind === "check"
-      ? "Kort kontrole, om te sien waar om te begin"
+      ? "Waar staan ons?-toets, om te sien waar om te begin"
       : calendarTitle
         ? `Oefentoets vir: ${calendarTitle}`
         : "Oefentoets",
+  finishedAbout: (names, more) => `Oor: ${names}${more > 0 ? ` en nog ${more}` : ""}.`,
   finishedMarks: (marks, of) => `${marks} uit ${of} punte`,
   finishedSoFar: (marks, of) => `${marks} uit ${of} punte tot dusver`,
   finishedUnmarked: "Nog geen punte nie",

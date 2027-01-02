@@ -719,27 +719,11 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
     </section>
   );
 
-  /** Short checks find out where to start: their row gives no mark (their own page does). */
-  const finishedSays = (x: DashboardView["finished"][number]) =>
-    [
-      x.subjectName,
-      x.kind === "check"
-        ? null
-        : x.waiting === 0
-          ? t.finishedMarks(x.marks, x.of)
-          : x.of > 0
-            ? t.finishedSoFar(x.marks, x.of)
-            : t.finishedUnmarked,
-      x.waiting > 0 && t.waiting(x.waiting),
-      x.kind !== "check" && x.byParent > 0 && markedByParent(x.byParent, x.of, data.language),
-    ]
-      .filter(Boolean)
-      .join(" · ");
   const finished = (
     <section className="panel" data-testid="finished">
       <h2>{t.finished}</h2>
-      {data.finished.length === 0 && <p className="empty">{t.finishedNone}</p>}
-      {data.finished.slice(0, 5).map((x) => (
+      {data.finished.length === 0 && <p className="empty">{data.finishedNone}</p>}
+      {data.finished.map((x) => (
         <Link key={x.id} className="row test" href={`${page}/tests/${x.id}`}>
           <span className="stamp">
             <small>{monthShort(x.day, language)}</small>
@@ -747,7 +731,8 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
           </span>
           <span>
             <b>{x.title}</b>
-            <small>{finishedSays(x)}</small>
+            <small>{x.result}</small>
+            {x.notes && <small>{x.notes}</small>}
           </span>
           <Icon name="chevron-right" size={18} />
         </Link>

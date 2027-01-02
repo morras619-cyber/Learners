@@ -20,7 +20,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { loopKit } from "@/diagnosis/loop-test-kit";
 import { makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { createEvent } from "@/lib/calendar";
-import { ChildNotFoundError } from "@/lib/learners";
+import { ChildNotFoundError, createChild } from "@/lib/learners";
 import { loadDashboard } from "./load";
 
 const db = testDb();
@@ -168,12 +168,19 @@ it("a first day says that nothing can be said yet, and the learning shows when t
 async function finishedTest(
   childId: string,
   code: string,
-  o: { kind?: "full" | "check"; marks: number; of: number; day: string; paper?: number },
+  o: {
+    kind?: "full" | "check";
+    marks: number;
+    of: number;
+    day: string;
+    paper?: number;
+    topics?: string[];
+  },
 ) {
   const subject = await db.subject.findUniqueOrThrow({ where: { code } });
   const at = new Date(`${o.day}T13:00:00Z`);
   const plan = {
-    items: [],
+    items: (o.topics ?? []).map((topicId) => ({ topicId })),
     showsDraft: true,
     language: "en",
     blueprint: null,
@@ -214,7 +221,17 @@ async function finishedTest(
 it("a test that is on no calendar is shown with its marks, and told as what it is (#176)", async () => {
   const f = await family("Neo");
   const other = await family("Zanele");
-  const test = await finishedTest(f.childId, "AFRFAL", { marks: 17, of: 20, day: "2027-03-02" });
+  const [topic] = await db.topic.findMany({
+    where: { subject: { code: "AFRFAL" }, grade: { number: 5 }, term: { number: 1 } },
+    select: { id: true, title: true },
+    take: 1,
+  });
+  const test = await finishedTest(f.childId, "AFRFAL", {
+    marks: 17,
+    of: 20,
+    day: "2027-03-02",
+    topics: [topic.id, topic.id],
+  });
   const exam = await finishedTest(f.childId, "MATH", {
     marks: 9,
     of: 15,
@@ -228,6 +245,15 @@ it("a test that is on no calendar is shown with its marks, and told as what it i
     day: "2027-02-28",
   });
   await finishedTest(other.childId, "MATH", { marks: 1, of: 20, day: "2027-03-02" });
+  // Nor is a brother's or sister's test, in the same family.
+  const sibling = await createChild(db, f.parentId, {
+    nickname: "Sipho",
+    gradeNumber: 5,
+    avatarKey: "lion",
+    pin: "2580",
+    consent: true,
+  });
+  await finishedTest(sibling.id, "MATH", { marks: 2, of: 20, day: "2027-03-02" });
 
   const en = await loadDashboard(db, f.parentId, f.childId, opts());
   expect(en.tests).toEqual([]);
@@ -239,10 +265,14 @@ it("a test that is on no calendar is shown with its marks, and told as what it i
   expect(en.finished.map((x) => x.title)).toEqual([
     "Practice test",
     expect.stringMatching(/^(June practice exam|Practice for the June controlled test)$/),
-    "Short check, to see where to start",
+    "Where are we? check, to see where to start",
   ]);
+  expect(en.finished[0].result).toMatch(/ · 17 of 20 marks$/);
+  expect(en.finished[0].notes).toMatch(/^About: [^;]+\.$/);
+  expect(en.finished[1].notes).toBe("Questions from the work of Terms 1 and 2.");
   const af = await loadDashboard(db, f.parentId, f.childId, opts("af"));
   expect(af.finished[0]).toMatchObject({ title: "Oefentoets", marks: 17, of: 20 });
+  expect(af.finished[0].notes).toMatch(/^Oor: [^;]+\.$/);
   // A mark alone says nothing about a topic: no topic and no level comes from it.
   expect(en.subjects).toEqual([]);
   // It stays when the calendar cannot be read.
