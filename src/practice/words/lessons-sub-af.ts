@@ -1057,9 +1057,9 @@ const jonk: WordLesson[] = [
         card("reën", true, "Ja. Dan word jou vel sag en 'n wortel kom uit."),
         card("'n klip", false, "'n Klip is ook hard. Jy is dors!"),
       ]),
-      tryOut("Jou eerste blaar kom op. Waarheen strek dit?", [
-        card("op na die Son toe", true, "Ja. Daarmee maak dit sy kos."),
-        card("in 'n boks in", false, "Die boks is toe. Kan die Son inkom?"),
+      tryOut("Jou eerste blaar kom op. Waar kan dit werk?", [
+        card("buite in die son", true, "Ja. Daarmee maak dit sy kos."),
+        card("in 'n toe boks", false, "Kan die Son daar inkom?"),
       ]),
       tell("Nou is jy die plant in jou vraag. Waarvoor sou jy roep?"),
     ],

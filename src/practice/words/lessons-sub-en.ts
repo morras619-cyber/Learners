@@ -1029,9 +1029,9 @@ const young: WordLesson[] = [
         card("rain", true, "Yes. Then your skin gets soft and a root comes out."),
         card("a stone", false, "A stone is hard too. You are thirsty!"),
       ]),
-      tryOut("Your first leaf comes up. Where does it stretch to?", [
-        card("up to the Sun", true, "Yes. With that it makes its food."),
-        card("into a box", false, "The box is shut. Can the Sun get in?"),
+      tryOut("Your first leaf comes up. Where can it work?", [
+        card("out in the sun", true, "Yes. With that it makes its food."),
+        card("in a shut box", false, "Can the Sun get in there?"),
       ]),
       tell("Now be the plant in your question. What would you call for?"),
     ],

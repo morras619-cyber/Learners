@@ -70,14 +70,14 @@ export const G5_IDEAS_AF: WordLesson[] = [
     "Hou jou knie reguit en probeer 'n trappie klim. Hoekom is dit so moeilik?",
     tell(
       "Die bene in jou geraamte is hard. Tog kan jy klim en skop. Twee dinge help.",
-      "Gewrig: die plek waar twee bene bymekaarkom en kan draai",
-      "Spier: sit aan die bene vas en trek aan hulle",
+      "Gewrig: soos die skarnier van 'n deur",
+      "Spier: soos 'n tou wat trek",
     ),
     tryOut("Wat gebeur as jy 'n trappie klim?", [
       card(
         "Spiere trek, en jy buig by die knie.",
         true,
-        "Ja. Die knie is waar twee bene bymekaarkom.",
+        "Ja. Die knie werk soos die skarnier van 'n deur.",
       ),
       card(
         "Die bene in jou geraamte druk hulself op.",
@@ -157,7 +157,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
     tell(
       "Gaan terug na die begin en vra: wie het die eerste kos gemaak?",
       "'n Akkerboom maak sy eie kos met lig van die Son.",
-      "'n Dier kan dit nie doen nie, en kom dus nooit eerste nie.",
+      "Kan 'n eekhoring dit doen? Kan 'n arend?",
     ),
     tell("Nou jy. Sê by elke pyltjie: word geëet deur. Watter kant toe gaan die kos?"),
   ),

@@ -212,7 +212,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       "Wind: it blows again tomorrow",
       "Our coal: older than the dinosaurs",
     ),
-    tryOut("We burn a truck full of coal today. When has nature made another truck full?", [
+    tryOut("We burn a truck full of coal today. When will nature have made that much again?", [
       card(
         "long, long after us",
         true,

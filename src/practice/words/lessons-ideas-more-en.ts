@@ -311,7 +311,7 @@ export const MORE_IDEAS_EN: WordLesson[] = [
       card("Nothing changes.", false, "Try it: from 09:00 to 16:00. Count again."),
     ]),
     tell(
-      "Now think of your own evenings. Remember a cold month, and then a hot one.",
+      "Now think of your own days, first in a cold month and then in a hot one.",
       "When do you switch on the lights at home?",
       "Is it light when you wake up?",
     ),

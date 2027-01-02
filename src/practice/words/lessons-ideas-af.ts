@@ -230,19 +230,22 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       "Wind: dit waai môre weer",
       "Ons steenkool: ouer as die dinosourusse",
     ),
-    tryOut("Ons verbrand vandag 'n vrag steenkool. Wanneer het die natuur weer 'n vrag gemaak?", [
-      card(
-        "lank, lank ná ons",
-        true,
-        "Ja. Die natuur maak dit veels te stadig vir ons. Dit kan dus eendag opraak.",
-      ),
-      card(
-        "teen volgende jaar",
-        false,
-        "Ons steenkool is ouer as die dinosourusse. Is een jaar dan genoeg?",
-      ),
-      card("sodra dit reën", false, "Reën maak 'n dam vol. Dit maak nie steenkool nie."),
-    ]),
+    tryOut(
+      "Ons verbrand vandag 'n vrag steenkool. Wanneer sal die natuur weer 'n vrag gemaak hê?",
+      [
+        card(
+          "lank, lank ná ons",
+          true,
+          "Ja. Die natuur maak dit veels te stadig vir ons. Dit kan dus eendag opraak.",
+        ),
+        card(
+          "teen volgende jaar",
+          false,
+          "Ons steenkool is ouer as die dinosourusse. Is een jaar dan genoeg?",
+        ),
+        card("sodra dit reën", false, "Reën maak 'n dam vol. Dit maak nie steenkool nie."),
+      ],
+    ),
     tell("Nou jy. Maak die natuur gou weer daarvan, of nie?"),
   ),
   idea(
@@ -373,7 +376,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       ),
     ]),
     tell(
-      "Nou jy. Raak dinge? Dra lug of water wat beweeg die hitte daarheen? Of gaan dit oor 'n gaping?",
+      "Nou jy. Raak dinge aan mekaar? Dra lug of water die hitte daarheen? Of gaan dit oor 'n gaping?",
     ),
   ),
   idea(

@@ -621,9 +621,9 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
       "Nou jy. Moet dit so wees, of is dit net gewoonlik so? Nie seker nie? Soek een wat anders is.",
     ),
   ],
-  "'n Winkel maak 08:00 oop en 17:00 toe. Hoe is 'n dag soos 'n winkel?": [
+  "'n Winkel maak om 08:00 oop en om 17:00 toe. Hoe is 'n dag soos 'n winkel?": [
     tell(
-      "Nog 'n manier: 'n lamp is die Son en 'n bal is die Aarde. Plak 'n kol daarop.",
+      "Nog 'n manier: 'n lamp is die Son en 'n bal is die Aarde. Plak 'n kol op die bal.",
       "die kol: tussen die middel en die bokant",
     ),
     tryOut("Die bokant leun na die lamp toe. Draai die bal een keer. Waar is die kol die meeste?", [
@@ -638,6 +638,6 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
         "Ja. Die bal draai net so vinnig. Net die kant waarheen dit leun, is anders.",
       ),
     ]),
-    tell("Nou jy. Ons helfte leun ook. Is dit dan na die Son toe, of weg daarvan?"),
+    tell("Nou jy. Ons helfte leun ook. Wanneer leun dit na die Son toe, en wanneer weg?"),
   ],
 };

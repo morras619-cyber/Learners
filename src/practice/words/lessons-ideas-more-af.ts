@@ -332,17 +332,17 @@ export const MORE_IDEAS_AF: WordLesson[] = [
   ),
   idea(
     "idea-day-length",
-    "'n Winkel maak 08:00 oop en 17:00 toe. Hoe is 'n dag soos 'n winkel?",
+    "'n Winkel maak om 08:00 oop en om 17:00 toe. Hoe is 'n dag soos 'n winkel?",
     tell(
       "Sonop maak die dag oop en sononder maak dit toe. Tel dus die ure tussenin.",
       "winkel: 08:00 → 17:00, 9 uur oop",
     ),
     tryOut("Nou maak die winkel later oop en vroeër toe. Wat gebeur met die ure?", [
-      card("Dit is minder ure oop.", true, "Ja. Aan albei kante gaan daar 'n stukkie af."),
+      card("Die winkel is minder ure oop.", true, "Ja. Aan albei kante gaan daar 'n stukkie af."),
       card("Niks verander nie.", false, "Probeer dit: van 09:00 tot 16:00. Tel weer."),
     ]),
     tell(
-      "Dink nou aan jou eie aande. Onthou 'n koue maand, en dan 'n warm een.",
+      "Dink nou aan jou eie dae, eers in 'n koue maand en dan in 'n warm een.",
       "Wanneer sit julle tuis die ligte aan?",
       "Is dit al lig as jy wakker word?",
     ),

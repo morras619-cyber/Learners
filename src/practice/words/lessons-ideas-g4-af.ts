@@ -335,9 +335,7 @@ export const G4_IDEAS_AF: WordLesson[] = [
       "slaap: 'n bietjie",
       "teen 'n bult uitklim: baie",
     ),
-    tell(
-      "Daardie werk gebruik jou aandete op. Water en slaap is goed vir jou, maar dit is nie brandstof nie.",
-    ),
+    tell("Daardie werk gebruik jou aandete op. Wat moet weer in?"),
     tell("Nou jy. Werk 'n liggaam hier, al is dit min? Wat hou dit aan die gang?"),
   ),
   idea(
@@ -432,7 +430,7 @@ export const G4_IDEAS_AF: WordLesson[] = [
       card("Dit is net so erg soos die boor.", false, "Hoe lank het die slag geduur?"),
     ]),
     tell(
-      "Diep in jou oor voel piepklein deeltjies klank. Te veel geraas breek hulle, en hulle groei nooit weer aan nie.",
+      "Diep in jou oor voel piepklein deeltjies klank. Jy kry net een stel daarvan vir jou hele lewe.",
     ),
     tell("Nou jy. Is dit hard, en hou dit lank aan? Wat kan dit aan 'n oor doen?"),
   ),

@@ -135,9 +135,9 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
       ),
     ]),
     tell(
-      "Elektrisiteit het ook 'n pad sonder 'n gaping nodig. Op pad bring dit energie na waar ons dit gebruik.",
-      "Pad sonder 'n gaping: dit werk",
-      "Een gaping in die pad: dit stop",
+      "Elektrisiteit het ook 'n pad nodig. Op pad bring dit energie na waar ons dit gebruik.",
+      "Spoor sonder 'n gaping: die trein ry",
+      "Spoor met 'n gaping: die trein staan stil",
     ),
     tell("Nou jy. Volg die pad met jou vinger. Gaan dit heel rondom, of is daar 'n gaping?"),
   ),
@@ -268,7 +268,7 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
       "Elke keer lê dit bo-op wat reeds daar was.",
     ),
     tell(
-      "Dink nou aan 'n meer se bodem, en die gewig van al daardie sand wat miljoene jare lank afdruk.",
+      "Dink aan 'n groot meer, met sand so hoog soos 'n huis op die bodem. Wat doen al daardie gewig?",
     ),
     tell("Nou jy. Wat het dit gedra, waar het dit gaan lê, en wat het die gewig en tyd gedoen?"),
   ),

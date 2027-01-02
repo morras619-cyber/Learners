@@ -134,9 +134,9 @@ export const G5_LATER_IDEAS_EN: WordLesson[] = [
       ),
     ]),
     tell(
-      "Electricity also needs a path with no gap. On the way it brings energy to where we use it.",
-      "Path with no gap: it works",
-      "One gap in the path: it stops",
+      "Electricity also needs a path. On the way it brings energy to where we use it.",
+      "Track with no gap: the train goes",
+      "Track with a gap: the train stands still",
     ),
     tell(
       "Now you. Follow the path with your finger. Does it go all the way round, or is there a gap?",
@@ -265,7 +265,7 @@ export const G5_LATER_IDEAS_EN: WordLesson[] = [
       "Each time it lies on top of what was there before.",
     ),
     tell(
-      "Now imagine a whole lake, and the weight of all that sand pressing down, for millions of years.",
+      "Imagine a big lake, with sand as high as a house on the bottom. What does all that weight do?",
     ),
     tell("Now you. What carried it, where did it settle, and what did the weight and the time do?"),
   ),

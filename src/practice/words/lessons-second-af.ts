@@ -276,12 +276,15 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     tell("Nou jy. Watter een is warmer? Dit is jou vol fles. Wanneer sal dit ophou?"),
   ],
   "Trek 'n potlood aan jou?": [
-    tryOut("Nog 'n manier: gaan na Mars. Jy los 'n klip, en dit val. Wat trek dit?", [
-      card("Mars self", true, "Ja. Mars het massa, dus trek dit."),
-      card("niks", false, "Dan sou dit bly waar jy dit los."),
-    ]),
+    tryOut(
+      "Nog 'n manier: staan op Mars op 'n badkamerskaal. Dit wys minder as hier. Wat trek jou ondertoe?",
+      [
+        card("Mars self", true, "Ja. Mars het massa, dus trek dit."),
+        card("niks", false, "Dan sou die skaal 0 wys."),
+      ],
+    ),
     tell(
-      "Die klip val daar stadiger as hier.",
+      "Mars trek jou dus swakker as die Aarde. Kyk na die massa.",
       "Mars: minder massa, 'n swakker trekkrag",
       "Die Aarde: meer massa, 'n sterker trekkrag",
       "'n Potlood: baie min massa, jy voel die trekkrag nie",

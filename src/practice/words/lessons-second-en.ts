@@ -380,12 +380,15 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
     tell("Now you. Which one is hotter? That is your full jar. When will it stop?"),
   ],
   "Does a pencil pull on you?": [
-    tryOut("Another way: go to Mars. You let go of a stone, and it falls. What pulls it?", [
-      card("Mars itself", true, "Yes. Mars has mass, so it pulls."),
-      card("nothing", false, "Then it would just stay where you let go."),
-    ]),
+    tryOut(
+      "Another way: stand on a bathroom scale on Mars. It shows less than here. What pulls you down?",
+      [
+        card("Mars itself", true, "Yes. Mars has mass, so it pulls."),
+        card("nothing", false, "Then the scale would show 0."),
+      ],
+    ),
     tell(
-      "The stone falls more slowly there than here.",
+      "So Mars pulls you less than the Earth does. Look at the mass.",
       "Mars: less mass, a weaker pull",
       "The Earth: more mass, a stronger pull",
       "A pencil: very little mass, a pull you cannot feel",

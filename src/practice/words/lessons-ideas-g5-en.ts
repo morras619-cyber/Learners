@@ -66,14 +66,14 @@ export const G5_IDEAS_EN: WordLesson[] = [
     "Hold your leg straight and try to climb a step. Why is that so hard?",
     tell(
       "Hard bones, and yet you can climb, wave and kick. Two things help.",
-      "Joint: the place where two bones meet and can turn",
-      "Muscle: joined to the bones, and pulls on them",
+      "Joint: like the hinge of a door",
+      "Muscle: like a rope that pulls",
     ),
     tryOut("What happens in your leg when you climb a step?", [
       card(
         "Muscles pull, and the leg bends at the knee.",
         true,
-        "Yes. The knee is where two bones meet.",
+        "Yes. The knee works like the hinge of a door.",
       ),
       card(
         "The bones push themselves up.",
@@ -161,7 +161,7 @@ export const G5_IDEAS_EN: WordLesson[] = [
     tell(
       "Go back to the beginning and ask: who made the first food?",
       "An oak tree makes its own food with light from the Sun.",
-      "An animal cannot do that, so it never comes first.",
+      "Can a squirrel do that? Can an eagle?",
     ),
     tell("Now you. Put in the words: is eaten by. Which way does the food go?"),
   ),

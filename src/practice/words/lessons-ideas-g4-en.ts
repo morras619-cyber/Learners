@@ -322,7 +322,7 @@ export const G4_IDEAS_EN: WordLesson[] = [
       "asleep: a little",
       "climbing a hill: a lot",
     ),
-    tell("That work uses up your supper. Water and sleep are good for you, but they are not fuel."),
+    tell("That work uses up your supper. What must go in again?"),
     tell("Now you. Is a body working here, even a little? What keeps it going?"),
   ),
   idea(
@@ -407,9 +407,7 @@ export const G4_IDEAS_EN: WordLesson[] = [
       ),
       card("It is just as bad as the drill.", false, "How long did the bang last?"),
     ]),
-    tell(
-      "Deep in your ear, tiny parts feel sound. Too much noise breaks them, and they never grow back.",
-    ),
+    tell("Deep in your ear, tiny parts feel sound. You get one set of them for your whole life."),
     tell("Now you. Is it loud, and does it go on for long? What could it do to an ear?"),
   ),
   idea(

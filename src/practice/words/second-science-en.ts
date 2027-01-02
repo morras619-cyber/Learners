@@ -585,7 +585,7 @@ export const SECOND_SCIENCE_EN: Record<string, WordStep[]> = {
   ],
   "A shop opens at 08:00 and shuts at 17:00. How can a day be like a shop?": [
     tell(
-      "Another way: a lamp is the Sun and a ball is the Earth. Stick a dot on it.",
+      "Another way: a lamp is the Sun and a ball is the Earth. Stick a dot on the ball.",
       "the dot: between the middle and the top",
     ),
     tryOut(
@@ -603,6 +603,6 @@ export const SECOND_SCIENCE_EN: Record<string, WordStep[]> = {
         "Yes. The ball turns just as fast. Only the way it leans is different.",
       ),
     ]),
-    tell("Now you. Our half leans too. Is it towards the Sun then, or away from it?"),
+    tell("Now you. Our half leans too. When does it lean towards the Sun, and when away?"),
   ],
 };
