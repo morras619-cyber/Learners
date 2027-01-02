@@ -11,7 +11,7 @@ import type { Learner } from "@/diagnosis/checkup";
 import { heldObjectives } from "@/learning/planner/held-objectives";
 import { toLanguage } from "@/i18n/languages";
 import { HOW_TO_KINDS } from "./how-to";
-import type { Level } from "./levels";
+import { LEVELS, type Level } from "./levels";
 import { shuffle, type Rng } from "./numbers";
 import {
   createSession,
@@ -22,7 +22,8 @@ import {
   type PracticeQuestion,
   type RoundSize,
 } from "./session";
-import { skillName, stepIsOn } from "./skill-kinds";
+import { onlySkill, skillsAt, type Made } from "./skill-asked";
+import { hasMethods, kindIn, skillName, stepIsOn } from "./skill-kinds";
 import { hasWordLesson, lessonKindOf, lessonSkillOf } from "./words/open";
 
 type Opts = {
@@ -57,15 +58,39 @@ export function kindOf(q: PracticeQuestion, subject: string, learner: Learner) {
 /**
  * The skill this question asks where it may be checked alone (skill-kinds.ts): its kind and, where that
  * holds more than one task, the task ("sound-true#end", "times-table#times"). Null: with the step off,
- * for another subject, and for every kind or setting that is not allowed.
+ * for another subject, for every kind or setting that is not allowed, and for a setting whose sums ask
+ * more than one skill (skill-asked.ts).
  */
 export function checkedSkill(q: PracticeQuestion, subject: string, learner: Learner) {
   if (!stepIsOn(subject)) return null;
+  if (q.templateKey && hasMethods(subject, q.templateKey))
+    return onlySkill(madeFor(q, subject, learner));
   if (q.templateKey) return skillName(subject, q.templateKey, { params: q.params });
   const { authoredKey } = q;
   const item = tapVariant(authoredKey!, q.content, toLanguage(learner.language), () => 0.5);
   const skill = lessonSkillOf({ authoredKey, ...item }, subject, learner.gradeNumber);
   return skill && skillName(subject, skill.kind, skill);
+}
+/** What skill-asked.ts needs to know of a question made by code. */
+export const madeFor = (q: PracticeQuestion, subject: string, learner: Learner): Made => ({
+  subject,
+  templateKey: q.templateKey!,
+  params: q.params,
+  grade: learner.gradeNumber,
+  language: toLanguage(learner.language),
+});
+/** Can this question ask this skill, at one of these levels? */
+export function canAsk(
+  q: PracticeQuestion,
+  skill: string,
+  subject: string,
+  learner: Learner,
+  levels: readonly Level[] = LEVELS,
+) {
+  if (!q.templateKey || !hasMethods(subject, q.templateKey))
+    return checkedSkill(q, subject, learner) === skill;
+  if (!stepIsOn(subject) || q.templateKey !== kindIn(skill)) return false;
+  return levels.some((level) => skillsAt(madeFor(q, subject, learner), level).has(skill));
 }
 /**
  * What a lesson and the questions after it are matched by: that skill, so that a lesson and its later

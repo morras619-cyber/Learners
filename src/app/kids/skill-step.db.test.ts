@@ -142,6 +142,8 @@ const topicPage = (topicId: string) =>
 const roundOf = (to: string) => to.replace("/kids/practice/", "");
 const count = async (id: string) => (await planOf(db, id)).items.length;
 
+/** A kind that is named by the way of working too. */
+const SKILL: Record<string, string> = { "compare-symbol": "compare-symbol#count" };
 const SAY = {
   en: {
     own: (k: string) => `On your own: ${k}`,
@@ -159,7 +161,7 @@ const SAY = {
 
 describe("on the website", () => {
   it.each([
-    ["en", 5, "G5-T1-01", "round-off"],
+    ["en", 5, "G5-T1-01", "expand-number"],
     ["af", 2, "G2-T1-02", "compare-symbol"],
   ] as const)("the whole way (%s, Grade %i)", async (language, grade, code, templateKey) => {
     const kid = await child(grade, language);
@@ -217,7 +219,7 @@ describe("half-way a check", () => {
       const seen = [];
       for (const right of [true, false]) {
         const kid = await child(5, "en");
-        const topicId = await hard(kid, "G5-T1-01", "round-off");
+        const topicId = await hard(kid, "G5-T1-01", "expand-number");
         const lesson = roundOf(await goesTo(startWithLessonAction(topicId)));
         await showMeHow(db, kid.child.id, lesson, { drafts: true });
         const upTo = async (sessionId: string, to: number, well: boolean) => {
@@ -271,7 +273,7 @@ describe("half-way a check", () => {
 describe("the end list", () => {
   it("shows a typed number as the question does: 87 000, not 87000", async () => {
     const kid = await child(5, "en");
-    const topicId = await hard(kid, "G5-T1-01", "round-off");
+    const topicId = await hard(kid, "G5-T1-01", "expand-number");
     const objective = await db.objective.findFirstOrThrow({ where: { topicId } });
     const session = await db.practiceSession.create({
       data: {
@@ -513,7 +515,7 @@ describe("on the phone, in a build that says it can keep an answer", () => {
   }
 
   it.each([
-    ["en", 5, "G5-T1-01", "round-off"],
+    ["en", 5, "G5-T1-01", "expand-number"],
     ["af", 2, "G2-T1-02", "compare-symbol"],
   ] as const)(
     "the whole way, each check begun on one device and finished on the other (%s, Grade %i)",
@@ -528,7 +530,7 @@ describe("on the phone, in a build that says it can keep an answer", () => {
       const taught = await ok(phoneStart(post({ topicId, lesson: true, size: 5 })));
       await ok(phoneExample(post({}), at({ sessionId: taught.sessionId })));
       // Kept where the lesson is really sent.
-      expect(await planOf(db, taught.sessionId)).toMatchObject({ taughtSkill: key });
+      expect(await planOf(db, taught.sessionId)).toMatchObject({ taughtSkill: SKILL[key] ?? key });
       for (let i = 0; i < (await count(taught.sessionId)); i++) {
         const answer = await scriptedAnswer(db, taught.sessionId, i, true);
         expect(await ok(phone.answer(taught.sessionId, { index: i, answer }))).toMatchObject({
@@ -612,7 +614,7 @@ describe("on the phone, in a build that says it can keep an answer", () => {
 
   it("with the switch off it gets what an older build gets", async () => {
     const kid = await child(5, "en");
-    const topicId = await hard(kid, "G5-T1-01", "round-off");
+    const topicId = await hard(kid, "G5-T1-01", "expand-number");
     const lesson = roundOf(await goesTo(startWithLessonAction(topicId)));
     await showMeHow(db, kid.child.id, lesson, { drafts: true });
     for (let i = 0; i < (await count(lesson)); i++)
@@ -670,7 +672,7 @@ describe("on the phone, as the app is now", () => {
   };
 
   it.each([
-    ["af", 5, "G5-T1-01", "round-off"],
+    ["af", 5, "G5-T1-01", "expand-number"],
     ["en", 2, "G2-T1-02", "compare-symbol"],
   ] as const)("the step is not there (%s, Grade %i)", async (language, grade, code, key) => {
     const kid = await child(grade, language);
@@ -721,7 +723,7 @@ describe("on the phone, as the app is now", () => {
 
   it("a later check done on the website never ends with 'You remembered' on the phone", async () => {
     const kid = await child(5, "en");
-    const topicId = await hard(kid, "G5-T1-01", "round-off");
+    const topicId = await hard(kid, "G5-T1-01", "expand-number");
     const { post, ok, view } = phone(kid);
     const lesson = roundOf(await goesTo(startWithLessonAction(topicId)));
     await showMeHow(db, kid.child.id, lesson, { drafts: true });

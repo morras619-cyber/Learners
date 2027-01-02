@@ -3,7 +3,17 @@
  * question that was taught is asked again alone on another day, and once more after a real break.
  * Made-up children only; every answer goes through the app's own marking.
  */
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 vi.mock("server-only", () => ({}));
 
@@ -17,10 +27,11 @@ import { resetConfigForTests } from "@/lib/config";
 import { setClassTopic } from "@/lib/class-topics";
 import { startMemory } from "@/practice/activities";
 import { askedSkill, checkedSkill, kindOf, startWithLesson } from "@/practice/lesson-first";
-import { seededRng } from "@/practice/numbers";
-import { practiceView, questionsForTopics, submitHelp } from "@/practice/session";
+import { seededRng, type Rng } from "@/practice/numbers";
+import { practiceView, questionsForTopics, submitHelp, type Variant } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
-import { ALLOWED_KINDS, skillName } from "@/practice/skill-kinds";
+import { skillOfSum } from "@/practice/skill-asked";
+import { ALLOWED_KINDS, kindIn, skillName } from "@/practice/skill-kinds";
 import { startOwnPractice } from "@/practice/todays-holds";
 import * as unseen from "@/practice/unseen";
 import { openWordLesson } from "@/practice/words/open";
@@ -53,11 +64,11 @@ const switchTo = (on: boolean) => {
 type Place = { topicId: string; part: string };
 const KINDS: Record<number, [topic: string, kind: string]> = {
   2: ["G2-T1-02", "compare-symbol"],
-  4: ["G4-T1-05", "multiply"],
-  5: ["G5-T1-01", "round-off"],
+  4: ["G4-T1-01", "place-value"],
+  5: ["G5-T1-01", "expand-number"],
   // A second one for the same child (Grade 4).
-  14: ["G4-T1-01", "round-off"],
-  7: ["G7-T4-01", "perimeter"],
+  14: ["G4-T1-05", "multiply"],
+  6: ["G6-T1-01", "compare-symbol"],
 };
 const PLACES: Record<number, Place> = {};
 
@@ -75,10 +86,13 @@ beforeAll(async () => {
       },
     });
     const own = rows.filter((r) => skillName("MATH", templateKey, r) === templateKey);
-    // 10 × 4 has the lesson of the tables, which is another skill: here no sum has a 10.
+    // 10 × 4 and 40 × 6 have the lesson of a short cut: here no sum has a whole ten.
     if (templateKey === "multiply")
       for (const r of own) {
-        const params = { ...(r.params as object), a: { min: 11, max: 99 } };
+        const { a, b } = r.params as Record<"a" | "b", { max: number }>;
+        if (a.max <= 10) continue;
+        const teen = { min: 11, max: 19 };
+        const params = { a: teen, b: b.max > 10 ? teen : b };
         await db.question.update({ where: { id: r.id }, data: { params } });
       }
     const q = own[0];
@@ -265,7 +279,8 @@ describe("alone, on another day", () => {
     const other = (await questionsForTopics(db, f.child, [topicId], true)).find(
       (q) => q.templateKey && ![null, kind].includes(checkedSkill(q, "MATH", f.child)),
     )!;
-    const like = { ...drafts, now: day(2, 60), like: other.id };
+    // A fixed draw: 60 to the nearest 10 would be a short cut.
+    const like = { ...drafts, now: day(2, 60), like: other.id, rng: seededRng(3) };
     const second = (await startWithLesson(db, f.child, topicId, like))!;
     await showMeHow(db, f.child.id, second, { drafts: true });
     await play(db, f, second, all, day(2, 60));
@@ -354,6 +369,14 @@ describe("alone, on another day", () => {
       select: { objective: { select: { id: true, topicId: true } } },
     });
     const { id: part, topicId } = small.objective;
+    // Only a few multiples of 8 and 9 are left to ask about.
+    const where = { templateKey: "multiple-of", objectiveId: part };
+    const { id: one, params } = await db.question.findFirstOrThrow({ where });
+    const few = { divisor: { min: 8, max: 9 }, max: 40 };
+    await db.question.update({ where: { id: one }, data: { params: few } });
+    onTestFinished(async () => {
+      await db.question.update({ where: { id: one }, data: { params: params as object } });
+    });
     const f = await family(db, 4, "en");
     await round(db, f, topicId, [part], first(0), day(1));
     const shown = (await lesson(db, f, topicId, all, day(2)))!;
@@ -380,7 +403,7 @@ describe("alone, on another day", () => {
     expect(mayBeAsked(sound, day(3))).toBe(true);
   });
 
-  it.each(["word-problem", "number-neighbours", "add-subtract-within", "times-table"])(
+  it.each(["word-problem", "measure-story", "times-table"])(
     "%s mixes tasks that one lesson does not cover: no step (open question 621)",
     async (templateKey) => {
       const params = templateKey === "times-table" ? { path: ["divide"], equals: true } : undefined;
@@ -637,7 +660,8 @@ describe("the app does not start the wait again by itself", () => {
     expect((await quiet(f, topicId, 5)).size).toBeGreaterThan(0);
     const shown = (await startWithLesson(db, f.child, topicId, at(5)))!;
     const { items } = await planOf(db, shown);
-    const same = (await kindAsked(f, topicId, items[0].questionId)) === kind;
+    // Any lesson of the kind, also one about another setting of it.
+    const same = kindIn(await kindAsked(f, topicId, items[0].questionId)) === kindIn(kind);
     await showMeHow(db, f.child.id, shown, { drafts: true, rng: seededRng(3) });
     await play(db, f, shown, all, day(5));
     expect((await quiet(f, topicId, 6)).size > 0).toBe(!same);
@@ -821,8 +845,8 @@ describe("only what a real lesson taught", () => {
     const qs = await questionsForTopics(db, f.child, [t.id], true);
     const of = (templateKey: string, skill: string | null) =>
       qs.find((q) => q.templateKey === templateKey && checkedSkill(q, "MATH", f.child) === skill)!;
-    const begin = async (like: string, now: Date, to = Infinity) => {
-      const id = (await startWithLesson(db, f.child, t.id, { ...drafts, now, like }))!;
+    const begin = async (like: string, now: Date, to = Infinity, rng?: Rng) => {
+      const id = (await startWithLesson(db, f.child, t.id, { ...drafts, now, like, rng }))!;
       await showMeHow(db, f.child.id, id, { drafts: true });
       await play(db, f, id, all, now, to);
       return planOf(db, id) as Promise<{ [k: string]: unknown }>;
@@ -834,7 +858,7 @@ describe("only what a real lesson taught", () => {
   it("a child taught the tables is asked the tables, never 78 × 28", async () => {
     const { f, qs, of, begin, start } = await topicWith(4, "G4-T1-05");
     const tables = "multiply#tables";
-    const big = qs.filter((q) => checkedSkill(q, "MATH", f.child) === "multiply");
+    const big = qs.filter((q) => checkedSkill(q, "MATH", f.child) === "multiply#break up");
     expect(big.length).toBeGreaterThan(0);
     expect(await begin(of("multiply", tables).id, day(1))).toMatchObject({ taughtSkill: tables });
     const { items, skillCheck } = await planOf(db, (await start(day(2)))!);
@@ -847,8 +871,8 @@ describe("only what a real lesson taught", () => {
 
   it("a lesson on the mixed setting of the same kind starts the real break again", async () => {
     const seenAlone = async () => {
-      const t = await topicWith(3, "G3-T1-04");
-      await t.begin(t.of("number-names", "number-names#toNumber").id, day(1));
+      const t = await topicWith(3, "G3-T3-08");
+      await t.begin(t.of("times-table", "times-table#times").id, day(1));
       await play(db, t.f, (await t.start(day(2)))!, all, day(2));
       return t;
     };
@@ -856,10 +880,189 @@ describe("only what a real lesson taught", () => {
     // Answered afterwards, or only opened.
     for (const to of [Infinity, 0]) {
       const { of, begin, start } = await seenAlone();
-      const plan = await begin(of("number-names", null).id, day(9), to);
+      const plan = await begin(of("times-table", null).id, day(9), to);
       expect(plan).toMatchObject({ exampleBefore: [0] });
       expect(plan).not.toHaveProperty("taughtSkill");
       expect(await start(day(10))).toBeNull();
+    }
+  });
+
+  it("a lesson opened after a mistake starts the real break again, tried once more or not", async () => {
+    for (const tried of [true, false, null]) {
+      const { f, topicId, of, begin, start } = await topicWith(3, "G3-T3-08");
+      await begin(of("times-table", "times-table#times").id, day(1));
+      await play(db, f, (await start(day(2)))!, all, day(2));
+      // Another part of the topic, the same kind: wrong, and then "Show me how" (or nothing).
+      const other = of("times-table", null);
+      const id = (await startWithLesson(db, f.child, topicId, {
+        ...{ ...drafts, now: day(9), like: other.id },
+      }))!;
+      const { lessonFirst, ...plan } = await planOf(db, id);
+      expect(lessonFirst).toBe(true);
+      // An ordinary round: no lesson before the answer.
+      await db.practiceSession.update({ where: { id }, data: { plan: plan as never } });
+      await play(db, f, id, first(0), day(9), 1);
+      if (tried !== null) {
+        const shown = await showMeHow(db, f.child.id, id, { drafts: true });
+        expect(shown?.another?.length).toBeGreaterThan(0);
+      }
+      if (tried) {
+        const again = { sessionId: id, index: 0, step: "again", gaveUp: true } as const;
+        expect((await submitHelp(db, f.child.id, again, day(9, 1))).ok).toBe(true);
+        const kept = await db.helpTry.findFirst({ where: { learnerProfileId: f.child.id } });
+        expect(kept?.help).toBe("example");
+      }
+      // Without the lesson the later questions are due.
+      const later = await start(day(10));
+      expect(later === null, String(tried)).toBe(tried !== null);
+    }
+  });
+
+  /** The skill each question of a round asked, as it stood at the level it was asked at. */
+  async function skillsIn(f: Family, id: string) {
+    const { items } = (await planOf(db, id)) as unknown as {
+      items: { questionId: string; level?: number; variants: Variant[] }[];
+    };
+    const rows = await db.question.findMany({
+      where: { id: { in: items.map((i) => i.questionId) } },
+    });
+    return items.map((i) => {
+      const q = rows.find((r) => r.id === i.questionId)!;
+      const made = {
+        ...{ subject: "MATH", templateKey: q.templateKey!, params: q.params },
+        ...{ grade: f.child.gradeNumber, language: "en" as const },
+      };
+      return skillOfSum(made, i.variants[(i.level ?? 1) - 1]);
+    });
+  }
+  const TAUGHT = [
+    [1, "G1-T3-01", "count-on"],
+    [1, "G1-T3-02", "number-neighbours"],
+    [2, "G2-T4-08", "add-subtract-within"],
+    [5, "G5-T2-02", "divide"],
+    [5, "G5-T1-03", "subtract"],
+  ] as const;
+
+  it.each(TAUGHT)(
+    "Grade %i, %s, %s: every question of the check asks what its lesson taught",
+    async (grade, code, kind) => {
+      // A fixed first sum: some have no lesson, and some skills have too few sums in Grade 1.
+      const { f, qs, begin, start } = await topicWith(grade, code);
+      const like = qs.find((q) => q.templateKey === kind)!;
+      const { taughtSkill } = await begin(like.id, day(1), Infinity, seededRng(5));
+      expect(taughtSkill).toMatch(new RegExp(`^${kind}#.+`));
+      const id = (await start(day(2)))!;
+      expect(await planOf(db, id)).toMatchObject({ skillCheck: { kind: taughtSkill } });
+      expect(await skillsIn(f, id)).toEqual(Array(5).fill(taughtSkill));
+      await play(db, f, id, all, day(2));
+      // The same after a real break.
+      const later = (await start(day(10)))!;
+      expect(new Set(await skillsIn(f, later))).toEqual(new Set([taughtSkill]));
+    },
+  );
+
+  it.each(TAUGHT)(
+    "Grade %i, %s, %s: after a check that did not go well the other way is about the same skill",
+    async (grade, code, kind) => {
+      const { f, topicId, qs, begin, start } = await topicWith(grade, code);
+      const { taughtSkill } = await begin(
+        qs.find((q) => q.templateKey === kind)!.id,
+        day(1),
+        Infinity,
+        seededRng(5),
+      );
+      await play(db, f, (await start(day(2)))!, first(1), day(2));
+      const id = (await lesson(db, f, topicId, all, day(3)))!;
+      expect(await planOf(db, id)).toMatchObject({ helpWay: "second_way", taughtSkill });
+      expect((await skillsIn(f, id))[0]).toBe(taughtSkill);
+      // So the questions alone come back.
+      expect(await planOf(db, (await start(day(4)))!)).toMatchObject({
+        skillCheck: { kind: taughtSkill },
+      });
+    },
+  );
+
+  it("never at a harder level than the child works at, also where the skill is asked only there", async () => {
+    const { f, topicId, qs, start } = await topicWith(5, "G5-T1-03");
+    // Opening a ten: never in the small sums of level 1.
+    const skill = "subtract#open ten";
+    const { id: like, objectiveId } = qs.find((q) => q.templateKey === "subtract")!;
+    const on = { learnerProfileId_objectiveId: { learnerProfileId: f.child.id, objectiveId } };
+    const at = (difficultyLevel: number) =>
+      db.mastery.upsert({
+        where: on,
+        create: { learnerProfileId: f.child.id, objectiveId, difficultyLevel },
+        update: { difficultyLevel },
+      });
+    await at(3);
+    for (let plan: object = {}; (plan as { taughtSkill?: string }).taughtSkill !== skill;) {
+      await db.practiceSession.deleteMany({ where: { learnerProfileId: f.child.id } });
+      const only = new Set(qs.map((q) => q.objectiveId).filter((id) => id !== objectiveId));
+      const opts = { ...drafts, now: day(1), like, heldObjectives: only };
+      const id = (await startWithLesson(db, f.child, topicId, opts))!;
+      await showMeHow(db, f.child.id, id, { drafts: true });
+      await play(db, f, id, all, day(1));
+      plan = await planOf(db, id);
+    }
+    await at(1);
+    expect(await start(day(2))).toBeNull();
+    await at(3);
+    const plan = await planOf(db, (await start(day(2)))!);
+    expect(plan).toMatchObject({ fixedLevel: 3, skillCheck: { kind: skill } });
+  });
+
+  it("an answer counts only for the way its own sum needs", async () => {
+    for (const swap of [false, true]) {
+      const { f, qs, begin, start } = await topicWith(5, "G5-T2-02");
+      const { taughtSkill } = await begin(
+        qs.find((q) => q.templateKey === "divide")!.id,
+        day(1),
+        Infinity,
+        seededRng(5),
+      );
+      const id = (await start(day(2)))!;
+      await play(db, f, id, all, day(2));
+      if (swap) {
+        // One of the five was another sum after all.
+        const plan = (await planOf(db, id)) as unknown as { items: { variants: Variant[] }[] };
+        const other = ["960 ÷ 12 = □", "96 ÷ 48 = □"];
+        const at = taughtSkill === "divide#tens of groups" ? 1 : 0;
+        const sum = { ...plan.items[0].variants[0], prompt: other[at], answer: ["80", "2"][at] };
+        plan.items[0].variants = [sum, sum, sum];
+        await db.practiceSession.update({ where: { id }, data: { plan: plan as never } });
+        const mine = { practiceSessionId: id, questionIndex: 0 };
+        const a = await db.attempt.findFirstOrThrow({ where: mine });
+        const shown = { ...(a.shown as object), prompt: sum.prompt, correctAnswer: sum.answer };
+        await db.attempt.update({ where: { id: a.id }, data: { shown } });
+      }
+      expect((await start(day(10))) === null).toBe(swap);
+    }
+  });
+
+  it("a short cut for 10 × 27 does not start a check of multiplying", async () => {
+    const { f, of, begin, start } = await topicWith(4, "G4-T1-05");
+    const q = of("multiply", "multiply#break up");
+    const { params } = await db.question.findUniqueOrThrow({ where: { id: q.id } });
+    const only = (a: object, b: object) =>
+      db.question.update({ where: { id: q.id }, data: { params: { a, b } } });
+    try {
+      let plan: Awaited<ReturnType<typeof begin>>;
+      let asked: string;
+      await only({ min: 10, max: 11 }, { min: 12, max: 19 });
+      do {
+        await db.practiceSession.deleteMany({ where: { learnerProfileId: f.child.id } });
+        plan = await begin(q.id, day(1));
+        const [{ variants, level }] = plan.items as {
+          variants: { prompt: string }[];
+          level: number;
+        }[];
+        asked = variants[level - 1].prompt;
+      } while (!/^10\s/.test(asked));
+      expect(plan).toMatchObject({ exampleBefore: [0] });
+      expect(plan).not.toHaveProperty("taughtSkill");
+      expect(await start(day(2))).toBeNull();
+    } finally {
+      await db.question.update({ where: { id: q.id }, data: { params: params as object } });
     }
   });
 
@@ -892,7 +1095,7 @@ describe("only what a real lesson taught", () => {
 
   it("kept only when it is opened before the first answer, and with the step on", async () => {
     const { f, topicId, of } = await topicWith(5, "G5-T1-01");
-    const like = of("round-off", "round-off").id;
+    const like = of("expand-number", "expand-number").id;
     const begun = async () =>
       (await startWithLesson(db, f.child, topicId, { ...drafts, now: day(1), like }))!;
     const late = await begun();
@@ -1031,8 +1234,8 @@ describe("the whole way, as one made-up child", () => {
     [2, "af"],
     [5, "en"],
     [5, "af"],
-    [7, "en"],
-    [7, "af"],
+    [6, "en"],
+    [6, "af"],
   ] as const)("Grade %i in %s: hard, lesson, other way, alone, later", async (grade, language) => {
     const { topicId, part } = PLACES[grade];
     const f = await family(db, grade, language);

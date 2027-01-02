@@ -10,24 +10,30 @@
  * counts as help with that question, exactly as "Show me how" always does, and it can be closed at
  * once. The lessons are drafts: where drafts are off there is no lesson way.
  */
+import "@/practice/fair-draw";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
+import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
 import { evidenceOf, type EvidenceAnswer } from "@/evidence/child";
 import { helpWayOf, wayShownIn } from "@/learning/planner/own-work";
 import type { HelpWay } from "@/learning/planner/plan";
 import type { Learner } from "@/diagnosis/checkup";
 import { HOW_TO_KINDS } from "./how-to";
-import { LEVELS } from "./levels";
-import { kindsMissed, askedSkill, startWithLesson } from "./lesson-first";
+import { LEVELS, type Level } from "./levels";
+import { askedSkill, canAsk, kindsMissed, madeFor, startWithLesson } from "./lesson-first";
 import type { Rng } from "./numbers";
 import {
   isPuzzle,
   questionsForTopics,
   SHORT_SESSION_LENGTH,
   tapVariant,
+  templateVariant,
   type PracticeQuestion,
+  type Variant,
 } from "./session";
+import { skillOfSum } from "./skill-asked";
+import { hasMethods } from "./skill-kinds";
 import { wordLessonsFor } from "./words/open";
 import { startOfSaDay } from "./xp";
 
@@ -38,6 +44,8 @@ type Opts = {
   resting?: ReadonlySet<string>;
   now?: Date;
   rng?: Rng;
+  /** After a check that did not go well enough: the lesson must be about this very skill. */
+  skill?: string;
 };
 
 /** The extra fields of such a round's plan; the rest of the plan is session.ts's own. */
@@ -77,7 +85,9 @@ async function material(
   const about = all.filter((q) => hard.has(q.objectiveId));
   // Hand-written questions are asked once each: a few of those are filled up from the topic.
   const enough = about.some((q) => q.source !== "authored") || about.length >= SHORT_SESSION_LENGTH;
-  const questions = enough ? about : [...about, ...all.filter((q) => !about.includes(q))];
+  const questions = enough
+    ? about
+    : [...about, ...all.filter((q) => !about.some((x) => x.id === q.id))];
   const teach = (q: PracticeQuestion) =>
     waysToTeach(q, topic.subject.code, learner, opts.allowDraftContent);
   const levels = await db.mastery.findMany({
@@ -93,7 +103,11 @@ async function material(
   const easier = questions.filter(
     (q) => !!q.templateKey && above.has(q.objectiveId) && teach(q) > 0,
   );
-  return { all, questions, teach, easier, subject: topic.subject.code };
+  const subject = topic.subject.code;
+  /** May this question begin the round? At the easiest level where the way asks for that. */
+  const begins = (q: PracticeQuestion, levels?: readonly Level[]) =>
+    !opts.skill || canAsk(q, opts.skill, subject, learner, levels);
+  return { all, questions, teach, easier, begins, subject };
 }
 
 /** The ways to help that exist for this child on this topic today, or null: nothing to ask. */
@@ -106,11 +120,11 @@ export async function helpWaysHere(
 ): Promise<HelpWay[] | null> {
   const m = await material(db, learner, topicId, hard, opts);
   if (!m) return null;
-  const most = Math.max(...m.questions.map(m.teach));
+  const most = Math.max(0, ...m.questions.filter((q) => m.begins(q)).map(m.teach));
   return [
     ...(most >= 1 ? (["lesson"] as const) : []),
     ...(most >= 2 ? (["second_way"] as const) : []),
-    ...(m.easier.length > 0 ? (["smaller"] as const) : []),
+    ...(m.easier.some((q) => m.begins(q, [EASIEST])) ? (["smaller"] as const) : []),
   ];
 }
 
@@ -153,9 +167,15 @@ export async function startHelpRound(
   // But help with the kind that went wrong goes before a fuller lesson on a kind that did not.
   const from = way === "smaller" ? m.easier : m.questions;
   const { missed = [] } = opts;
-  const wrong = kindsMissed(missed, m.all, m.subject, learner)
-    .map((k) => from.filter((q) => askedSkill(q, m.subject, learner) === k))
-    .find((qs) => qs.some((q) => m.teach(q) > 0));
+  // The skill of a check goes before both, where these parts can ask it.
+  const levels = way === "smaller" ? [EASIEST] : LEVELS;
+  const about = opts.skill ? from.filter((q) => m.begins(q, levels) && m.teach(q) > 0) : [];
+  const wrong =
+    about.length > 0
+      ? about
+      : kindsMissed(missed, m.all, m.subject, learner)
+          .map((k) => from.filter((q) => askedSkill(q, m.subject, learner) === k))
+          .find((qs) => qs.some((q) => m.teach(q) > 0));
   const best = way === "second_way" ? 2 : Math.max(1, ...(wrong ?? from).map(m.teach));
   // Another way of what was explained: a second way about another kind of sum is not one. Where
   // that kind may not be asked now, the round begins with what there is.
@@ -168,7 +188,7 @@ export async function startHelpRound(
     heldObjectives: new Set([...(opts.heldObjectives ?? []), ...leftOut]),
     size: SHORT_SESSION_LENGTH,
     examples: true,
-    suits: (q) => m.teach(q) >= best,
+    suits: (q) => m.teach(q) >= best && (about.length === 0 || about.some((x) => x.id === q.id)),
     explained,
     missed,
     ...(way === "smaller" && { fixedLevel: EASIEST }),
@@ -183,11 +203,57 @@ export async function startHelpRound(
     helpWay: way,
     ...(way === "second_way" && { secondWay: true }),
   };
+  const { items, ...rest } = plan as Prisma.JsonObject & { items: Item[] };
+  const same =
+    about.length > 0 ? sumsOf(items, opts.skill!, m.all, m.subject, learner, opts.rng) : items;
   await db.practiceSession.updateMany({
     where: mine,
-    data: { plan: { ...(plan as Prisma.JsonObject), ...extra } },
+    data: { plan: { ...rest, items: same, ...extra } as unknown as Prisma.InputJsonValue },
   });
   return id;
+}
+
+type Item = { questionId: string; variants?: Variant[] };
+/** Draw this many times before saying that a level does not ask this skill. */
+const DRAWS = 60;
+
+/**
+ * A setting can ask more than one skill, by its numbers (skill-asked.ts). Here every question of the
+ * setting gets numbers that ask this one: the lesson on the first, and the tries after it. A level
+ * that never asks it keeps its own question, but the first takes the nearest easier one, or else the
+ * nearest harder one: the lesson must be about this skill.
+ */
+function sumsOf(
+  items: Item[],
+  skill: string,
+  questions: readonly PracticeQuestion[],
+  subject: string,
+  learner: Learner,
+  rng: Rng = Math.random,
+): Item[] {
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const m = messagesFor(toLanguage(learner.language));
+  const taken = new Set<string>();
+  return items.map((item, i) => {
+    const q = byId.get(item.questionId);
+    if (!q?.templateKey || !item.variants || !hasMethods(subject, q.templateKey)) return item;
+    const made = madeFor(q, subject, learner);
+    const drawn = LEVELS.map((level) => {
+      if (!canAsk(q, skill, subject, learner, [level])) return null;
+      for (let n = 0; n < DRAWS; n++) {
+        const v = templateVariant(q.templateKey!, q.params, level, rng, m);
+        if (!taken.has(v.prompt) && skillOfSum(made, v) === skill) return v;
+      }
+      return null;
+    });
+    const nearest = (at: number) =>
+      drawn.slice(0, at).findLast((v) => v) ?? drawn.slice(at + 1).find((v) => v);
+    const variants = item.variants.map((own, at) => {
+      return drawn[at] ?? (i === 0 ? nearest(at) : null) ?? own;
+    });
+    for (const v of variants) taken.add(v.prompt);
+    return { ...item, variants };
+  });
 }
 
 /** This child's help rounds, oldest first (topicRounds below). */

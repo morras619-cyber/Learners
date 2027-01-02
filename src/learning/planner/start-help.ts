@@ -43,14 +43,15 @@ export async function startLessonRound(
   if (help?.way && parentId) {
     const own = await getChild(db, parentId, child.id);
     const hard = await hardParts(db, own, topicId, { ...rest, ...FOR_THE_CHILD, now });
-    // Nothing hard by itself: the other way comes from a check alone (skill-check.ts).
-    const { objectives, missed } =
-      (hard.objectives.size === 0 && (await otherWayAbout(db, own, topicId, { ...rest, now }))) ||
-      hard;
+    // After a check alone that did not go well enough: the same skill again, in another way. Where
+    // nothing is hard by itself, only that check says what the round is about (skill-check.ts).
+    const other = await otherWayAbout(db, own, topicId, { ...rest, now });
+    const { objectives, missed } = (hard.objectives.size === 0 && other) || hard;
     const id = await startHelpRound(db, child, topicId, help.way, objectives, {
       ...rest,
       ...rests,
       missed,
+      skill: other?.skill,
       only,
       now,
     });

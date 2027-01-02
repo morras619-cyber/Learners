@@ -126,7 +126,7 @@ async function draftFor(db: Db, learnerId: string, sessionId: string, rng: Rng) 
   /** What a lesson on the round's first question would teach, before that is answered. */
   const teaches =
     lesson && index === 0 && !pending && stepIsOn(subject)
-      ? taughtSkill(subject, key, question.params, lesson.prompt)
+      ? taughtSkill(subject, key, question.params, { lesson, own: setting.own })
       : null;
   return { lesson, fresh, helped, grade, answer, prompt: own.prompt, h, pending, teaches };
 }

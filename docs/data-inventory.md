@@ -208,7 +208,7 @@ Notes:
   `testCheck`, so a start sent again after a lost reply gets the same round back and not a second one.
   A round of the shared skill step (switch `SKILL_STEP`, off everywhere) is marked `skillCheck`: the
   kind of question it asks (a name from the question bank, such as "round-off", with the task
-  or side that is asked where its lessons differ, such as "times-table#times") and whether it is the
+  or the way of working where its lessons differ, such as "divide#tens of groups") and whether it is the
   one alone or the later one, and that its answers are explained after the last one (`explained`).
   Purpose: to know afterwards what that round was for and that nothing was explained in between, so
   that the next step can be worked out again from the answers. It holds no result and nothing about the child.

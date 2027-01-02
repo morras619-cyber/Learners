@@ -14,35 +14,45 @@ check of a child for whom another part was hard. It does not say that the object
 | Before: every kind but "word-problem"                                                     | 701   | 689                |
 | Also without four whole kinds, and without the mixed settings of five more (first review) | 621   | 606                |
 | Only where the same lesson answers every question of the skill                            | 318   | 305                |
-| **Now:** also without what the second review named (below)                                | 304   | 293                |
+| Also without what the second review named (below)                                         | 304   | 293                |
+| Also without what the third review named (below)                                          | 233   | 226                |
+| **Now:** every sum named by the way its own lesson works (below)                          | 479   | 455                |
 
 The four kinds: number-neighbours, add-subtract-within, lcm-hcf, squares-cubes. The five:
 fraction-decimal-percent, data-summary, ratio-rate, decimal-calc, solid-properties.
 
-| Grade | Objectives | Alone at first | Alone now | Later now |
-| ----- | ---------- | -------------- | --------- | --------- |
-| 1     | 202        | 191            | 102       | 98        |
-| 2     | 199        | 177            | 79        | 77        |
-| 3     | 203        | 176            | 64        | 64        |
-| 4     | 56         | 37             | 14        | 14        |
-| 5     | 50         | 35             | 12        | 12        |
-| 6     | 63         | 49             | 21        | 20        |
-| 7     | 40         | 36             | 12        | 8         |
+| Grade | Objectives | Alone at first | Alone before the last step | Alone now | Later before the last step | Later now |
+| ----- | ---------- | -------------- | -------------------------- | --------- | -------------------------- | --------- |
+| 1     | 202        | 191            | 98                         | 150       | 96                         | 146       |
+| 2     | 199        | 177            | 48                         | 134       | 48                         | 129       |
+| 3     | 203        | 176            | 33                         | 120       | 33                         | 111       |
+| 4     | 56         | 37             | 13                         | 22        | 13                         | 21        |
+| 5     | 50         | 35             | 10                         | 17        | 10                         | 16        |
+| 6     | 63         | 49             | 19                         | 24        | 18                         | 23        |
+| 7     | 40         | 36             | 12                         | 12        | 8                          | 9         |
 
 **Taken out after the second review:** naming shapes, solids, parts of a circle and kinds of angle (a
 lesson on one name does not teach the others); questions with only two answers (one of two can be a
 guess); tables with a far column (the easier levels ask the next column). The times tables are a
 skill apart from bigger numbers. A sum for which no written lesson was shown has no check after it.
 
-Of the checks that STARTED, 99% of those alone (283 of 286) asked the part that was hard for the
-child, and 89% of the later ones (249 of 281). A hard part for which no check came is not in these
-percentages.
+**Taken out after the third review:** adding, taking away, dividing and number words in Grades 1 to 6,
+and comparing numbers from 25 to 1 000: one setting holds several methods, by the numbers drawn. A
+short cut (10 × 27, a cube, 09:00 to 09:40, 60 to the nearest 10) starts no check of the kind.
 
-**What a split would bring back.** Counting on and back, neighbours and small sums are most of what is
-missing in Grades 1 to 3: the lesson does one and the questions ask both. They can come back once a
-skill is named by what was really asked, in the lesson, in every answer and in every new question,
-and once the next lesson after a check is about the same side. That needs no change to the templates.
-The list is in `src/practice/skill-kinds.ts`.
+**Named by the way the lesson works.** One setting can hold 14 ÷ 7 (from the tables) and 85 ÷ 5 (by
+tens of groups). So the written lesson is made for the very sum, and its last line names the skill:
+"divide#tens of groups". The check draws only sums with that name, an old answer gets its name from
+the sum that is kept in the round, and the round after a check that did not go well opens on the same
+name. Where that matters, adding or taking away, and up or down, are part of the name. That brought
+back counting on and back, neighbours, small sums, adding, taking away, dividing, number words and all
+of comparing numbers. Too few new sums of one name at the child's level: no check. Short cuts are no
+skill and are not asked in a check any more. Each name is checked only by AI; no teacher has judged it.
+
+Of the checks that STARTED, 91% of those alone (427 of 469) asked the part that was hard for the
+child, and 79% of the later ones (352 of 444): more parts of a topic now share one skill, and five
+questions, or three, cannot ask them all. A hard part for which no check came is not in these
+percentages.
 
 Count again: `scripts/review/skill-step-coverage.ts`.
 

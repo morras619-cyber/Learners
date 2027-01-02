@@ -4,11 +4,14 @@
  * read it, is never asked alone. A subject without a list has no step.
  *
  * The one rule: two questions are the same skill only if the same lesson answers both. A lesson does
- * one task. A kind that mixes tasks (adding or taking away, before or after, LCM or HCF) is allowed
- * only for the settings that ask one of them, and then that task is part of the skill's name.
+ * one task. A kind that mixes tasks (LCM or HCF) is allowed only for the settings that ask one of
+ * them, and then that task is part of the skill's name. Where one setting needs more than one lesson,
+ * by its numbers, the skill is named sum by sum: by what was asked (adding or taking away) and by the
+ * way its own lesson works (skill-methods.ts, skill-asked.ts).
  * skill-kinds.test.ts holds every setting of the curriculum against the lessons really made for it.
  */
 import { getConfig } from "@/lib/config";
+import { methodName, methodOf, METHODS } from "./skill-methods";
 
 type Params = Record<string, unknown>;
 /** True: one task, whatever the setting. Else the task of a setting ("": the kind's own name); null when it mixes tasks. */
@@ -25,13 +28,9 @@ const when =
   (p) =>
     JSON.stringify(p[field]) === JSON.stringify(value) ? task : null;
 
-const upTo = (range: unknown, most: number) =>
-  Number((range as { max?: unknown } | undefined)?.max) <= most;
-
 /**
- * Left out on purpose, with every setting mixing tasks: number-neighbours and add-subtract-within
- * (open question 621), word-problem, measure-story, add-subtract-fractions, count-on (forwards or
- * backwards), position, compare-numbers, time-24h, convert-units (both ways), read-bar-graph,
+ * Left out on purpose, with every setting mixing tasks: word-problem, measure-story,
+ * add-subtract-fractions, position, compare-numbers, time-24h, convert-units (both ways), read-bar-graph,
  * read-double-bar-graph, tally, fraction-of (one part or several), compare-fractions, multiply-fractions,
  * lcm-hcf, squares-cubes, exponents, powers-mixed, order-of-operations, flow-diagram, substitute,
  * triangle-type, area-formula, geometric-pattern, enlargement. Each needs a split by what was asked
@@ -47,16 +46,19 @@ const MATH: Record<string, OneTask> = {
   // One task in every setting.
   "order-numbers": true,
   "compare-symbol": true,
+  "number-neighbours": true,
+  "number-names": true,
+  "count-on": true,
+  "add-subtract-within": true,
+  add: true,
+  subtract: true,
+  divide: true,
   "expand-number": true,
   "place-value": true,
   "round-off": true,
-  add: true,
-  subtract: true,
   "add-zero": true,
   "missing-addend": true,
-  // The tables have another lesson than bigger numbers, which are broken up.
-  multiply: (p) => (upTo(p.a, 10) && upTo(p.b, 10) ? "tables" : ""),
-  divide: true,
+  multiply: true,
   "divide-remainder": true,
   "multiple-of": true,
   "factor-of": true,
@@ -64,7 +66,7 @@ const MATH: Record<string, OneTask> = {
   "name-fraction": true,
   "share-equally": true,
   "add-fractions": true,
-  "equivalent-fraction": (p) => (p.words ? "words" : "numbers"),
+  "equivalent-fraction": true,
   "simplify-fraction": true,
   "decimal-place-value": true,
   "shape-pattern": true,
@@ -81,7 +83,6 @@ const MATH: Record<string, OneTask> = {
   // One task in some settings only.
   "count-objects": (p) => (Number(p.max) <= 20 ? "one by one" : null),
   "compare-collections": when("same", "asks", ["same"]),
-  "number-names": only("direction"),
   "missing-number": when("+", "ops", ["+"]),
   "times-table": when("times", "divide", false),
   "number-pattern": only("kinds"),
@@ -118,6 +119,27 @@ export const stepIsOn = (subject: string) => {
   return skillStep && intelligentHome && allowDraftContent && Object.hasOwn(ALLOWED_KINDS, subject);
 };
 
+/** Is this kind named sum by sum (skill-asked.ts)? Then its setting alone does not say the skill. */
+export const hasMethods = (subject: string, kind: string) =>
+  Object.hasOwn(ALLOWED_KINDS, subject) &&
+  Object.hasOwn(ALLOWED_KINDS[subject], kind) &&
+  Object.hasOwn(METHODS, kind);
+
+type Own = { prompt: string; answer: string };
+/** More or less than the last number of the question? */
+const upOrDown = ({ prompt, answer }: Own) => {
+  const numbers = prompt.replace(/(?<=\d)\s(?=\d{3}(?!\d))/g, "").match(/\d+/g) ?? [];
+  const change = Number(answer) - Number(numbers.at(-1));
+  return change > 0 ? "up" : change < 0 ? "down" : null;
+};
+/** What this very sum asks, where one setting asks two things with the same way of working. */
+const ASKS: Record<string, (own: Own) => string | null> = {
+  "count-on": upOrDown,
+  "number-neighbours": upOrDown,
+  "add-subtract-within": ({ prompt }) => /[+−]/.exec(prompt)?.[0] ?? null,
+  "number-names": ({ answer }) => (/\d/.test(answer) ? "number" : "words"),
+};
+
 /**
  * The name of a skill, or null where nothing may be checked alone: the kind is not allowed, or its
  * setting mixes tasks. `side` is the part of its kind a hand-written question asks.
@@ -136,14 +158,21 @@ export function skillName(
   return side ? `${kind}#${side}` : kind;
 }
 /**
- * What the lesson that was really shown taught. The name of its setting, but for 10 × 4 a setting with
- * bigger numbers gives the lesson of the tables: that one has the tables' name.
+ * What this lesson teaches about its own question: the kind, the task of its setting, what the
+ * question asks, and the way the lesson works. Null: a short cut for special numbers, or a line that
+ * nobody has read.
  */
-export function taughtSkill(subject: string, kind: string, params: unknown, example: string) {
-  const skill = skillName(subject, kind, { params });
-  if (kind !== "multiply" || !skill) return skill;
-  const numbers = (example.replace(/(?<=\d)\s(?=\d{3})/g, "").match(/\d+/g) ?? []).map(Number);
-  return numbers.every((n) => n <= 10) ? "multiply#tables" : skill;
+export function taughtSkill(
+  subject: string,
+  kind: string,
+  params: unknown,
+  { lesson, own }: { lesson: Parameters<typeof methodOf>[1]; own: Own },
+) {
+  const method = methodOf(kind, lesson);
+  const asks = Object.hasOwn(ASKS, kind) ? ASKS[kind](own) : "";
+  if (method === null || method?.special || asks === null) return null;
+  const side = [asks, method ? methodName(kind, method) : ""].filter(Boolean).join(", ");
+  return skillName(subject, kind, { params, side });
 }
 /** The kind alone, which has a name for the child (i18n/kind-names.ts). */
 export const kindIn = (skill: string) => skill.split("#")[0];

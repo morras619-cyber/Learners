@@ -2,34 +2,33 @@
  * Which kinds may be asked alone (skill-kinds.ts). The maths kinds are held against the lessons that
  * are really made for every setting of the curriculum, at every level, in both languages.
  */
-import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resetConfigForTests } from "@/lib/config";
 import { HOW_TO_KINDS } from "./how-to";
-import { lessons, plain, ROWS } from "./how-to/test-lessons";
+import { lessons, ROWS } from "./how-to/test-lessons";
 import { ofTwo } from "./one-of-two";
 import {
   ALLOWED_KINDS,
+  hasMethods,
   kindIn,
   skillName,
   skillSubjects,
   stepIsOn,
   taughtSkill,
 } from "./skill-kinds";
+import { METHODS, withoutNumbers } from "./skill-methods";
 
 const maths = (kind: string, params: unknown) => skillName("MATH", kind, { params });
+const named = (
+  kind: string,
+  params: unknown,
+  lesson: Parameters<typeof taughtSkill>[3]["lesson"],
+  own: { prompt: string; answer: string | number },
+) => taughtSkill("MATH", kind, params, { lesson, own: { ...own, answer: String(own.answer) } });
 const ALLOWED = Object.keys(ALLOWED_KINDS.MATH);
 
 /** What a lesson does, without its numbers, names and pictures. */
-const NAMES = /\b(Kagiso|Pieter|Lerato|Johan|Thandi|Zanele|Sipho|Ayesha)\b/g;
-const task = (prompt: string) =>
-  plain(prompt)
-    .replace(/["“][^"”]*["”]/g, "Q")
-    .replace(/\p{Extended_Pictographic}️?/gu, "E")
-    .replace(NAMES, "P")
-    .replace(/\d+(?: \d{3})*(?:,\d+)?/g, "N")
-    .replace(/N(, N)+/g, "N")
-    .replace(/(E )+E/g, "E");
+const task = (prompt: string) => withoutNumbers(prompt);
 
 /**
  * The example is worded in more than one way, while the steps are the same work: why, per kind. Read
@@ -50,51 +49,6 @@ const SAME_WORK: Record<string, string> = {
   "read-pictograph": "counts the pictures of one row, whichever row it is",
 };
 
-/**
- * The line a lesson ends with ("Now you. ...") is not the same in every lesson of these skills: why
- * it is one skill all the same. The lines themselves are in the file beside it, so that a new one has
- * to be read before it can pass. No teacher has judged them (open question 621).
- */
-const SAME_END: Record<string, string> = {
-  "order-numbers": "look for the next one each time; counting up where the numbers are small",
-  "compare-symbol": "which is more: in rows, on the number line or by place, as the numbers grow",
-  "expand-number": "which part is missing: with tens and ones, or with hundreds too",
-  "round-off": "which end is nearer; a number that is an end itself stays",
-  add: "the same sum: by parts, by jumps or under each other, as the numbers ask",
-  subtract: "the same sum: by parts, by jumps, up from the smaller or under each other",
-  "missing-addend": "the whole less the part that is known, drawn or as a distance",
-  multiply: "break up and add; whole tens are the easy part of the same way",
-  divide: "take out groups, ten groups at a time where the number is big enough",
-  "equivalent-fraction#numbers": "grow the other number as many times, top or bottom",
-  "area-count": "rows times squares in a row; what sticks out is added",
-  "surface-area": "all the faces together; of a cube they are all equal",
-  "time-interval": "first to the full hour or full hours first, then the minutes",
-  "count-objects#one by one": "counts every one; above ten from a full ten",
-  "number-names#toNumber": "reads the word from its biggest part, which longer words have more of",
-  "missing-number#+": "the whole less the part that is known, drawn or as a distance",
-  "read-clock#minutes": "the same two hands; past the half hour the short one needs care",
-};
-type Ends = Record<string, Record<string, string[]>>;
-const ENDS = JSON.parse(
-  readFileSync("src/practice/__fixtures__/skill-lesson-ends.json", "utf8"),
-) as Ends;
-
-/** Per skill and language: the different lines its lessons end with, without the numbers. */
-function endsOf(kind: string): Ends {
-  const out: Record<string, Record<string, Set<string>>> = {};
-  for (const { row, lang, lesson } of lessons(kind, 12)) {
-    const skill = taughtSkill("MATH", kind, row.params, plain(lesson.prompt));
-    if (skill) ((out[skill] ??= {})[lang] ??= new Set()).add(task(lesson.steps.at(-1)!.say));
-  }
-  const asList = (x: Record<string, Set<string>>) =>
-    Object.fromEntries(Object.entries(x).map(([lang, lines]) => [lang, [...lines].sort()]));
-  return Object.fromEntries(
-    Object.entries(out).flatMap(([skill, x]) =>
-      Object.values(x).some((lines) => lines.size > 1) ? [[skill, asList(x)]] : [],
-    ),
-  );
-}
-
 describe("what may be asked alone", () => {
   it("is a list for maths only: no other subject has the step", () => {
     expect(skillSubjects()).toEqual(["MATH"]);
@@ -106,7 +60,7 @@ describe("what may be asked alone", () => {
       expect(maths(kind, {}), kind).toBeNull();
     expect(skillName("constructor", "multiply", {})).toBeNull();
   });
-  it.each(["word-problem", "number-neighbours", "add-subtract-within", "lcm-hcf", "squares-cubes"])(
+  it.each(["word-problem", "measure-story", "position", "lcm-hcf", "squares-cubes"])(
     "%s mixes tasks in every setting: never asked alone",
     (kind) => {
       const rows = ROWS.filter((r) => r.templateKey === kind);
@@ -129,20 +83,49 @@ describe("what may be asked alone", () => {
     expect(maths("times-table", {})).toBeNull();
     expect(kindIn(maths("times-table", { divide: false })!)).toBe("times-table");
   });
-  it("the tables are not the same skill as bigger numbers, in one topic", () => {
-    const sums = ROWS.filter((r) => r.templateKey === "multiply" && r.grade === 4);
-    expect(sums.map((r) => maths("multiply", r.params))).toEqual([
+  /** The skill of a lesson that ends with this line, about this question. */
+  const ending = (kind: string, say: string, prompt: string, answer: string, params = {}) =>
+    taughtSkill("MATH", kind, params, { lesson: { steps: [{ say }] }, own: { prompt, answer } });
+  it("one setting, several ways of working: the way is part of the name", () => {
+    const names = (kind: string, prompt: string, answer: string) =>
+      METHODS[kind].map((m) => {
+        const [en, af] = [m.en, m.af].map((say) => ending(kind, say, prompt, answer));
+        expect(en, m.en).toBe(af);
+        return en;
+      });
+    // A short cut for 10 × 27 or 40 × 6 does not teach the rest; an unknown line is never guessed.
+    expect(names("multiply", "2 × 3 = □", "6")).toEqual([
+      "multiply#break up",
       "multiply#tables",
-      "multiply",
-      "multiply",
+      null,
+      null,
+      null,
     ]);
+    expect(names("surface-area", "", "24")).toEqual(["surface-area", null]);
+    expect(new Set(names("compare-symbol", "", "<"))).toEqual(
+      new Set(["compare-symbol#count", "compare-symbol#tens and ones", "compare-symbol#digits"]),
+    );
+    expect(ending("multiply", "Now you. Something new.", "2 × 3 = □", "6")).toBeNull();
   });
-  it("the lesson of the tables never counts as the lesson about bigger numbers", () => {
-    const params = { a: { min: 10, max: 99 }, b: { min: 2, max: 9 } };
-    expect(taughtSkill("MATH", "multiply", params, "5 × 4 = □")).toBe("multiply#tables");
-    expect(taughtSkill("MATH", "multiply", params, "32 × 4 = □")).toBe("multiply");
-    // 1 000 is written with a space.
-    expect(taughtSkill("MATH", "multiply", params, "1\u00a0000 × 4 = □")).toBe("multiply");
+  it("more or less, adding or taking away, a number or words: also part of the name", () => {
+    const jump = METHODS["count-on"][0].en;
+    const on = (prompt: string, answer: string) => ending("count-on", jump, prompt, answer);
+    expect(on("Count on in 5s.\n9 315, 9 320, 9 325, ___", "9330")).toBe("count-on#up");
+    expect(on("Tel agteruit in 50'e.\n1 000, 950, 900, ___", "850")).toBe("count-on#down");
+    const jumps = METHODS["number-neighbours"][0].en;
+    const near = (answer: string) =>
+      ending("number-neighbours", jumps, "What is 2 more than 5?", answer);
+    expect([near("7"), near("3")]).toEqual([
+      "number-neighbours#up, jumps",
+      "number-neighbours#down, jumps",
+    ]);
+    const sum = (prompt: string) => ending("add-subtract-within", jumps, prompt, "2");
+    expect(sum("1 + 1 = □")).toBe("add-subtract-within#+, jumps");
+    expect(sum("3 − 1 = □")).toBe("add-subtract-within#−, jumps");
+    expect(sum("no sign")).toBeNull();
+    const [tens] = METHODS["number-names"];
+    expect(ending("number-names", tens.en, "", "25")).toBe("number-names#number, tens first");
+    expect(ending("number-names", tens.en, "", "six")).toBe("number-names#words, tens first");
   });
   it.each(["circle-part", "name-solid", "name-shape", "angle-type"])(
     "%s: a lesson on one name does not teach the others, so it has no check",
@@ -185,17 +168,13 @@ describe("what may be asked alone", () => {
 describe("the same skill only if the same lesson answers both", () => {
   it.each(ALLOWED)("%s", (kind) => {
     const tasks = new Map<string, Set<string>>();
-    for (const { row, lang, lesson } of lessons(kind, 12)) {
-      const skill = maths(kind, row.params);
+    for (const { row, lang, lesson, own } of lessons(kind, 12)) {
+      const skill = named(kind, row.params, lesson, own);
       if (!skill) continue;
       const key = `${lang} ${skill}`;
       tasks.set(key, (tasks.get(key) ?? new Set()).add(task(lesson.prompt)));
     }
     expect(tasks.size).toBeGreaterThan(0);
-    const ends = endsOf(kind);
-    for (const skill of Object.keys(ends)) expect(Object.keys(SAME_END)).toContain(skill);
-    const known = Object.entries(ENDS).filter(([skill]) => kindIn(skill) === kind);
-    expect(ends).toEqual(Object.fromEntries(known));
     const mixed = [...tasks].filter(([, t]) => t.size > 1);
     if (Object.hasOwn(SAME_WORK, kind)) return;
     expect(mixed.map(([name, t]) => [name, ...t])).toEqual([]);
@@ -207,11 +186,10 @@ describe("the same skill only if the same lesson answers both", () => {
           expect(ofTwo(own), `${kind}: ${own.prompt}`).toBe(false);
   });
   it("every reason is still needed", () => {
-    expect(Object.keys(ENDS).sort()).toEqual(Object.keys(SAME_END).sort());
     for (const kind of Object.keys(SAME_WORK)) {
       const seen = new Map<string, Set<string>>();
-      for (const { row, lang, lesson } of lessons(kind, 12)) {
-        const key = `${lang} ${maths(kind, row.params)}`;
+      for (const { row, lang, lesson, own } of lessons(kind, 12)) {
+        const key = `${lang} ${named(kind, row.params, lesson, own)}`;
         seen.set(key, (seen.get(key) ?? new Set()).add(task(lesson.prompt)));
       }
       expect(
@@ -224,63 +202,47 @@ describe("the same skill only if the same lesson answers both", () => {
 
 describe("the stored names stay as they are", () => {
   it("maths: a name in a child's round is never changed or used for another task", () => {
-    const names = ROWS.map((r) => maths(r.templateKey, r.params)).filter((n) => n !== null);
+    // A kind that is named sum by sum: skill-asked.test.ts.
+    const names = ROWS.filter((r) => !hasMethods("MATH", r.templateKey)).flatMap(
+      (r) => maths(r.templateKey, r.params) ?? [],
+    );
     expect([...new Set(names)].sort()).toMatchInlineSnapshot(`
       [
-        "add",
         "add-fractions",
         "add-zero",
-        "area-count",
         "calendar#daysLater",
         "compare-collections#same",
-        "compare-symbol",
         "convert-decimal-units#kg-g",
-        "count-objects#one by one",
         "count-sides#sides",
         "data-summary#mode",
         "data-summary#range",
         "decimal-calc#round",
         "decimal-calc#×10",
         "decimal-place-value",
-        "divide",
         "divide-remainder",
-        "equivalent-fraction#numbers",
-        "equivalent-fraction#words",
-        "expand-number",
         "factor-of",
         "fraction-decimal-percent#fp",
-        "missing-addend",
-        "missing-number#+",
         "money#altogether",
         "multiple-of",
-        "multiply",
-        "multiply#tables",
         "name-fraction",
         "name-lines#ends",
-        "number-names#toNumber",
         "number-pattern#difference",
         "number-properties#distributive",
         "number-properties#one",
-        "order-numbers",
         "percent-of#part",
         "perimeter",
         "pie-chart",
         "place-value",
         "prime-factors",
         "ratio-rate#rate",
-        "read-clock#minutes",
         "read-pictograph#value",
-        "round-off",
         "shape-pattern",
         "share-equally",
         "simple-interest",
         "simplify-fraction",
         "solid-properties#faces",
-        "subtract",
-        "surface-area",
         "symmetry",
         "table-rule#next",
-        "time-interval",
         "time-passed",
         "time-units#week-day",
         "times-table#times",

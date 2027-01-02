@@ -209,8 +209,17 @@ describe("the shared skill step: where one taught kind stands", () => {
     expect(mixed({ topicId: "t2" })).toBe("later_due");
     // Or "Show me how" with one question of an ordinary round, on another part of the topic.
     const shown = seen();
-    shown.asked("r9", on(9), "1", { objectiveId: "o2", about: null, lesson: "add" });
+    shown.asked("r9", on(9), "1", {
+      objectiveId: "o2",
+      about: null,
+      lesson: { kind: "add", at: [on(9)] },
+    });
     expect(shown.state(10)).toBe("alone_seen");
+    // An older question of that kind, explained after a mistake on day 9.
+    const later = seen();
+    const lesson = { kind: "add", at: [on(9)] };
+    later.asked("r0", on(1, -60), "0", { objectiveId: "o2", about: null, lesson });
+    expect(later.state(10)).toBe("alone_seen");
     // It never starts a check by itself.
     const only = work();
     only.help(1);

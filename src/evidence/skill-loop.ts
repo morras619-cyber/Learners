@@ -47,8 +47,8 @@ export type LoopAnswer = Pick<
   doubted: boolean;
   /** It had only two answers, so a right one can be a guess (practice/one-of-two.ts). */
   ofTwo?: boolean;
-  /** The kind (without its task) of the lesson that was opened with this question, if one was. */
-  lesson?: string | null;
+  /** Its kind without the task, and when a lesson was opened with this question, if one was. */
+  lesson?: { kind: string; at: readonly Date[] };
   /** When the child tried again after help on this question, or was shown the answer: teaching. */
   helped?: readonly Date[];
 };
@@ -173,8 +173,8 @@ export const lessonsOn = (
       : [],
   ),
   ...answers.flatMap((a) =>
-    a.topicId === place.topicId && a.lesson === kindIn(place.kind)
-      ? [{ at: a.at, session: a.session }]
+    a.topicId === place.topicId && a.lesson?.kind === kindIn(place.kind)
+      ? a.lesson.at.map((at) => ({ at, session: a.session }))
       : [],
   ),
 ];
