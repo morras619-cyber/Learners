@@ -870,11 +870,11 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
   "You mix yeast, warm water and sugar. Soon it bubbles. Why?": [
     see(
       ["clean water: still clear", "pond water: now green"],
-      "Another way: two glasses stood in the sun for two weeks. What happened in the pond water?",
+      "Another way: two glasses, two weeks in the sun. What happened?",
       [
         card("The water got old.", false, "The other glass is just as old, and it is still clear."),
         card(
-          "Something tiny grew and multiplied.",
+          "Something tiny multiplied.",
           true,
           "Yes. One alone is too small to see. Millions together look green.",
         ),

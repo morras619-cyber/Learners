@@ -900,7 +900,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   "Jy meng gis, louwarm water en suiker. Gou borrel dit. Hoekom?": [
     see(
       ["skoon water: nog helder", "damwater: nou groen"],
-      "Nog 'n manier: twee glase het twee weke in die son gestaan. Wat het in die damwater gebeur?",
+      "Nog 'n manier: twee glase, twee weke in die son. Wat het gebeur?",
       [
         card(
           "Die water het oud geword.",
@@ -908,7 +908,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
           "Die ander glas is net so oud, en dit is nog helder.",
         ),
         card(
-          "Iets piepkleins het gegroei en vermeerder.",
+          "Iets kleins het vermeerder.",
           true,
           "Ja. Een alleen is te klein om te sien. Miljoene saam lyk groen.",
         ),
