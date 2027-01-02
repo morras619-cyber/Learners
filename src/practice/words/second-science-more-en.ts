@@ -36,15 +36,16 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
   ],
   "You stir crushed chalk into water, and it turns white. Did the chalk dissolve?": [
     tell(
-      "Another way: pour it through a clean cloth, as you pour tea through a strainer.",
-      "Dissolved: nothing stays behind, and the rest is clear",
-      "Not dissolved: bits stay behind, or it is cloudy or floats",
+      "Another way: pour it through a clean cloth. That gives a clue, not the whole answer.",
+      "Bits stay on the cloth: those bits did not dissolve",
+      "All through, but cloudy: tiny bits slipped through",
+      "All through, and you can see through it: dissolved",
     ),
     tryOut("Wet tea leaves go through the cloth. What do you find?", [
       card(
         "leaves on the cloth",
         true,
-        "So the leaves did not dissolve. Only their colour went into the water.",
+        "Those leaves did not dissolve. But something from them did, and it colours the tea.",
       ),
       card(
         "an empty cloth",
@@ -60,11 +61,15 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
           false,
           "The honey spread out so finely that no lump is left to catch.",
         ),
-        card("nothing", true, "The honey is in the clear water under the cloth. It dissolved."),
+        card(
+          "nothing",
+          true,
+          "It is all in the water, and you can see through it. The honey dissolved.",
+        ),
       ],
     ),
-    tell("You can stir tea leaves all day, and the cloth still catches them."),
-    tell("Now you. Pour it through the cloth in your mind. What stays behind? Is the rest clear?"),
+    tell("Tea is brown, yet you can see through it. Something dissolved can have a colour."),
+    tell("Now you. Would bits stay on the cloth? If not, could you see through the water?"),
   ],
   "Cheese is made from milk. Where did it begin?": [
     tell(

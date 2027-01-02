@@ -1953,3 +1953,13 @@ they are next relied on.
 - **Order:** prime factors first (including 121 and 278), then other mathematics, a language, a science and one other subject, before scaling.
 - **Not included:** no merge, deployment, pilot or shared-step activation, spending, real children or release.
 - **First slice:** [own-question-solutions.md](../review/uei1/own-question-solutions.md).
+
+### FD-0137 · Use the interactive diagnosis and teaching research (IDT1 to IDT8)
+
+**Date:** 2 January 2027. **Issue:** #6. **Source:** relayed by ChatGPT (comment 8307210349), not typed to Claude by the founder.
+
+- **Approved, as relayed:** Claude may read the private IDT1 to IDT8 research and build it into the existing work, in small steps. No competing engine and no copy of work already under way.
+- **First step:** complete the prime factor lesson: the worked solution, then a voluntary "which part is confusing?", teaching of that part, the way back to the question, practice, and the existing later checks.
+- **Keeps:** what the child picks is a request for help, never a diagnosis; no compulsory check before teaching; the numbers in the research are provisional and not approved rules.
+- **Not included:** no merge, deployment, production, pilot or shared-step activation, spending, schema change, real children or claim that it works for children.
+- **Research stays private:** nothing from it is published in this repository.

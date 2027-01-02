@@ -50,15 +50,16 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "Jy roer fyngemaakte bordkryt in water, en dit word wit. Het die kryt opgelos?": [
     tell(
-      "Nog 'n manier: gooi dit deur 'n skoon lap, soos jy tee deur 'n siffie gooi.",
-      "Opgelos: niks bly agter nie, en die res is helder",
-      "Nie opgelos nie: iets bly agter of dryf, of dit is troebel",
+      "Nog 'n manier: gooi dit deur 'n skoon lap. Dit gee 'n leidraad, nie die hele antwoord nie.",
+      "Stukkies bly op die lap: hulle het nie opgelos nie",
+      "Alles deur, maar troebel: fyn stukkies het deurgeglip",
+      "Alles deur, en jy kan daardeur sien: opgelos",
     ),
     tryOut("Nat teeblare gaan deur die lap. Wat kry jy?", [
       card(
         "blare op die lap",
         true,
-        "Die blare het dus nie opgelos nie. Net hul kleur is in die water.",
+        "Daardie blare het nie opgelos nie. Iets uit hulle het wel, en dit kleur die tee.",
       ),
       card("'n leë lap", false, "Kyk in 'n teepot. Die blare is nog daar as die tee op is."),
     ]),
@@ -68,10 +69,14 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
         false,
         "Die heuning het so fyn versprei dat daar geen klont meer is nie.",
       ),
-      card("niks", true, "Die heuning is in die helder water onder die lap. Dit het opgelos."),
+      card(
+        "niks",
+        true,
+        "Dit is alles in die water, en jy kan daardeur sien. Die heuning het opgelos.",
+      ),
     ]),
-    tell("Jy kan teeblare heeldag roer, en die lap vang hulle steeds."),
-    tell("Nou jy. Gooi dit in jou gedagtes deur die lap. Wat bly agter? Is die res helder?"),
+    tell("Tee is bruin, maar jy kan daardeur sien. Iets wat opgelos is, kan 'n kleur hê."),
+    tell("Nou jy. Sou stukkies op die lap bly? Indien nie, sou jy deur die water kon sien?"),
   ],
   "Kaas word van melk gemaak. Waar het dit begin?": [
     tell(
