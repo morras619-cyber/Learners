@@ -1930,3 +1930,14 @@ they are next relied on.
 - **Conditions:** "Preserve all existing learner progress, educational functionality and parent dashboard features." "Both educational pilots and the shared learning step must remain disabled." "Production remains untouched. No additional expenditure is authorised."
 - **Next:** "Continue the additional teaching expansion and shared learning step independently."
 - **Done, 2 January 2027:** merged as `690be18` (#187), the same files as `c61a956`. Read back from the live database: content `21db37e0…`, 40 migrations, 23,767 stored questions, nothing to import, no conflicts. Recovery point: `deeaaff`, same content version.
+
+### FD-0135 · The second teaching update on the shared preview: approved
+
+**Date:** 2 January 2027. **Issue:** #6.
+
+- **Founder:** "Approved. Merge app version 5ea61c0da8feeb6217c9f7349e2eb2c8d6c7a58d, including the approval record, into integration and update the shared private preview to content version d9332ea8ac97e1f322418185f22651303928e08b59732b522136ee145cb2d1a4."
+- **Before and after:** "Follow the established deployment safeguards and preserve all existing learner progress."
+- **Limits:** "Both pilots and the shared learning step must remain disabled until separately approved." "Production remains untouched. No additional expenditure is authorised."
+- **Next:** "Continue expanding teaching coverage across all CAPS subjects and both languages. Continue developing the shared educational intelligence and its website and phone integration independently."
+- **Content report:** [2027-01-02-next-update.md](../review/content/2027-01-02-next-update.md). No reductions.
+- **Recovery point:** `690be18` with content `21db37e0…`.
