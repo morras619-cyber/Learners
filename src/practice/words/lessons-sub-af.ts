@@ -5,7 +5,9 @@
  */
 import { usualLesson } from "./kinds-sub";
 import { ARTS_LESSONS_AF } from "./lessons-arts-af";
+import { EMS_LESSONS_AF } from "./lessons-ems-af";
 import { LIFE_LESSONS_AF } from "./lessons-life-af";
+import { MORE_LESSONS_AF } from "./lessons-more-af";
 import { SUB_MORE_AF } from "./lessons-sub-more-af";
 import { SUB_THIRD_AF } from "./lessons-sub-third-af";
 import { card, inOrder, mixed, tell, tryOut, type Card, type WordLesson } from "./lesson";
@@ -1195,4 +1197,6 @@ export const SUB_LESSONS_AF: WordLesson[] = mixed([
   ...SUB_THIRD_AF,
   ...LIFE_LESSONS_AF,
   ...ARTS_LESSONS_AF,
+  ...EMS_LESSONS_AF,
+  ...MORE_LESSONS_AF,
 ]);

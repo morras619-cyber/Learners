@@ -15,21 +15,21 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         "Een beweging kan op drie maniere verander.",
         "ruimte → waarheen dit gaan, hoe hoog, hoe groot",
         "tyd → hoe vinnig, hoe lank, wanneer",
-        "krag → hoe hard of hoe saggies",
+        "krag (energie) → hoe hard jou spiere werk",
       ),
       tryOut("Jy lig jou arm net so hoog, maar nou duur dit tien tellings. Wat het verander?", [
         card("die tyd", true, "Ja. Dieselfde pad, ewe hoog, maar dit duur langer."),
         card("die ruimte", false, "Jou arm het na dieselfde plek gegaan. Wat het jy getel?"),
       ]),
-      tryOut("Lig hom nou asof 'n vol emmer aan jou hand hang. Wat verander die meeste?", [
+      tryOut("Lig hom nou so sag soos rook. Wat verander die meeste?", [
         card("die ruimte", false, "Die arm gaan waar hy tevore was. Wat voel jou spiere?"),
-        card("die krag", true, "Ja. Jou spiere werk baie harder."),
+        card("die krag", true, "Ja. Jou spiere werk nou net 'n bietjie."),
       ]),
-      tell("Nou jou vraag. Waarheen, hoe lank of hoe hard: wat verander, en wat bly?"),
+      tell("Nou jou vraag. Waarheen, hoe lank of met hoeveel krag: wat verander, en wat bly?"),
     ],
     another: [
       tell(
-        "Nog 'n manier: neem 'n dans af en kyk drie keer daarna.",
+        "Nog 'n manier: neem 'n video van 'n dans en kyk drie keer daarna.",
         "eers: teken die pad op papier",
         "dan: gebruik 'n stophorlosie",
         "laaste: voel in jou eie spiere hoe swaar dit is",
@@ -55,7 +55,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
     prompt: "Jy dans binne 'n hoepel op die vloer. Kom jy daaruit?",
     steps: [
       tell(
-        "Jou lyf kan beweeg terwyl jy bly. Dit kan jou ook wegvat.",
+        "Jou lyf kan beweeg terwyl jy op een plek bly. Dit kan jou ook wegvat.",
         "lokomotories → die beweging vat jou weg",
         "nie-lokomotories → jy beweeg, maar jy bly daar",
       ),
@@ -94,7 +94,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
       ]),
       tryOut("Een beweging kan meer as een ding beteken. Wat help jou kies?", [
         card("die kleur van die gordyn", false, "Dit help min. Wat weet jy nog van haar?"),
-        card("die res van die storie", true, "Ja. Kyk wat voor dit gebeur het, en wie by haar is."),
+        card("die res van die storie", true, "Ja. Kyk wat vooraf gebeur het, en wie by haar is."),
       ]),
       tell("Nou jou vraag. Wanneer sou jou eie lyf dit doen? Wat pas by die storie?"),
     ],
@@ -111,7 +111,9 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
           card("niks nie", false, "Loop self op albei maniere. Voel dit dieselfde?"),
         ],
       ),
-      tell("Nou draai jy jou vraag om. Wat wys die teenoorgestelde? En wat wys hierdie een dus?"),
+      tell(
+        "Nou draai jy die beweging in jou vraag om. Wat wys die teenoorgestelde? En wat wys hierdie een dus?",
+      ),
     ],
   },
   {
@@ -127,7 +129,11 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
       ),
       tryOut("Jy klap STERK-sag-sag, STERK-sag-sag. Hoeveel klappe is in een rondte?", [
         card("drie", true, "Ja. Dan kom die sterk een weer."),
-        card("twee", false, "Tel van een sterk klap tot by die volgende. Tel die sagtes ook."),
+        card(
+          "twee",
+          false,
+          "Tel van een sterk klap tot net voor die volgende een. Tel die sagte klappe ook.",
+        ),
       ]),
       tell("Nou jou vraag. Tel een rondte. Watter naam het daardie getal in?"),
     ],
@@ -143,7 +149,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
   {
     kind: "sub-draw-sound",
     band: "4-7",
-    prompt: "Jy wil die klank van 'n trok teken wat verbyry. Hoe lyk jou lyn?",
+    prompt: "Jy wil die klank teken van 'n trok wat verbyry. Hoe lyk jou lyn?",
     steps: [
       tell("'n Tekening kan 'n klank wys. Die merk doen wat die klank doen."),
       tryOut("'n Trok kom van ver af, ry verby en is weg. Watter lyn pas?", [
@@ -151,7 +157,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         card("heelpad ewe dik", false, "Luister in jou kop. Is dit heeltyd ewe hard?"),
       ]),
       tryOut("Iemand klop drie keer aan die deur. Wat teken jy?", [
-        card("een lyn sonder 'n einde", false, "Hou die klop aan en aan? Klop op die tafel."),
+        card("een lyn sonder 'n einde", false, "Hou die geklop aan en aan? Klop op die tafel."),
         card(
           "drie los merke",
           true,
@@ -161,7 +167,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
       tell("Nou jou vraag. Neurie of tik wat jy sien. Wat doen die klank?"),
     ],
     another: [
-      tell("Nog 'n manier: die papier is 'n pad, en jou vinger is 'n kar."),
+      tell("Nog 'n manier: die papier is 'n pad, en jou vinger is 'n motor."),
       tryOut("Jou vinger ry oor 'n leë stuk papier. Wat hoor ons?", [
         card("vir 'n oomblik niks", true, "Ja. Geen merk, geen klank. Maar jou vinger ry aan."),
         card("die hardste klank", false, "Is daar 'n merk? Wat sou jy daar speel?"),
@@ -190,7 +196,11 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
       ]),
       tryOut("'Dalk het 'n kind vir 'n golf weggehardloop.' En dit?", [
         card("ek kan daarna wys", false, "Is daar 'n kind op die foto? Waar kom die idee vandaan?"),
-        card("ek dink dit beteken dalk dit", true, "Ja. Die foto het jou aan 'n storie laat dink."),
+        card(
+          "ek dink dit is dalk wat gebeur het",
+          true,
+          "Ja. Die foto het jou aan 'n storie laat dink.",
+        ),
       ]),
       tell("Nou jou vraag. Kan jy daarna wys, of is dit 'n gedagte daaroor?"),
     ],
@@ -216,7 +226,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
           "Dit kan ook nog geteken word. Wat is die storie?",
         ),
       ]),
-      tell("Nou bel jy met jou vraag. Kan 'n maat dit teken, of gaan dit oor die storie?"),
+      tell("Nou bel jy jou maat oor jou vraag. Kan 'n maat dit teken, of gaan dit oor die storie?"),
     ],
   },
   {
@@ -237,13 +247,13 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         card("nee, nou is daar twee", true, "Ja. Rooi kom nie uit die pers buisie nie."),
         card("ja, want dit is klein", false, "Klein tel nie. Uit watter buisie kom die rooi?"),
       ]),
-      tell("Nou jou vraag. Kan alles uit een buisie kom, met wit en swart by?"),
+      tell("Nou jou vraag. Kan alles uit een buisie kom, as jy wit en swart byvoeg?"),
     ],
     another: [
-      tell("Nog 'n manier: hou 'n vel deursigtige pers plastiek voor jou oë."),
+      tell("Nog 'n manier: hou 'n vel deursigtige rooi plastiek voor jou oë."),
       tryOut("Jy kyk daardeur na die straat. Wat sien jy?", [
-        card("elke kleur soos dit is", false, "Kyk weer. Wat doen die plastiek met die rooi bus?"),
-        card("ligte pers en donker pers", true, "Ja. Daar is nog lig en donker, maar een kleur."),
+        card("elke kleur soos dit is", false, "Kyk weer. Wat doen die plastiek met die blou bus?"),
+        card("ligte rooi en donkerrooi", true, "Ja. Daar is nog lig en donker, maar een kleur."),
       ]),
       tell("Nou kyk jy na jou vraag. Kan jy dit so deur een vel sien?"),
     ],
@@ -251,22 +261,24 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
   {
     kind: "sub-staff-letters",
     band: "4-7",
-    prompt: "Een noot se naam is A. Wat is die volgende een boontoe se naam?",
+    prompt: "Een noot se naam is B. Wat is die naam van die volgende noot boontoe?",
     steps: [
       tell(
         "Lyne en spasies is soos die treë van 'n trap. Elke tree kry die volgende letter.",
         "A, B, C, D, E, F, G, en dan weer A",
       ),
-      tryOut("'n Noot op 'n lyn is A. Watter letter is in die spasie net bokant hom?", [
-        card("B", true, "Ja. Een tree op, een letter aan."),
-        card("C", false, "Dit is twee letters aan. Tel die spasie ook."),
+      tryOut("'n Noot op 'n lyn is B. Watter letter is in die spasie net bokant hom?", [
+        card("C", true, "Ja. Een tree op, een letter verder."),
+        card("E", false, "Dit is drie letters verder. Hoeveel treë op is die spasie?"),
       ]),
       tell(
         "Die teken aan die begin gee jou eerste letter.",
         "diskantsleutel → sy krul gaan om die lyn van G",
-        "bassleutel → sy twee kolletjies sit by die lyn van F",
+        "bassleutel → een kol bo en een kol onder die lyn van F",
       ),
-      tell("Nou jou vraag. Teken die vyf lyne. Begin by daardie letter, en tel tree vir tree."),
+      tell(
+        "Nou jou vraag. Teken vyf lyne. Begin by daardie letter. Boontoe is vorentoe, ondertoe is agteruit.",
+      ),
     ],
     another: [
       tell(
@@ -278,7 +290,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         card("een", false, "Daar is 'n gaping tussen die vingers. Dit het ook 'n letter."),
         card("twee", true, "Ja. Een vir die gaping, en een vir die vinger."),
       ]),
-      tell("Nou gebruik jy jou hand vir jou vraag. Soek eers die sleutel se lyn, en raak en sê."),
+      tell("Nou jou vraag. Soek die sleutel se vinger. Tel op of af, en sê elke letter."),
     ],
   },
   {
@@ -287,13 +299,17 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
     prompt: "Jy sing dieselfde wysie twee keer, maar nie eenders nie. Wat kan verander?",
     steps: [
       tell(
-        "Elke musiekwoord vra een vraag.",
+        "Elke musiekwoord vra een vraag. Twee woorde gaan oor tyd.",
         "tempo → hoe vinnig?",
+        "tydmaat → hoe is die slae gegroepeer?",
+      ),
+      tell(
+        "Nog drie gaan oor die klanke self.",
         "dinamiek → hoe hard of sag?",
         "toonhoogte → hoe hoog?",
         "tekstuur → hoeveel klanke saam?",
       ),
-      tryOut("Jy draai die radio af omdat die baba slaap. Watter vraag is dit?", [
+      tryOut("Jy draai die radio sagter omdat die baba slaap. Watter vraag is dit?", [
         card("hoe hard of sag?", true, "Ja. Die lied speel teen dieselfde spoed aan."),
         card("hoe vinnig?", false, "Duur die lied nou langer? Luister in jou kop."),
       ]),
@@ -301,14 +317,21 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         card("hoeveel klanke saam?", false, "Daar is heeltyd een fluitjie. Wat doen dit?"),
         card("hoe hoog?", true, "Ja. Die klank klim."),
       ]),
-      tell("Nou jou vraag. Wat verander of word beskryf? Watter een van die vier vra dit?"),
+      tell("Nou jou vraag. Wat verander of word beskryf? Watter een van die vyf vra dit?"),
     ],
     another: [
       tell("Nog 'n manier: wees self die orkes. Wat moet jou lyf doen om dit te verander?"),
-      tryOut("Jy trom net met jou vingerpunte, nie met jou hele hand nie. Wat hoor mense?", [
-        card("'n ander spoed", false, "Jy kan net so vinnig met jou vingerpunte tik. Probeer dit."),
-        card("minder klank", true, "Ja. Dit gaan dus oor hard en sag."),
-      ]),
+      tryOut(
+        "Jy speel op 'n trom, net met jou vingerpunte, nie met jou hele hand nie. Wat hoor mense?",
+        [
+          card(
+            "'n ander spoed",
+            false,
+            "Jy kan net so vinnig met jou vingerpunte tik. Probeer dit.",
+          ),
+          card("minder klank", true, "Ja. Dit gaan dus oor hard en sag."),
+        ],
+      ),
       tryOut("Drie maats hou op met sing, en jy gaan alleen aan. Wat is anders?", [
         card("daar is minder lae", true, "Ja. Een stem is oor waar daar vier was."),
         card("die lied moet vinniger gaan", false, "Jy kan dieselfde spoed hou. Wat is weg?"),
@@ -320,28 +343,32 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
     kind: "sub-two-rhythms",
     band: "4-7",
     prompt:
-      "In 'n kar maak die ruitveërs swiesj, swiesj. Die flikkerlig maak tik-tik-tik. Pas dit?",
+      "In 'n motor maak die ruitveërs swiesj, swiesj. Die flikkerlig maak tik-tik-tik. Pas hulle bymekaar?",
     steps: [
       tell("Elkeen het sy eie patroon, en jy hoor albei. In musiek is dit 'n poliritme."),
       tryOut("Nou is die flikkerlig af. Jy hoor net die ruitveërs. Is dit nog 'n poliritme?", [
         card("nee", true, "Reg. Een patroon is oor. Poli beteken baie."),
         card("ja", false, "Hoeveel patrone hoor jy nou?"),
       ]),
-      tryOut("Tien karre se ruitveërs vee presies in pas. Hoor jy 'n poliritme?", [
-        card("ja, want daar is tien karre", false, "Tel patrone, nie karre nie. Verskil hulle?"),
+      tryOut("Tien motors se ruitveërs vee presies in pas. Hoor jy 'n poliritme?", [
+        card("ja, want daar is tien motors", false, "Tel patrone, nie motors nie. Verskil hulle?"),
         card("nee, want daar is een patroon", true, "Ja. Baie spelers, maar een patroon."),
       ]),
       tell("Nou jou vraag. Tel die patrone. Verskil hulle, en klink hulle saam?"),
     ],
     another: [
       tell(
-        "Nog 'n manier: skryf dit in rye, met die tyd van links na regs.",
-        "ry 1:  x . . x . . x . . x . .",
-        "ry 2:  x . x . x . x . x . x .",
+        "Nog 'n manier: tel tot ses, oor en oor. Skryf vir elke patroon 'n ry getalle.",
+        "ry 1 → tik op 1 en 4",
+        "ry 2 → tik op 1, 3 en 5",
       ),
-      tryOut("Kyk na die twee rye. Is die kruisies altyd onder mekaar?", [
-        card("altyd", false, "Kyk na die tweede kruisie in elke ry. Waar is dit?"),
-        card("net partykeer", true, "Ja. Hulle ontmoet, en dan gaan hulle weer uitmekaar."),
+      tryOut("Ry 1 tik op 1 en 4. Ry 2 tik op 1, 3 en 5. Wanneer tik albei?", [
+        card("op elke getal", false, "Kyk na die getal 3. Tik ry 1 daar?"),
+        card(
+          "op 1",
+          true,
+          "Ja. Hulle ontmoet en gaan weer uitmekaar. Dieselfde ewe telling loop onder albei.",
+        ),
       ]),
       tell("Nou teken jy rye vir jou vraag. Hoeveel rye het jy nodig, en verskil hulle?"),
     ],
@@ -394,7 +421,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         "die lyf → mense sien dit (fisies)",
         "die stem → mense hoor dit (vokaal)",
       ),
-      tryOut("Jy speel 'n soldaat en jy salueer. Weet jou maat by die radio dit?", [
+      tryOut("Jy speel 'n soldaat en jy salueer. Kan jou maat dit oor die radio agterkom?", [
         card("nee, 'n mens moet dit sien", true, "Ja. Om te salueer, is werk vir die lyf."),
         card(
           "ja, 'n mens kan dit hoor",
@@ -423,24 +450,24 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
     prompt: "'Een winter, hoog op 'n berg, verloor 'n bok haar klokkie.' Wat sê dit vir jou?",
     steps: [
       tell(
-        "Elke deel van 'n storie antwoord een van hierdie vrae.",
+        "Elke deel van 'n storie beantwoord een van hierdie vrae.",
         "met wie gebeur dit?",
-        "waar en wanneer is dit?",
+        "waar is dit? → die agtergrond",
+        "wanneer is dit? → ook die agtergrond",
         "wat loop verkeerd?",
-        "wat leer ons?",
       ),
-      tryOut("'Een winter, hoog op 'n berg.' Watter vraag antwoord dit?", [
-        card("waar en wanneer?", true, "Ja. Nou weet jy waar en wanneer dit gebeur."),
-        card("wat loop verkeerd?", false, "Niks het nog gebeur nie. Wat weet jy nou?"),
+      tryOut("'Hoog op 'n berg.' Watter vraag beantwoord dit?", [
+        card("waar is dit?", true, "Ja. Jy ken die plek. 'Een winter' sê vir jou wanneer."),
+        card("wanneer is dit?", false, "Is 'n berg 'n dag of 'n seisoen? Lees dit weer."),
       ]),
-      tryOut("'n Bok verloor haar klokkie. Watter vraag antwoord dit?", [
-        card("wat leer ons?", false, "Dit kom aan die einde. Wat is die moeilikheid hier?"),
+      tryOut("'n Bok verloor haar klokkie. Watter vraag beantwoord dit?", [
+        card("met wie gebeur dit?", false, "Dit is die bok. Wat is die moeilikheid hier?"),
         card("wat loop verkeerd?", true, "Ja. Nou het die storie 'n probleem."),
       ]),
-      tell("Nou jou vraag. Watter een van die vier vrae antwoord die woorde?"),
+      tell("Nou jou vraag. Watter vrae beantwoord die woorde? Watter een is nog oop?"),
     ],
     another: [
-      tell("Nog 'n manier: jy gaan die storie op 'n verhoog sit. Wat moet jy regkry?"),
+      tell("Nog 'n manier: jy gaan die storie op 'n verhoog sit. Wat moet jy gereedkry?"),
       tryOut("Jy hang 'n doek met sneeu en 'n maan op. Watter deel van die storie is dit?", [
         card("die les", false, "'n Doek kan dit nie leer nie. Wat wys die sneeu?"),
         card("waar dit is, en wanneer", true, "Ja. Jy sien 'n winternag."),

@@ -46,7 +46,7 @@ const young: WordLesson[] = [
     ],
     another: [
       tell("Another way: think of what you need. Then walk there in your mind."),
-      tryOut("Dad's car is out of petrol. What must the right place have?", [
+      tryOut("Dad's car is almost out of petrol. What must the right place have?", [
         card("a row of beds", false, "Who lies in a bed there? What does the car need?"),
         card("petrol pumps", true, "Yes. So he drives to a garage."),
       ]),
@@ -65,7 +65,7 @@ const young: WordLesson[] = [
         "glider → wide, light wings",
       ),
       tryOut("You put the scooter on a dam. What happens?", [
-        card("it sinks", true, "Yes. Wheels are made for hard ground."),
+        card("it sinks", true, "Yes. Small wheels do not hold it up on water."),
         card("it floats", false, "Is it flat and light, like a raft?"),
       ]),
       tell("Now your question. How is each one made? Who or what fits in it?"),
@@ -77,8 +77,16 @@ const young: WordLesson[] = [
         card("make it long, with many seats", true, "Yes. Now everybody fits in."),
       ]),
       tryOut("Now your box must go through the air. What does it need?", [
-        card("wings and an engine", true, "Yes. The engine pushes, the wings lift."),
-        card("four more wheels", false, "Wheels roll on the ground. What holds it up in the air?"),
+        card(
+          "something that holds it up",
+          true,
+          "Yes. Wings can do that. There are other ways too.",
+        ),
+        card(
+          "four more wheels",
+          false,
+          "Wheels need ground under them. Is there ground in the air?",
+        ),
       ]),
       tell("Now build each one in your question from a box. What does it need?"),
     ],
@@ -101,7 +109,7 @@ const young: WordLesson[] = [
     ],
     another: [
       tell("Another way: make an insect of clay. You roll three balls in a row."),
-      tryOut("You have matchsticks for legs. How many go on each side?", [
+      tryOut("You have short sticks for legs. How many go on each side?", [
         card("four", false, "Four and four is eight. That is too many."),
         card("three", true, "Yes. Three and three is six."),
       ]),
@@ -129,10 +137,6 @@ const young: WordLesson[] = [
         card("the dark blue box", false, "A shadow needs strong light. Where does that come from?"),
         card("the yellow box", true, "Yes. The sun made your shadow."),
       ]),
-      tryOut("A lamp burns behind a curtain. You see no lamp. Is it gone?", [
-        card("no, the curtain covers it", true, "Yes. Things in the sky can be covered too."),
-        card("yes, it is gone", false, "Open the curtain in your mind. What is there?"),
-      ]),
       tell("Now put your question in a box. Which colour, and why?"),
     ],
   },
@@ -144,13 +148,13 @@ const young: WordLesson[] = [
       tell("Ask about the weather first.", "Is it warm or cold?", "Is it wet, dry or windy?"),
       tryOut("There is ice on the grass. Which socks help your feet?", [
         card("thick, woolly socks", true, "Yes. They keep your own warmth in."),
-        card("thin socks with holes", false, "Your warmth goes out of the holes. Try the other."),
+        card("thin socks", false, "Your warmth goes out through them. Try the other."),
       ]),
       tell("Now your question. What is the weather like? What does your body need then?"),
     ],
     another: [
       tell("Another way: you have a paper doll. You get her ready to go out."),
-      tryOut("Her hands are blue with cold. What helps them?", [
+      tryOut("Her hands are ice cold. What helps them?", [
         card("an open window", false, "Then more cold air comes in. What keeps it away?"),
         card("deep pockets", true, "Yes. In there, her own warmth stays with her."),
       ]),
@@ -258,8 +262,8 @@ const young: WordLesson[] = [
     ],
     another: [
       tell("Another way: be a plant. Stand still with your toes in the sand."),
-      tryOut("The wind pushes you. What keeps you up?", [
-        card("my hair", false, "Your hair blows about. What holds you to the ground?"),
+      tryOut("The wind pushes you. What holds you to the ground?", [
+        card("my hair", false, "Your hair blows about. Which part is in the sand?"),
         card("my feet", true, "Yes. They hold on, deep down."),
       ]),
       tryOut("You spread your hands in the sun. Which bit of the plant is that?", [
@@ -297,20 +301,20 @@ const young: WordLesson[] = [
     steps: [
       tell(
         "Look at what is in the food.",
-        "mealie → it grew on a farm; your body can use it",
-        "lollipop → it is mostly sugar",
+        "mealie → a lot in it that helps you grow",
+        "lollipop → almost only sugar",
       ),
       tryOut("Fudge is made of a lot of sugar. What is it more like?", [
         card("the lollipop", true, "Yes. It is nice now and then. It is not a meal."),
         card("the mealie", false, "Taste it in your mind. What is it full of?"),
       ]),
-      tell("Now your question. What is in each one? What can your body use?"),
+      tell("Now your question. What is in each one? What helps your body grow?"),
     ],
     another: [
       tell("Another way: you have two jars. One is big and one is small."),
       tryOut("The small jar is for now and then. What goes in it?", [
         card("spinach", false, "Spinach helps you stay well. You may have it often."),
-        card("fudge", true, "Yes. It is for a special day."),
+        card("fudge", true, "Yes. A little now and then is fine."),
       ]),
       tell("Now put the food in your question in a jar. Why that jar?"),
     ],
@@ -348,7 +352,7 @@ const young: WordLesson[] = [
   {
     kind: "sub-house-test",
     band: "1-3",
-    prompt: "You sleep in an old tent on a stormy night. What goes wrong?",
+    prompt: "You build a play house of sheets outside. What can the weather do?",
     steps: [
       tell(
         "The weather tests a home.",
@@ -376,7 +380,7 @@ const young: WordLesson[] = [
     band: "1-3",
     prompt: "A sign shows stones falling off a mountain. What does it say?",
     steps: [
-      tell("A sign talks without words. Look at the picture and think what could happen."),
+      tell("A sign can talk without words. Look at the picture and think what could happen."),
       tryOut("Stones fall off the mountain in the picture. What does the sign say?", [
         card("Stones are for sale.", false, "Look again. Where are the stones going?"),
         card("Look out for stones.", true, "Yes. The picture shows what could happen here."),
@@ -449,14 +453,14 @@ const young: WordLesson[] = [
     steps: [
       tell(
         "Ask two things about a light in the sky.",
-        "Does it burn and make its own light? → a star",
+        "Is it very hot, and does it make its own light? → a star",
         "Does it only get light from a star? → not a star",
       ),
       tryOut("The stone is cold. Light from far away falls on it. Is it a star?", [
         card("no", true, "Yes, that is right. A cold stone makes no light of its own."),
-        card("yes", false, "Does a cold stone burn? Ask the first thing again."),
+        card("yes", false, "Can a cold stone make light? Ask the first thing again."),
       ]),
-      tell("Now your question. Which ones burn? Which ones only get light?"),
+      tell("Now your question. Which ones are hot and make light? Which ones only get light?"),
     ],
     another: [
       tell("Another way: play it in a dark room. You stand in the middle with a torch."),
@@ -506,7 +510,7 @@ const young: WordLesson[] = [
         card("I heard it", false, "Cold makes no sound. What does the stone touch?"),
         card("I felt it", true, "Yes. Your skin told you."),
       ]),
-      tell("Now your question. What do you find out or do? Which part is busy?"),
+      tell("Now your question. Do it, or think of it. Which part is busy?"),
     ],
     another: [
       tell("Another way: play that one part has a rest."),
@@ -524,20 +528,16 @@ const both = (band: WordLesson["band"]): WordLesson[] => [
   {
     kind: "sub-dirt-meets",
     band,
-    prompt: "Somebody pours old paint into a stream. Who meets it next?",
+    prompt: "Somebody pours old oil into a stream. Who meets it next?",
     steps: [
       tell(
         "Dirt does not stay where it is. Follow it.",
-        "paint → stream → a cow drinks there",
-        "smoke → wind → somebody breathes it in",
+        "oil → stream → a cow drinks there",
+        "mud → shoes → the floor → the baby's hands",
       ),
-      tryOut("The stream with the paint runs past the cows. What do they drink?", [
-        card("clean water", false, "Where did the paint go? Follow the stream."),
-        card(
-          "water with paint in it",
-          true,
-          "Yes. The cows did nothing, but the dirt got to them.",
-        ),
+      tryOut("The stream with the oil runs past the cows. What do they drink?", [
+        card("clean water", false, "Where did the oil go? Follow the stream."),
+        card("water with oil in it", true, "Yes. The cows did nothing, but the dirt got to them."),
       ]),
       tell("Now your question. Where does the dirt go? Who or what does it meet?"),
     ],
@@ -572,9 +572,9 @@ const both = (band: WordLesson["band"]): WordLesson[] => [
     ],
     another: [
       tell("Another way: count. What is in the rubbish or the drain at the end?"),
-      tryOut("You buy one big bag of maize meal, or ten tiny ones. Which makes less rubbish?", [
-        card("ten tiny bags", false, "Count the empty bags afterwards. How many lie there?"),
-        card("one big bag", true, "Yes. It is the same meal, with one empty bag."),
+      tryOut("You wrap a gift in one sheet of paper, or in three. Which makes less rubbish?", [
+        card("three sheets", false, "Count the sheets afterwards. How many lie there?"),
+        card("one sheet", true, "Yes. The gift is the same, with one sheet to throw away."),
       ]),
       tell("Now count in your question. What is gone for nothing at the end?"),
     ],
@@ -593,8 +593,8 @@ const older: WordLesson[] = [
         "How much, or how often?",
         "When do I look whether it works?",
       ),
-      tryOut("Which sentence about chess can you tick off on Friday?", [
-        card("Be a chess star.", false, "How would you know on Friday? What would you tick?"),
+      tryOut("Which sentence about chess can you tick off on Saturday?", [
+        card("Be a chess star.", false, "How would you know on Saturday? What would you tick?"),
         card("Play two games this week.", true, "Yes. You can count: two games, or not."),
       ]),
       tryOut("Zola writes: 'Play 500 games by tomorrow.' It is clear. What is the trouble?", [
@@ -626,10 +626,10 @@ const older: WordLesson[] = [
   {
     kind: "sub-water-hides",
     band: "4-7",
-    prompt: "You stand next to a brown dam. How deep is it?",
+    prompt: "You see a photo of a brown dam. How deep is it?",
     steps: [
       tell("Water hides things. Ask each time what you can see, and what you cannot see."),
-      tryOut("You look into the brown dam. What do you know for sure?", [
+      tryOut("Look at the brown dam in the photo. What do you know for sure?", [
         card(
           "that the water is brown",
           true,
@@ -638,10 +638,10 @@ const older: WordLesson[] = [
         card("that it is shallow", false, "Can you see the ground? How do you know?"),
       ]),
       tryOut(
-        "You throw a leaf on a river that looks calm. It is gone in a moment. What does that say?",
+        "In a film, a leaf lands on a river that looks calm. It is gone. What does that say?",
         [
           card("the leaf can swim", false, "A leaf cannot move by itself. What moved it?"),
-          card("the water is moving fast", true, "Yes. It looked calm, but it is strong."),
+          card("the water is moving fast", true, "Yes. Looking calm does not mean it is safe."),
         ],
       ),
       tell("Now your question. What does the water hide there? Who would see trouble in time?"),

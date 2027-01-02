@@ -21,9 +21,9 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
         card("the time", true, "Yes. Same road, same height, but it lasts longer."),
         card("the space", false, "Your arm went to the same place. What did you count?"),
       ]),
-      tryOut("Now lift it as if a full bucket hangs from your hand. What changed most?", [
+      tryOut("Now lift it as softly as smoke. What changed most?", [
         card("the space", false, "The arm goes where it went before. What do your muscles feel?"),
-        card("the force", true, "Yes. Your muscles work much harder."),
+        card("the force", true, "Yes. Your muscles work only a little now."),
       ]),
       tell("Now your question. Where, how long or how hard: what changes, and what stays?"),
     ],
@@ -130,7 +130,11 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
       ),
       tryOut("You clap STRONG-soft-soft, STRONG-soft-soft. How many claps are in one round?", [
         card("three", true, "Yes. Then the strong one comes again."),
-        card("two", false, "Count from one strong clap up to the next. Count the soft ones too."),
+        card(
+          "two",
+          false,
+          "Count from one strong clap to just before the next. Count the soft ones too.",
+        ),
       ]),
       tell("Now your question. Count one round. Which name has that number in it?"),
     ],
@@ -255,18 +259,14 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
       tell("Now your question. Could all of it come from one tube, with white and black?"),
     ],
     another: [
-      tell("Another way: hold a sheet of see-through purple plastic in front of your eyes."),
+      tell("Another way: hold a sheet of see-through red plastic in front of your eyes."),
       tryOut("You look at the street through it. What do you see?", [
         card(
           "every colour as it is",
           false,
-          "Look again. What does the plastic do to the red bus?",
+          "Look again. What does the plastic do to the blue bus?",
         ),
-        card(
-          "light purple and dark purple",
-          true,
-          "Yes. There is still light and dark, but one colour.",
-        ),
+        card("light red and dark red", true, "Yes. There is still light and dark, but one colour."),
       ]),
       tell("Now look at your question. Could you see it like that through one sheet?"),
     ],
@@ -274,22 +274,24 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
   {
     kind: "sub-staff-letters",
     band: "4-7",
-    prompt: "One note is called A. What is the next one up called?",
+    prompt: "One note is called B. What is the next one up called?",
     steps: [
       tell(
         "Lines and spaces are like the steps of a stair. Each step gets the next letter.",
         "A, B, C, D, E, F, G, and then A again",
       ),
-      tryOut("A note on a line is A. Which letter is in the space just above it?", [
-        card("B", true, "Yes. One step up, one letter on."),
-        card("C", false, "That is two letters on. Count the space too."),
+      tryOut("A note on a line is B. Which letter is in the space just above it?", [
+        card("C", true, "Yes. One step up, one letter on."),
+        card("E", false, "That is three letters on. How many steps up is the space?"),
       ]),
       tell(
         "The sign at the start gives you your first letter.",
         "treble clef → its curl goes round the line of G",
-        "bass clef → its two dots sit next to the line of F",
+        "bass clef → one dot above and one below the line of F",
       ),
-      tell("Now your question. Draw the five lines. Start at that letter, and count step by step."),
+      tell(
+        "Now your question. Draw five lines. Start at that letter. Up is forwards, down is backwards.",
+      ),
     ],
     another: [
       tell(
@@ -302,7 +304,7 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
         card("two", true, "Yes. One for the gap, and one for the finger."),
       ]),
       tell(
-        "Now use your hand for your question. Find the line of the clef first, and touch and say.",
+        "Now your question. Find the finger of the clef. Count up or down, and say each letter.",
       ),
     ],
   },
@@ -312,8 +314,12 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
     prompt: "You sing the same tune twice, but not in the same way. What can change?",
     steps: [
       tell(
-        "Each music word asks one question.",
+        "Each music word asks one question. Two words are about time.",
         "tempo → how fast?",
+        "meter → how are the beats grouped?",
+      ),
+      tell(
+        "Three more are about the sounds themselves.",
         "dynamics → how loud?",
         "pitch → how high?",
         "texture → how many sounds together?",
@@ -330,7 +336,7 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
         ),
         card("how high?", true, "Yes. The sound climbs."),
       ]),
-      tell("Now your question. What changes or is described? Which of the four does it answer?"),
+      tell("Now your question. What changes or is described? Which of the five does it answer?"),
     ],
     another: [
       tell("Another way: be the band yourself. What must your body do to make the change?"),
@@ -364,13 +370,13 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
     ],
     another: [
       tell(
-        "Another way: write it in rows, with the time from left to right.",
-        "row 1:  x . . x . . x . . x . .",
-        "row 2:  x . x . x . x . x . x .",
+        "Another way: count to six, over and over. Write a row of numbers for each pattern.",
+        "row 1 → tap on 1 and 4",
+        "row 2 → tap on 1, 3 and 5",
       ),
-      tryOut("Look at the two rows. Are the crosses always under each other?", [
-        card("always", false, "Look at the second cross in each row. Where is it?"),
-        card("only sometimes", true, "Yes. They meet, and then they part again."),
+      tryOut("Row 1 taps on 1 and 4. Row 2 taps on 1, 3 and 5. When do both tap?", [
+        card("on every number", false, "Check number 3. Does row 1 tap there?"),
+        card("on 1", true, "Yes. They meet and part again. The same even count runs under both."),
       ]),
       tell("Now draw rows for your question. How many rows do you need, and do they differ?"),
     ],
@@ -443,19 +449,19 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
       tell(
         "Each part of a story answers one of these questions.",
         "who does it happen to?",
-        "where and when is it?",
+        "where is it? → the setting",
+        "when is it? → the setting too",
         "what goes wrong?",
-        "what do we learn?",
       ),
-      tryOut("'One winter, high on a mountain.' Which question does that answer?", [
-        card("where and when?", true, "Yes. Now you know the place and the season."),
-        card("what goes wrong?", false, "Nothing has happened yet. What do you know now?"),
+      tryOut("'High on a mountain.' Which question does that answer?", [
+        card("where is it?", true, "Yes. You know the place. 'One winter' tells you when."),
+        card("when is it?", false, "Is a mountain a day or a season? Read it again."),
       ]),
       tryOut("'The goat lost her bell.' Which question does losing the bell answer?", [
-        card("what do we learn?", false, "That comes at the end. What is the trouble here?"),
+        card("who does it happen to?", false, "That is the goat. What is the trouble here?"),
         card("what goes wrong?", true, "Yes. Now the story has a problem."),
       ]),
-      tell("Now your question. Which of the four questions do the words answer?"),
+      tell("Now your question. Which questions do the words answer? Which one is still open?"),
     ],
     another: [
       tell("Another way: you are going to put the story on a stage. What must you get ready?"),
