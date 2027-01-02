@@ -362,7 +362,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
  * Null with the intelligent homepage switch off: the phone then shows the result as before.
  */
 async function afterTest(
-  session: { deviceId: string; learner: MobileLearner },
+  session: { deviceId: string; learner: MobileLearner; keeps?: boolean },
   r: NonNullable<Awaited<ReturnType<typeof checkedTestResult>>>,
 ) {
   const { intelligentHome, allowDraftContent } = getConfig();

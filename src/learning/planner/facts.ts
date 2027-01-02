@@ -37,9 +37,9 @@ export type FactsOpts = {
   /** Asked for the child's own screens (brain-states.ts FOR_THE_CHILD); never for a parent's. */
   parts?: boolean;
   /**
-   * Asked for the phone. The app as it is built says right or wrong after every practice question,
-   * so it cannot ask the shared skill step (skill-check.ts): there the child gets what they got
-   * before, and the website goes on with the step.
+   * Asked for a phone app that says right or wrong after every practice question (an older build, see
+   * `canKeep` in mobile-api.ts): it cannot ask the shared skill step (skill-check.ts), so the child
+   * gets there what they got before, and the website goes on with the step.
    */
   noChecks?: boolean;
 };

@@ -62,7 +62,7 @@ export const BROAD_KINDS: readonly string[] = ["word-problem"];
 
 type Child = Learner & Parameters<typeof learnerOptions>[0] & Parameters<typeof heldObjectives>[1];
 type Opts = { allowDraftContent: boolean; now?: Date; rng?: Rng };
-/** `noChecks`: asked for the phone (planner/facts.ts). */
+/** `noChecks`: asked for an older phone app (planner/facts.ts). */
 type PlannerOpts = Opts & { noChecks?: boolean };
 
 /**
@@ -287,13 +287,17 @@ async function ready(db: Db, child: Child, found: Found, rng?: Rng) {
 
 /**
  * The parts that were just seen alone and wait for their later questions, per topic (plan.ts,
- * `quietParts`). Over when those questions are offered, and when a lesson on the kind was opened
- * since. `due`: what can be started now.
+ * `quietParts`): only for a check that can really come, so never where too few new questions are left.
+ * Over when those questions are offered, and when a lesson on the kind was opened since. `due`: what
+ * can be started now.
  */
-function quietParts(
+async function quietParts(
+  db: Db,
+  child: Child,
   found: Found,
   due: Awaited<ReturnType<typeof ready>>,
-): NonNullable<HelpFacts["quietParts"]> {
+  rng?: Rng,
+): Promise<NonNullable<HelpFacts["quietParts"]>> {
   const out = new Map<string, Set<string>>();
   for (const p of skillPlaces(found)) {
     if (p.state !== "alone_seen" && p.state !== "later_due") continue;
@@ -302,7 +306,7 @@ function quietParts(
     const lesson = found.rounds.some(
       (r) => r.step === "help" && r.opened && r.at > p.since && same(r, p),
     );
-    if (lesson) continue;
+    if (lesson || !(await toAsk(db, child, found, p, "later", rng))) continue;
     out.set(p.topicId, new Set([...(out.get(p.topicId) ?? []), ...p.objectives]));
   }
   return [...out].map(([topicId, parts]) => ({
@@ -356,7 +360,7 @@ export async function withSkillSteps(
   const found = skillStepOn(opts) ? await read(db, child, opts) : null;
   if (!found) return help;
   const due = await ready(db, child, found, opts.rng);
-  const quiet = quietParts(found, due);
+  const quiet = await quietParts(db, child, found, due, opts.rng);
   const checks = opts.noChecks ? [] : due;
   const other = await otherWays(db, child, found, opts);
   const topicOf = new Map(found.topics.map((t) => [t.id, t]));

@@ -33,9 +33,9 @@ import { openRound } from "@/practice/open-round";
 import { quietHere, topicHelp } from "@/learning/planner/home";
 import { startLessonRound } from "@/learning/planner/start-help";
 import { startStudyRound } from "@/learning/planner/study-round";
-import { isSkillCheck, skillCheckEnd } from "@/learning/planner/skill-check";
+import { isSkillCheck, skillCheckEnd, startSkillCheck } from "@/learning/planner/skill-check";
 import { startTestCheck } from "@/learning/planner/test-check";
-import { onYourOwnLine } from "@/i18n/skill-step";
+import { atTheEnd, onYourOwnLine } from "@/i18n/skill-step";
 import { tickedParts } from "@/exams/test-parts";
 import {
   answeredResult,
@@ -57,9 +57,13 @@ import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/brow
 import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { answerFairly, helpFairly } from "@/practice/fair-twin";
+import { explainedNow, saysNothingYet } from "@/practice/explained-at-end";
+import { todayInSA } from "@/lib/calendar";
 import { practiseAfterCheckup } from "@/practice/after-checkup";
 import {
+  isInvited,
   ownPracticeToday,
+  startInvited,
   startOwnPractice,
   startOwnPuzzles,
   waitsToday,
@@ -182,7 +186,7 @@ async function untouchedStart(
   learnerId: string,
   kind: Kind,
   match:
-    | { topicId: string; size?: number; lesson?: boolean }
+    | { topicId: string; size?: number; lesson?: boolean; invited?: boolean }
     /** A round for a test on these parts only: never another round on the topic (#176). */
     | { topicId: string; within: readonly string[] }
     | { subjectCode: string }
@@ -215,6 +219,8 @@ async function untouchedStart(
     (r) =>
       // A check of the shared skill step is another round, whatever was asked for.
       !isSkillCheck(r.plan) &&
+      // A round that leaves parts out is only for the invitation, never the child's own "Start".
+      isInvited(r.plan) === ("invited" in match && !!match.invited) &&
       (kind !== "topic" ||
         "lookAgainOf" in match ||
         ("within" in match && onlyOn(r.plan, match.within)) ||
@@ -267,30 +273,29 @@ export function mobileStart(kind: Kind) {
     let sessionId: string | null = null;
     let match: Parameters<typeof untouchedStart>[3];
     let begin: () => Promise<string | null>;
+    let checkOn: string | null = null;
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
       const { topicId, after, lesson, lookAgain, fresh, forTest } = input.data;
       const parts = forTest && (await tickedParts(db, learner.id, forTest)).get(topicId);
-      // Only an invitation asks for these two; the child's own "Start" sends neither.
-      const quiet =
-        fresh || forTest
-          ? await quietHere(db, auth.session.deviceId, learner, topicId, opts)
-          : new Set<string>();
+      // Only an invitation sends `fresh`. The child's own "Start" does not, and a test's parts
+      // (`forTest`) are also asked from the calendar's study cards: there nothing is left out.
+      const quiet = fresh
+        ? await quietHere(db, auth.session.deviceId, learner, topicId, opts)
+        : new Set<string>();
       const size = fresh ? SHORT_SESSION_LENGTH : input.data.size;
       match = lookAgain
         ? { lookAgainOf: lookAgain }
         : parts
           ? { topicId, within: parts }
-          : { topicId, size, lesson };
+          : quiet.size > 0
+            ? { topicId, invited: true }
+            : { topicId, size, lesson };
       if (forTest && parts) {
-        rested = withQuiet(await awake({ topicId }), quiet);
+        rested = await awake({ topicId });
         const on = { topicId, eventId: forTest };
-        begin = () =>
-          startStudyRound(db, auth.session.deviceId, learner, on, {
-            ...opts,
-            heldObjectives: quiet,
-          });
+        begin = () => startStudyRound(db, auth.session.deviceId, learner, on, opts);
       } else if (after) {
         rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
         begin = async () => {
@@ -300,10 +305,11 @@ export function mobileStart(kind: Kind) {
       } else if (lookAgain) {
         begin = () => startLookAgain(db, learner, lookAgain, opts);
       } else if (fresh && intelligentHome) {
+        if (auth.session.keeps) checkOn = topicId;
         rested = withQuiet(await awake({ topicId }), quiet);
         begin = async () =>
           (await startTestCheck(db, learner, topicId, opts)) ??
-          (await startOwnPractice(db, learner, topicId, { ...opts, heldObjectives: quiet }));
+          (await startInvited(db, learner, topicId, quiet, opts));
       } else if (lesson) {
         rested = await awake({ topicId });
         begin = async () =>
@@ -339,6 +345,16 @@ export function mobileStart(kind: Kind) {
         kind === "mastery"
           ? startMastery(db, learner, topicId, rested)
           : startOwnPuzzles(db, learner, topicId, opts);
+    }
+    // The shared skill step first, as on the website: the check of today itself, or a new one.
+    if (checkOn) {
+      const from = new Date();
+      const id = await startSkillCheck(db, learner, checkOn, opts);
+      const made = id && (await db.practiceSession.findUnique({ where: { id } }));
+      if (made) {
+        const resumed = made.startedAt < from;
+        return mobileJson({ version: VERSION, sessionId: made.id, resumed }, resumed ? 200 : 201);
+      }
     }
     // The same start sent again after a lost reply: the round it already made.
     const again = await untouchedStart(db, learner.id, kind, match, rested);
@@ -397,11 +413,17 @@ export async function mobileOpenPractice(request: Request) {
   });
   const open = [];
   for (const r of rows) {
-    if (isSkillCheck(r.plan)) continue; // carried on with on the website (onlyOnWebsite below)
+    // A check is carried on with on its own day, as on the website, by an app that can do it.
+    const check = isSkillCheck(r.plan);
+    if (check && !(auth.session.keeps && todayInSA(r.startedAt) === todayInSA())) continue;
     // #98: any round that still asks a skill the child stopped for today waits.
     if (await waitsToday(db, learner, r.id)) continue;
     // A challenge that would still ask what the Brain rests or holds waits (question 373).
-    if (intelligentHome && ["quick", "memory", "mastery", "game_check"].includes(r.activity)) {
+    if (
+      intelligentHome &&
+      !check &&
+      ["quick", "memory", "mastery", "game_check"].includes(r.activity)
+    ) {
       const on = { subjectCode: r.topic.subject.code };
       const rests = await challengeRests(db, learner, on, { allowDraftContent });
       if (asksRested(r, r._count.attempts, rests)) continue;
@@ -410,7 +432,7 @@ export async function mobileOpenPractice(request: Request) {
     if (!v || v.completed || !v.current) continue;
     open.push({
       sessionId: v.sessionId,
-      activity: v.activity,
+      activity: check ? ("round" as const) : v.activity,
       topic: await inChildWords(db, learner, v.topic),
       startedAt: r.startedAt,
       index: v.index,
@@ -530,16 +552,39 @@ async function wordLessonNow(learnerId: string, sessionId: string) {
 }
 
 /**
- * A check of the shared skill step says nothing about its answers before the last one. The app as it
- * is built shows right or wrong after each answer, so it is never given one: to the phone it is not
- * there. One that is finished is an ordinary round to look back at.
+ * A check of the shared skill step says nothing about its answers before the last one
+ * (practice/explained-at-end.ts). To an app that did not say it can do that (`keeps`) such a round is
+ * not there; one that is finished is an ordinary round to look back at. Null: another round.
  */
-async function onlyOnWebsite(db: Db, learnerId: string, id: string, now: "open" | "ever") {
+async function skillCheck(db: Db, learnerId: string, id: string) {
   const s = await db.practiceSession.findFirst({
-    where: { id, learnerProfileId: learnerId, ...(now === "open" && { completedAt: null }) },
-    select: { plan: true },
+    where: { id, learnerProfileId: learnerId },
+    select: { plan: true, completedAt: true },
   });
-  return isSkillCheck(s?.plan);
+  return s && isSkillCheck(s.plan) ? { finished: !!s.completedAt } : null;
+}
+
+/** The website's own words while a check runs, and every question again when it is done. */
+async function checkWords(learner: MobileLearner, sessionId: string, finished: boolean) {
+  const w = atTheEnd(learner.language);
+  if (!finished) return { explainedLater: w.later };
+  const m = messagesFor(learner.language);
+  const answers = await explainedNow(getLearnerDb(), learner.id, sessionId);
+  if (answers.length === 0) return {};
+  return {
+    explained: {
+      title: w.title,
+      answers: answers.map((x) => ({
+        question: `${x.index + 1}. ${x.prompt}`,
+        correct: x.correct,
+        said: m.help.youSaid(x.given),
+        ...(!x.correct && {
+          rightAnswer: `${m.kids.rightAnswerWas} ${x.correctAnswer}`,
+          workedStep: x.workedStep,
+        }),
+      })),
+    },
+  };
 }
 
 /** GET practice/{sessionId}: the current question (never its answer), progress and help. */
@@ -549,7 +594,8 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
   const { learner } = auth.session;
-  if (await onlyOnWebsite(getLearnerDb(), learner.id, sessionId, "open")) return notFound();
+  const check = await skillCheck(getLearnerDb(), learner.id, sessionId);
+  if (check && !check.finished && !auth.session.keeps) return notFound();
   if (await waitsToday(getLearnerDb(), learner, sessionId)) return waiting();
   await openRound(getLearnerDb(), learner.id, sessionId);
   const view = await practiceView(getLearnerDb(), learner.id, sessionId);
@@ -560,9 +606,12 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
     version: VERSION,
     ...view,
     // The later check is stored as a look back, but it never says "You remembered".
-    activity: (await onlyOnWebsite(getLearnerDb(), learner.id, sessionId, "ever"))
-      ? ("round" as const)
-      : view.activity,
+    activity: check ? ("round" as const) : view.activity,
+    // While it runs, nothing in the reply says how it is going.
+    ...(check && !view.completed && { correctCount: 0, rightWithHelp: 0 }),
+    ...(check &&
+      auth.session.keeps &&
+      (await checkWords(learner, sessionId, view.completed && !view.help))),
     // As on the website: said while it runs and at the end, when questions were taken out.
     lengthNote: roundLengthLine(language, { ...view, completed: view.completed && !view.help }),
     // The phone has only the old steps (see mobileExample): calm, they wait for a tap there too.
@@ -571,7 +620,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
       (view.startWithTutor && !getConfig().intelligentHome) ||
       (await opensWithLesson(getLearnerDb(), learner.id, sessionId)),
     topic: await inChildWords(getLearnerDb(), auth.session.learner, view.topic),
-    xpEarned: shownXp(view.xpEarned),
+    xpEarned: check && !view.completed ? 0 : shownXp(view.xpEarned),
     current: withReading(withVisualText(view.current, language), learner, view),
     help: await openHelpStep(learner, { sessionId, index: view.index }, view.help),
     ...(view.current && (await wordLessonNow(learner.id, sessionId))),
@@ -585,7 +634,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
  * Null with the intelligent homepage switch off: the phone then ends a round as before.
  */
 async function roundEnd(
-  session: { deviceId: string; learner: MobileLearner },
+  session: { deviceId: string; learner: MobileLearner; keeps?: boolean },
   view: NonNullable<Awaited<ReturnType<typeof practiceView>>>,
 ) {
   const { intelligentHome, allowDraftContent } = getConfig();
@@ -674,7 +723,7 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
   const db = getLearnerDb();
   const learner = auth.session.learner;
   const learnerId = learner.id;
-  if (await onlyOnWebsite(db, learnerId, sessionId, "ever")) return notFound();
+  if (!auth.session.keeps && (await skillCheck(db, learnerId, sessionId))) return notFound();
   // While help on a question is open, the phone must finish it (POST help) before moving on.
   // The engine would close it silently (the website never skips it), so refuse here.
   const waits = await waitsToday(db, learner, sessionId);
@@ -685,14 +734,18 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
   const reply = async (
     replayed: boolean,
     r: Extract<Awaited<ReturnType<typeof submitAnswer>>, { ok: true }>,
-  ) =>
-    mobileJson({
+  ) => {
+    // As on the website (kids/practice/actions.ts): kept, and nothing else.
+    if (await saysNothingYet(db, learnerId, sessionId))
+      return mobileJson({ version: VERSION, replayed, kept: true });
+    return mobileJson({
       version: VERSION,
       replayed,
       ...withoutOk(await withOwnLesson(learner, at, r)),
       help: await openHelpStep(learner, at, r.help),
       ...(r.help && (await wordLessonNow(learnerId, sessionId))),
     });
+  };
   const result: Awaited<ReturnType<typeof answerFairly>> = waits
     ? { ok: false, reason: "not_found" }
     : await answerFairly(db, learnerId, { sessionId, ...input.data });

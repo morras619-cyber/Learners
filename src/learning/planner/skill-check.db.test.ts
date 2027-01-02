@@ -21,6 +21,7 @@ import { seededRng } from "@/practice/numbers";
 import { practiceView, questionsForTopics, submitHelp } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
 import { startOwnPractice } from "@/practice/todays-holds";
+import * as unseen from "@/practice/unseen";
 import {
   askable,
   check,
@@ -579,6 +580,23 @@ describe("the app does not start the wait again by itself", () => {
     expect(await startOwnPractice(only, f.child, topicId, at(5))).not.toBeNull();
     switchTo(false);
     expect(await invited(4)).toBe(topicId);
+  });
+
+  it("too few new questions for the later check: nothing is waited for", async () => {
+    const { f, topicId } = await aloneSeen();
+    await markTopic(f, topicId);
+    expect((await quiet(f, topicId, 5)).size).toBeGreaterThan(0);
+    const few = vi.spyOn(unseen, "unseenQuestions").mockReturnValue(null);
+    try {
+      for (const n of [4, 20]) {
+        expect(await quiet(f, topicId, n), `day ${n}`).toEqual(new Set());
+        const a = (await inMaths(db, f, day(n)))!;
+        expect(linkOf(a.board), `day ${n}`).toBe(`/kids/topics/${topicId}`);
+      }
+      expect(few).toHaveBeenCalled();
+    } finally {
+      few.mockRestore();
+    }
   });
 
   it("a lesson on it opens it again", async () => {

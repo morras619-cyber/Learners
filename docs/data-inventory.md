@@ -202,6 +202,8 @@ Notes:
   parent later. The correct answers are never sent to the child's browser before they answer.
   A round started from the Pizza Shop is marked `fromGame`, so "Practise again" keeps to what
   the Brain rests or holds that day.
+  A round the app invited to that leaves out what waits for its later questions (switch `SKILL_STEP`)
+  is marked `invited`, so the child's own "Start" never gets that shorter choice back.
   A round of the shared skill step (switch `SKILL_STEP`, off everywhere) is marked `skillCheck`: the
   kind of question it asks (a name from the question bank, such as "round-off") and whether it is the
   one alone or the later one, and that its answers are explained after the last one (`explained`).

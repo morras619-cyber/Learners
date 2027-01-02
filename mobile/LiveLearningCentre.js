@@ -169,15 +169,17 @@ export default function LiveLearningCentre({
     </Pressable>
   );
   const subjects = (data?.subjects || []).map((x) => ({ ...x, names: [x.name, x.name] }));
-  const start = async (lessonFirst = false) => {
+  const start = async (how) => {
     if (startLock.current || !data?.activities?.practice) return;
     startLock.current = true;
     setStarting(true);
     setStartError(false);
     try {
-      const round = await (lessonFirst
+      const round = await (how === "lesson"
         ? api.startWithLesson(token, topic)
-        : api.startPractice(token, topic));
+        : how === "fresh"
+          ? api.startFresh(token, topic)
+          : api.startPractice(token, topic));
       if (round.version !== 1 || typeof round.sessionId !== "string")
         throw Error("invalid_response");
       openSession(round.sessionId, subject, round.resumed === false);
@@ -585,6 +587,22 @@ export default function LiveLearningCentre({
                 )}
                 {known && work.other && <Text style={s.body}>{work.other.text}</Text>}
                 {known && work.other?.how === "choose" && button(words.topic.chooseButton, back)}
+                {typeof data.grownUp === "string" && <Text style={s.body}>{data.grownUp}</Text>}
+                {/* The shared skill step: questions to do on your own, ready now. */}
+                {data.activities?.practice && data.fresh && (
+                  <>
+                    <Text style={s.body}>{data.fresh.title}</Text>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`${data.fresh.action}: ${data.fresh.title}`}
+                      disabled={starting}
+                      onPress={() => start("fresh")}
+                      style={[s.button, { minHeight: 48 }]}
+                    >
+                      <Text style={s.label}>{data.fresh.action}</Text>
+                    </Pressable>
+                  </>
+                )}
                 {data.activities?.practice && (
                   <Pressable
                     accessibilityRole="button"
@@ -610,7 +628,7 @@ export default function LiveLearningCentre({
                     <Pressable
                       accessibilityRole="button"
                       disabled={starting}
-                      onPress={() => start(true)}
+                      onPress={() => start("lesson")}
                       style={s.row}
                     >
                       <Text style={[s.label, { flex: 1, textAlign: "left" }]}>

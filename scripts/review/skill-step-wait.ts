@@ -23,7 +23,8 @@ import {
   play,
   round,
 } from "@/learning/planner/__fixtures__/skill-step";
-import { skillOf } from "@/learning/planner/plan";
+import { quietHere } from "@/learning/planner/home";
+import { isQuiet, skillOf } from "@/learning/planner/plan";
 import { skillStepOn, startFreshQuestions } from "@/learning/planner/skill-check";
 import { setClassTopic } from "@/lib/class-topics";
 import { learnerOptions } from "@/curriculum/browse";
@@ -56,6 +57,7 @@ async function main() {
     let broken = 0;
     let restarts = 0;
     let never = 0;
+    let quiet = 0;
     const days: number[] = [];
     for (let grade = 1; grade <= 7; grade++) {
       const mine = topics.filter((t) => t.grade.number === grade);
@@ -82,7 +84,10 @@ async function main() {
           for (let n = FIRST; n <= LAST && offered === null; n++) {
             if ([6, 0].includes(day(n).getUTCDay())) continue;
             const a = (await inMaths(db, f, day(n)))?.activity;
-            if (!a) continue;
+            if (!a) {
+              quiet++;
+              continue;
+            }
             if (a.topicId === t.id && skillOf(a)?.step === "later") {
               offered = n;
               break;
@@ -97,14 +102,21 @@ async function main() {
             }
             const id =
               (skillOf(a) ? await startFreshQuestions(db, f.child, a.topicId, now) : null) ??
-              (await startOwnPractice(db, f.child, a.topicId, now));
+              (await startOwnPractice(db, f.child, a.topicId, {
+                ...now,
+                ...(isQuiet(a) && {
+                  heldObjectives: await quietHere(db, f.deviceId, f.child, a.topicId, now),
+                }),
+              }));
             if (!id) continue;
             await play(db, f, id, all, day(n));
             if (
               a.topicId === t.id &&
               (await planOf(db, id)).items.some((i) => parts.has(i.objectiveId))
-            )
+            ) {
               here++;
+              console.error(`${t.code}: day ${n}, ${a.source} ${JSON.stringify(a.detail ?? null)}`);
+            }
           }
           if (here > 0) broken++;
           restarts += here;
@@ -122,7 +134,7 @@ async function main() {
       `${marked ? "Class topic" : "Not the class topic"}: ${children} made-up children; the app's own ` +
         `invitations restarted the wait for ${broken} (${restarts} times in all); the later ` +
         `questions came for ${days.length}, after ${days[0] ?? "-"} to ${days.at(-1) ?? "-"} days ` +
-        `(middle ${days[Math.floor(days.length / 2)] ?? "-"}), and not within four weeks for ${never}`,
+        `(middle ${days[Math.floor(days.length / 2)] ?? "-"}), and not within four weeks for ${never}; ${quiet} school days without an invitation in maths`,
     );
   }
   await db.$disconnect();

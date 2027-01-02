@@ -160,6 +160,8 @@ for (const [name, args, method, path, token, body] of cases) {
       assert.equal(opts.credentials, "omit");
       assert.deepEqual(opts.headers, {
         Accept: "application/json",
+        // Every build says what it can do, so the server never gives an older one a check (FD-0127).
+        "X-Wraggies-Can": "kept",
         ...(token ? { Authorization: "Bearer " + token } : {}),
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       });

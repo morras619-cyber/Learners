@@ -27,7 +27,7 @@ import { missionsOn } from "@/missions/mission";
 type Session = { deviceId: string; learner: MobileLearner };
 export type HomeSession = Session & { learner: { nickname: string; avatarKey: string } };
 
-/** What this screen cannot open (planner/facts.ts): the phone has no skill check yet. */
+/** What this screen cannot open (planner/facts.ts): an older phone app has no skill check. */
 type Surface = Pick<FactsOpts, "noChecks">;
 
 /** The six LE2 destinations, in the approved order. */

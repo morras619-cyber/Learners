@@ -30,6 +30,10 @@ import { classTopicIds } from "@/lib/class-topics";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { getConfig } from "@/lib/config";
 import { inviterFor } from "@/lib/inviter";
+import { journeyMessagesFor } from "@/i18n/journey";
+import { freshCheckHere, topicHelp } from "@/learning/planner/home";
+import { skillOf } from "@/learning/planner/plan";
+import { skillStepOn } from "@/learning/planner/skill-check";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
@@ -114,6 +118,7 @@ export async function mobileSubject(
   code: string,
   allowDraftContent: boolean,
   deviceId?: string,
+  keeps?: boolean,
 ) {
   const data = await topicsForSubject(db, code, learnerOptions(learner, allowDraftContent));
   if (!data) return null;
@@ -126,7 +131,7 @@ export async function mobileSubject(
       ? await subjectOffers(db, learner, data.subject.code, { allowDraftContent, ...rests })
       : offers;
   const invitation = deviceId
-    ? await phoneSubjectStep(db, { deviceId, learner }, data.subject.code, {
+    ? await phoneSubjectStep(db, { deviceId, learner, keeps }, data.subject.code, {
         inviter: inviterFor(learner),
       })
     : null;
@@ -177,12 +182,36 @@ export async function mobileSubject(
   };
 }
 
+/**
+ * The shared skill step on a topic's own page, in the website's words: the questions that are ready
+ * now, or that a grown-up can help once every way of explaining was used. Only for a build that can
+ * do such a round; nothing with SKILL_STEP off.
+ */
+async function skillHere(
+  db: Db,
+  deviceId: string,
+  learner: MobileLearner,
+  topic: { id: string; subject: { code: string } },
+  allowDraftContent: boolean,
+) {
+  const opts = { allowDraftContent };
+  if (!skillStepOn(opts)) return null;
+  const help = await topicHelp(db, deviceId, learner, topic.id, opts);
+  if (help)
+    return help.way ? null : { grownUp: journeyMessagesFor(learner.language).finishedGrownUp };
+  const step = await freshCheckHere(db, deviceId, learner, topic, opts);
+  return step && skillOf(step.activity)
+    ? { fresh: { title: step.title, action: step.action } }
+    : null;
+}
+
 /** One topic: objectives and the activities available; null if this child may not see it. */
 export async function mobileTopic(
   db: Db,
   learner: MobileLearner,
   topicId: string,
   allowDraftContent: boolean,
+  phone?: { deviceId: string; keeps: boolean },
 ) {
   const topic = await topicForLearner(db, topicId, learnerOptions(learner, allowDraftContent));
   if (!topic) return null;
@@ -198,6 +227,10 @@ export async function mobileTopic(
   const lessonFirst =
     today.practice &&
     (await lessonFirstOffer(db, learner, topic.id, { allowDraftContent, ...rests }));
+  const skill =
+    phone?.keeps && today.practice
+      ? await skillHere(db, phone.deviceId, learner, topic, allowDraftContent)
+      : null;
   return {
     version: 1,
     topic: {
@@ -229,6 +262,7 @@ export async function mobileTopic(
       },
     }),
     ...(lessonFirst && { lessonFirst }),
+    ...skill,
     // Only when nothing else is left to practise here today (the website's own words).
     ...(today.resting && { resting: childProgressMessagesFor(learner.language).resting }),
     star: offers.star,

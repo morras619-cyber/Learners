@@ -10,6 +10,7 @@
 import "./fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
 import { takeOutHeld } from "@/curriculum/held-content";
 import { leaveOut } from "@/db/leave-out";
 import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
@@ -34,6 +35,26 @@ export async function startOwnPractice(db: Db, learner: Learner, topicId: string
     ...opts,
     heldObjectives: new Set([...held, ...(opts.heldObjectives ?? [])]),
   });
+}
+
+/** Inside the plan (as `fromGame` is): the app invited to this round, and it leaves parts out. */
+export const isInvited = (plan: unknown) => !!(plan as { invited?: true } | null)?.invited;
+
+/** The round the app itself invites to, without the parts that wait (planner/home.ts, `quietHere`). */
+export async function startInvited(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  waiting: ReadonlySet<string>,
+  opts: Omit<Opts, "heldObjectives">,
+) {
+  const id = await startOwnPractice(db, learner, topicId, { ...opts, heldObjectives: waiting });
+  if (!id || waiting.size === 0) return id;
+  const where = { id, learnerProfileId: learner.id };
+  const { plan } = await db.practiceSession.findFirstOrThrow({ where, select: { plan: true } });
+  const marked = { ...(plan as Prisma.JsonObject), invited: true };
+  await db.practiceSession.updateMany({ where, data: { plan: marked } });
+  return id;
 }
 
 /** The puzzles without what is held today. */

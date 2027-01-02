@@ -1,7 +1,7 @@
 /**
  * The shared skill step (issue #6, FD-0127) as a made-up child meets it: once on the website, with
- * its real pages and actions, and once on the phone, with its real routes, where it is not offered: the
- * app that is out now says right or wrong after every answer. Days pass by moving the child's work back in time.
+ * its real pages and actions, and on the phone with its real routes: in a build that can keep an answer
+ * (begun on one device, finished on the other), and in an older one, where it is not there. Days pass by moving the child's work back in time.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -26,6 +26,7 @@ import { POST as phoneMemory } from "@/app/api/mobile/v1/practice/memory/route";
 import { GET as phoneOpen } from "@/app/api/mobile/v1/practice/open/route";
 import { POST as phoneExample } from "@/app/api/mobile/v1/practice/[sessionId]/example/route";
 import { GET as phoneRound } from "@/app/api/mobile/v1/practice/[sessionId]/route";
+import { GET as phoneTopic } from "@/app/api/mobile/v1/topics/[topicId]/route";
 import { POST as phoneStart } from "@/app/api/mobile/v1/practice/route";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { openInvitationAction, openStudyTopicAction } from "@/app/kids/home/actions";
@@ -42,12 +43,15 @@ import TopicPage from "@/app/kids/topics/[topicId]/page";
 import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { atTheEnd } from "@/i18n/skill-step";
 import { kindNameFor } from "@/i18n/kind-names";
 import { resetConfigForTests } from "@/lib/config";
+import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { phoneNext } from "@/lib/mobile-tutor";
 import { planOf, round, family } from "@/learning/planner/__fixtures__/skill-step";
+import { skillCheckEnd } from "@/learning/planner/skill-check";
 import { AT_END, explainedNow } from "@/practice/explained-at-end";
 import { formatNumber } from "@/practice/numbers";
 import { scriptedAnswer } from "@/practice/session";
@@ -262,7 +266,8 @@ describe("the app's own invitation while the later questions wait", () => {
     const waiting = await parts(alone);
     const clean = async (id: string) => (await parts(id)).every((part) => !waiting.includes(part));
     const start = vi.spyOn(todaysHolds, "startOwnPractice");
-    const heldNow = () => [...(start.mock.lastCall?.[3].heldObjectives ?? [])].sort();
+    const invited = vi.spyOn(todaysHolds, "startInvited");
+    const heldNow = () => [...(invited.mock.lastCall?.[3] ?? [])].sort();
     const all4 = [...new Set(waiting)].sort();
 
     // The home's button.
@@ -279,8 +284,12 @@ describe("the app's own invitation while the later questions wait", () => {
     expect(await page({ invited: "1" })).toContain("<form");
     await goesTo(startInvitedAction(topicId));
     expect(heldNow()).toEqual(all4);
-    await goesTo(startPracticeAction(topicId));
-    expect(heldNow()).toEqual([]);
+    invited.mockClear();
+    const mine = roundOf(await goesTo(startPracticeAction(topicId)));
+    await db.practiceSession.delete({ where: { id: mine } });
+    expect(start).toHaveBeenCalledOnce();
+    expect(start.mock.lastCall?.[3].heldObjectives).toBeUndefined();
+    expect(invited).not.toHaveBeenCalled();
 
     // The phone is told how to begin, and never gets an untouched round back that asks them.
     const headers = { "content-type": "application/json", authorization: `Bearer ${kid.token}` };
@@ -296,16 +305,46 @@ describe("the app's own invitation while the later questions wait", () => {
     expect((await next()).next).toMatchObject({ topicId, begin: "fresh" });
     const { sessionId } = await (await post({ topicId, fresh: true })).json();
     expect(await clean(sessionId)).toBe(true);
+    expect(await planOf(db, sessionId)).toMatchObject({ invited: true });
+    // Sent again after a lost reply: the same round. The child's own start within two minutes: not.
+    const again = async (body: unknown) => (await (await post(body)).json()).sessionId;
+    expect(await again({ topicId, fresh: true })).toBe(sessionId);
     start.mockClear();
-    await post({ topicId, size: 10 });
-    expect(heldNow()).toEqual([]);
+    const own = await again({ topicId });
+    expect(own).not.toBe(sessionId);
+    expect(start).toHaveBeenCalledOnce();
+    expect(start.mock.lastCall?.[3].heldObjectives).toBeUndefined();
+    expect(await again({ topicId })).toBe(own);
+    // And the invitation never gets the child's own round back.
+    expect(await again({ topicId, fresh: true })).toBe(sessionId);
+
+    // A test on exactly the parts that wait, from the calendar's study card: those are asked.
+    const event = await createEvent(
+      db,
+      kid.parentId,
+      kid.child.id,
+      {
+        ...{ kind: "test", title: "Maths test", date: addDays(todayInSA(), 5) },
+        ...{ subjectCode: "MATH", scope: "partly", topicIds: [topicId], partIds: all4 },
+      } as never,
+      { allowDraftContent: true },
+    );
+    const forTest = [event].flat()[0];
+    const made = await post({ topicId, forTest });
+    expect(made.status).toBe(201);
+    expect(
+      [...new Set(await parts((await made.json()).sessionId))].every((x) => all4.includes(x)),
+    ).toBe(true);
+    await db.calendarEvent.deleteMany({ where: { learnerProfileId: kid.child.id } });
 
     vi.stubEnv("SKILL_STEP", "false");
     resetConfigForTests();
     expect((await next()).next).not.toHaveProperty("begin");
+    invited.mockClear();
     await goesTo(openInvitationAction(topicId));
-    expect(heldNow()).toEqual([]);
+    expect(invited).not.toHaveBeenCalled();
     start.mockRestore();
+    invited.mockRestore();
   });
 });
 
@@ -341,6 +380,174 @@ async function explains(page: string, sessionId: string, wrongAt: number) {
   });
   expect(plain(list)).toContain((shown as { workedStep: string }).workedStep);
 }
+
+/** The phone's requests. `can`: what the build says it can do; an older one says nothing. */
+const phoneOf = (kid: Kid, can?: string) => {
+  const url = "https://example.test/api/mobile/v1";
+  const headers = {
+    "content-type": "application/json",
+    authorization: `Bearer ${kid.token}`,
+    ...(can && { "x-wraggies-can": can }),
+  };
+  const post = (body: unknown) =>
+    new Request(url, { method: "POST", headers, body: JSON.stringify(body) });
+  const get = () => new Request(url, { headers });
+  const ok = async (r: Promise<Response>) => {
+    const res = await r;
+    const body = await res.json();
+    expect([200, 201], JSON.stringify(body)).toContain(res.status);
+    return body;
+  };
+  return {
+    post,
+    get,
+    ok,
+    view: (sessionId: string) => phoneRound(get(), at({ sessionId })),
+    answer: (sessionId: string, body: unknown) => phoneAnswer(post(body), at({ sessionId })),
+    topic: (topicId: string) => ok(phoneTopic(get(), at({ topicId }))),
+  };
+};
+
+describe("on the phone, in a build that says it can keep an answer", () => {
+  type Phone = ReturnType<typeof phoneOf>;
+  /** Answers on the phone: nothing in any reply says how it goes. */
+  async function keeps(phone: Phone, sessionId: string, wrongAt = -1, to = Infinity) {
+    const total = await count(sessionId);
+    let i = await db.attempt.count({ where: { practiceSessionId: sessionId } });
+    for (; i < Math.min(total, to); i++) {
+      const view = await phone.ok(phone.view(sessionId));
+      expect(view).toMatchObject({ index: i, activity: "round", noHints: true, help: null });
+      expect(view).toMatchObject({ correctCount: 0, rightWithHelp: 0, xpEarned: 0 });
+      expect(view).not.toHaveProperty("explained");
+      const sent = { index: i, answer: await scriptedAnswer(db, sessionId, i, i !== wrongAt) };
+      const kept = { version: 1, kept: true };
+      expect(await phone.ok(phone.answer(sessionId, sent))).toEqual({ ...kept, replayed: false });
+      expect(await phone.ok(phone.answer(sessionId, sent))).toEqual({ ...kept, replayed: true });
+    }
+  }
+
+  it.each([
+    ["en", 5, "G5-T1-01", "round-off"],
+    ["af", 2, "G2-T1-02", "add-subtract-within"],
+  ] as const)(
+    "the whole way, each check begun on one device and finished on the other (%s, Grade %i)",
+    async (language, grade, code, key) => {
+      const kid = await child(grade, language);
+      const topicId = await hard(kid, code, key);
+      const phone = phoneOf(kid, "kept");
+      const old = phoneOf(kid);
+      const { post, ok, view } = phone;
+      const say = SAY[language];
+      // The same teaching: the lesson on the phone.
+      const taught = await ok(phoneStart(post({ topicId, lesson: true, size: 5 })));
+      await ok(phoneExample(post({}), at({ sessionId: taught.sessionId })));
+      for (let i = 0; i < (await count(taught.sessionId)); i++) {
+        const answer = await scriptedAnswer(db, taught.sessionId, i, true);
+        expect(await ok(phone.answer(taught.sessionId, { index: i, answer }))).toMatchObject({
+          correct: true,
+        });
+      }
+      const name = kindNameFor(
+        (await planOf(db, taught.sessionId)).items[0].templateKey!,
+        language,
+      )!;
+      await wait(kid, 1);
+
+      // Alone: offered on the topic's page and at the tap, in the website's words.
+      expect((await phone.topic(topicId)).fresh.title).toBe(say.own(name));
+      expect(await old.topic(topicId)).not.toHaveProperty("fresh");
+      const tap = await ok(phoneHome(post({ topicId })));
+      expect(tap).toMatchObject({ go: "activity", next: { kind: "topic", begin: "fresh" } });
+      const alone = await ok(phoneStart(post({ topicId, fresh: true })));
+      expect(alone.resumed).toBe(false);
+      expect(await planOf(db, alone.sessionId)).toMatchObject({ skillCheck: { step: "alone" } });
+      const again = await ok(phoneStart(post({ topicId, fresh: true })));
+      expect(again).toMatchObject({ sessionId: alone.sessionId, resumed: true });
+      expect((await ok(view(alone.sessionId))).explainedLater).toBe(say.wait);
+      await keeps(phone, alone.sessionId, 1, 2);
+      // No help of any sort by another door.
+      const example = await phoneExample(post({}), at({ sessionId: alone.sessionId }));
+      expect(example.status).toBe(404);
+      const open = async (p: Phone) =>
+        (await ok(phoneOpen(p.get()))).open.map((o: { sessionId: string }) => o.sessionId);
+      expect(await open(phone)).toContain(alone.sessionId);
+      expect(await open(old)).not.toContain(alone.sessionId);
+      expect((await old.view(alone.sessionId)).status).toBe(404);
+      expect((await old.answer(alone.sessionId, { index: 2, answer: "1" })).status).toBe(404);
+      // On the website: the same round goes on, and ends with the same line and list.
+      expect(roundOf(await goesTo(openStudyTopicAction(topicId)))).toBe(alone.sessionId);
+      await quietly(kid, alone.sessionId, 1);
+      const page = await practicePage(alone.sessionId);
+      await explains(page, alone.sessionId, 1);
+      const done = await ok(view(alone.sessionId));
+      expect(done.end.lines).toContain(say.did(4));
+      expect(page).toContain(say.did(4));
+      expect(done.explained.title).toBe(atTheEnd(language).title);
+      const { answers } = done.explained;
+      expect(answers.map((x: { correct: boolean }) => x.correct)).toEqual([
+        true,
+        false,
+        true,
+        true,
+        true,
+      ]);
+      const plain = page.replace(/<[^>]*>/g, "").replaceAll("&quot;", '"');
+      const words = (x: string) => x.replaceAll("&nbsp;", "\u00a0");
+      for (const x of answers) expect(words(plain)).toContain(x.said);
+      expect(words(plain)).toContain(answers[1].rightAnswer);
+      expect(words(plain)).toContain(answers[1].workedStep);
+      expect(await ok(old.view(alone.sessionId))).not.toHaveProperty("explained");
+
+      // Later: begun on the website, finished on the phone.
+      await wait(kid, 7);
+      expect((await phone.topic(topicId)).fresh.title).toBe(say.later(name));
+      const later = roundOf(await goesTo(openInvitationAction(topicId)));
+      await quietly(kid, later, -1, 1);
+      const on = await ok(phoneStart(post({ topicId, fresh: true })));
+      expect(on).toMatchObject({ sessionId: later, resumed: true });
+      await keeps(phone, later);
+      const end = await ok(view(later));
+      expect(end.end.lines).toContain(say.did(3));
+      expect(end.explained.answers).toHaveLength(3);
+      expect(finishTitle(end, language === "af" ? 1 : 0)).toBeNull();
+      expect(await practicePage(later)).toContain(say.did(3));
+      // One record of it, read the same whatever the device was.
+      expect(await skillCheckEnd(db, kid.child, later)).toEqual({ step: "later", right: 3 });
+      expect(await skillCheckEnd(db, kid.child, alone.sessionId)).toEqual({
+        step: "alone",
+        right: 4,
+      });
+      expect(await db.attempt.count({ where: { practiceSessionId: later } })).toBe(3);
+      expect(await phone.topic(topicId)).not.toHaveProperty("fresh");
+    },
+  );
+
+  it("with the switch off it gets what an older build gets", async () => {
+    const kid = await child(5, "en");
+    const topicId = await hard(kid, "G5-T1-01", "round-off");
+    const lesson = roundOf(await goesTo(startWithLessonAction(topicId)));
+    await showMeHow(db, kid.child.id, lesson, { drafts: true });
+    for (let i = 0; i < (await count(lesson)); i++)
+      await answerAction({
+        sessionId: lesson,
+        index: i,
+        answer: await scriptedAnswer(db, lesson, i, true),
+      });
+    await wait(kid, 1);
+    const now = phoneOf(kid, "kept");
+    const old = phoneOf(kid);
+    expect(await now.topic(topicId)).toHaveProperty("fresh");
+    vi.stubEnv("SKILL_STEP", "false");
+    resetConfigForTests();
+    expect(await now.topic(topicId)).toEqual(await old.topic(topicId));
+    const body = { topicId };
+    expect(await now.ok(phoneHome(now.post(body)))).toEqual(
+      await old.ok(phoneHome(old.post(body))),
+    );
+    const { sessionId } = await now.ok(phoneStart(now.post({ topicId, fresh: true })));
+    expect(await planOf(db, sessionId)).not.toHaveProperty("skillCheck");
+  });
+});
 
 describe("on the phone, as the app is now", () => {
   const url = "https://example.test/api/mobile/v1";

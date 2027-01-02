@@ -24,7 +24,12 @@ import { restedOpts } from "./rested-opts";
 import { startMastery, startQuick } from "@/practice/activities";
 import { KEPT, saysNothingYet, type Kept } from "@/practice/explained-at-end";
 import { startMemoryCheck } from "@/practice/remember-help";
-import { startOwnPractice, startOwnPuzzles, waitsToday } from "@/practice/todays-holds";
+import {
+  startInvited,
+  startOwnPractice,
+  startOwnPuzzles,
+  waitsToday,
+} from "@/practice/todays-holds";
 
 export async function startPracticeAction(topicId: string) {
   const { learner } = await requireChild();
@@ -44,12 +49,9 @@ export async function startInvitedAction(topicId: string) {
   const { learner, deviceId } = await requireChild();
   const { allowDraftContent } = getConfig();
   const topic = Id.parse(topicId);
-  const id = await startOwnPractice(getLearnerDb(), learner, topic, {
-    allowDraftContent,
-    heldObjectives: await quietHere(getLearnerDb(), deviceId, learner, topic, {
-      allowDraftContent,
-    }),
-  });
+  const opts = { allowDraftContent };
+  const waiting = await quietHere(getLearnerDb(), deviceId, learner, topic, opts);
+  const id = await startInvited(getLearnerDb(), learner, topic, waiting, opts);
   redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
 }
 

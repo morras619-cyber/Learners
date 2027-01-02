@@ -43,8 +43,14 @@ const knownErrors = new Set([
   "long_number",
   "not_finished",
 ]);
+/**
+ * What this build can do, told with every call of a child's screen: it goes on after an answer that
+ * was only kept, and shows the answers at the end. An app that does not say so never gets a round
+ * that needs it (src/lib/mobile-api.ts).
+ */
+const CAN = { "X-Wraggies-Can": "kept" };
 /** One checked call to the website's own mobile address. `token`: a child's, or { parent } (#83). */
-function createCaller(base, fetcher = fetch) {
+function createCaller(base, fetcher = fetch, can = {}) {
   if (typeof base !== "string" || !/^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(base))
     throw new MobileApiError("backend_not_configured");
   const root = base.replace(/\/$/, "") + "/api/mobile/v1";
@@ -59,6 +65,7 @@ function createCaller(base, fetcher = fetch) {
         signal: controller.signal,
         headers: {
           Accept: "application/json",
+          ...can,
           ...(token
             ? { Authorization: token.parent ? "Parent " + token.parent : "Bearer " + token }
             : {}),
@@ -104,7 +111,7 @@ function createCaller(base, fetcher = fetch) {
   };
 }
 function createMobileApi(base, fetcher = fetch) {
-  const call = createCaller(base, fetcher);
+  const call = createCaller(base, fetcher, CAN);
   return {
     // "Read to me" (#109): the full address of one of our own recordings, by its clip id only.
     audio: (path) =>

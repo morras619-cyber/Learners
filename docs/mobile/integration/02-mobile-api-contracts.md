@@ -153,6 +153,13 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 - Safe rule for the phone: after any network error, `GET practice/{sessionId}` and continue from `index` and `help`.
 - **Starting twice.** A start sent again within 2 minutes (same activity, same topic or subject, same `size`) while the first round is still untouched (no answer yet) returns that round: 200 with `resumed: true` and the same `sessionId`. A fresh round returns 201 with `resumed: false`. Once a question has been answered, a new start makes a new round. Only answered questions ever count, so a round that is never used changes nothing.
 
+**A check on your own** (shared skill step, FD-0127, switch `SKILL_STEP`, off). The app sends `X-Wraggies-Can: kept` with every child call: this build can go on after an answer that was only kept. Without it the server behaves as before, and such a round is not there (404, not offered, not in `practice/open`).
+
+- `POST practice` `{topicId, fresh: true}` gives the check that is ready now: a new one, or today's, also when it was begun on the website.
+- `GET practice/{sessionId}` has `explainedLater` (the website's line) while it runs, and `correctCount`, `rightWithHelp` and `xpEarned` stay 0 until the end. When it is finished: `explained: {title, answers: [{question, correct, said, rightAnswer?, workedStep?}]}` and the usual `end`.
+- `POST practice/{sessionId}/answer` gives `{version, replayed, kept: true}` and nothing else, also after the last answer: the app then asks for the round again.
+- A topic has `fresh: {title, action}` when such a check is ready there, or `grownUp` (one line) when every way of explaining was used.
+
 **Carrying on** (`GET practice/open`). Up to 5 unfinished rounds started in the last 7 days, newest first, for the signed-in child only. Rounds with nothing left to answer are left out. Show "Carry on" for these and open one with `GET practice/{sessionId}`:
 
 ```json

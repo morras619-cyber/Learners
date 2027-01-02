@@ -16,7 +16,7 @@ import { openTutorStep } from "@/diagnosis/held-steps";
 import { homeMessagesFor } from "@/i18n/home";
 import type { Inviter } from "@/i18n/invitations";
 import { subjectStep, type Board } from "@/learning/planner/home";
-import { isQuiet } from "@/learning/planner/plan";
+import { isQuiet, skillOf } from "@/learning/planner/plan";
 import type { Candidate } from "@/learning/planner/types";
 import { tutorNextStep, type TutorStep } from "@/learning/tutor";
 import { getConfig } from "@/lib/config";
@@ -33,29 +33,31 @@ type Launch =
       topicId: string;
       subjectCode: string;
       /** The round begins with its lesson ("Show me first"), is the memory challenge, or asks
-       *  a few new questions after a practice test, or ("fresh" too) is an ordinary round that
+       *  a few new questions (the shared skill step, or after a practice test), or ("fresh" too) is an ordinary round that
        *  the app invites to and that leaves parts out (planner/home.ts, `quietHere`). A phone
        *  that does not know these yet opens an ordinary round on the topic. */
       begin?: "lesson" | "memory" | "fresh";
       /** The child's own test of which only some parts of this topic are asked (#176). */
       forTest?: string;
     };
-type Session = { deviceId: string; learner: MobileLearner };
+/** `keeps`: this build of the app can do a check of the shared skill step (mobile-api.ts). */
+type Session = { deviceId: string; learner: MobileLearner; keeps?: boolean };
 
 /** What the planner is told for every phone screen (planner/facts.ts, `noChecks`). */
-export const ON_PHONE = { noChecks: true } as const;
+export const onPhone = ({ keeps }: Pick<Session, "keeps">) => ({ noChecks: !keeps });
 
 /** What the child's one button opens now, and with the switch the board's own words. */
 export async function phoneNext(
   db: Db,
-  { deviceId, learner }: Session,
+  session: Session,
 ): Promise<{ next: Launch; board?: Board }> {
+  const { learner } = session;
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) {
     const step = await tutorNextStep(db, learner, { allowDraftContent });
     return { next: await openTutorStep(db, learner, step, { allowDraftContent }) };
   }
-  const { board, activity } = await childInvitation(db, { deviceId, learner }, ON_PHONE);
+  const { board, activity } = await childInvitation(db, session, onPhone(session));
   return { next: await phoneLaunch(db, learner, activity), board };
 }
 
@@ -64,7 +66,7 @@ export const phoneLaunch = async (db: Db, learner: MobileLearner, activity: Cand
   const step = withoutReason(await openable(db, learner, launchOf(activity)));
   // A coming test of which only some parts of the topic are asked: a round on those (#176).
   const forTest =
-    activity && step.kind === "topic" && !activity.source.startsWith("brain:")
+    activity && step.kind === "topic" && !activity.source.startsWith("brain:") && !skillOf(activity)
       ? await testWithParts(db, learner.id, activity)
       : null;
   return forTest ? { ...step, forTest } : step;
@@ -82,7 +84,7 @@ export async function mobileHome(request: Request) {
   const db = getLearnerDb();
   const { activity, board, showsDraft, ...page } = await homeView(db, auth.session, {
     world: pizzaShop,
-    ...ON_PHONE,
+    ...onPhone(auth.session),
   });
   return mobileJson({
     version: 1,
@@ -127,7 +129,7 @@ export async function mobileInvitationTap(request: Request) {
         : { version: 1, go: "stay" },
     );
   }
-  const tap = await invitationAtTap(db, auth.session, topicId, ON_PHONE);
+  const tap = await invitationAtTap(db, auth.session, topicId, onPhone(auth.session));
   if (tap.go !== "activity") return mobileJson({ version: 1, ...tap });
   const next = await phoneLaunch(db, learner, tap.activity);
   return mobileJson({ version: 1, go: "activity", next });
@@ -156,7 +158,7 @@ function withoutReason(step: Launch): Launch {
  */
 export async function phoneSubjectStep(
   db: Db,
-  { deviceId, learner }: Session,
+  { deviceId, learner, keeps }: Session,
   subjectCode: string,
   opts: { topicIds?: readonly string[]; notYetIds?: readonly string[]; inviter?: Inviter } = {},
 ): Promise<PhoneStep | null> {
@@ -165,7 +167,7 @@ export async function phoneSubjectStep(
   const m = homeMessagesFor(learner.language);
   const found = await subjectStep(db, deviceId, learner, subjectCode, m, {
     ...opts,
-    ...ON_PHONE,
+    ...onPhone({ keeps }),
     allowDraftContent,
   });
   if (!found) return null;
@@ -216,7 +218,7 @@ export function launchOf(a: Candidate | null): Launch {
       ? "lesson"
       : a.source === "look_back"
         ? "memory"
-        : a.source === "test_check" || isQuiet(a)
+        : a.source === "test_check" || skillOf(a) || isQuiet(a)
           ? "fresh"
           : undefined;
   return {

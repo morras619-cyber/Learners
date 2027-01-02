@@ -411,6 +411,27 @@ export function Question({
  * is a good place to stop, and at most one step from the planner, said last. `onNext` is given
  * only where the child is free to stop, so the welcome and the Pizza Shop carry on as before.
  */
+/** After a check on your own: every question again, in the server's words (the website's). */
+function AtTheEnd({ title, answers }) {
+  return (
+    <View testID="explained-at-end" style={s.atTheEnd}>
+      <Text accessibilityRole="header" style={s.label}>
+        {title}
+      </Text>
+      {answers.map((x) => (
+        <View key={x.question} style={s.oneAnswer}>
+          <Text style={s.answered}>{x.question}</Text>
+          <Text style={s.body}>
+            {x.correct ? "✓ " : ""}
+            {x.said}
+          </Text>
+          {!!x.rightAnswer && <Text style={s.answered}>{x.rightAnswer}</Text>}
+          {!!x.workedStep && <Text style={s.body}>{x.workedStep}</Text>}
+        </View>
+      ))}
+    </View>
+  );
+}
 function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
   const t = (en, af) => (lang ? af : en);
   const end = onNext && Array.isArray(view.end?.lines) ? view.end : null;
@@ -436,6 +457,7 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
           {line}
         </Text>
       ))}
+      {view.explained?.answers?.length > 0 && <AtTheEnd {...view.explained} />}
       {(!end || view.xpEarned > 0) && <Text style={s.label}>{view.xpEarned} XP</Text>}
       {end ? (
         <>
@@ -632,6 +654,12 @@ export default function LivePractice({
           });
       if (result.version !== 1) throw Error("invalid_response");
       way.current = null;
+      // A check on your own: the answer is kept, and nothing is said before the last one.
+      if (result.kept === true) {
+        unseen.current = view.index + 1;
+        refresh();
+        return;
+      }
       if (!result.help) unseen.current = view.index + 1;
       if (result.finished && !result.help) await forgetHints(sessionId);
       setExample(null);
@@ -816,6 +844,7 @@ export default function LivePractice({
       {ready && (!view.completed || view.help) && (
         <>
           {!!view.lengthNote && <Text style={s.lengthNote}>{view.lengthNote}</Text>}
+          {!!view.explainedLater && <Text style={s.lengthNote}>{view.explainedLater}</Text>}
           {view.noHints === false && !example && view.help?.step === "twin" && (
             <Explanation value={view.help.first}
               onSteps={(hands) => setLesson({ hands, own: view.current?.prompt })} />
@@ -934,6 +963,9 @@ const s = StyleSheet.create({
   softLabel:{fontFamily:"NunitoSans_700Bold",fontSize:20,lineHeight:26},
   check:{minHeight:52,backgroundColor:WRAGGIES.teal,borderRadius:15,justifyContent:"center",padding:10},
   inactive:{backgroundColor:"#c4e1da"},
+  atTheEnd: { gap: 12 },
+  oneAnswer: { gap: 2 },
+  answered: { fontFamily: "NunitoSans_700Bold", color: WRAGGIES.ink, fontSize: 17, lineHeight: 24 },
   root: { flex: 1, gap: 12, padding: 16 },
   progressHeader: { flexDirection: "row", alignItems: "center", gap: 12 },
   close: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },

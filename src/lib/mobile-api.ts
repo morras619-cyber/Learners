@@ -19,6 +19,14 @@ export function mobileBearer(header: string | null): string | undefined {
 }
 
 /**
+ * What this build of the app can do, as it says itself (`CAN` in mobile/mobileApi.cjs). "kept": it
+ * can go on after an answer without being told right or wrong, and shows the answers at the end. An
+ * older build does not send it, and is never given a round that needs it.
+ */
+export const canKeep = (request: Request) =>
+  (request.headers.get("x-wraggies-can") ?? "").split(/[\s,]+/).includes("kept");
+
+/**
  * The signed-in child on the phone. Open in every environment, production included (founder
  * directive, 22 December 2026: one application, mobile and web); the security checks (device and
  * child tokens, family scoping, PIN limits, consent) are the same everywhere.
@@ -28,5 +36,5 @@ export async function mobileLearner(request: Request) {
   if (!token) return { ok: false as const, response: mobileJson({ error: "unauthorized" }, 401) };
   const session = await findLearnerSession(getLearnerDb(), token);
   if (!session) return { ok: false as const, response: mobileJson({ error: "unauthorized" }, 401) };
-  return { ok: true as const, session };
+  return { ok: true as const, session: { ...session, keeps: canKeep(request) } };
 }
