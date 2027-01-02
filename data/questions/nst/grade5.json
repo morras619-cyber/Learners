@@ -6,7 +6,7 @@
   "mixUps": {
     "MIXES_UP_VERTEBRATES": {
       "en": "Mixes up vertebrates (animals with bones) and invertebrates (animals without bones).",
-      "af": "Verwar werweldiere (diere met bene) en ongewerwelde diere (diere sonder bene)."
+      "af": "Verwar werweldiere (diere met beendere) en ongewerwelde diere (diere sonder beendere)."
     },
     "MIXES_UP_SKELETON_JOBS": {
       "en": "Mixes up which bones protect which organs (skull, backbone, ribs).",
@@ -22,7 +22,7 @@
     },
     "FOOD_CHAIN_BACKWARDS": {
       "en": "Puts a food chain the wrong way round: it starts with a plant and the arrows show where energy goes.",
-      "af": "Sit 'n voedselketting andersom: dit begin met 'n plant en die pyle wys waarheen energie gaan."
+      "af": "Sit 'n voedselketting agterstevoor. 'n Voedselketting begin met 'n plant, en die pyle wys waarheen die energie gaan."
     },
     "CARNIVORES_DONT_NEED_PLANTS": {
       "en": "Thinks meat-eaters do not depend on plants at all.",
@@ -82,7 +82,7 @@
     },
     "SOIL_FORMS_QUICKLY": {
       "en": "Thinks soil forms quickly, so lost topsoil can easily be replaced.",
-      "af": "Dink grond vorm vinnig, so verlore bogrond kan maklik vervang word."
+      "af": "Dink grond vorm vinnig, en dat verlore bogrond dus maklik vervang kan word."
     },
     "MIXES_UP_SOIL_TYPES": {
       "en": "Mixes up sandy, clayey and loamy soil.",
@@ -126,7 +126,7 @@
     },
     "SORTS_BY_LOOKS_OR_PLACE": {
       "en": "Sorts animals by where they live, their size or how they look, instead of by whether they have bones.",
-      "af": "Sorteer diere volgens waar hulle leef, hul grootte of hoe hulle lyk, in plaas daarvan om te kyk of hulle bene het."
+      "af": "Sorteer diere volgens waar hulle leef, hul grootte of hoe hulle lyk, in plaas daarvan om te kyk of hulle beendere het."
     },
     "MIXES_UP_SKELETON_WORDS": {
       "en": "Mixes up the words for the parts that make up and move the body (skeleton, bone, joint, muscle, organ).",
@@ -158,7 +158,7 @@
     },
     "MIXES_UP_LIFE_PROCESSES": {
       "en": "Mixes up the life processes (moving, feeding, growing, sensing, excreting, breathing, reproducing), or does not yet link them to needing food.",
-      "af": "Verwar die lewensprosesse (beweeg, voed, groei, waarneem, uitskei, asemhaal, voortplant), of verbind hulle nog nie met voedsel nie."
+      "af": "Verwar die lewensprosesse (beweeg, eet, groei, waarneem, uitskei, asemhaal, voortplant), of verbind hulle nog nie met voedsel nie."
     },
     "MIXES_UP_HERBIVORE_CARNIVORE": {
       "en": "Mixes up herbivores (eat plants), carnivores (eat other animals) and omnivores (eat both).",
@@ -310,7 +310,7 @@
     },
     "FOSSILS_FROM_SOFT_PARTS": {
       "en": "Thinks body fossils usually form from soft parts; they form from hard parts such as bones, teeth, shells, stems, leaves and seeds.",
-      "af": "Dink liggaamsfossiele vorm gewoonlik uit sagte dele; hulle vorm uit harde dele soos bene, tande, doppe, stamme, blare en sade."
+      "af": "Dink liggaamsfossiele vorm gewoonlik uit sagte dele; hulle vorm uit harde dele soos bene, tande, doppe, stingels, blare en sade."
     },
     "MIXES_UP_SA_FOSSILS": {
       "en": "Mixes up South Africa's important fossils and fossil sites (a rich record of plants, animals and early humans; the Coelacanth; African dinosaurs; the Cradle of Humankind).",
@@ -318,11 +318,11 @@
     },
     "MISREADS_CRADLE": {
       "en": "Reads \"Cradle of Humankind\" word for word (a baby's cradle) instead of as the name of a fossil site. This may be a language or reading mix-up rather than a science gap.",
-      "af": "Lees \"Wieg van die Mensdom\" woord vir woord ('n baba se wieg) in plaas van as die naam van 'n fossielterrein. Dit kan 'n taal- of leesverwarring wees eerder as 'n wetenskapgaping."
+      "af": "Lees \"Wieg van die Mensdom\" woord vir woord ('n baba se wieg) in plaas van as die naam van 'n fossielterrein. Dit kan 'n taal- of leesverwarring wees eerder as 'n gaping in wetenskapkennis."
     },
     "MISREADS_RICH": {
       "en": "Reads \"rich\" in \"rich fossil record\" as meaning money, not \"having very many\". This may be a language mix-up rather than a science gap.",
-      "af": "Lees \"ryk\" in \"ryk fossielrekord\" as geld, nie as \"baie hê\" nie. Dit kan 'n taalverwarring wees eerder as 'n wetenskapgaping."
+      "af": "Lees \"ryk\" in \"ryk fossielrekord\" as geld, nie as \"baie hê\" nie. Dit kan 'n taalverwarring wees eerder as 'n gaping in wetenskapkennis."
     },
     "MIXES_UP_BUILDING_MATERIALS": {
       "en": "Mixes up what building materials are made from (shale can be made into bricks; glass and steel are not made from shale).",
@@ -518,7 +518,7 @@
         "why": "The king protea, the leopard and the aloe are indigenous to South Africa. Kangaroos come from Australia and polar bears from the icy north."
       },
       "af": {
-        "prompt": "Watter van hierdie is inheems aan Suid-Afrika? Tik almal.",
+        "prompt": "Watter van hierdie is inheems in Suid-Afrika? Tik almal.",
         "options": {
           "a": "koningsprotea",
           "b": "luiperd",
@@ -526,8 +526,8 @@
           "d": "kangaroe",
           "e": "ysbeer"
         },
-        "hint": "Watter leef natuurlik in Suid-Afrika, en nie in 'n koue land of in Australië nie?",
-        "why": "Die koningsprotea, die luiperd en die aalwyn is inheems aan Suid-Afrika. Kangaroes kom van Australië en ysbere van die ysige noorde."
+        "hint": "Watter van hierdie leef natuurlik in Suid-Afrika, en nie in 'n koue land of in Australië nie?",
+        "why": "Die koningsprotea, die luiperd en die aalwyn is inheems in Suid-Afrika. Kangaroes kom van Australië en ysbere van die ysige noorde."
       },
       "answer": ["a", "b", "c"]
     },
@@ -573,7 +573,7 @@
       "af": {
         "prompt": "Plante en diere is van mekaar afhanklik.",
         "hint": "Dink aan bye en blomme.",
-        "why": "Waar: plante en diere is van mekaar afhanklik, byvoorbeeld diere eet plante en bye dra stuifmeel vir blomme."
+        "why": "Waar: plante en diere is van mekaar afhanklik. Diere eet byvoorbeeld plante, en bye dra stuifmeel vir blomme."
       },
       "answer": "true",
       "mixUps": {
@@ -626,11 +626,11 @@
         "prompt": "Al die bome in 'n woud word afgekap. Hoekom trek baie voëls weg?",
         "options": {
           "a": "Hulle was van die bome afhanklik vir voedsel en neste.",
-          "b": "Voëls het nie plante nodig nie, so hulle het sonder rede weggetrek.",
+          "b": "Voëls het nie plante nodig nie, dus het hulle sonder rede weggetrek.",
           "c": "Die bome het die voëls se voedsel geëet."
         },
         "hint": "Wat het die bome vir die voëls gegee?",
-        "why": "Die voëls was van die bome afhanklik vir voedsel en plekke om nes te maak, so sonder hulle kan hulle nie daar leef nie."
+        "why": "Die voëls was van die bome afhanklik vir voedsel en plekke om nes te maak. Sonder die bome kan hulle dus nie daar leef nie."
       },
       "answer": "a",
       "mixUps": {
@@ -707,7 +707,7 @@
           "c": "Hulle kan minder lemoene maak, want minder blomme kry stuifmeel."
         },
         "hint": "Bye dra stuifmeel van blom na blom.",
-        "why": "Minder bye beteken minder blomme kry stuifmeel, so die bome kan minder lemoene maak. Die bome is van die bye afhanklik."
+        "why": "Minder bye beteken minder blomme kry stuifmeel, dus kan die bome minder lemoene maak. Die bome is van die bye afhanklik."
       },
       "answer": "c",
       "mixUps": {
@@ -795,7 +795,7 @@
           "d": "places to hide",
           "e": "money"
         },
-        "hint": "Five were named.",
+        "hint": "Four of these answers are right.",
         "why": "Plants and animals depend on air, water, soil, food and places to hide in their habitat."
       },
       "af": {
@@ -807,7 +807,7 @@
           "d": "plekke om weg te kruip",
           "e": "geld"
         },
-        "hint": "Vyf is genoem.",
+        "hint": "Vier van hierdie antwoorde is reg.",
         "why": "Plante en diere is afhanklik van lug, water, grond, voedsel en plekke om weg te kruip in hul habitat."
       },
       "answer": ["a", "b", "c", "d"]
@@ -852,7 +852,7 @@
         "why": "Places to hide are one of the resources animals depend on in their habitat."
       },
       "af": {
-        "prompt": "'n Haas kruip onder 'n bos weg vir 'n arend. Die bos gee dit 'n plek om ___.",
+        "prompt": "'n Haas kruip onder 'n bos weg vir 'n arend. Die bos gee hom 'n plek om ___.",
         "options": {
           "a": "weg te kruip",
           "b": "te swem"
@@ -973,7 +973,7 @@
       "af": {
         "prompt": "Olie stort in 'n dam. Hoekom trek die eende en paddas weg?",
         "options": {
-          "a": "Eende en paddas het net lug nodig, so die dam maak nie saak nie.",
+          "a": "Eende en paddas het net lug nodig, dus maak die dam nie saak nie.",
           "b": "Eende en paddas het nie 'n habitat nodig nie.",
           "c": "Hulle is afhanklik van skoon water en voedsel uit die dam."
         },
@@ -1002,7 +1002,7 @@
         "why": "A meerkat gets food such as insects, soil to dig burrows in and air to breathe. Only green plants make their own food from sunlight."
       },
       "af": {
-        "prompt": "'n Meerkat leef in droë grasveld. Wat kry dit uit sy habitat? Tik almal.",
+        "prompt": "'n Meerkat leef in droë grasveld. Wat kry hy uit sy habitat? Tik almal.",
         "options": {
           "a": "voedsel, soos insekte",
           "b": "grond om gate in te grawe",
@@ -1015,7 +1015,7 @@
       "answer": ["a", "b", "c"]
     },
     {
-      "id": "NST-G5-T1-01-04-Q1",
+      "id": "NST-G5-T1-01-04-Q1v2",
       "objective": "NST-G5-T1-01-04",
       "format": "choose_all",
       "en": {
@@ -1030,7 +1030,7 @@
         "why": "A snail, a crab and a beetle have no bones, so they are invertebrates. A dog has bones."
       },
       "af": {
-        "prompt": "Watter van hierdie is ongewerwelde diere (geen bene nie)? Tik almal.",
+        "prompt": "Watter van hierdie is ongewerwelde diere (geen beendere binne-in nie)? Tik almal.",
         "options": {
           "a": "'n slak",
           "b": "'n krap",
@@ -1038,7 +1038,7 @@
           "d": "'n hond"
         },
         "hint": "Sommige het 'n harde buitevel of dop.",
-        "why": "'n Slak, 'n krap en 'n kewer het geen bene nie, so hulle is ongewerwelde diere. 'n Hond het bene."
+        "why": "'n Slak, 'n krap en 'n kewer het geen beendere nie, dus is hulle ongewerwelde diere. 'n Hond het beendere."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1056,13 +1056,13 @@
         "why": "Animals without bones are invertebrates. Some have hard outer skins or shells."
       },
       "af": {
-        "prompt": "Diere sonder bene word ___ genoem.",
+        "prompt": "Diere sonder beendere word ___ genoem.",
         "options": {
           "a": "ongewerwelde diere",
           "b": "werweldiere"
         },
         "hint": "'On-' beteken nie.",
-        "why": "Diere sonder bene is ongewerwelde diere. Sommige het harde buitevelle of doppe."
+        "why": "Diere sonder beendere is ongewerwelde diere. Sommige het harde buitevelle of doppe."
       },
       "answer": "a",
       "mixUps": {
@@ -1079,9 +1079,9 @@
         "why": "False: a crab is an invertebrate. It has no bones, but a hard outer shell."
       },
       "af": {
-        "prompt": "'n Krap het bene binne-in sy liggaam.",
+        "prompt": "'n Krap het beendere binne-in sy liggaam.",
         "hint": "Voel sy harde buitekant.",
-        "why": "Onwaar: 'n krap is 'n ongewerwelde dier. Dit het geen bene nie, maar 'n harde buitedop."
+        "why": "Onwaar: 'n krap is 'n ongewerwelde dier. Dit het geen beendere nie, maar 'n harde buitedop."
       },
       "answer": "false",
       "mixUps": {
@@ -1103,14 +1103,14 @@
         "why": "Yes: an invertebrate is an animal without bones. Some invertebrates have shells or hard outer skins, but some, like earthworms, are soft."
       },
       "af": {
-        "prompt": "'n Erdwurm het geen bene en geen dop nie. Is dit 'n ongewerwelde dier?",
+        "prompt": "'n Erdwurm het geen beendere en geen dop nie. Is dit 'n ongewerwelde dier?",
         "options": {
           "a": "Nee, elke ongewerwelde dier het 'n dop.",
-          "b": "Ja, want dit het geen bene nie.",
+          "b": "Ja, want dit het geen beendere nie.",
           "c": "Nee, dit is 'n werweldier."
         },
         "hint": "Wat maak 'n dier 'n ongewerwelde dier?",
-        "why": "Ja: 'n ongewerwelde dier is 'n dier sonder bene. Sommige ongewerwelde diere het doppe of harde buitenste velle, maar sommige, soos erdwurms, is sag."
+        "why": "Ja: 'n ongewerwelde dier is 'n dier sonder beendere. Sommige ongewerwelde diere het doppe of harde buitenste velle, maar sommige, soos erdwurms, is sag."
       },
       "answer": "b",
       "mixUps": {
@@ -1130,7 +1130,7 @@
       "af": {
         "prompt": "Elke ongewerwelde dier het 'n harde dop.",
         "hint": "Dink aan 'n naakslak of 'n erdwurm.",
-        "why": "Onwaar: ongewerwelde diere het geen bene nie. Sommige het harde buitenste velle of doppe, maar ander, soos naakslakke en erdwurms, is sag."
+        "why": "Onwaar: ongewerwelde diere het geen beendere nie. Sommige het harde buitenste velle of doppe, maar ander, soos naakslakke en erdwurms, is sag."
       },
       "answer": "false",
       "mixUps": {
@@ -1154,7 +1154,7 @@
         "why": "A millipede and a scorpion have hard outer skins, and a mussel has a shell. An earthworm and a slug are soft."
       },
       "af": {
-        "prompt": "Hierdie is almal ongewerwelde diere. Watter het 'n harde buitenste vel, dop of skulp? Tik almal.",
+        "prompt": "Hierdie is almal ongewerwelde diere. Watter van hulle het 'n harde buitenste vel, dop of skulp? Tik almal.",
         "options": {
           "a": "duisendpoot",
           "b": "mossel",
@@ -1162,7 +1162,7 @@
           "d": "erdwurm",
           "e": "naakslak"
         },
-        "hint": "Watter sou hard voel as jy hulle aanraak?",
+        "hint": "Watter van hierdie sou hard voel as jy hulle aanraak?",
         "why": "'n Duisendpoot en 'n skerpioen het harde buitenste velle, en 'n mossel het 'n skulp. 'n Erdwurm en 'n naakslak is sag."
       },
       "answer": ["a", "b", "c"]
@@ -1181,13 +1181,13 @@
         "why": "A beetle is an invertebrate: it has no bones, but a hard outer covering protects its body."
       },
       "af": {
-        "prompt": "'n Kewer het geen bene nie. Sy sagte liggaam word deur 'n harde ___ aan die buitekant beskerm.",
+        "prompt": "'n Kewer het geen beendere nie. Sy sagte liggaam word deur 'n harde ___ aan die buitekant beskerm.",
         "options": {
           "a": "skedel",
           "b": "bedekking"
         },
         "hint": "Wat sou jy voel as jy 'n kewer se rug aanraak?",
-        "why": "'n Kewer is 'n ongewerwelde dier: dit het geen bene nie, maar 'n harde buitenste bedekking beskerm sy liggaam."
+        "why": "'n Kewer is 'n ongewerwelde dier: dit het geen beendere nie, maar 'n harde buitenste bedekking beskerm sy liggaam."
       },
       "answer": "b",
       "mixUps": {
@@ -1212,11 +1212,11 @@
         "prompt": "Hoekom is 'n seekat 'n ongewerwelde dier?",
         "options": {
           "a": "Dit leef in die see.",
-          "b": "Dit het geen bene nie.",
+          "b": "Dit het geen beendere nie.",
           "c": "Dit het baie arms."
         },
         "hint": "Dink aan wat binne-in sy liggaam is.",
-        "why": "'n Seekat het geen bene nie, so dit is 'n ongewerwelde dier. Waar dit leef en hoeveel arms dit het, bepaal dit nie."
+        "why": "'n Seekat het geen beendere nie, dus is dit 'n ongewerwelde dier. Waar dit leef en hoeveel arms dit het, bepaal dit nie."
       },
       "answer": "b",
       "mixUps": {
@@ -1238,13 +1238,13 @@
         "why": "Animals with bones are vertebrates."
       },
       "af": {
-        "prompt": "Wat noem ons diere wat bene het?",
+        "prompt": "Wat noem ons diere wat beendere het?",
         "options": {
           "a": "werweldiere",
           "b": "ongewerwelde diere"
         },
         "hint": "Dink aan die ruggraat (werwels).",
-        "why": "Diere met bene is werweldiere."
+        "why": "Diere met beendere is werweldiere."
       },
       "answer": "a",
       "mixUps": {
@@ -1274,8 +1274,8 @@
           "c": "'n voël",
           "d": "'n wurm"
         },
-        "hint": "Hulle het bene binne-in.",
-        "why": "'n Vis, 'n padda en 'n voël het bene, so hulle is werweldiere. 'n Wurm het geen bene nie."
+        "hint": "Hulle het beendere binne-in.",
+        "why": "'n Vis, 'n padda en 'n voël het beendere, dus is hulle werweldiere. 'n Wurm het geen beendere nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1306,8 +1306,8 @@
           "1": "werweldier",
           "2": "ongewerwelde dier"
         },
-        "hint": "Het dit bene?",
-        "why": "'n Koei het bene (werweldier). 'n Spinnekop het geen bene nie (ongewerwelde dier)."
+        "hint": "Het dit beendere binne-in?",
+        "why": "'n Koei het beendere (werweldier). 'n Spinnekop het geen beendere nie (ongewerwelde dier)."
       },
       "answer": {
         "a": "1",
@@ -1326,7 +1326,7 @@
       "af": {
         "prompt": "'n Slang is 'n werweldier.",
         "hint": "'n Slang buig baie, maar wat is binne-in sy lang liggaam?",
-        "why": "Waar: 'n slang het 'n ruggraat van baie klein beentjies, so dit is 'n werweldier, al het dit geen pote nie."
+        "why": "Waar: 'n slang het 'n ruggraat van baie klein beentjies. Dit is dus 'n werweldier, al het dit geen pote nie."
       },
       "answer": "true",
       "mixUps": {
@@ -1354,8 +1354,8 @@
           "b": "'n dolfyn",
           "c": "'n seekat"
         },
-        "hint": "Watter een het bene binne-in sy liggaam?",
-        "why": "'n Dolfyn het bene, so dit is 'n werweldier. 'n Jellievis en 'n seekat het geen bene nie."
+        "hint": "Watter een het beendere binne-in sy liggaam?",
+        "why": "'n Dolfyn het beendere, dus is dit 'n werweldier. 'n Jellievis en 'n seekat het geen beendere nie."
       },
       "answer": "b",
       "mixUps": {
@@ -1377,13 +1377,13 @@
         "why": "A tortoise has a backbone and other bones, so it is a vertebrate. Its shell does not make it an invertebrate."
       },
       "af": {
-        "prompt": "'n Skilpad het 'n harde dop en ook 'n ruggraat, so dit is 'n ___.",
+        "prompt": "'n Skilpad het 'n harde dop en ook 'n ruggraat. Dit is dus 'n ___.",
         "options": {
           "a": "werweldier",
           "b": "ongewerwelde dier"
         },
         "hint": "Kyk na die woord 'ruggraat'.",
-        "why": "'n Skilpad het 'n ruggraat en ander bene, so dit is 'n werweldier. Sy dop maak dit nie 'n ongewerwelde dier nie."
+        "why": "'n Skilpad het 'n ruggraat en ander beendere, dus is dit 'n werweldier. Sy dop maak dit nie 'n ongewerwelde dier nie."
       },
       "answer": "a",
       "mixUps": {
@@ -1409,10 +1409,10 @@
         "options": {
           "a": "Dit kan vlieg.",
           "b": "Dit is klein.",
-          "c": "Dit het bene binne-in sy liggaam."
+          "c": "Dit het beendere binne-in sy liggaam."
         },
         "hint": "Wat is binne-in 'n vlermuis se vlerke en liggaam?",
-        "why": "'n Vlermuis het bene binne-in sy liggaam, so dit is 'n werweldier. Om te vlieg of klein te wees, bepaal nie of 'n dier 'n werweldier is nie."
+        "why": "'n Vlermuis het beendere binne-in sy liggaam, dus is dit 'n werweldier. Om te vlieg of klein te wees, bepaal nie of 'n dier 'n werweldier is nie."
       },
       "answer": "c",
       "mixUps": {
@@ -1421,7 +1421,7 @@
       }
     },
     {
-      "id": "NST-G5-T1-01-05-Q8",
+      "id": "NST-G5-T1-01-05-Q8v2",
       "objective": "NST-G5-T1-01-05",
       "format": "choose_all",
       "en": {
@@ -1437,7 +1437,7 @@
         "why": "A lizard, an ostrich and a whale have bones, so they are vertebrates. An ant and a slug have no bones."
       },
       "af": {
-        "prompt": "Watter van hierdie diere het bene? Tik almal.",
+        "prompt": "Watter van hierdie diere het beendere ('n geraamte binne-in hul liggaam)? Tik almal.",
         "options": {
           "a": "akkedis",
           "b": "volstruis",
@@ -1446,7 +1446,7 @@
           "e": "naakslak"
         },
         "hint": "Dink aan diere met 'n ruggraat.",
-        "why": "'n Akkedis, 'n volstruis en 'n walvis het bene, so hulle is werweldiere. 'n Mier en 'n naakslak het geen bene nie."
+        "why": "'n Akkedis, 'n volstruis en 'n walvis het beendere, dus is hulle werweldiere. 'n Mier en 'n naakslak het geen beendere nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1564,7 +1564,7 @@
       "af": {
         "prompt": "'n Hoender se geraamte is binne-in sy liggaam, onder sy spiere en vel.",
         "hint": "Is 'n hoender 'n werweldier?",
-        "why": "Waar: 'n hoender is 'n werweldier, so sy geraamte van bene en gewrigte is binne-in sy liggaam."
+        "why": "Waar: 'n hoender is 'n werweldier, dus is sy geraamte van bene en gewrigte binne-in sy liggaam."
       },
       "answer": "true",
       "mixUps": {
@@ -1593,7 +1593,7 @@
           "c": "Sy geraamte is binne-in sy liggaam, bedek deur spiere en vel."
         },
         "hint": "Waar is 'n werweldier se geraamte?",
-        "why": "'n Perd is 'n werweldier. Sy geraamte is binne-in sy liggaam, bedek deur spiere en vel, so ons kan dit nie sien nie."
+        "why": "'n Perd is 'n werweldier. Sy geraamte is binne-in sy liggaam, bedek deur spiere en vel, dus kan ons dit nie sien nie."
       },
       "answer": "c",
       "mixUps": {
@@ -1653,7 +1653,7 @@
           "d": "hart",
           "e": "longe"
         },
-        "hint": "Watter is bene?",
+        "hint": "Watter van hierdie is bene?",
         "why": "Die skedel, ribbes en ruggraat is bene van die geraamte. Die hart en longe is organe wat die geraamte beskerm."
       },
       "answer": ["a", "b", "c"]
@@ -1718,7 +1718,7 @@
         "why": "Its hard bones form a strong frame that holds up its tall body."
       },
       "af": {
-        "prompt": "Hoekom kan 'n kameelperd so lank staan?",
+        "prompt": "Hoekom kan 'n kameelperd so hoog regop staan?",
         "options": {
           "a": "Sy harde bene vorm 'n sterk raam.",
           "b": "Dit het 'n harde dop aan die buitekant.",
@@ -1751,7 +1751,7 @@
         "prompt": "Wat sou met 'n olifant gebeur as sy bene sag soos jellie was?",
         "options": {
           "a": "Dit sou nie sy swaar liggaam kon ophou nie.",
-          "b": "Dit sou langer staan.",
+          "b": "Dit sou hoër staan.",
           "c": "Niks sou verander nie."
         },
         "hint": "Wat hou sy swaar liggaam op?",
@@ -1796,13 +1796,13 @@
         "why": "Bones are hard, so together they form a strong frame structure."
       },
       "af": {
-        "prompt": "Bene is ___, so hulle kan 'n sterk raam vorm.",
+        "prompt": "Bene is ___, dus kan hulle 'n sterk raam vorm.",
         "options": {
           "a": "sag",
           "b": "hard"
         },
         "hint": "Dink aan 'n stok, nie 'n tou nie.",
-        "why": "Bene is hard, so saam vorm hulle 'n sterk raamstruktuur."
+        "why": "Bene is hard, dus vorm hulle saam 'n sterk raamstruktuur."
       },
       "answer": "b",
       "mixUps": {
@@ -2226,7 +2226,7 @@
           "b": "spiere"
         },
         "hint": "Hulle is aan die geraamte geheg.",
-        "why": "Spiere wat aan die geraamte geheg is, trek aan die bene, so die jagluiperd se pote beweeg."
+        "why": "Spiere wat aan die geraamte geheg is, trek aan die bene, en so beweeg die jagluiperd se pote."
       },
       "answer": "b",
       "mixUps": {
@@ -2286,7 +2286,7 @@
           "c": "'n hond wat sy stert swaai",
           "d": "'n klip wat teen 'n bult afrol"
         },
-        "hint": "Watter is werweldiere wat beweeg?",
+        "hint": "Watter van hierdie is werweldiere wat beweeg?",
         "why": "'n Perd wat galop, 'n voël wat sy vlerke klap en 'n hond wat sy stert swaai, gebruik almal spiere wat aan bene trek. 'n Klip wat afrol, leef nie en het geen spiere nie."
       },
       "answer": ["a", "b", "c"]
@@ -2313,7 +2313,7 @@
           "c": "Spiere is nie vir beweging nodig nie."
         },
         "hint": "Wat gebeur wanneer 'n spier trek?",
-        "why": "Spiere is aan die geraamte geheg, so wanneer 'n spier trek, beweeg die been waaraan dit geheg is."
+        "why": "Spiere is aan die geraamte geheg. Wanneer 'n spier trek, beweeg die been waaraan dit geheg is."
       },
       "answer": "b",
       "mixUps": {
@@ -2462,7 +2462,7 @@
           "c": "Arms buig in die middel van 'n been, en die stok het geen been nie."
         },
         "hint": "Wat het 'n dier se arm tussen sy bene?",
-        "why": "'n Dier se arm buig by gewrigte tussen sy bene. Die robot se stok het geen gewrigte nie, so dit kan nie buig nie."
+        "why": "'n Dier se arm buig by gewrigte tussen sy bene. Die robot se stok het geen gewrigte nie, dus kan dit nie buig nie."
       },
       "answer": "a",
       "mixUps": {
@@ -2486,7 +2486,7 @@
         "why": "Bending legs to walk, opening the mouth (the jaw joint) and turning the head (the neck joints) all need joints. Seeing colours does not."
       },
       "af": {
-        "prompt": "'n Dier sonder gewrigte tussen sy bene sou watter van hierdie NIE kon doen nie? Tik almal.",
+        "prompt": "Wat sou 'n dier sonder gewrigte tussen sy bene NIE kon doen nie? Tik almal.",
         "options": {
           "a": "sy pote buig om te loop",
           "b": "sy bek oopmaak om te eet",
@@ -2841,7 +2841,7 @@
           "d": "padda",
           "e": "akkedis"
         },
-        "hint": "Watter het 'n harde omhulsel om 'n sagte liggaam?",
+        "hint": "Watter van hierdie het 'n harde omhulsel om 'n sagte liggaam?",
         "why": "'n Kreef, 'n slak en 'n mossel het 'n harde dop of skulp aan die buitekant. 'n Padda en 'n akkedis het eerder bene binne-in."
       },
       "answer": ["a", "b", "c"]
@@ -3186,7 +3186,7 @@
           "d": "sonlig maak"
         },
         "hint": "Beweeg, groei, asemhaal...",
-        "why": "Diere het voedsel nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant."
+        "why": "Diere het voedsel nodig om te beweeg, te eet, te groei, waar te neem, uit te skei, asem te haal en voort te plant."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3202,7 +3202,7 @@
       "af": {
         "prompt": "Diere het voedsel nodig om hul lewensprosesse uit te voer.",
         "hint": "Wat gebeur met 'n dier sonder voedsel?",
-        "why": "Waar: diere het voedsel nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant."
+        "why": "Waar: diere het voedsel nodig om te beweeg, te eet, te groei, waar te neem, uit te skei, asem te haal en voort te plant."
       },
       "answer": "true"
     },
@@ -3293,10 +3293,10 @@
         "why": "Animals need food to carry out their life processes, such as moving. Without food the horse cannot keep moving well."
       },
       "af": {
-        "prompt": "'n Perd het lank nie geëet nie. Dit loop al hoe stadiger. Hoekom?",
+        "prompt": "'n Perd het lank nie geëet nie. Hy loop al hoe stadiger. Hoekom?",
         "options": {
           "a": "Perde het net water nodig, nie voedsel nie.",
-          "b": "Dit het voedsel nodig om lewensprosesse soos beweeg uit te voer.",
+          "b": "Hy het voedsel nodig om lewensprosesse soos beweeg uit te voer.",
           "c": "Voedsel is net nodig om te groei, nie om te beweeg nie."
         },
         "hint": "Wat gee voedsel aan 'n dier?",
@@ -3318,9 +3318,9 @@
         "why": "False: adult animals still need food to move, feed, sense, excrete, breathe and reproduce."
       },
       "af": {
-        "prompt": "'n Volwasse dier het opgehou groei, so dit het nie meer voedsel nodig nie.",
+        "prompt": "'n Volwasse dier het opgehou groei, dus het dit nie meer voedsel nodig nie.",
         "hint": "Beweeg, haal asem en neem 'n volwassene steeds waar?",
-        "why": "Onwaar: volwasse diere het steeds voedsel nodig om te beweeg, te voed, waar te neem, uit te skei, asem te haal en voort te plant."
+        "why": "Onwaar: volwasse diere het steeds voedsel nodig om te beweeg, te eet, waar te neem, uit te skei, asem te haal en voort te plant."
       },
       "answer": "false",
       "mixUps": {
@@ -3434,7 +3434,7 @@
         "why": "False: all animals depend on plants as their primary source of food. The zebra a lion eats lived on grass."
       },
       "af": {
-        "prompt": "'n Leeu eet net vleis, so dit is glad nie van plante afhanklik nie.",
+        "prompt": "'n Leeu eet net vleis, dus is hy glad nie van plante afhanklik nie.",
         "hint": "Wat het die sebra geëet?",
         "why": "Onwaar: alle diere is van plante afhanklik as hul primêre voedselbron. Die sebra wat 'n leeu eet, het van gras geleef."
       },
@@ -3465,7 +3465,7 @@
           "c": "Karnivore het glad nie plante nodig nie."
         },
         "hint": "Volg die voedsel terug na die begin.",
-        "why": "Herbivore eet plante, en karnivore eet diere wat plante geëet het, so elke voedselketting begin met plante."
+        "why": "Herbivore eet plante, en karnivore eet diere wat plante geëet het, dus begin elke voedselketting met plante."
       },
       "answer": "a",
       "mixUps": {
@@ -3495,7 +3495,7 @@
           "c": "'n karnivoor"
         },
         "hint": "Dit eet plante sowel as diere.",
-        "why": "'n Bobbejaan eet plante en diere, so dit is 'n omnivoor."
+        "why": "'n Bobbejaan eet plante en diere, dus is dit 'n omnivoor."
       },
       "answer": "a",
       "mixUps": {
@@ -3528,8 +3528,8 @@
           "d": "luiperd",
           "e": "jakkals"
         },
-        "hint": "Watter eet net plante?",
-        "why": "'n Koedoe, 'n olifant en 'n seekoei eet plante, so hulle is herbivore. 'n Luiperd en 'n jakkals eet ander diere."
+        "hint": "Watter van hierdie eet net plante?",
+        "why": "'n Koedoe, 'n olifant en 'n seekoei eet plante, dus is hulle herbivore. 'n Luiperd en 'n jakkals eet ander diere."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3547,7 +3547,7 @@
         "why": "An animal that eats other animals is a carnivore."
       },
       "af": {
-        "prompt": "'n Arend eet net ander diere, so dit is 'n ___.",
+        "prompt": "'n Arend eet net ander diere. Hy is dus 'n ___.",
         "options": {
           "a": "herbivoor",
           "b": "karnivoor"
@@ -3597,8 +3597,8 @@
         "prompt": "'n Wildekat eet 'n muis. Die muis het grassade geëet. Hoe is die wildekat van plante afhanklik?",
         "options": {
           "a": "Sy voedsel, die muis, het van sade van plante geleef.",
-          "b": "Dit eet elke dag gras.",
-          "c": "Dit is glad nie van plante afhanklik nie."
+          "b": "Hy eet elke dag gras.",
+          "c": "Hy is glad nie van plante afhanklik nie."
         },
         "hint": "Volg die voedsel terug na die begin.",
         "why": "Die wildekat eet die muis, en die muis het van sade van plante geleef. Selfs 'n karnivoor is dus vir sy voedsel van plante afhanklik."
@@ -3809,12 +3809,12 @@
       "af": {
         "prompt": "Hoekom noem ons dit 'n voedsel'ketting'?",
         "options": {
-          "a": "Elke lewende ding is aan die volgende een gekoppel deur wie wie eet.",
+          "a": "Elke lewende ding is aan die volgende een gekoppel deur wie vir wie eet.",
           "b": "Dit wys watter diere aan dieselfde familie behoort.",
           "c": "Dit wys waar elke dier slaap."
         },
         "hint": "Dink aan die skakels van 'n ketting.",
-        "why": "Elke lewende ding is aan die volgende een gekoppel deur wie wie eet, soos die skakels van 'n ketting."
+        "why": "Elke lewende ding is aan die volgende een gekoppel deur wie vir wie eet, soos die skakels van 'n ketting."
       },
       "answer": "a",
       "mixUps": {
@@ -3901,7 +3901,7 @@
           "c": "groot vis",
           "d": "rob"
         },
-        "hint": "Plant eerste, dan wie wie eet.",
+        "hint": "Plant eerste, dan wie vir wie eet.",
         "why": "Seewier word deur 'n klein vis geëet, die klein vis deur 'n groot vis, en die groot vis deur 'n rob."
       },
       "answer": ["a", "b", "c", "d"]
@@ -4033,7 +4033,7 @@
           "b": "eet"
         },
         "hint": "Plante eet nie ander lewende dinge nie.",
-        "why": "Plante produseer (maak) voedsel, so elke voedselketting begin met 'n plant."
+        "why": "Plante produseer (maak) voedsel, dus begin elke voedselketting met 'n plant."
       },
       "answer": "a",
       "mixUps": {
@@ -4073,13 +4073,13 @@
         "why": "Energy flows from the grass to the zebra to the lion, so it started in the grass."
       },
       "af": {
-        "prompt": "In gras → sebra → leeu, waar kom die leeu se energie eerste vandaan?",
+        "prompt": "In gras → sebra → leeu, waar kom die leeu se energie oorspronklik vandaan?",
         "options": {
           "a": "die gras",
           "b": "die leeu self"
         },
         "hint": "Volg die pyle terug.",
-        "why": "Energie vloei van die gras na die sebra na die leeu, so dit het in die gras begin."
+        "why": "Energie vloei van die gras na die sebra na die leeu, dus het dit in die gras begin."
       },
       "answer": "a",
       "mixUps": {
@@ -4131,7 +4131,7 @@
         "why": "Energy comes into the chain through the plant, which uses energy from sunlight to make food. It then flows to each animal."
       },
       "af": {
-        "prompt": "Waar kom die energie in 'n voedselketting eerste in die ketting in?",
+        "prompt": "Deur watter skakel kom die energie eerste in 'n voedselketting in?",
         "options": {
           "a": "die laaste dier",
           "b": "die plant, wat energie van sonlig gebruik",
@@ -4156,7 +4156,7 @@
         "why": "True: energy flows from the seeds to the mouse, and then from the mouse to the hawk."
       },
       "af": {
-        "prompt": "Wanneer 'n valk 'n muis eet wat sade geëet het, word van die energie van die sade na die valk oorgedra.",
+        "prompt": "Wanneer 'n valk 'n muis eet wat sade geëet het, word 'n deel van die energie van die sade na die valk oorgedra.",
         "hint": "Volg die energie langs die ketting.",
         "why": "Waar: energie vloei van die sade na die muis, en dan van die muis na die valk."
       },
@@ -4215,7 +4215,7 @@
           "c": "die son"
         },
         "hint": "In watter rigting wys die pyle?",
-        "why": "Energie vloei van die alge na die paddavis en dan na die vis, so die vis kry energie wat deur die paddavis gegaan het."
+        "why": "Energie vloei van die alge na die paddavis en dan na die vis, dus kry die vis energie wat deur die paddavis gegaan het."
       },
       "answer": "b",
       "mixUps": {
@@ -4254,7 +4254,7 @@
           "2": "kry energie deur die plant te eet",
           "3": "kry energie deur die sebra te eet"
         },
-        "hint": "Wie gebruik sonlig? Wie eet wie?",
+        "hint": "Wie gebruik sonlig? Wie eet vir wie?",
         "why": "Die gras maak voedsel met energie van sonlig, die sebra kry energie deur die gras te eet, en die leeu kry energie deur die sebra te eet."
       },
       "answer": {
@@ -4350,7 +4350,7 @@
           "c": "'n Ruspe word 'n skoenlapper.",
           "d": "'n Klip word kleiner in 'n rivier."
         },
-        "hint": "Watter is lewend en verander soos hulle ouer word?",
+        "hint": "Watter van hierdie is lewend en verander soos hulle ouer word?",
         "why": "'n Kuiken wat 'n hen word, 'n knop wat oopgaan in 'n blom en 'n ruspe wat 'n skoenlapper word, is groei en ontwikkeling. 'n Klip lewe nie."
       },
       "answer": ["a", "b", "c"]
@@ -4451,7 +4451,7 @@
           "b": "Dit kry blare, en later vorm 'n kop."
         },
         "hint": "Ontwikkel beteken om in iets nuuts te verander.",
-        "why": "Om blare te kry en later 'n kop te vorm, is veranderinge, so die mielieplant ontwikkel."
+        "why": "Om blare te kry en later 'n kop te vorm, is veranderinge. Die mielieplant ontwikkel dus."
       },
       "answer": "b",
       "mixUps": {
@@ -4723,7 +4723,7 @@
           "c": "Omdat elke dier presies een jaar lank leef."
         },
         "hint": "Wat maak die volwassene?",
-        "why": "Die volwassene plant voort en die volgende generasie begin weer by die eerste stadium, so dit gaan rond soos 'n siklus."
+        "why": "Die volwassene plant voort en die volgende generasie begin weer by die eerste stadium, dus gaan dit in die rondte soos 'n siklus."
       },
       "answer": "a",
       "mixUps": {
@@ -4797,7 +4797,7 @@
       "af": {
         "prompt": "'n Kuiken wat uitbroei uit 'n eier wat 'n hen gelê het, behoort aan die volgende generasie.",
         "hint": "Wie het die eier gelê?",
-        "why": "Waar: die hen het voortgeplant deur die eier te lê, so die kuiken is die volgende generasie."
+        "why": "Waar: die hen het voortgeplant deur die eier te lê, dus is die kuiken die volgende generasie."
       },
       "answer": "true",
       "mixUps": {
@@ -4827,7 +4827,7 @@
           "c": "'n Koei kry 'n kalf.",
           "d": "'n Rots breek in klippies."
         },
-        "hint": "Watter maak kleintjies of sade?",
+        "hint": "Watter van hierdie maak kleintjies of sade?",
         "why": "'n Hen wat eiers lê, 'n mangoboom wat sade in sy vrugte maak en 'n koei wat 'n kalf kry, is almal voortplanting. 'n Rots wat breek, is nie."
       },
       "answer": ["a", "b", "c"]
@@ -4879,7 +4879,7 @@
       "af": {
         "prompt": "Wat sou met 'n soort dier gebeur as nie een van sy volwassenes ooit voortplant nie?",
         "options": {
-          "a": "Geen nuwe generasie sou gebore word nie, so mettertyd sou daar niks oor wees nie.",
+          "a": "Geen nuwe generasie sou gebore word nie, en mettertyd sou daar dus niks oor wees nie.",
           "b": "Niks nie, want volwassenes leef vir altyd.",
           "c": "Jong diere sou vanself verskyn."
         },
@@ -4902,9 +4902,9 @@
         "why": "False: death can occur at any stage of the life cycle."
       },
       "af": {
-        "prompt": "Dood kan net gebeur wanneer 'n dier oud is.",
+        "prompt": "'n Dier kan net doodgaan wanneer hy oud is.",
         "hint": "Dink aan eiers wat deur 'n slang geëet word.",
-        "why": "Onwaar: dood kan in enige stadium van die lewensiklus voorkom."
+        "why": "Onwaar: 'n dier kan in enige stadium van sy lewensiklus doodgaan."
       },
       "answer": "false"
     },
@@ -4922,13 +4922,13 @@
         "why": "Death can occur at any stage of the life cycle."
       },
       "af": {
-        "prompt": "In watter stadium van 'n lewensiklus kan dood gebeur?",
+        "prompt": "In watter stadium van sy lewensiklus kan 'n dier of plant doodgaan?",
         "options": {
           "a": "in enige stadium",
-          "b": "net wanneer oud"
+          "b": "net wanneer dit oud is"
         },
         "hint": "Nie net aan die einde nie.",
-        "why": "Dood kan in enige stadium van die lewensiklus voorkom."
+        "why": "'n Lewende ding kan in enige stadium van sy lewensiklus doodgaan."
       },
       "answer": "a"
     },
@@ -4954,7 +4954,7 @@
           "c": "Eiers is nie deel van die lewensiklus nie."
         },
         "hint": "Wat kan met eiers en paddavisse gebeur?",
-        "why": "Dood kan in enige stadium gebeur: baie eiers en paddavisse word geëet of gaan dood voor hulle grootword."
+        "why": "'n Dier kan in enige stadium doodgaan: baie eiers en paddavisse word geëet of gaan dood voor hulle grootword."
       },
       "answer": "a",
       "mixUps": {
@@ -4985,8 +4985,8 @@
           "c": "'n Valk vang 'n kuiken.",
           "d": "'n Ou olifant gaan dood ná 'n lang lewe."
         },
-        "hint": "Watter is nog jonk of nog nie volwasse nie?",
-        "why": "'n Ruspe wat deur 'n voël geëet word, 'n saailing wat opdroog en 'n kuiken wat deur 'n valk gevang word, gaan almal jonk dood. Dood kan in enige stadium gebeur. Die ou olifant is ná 'n lang lewe dood."
+        "hint": "Watter van hierdie is nog jonk of nog nie volwasse nie?",
+        "why": "'n Ruspe wat deur 'n voël geëet word, 'n saailing wat opdroog en 'n kuiken wat deur 'n valk gevang word, gaan almal jonk dood. 'n Lewende ding kan in enige stadium doodgaan. Die ou olifant is ná 'n lang lewe dood."
       },
       "answer": ["a", "b", "c"]
     },
@@ -5031,7 +5031,7 @@
           "c": "Dit kon nie doodgaan voordat dit geblom het nie."
         },
         "hint": "Het dit al geblom?",
-        "why": "Dit het in die jongplant- (saailing)stadium doodgegaan. Dood kan in enige stadium gebeur, nie net aan die einde nie."
+        "why": "Dit het in die jongplantstadium (saailingstadium) doodgegaan. 'n Plant kan in enige stadium doodgaan, nie net aan die einde nie."
       },
       "answer": "a",
       "mixUps": {
@@ -5154,7 +5154,7 @@
           "c": "Omdat kuikens nooit grootword nie."
         },
         "hint": "Kan die kuikens al self voedsel kry?",
-        "why": "Die kuikens kan nog nie self voedsel kry nie, so sy voer hulle om hulle te help groei en ontwikkel."
+        "why": "Die kuikens kan nog nie self voedsel kry nie, dus voer sy hulle om hulle te help groei en ontwikkel."
       },
       "answer": "a",
       "mixUps": {
@@ -5224,7 +5224,7 @@
           "c": "omdat welpies nie voedsel nodig het nie"
         },
         "hint": "Kan jong welpies hulself beskerm?",
-        "why": "Jong welpies kan hulself nog nie beskerm nie, so die leeuwyfie steek hulle weg om hulle veilig te hou terwyl hulle groei en ontwikkel."
+        "why": "Jong welpies kan hulself nog nie beskerm nie, dus steek die leeuwyfie hulle weg om hulle veilig te hou terwyl hulle groei en ontwikkel."
       },
       "answer": "a",
       "mixUps": {
@@ -5271,7 +5271,7 @@
           "b": "veilig"
         },
         "hint": "Hoekom sou sy dit nie alleen los nie?",
-        "why": "Om die kleintjie te dra, hou dit veilig. Baie diere versorg hul kleintjies sodat hulle kan groei en ontwikkel."
+        "why": "Die moeder dra die kleintjie om dit veilig te hou. Baie diere versorg hul kleintjies sodat hulle kan groei en ontwikkel."
       },
       "answer": "b",
       "mixUps": {
@@ -5317,7 +5317,7 @@
       "af": {
         "prompt": "Metale word gebruik om dinge te maak weens hul eienskappe.",
         "hint": "Hoekom is 'n pot van metaal gemaak?",
-        "why": "Waar: metale word gebruik om dinge te maak omdat hulle sekere eienskappe het, soos sterk wees en hitte gelei."
+        "why": "Waar: metale word gebruik om dinge te maak omdat hulle sekere eienskappe het. Hulle is byvoorbeeld sterk en gelei hitte."
       },
       "answer": "true"
     },
@@ -5339,11 +5339,11 @@
         "prompt": "Hoekom word motorbakke van metaal gemaak?",
         "options": {
           "a": "Metale is sterk en kan gevorm word.",
-          "b": "Metale breek maklik, so hulle is veilig.",
-          "c": "Metale is dof, so motors blink nie."
+          "b": "Metale breek maklik, dus is hulle veilig.",
+          "c": "Metale is dof, dus blink motors nie."
         },
         "hint": "Dink aan die eienskappe van metale.",
-        "why": "Metale is sterk en hard en kan gevorm word, so hulle maak 'n sterk motorbak."
+        "why": "Metale is sterk en hard en kan gevorm word, dus maak hulle 'n sterk motorbak."
       },
       "answer": "a",
       "mixUps": {
@@ -5442,7 +5442,7 @@
           "d": "Dit is bros."
         },
         "hint": "'n Leer moet 'n mens veilig hou.",
-        "why": "Metaal is sterk en hard, en dit kan in sporte gevorm word. Dit is nie bros nie, so dit breek nie maklik nie."
+        "why": "Metaal is sterk en hard, en dit kan in sporte gevorm word. Dit is nie bros nie, dus breek dit nie maklik nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -5485,7 +5485,7 @@
           "b": "bros"
         },
         "hint": "Dit moet moeilik wees om te breek.",
-        "why": "Metaal is sterk, so diefwering is moeilik om te breek of te buig."
+        "why": "Metaal is sterk, dus is dit moeilik om diefwering te breek of te buig."
       },
       "answer": "a",
       "mixUps": {
@@ -5511,10 +5511,10 @@
         "options": {
           "a": "Metaal smelt maklik in die son.",
           "b": "Metaal breek maklik.",
-          "c": "Metaal is hard en sterk, so dit kan swaar treine dra."
+          "c": "Metaal is hard en sterk, dus kan dit swaar treine dra."
         },
         "hint": "Treine is baie swaar.",
-        "why": "Metaal is hard en sterk, so spoorlyne kan swaar treine dra sonder om te breek."
+        "why": "Metaal is hard en sterk, dus kan spoorlyne swaar treine dra sonder om te breek."
       },
       "answer": "c",
       "mixUps": {
@@ -5575,10 +5575,10 @@
         },
         "targets": {
           "1": "kan in vorm gehamer word",
-          "2": "kan in dun drade gemaak word"
+          "2": "kan tot dun drade getrek word"
         },
         "hint": "Een gaan oor hamer, een oor drade.",
-        "why": "Smeebaar beteken dit kan gehamer en gevorm word. Rekbaar beteken dit kan in dun drade gemaak word sonder om te breek."
+        "why": "Smeebaar beteken dit kan gehamer en gevorm word. Rekbaar beteken dit kan tot dun drade getrek word sonder om te breek."
       },
       "answer": {
         "a": "1",
@@ -5643,14 +5643,14 @@
         "why": "A metal that can be made into thin wires without breaking is ductile."
       },
       "af": {
-        "prompt": "Koper kan in baie dun drade getrek word sonder om te breek. Wat word hierdie eienskap genoem?",
+        "prompt": "Koper kan tot baie dun drade getrek word sonder om te breek. Wat word hierdie eienskap genoem?",
         "options": {
           "a": "smeebaar",
           "b": "rekbaar",
           "c": "bros"
         },
         "hint": "Een woord gaan oor hamer; een gaan oor drade.",
-        "why": "'n Metaal wat in dun drade gemaak kan word sonder om te breek, is rekbaar."
+        "why": "'n Metaal wat tot dun drade getrek kan word sonder om te breek, is rekbaar."
       },
       "answer": "b",
       "mixUps": {
@@ -5696,7 +5696,7 @@
         "options": {
           "a": "Die staal smelt net by 'n baie hoë temperatuur.",
           "b": "Metale smelt by lae temperature.",
-          "c": "Die rooster is bros, so die hitte kan dit nie bereik nie."
+          "c": "Die rooster is bros, dus kan die hitte dit nie bereik nie."
         },
         "hint": "Metale het 'n smeltoond nodig om te smelt.",
         "why": "Die rooster se staal smelt net by 'n baie hoë temperatuur, baie warmer as braaikole."
@@ -5826,7 +5826,7 @@
           "d": "hout",
           "e": "wol"
         },
-        "hint": "Watter is metale?",
+        "hint": "Watter van hierdie is metale?",
         "why": "Goud, yster en koper is metale wat uit die Aarde gemyn word. Hout kom van bome en wol van skape."
       },
       "answer": ["a", "b", "c"]
@@ -5865,7 +5865,7 @@
         "why": "Iron is a metal, and metals are mined from the Earth. The iron came from rock dug out of the ground."
       },
       "af": {
-        "prompt": "'n Lepel is van staal gemaak, wat meestal van yster gemaak word. Waar het die yster eerste vandaan gekom?",
+        "prompt": "'n Lepel is van staal gemaak, wat meestal van yster gemaak word. Waar het die yster oorspronklik vandaan gekom?",
         "options": {
           "a": "van rots wat uit die Aarde gemyn is",
           "b": "van die hout van bome",
@@ -5962,7 +5962,7 @@
           "b": "Dit is blinker as metaal."
         },
         "hint": "Jy hou dit vas terwyl die pot warm is.",
-        "why": "Plastiek en hout is nie-metale wat nie hitte goed gelei nie, so die handvatsel bly koel."
+        "why": "Plastiek en hout is nie-metale wat nie hitte goed gelei nie, dus bly die handvatsel koel."
       },
       "answer": "a",
       "mixUps": {
@@ -5993,7 +5993,7 @@
           "d": "koper"
         },
         "hint": "Hulle is nie yster, koper, goud of aluminium nie.",
-        "why": "Hout, plastiek en glas is niemetaalmateriale. Koper is 'n metaal."
+        "why": "Hout, plastiek en glas is nie-metaalmateriale. Koper is 'n metaal."
       },
       "answer": ["a", "b", "c"]
     },
@@ -6106,7 +6106,7 @@
           "b": "absorberend"
         },
         "hint": "Trek water daarin in, of bly dit binne?",
-        "why": "Plastiek is waterdig, so die water bly in die emmer."
+        "why": "Plastiek is waterdig, dus bly die water in die emmer."
       },
       "answer": "a",
       "mixUps": {
@@ -6157,12 +6157,12 @@
         "why": "Solid non-metals are usually dull and brittle (they break easily). They are not shiny like metals."
       },
       "af": {
-        "prompt": "Watter is eienskappe van vaste nie-metale? Tik almal.",
+        "prompt": "Watter van hierdie is eienskappe van vaste nie-metale? Tik almal.",
         "options": {
           "a": "dof",
           "b": "bros",
           "c": "blink",
-          "d": "kan in dun drade gemaak word"
+          "d": "kan tot dun drade getrek word"
         },
         "hint": "Dink aan 'n stuk steenkool of kryt.",
         "why": "Vaste nie-metale is gewoonlik dof en bros (hulle breek maklik). Hulle is nie blink soos metale nie."
@@ -6216,7 +6216,7 @@
           "b": "Dit word 'n dun plaat."
         },
         "hint": "Houtskool is 'n nie-metaal.",
-        "why": "Houtskool is 'n bros nie-metaal, so dit breek in stukke."
+        "why": "Houtskool is 'n bros nie-metaal, dus breek dit in stukke."
       },
       "answer": "a",
       "mixUps": {
@@ -6319,14 +6319,14 @@
         "why": "Coal is a brittle non-metal, so it breaks into pieces instead of stretching into a wire."
       },
       "af": {
-        "prompt": "Hoekom kan 'n stuk steenkool nie in 'n dun draad gemaak word nie?",
+        "prompt": "Hoekom kan 'n stuk steenkool nie tot 'n dun draad getrek word nie?",
         "options": {
           "a": "Steenkool is 'n metaal.",
           "b": "Steenkool is te blink.",
-          "c": "Steenkool is bros, so dit breek in plaas daarvan om uit te rek."
+          "c": "Steenkool is bros, dus breek dit in plaas daarvan om uit te rek."
         },
         "hint": "Wat gebeur met steenkool wanneer jy dit hard druk of slaan?",
-        "why": "Steenkool is 'n bros nie-metaal, so dit breek in stukke in plaas daarvan om in 'n draad uit te rek."
+        "why": "Steenkool is 'n bros nie-metaal, dus breek dit in stukke in plaas daarvan om in 'n draad uit te rek."
       },
       "answer": "c",
       "mixUps": {
@@ -6375,7 +6375,7 @@
       },
       "af": {
         "prompt": "Alle metale word deur 'n magneet aangetrek.",
-        "hint": "Probeer 'n magneet op 'n koeldrankblikkie en op 'n spyker.",
+        "hint": "Hou 'n magneet teen 'n koeldrankblikkie en teen 'n spyker.",
         "why": "Onwaar: sommige metale is magneties en sommige nie."
       },
       "answer": "false",
@@ -6461,7 +6461,7 @@
           "b": "Dit bly koud, want metaal gelei nie hitte nie."
         },
         "hint": "Dink aan hoe 'n metaalpot voel wat op die stoof was.",
-        "why": "Metaal gelei hitte, so die hitte beweeg van die sop af teen die lepel op en die handvatsel word warm."
+        "why": "Metaal gelei hitte, dus beweeg die hitte van die sop af teen die lepel op en die handvatsel word warm."
       },
       "answer": "a",
       "mixUps": {
@@ -6560,11 +6560,11 @@
         "prompt": "Hoekom verf mense ysterhekke?",
         "options": {
           "a": "Yster roes wanneer dit nat word, en verf hou die water af.",
-          "b": "Yster is 'n nie-metaal, so dit breek maklik sonder verf.",
+          "b": "Yster is 'n nie-metaal, dus breek dit maklik sonder verf.",
           "c": "Verf maak yster magneties."
         },
         "hint": "Wat gebeur met yster in die reën?",
-        "why": "Yster roes wanneer dit nat word. Verf hou die water van die yster af, so die hek roes nie."
+        "why": "Yster roes wanneer dit nat word. Verf hou die water van die yster af, dus roes die hek nie."
       },
       "answer": "a",
       "mixUps": {
@@ -6660,7 +6660,7 @@
           "b": "glas"
         },
         "hint": "Dit dra elektrisiteit.",
-        "why": "Metale is rekbaar, so hulle word gebruik om draad te maak."
+        "why": "Metale is rekbaar, dus word hulle gebruik om draad te maak."
       },
       "answer": "a",
       "mixUps": {
@@ -6709,7 +6709,7 @@
       "af": {
         "prompt": "Staal word in hoë geboue en brûe gebruik omdat dit sterk is.",
         "hint": "Geboue en brûe moet swaar vragte dra.",
-        "why": "Waar: metale soos staal is sterk, so hulle word in geboue en brûe gebruik."
+        "why": "Waar: metale soos staal is sterk, dus word hulle in geboue en brûe gebruik."
       },
       "answer": "true",
       "mixUps": {
@@ -6778,7 +6778,7 @@
           "c": "Metaal smelt by lae temperature."
         },
         "hint": "Muntstukke gaan jare lank van hand tot hand.",
-        "why": "Metaal is hard en sterk, so muntstukke hou lank terwyl hulle van hand tot hand gaan."
+        "why": "Metaal is hard en sterk, dus hou muntstukke lank terwyl hulle van hand tot hand gaan."
       },
       "answer": "a",
       "mixUps": {
@@ -6806,7 +6806,7 @@
           "b": "blink"
         },
         "hint": "Juwele moet helder lyk.",
-        "why": "Goud is blink en roes nie, so dit word vir juwele gebruik."
+        "why": "Goud is blink en roes nie, dus word dit vir juwele gebruik."
       },
       "answer": "b",
       "mixUps": {
@@ -6844,7 +6844,7 @@
         },
         "targets": {
           "1": "beton",
-          "2": "'n taai pasta vir gom",
+          "2": "'n taai pasta wat as gom werk",
           "3": "jellie",
           "4": "kleistene"
         },
@@ -6980,7 +6980,7 @@
         "prompt": "Sit die stappe om beton te maak in volgorde.",
         "options": {
           "a": "Gooi die mengsel in 'n vorm.",
-          "b": "Laat dit hard set.",
+          "b": "Laat dit hard word.",
           "c": "Meng die sand, gruis en sement.",
           "d": "Voeg water by en meng weer."
         },
@@ -7039,8 +7039,8 @@
           "c": "jellie",
           "d": "meel-en-water-gom"
         },
-        "hint": "Watter gaan in 'n oond of 'n brandoond?",
-        "why": "Brood word gemeng en gekook, en kleistene kan gemeng en gebak word. Jellie word gemaak deur te meng en af te koel, en meelgom net deur te meng."
+        "hint": "Watter van hierdie gaan in 'n oond of 'n brandoond?",
+        "why": "Brood word gemeng en gebak, en kleistene kan gemeng en gebak word. Jellie word gemaak deur te meng en af te koel, en meelgom net deur te meng."
       },
       "answer": ["a", "b"]
     },
@@ -7159,7 +7159,7 @@
       "af": {
         "prompt": "Gebakte kleistene is so sag soos die nat klei waarvan hulle gemaak is.",
         "hint": "Kan jy jou vinger in 'n baksteen druk?",
-        "why": "Onwaar: om te bak verander die klei. Die stene is hard, anders as die sagte nat klei."
+        "why": "Onwaar: die klei verander wanneer dit gebak word. Die stene is hard, anders as die sagte nat klei."
       },
       "answer": "false",
       "mixUps": {
@@ -7224,11 +7224,11 @@
         "prompt": "Nat klei kan met die hand gevorm word. Hoekom kan 'n gebakte kleisteen nie met die hand gevorm word nie?",
         "options": {
           "a": "Die steen is steeds nat klei.",
-          "b": "Om te bak het 'n nuwe materiaal gemaak wat hard is.",
+          "b": "Die bak daarvan het 'n nuwe materiaal gemaak wat hard is.",
           "c": "Stene is van metaal gemaak."
         },
         "hint": "Wat het die bak gedoen?",
-        "why": "Om te bak het die klei in 'n nuwe materiaal verander wat hard is, so dit kan nie meer met die hand gevorm word nie."
+        "why": "Die bak daarvan het die klei in 'n nuwe materiaal verander wat hard is, dus kan dit nie meer met die hand gevorm word nie."
       },
       "answer": "b",
       "mixUps": {
@@ -7251,7 +7251,7 @@
         "why": "Plaster powder and water set into hard plaster, and flour and water make a sticky paste. Stirring sand into more sand still gives loose sand."
       },
       "af": {
-        "prompt": "Watter van hierdie maak 'n nuwe materiaal met ander eienskappe as dit waarmee ons begin het? Tik almal.",
+        "prompt": "Watter van hierdie maak 'n nuwe materiaal met ander eienskappe as die materiale waarmee ons begin het? Tik almal.",
         "options": {
           "a": "gipspoeier en water wat tot harde pleister set",
           "b": "meel en water wat tot 'n taai pasta gemeng word",
@@ -7368,7 +7368,7 @@
           "c": "glas"
         },
         "hint": "Watter een is hard en sterk en sal nie onder 'n swaar motor kraak of skeur nie?",
-        "why": "Beton is hard en sterk, so dit kan motors dra. Katoenstof is sag en sou skeur, en glas sou kraak."
+        "why": "Beton is hard en sterk, dus kan dit motors dra. Katoenstof is sag en sou skeur, en glas sou kraak."
       },
       "answer": "a",
       "mixUps": {
@@ -7496,7 +7496,7 @@
           "c": "Hulle is hard en waterdig."
         },
         "hint": "Die vloer word dikwels nat.",
-        "why": "Keramiekteëls is hard en waterdig, so hulle suig nie water op nie en slyt nie maklik deur nie."
+        "why": "Keramiekteëls is hard en waterdig. Hulle suig dus nie water op nie en slyt nie maklik deur nie."
       },
       "answer": "c",
       "mixUps": {
@@ -7517,7 +7517,7 @@
           "d": "fire resistant",
           "e": "they melt in the rain"
         },
-        "hint": "Five were named.",
+        "hint": "Four of these answers are right.",
         "why": "Processed materials can be strong, durable, waterproof, fire resistant, or have interesting colours and textures."
       },
       "af": {
@@ -7529,7 +7529,7 @@
           "d": "brandbestand",
           "e": "hulle smelt in die reën"
         },
-        "hint": "Vyf is genoem.",
+        "hint": "Vier van hierdie antwoorde is reg.",
         "why": "Verwerkte materiale kan sterk, duursaam, waterdig, brandbestand wees, of interessante kleure en teksture hê."
       },
       "answer": ["a", "b", "c", "d"]
@@ -7619,7 +7619,7 @@
           "3": "'n plastiekwatertenk wat jare lank hou",
           "4": "verf vir 'n muurskildery"
         },
-        "hint": "Waarin moet elke voorwerp goed wees?",
+        "hint": "Wat moet elke voorwerp goed kan doen?",
         "why": "Betonpilare onder 'n brug moet sterk wees, 'n brandkombers moet brandbestand wees, 'n plastiekwatertenk moet duursaam wees, en 'n muurskildery het interessante kleure nodig."
       },
       "answer": {
@@ -7641,7 +7641,7 @@
       "af": {
         "prompt": "'n Tent word van waterdigte materiaal gemaak sodat reën buite bly.",
         "hint": "Wat moet 'n tent in 'n storm doen?",
-        "why": "Waar: waterdigte materiaal hou die reën uit, so dit is nuttig vir tente."
+        "why": "Waar: waterdigte materiaal hou die reën uit, dus is dit nuttig vir tente."
       },
       "answer": "true",
       "mixUps": {
@@ -7670,7 +7670,7 @@
           "c": "Dit is deursigtig."
         },
         "hint": "Die wal moet baie water terughou.",
-        "why": "Beton is sterk en laat nie maklik water deur nie, so dit kan die water van 'n dam terughou."
+        "why": "Beton is sterk en laat nie maklik water deur nie, dus kan dit die water van 'n dam terughou."
       },
       "answer": "a",
       "mixUps": {
@@ -7825,7 +7825,7 @@
         "why": "Coal, a bowl of pap and candle wax all store energy: coal and wax are fuels, and pap is food. Water and a stone store no energy we can use like this."
       },
       "af": {
-        "prompt": "Watter van hierdie het energie in hulle gestoor? Tik almal.",
+        "prompt": "Watter van hierdie stoor energie? Tik almal.",
         "options": {
           "a": "'n klont steenkool",
           "b": "'n bak pap",
@@ -7833,7 +7833,7 @@
           "d": "'n glas water",
           "e": "'n klip"
         },
-        "hint": "Watter kan brand, of geëet word vir energie?",
+        "hint": "Watter van hierdie kan brand, of geëet word vir energie?",
         "why": "Steenkool, 'n bak pap en kerswas stoor almal energie: steenkool en kerswas is brandstowwe, en pap is voedsel. Water en 'n klip stoor nie energie wat ons so kan gebruik nie."
       },
       "answer": ["a", "b", "c"]
@@ -7848,7 +7848,7 @@
         "why": "False: maize meal is food, and food is a fuel for our bodies. Energy is stored in it."
       },
       "af": {
-        "prompt": "'n Sak mieliemeel het geen energie in hom gestoor nie.",
+        "prompt": "'n Sak mieliemeel bevat geen gestoorde energie nie.",
         "hint": "Hoekom eet mense mieliemeel?",
         "why": "Onwaar: mieliemeel is voedsel, en voedsel is 'n brandstof vir ons liggame. Energie is daarin gestoor."
       },
@@ -7927,7 +7927,7 @@
         "why": "True: energy is stored in fuels, and food (like bread) is a fuel for our bodies."
       },
       "af": {
-        "prompt": "'n Sny brood en 'n klont steenkool het albei energie in hulle gestoor.",
+        "prompt": "'n Sny brood en 'n klont steenkool stoor albei energie.",
         "hint": "Een is voedsel en een brand in 'n stoof.",
         "why": "Waar: energie word in brandstowwe gestoor, en voedsel (soos brood) is 'n brandstof vir ons liggame."
       },
@@ -8014,7 +8014,7 @@
           "c": "Dit brand sonder om enige lug nodig te hê."
         },
         "hint": "Wat kry hulle as hulle dit brand?",
-        "why": "Paraffien is 'n brandstof: om dit te brand, gee nuttige energie soos hitte vir warmte en kook."
+        "why": "Paraffien is 'n brandstof. Wanneer dit brand, gee dit nuttige energie, soos hitte om warm te bly en mee te kook."
       },
       "answer": "a",
       "mixUps": {
@@ -8333,7 +8333,7 @@
         "why": "Coal for the stove and gas for cooking are fuels. A blanket keeps you warm but is not burned, and water is not a fuel."
       },
       "af": {
-        "prompt": "Thabo se gesin gebruik hierdie dinge op 'n koue aand. Watter is brandstowwe? Tik almal.",
+        "prompt": "Thabo se gesin gebruik hierdie dinge op 'n koue aand. Watter daarvan is brandstowwe? Tik almal.",
         "options": {
           "a": "steenkool vir die stoof",
           "b": "gas om mee gaar te maak",
@@ -8397,7 +8397,7 @@
           "c": "water"
         },
         "hint": "Dink aan 'n vuur.",
-        "why": "Om brandstowwe te brand, gee nuttige hitte en lig."
+        "why": "Brandstowwe wat brand, gee nuttige hitte en lig."
       },
       "answer": ["a", "b"]
     },
@@ -8447,7 +8447,7 @@
           "b": "water"
         },
         "hint": "Jy voel dit naby die vuur.",
-        "why": "Om brandstowwe te brand, gee nuttige uitsetenergie soos hitte."
+        "why": "Brandstowwe wat brand, gee nuttige uitsetenergie soos hitte."
       },
       "answer": "a"
     },
@@ -8695,7 +8695,7 @@
           "c": "om die brandstof weg te waai"
         },
         "hint": "Wat het 'n vuur nodig om aan die brand te bly?",
-        "why": "Om saggies te blaas, gee die vuur meer lug (suurstof), wat dit nodig het om aan die brand te bly."
+        "why": "As jy saggies blaas, kry die vuur meer lug (suurstof), en dit het die vuur nodig om aan die brand te bly."
       },
       "answer": "a",
       "mixUps": {
@@ -8841,7 +8841,7 @@
       "af": {
         "prompt": "Brande kan 'n bedreiging in ons gemeenskappe wees.",
         "hint": "Dink aan hutbrande en veldbrande.",
-        "why": "Waar: brande kan 'n bedreiging in ons gemeenskappe wees, so ons moet versigtig met vuur wees."
+        "why": "Waar: brande kan 'n bedreiging in ons gemeenskappe wees, dus moet ons versigtig met vuur wees."
       },
       "answer": "true"
     },
@@ -8971,7 +8971,7 @@
         "options": {
           "a": "Huise naby mekaar, gemaak van dinge wat brand, laat die brand versprei.",
           "b": "'n Brand bly altyd op die plek waar dit begin het.",
-          "c": "Die wind waai 'n brand altyd dood, so dit kan nie versprei nie."
+          "c": "Die wind waai 'n brand altyd dood, dus kan dit nie versprei nie."
         },
         "hint": "Dink aan hoe naby die huise aan mekaar is.",
         "why": "Wanneer huise naby mekaar is en van dinge gemaak is wat brand, kan 'n brand vinnig van een huis na die volgende versprei."
@@ -9067,7 +9067,7 @@
         "why": "A torch cell stores energy that is given out as electrical energy in a circuit."
       },
       "af": {
-        "prompt": "'n Flitssel is 'n stoor van ___ energie.",
+        "prompt": "'n Flitssel stoor ___ energie.",
         "options": {
           "a": "elektriese",
           "b": "klank"
@@ -9117,7 +9117,7 @@
         "why": "False: a cell stores energy even while it lies in a drawer. The energy is used when the cell is put in a circuit."
       },
       "af": {
-        "prompt": "'n Nuwe flitssel wat in 'n laai lê, het geen energie in hom gestoor nie.",
+        "prompt": "'n Nuwe flitssel wat in 'n laai lê, bevat geen gestoorde energie nie.",
         "hint": "Moet 'n sel in 'n flits wees om energie te stoor?",
         "why": "Onwaar: 'n sel stoor energie selfs terwyl dit in 'n laai lê. Die energie word gebruik wanneer die sel in 'n stroombaan gesit word."
       },
@@ -9188,7 +9188,7 @@
           "c": "Dit kry al sy energie van die lig op sy skerm."
         },
         "hint": "Wat is binne-in die selfoon?",
-        "why": "Die selfoon se battery stoor energie, so dit kan sonder 'n muurprop werk totdat daardie energie opgebruik is."
+        "why": "Die selfoon se battery stoor energie, dus kan dit sonder 'n muurprop werk totdat daardie energie opgebruik is."
       },
       "answer": "a",
       "mixUps": {
@@ -9215,7 +9215,7 @@
           "a": "opgebruik",
           "b": "verdubbel"
         },
-        "hint": "Die speelding speel al lank.",
+        "hint": "Iemand speel al lank met die speelding.",
         "why": "'n Pap battery het die energie wat daarin gestoor was, opgebruik."
       },
       "answer": "a",
@@ -9281,7 +9281,7 @@
         "why": "Energy stored in the cell is transferred through the wires to the bulb, which gives light."
       },
       "af": {
-        "prompt": "Sit die energie in 'n flits in volgorde.",
+        "prompt": "Sit die pad van die energie in 'n flits in volgorde.",
         "options": {
           "a": "energie gestoor in die sel",
           "b": "elektrisiteit in die drade",
@@ -9508,7 +9508,7 @@
           "c": "Daar hoef nie te wees nie; elektrisiteit gaan net een kant toe."
         },
         "hint": "Wat het 'n stroombaan nodig om te werk?",
-        "why": "Elektrisiteit vloei net in 'n volledige stroombaan, so die pad moet na ons huise en terug na die kragstasie gaan."
+        "why": "Elektrisiteit vloei net in 'n volledige stroombaan, dus moet die pad na ons huise en terug na die kragstasie gaan."
       },
       "answer": "a",
       "mixUps": {
@@ -9734,7 +9734,7 @@
           "c": "Dit wek meer elektrisiteit op."
         },
         "hint": "Steenkool is sy energiebron.",
-        "why": "Sonder steenkool het die kragstasie geen energiebron nie, so dit kan nie meer elektrisiteit opwek nie."
+        "why": "Sonder steenkool het die kragstasie geen energiebron nie, dus kan dit nie meer elektrisiteit opwek nie."
       },
       "answer": "a",
       "mixUps": {
@@ -10011,12 +10011,12 @@
       "af": {
         "prompt": "Baie kragstasies in Mpumalanga is naby steenkoolmyne gebou. Wat is die beste rede?",
         "options": {
-          "a": "Steenkool is hul brandstof, so dit hoef nie ver vervoer te word nie.",
+          "a": "Steenkool is hul brandstof, dus hoef dit nie ver vervoer te word nie.",
           "b": "Steenkoolmyne het kraglyne nodig om die grond op te hou.",
           "c": "Steenkool maak elektrisiteit net naby die myn sterker."
         },
         "hint": "Wat brand die kragstasie?",
-        "why": "Steenkool is die brandstof wat hierdie kragstasies as hul energiebron gebruik, so as hulle naby die myne is, hoef die steenkool nie ver te reis nie."
+        "why": "Steenkool is die brandstof wat hierdie kragstasies as hul energiebron gebruik. As hulle naby die myne is, hoef die steenkool dus nie ver te reis nie."
       },
       "answer": "a",
       "mixUps": {
@@ -10076,7 +10076,7 @@
           "d": "druk 'n vurk in 'n muursok"
         },
         "hint": "Water en elektrisiteit meng nie.",
-        "why": "Droë hande, om die prop (nie die koord nie) uit te trek en weg te bly van gevalle drade, is veilig. Druk nooit voorwerpe in 'n muursok nie."
+        "why": "Dit is veilig om skakelaars net met droë hande aan te raak, aan die prop (nie die koord nie) te trek en van gevalle drade weg te bly. Druk nooit voorwerpe in 'n muursok nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -10190,7 +10190,7 @@
       "af": {
         "prompt": "Elektriese toestelle moet weg van water gehou word.",
         "hint": "Water en elektrisiteit meng nie.",
-        "why": "Waar: water en elektrisiteit saam is gevaarlik, so hou toestelle weg van water."
+        "why": "Waar: water en elektrisiteit saam is gevaarlik. Hou toestelle dus weg van water."
       },
       "answer": "true",
       "mixUps": {
@@ -10219,7 +10219,7 @@
           "c": "Dit is net onveilig as die lig reeds af is."
         },
         "hint": "Wat kan water en elektrisiteit saam doen?",
-        "why": "Elektrisiteit kan deur die water na jou liggaam gaan en jou skok, so droog altyd eers jou hande af."
+        "why": "Elektrisiteit kan deur die water na jou liggaam gaan en jou skok. Droog dus altyd eers jou hande af."
       },
       "answer": "a",
       "mixUps": {
@@ -10463,7 +10463,7 @@
           "b": "sny"
         },
         "hint": "Draai dit om en om.",
-        "why": "Om die rekkie te draai en te los, laat die spaan draai en die bootjie beweeg."
+        "why": "As jy die rekkie draai en dan los, draai die spaan en beweeg die bootjie."
       },
       "answer": "a",
       "mixUps": {
@@ -10482,7 +10482,7 @@
       "af": {
         "prompt": "Wanneer jy 'n rekkie rek, stoor jy energie daarin.",
         "hint": "Waarheen gaan jou moeite?",
-        "why": "Waar: om rek te rek of te draai, of 'n veer saam te druk, stoor energie daarin."
+        "why": "Waar: as jy 'n rek rek of draai, of 'n veer saamdruk, stoor jy energie daarin."
       },
       "answer": "true",
       "mixUps": {
@@ -10506,12 +10506,12 @@
       "af": {
         "prompt": "Hoekom gaan 'n opwenspeelding verder as jy sy rek meer draai?",
         "options": {
-          "a": "Meer draai stoor meer energie.",
+          "a": "As jy meer draai, stoor jy meer energie.",
           "b": "Die rek maak vanself energie.",
           "c": "Draai maak die speelding ligter."
         },
         "hint": "Meer draai, meer ...?",
-        "why": "Om die rek meer te draai, stoor meer energie daarin, so dit gee meer beweging."
+        "why": "As jy die rek meer draai, word meer energie daarin gestoor. Dit gee dus meer beweging."
       },
       "answer": "a",
       "mixUps": {
@@ -10539,7 +10539,7 @@
           "b": "vernietig"
         },
         "hint": "Hou dit vir later.",
-        "why": "Om 'n veer saam te druk, stoor energie daarin."
+        "why": "As jy 'n veer saamdruk, stoor jy energie daarin."
       },
       "answer": "a",
       "mixUps": {
@@ -10561,14 +10561,14 @@
         "why": "The band stretched a long way has the most stored energy. A loose band has none stored in it this way."
       },
       "af": {
-        "prompt": "Watter rekkie het die meeste energie in hom gestoor?",
+        "prompt": "Watter rekkie stoor die meeste energie?",
         "options": {
           "a": "een wat ver gerek is",
           "b": "een wat 'n bietjie gerek is",
           "c": "een wat slap lê"
         },
-        "hint": "Meer rek stoor meer energie.",
-        "why": "Die rekkie wat ver gerek is, het die meeste gestoorde energie. 'n Slap rekkie het nie op dié manier energie in hom gestoor nie."
+        "hint": "Hoe verder jy die rekkie rek, hoe meer energie word gestoor.",
+        "why": "Die rekkie wat ver gerek is, het die meeste gestoorde energie. 'n Slap rekkie stoor nie op dié manier energie nie."
       },
       "answer": "a",
       "mixUps": {
@@ -10586,7 +10586,7 @@
         "why": "False: the energy is stored while the spring is squashed. Letting go turns it into movement."
       },
       "af": {
-        "prompt": "'n Saamgedrukte veer het geen energie in hom gestoor totdat dit gelos word nie.",
+        "prompt": "'n Saamgedrukte veer bevat geen gestoorde energie voordat dit gelos word nie.",
         "hint": "Wanneer word die energie ingesit?",
         "why": "Onwaar: die energie word gestoor terwyl die veer saamgedruk is. As dit gelos word, word dit beweging."
       },
@@ -10649,7 +10649,7 @@
           "d": "'n gerekte rekkie los"
         },
         "hint": "Stoor gebeur terwyl jy rek, draai of saamdruk.",
-        "why": "Om 'n kettie terug te trek, 'n rekkie te draai en 'n veer af te druk, stoor almal energie. Om 'n gerekte rekkie te los, gee die energie as beweging af."
+        "why": "As jy 'n kettie terugtrek, 'n rekkie draai of 'n veer afdruk, stoor jy energie. As jy 'n gerekte rekkie los, kom die energie as beweging vry."
       },
       "answer": ["a", "b", "c"]
     },
@@ -10674,7 +10674,7 @@
           "b": "'n veer wat 'n bietjie saamgedruk is",
           "c": "'n veer wat baie saamgedruk is"
         },
-        "hint": "Meer saamdruk stoor meer energie.",
+        "hint": "Hoe meer jy die veer saamdruk, hoe meer energie word gestoor.",
         "why": "'n Veer wat nie saamgedruk is nie, stoor nie op dié manier energie nie; 'n bietjie saamdruk stoor 'n bietjie; baie saamdruk stoor die meeste."
       },
       "answer": ["a", "b", "c"]
@@ -10701,7 +10701,7 @@
           "c": "hitte van brand"
         },
         "hint": "Dit vlieg weg.",
-        "why": "Om gerekte rek te los, gee bewegingsenergie."
+        "why": "As jy 'n gerekte rek los, kry jy bewegingsenergie."
       },
       "answer": "a"
     },
@@ -10743,9 +10743,9 @@
         "why": "True: releasing the elastic or spring again gives movement energy."
       },
       "af": {
-        "prompt": "Om 'n saamgedrukte veer te los, gee bewegingsenergie.",
+        "prompt": "As jy 'n saamgedrukte veer los, kry jy bewegingsenergie.",
         "hint": "Wat doen die veer as dit gelos word?",
-        "why": "Waar: om die rek of veer weer te los, gee bewegingsenergie."
+        "why": "Waar: as jy die rek of veer weer los, kry jy bewegingsenergie."
       },
       "answer": "true"
     },
@@ -10769,7 +10769,7 @@
           "b": "ligenergie"
         },
         "hint": "Die karretjie rol weg.",
-        "why": "Om die gedraaide rek te los, gee bewegingsenergie, so die karretjie rol."
+        "why": "As jy die gedraaide rek los, kry jy bewegingsenergie. Die karretjie rol dus."
       },
       "answer": "a",
       "mixUps": {
@@ -10823,7 +10823,7 @@
           "2": "ons kry bewegingsenergie"
         },
         "hint": "Een aksie stoor, een aksie gee af.",
-        "why": "Om 'n kettie se rek terug te trek, stoor energie daarin. Om dit te los, gee bewegingsenergie."
+        "why": "As jy 'n kettie se rek terugtrek, stoor jy energie daarin. As jy dit los, kry jy bewegingsenergie."
       },
       "answer": {
         "a": "1",
@@ -10852,7 +10852,7 @@
           "c": "Om dit af te druk, het die padda ligter gemaak."
         },
         "hint": "Wat is onder die padda?",
-        "why": "Om af te druk, druk 'n veer saam en stoor energie. As jy los, word die veer vrygelaat, en die gestoorde energie word bewegingsenergie."
+        "why": "As jy die padda afdruk, druk jy 'n veer saam en stoor jy energie. As jy los, spring die veer oop en word die gestoorde energie bewegingsenergie."
       },
       "answer": "a",
       "mixUps": {
@@ -10904,7 +10904,7 @@
         "why": "The Earth travels in an orbit around the Sun."
       },
       "af": {
-        "prompt": "Waar beweeg die Aarde om?",
+        "prompt": "Om wat beweeg die Aarde?",
         "options": {
           "a": "die Son",
           "b": "die Maan"
@@ -11134,7 +11134,7 @@
           "c": "week"
         },
         "hint": "Omtrent 365 dae.",
-        "why": "Die Aarde neem omtrent 365 dae om om die Son te beweeg. Dit word 'n jaar genoem."
+        "why": "Die Aarde neem omtrent 365 dae om een keer om die Son te beweeg. Dit word 'n jaar genoem."
       },
       "answer": "a",
       "mixUps": {
@@ -11201,7 +11201,7 @@
           "c": "omtrent 3 650 keer"
         },
         "hint": "Een rondte om die Son neem een jaar.",
-        "why": "Een rondte om die Son is 'n jaar, so in 10 jaar het die Aarde omtrent 10 keer om die Son gegaan."
+        "why": "Een rondte om die Son is 'n jaar. In 10 jaar het die Aarde dus omtrent 10 keer om die Son gegaan."
       },
       "answer": "a",
       "mixUps": {
@@ -11228,7 +11228,7 @@
         "options": {
           "a": "Dit is hoe lank die Aarde neem om een keer om die Son te beweeg.",
           "b": "Dit is hoe lank die Aarde neem om een keer om sy as te draai.",
-          "c": "Dit is hoe lank die Son neem om om die Aarde te beweeg."
+          "c": "Dit is hoe lank die Son neem om een keer om die Aarde te beweeg."
         },
         "hint": "Dink aan die Aarde se rondte.",
         "why": "Omtrent 365 dae is die tyd wat die Aarde neem om een keer om die Son te beweeg, en dit noem ons 'n jaar."
@@ -11316,7 +11316,7 @@
         "why": "The Earth spins on its own axis."
       },
       "af": {
-        "prompt": "Waar draai die Aarde om?",
+        "prompt": "Om wat draai die Aarde?",
         "options": {
           "a": "sy eie as",
           "b": "die Maan"
@@ -11432,7 +11432,7 @@
           "c": "'n motor wat met 'n reguit pad ry"
         },
         "hint": "Dit draai maar bly op een plek.",
-        "why": "'n Tol draai op een plek, soos die Aarde wat om sy as draai. Om om 'n baan te hardloop, lyk meer soos om in 'n wentelbaan te beweeg."
+        "why": "'n Tol draai op een plek, soos die Aarde wat om sy as draai. 'n Atleet wat om 'n baan hardloop, lyk meer soos iets wat in 'n wentelbaan beweeg."
       },
       "answer": "a",
       "mixUps": {
@@ -11622,7 +11622,7 @@
           "c": "omtrent 365 keer"
         },
         "hint": "Een draai neem een dag.",
-        "why": "Een draai neem omtrent een dag, en 'n week het 7 dae, so die Aarde draai omtrent 7 keer."
+        "why": "Een draai neem omtrent een dag, en 'n week het 7 dae, dus draai die Aarde omtrent 7 keer."
       },
       "answer": "a",
       "mixUps": {
@@ -11649,7 +11649,7 @@
         "options": {
           "a": "Dit is hoe lank die Aarde neem om een keer om sy as te draai.",
           "b": "Dit is hoe lank die Aarde neem om een keer om die Son te beweeg.",
-          "c": "Dit is hoe lank die Son neem om om die Aarde te beweeg."
+          "c": "Dit is hoe lank die Son neem om een keer om die Aarde te beweeg."
         },
         "hint": "Dink aan die Aarde wat soos 'n tol draai.",
         "why": "'n Dag is die tyd wat die Aarde neem om een keer om sy as te draai: omtrent 24 uur."
@@ -11711,7 +11711,7 @@
           "d": "een uur"
         },
         "hint": "Een draai is 'n dag.",
-        "why": "Een draai van die Aarde neem omtrent 24 uur: een dag. 'n Jaar en 'n uur is ander lengtes tyd."
+        "why": "Een draai van die Aarde neem omtrent 24 uur: een dag. 'n Jaar en 'n uur duur nie ewe lank nie."
       },
       "answer": ["a", "b"]
     },
@@ -11899,7 +11899,7 @@
           "c": "Nee: grond is deel van die lug om die Aarde."
         },
         "hint": "Waaruit bestaan die Aarde se kors?",
-        "why": "Die kors is die oppervlak van die Aarde. Dit bestaan uit rotse (selfs onder die oseane) en grond, so tuingrond is deel van die kors."
+        "why": "Die kors is die oppervlak van die Aarde. Dit bestaan uit rotse (selfs onder die oseane) en grond, dus is tuingrond deel van die kors."
       },
       "answer": "a",
       "mixUps": {
@@ -11998,7 +11998,7 @@
         "why": "The plant has soil and air, but in the dark cupboard it gets no sunlight, which it needs to make its food."
       },
       "af": {
-        "prompt": "'n Boontjieplant in 'n pot word weke lank in 'n donker kas gehou. Watter behoefte kry dit nie?",
+        "prompt": "'n Boontjieplant in 'n pot word weke lank in 'n donker kas gehou. Wat het die plant nodig wat dit nie kry nie?",
         "options": {
           "a": "sonlig",
           "b": "grond",
@@ -12095,7 +12095,7 @@
         "prompt": "'n Groentetuin kry baie maande lank geen reën en geen water nie. Hoekom gaan die plante dood?",
         "options": {
           "a": "Plante het water nodig om te lewe.",
-          "b": "Plante het net grond nodig, so dit moet iets anders wees.",
+          "b": "Plante het net grond nodig, dus moet dit iets anders wees.",
           "c": "Water is net nodig om die blare te was."
         },
         "hint": "Wat het alle lewende dinge nodig?",
@@ -12495,7 +12495,7 @@
           "b": "Grond help glad nie beeste nie."
         },
         "hint": "Waar groei die gras?",
-        "why": "Die gras wat die beeste eet, groei in grond, so grond onderhou die beeste ook."
+        "why": "Die gras wat die beeste eet, groei in grond, dus onderhou grond die beeste ook."
       },
       "answer": "a",
       "mixUps": {
@@ -12525,7 +12525,7 @@
           "c": "'n groentetuin",
           "d": "'n plastiekstoel"
         },
-        "hint": "Watter is lewend, of kweek voedsel?",
+        "hint": "Watter van hierdie is lewend, of kweek voedsel?",
         "why": "'n Mielieplant, 'n erdwurm en 'n groentetuin is almal van grond afhanklik. 'n Plastiekstoel lewe nie en het nie grond nodig nie."
       },
       "answer": ["a", "b", "c"]
@@ -12932,7 +12932,7 @@
         "why": "Loamy soil, because it has a mixture of sand, clay and other grains, and it also contains humus."
       },
       "af": {
-        "prompt": "'n Tuinier wil grond hê wat sand, klei en humus saam gemeng het. Watter grond moet sy kies, en hoekom?",
+        "prompt": "'n Tuinier wil grond hê waarin sand, klei en humus gemeng is. Watter grond moet sy kies, en hoekom?",
         "options": {
           "a": "Leemgrond, want dit is 'n mengsel van sand, klei en ander korrels, met humus.",
           "b": "Sanderige grond, want dit is hoofsaaklik fyn klei met humus.",
@@ -13033,7 +13033,7 @@
         "prompt": "Borrels kom op as jy water op droë grond gooi. Hoekom?",
         "options": {
           "a": "Daar is lug in grond, en die water stoot dit uit.",
-          "b": "Grond is net korrels, so die borrels kom van die water.",
+          "b": "Grond is net korrels, dus kom die borrels van die water.",
           "c": "Die grond kook."
         },
         "hint": "Wat vul die gapings tussen die korrels?",
@@ -13201,7 +13201,7 @@
       "af": {
         "prompt": "Verlore bogrond kan vinnig deur die natuur vervang word.",
         "hint": "Hoe lank neem grond om te vorm?",
-        "why": "Onwaar: grond vorm baie stadig, so sodra bogrond verlore is, kan dit nie vervang word nie. Ons moet dit bewaar."
+        "why": "Onwaar: grond vorm baie stadig. Sodra bogrond verlore is, kan dit dus nie vervang word nie. Ons moet dit bewaar."
       },
       "answer": "false",
       "mixUps": {
@@ -13230,7 +13230,7 @@
           "c": "Bogrond is nie nodig vir lewe nie."
         },
         "hint": "Hoe vinnig vorm dit?",
-        "why": "Grond vorm baie stadig in die natuur, so sodra bogrond verlore is, kan dit nie vervang word nie."
+        "why": "Grond vorm baie stadig in die natuur. Sodra bogrond verlore is, kan dit dus nie vervang word nie."
       },
       "answer": "a",
       "mixUps": {
@@ -13306,7 +13306,7 @@
       "af": {
         "prompt": "Grond vorm baie stadig in die natuur.",
         "hint": "Rotse neem lank om in korrels te breek.",
-        "why": "Waar: grond vorm baie stadig in die natuur, so ons moet dit bewaar."
+        "why": "Waar: grond vorm baie stadig in die natuur, dus moet ons dit bewaar."
       },
       "answer": "true",
       "mixUps": {
@@ -13332,7 +13332,7 @@
         "options": {
           "a": "Die wortels hou die bogrond vas sodat dit nie wegspoel of wegwaai nie.",
           "b": "Gras maak nuwe bogrond in 'n paar dae.",
-          "c": "Bogrond is nie nuttig nie, so dit maak nie saak nie."
+          "c": "Bogrond is nie nuttig nie, dus maak dit nie saak nie."
         },
         "hint": "Wat doen wortels?",
         "why": "Graswortels hou die bogrond op sy plek, sodat dit nie weggespoel of weggewaai word nie. Verlore bogrond kan nie vervang word nie."
@@ -13391,7 +13391,7 @@
           "b": "mors"
         },
         "hint": "Pas dit op.",
-        "why": "Grond vorm baie stadig, en sodra bogrond verlore is, kan dit nie vervang word nie, so ons moet dit bewaar."
+        "why": "Grond vorm baie stadig, en sodra bogrond verlore is, kan dit nie vervang word nie. Ons moet dit dus bewaar."
       },
       "answer": "a",
       "mixUps": {
@@ -13608,7 +13608,7 @@
           "b": "bo"
         },
         "hint": "Nuwe lae word bo-op ouer lae neergelê.",
-        "why": "Nuwe lae word bo-op bestaande lae neergelê, so die eerste (oudste) laag is gewoonlik onder."
+        "why": "Nuwe lae word bo-op bestaande lae neergelê, dus is die eerste (oudste) laag gewoonlik onder."
       },
       "answer": "a",
       "mixUps": {
@@ -13966,7 +13966,7 @@
           "c": "kalksteen"
         },
         "hint": "Een van hulle word deur mense in 'n fabriek gemaak.",
-        "why": "Skalie en kalksteen is sedimentêre gesteentes. 'n Baksteen word deur mense gemaak, so dit is nie 'n rots nie."
+        "why": "Skalie en kalksteen is sedimentêre gesteentes. 'n Baksteen word deur mense gemaak, dus is dit nie 'n rots nie."
       },
       "answer": "a",
       "mixUps": {
@@ -14009,7 +14009,7 @@
         "why": "Shale, sandstone and limestone are all sedimentary rocks. Iron is a metal, glass is made by people, and topsoil is soil."
       },
       "af": {
-        "prompt": "Watter lys het net sedimentêre gesteentes daarin?",
+        "prompt": "Watter lys bevat net sedimentêre gesteentes?",
         "options": {
           "a": "skalie, sandsteen, kalksteen",
           "b": "skalie, sandsteen, yster",
@@ -14137,7 +14137,7 @@
           "c": "Sementfabrieke het kalksteen net nodig om hul mure te bou."
         },
         "hint": "Waarvan word sement gemaak?",
-        "why": "Kalksteen word gebruik om sement te maak, so die fabriek word naby die plek gebou waar die kalksteen vandaan kom."
+        "why": "Kalksteen word gebruik om sement te maak, dus word die fabriek gebou naby die plek waar die kalksteen vandaan kom."
       },
       "answer": "a",
       "mixUps": {
@@ -14215,7 +14215,7 @@
       "af": {
         "prompt": "As daar nêrens kalksteen uitgegrawe kon word nie, sou dit baie moeilik wees om sement te maak.",
         "hint": "Watter sedimentêre gesteente word gebruik om sement te maak?",
-        "why": "Waar: kalksteen word gebruik om sement te maak, so sonder kalksteen sou dit baie moeilik wees om sement te maak."
+        "why": "Waar: kalksteen word gebruik om sement te maak. Sonder kalksteen sou dit dus baie moeilik wees om sement te maak."
       },
       "answer": "true",
       "mixUps": {
@@ -14633,7 +14633,7 @@
           "c": "Niks nie, want fossiele is net interessante klippe."
         },
         "hint": "Fossiele is 'n rekord van iets.",
-        "why": "Fossiele is die oorblyfsels van antieke plante en diere. Hulle is 'n rekord van die geskiedenis van lewe op Aarde, so hulle wys dat hierdie dier lank gelede gelewe het."
+        "why": "Fossiele is die oorblyfsels van antieke plante en diere. Hulle is 'n rekord van die geskiedenis van lewe op Aarde. Hulle wys dus dat hierdie dier lank gelede gelewe het."
       },
       "answer": "a",
       "mixUps": {
@@ -14869,7 +14869,7 @@
           "e": "'n voetspoor"
         },
         "hint": "Harde liggaamsdele.",
-        "why": "Liggaamsfossiele vorm uit harde dele soos tande, bene, doppe, stamme, blare en sade. 'n Voetspoor is 'n spoorfossiel."
+        "why": "Liggaamsfossiele vorm uit harde dele soos tande, bene, doppe, stingels, blare en sade. 'n Voetspoor is 'n spoorfossiel."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -14893,7 +14893,7 @@
           "b": "'n spoorfossiel"
         },
         "hint": "'n Harde deel van die dier se liggaam.",
-        "why": "'n Dop is 'n harde liggaamsdeel, so dit is 'n liggaamsfossiel."
+        "why": "'n Dop is 'n harde liggaamsdeel, dus is dit 'n liggaamsfossiel."
       },
       "answer": "a",
       "mixUps": {
@@ -15097,7 +15097,7 @@
           "b": "liggaamsfossiele"
         },
         "hint": "'n Spoor wat die dier gelaat het.",
-        "why": "Voetspore is spore wat deur 'n dier gelaat is, so hulle is spoorfossiele."
+        "why": "Voetspore is spore wat deur 'n dier gelaat is, dus is hulle spoorfossiele."
       },
       "answer": "a",
       "mixUps": {
@@ -15116,7 +15116,7 @@
       "af": {
         "prompt": "'n Fossielvoetspoor is 'n liggaamsfossiel.",
         "hint": "Is dit 'n liggaamsdeel?",
-        "why": "Onwaar: 'n voetspoor is 'n spoor wat 'n dier gelaat het, so dit is 'n spoorfossiel."
+        "why": "Onwaar: 'n voetspoor is 'n spoor wat 'n dier gelaat het, dus is dit 'n spoorfossiel."
       },
       "answer": "false",
       "mixUps": {
@@ -15143,7 +15143,7 @@
           "b": "'n liggaamsfossiel"
         },
         "hint": "Mis is iets wat die dier agtergelaat het.",
-        "why": "Mis is 'n spoor wat deur 'n dier agtergelaat is, so dit is 'n spoorfossiel."
+        "why": "Mis is 'n spoor wat deur 'n dier agtergelaat is, dus is dit 'n spoorfossiel."
       },
       "answer": "a",
       "mixUps": {
@@ -15218,7 +15218,7 @@
           "c": "Alles wat in rots gevind word, is 'n spoorfossiel."
         },
         "hint": "Is die voetspoor deel van die dinosourus?",
-        "why": "'n Voetspoor is 'n merk wat die dier agtergelaat het, nie 'n deel van sy liggaam nie, so dit is 'n spoorfossiel."
+        "why": "'n Voetspoor is 'n merk wat die dier agtergelaat het, nie 'n deel van sy liggaam nie, dus is dit 'n spoorfossiel."
       },
       "answer": "a",
       "mixUps": {
@@ -15488,7 +15488,7 @@
           "c": "Elke vis in die see lyk presies dieselfde as elke fossielvis."
         },
         "hint": "Waarmee kon wetenskaplikes dit reeds vergelyk?",
-        "why": "Sommige kenmerke van fossiele lyk soos dié van diere wat vandag lewe. Die lewende vis het kenmerke gehad soos dié van selakantfossiele, so wetenskaplikes kon dit herken."
+        "why": "Sommige kenmerke van fossiele lyk soos dié van diere wat vandag lewe. Die lewende vis het kenmerke gehad soos dié van selakantfossiele, dus kon wetenskaplikes dit herken."
       },
       "answer": "a",
       "mixUps": {
@@ -15683,7 +15683,7 @@
           "c": "dinosourusse"
         },
         "hint": "Watter drie groepe sluit Suid-Afrika se fossielrekord in?",
-        "why": "Suid-Afrika het 'n ryk fossielrekord van plante, diere en vroeë mense. Dinosourusse is diere, so Nandi het hulle reeds. Diere wat vandag lewe, is nie fossiele nie."
+        "why": "Suid-Afrika het 'n ryk fossielrekord van plante, diere en vroeë mense. Dinosourusse is diere, dus het Nandi hulle reeds. Diere wat vandag lewe, is nie fossiele nie."
       },
       "answer": "a",
       "mixUps": {
@@ -15713,7 +15713,7 @@
           "c": "net die een wat vroeë mense bestudeer"
         },
         "hint": "Wat sluit Suid-Afrika se fossielrekord in?",
-        "why": "Suid-Afrika het 'n besonder ryk fossielrekord van plante, diere en vroeë mense, so al drie wetenskaplikes kan hier belangrike fossiele vind."
+        "why": "Suid-Afrika het 'n besonder ryk fossielrekord van plante, diere en vroeë mense, dus kan al drie wetenskaplikes hier belangrike fossiele vind."
       },
       "answer": "a",
       "mixUps": {
@@ -16149,6 +16149,16 @@
       "id": "NST-G5-T4-03-04-Q4",
       "by": "NST-G5-T4-03-04-Q4v2",
       "why": "Marking changed in the depth top-up (f7ee310): the statement now names sandstone and the answer is false (was limestone, true)."
+    },
+    {
+      "id": "NST-G5-T1-01-05-Q8",
+      "by": "NST-G5-T1-01-05-Q8v2",
+      "why": "In Afrikaans 'bene' also means legs: an ant has legs and a whale has none, so a child could answer truly and be marked wrong. The new question says 'beendere' (bones inside the body)."
+    },
+    {
+      "id": "NST-G5-T1-01-04-Q1",
+      "by": "NST-G5-T1-01-04-Q1v2",
+      "why": "In Afrikaans '(geen bene nie)' also means 'no legs': a beetle and a crab have legs, so a child could fairly leave them out and be marked wrong. The new question says 'beendere' (bones inside the body)."
     }
   ]
 }

@@ -100,10 +100,10 @@
         "accept": ["fulcrum", "pivot"]
       },
       "af": {
-        "prompt": "In 'n eersteklashefboom, soos 'n wipplank, watter deel is in die middel?",
+        "prompt": "Watter deel is in die middel van 'n eersteklashefboom, soos 'n wipplank?",
         "model": "steunpunt",
         "points": ["Skryf “steunpunt” (of spilpunt)"],
-        "accept": ["steunpunt", "spilpunt"]
+        "accept": ["steunpunt", "spilpunt", "spil", "draaipunt"]
       },
       "spellingCounts": false
     },
@@ -122,7 +122,7 @@
       },
       "af": {
         "prompt": "Twee ewe groot spuite word met 'n buis verbind. Hoekom werk die stelsel beter as dit met water gevul is as met lug?",
-        "model": "Water kan nie saamgedruk word nie, so al die druk word oorgedra. Lug kan saamgedruk word, so van die druk gaan verlore.",
+        "model": "Water kan nie saamgedruk word nie, dus word al die druk oorgedra. Lug kan saamgedruk word, dus gaan van die druk verlore.",
         "points": [
           "Water kan nie saamgedruk word nie (so die krag word ten volle oorgedra)",
           "Lug kan saamgedruk word (so van die krag gaan verlore)"
@@ -325,7 +325,7 @@
       },
       "af": {
         "prompt": "Selfoontorings en kragmaste is van baie driehoeke gemaak. Hoekom?",
-        "model": "'n Driehoek is 'n starre vorm wat nie onder krag van vorm verander nie, so driehoeke maak die raam sterk en stabiel (triangulasie).",
+        "model": "'n Driehoek is 'n stywe vorm wat nie onder krag van vorm verander nie, dus maak driehoeke die raam sterk en stabiel (triangulasie).",
         "points": [
           "Driehoeke is styf / verander nie van vorm nie ('n vierkant kan skeefgedruk word)",
           "Dit maak die struktuur sterker / meer stabiel"
@@ -366,7 +366,7 @@
       },
       "af": {
         "prompt": "Gee twee maniere om 'n hoë toring meer stabiel te maak sodat dit nie omval nie.",
-        "model": "Gee dit 'n breë basis en hou die swaar dele laag (‘n lae swaartepunt). Ankertoue of 'n sterk fondament help ook.",
+        "model": "Gee dit 'n breë basis en hou die swaar dele laag ('n lae swaartepunt). Ankertoue of 'n sterk fondament help ook.",
         "points": [
           "Een manier (breë basis, lae swaartepunt, swaar basis, ankertoue / kabels, sterk fondament)",
           "'n Tweede, ander manier"
@@ -452,7 +452,7 @@
       "af": {
         "prompt": "Twee staafmagnete word naby mekaar gebring. Wanneer trek hulle na mekaar, en wanneer stoot hulle mekaar weg?",
         "model": "Ongelyke pole (noord en suid) trek mekaar aan; gelyke pole (noord en noord, of suid en suid) stoot mekaar af.",
-        "points": ["Ongelyke pole trek aan", "Gelyke pole stoot af"]
+        "points": ["Ongelyke pole trek mekaar aan", "Gelyke pole stoot mekaar af"]
       }
     },
     {
@@ -490,10 +490,10 @@
       },
       "af": {
         "prompt": "Die gloeilamp in 'n stroombaan brand nie wanneer die skakelaar oop is nie. Verduidelik waarom.",
-        "model": "'n Oop skakelaar maak 'n gaping in die stroombaan, so die stroombaan is nie volledig nie en elektrisiteit kan nie vloei nie.",
+        "model": "'n Oop skakelaar maak 'n gaping in die stroombaan, dus is die stroombaan nie volledig nie en kan elektrisiteit nie vloei nie.",
         "points": [
           "Daar is 'n gaping / die stroombaan is nie volledig nie (oop)",
-          "So kan die stroom nie vloei nie"
+          "Die stroom kan dus nie vloei nie"
         ]
       },
       "reasonNeedsFirst": false
@@ -537,7 +537,7 @@
       },
       "af": {
         "prompt": "Hoe maak jy 'n eenvoudige elektromagneet? Hoekom is dit nuttiger op 'n kraan by 'n skrootwerf as 'n permanente magneet?",
-        "model": "Draai geïsoleerde draad om 'n ysterspyker en koppel dit aan 'n sel. Dit kan afgeskakel word, so die kraan kan die metaal laat val waar dit nodig is.",
+        "model": "Draai geïsoleerde draad om 'n ysterspyker en koppel dit aan 'n sel. Dit kan afgeskakel word, dus kan die kraan die metaal laat val waar dit nodig is.",
         "points": [
           "Draad om 'n ysterkern (spyker) gedraai, aan 'n sel gekoppel",
           "Dit kan aan en af geskakel word (om die las te laat val)"

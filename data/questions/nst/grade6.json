@@ -154,7 +154,7 @@
     },
     "FOSSIL_FUELS_ARE_RENEWABLE": {
       "en": "Thinks fossil fuels can be replaced quickly, so they will not run out.",
-      "af": "Dink fossielbrandstowwe kan vinnig vervang word, so hulle sal nie opraak nie."
+      "af": "Dink fossielbrandstowwe kan vinnig vervang word en dat hulle dus nie sal opraak nie."
     },
     "COAL_ENERGY_NOT_FROM_SUN": {
       "en": "Does not link the energy in coal back to the Sun.",
@@ -306,7 +306,7 @@
     },
     "SOLUTE_EVAPORATES": {
       "en": "Thinks the dissolved solid evaporates with the water, so nothing is left behind.",
-      "af": "Dink die opgeloste vaste stof verdamp saam met die water, so niks bly agter nie."
+      "af": "Dink die opgeloste vaste stof verdamp saam met die water en dat niks dus agterbly nie."
     },
     "MIXES_UP_SATURATED_AND_INSOLUBLE": {
       "en": "Mixes up a saturated solution (no more can dissolve) with an insoluble solid (does not dissolve at all).",
@@ -322,7 +322,7 @@
     },
     "UNFAIR_TEST": {
       "en": "Changes more than one thing in a test, so the result cannot show which thing made the difference.",
-      "af": "Verander meer as een ding in 'n toets, so die uitslag kan nie wys watter ding die verskil gemaak het nie."
+      "af": "Verander meer as een ding in 'n toets. Die uitslag kan dus nie wys watter ding die verskil gemaak het nie."
     },
     "THINGS_STAY_PUT": {
       "en": "Does not yet see that rainwater can carry substances, mixed in or dissolved, into rivers.",
@@ -338,7 +338,7 @@
     },
     "GERMS_REMOVED_BY_FILTERING": {
       "en": "Thinks sieving, filtering or settling kills or removes all germs, so the water is safe.",
-      "af": "Dink sif, filtreer of uitsak maak alle kieme dood of haal hulle uit, so die water is veilig."
+      "af": "Dink sif, filtreer of uitsak maak alle kieme dood of haal hulle uit en dat die water dus veilig is."
     },
     "MUNICIPAL_WATER_NOT_CLEANED": {
       "en": "Does not yet know that municipal water is cleaned before we use it and again after we use it.",
@@ -522,7 +522,7 @@
     },
     "MOON_VISITS_MIXED": {
       "en": "Mixes up who has visited the Moon: only a few people have, and some of them drove a Moon Rover there.",
-      "af": "Verwar wie die Maan al besoek het: net 'n paar mense het, en sommige van hulle het daar met 'n maanvoertuig gery."
+      "af": "Verwar wie die Maan al besoek het: net 'n paar mense was al daar, en sommige van hulle het daar met 'n maanvoertuig gery."
     }
   },
   "questions": [
@@ -675,7 +675,7 @@
           "c": "Die water wat dit gekry het, was sy voedsel."
         },
         "hint": "Het die boom die grond geëet?",
-        "why": "Die grond het amper nie verander nie, so die boom het dit nie geëet nie. Die boom het sy eie voedsel, glukosesuiker, deur fotosintese gemaak."
+        "why": "Die grond het amper nie verander nie, dus het die boom dit nie geëet nie. Die boom het sy eie voedsel, glukosesuiker, deur fotosintese gemaak."
       },
       "answer": "a",
       "mixUps": {
@@ -947,7 +947,7 @@
         "why": "The spinach still has sunlight and the air's carbon dioxide, but without watering it is short of water, which it also needs to make food."
       },
       "af": {
-        "prompt": "Sipho vergeet om sy spinasie twee weke lank in 'n droë, sonnige tyd nat te gooi. Watter ding wat die plant nodig het om voedsel te maak, kort dit nou?",
+        "prompt": "Sipho vergeet om sy spinasie twee weke lank in 'n droë, sonnige tyd nat te gooi. Wat kort die plant nou om voedsel te maak?",
         "options": {
           "a": "water",
           "b": "sonlig se energie",
@@ -974,7 +974,7 @@
       "af": {
         "prompt": "Plante maak snags, in die donker, net so goed voedsel as bedags.",
         "hint": "Watter energie het fotosintese nodig?",
-        "why": "Onwaar: fotosintese het sonlig se energie nodig, so plante maak hul voedsel in die lig, nie in die donker nie."
+        "why": "Onwaar: fotosintese het sonlig se energie nodig, dus maak plante hul voedsel in die lig, nie in die donker nie."
       },
       "answer": "false",
       "mixUps": {
@@ -1071,7 +1071,7 @@
         "why": "A sweet potato is a root, a mealie kernel is a seed, and spinach is leaves. Plants store starch in all of these parts."
       },
       "af": {
-        "prompt": "Plante bêre stysel in verskillende dele. Pas elke voedsel by die deel van die plant wat dit is.",
+        "prompt": "Plante bêre stysel in verskillende dele. Watter deel van die plant is elke voedsel?",
         "options": {
           "a": "patat",
           "b": "mieliepit",
@@ -1431,7 +1431,7 @@
           "b": "koolstofdioksied"
         },
         "hint": "Plante gee hierdie gas tydens fotosintese af.",
-        "why": "Diere, ook mense, gebruik suurstof uit die lug vir asemhaling en gee koolstofdioksied uit."
+        "why": "Diere, ook mense, gebruik suurstof uit die lug vir asemhaling en gee koolstofdioksied af."
       },
       "answer": "a",
       "mixUps": {
@@ -1484,13 +1484,13 @@
       "af": {
         "prompt": "Hoekom het diere en plante mekaar se gasse nodig?",
         "options": {
-          "a": "Diere gee koolstofdioksied uit wat plante gebruik, en plante gee suurstof af wat diere inasem.",
+          "a": "Diere gee koolstofdioksied af wat plante gebruik, en plante gee suurstof af wat diere inasem.",
           "b": "Diere asem koolstofdioksied in, en plante gebruik suurstof om voedsel te maak.",
           "c": "Diere gee plante hul voedsel deur die grond.",
           "d": "Plante het die warmte van diere nodig om voedsel te maak."
         },
         "hint": "Dink aan wat elkeen afgee.",
-        "why": "Diere gee koolstofdioksied uit, wat plante vir fotosintese gebruik. Plante gee suurstof af, wat diere vir asemhaling gebruik."
+        "why": "Diere gee koolstofdioksied af, wat plante vir fotosintese gebruik. Plante gee suurstof af, wat diere vir asemhaling gebruik."
       },
       "answer": "a",
       "mixUps": {
@@ -1509,7 +1509,7 @@
         "why": "False: people and animals breathe out carbon dioxide. Plants use that carbon dioxide for photosynthesis."
       },
       "af": {
-        "prompt": "Wanneer mense uitasem, gee hulle suurstof uit wat plante kan gebruik.",
+        "prompt": "Wanneer mense uitasem, gee hulle suurstof af wat plante kan gebruik.",
         "hint": "Watter gas gebruik plante om voedsel te maak?",
         "why": "Onwaar: mense en diere asem koolstofdioksied uit. Plante gebruik daardie koolstofdioksied vir fotosintese."
       },
@@ -1532,13 +1532,13 @@
         "why": "Animals, including people, give out carbon dioxide, which plants use for photosynthesis."
       },
       "af": {
-        "prompt": "Diere en mense gee ___ uit wanneer hulle uitasem, en plante gebruik dit om voedsel te maak.",
+        "prompt": "Diere en mense gee ___ af wanneer hulle uitasem, en plante gebruik dit om voedsel te maak.",
         "options": {
           "a": "koolstofdioksied",
           "b": "suurstof"
         },
         "hint": "Dit is die gas wat 'n plant vir fotosintese inneem.",
-        "why": "Diere, ook mense, gee koolstofdioksied uit, wat plante vir fotosintese gebruik."
+        "why": "Diere, ook mense, gee koolstofdioksied af, wat plante vir fotosintese gebruik."
       },
       "answer": "a",
       "mixUps": {
@@ -1564,8 +1564,8 @@
           "a": "koolstofdioksied",
           "b": "suurstof"
         },
-        "hint": "Wat gee mense uit wanneer hulle uitasem?",
-        "why": "Mense gebruik suurstof uit die lug en asem koolstofdioksied uit, so koolstofdioksied neem in 'n toe kamer toe. Oop vensters laat vars lug in."
+        "hint": "Watter gas gee mense af wanneer hulle uitasem?",
+        "why": "Mense gebruik suurstof uit die lug en asem koolstofdioksied uit. In 'n toe kamer is daar dus al hoe meer koolstofdioksied. Oop vensters laat vars lug in."
       },
       "answer": "a",
       "mixUps": {
@@ -1633,7 +1633,7 @@
           "e": "'n plastiekbottel"
         },
         "hint": "Diere, ook mense, haal asem.",
-        "why": "Diere, ook mense, gebruik suurstof uit die lug vir asemhaling. 'n Klip en 'n bottel lewe nie, so hulle haal nie asem nie."
+        "why": "Diere, ook mense, gebruik suurstof uit die lug vir asemhaling. 'n Klip en 'n bottel lewe nie, dus haal hulle nie asem nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1873,7 +1873,7 @@
         "why": "Eggs and beans give proteins, and proteins are the foods for growth and repair of the body."
       },
       "af": {
-        "prompt": "Ayanda het 'n diep sny op haar knie wat moet genees. Hoekom is dit 'n goeie idee vir haar om voedsel soos eiers en boontjies te eet?",
+        "prompt": "Ayanda het 'n diep sny op haar knie wat moet genees. Hoekom is dit 'n goeie idee dat sy voedsel soos eiers en boontjies eet?",
         "options": {
           "a": "Hulle gee proteïene, wat die liggaam vir groei en herstel gebruik.",
           "b": "Hulle gee vette, wat hoofsaaklik vel herstel.",
@@ -2029,7 +2029,7 @@
         "why": "Fish is mainly protein, but like most natural foods it also contains other nutrients, such as fats and minerals."
       },
       "af": {
-        "prompt": "Grace sê: 'Vis is proteïenvoedsel, so daar is niks anders in nie.' Watter antwoord is die beste?",
+        "prompt": "Grace sê: 'Vis is proteïenvoedsel, dus is daar niks anders in nie.' Watter antwoord is die beste?",
         "options": {
           "a": "Vis is hoofsaaklik proteïen, maar soos die meeste natuurlike voedsel het dit ook vette en minerale.",
           "b": "Sy is reg: elke voedsel het net een voedingstofgroep.",
@@ -2095,7 +2095,7 @@
           "d": "Elke natuurlike voedsel behoort aan presies een voedingstofgroep."
         },
         "hint": "Kyk na die sinne wat 'net' of 'presies een' sê.",
-        "why": "Boontjies bevat proteïene en koolhidrate, en die meeste natuurlike voedsel bevat meer as een voedingstofgroep. 'n Eier het ook vette, so dit is nie net proteïen nie."
+        "why": "Boontjies bevat proteïene en koolhidrate, en die meeste natuurlike voedsel bevat meer as een voedingstofgroep. 'n Eier het ook vette, dus is dit nie net proteïen nie."
       },
       "answer": ["a", "c"]
     },
@@ -2443,7 +2443,7 @@
         "prompt": "Watter sin gebruik die woord 'dieet' soos in die wetenskap?",
         "options": {
           "a": "Lerato se dieet sluit pap, boontjies, vrugte en melk in.",
-          "b": "Lerato is op 'n dieet, so sy eet niks nie.",
+          "b": "Lerato is op 'n dieet, dus eet sy niks nie.",
           "c": "Lerato se dieet is die sport wat sy ná skool speel."
         },
         "hint": "In die wetenskap gaan 'n dieet oor die voedsel wat ons elke dag eet.",
@@ -2477,7 +2477,7 @@
           "c": "Geeneen nie: 'n dieet is net vir siek mense in die hospitaal."
         },
         "hint": "Eet almal elke dag 'n keuse van voedsel?",
-        "why": "Albei is reg. 'n Dieet is die keuse van voedsel wat ons elke dag eet, so almal het 'n dieet, of hulle baie of min eet."
+        "why": "Albei is reg. 'n Dieet is die keuse van voedsel wat ons elke dag eet. Almal het dus 'n dieet, of hulle baie of min eet."
       },
       "answer": "a",
       "mixUps": {
@@ -2499,13 +2499,13 @@
         "why": "A diet is the selection of foods we eat every day, so families that choose different foods have different diets."
       },
       "af": {
-        "prompt": "Verskillende gesinne kies elke dag verskillende voedsel, so hulle het verskillende ___.",
+        "prompt": "Verskillende gesinne kies elke dag verskillende voedsel, dus het hulle verskillende ___.",
         "options": {
           "a": "diëte",
           "b": "voedselwebbe"
         },
         "hint": "Wat noem ons die keuse van voedsel wat ons elke dag eet?",
-        "why": "'n Dieet is die keuse van voedsel wat ons elke dag eet, so gesinne wat verskillende voedsel kies, het verskillende diëte."
+        "why": "'n Dieet is die keuse van voedsel wat ons elke dag eet. Gesinne wat verskillende voedsel kies, het dus verskillende diëte."
       },
       "answer": "a",
       "mixUps": {
@@ -2667,14 +2667,14 @@
         "why": "Pap gives carbohydrates and chicken gives proteins and fats. Spinach and carrots add vitamins, minerals and fibre, so the meal has all the groups."
       },
       "af": {
-        "prompt": "Zanele se aandete is pap, hoender en 'n glas water. Watter voedsel sal dit die beste meer gebalanseerd maak?",
+        "prompt": "Zanele se aandete is pap, hoender en 'n glas water. Watter voedsel sal die ete die beste balanseer?",
         "options": {
           "a": "gekookte spinasie en wortels",
           "b": "meer pap",
           "c": "'n sny koek"
         },
         "hint": "Watter voedingstofgroep ontbreek op haar bord?",
-        "why": "Pap gee koolhidrate en hoender gee proteïene en vette. Spinasie en wortels voeg vitamiene, minerale en vesel by, so die ete het al die groepe."
+        "why": "Pap gee koolhidrate en hoender gee proteïene en vette. Spinasie en wortels voeg vitamiene, minerale en vesel by, dus het die ete al die groepe."
       },
       "answer": "a",
       "mixUps": {
@@ -2891,7 +2891,7 @@
           "c": "Vetterige voedsel hou verband met skeurbuik, nie met die hart nie."
         },
         "hint": "Sommige siektes kan met dieet verband hou.",
-        "why": "Om oor 'n lang tyd te veel vetterige voedsel te eet, kan met hartsiekte verband hou, so om minder daarvan te eet, kan help."
+        "why": "Om oor 'n lang tyd te veel vetterige voedsel te eet, kan met hartsiekte verband hou. Dit kan dus help om minder daarvan te eet."
       },
       "answer": "a",
       "mixUps": {
@@ -2951,7 +2951,7 @@
           "c": "meer suiker in tee gooi"
         },
         "hint": "Watter voedsel hou verband met tandbederf?",
-        "why": "Te veel suiker hou verband met tandbederf, so om minder lekkers en soet drankies te eet en te drink, verminder die kans daarop."
+        "why": "Te veel suiker hou verband met tandbederf. As jy minder lekkers en soet drankies eet en drink, is die kans daarop dus kleiner."
       },
       "answer": "a",
       "mixUps": {
@@ -2974,14 +2974,14 @@
         "why": "Too much sugary food and drink over many years can be related to diabetes (type 2). Some people get diabetes for other reasons that have nothing to do with what they ate. Scurvy and kwashiorkor are related to too little of a nutrient."
       },
       "af": {
-        "prompt": "Om baie jare lank baie soet voedsel en drankies te eet, kan met ___ verband hou.",
+        "prompt": "Om baie jare lank baie soet kos te eet en soet drankies te drink, kan met ___ verband hou.",
         "options": {
           "a": "suikersiekte",
           "b": "skeurbuik",
           "c": "kwashiorkor"
         },
         "hint": "Sommige siektes hou verband met te veel van 'n voedsel, en sommige met te min van 'n voedingstof.",
-        "why": "Te veel soet voedsel en drankies oor baie jare kan met suikersiekte (tipe 2-diabetes) verband hou. Sommige mense kry suikersiekte om ander redes wat niks te doen het met wat hulle geëet het nie. Skeurbuik en kwashiorkor hou verband met te min van 'n voedingstof."
+        "why": "Te veel soet kos en drankies oor baie jare kan met suikersiekte (tipe 2-diabetes) verband hou. Sommige mense kry suikersiekte om ander redes wat niks te doen het met wat hulle geëet het nie. Skeurbuik en kwashiorkor hou verband met te min van 'n voedingstof."
       },
       "answer": "a",
       "mixUps": {
@@ -3200,7 +3200,7 @@
           "d": "a rocky shore",
           "e": "a plastic chair"
         },
-        "hint": "Where do living and non-living things live together?",
+        "hint": "Where do you find living and non-living things together?",
         "why": "Rivers, forests, deserts and rocky shores are all ecosystems. A plastic chair is not."
       },
       "af": {
@@ -3212,8 +3212,8 @@
           "d": "'n rotsagtige kus",
           "e": "'n plastiekstoel"
         },
-        "hint": "Waar leef lewende en nie-lewende dinge saam?",
-        "why": "Riviere, woude, woestyne en rotsagtige kus is almal ekosisteme. 'n Plastiekstoel is nie een nie."
+        "hint": "Waar kom lewende en nie-lewende dinge saam voor?",
+        "why": "Riviere, woude, woestyne en rotsagtige kusse is almal ekosisteme. 'n Plastiekstoel is nie een nie."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -3370,7 +3370,7 @@
         "options": {
           "a": "Verskillende ekosisteme ondersteun verskillende lewende dinge, en 'n vis het water nodig om in te lewe.",
           "b": "Alle ekosisteme het dieselfde lewende dinge, so 'n vis kan in albei woon.",
-          "c": "'n Vis het net voedsel nodig, nie water nie, so die woestyn het te min voedsel."
+          "c": "'n Vis het net voedsel nodig, nie water nie, dus het die woestyn te min voedsel."
         },
         "hint": "Wat het 'n vis om hom nodig?",
         "why": "Verskillende ekosisteme ondersteun verskillende soorte lewende dinge. 'n Vis het water nodig om in te lewe, wat 'n rivier het en 'n woestyn nie."
@@ -3393,7 +3393,7 @@
       "af": {
         "prompt": "'n Berg is ook 'n ekosisteem.",
         "hint": "Hang lewende en nie-lewende dinge op 'n berg van mekaar af?",
-        "why": "Waar: berge, soos riviere, see, woestyne en woude, is ekosisteme. Hulle ondersteun hul eie soorte lewende dinge."
+        "why": "Waar: berge, soos riviere, die see, woestyne en woude, is ekosisteme. Hulle ondersteun hul eie soorte lewende dinge."
       },
       "answer": "true",
       "mixUps": {
@@ -3602,7 +3602,7 @@
           "c": "Dit bly dieselfde."
         },
         "hint": "Biodiversiteit gaan oor hoeveel verskillende soorte lewende dinge daar is.",
-        "why": "Biodiversiteit is die verskeidenheid verskillende soorte lewende dinge. Met net een gewas is daar baie minder soorte, so biodiversiteit daal."
+        "why": "Biodiversiteit is die verskeidenheid verskillende soorte lewende dinge. Met net een gewas is daar baie minder soorte, dus is daar minder biodiversiteit."
       },
       "answer": "a",
       "mixUps": {
@@ -3705,7 +3705,7 @@
       "af": {
         "prompt": "'n Voedselweb wys watter lewende dinge watter ander lewende dinge eet.",
         "hint": "'n Voedselweb gaan oor voedingsverhoudings.",
-        "why": "Waar: 'n voedselweb wys hoe plante en diere in 'n ekosisteem verbind is deur wat wat eet."
+        "why": "Waar: 'n voedselweb wys hoe plante en diere in 'n ekosisteem verbind is deur wat hulle eet."
       },
       "answer": "true",
       "mixUps": {
@@ -3730,13 +3730,13 @@
       "af": {
         "prompt": "Hoekom word dit 'n voedselweb genoem, en nie net een reguit lyn nie?",
         "options": {
-          "a": "Die meeste diere eet, en word geëet deur, meer as een soort lewende ding, so die skakels kruis.",
+          "a": "Die meeste diere eet meer as een soort lewende ding en word deur meer as een soort geëet, dus kruis die skakels.",
           "b": "Elke dier eet net een soort voedsel.",
           "c": "Dit wys waar elke dier woon.",
           "d": "Plante eet die diere daarin."
         },
         "hint": "Eet 'n voël net een soort voedsel?",
-        "why": "Die meeste diere eet meer as een soort voedsel, en word deur meer as een soort dier geëet, so die voedingskakels kruis soos 'n web."
+        "why": "Die meeste diere eet meer as een soort voedsel, en word deur meer as een soort dier geëet, dus kruis die voedingskakels soos 'n web."
       },
       "answer": "a",
       "mixUps": {
@@ -3767,7 +3767,7 @@
           "c": "Die wildsbok woon in die gras."
         },
         "hint": "Die pyl wys na die eter.",
-        "why": "Die pyl wys van die voedsel na die eter, so 'gras → wildsbok' beteken die wildsbok eet die gras."
+        "why": "Die pyl wys van die voedsel na die eter, dus beteken 'gras → wildsbok' dat die wildsbok die gras eet."
       },
       "answer": "a",
       "mixUps": {
@@ -3813,7 +3813,7 @@
         "why": "False: plants and animals in a food web are connected by what they eat. Birds that eat grasshoppers would have less food."
       },
       "af": {
-        "prompt": "As al die sprinkane in 'n grasveld sou verdwyn, sal die voëls wat hulle eet, glad nie geraak word nie.",
+        "prompt": "As al die sprinkane in 'n grasveld verdwyn, sal die voëls wat hulle eet, glad nie geraak word nie.",
         "hint": "In 'n voedselweb is lewende dinge verbind.",
         "why": "Onwaar: plante en diere in 'n voedselweb is verbind deur wat hulle eet. Voëls wat sprinkane eet, sal minder voedsel hê."
       },
@@ -3839,12 +3839,12 @@
       "af": {
         "prompt": "Op 'n plaas word baie slange doodgemaak. Gou is daar baie meer muise wat die oes eet. Hoekom?",
         "options": {
-          "a": "Slange eet muise, so met minder slange word minder muise geëet.",
+          "a": "Slange eet muise. As daar minder slange is, word daar dus minder muise geëet.",
           "b": "Slange het voedsel vir die muise gemaak, soos plante doen.",
           "c": "Slange en muise is nie verbind nie; dit is net toeval."
         },
         "hint": "Wie eet die muise?",
-        "why": "Slange en muise is in die voedselweb verbind: slange eet muise. Met minder slange word minder muise geëet, so daar is meer muise."
+        "why": "Slange en muise is in die voedselweb verbind: slange eet muise. Met minder slange word minder muise geëet, dus is daar meer muise."
       },
       "answer": "a",
       "mixUps": {
@@ -3989,7 +3989,7 @@
           "d": "'n produseerder"
         },
         "hint": "Dit eet net ander diere.",
-        "why": "'n Leeu eet net diere, so dit is 'n karnivoor."
+        "why": "'n Leeu eet net diere, dus is dit 'n karnivoor."
       },
       "answer": "a",
       "mixUps": {
@@ -4050,7 +4050,7 @@
           "c": "produseerder"
         },
         "hint": "Eet 'n sebra plante, diere of albei?",
-        "why": "'n Dier wat net plante eet, is 'n herbivoor. 'n Sebra eet gras, so dit is 'n herbivoor."
+        "why": "'n Dier wat net plante eet, is 'n herbivoor. 'n Sebra eet gras, dus is dit 'n herbivoor."
       },
       "answer": "a",
       "mixUps": {
@@ -4255,7 +4255,7 @@
           "c": "Dooie blare verdwyn sommer vanself."
         },
         "hint": "Wie breek dooie plantmateriaal af?",
-        "why": "Ontbinders breek die dooie blare af en gee hul voedingstowwe terug aan die grond, so die blare stapel nie vir altyd op nie."
+        "why": "Ontbinders breek die dooie blare af en gee hul voedingstowwe terug aan die grond, dus hoop die blare nie vir altyd op nie."
       },
       "answer": "a",
       "mixUps": {
@@ -4278,14 +4278,14 @@
         "why": "Without decomposers, dead plants and animals would not be broken down. They would pile up, and their nutrients would not return to the soil."
       },
       "af": {
-        "prompt": "Wat sal in 'n woud gebeur as daar geen ontbinders was nie?",
+        "prompt": "Wat sou in 'n woud gebeur as daar geen ontbinders was nie?",
         "options": {
-          "a": "Dooie plante en diere sal opstapel, en voedingstowwe sal nie terug in die grond gaan nie.",
-          "b": "Niks sal in die woud verander nie.",
-          "c": "Die dooie materiaal sal steeds vanself verdwyn."
+          "a": "Dooie plante en diere sou ophoop, en voedingstowwe sou nie na die grond teruggaan nie.",
+          "b": "Niks sou in die woud verander nie.",
+          "c": "Die dooie materiaal sou steeds vanself verdwyn."
         },
         "hint": "Watter werk doen ontbinders?",
-        "why": "Sonder ontbinders sal dooie plante en diere nie afgebreek word nie. Hulle sal opstapel, en hul voedingstowwe sal nie na die grond teruggaan nie."
+        "why": "Sonder ontbinders sou dooie plante en diere nie afgebreek word nie. Hulle sou ophoop, en hul voedingstowwe sou nie na die grond teruggaan nie."
       },
       "answer": "a",
       "mixUps": {
@@ -4411,7 +4411,7 @@
           "d": "'n skaduwee"
         },
         "hint": "Alle materie bestaan uit deeltjies.",
-        "why": "Ys, water en die lug is almal materie, so almal bestaan uit deeltjies. 'n Skaduwee is nie materie nie: dit is waar lig geblokkeer word."
+        "why": "Ys, water en die lug is almal materie, dus bestaan almal uit deeltjies. 'n Skaduwee is nie materie nie: dit is waar lig geblokkeer word."
       },
       "answer": ["a", "b", "c"]
     },
@@ -4449,7 +4449,7 @@
         "why": "Milk is a liquid, a stone is a solid and air is a gas, but all matter is made up of particles."
       },
       "af": {
-        "prompt": "Wat het melk, 'n klip en die lug almal in gemeen?",
+        "prompt": "Wat het melk, 'n klip en die lug almal gemeen?",
         "options": {
           "a": "Hulle bestaan almal uit deeltjies.",
           "b": "Hulle is almal vloeistowwe.",
@@ -4543,7 +4543,7 @@
           "c": "Nie een nie: net vaste stowwe bestaan uit deeltjies."
         },
         "hint": "Kan jy die deeltjies in sap sien?",
-        "why": "Sap ('n vloeistof) en lug ('n gas) is albei materie, so albei bestaan uit deeltjies. Alle deeltjies is heeltemal te klein om te sien."
+        "why": "Sap ('n vloeistof) en lug ('n gas) is albei materie, dus bestaan albei uit deeltjies. Alle deeltjies is heeltemal te klein om te sien."
       },
       "answer": "a",
       "mixUps": {
@@ -4639,11 +4639,11 @@
         "prompt": "Water kan gegooi word, maar 'n baksteen nie. Hoekom?",
         "options": {
           "a": "In water kan die deeltjies om mekaar beweeg; in 'n baksteen vibreer hulle net op hul plek.",
-          "b": "Water het geen deeltjies nie, so niks hou dit bymekaar nie.",
+          "b": "Water het geen deeltjies nie, dus hou niks dit bymekaar nie.",
           "c": "Die deeltjies in water is ver uitmekaar, soos in 'n gas."
         },
         "hint": "Dink aan hoe die deeltjies kan beweeg.",
-        "why": "In 'n vloeistof kan die deeltjies om mekaar beweeg, so dit vloei. In 'n vaste stof vibreer hulle net op een plek."
+        "why": "In 'n vloeistof kan die deeltjies om mekaar beweeg, dus vloei dit. In 'n vaste stof vibreer hulle net op een plek."
       },
       "answer": "a",
       "mixUps": {
@@ -4842,7 +4842,7 @@
           "c": "Lugdeeltjies is in 'n reëlmatige patroon gepak."
         },
         "hint": "Waar is daar ruimte om die deeltjies in te druk?",
-        "why": "In 'n gas is die spasies tussen die deeltjies groot, so hulle kan nader aan mekaar gedruk word. In 'n vloeistof is die spasies klein."
+        "why": "In 'n gas is die spasies tussen die deeltjies groot, dus kan hulle nader aan mekaar gedruk word. In 'n vloeistof is die spasies klein."
       },
       "answer": "a",
       "mixUps": {
@@ -4869,10 +4869,10 @@
         "options": {
           "a": "Die gasdeeltjies beweeg in alle rigtings en versprei.",
           "b": "Die gasdeeltjies bly op een plek, soos in 'n vaste stof.",
-          "c": "'n Reuk het geen deeltjies nie, so dit is oral tegelyk."
+          "c": "'n Reuk het geen deeltjies nie, dus is dit oral tegelyk."
         },
         "hint": "Hoe beweeg gasdeeltjies?",
-        "why": "Die parfuum gee 'n gas af. Gasdeeltjies is ver uitmekaar en beweeg in alle rigtings, so hulle versprei deur die hele kamer."
+        "why": "Die parfuum gee 'n gas af. Gasdeeltjies is ver uitmekaar en beweeg in alle rigtings, dus versprei hulle deur die hele kamer."
       },
       "answer": "a",
       "mixUps": {
@@ -5164,7 +5164,7 @@
           "c": "nat beton (sement, sand, klippe en water)"
         },
         "hint": "Watter een het net een stof in?",
-        "why": "Suiwer suiker is een stof. Gemengde neute en beton (sement, sand, klippe en water) het elk minstens twee stowwe, so hulle is mengsels."
+        "why": "Suiwer suiker is een stof. Gemengde neute en beton (sement, sand, klippe en water) het elk minstens twee stowwe, dus is hulle mengsels."
       },
       "answer": "a",
       "mixUps": {
@@ -5347,7 +5347,7 @@
           "c": "Dit lyk deurgaans dieselfde, soos 'n oplossing."
         },
         "hint": "Kan jy elke deel sien?",
-        "why": "In sommige mengsels is die verskillende stowwe ná die meng steeds duidelik sigbaar, so jy kan die rosyne sien en uithaal."
+        "why": "In sommige mengsels is die verskillende stowwe ná die meng steeds duidelik sigbaar, dus kan jy die rosyne sien en uithaal."
       },
       "answer": "a",
       "mixUps": {
@@ -5410,7 +5410,7 @@
           "2": "jy kan nie meer die vaste stof sien nie"
         },
         "hint": "Los die vaste stof op, of bly die stukke soos hulle is?",
-        "why": "In springmielies en grondboontjies kan jy steeds elke stof duidelik sien. Suiker los in water op, so jy kan dit nie meer sien nie."
+        "why": "In springmielies en grondboontjies kan jy steeds elke stof duidelik sien. Suiker los in water op, dus kan jy dit nie meer sien nie."
       },
       "answer": {
         "a": "1",
@@ -5473,7 +5473,7 @@
         "why": "Let the mixture stand, wait for the mud to settle at the bottom, then pour off (decant) the water on top."
       },
       "af": {
-        "prompt": "Sit die stappe in volgorde om modderwater deur uitsak en afgiet te skei.",
+        "prompt": "Sit die stappe om modderwater deur uitsakking en afgieting te skei, in volgorde.",
         "options": {
           "a": "Gooi die modderwater in 'n fles.",
           "b": "Laat dit staan sonder om dit te skud.",
@@ -5504,7 +5504,7 @@
         "options": {
           "a": "Die sandkorrels pas deur die gate, maar die klippe is te groot.",
           "b": "Die sif los die sand op.",
-          "c": "Die klippe is swaarder, so hulle dryf."
+          "c": "Die klippe is swaarder, dus dryf hulle."
         },
         "hint": "Dink aan die grootte van die gate.",
         "why": "Die sandkorrels is klein genoeg om deur die gate te val, maar die klippe is te groot."
@@ -5657,8 +5657,8 @@
         "prompt": "Hoekom moet jy modderwater 'n ruk lank stil laat staan voordat jy dit afgiet?",
         "options": {
           "a": "Die modder het tyd nodig om na onder te sak, sodat die helderder water afgegooi kan word.",
-          "b": "Om stil te staan, laat die modder oplos.",
-          "c": "Om stil te staan, maak die kieme in die water dood."
+          "b": "Die modder los op wanneer die water stilstaan.",
+          "c": "Die kieme in die water gaan dood wanneer die water stilstaan."
         },
         "hint": "Wat gebeur met modder as jy wag?",
         "why": "Uitsak neem tyd: die modder sak na onder, sodat die helderder water bo-op dan afgegooi kan word."
@@ -5756,7 +5756,7 @@
         "options": {
           "a": "Dit het twee verskillende stowwe, suiker en water, wat gemeng is.",
           "b": "Dit is nie 'n mengsel nie, want jy kan die suiker nie sien nie.",
-          "c": "Die suiker het verdwyn, so dit is net water."
+          "c": "Die suiker het verdwyn, dus is dit net water."
         },
         "hint": "Hoeveel stowwe is daarin?",
         "why": "Suikerwater het twee verskillende stowwe, suiker en water, wat gemeng is. Oplossings is ook mengsels, selfs as jy die vaste stof nie kan sien nie."
@@ -5817,7 +5817,7 @@
           "c": "Oplossings is glad nie mengsels nie."
         },
         "hint": "Is sand in water 'n oplossing?",
-        "why": "Alle oplossings is mengsels, maar nie alle mengsels is oplossings nie. Sand in water is 'n mengsel, maar die sand los nie op nie, so dit is nie 'n oplossing nie."
+        "why": "Alle oplossings is mengsels, maar nie alle mengsels is oplossings nie. Sand in water is 'n mengsel, maar die sand los nie op nie, dus is dit nie 'n oplossing nie."
       },
       "answer": "a",
       "mixUps": {
@@ -5853,7 +5853,7 @@
           "2": "'n mengsel wat nie 'n oplossing is nie"
         },
         "hint": "Los die vaste stof in die water op?",
-        "why": "Sout los op, so soutwater is 'n mengsel wat ook 'n oplossing is. Sand los nie op nie, so sand in water is 'n mengsel, maar nie 'n oplossing nie."
+        "why": "Sout los op, dus is soutwater 'n mengsel wat ook 'n oplossing is. Sand los nie op nie, dus is sand in water 'n mengsel, maar nie 'n oplossing nie."
       },
       "answer": {
         "a": "1",
@@ -5879,10 +5879,10 @@
         "options": {
           "a": "Albei: 'n oplossing is 'n spesiale soort mengsel.",
           "b": "Net Pieter: 'n oplossing kan nie 'n mengsel wees nie.",
-          "c": "Nie een nie: die heuning het verdwyn, so dit is net tee."
+          "c": "Nie een nie: die heuning het verdwyn, dus is dit net tee."
         },
         "hint": "Kan iets terselfdertyd 'n oplossing en 'n mengsel wees?",
-        "why": "Albei is reg. Die heuning het opgelos, so die tee is 'n oplossing, en elke oplossing is ook 'n mengsel."
+        "why": "Albei is reg. Die heuning het opgelos, dus is die tee 'n oplossing, en elke oplossing is ook 'n mengsel."
       },
       "answer": "a",
       "mixUps": {
@@ -5913,7 +5913,7 @@
           "c": "sand",
           "d": "klein klippies"
         },
-        "hint": "Watter een los op en kan nie gesien word ná roer nie?",
+        "hint": "Watter van hulle los op, sodat jy dit ná die roer nie meer kan sien nie?",
         "why": "Suiker en sout los in water op om oplossings te maak. Sand los nie op nie."
       },
       "answer": ["a", "b"]
@@ -5957,7 +5957,7 @@
         "why": "True: sugar and water mixed together make a solution."
       },
       "af": {
-        "prompt": "Om suiker in water te meng, maak 'n oplossing.",
+        "prompt": "As jy suiker in water meng, kry jy 'n oplossing.",
         "hint": "Los suiker in water op?",
         "why": "Waar: suiker en water wat saam gemeng word, maak 'n oplossing."
       },
@@ -6068,7 +6068,7 @@
           "2": "dit los nie op nie; die stukkies kan steeds gesien word"
         },
         "hint": "Watter vaste stof is oplosbaar?",
-        "why": "Bruinsuiker los in water op en maak 'n oplossing. Mieliemeel los nie op nie, so die stukkies kan steeds gesien word."
+        "why": "Bruinsuiker los in water op en maak 'n oplossing. Mieliemeel los nie op nie, dus kan jy die stukkies steeds sien."
       },
       "answer": {
         "a": "1",
@@ -6166,7 +6166,7 @@
           "c": "Dit het gesink en kruip onder weg."
         },
         "hint": "Proe die water.",
-        "why": "Die suiker is steeds daar: dit het opgelos en deur die water versprei, so die oplossing proe soet."
+        "why": "Die suiker is steeds daar: dit het opgelos en deur die water versprei, dus proe die oplossing soet."
       },
       "answer": "a",
       "mixUps": {
@@ -6295,12 +6295,12 @@
       "af": {
         "prompt": "Kagiso roer 'n lepel kitskoffiepoeier in warm water totdat alles oplos. Hoe lyk die koffie?",
         "options": {
-          "a": "eweredig bruin deurgaans, sonder korrels wat jy kan sien",
+          "a": "oral ewe bruin, sonder korrels wat jy kan sien",
           "b": "bruin onder en helder bo",
           "c": "helder water met bruin korrels wat daarin dryf"
         },
         "hint": "'n Oplossing is eenvormig in voorkoms.",
-        "why": "Die koffie het opgelos, so dit vorm 'n oplossing. 'n Oplossing lyk deurgaans dieselfde, en die vaste stof kan nie gesien word nie."
+        "why": "Die koffie het opgelos, dus vorm dit 'n oplossing. 'n Oplossing lyk deurgaans dieselfde, en die vaste stof kan nie gesien word nie."
       },
       "answer": "a",
       "mixUps": {
@@ -6326,7 +6326,7 @@
         "why": "Salt is the solute (the soluble solid) and water is the solvent."
       },
       "af": {
-        "prompt": "In soutwater, pas elke woord by wat dit is.",
+        "prompt": "Wat is elke stof in soutwater? Pas elke woord by die regte stof.",
         "options": {
           "a": "opgeloste stof",
           "b": "oplosmiddel"
@@ -6387,7 +6387,7 @@
         "why": "Water is the solvent; sugar is the solute that dissolves in it."
       },
       "af": {
-        "prompt": "In suikerwater, watter een is die oplosmiddel?",
+        "prompt": "Watter een is die oplosmiddel in suikerwater?",
         "options": {
           "a": "die water",
           "b": "die suiker"
@@ -6545,7 +6545,7 @@
           "e": "Die sout is die oplosmiddel."
         },
         "hint": "Die opgeloste stof is wat oplos; die oplosmiddel is waarin dit oplos.",
-        "why": "Die sout los op, so dit is oplosbaar en dit is die opgeloste stof. Die water is die oplosmiddel, die vloeistof waarin die sout oplos."
+        "why": "Die sout los op, dus is dit oplosbaar en is dit die opgeloste stof. Die water is die oplosmiddel, die vloeistof waarin die sout oplos."
       },
       "answer": ["a", "b", "c"]
     },
@@ -6561,7 +6561,7 @@
       "af": {
         "prompt": "Jy kan sout uit soutwater terugkry deur dit deur 'n filter te gooi.",
         "hint": "Opgeloste soutdeeltjies is tussen die waterdeeltjies versprei.",
-        "why": "Onwaar: die stowwe in 'n oplossing kan nie deur sif, filtreer, met die hand sorteer, uitsak of afgiet geskei word nie."
+        "why": "Onwaar: die stowwe in 'n oplossing kan nie geskei word deur te sif, te filtreer, met die hand te sorteer, te laat uitsak of af te giet nie."
       },
       "answer": "false",
       "mixUps": {
@@ -6651,7 +6651,7 @@
           "e": "die water laat verdamp"
         },
         "hint": "Net een hiervan werk vir 'n oplossing.",
-        "why": "Die stowwe in 'n oplossing kan nie deur sif, filtreer, met die hand sorteer, of uitsak en afgiet geskei word nie. As die water verdamp, bly die sout agter."
+        "why": "Die stowwe in 'n oplossing kan nie geskei word deur te sif, te filtreer, met die hand te sorteer, of te laat uitsak en af te giet nie. As die water verdamp, bly die sout agter."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -6667,7 +6667,7 @@
       "af": {
         "prompt": "As jy suikerwater 'n dag lank laat staan, sak die suiker na onder, sodat jy die water daarvan kan afgiet.",
         "hint": "Sink opgeloste suiker?",
-        "why": "Onwaar: opgeloste suiker bly deur die water versprei. Die stowwe in 'n oplossing kan nie deur uitsak en afgiet geskei word nie."
+        "why": "Onwaar: opgeloste suiker bly deur die water versprei. Die stowwe in 'n oplossing kan nie deur uitsakking en afgieting geskei word nie."
       },
       "answer": "false",
       "mixUps": {
@@ -6694,7 +6694,7 @@
           "b": "tee wat nie meer soet is nie: die suiker bly in die siffie"
         },
         "hint": "Wat kan 'n siffie vang, en wat nie?",
-        "why": "Die siffie vang die teeblare, maar die opgeloste suiker is tussen die waterdeeltjies versprei, so dit gaan deur. Die tee is steeds soet."
+        "why": "Die siffie vang die teeblare, maar die opgeloste suiker is tussen die waterdeeltjies versprei, dus gaan dit deur. Die tee is steeds soet."
       },
       "answer": "a",
       "mixUps": {
@@ -6733,7 +6733,7 @@
           "3": "sif"
         },
         "hint": "Watter mengsel is 'n oplossing? Net een van hierdie metodes werk vir 'n oplossing.",
-        "why": "Filtreer vang sand, en sif skei klippies van sand. Soutwater is 'n oplossing, so jy kry die sout net terug as jy die water laat verdamp."
+        "why": "Filtreer vang sand, en sif skei klippies van sand. Soutwater is 'n oplossing, dus kry jy die sout net terug as jy die water laat verdamp."
       },
       "answer": {
         "a": "1",
@@ -6761,7 +6761,7 @@
           "b": "groter"
         },
         "hint": "Vergelyk die grootte van 'n deeltjie met die grootte van die gaatjies in 'n lap.",
-        "why": "Opgeloste deeltjies is baie kleiner as die gaatjies in 'n lap, so hulle gaan saam met die water deur. Om deur 'n lap te sif, kan nie 'n oplossing skei nie."
+        "why": "Opgeloste deeltjies is baie kleiner as die gaatjies in 'n lap, dus gaan hulle saam met die water deur. Om deur 'n lap te sif, kan nie 'n oplossing skei nie."
       },
       "answer": "a",
       "mixUps": {
@@ -6923,7 +6923,7 @@
           "d": "Die bakkie is heeltemal leeg."
         },
         "hint": "Watter deel van soutwater kan die lug in gaan?",
-        "why": "Die water (die oplosmiddel) het in die lug in verdamp. Die sout (die opgeloste stof) verdamp nie, so soutkristalle bly in die bakkie agter."
+        "why": "Die water (die oplosmiddel) het in die lug in verdamp. Die sout (die opgeloste stof) verdamp nie, dus bly soutkristalle in die bakkie agter."
       },
       "answer": ["a", "b"]
     },
@@ -7051,7 +7051,7 @@
           "b": "gate in die glas",
           "c": "lug bo"
         },
-        "hint": "Waterdeeltjies is dig gepak, maar nie met niks tussen hulle nie.",
+        "hint": "Waterdeeltjies is dig gepak, maar daar is nog klein openinge tussen hulle.",
         "why": "Deeltjies van die opgeloste stof versprei in die spasies tussen die oplosmiddeldeeltjies."
       },
       "answer": "a"
@@ -7127,7 +7127,7 @@
           "c": "Die suiker het in water verander."
         },
         "hint": "Waar is die suikerdeeltjies?",
-        "why": "Die opgeloste suikerdeeltjies is eweredig in die spasies tussen die waterdeeltjies versprei, so elke slukkie het 'n bietjie suiker in."
+        "why": "Die opgeloste suikerdeeltjies is eweredig in die spasies tussen die waterdeeltjies versprei, dus het elke slukkie 'n bietjie suiker in."
       },
       "answer": "a",
       "mixUps": {
@@ -7187,7 +7187,7 @@
           "d": "Die soutdeeltjies lê op 'n hoop onder in die glas."
         },
         "hint": "Is die sout nog daar? Waar is sy deeltjies?",
-        "why": "Die soutdeeltjies is nog daar. Hulle het in die ruimtes tussen die waterdeeltjies versprei, so die sout kan nie gesien word nie."
+        "why": "Die soutdeeltjies is nog daar. Hulle het in die ruimtes tussen die waterdeeltjies versprei, dus kan jy die sout nie sien nie."
       },
       "answer": ["a", "b"]
     },
@@ -7208,12 +7208,12 @@
       "af": {
         "prompt": "Wanneer is 'n oplossing versadig?",
         "options": {
-          "a": "wanneer geen opgeloste stof meer daarin kan oplos nie",
+          "a": "wanneer daar nie nog opgeloste stof in kan oplos nie",
           "b": "wanneer dit baie warm is",
           "c": "wanneer die opgeloste stof eers bygevoeg word"
         },
         "hint": "Dink aan suiker byvoeg tot dit onder bly lê.",
-        "why": "'n Oplossing is versadig wanneer geen opgeloste stof meer in daardie hoeveelheid oplosmiddel kan oplos nie."
+        "why": "'n Oplossing is versadig wanneer daar nie nog opgeloste stof in daardie hoeveelheid oplosmiddel kan oplos nie."
       },
       "answer": "a"
     },
@@ -7229,7 +7229,7 @@
       "af": {
         "prompt": "Jy kan aanhou om al hoe meer sout in een koppie water op te los, sonder einde.",
         "hint": "Wat gebeur wanneer die sout ophou oplos?",
-        "why": "Onwaar: sodra die oplossing versadig is, kan geen opgeloste stof meer in daardie hoeveelheid water oplos nie."
+        "why": "Onwaar: sodra die oplossing versadig is, kan daar nie nog sout in daardie hoeveelheid water oplos nie."
       },
       "answer": "false",
       "mixUps": {
@@ -7251,14 +7251,14 @@
         "why": "The solution is saturated: no more sugar can dissolve in that amount of water."
       },
       "af": {
-        "prompt": "Lebo hou aan om suiker by 'n glas water te voeg. Na 'n rukkie bly suiker onder lê, al roer sy hoe baie. Hoekom?",
+        "prompt": "Lebo hou aan om suiker by 'n glas water te voeg. Ná 'n rukkie bly suiker onder lê, al roer sy hoe baie. Hoekom?",
         "options": {
-          "a": "Die oplossing is versadig: geen suiker meer kan in soveel water oplos nie.",
+          "a": "Die oplossing is versadig: daar kan nie nog suiker in soveel water oplos nie.",
           "b": "Suiker los nooit in water op nie.",
           "c": "Sy roer in die ander rigting."
         },
         "hint": "Is daar 'n grens aan hoeveel kan oplos?",
-        "why": "Die oplossing is versadig: geen suiker meer kan in daardie hoeveelheid water oplos nie."
+        "why": "Die oplossing is versadig: daar kan nie nog suiker in daardie hoeveelheid water oplos nie."
       },
       "answer": "a",
       "mixUps": {
@@ -7280,13 +7280,13 @@
         "why": "A solution is saturated when no more solute can dissolve in that amount of solvent. Insoluble means a solid does not dissolve at all."
       },
       "af": {
-        "prompt": "'n Oplossing waarin geen opgeloste stof meer kan oplos nie, word 'n ___ oplossing genoem.",
+        "prompt": "'n Oplossing waarin daar nie nog opgeloste stof kan oplos nie, word 'n ___ oplossing genoem.",
         "options": {
           "a": "versadigde",
           "b": "onoplosbare"
         },
         "hint": "Dit is 'vol' opgeloste stof.",
-        "why": "'n Oplossing is versadig wanneer geen opgeloste stof meer in daardie hoeveelheid oplosmiddel kan oplos nie. Onoplosbaar beteken 'n vaste stof los glad nie op nie."
+        "why": "'n Oplossing is versadig wanneer daar nie nog opgeloste stof in daardie hoeveelheid oplosmiddel kan oplos nie. Onoplosbaar beteken 'n vaste stof los glad nie op nie."
       },
       "answer": "a",
       "mixUps": {
@@ -7313,7 +7313,7 @@
           "b": "Dit los op soos die res."
         },
         "hint": "Kan 'n versadigde oplossing nog oplos?",
-        "why": "'n Versadigde oplossing kan geen opgeloste stof meer in daardie hoeveelheid water oplos nie, so die ekstra sout bly onopgelos onder lê."
+        "why": "'n Versadigde oplossing kan nie nog sout oplos nie, dus bly die ekstra sout onopgelos onder lê."
       },
       "answer": "a",
       "mixUps": {
@@ -7342,7 +7342,7 @@
           "c": "Ja: sout los nooit in water op nie."
         },
         "hint": "Het van die sout opgelos?",
-        "why": "Nee. Sout is oplosbaar: baie daarvan het wel opgelos. Die water is versadig, so dit kan nie nog sout oplos nie."
+        "why": "Nee. Sout is oplosbaar: baie daarvan het wel opgelos. Die water is versadig, dus kan dit nie nog sout oplos nie."
       },
       "answer": "a",
       "mixUps": {
@@ -7369,8 +7369,8 @@
           "a": "'n beker met 1 liter water",
           "b": "'n koppie met 250 ml water"
         },
-        "hint": "Versadig hang af van die hoeveelheid oplosmiddel.",
-        "why": "'n Oplossing is versadig wanneer geen opgeloste stof meer in 'n gegewe hoeveelheid oplosmiddel kan oplos nie. Meer water kan meer suiker oplos."
+        "hint": "Hoeveel suiker kan oplos, hang af van hoeveel oplosmiddel daar is.",
+        "why": "'n Oplossing is versadig wanneer daar nie nog opgeloste stof in 'n gegewe hoeveelheid oplosmiddel kan oplos nie. Meer water kan meer suiker oplos."
       },
       "answer": "a",
       "mixUps": {
@@ -7399,7 +7399,7 @@
           "c": "Enige ekstra sout bly onder lê, hoeveel hy ook al roer."
         },
         "hint": "Daar is 'n grens aan hoeveel sout een koppie water kan oplos.",
-        "why": "Eers los die sout op. Wanneer geen sout meer in daardie hoeveelheid water kan oplos nie, is die oplossing versadig, en enige ekstra sout bly onder lê."
+        "why": "Eers los die sout op. Wanneer daar nie nog sout in daardie hoeveelheid water kan oplos nie, is die oplossing versadig, en enige ekstra sout bly onder lê."
       },
       "answer": ["a", "b", "c"]
     },
@@ -7426,7 +7426,7 @@
           "c": "suiker",
           "d": "sout"
         },
-        "hint": "Watter sou jy steeds onder in die glas sien?",
+        "hint": "Watter van hierdie sou jy steeds onder in die glas sien?",
         "why": "Sand en klein klippies los nie in water op nie; suiker en sout wel."
       },
       "answer": ["a", "b"]
@@ -7520,12 +7520,12 @@
       "af": {
         "prompt": "Sand word in water geroer. Later lê die sand onder en die water bo-op is helder. Hoekom?",
         "options": {
-          "a": "Sand is onoplosbaar, so dit vorm nie 'n oplossing nie en dit sak.",
+          "a": "Sand is onoplosbaar, dus vorm dit nie 'n oplossing nie en sak dit.",
           "b": "Die water is versadig met sand.",
           "c": "Sand is oplosbaar, maar dit het meer roer nodig."
         },
         "hint": "Vorm sand 'n oplossing?",
-        "why": "Sand is onoplosbaar: dit vorm nie 'n oplossing in water nie, so dit sak na onder."
+        "why": "Sand is onoplosbaar: dit vorm nie 'n oplossing in water nie, dus sak dit na onder."
       },
       "answer": "a",
       "mixUps": {
@@ -7578,9 +7578,9 @@
         "why": "True: an insoluble solid does not form a solution, so filter paper can catch it while the water passes through."
       },
       "af": {
-        "prompt": "'n Onoplosbare vaste stof, soos sand, kan deur filtreer van water geskei word.",
+        "prompt": "'n Onoplosbare vaste stof, soos sand, kan deur filtrasie van water geskei word.",
         "hint": "Gaan sand deur filtreerpapier?",
-        "why": "Waar: 'n onoplosbare vaste stof vorm nie 'n oplossing nie, so filtreerpapier kan dit vang terwyl die water deurgaan."
+        "why": "Waar: 'n onoplosbare vaste stof vorm nie 'n oplossing nie, dus kan filtreerpapier dit vang terwyl die water deurgaan."
       },
       "answer": "true",
       "mixUps": {
@@ -7609,7 +7609,7 @@
           "c": "Die water het versadig geraak met koekmeel."
         },
         "hint": "Kan jy deur 'n oplossing sien?",
-        "why": "Koekmeel is onoplosbaar in koue water. Dit los nie op nie, so sy klein stukkies bly in die water gemeng en maak dit troebel. 'n Oplossing is helder."
+        "why": "Koekmeel is onoplosbaar in koue water. Dit los nie op nie, dus bly sy klein stukkies in die water gemeng en maak dit troebel. 'n Oplossing is helder."
       },
       "answer": "a",
       "mixUps": {
@@ -7685,7 +7685,7 @@
         "why": "True: stirring or shaking the mixture is one of the factors that affect the rate of dissolving."
       },
       "af": {
-        "prompt": "Om 'n mengsel te roer, laat die vaste stof vinniger oplos.",
+        "prompt": "As jy 'n mengsel roer, los die vaste stof vinniger op.",
         "hint": "Hoekom roer ons ons tee?",
         "why": "Waar: roer of skud is een van die faktore wat die tempo van oplos beïnvloed."
       },
@@ -7788,7 +7788,7 @@
         "why": "Hot and stirred is fastest. Hot but not stirred is slower. Cold and not stirred is slowest, because both helpers are missing."
       },
       "af": {
-        "prompt": "Elke koppie kry dieselfde lepel suiker. Sit die koppies in volgorde van die vinnigste tot die stadigste oplos.",
+        "prompt": "Elke koppie kry dieselfde lepel suiker. In watter koppie los die suiker die vinnigste op? Sit die koppies in volgorde, van vinnigste tot stadigste.",
         "options": {
           "a": "warm water, geroer",
           "b": "warm water, nie geroer nie",
@@ -7813,13 +7813,13 @@
         "why": "Stirring or shaking the mixture makes the solid dissolve faster."
       },
       "af": {
-        "prompt": "Om 'n toe bottel water en sappoeier te skud, laat die poeier ___ oplos.",
+        "prompt": "As jy 'n toe bottel water en sappoeier skud, los die poeier ___ op.",
         "options": {
           "a": "vinniger",
           "b": "stadiger"
         },
         "hint": "Skud werk soos roer.",
-        "why": "Om die mengsel te roer of te skud, laat die vaste stof vinniger oplos."
+        "why": "As jy die mengsel roer of skud, los die vaste stof vinniger op."
       },
       "answer": "a",
       "mixUps": {
@@ -7924,7 +7924,7 @@
       "af": {
         "prompt": "Growwe sout los vinniger op as dieselfde hoeveelheid fyn sout in dieselfde water.",
         "hint": "Watter een het kleiner korrels?",
-        "why": "Onwaar: korrelgrootte beïnvloed die tempo van oplos. Fyn sout het kleiner korrels, so dit los vinniger op as growwe sout."
+        "why": "Onwaar: korrelgrootte beïnvloed die tempo van oplos. Fyn sout het kleiner korrels, dus los dit vinniger op as growwe sout."
       },
       "answer": "false",
       "mixUps": {
@@ -8035,12 +8035,12 @@
       "af": {
         "prompt": "Sipho sit fyn sout in warm water en growwe sout in koue water. Die fyn sout los eerste op. Kan hy sê dit was as gevolg van korrelgrootte?",
         "options": {
-          "a": "Nee: hy het korrelgrootte en temperatuur albei verander, so dit is nie 'n regverdige toets nie.",
-          "b": "Ja: die fyn sout het eerste opgelos, so korrelgrootte was die rede.",
+          "a": "Nee: hy het korrelgrootte en temperatuur albei verander, dus is dit nie 'n regverdige toets nie.",
+          "b": "Ja: die fyn sout het eerste opgelos, dus was korrelgrootte die rede.",
           "c": "Ja: die temperatuur van die water verander nooit hoe vinnig sout oplos nie."
         },
         "hint": "Hoeveel dinge het Sipho verander?",
-        "why": "Nee. Hy het die korrelgrootte en die watertemperatuur albei verander, so dit is nie 'n regverdige toets nie. Om korrelgrootte te toets, mag net die korrelgrootte verander."
+        "why": "Nee. Hy het die korrelgrootte en die watertemperatuur albei verander, dus is dit nie 'n regverdige toets nie. Om korrelgrootte te toets, mag net die korrelgrootte verander."
       },
       "answer": "a",
       "mixUps": {
@@ -8058,9 +8058,9 @@
         "why": "True: in the environment, many substances mix or dissolve in water."
       },
       "af": {
-        "prompt": "In die omgewing meng of los baie dinge in water op.",
+        "prompt": "In die omgewing meng baie dinge met water of los hulle daarin op.",
         "hint": "Dink aan wat 'n rivier saamdra.",
-        "why": "Waar: in die omgewing meng of los baie stowwe in water op."
+        "why": "Waar: in die omgewing meng baie stowwe met water of los hulle daarin op."
       },
       "answer": "true"
     },
@@ -8081,7 +8081,7 @@
       "af": {
         "prompt": "Hoekom kan rivierwater dinge dra wat jy nie kan sien nie?",
         "options": {
-          "a": "Sommige stowwe los in die water op, so hulle kan nie gesien word nie.",
+          "a": "Sommige stowwe los in die water op, dus kan jy hulle nie sien nie.",
           "b": "Riviere dra net dinge wat jy kan sien.",
           "c": "As water helder lyk, is niks daarin nie."
         },
@@ -8116,7 +8116,7 @@
           "c": "brand"
         },
         "hint": "Soos suiker in tee.",
-        "why": "Baie dinge meng of los in die omgewing in water op."
+        "why": "In die omgewing meng baie dinge met water of los hulle daarin op."
       },
       "answer": "a"
     },
@@ -8143,7 +8143,7 @@
           "c": "sand",
           "d": "plastiekbottels"
         },
-        "hint": "Watter sal jy nie meer sien nie?",
+        "hint": "Watter van hierdie sal jy nie meer sien nie?",
         "why": "Soute uit rotse en grond, en kunsmis, los in rivierwater op. Sand en plastiekbottels meng net met die water; hulle los nie op nie."
       },
       "answer": ["a", "b"]
@@ -8189,7 +8189,7 @@
           "c": "Dit verander in skoon water."
         },
         "hint": "Wat gebeur met kunsmis in water?",
-        "why": "Kunsmis los in water op, so reënwater kan dit na die stroom dra."
+        "why": "Kunsmis los in water op, dus kan reënwater dit na die stroom dra."
       },
       "answer": "a",
       "mixUps": {
@@ -8225,7 +8225,7 @@
           "2": "dit los in die water op"
         },
         "hint": "Watter een is oplosbaar?",
-        "why": "Modder meng met die water, maar los nie op nie, so die water lyk bruin. Seep los in die water op."
+        "why": "Modder meng met die water, maar los nie op nie, dus lyk die water bruin. Seep los in die water op."
       },
       "answer": {
         "a": "1",
@@ -8252,7 +8252,7 @@
           "b": "Niks is daarin gemeng nie: die bruin is net die kleur van die rivierbedding."
         },
         "hint": "Waaroor het die reënwater gevloei voordat dit die rivier bereik het?",
-        "why": "Reënwater wat oor die land gevloei het, het grond na die rivier gedra. Die grond is in die water gemeng, so die rivier lyk bruin."
+        "why": "Reënwater wat oor die land gevloei het, het grond na die rivier gedra. Die grond is in die water gemeng, dus lyk die rivier bruin."
       },
       "answer": "a",
       "mixUps": {
@@ -8279,7 +8279,7 @@
         "why": "Plastic is an insoluble pollutant, fertiliser a soluble one, and germs from toilet waste are living pollutants."
       },
       "af": {
-        "prompt": "Pas elke ding wat water besoedel by watter soort dit is.",
+        "prompt": "Pas elke ding wat water besoedel by die regte soort besoedeling.",
         "options": {
           "a": "plastieksakke",
           "b": "kunsmis",
@@ -8324,7 +8324,7 @@
           "d": "blikke",
           "e": "ou bande"
         },
-        "hint": "Watter een los op?",
+        "hint": "Watter van hulle los op?",
         "why": "Seep, kunsmis en insekdoders los in water op en besoedel dit. Blikke en bande is onoplosbare besoedeling."
       },
       "answer": ["a", "b", "c"]
@@ -8347,7 +8347,7 @@
         "prompt": "Hoekom kan rivierwater naby toiletafval mense siek maak, selfs as dit helder lyk?",
         "options": {
           "a": "Dit kan kieme dra wat te klein is om te sien, wat siektes soos diarree veroorsaak.",
-          "b": "Helder water is altyd veilig, so dit kan nie.",
+          "b": "Helder water is altyd veilig, dus kan dit nie.",
           "c": "Net olie en plastiek maak water onveilig."
         },
         "hint": "Sommige besoedeling is lewend en baie klein.",
@@ -8413,7 +8413,7 @@
           "c": "lewende kieme"
         },
         "hint": "Dit los in die water op.",
-        "why": "Insekdoders los in water op, so hulle is oplosbare besoedeling, soos seep, kunsmis en sure."
+        "why": "Insekdoders los in water op, dus is hulle oplosbare besoedeling, soos seep, kunsmis en sure."
       },
       "answer": "a",
       "mixUps": {
@@ -8438,12 +8438,12 @@
       "af": {
         "prompt": "Hoekom kan oplosbare besoedeling, soos gif, moeiliker raakgesien word as 'n ou band in 'n rivier?",
         "options": {
-          "a": "Dit los op, so dit kan nie gesien word nie, maar dit is steeds in die water.",
-          "b": "Oplosbare besoedeling verdwyn, so dit is skadeloos.",
+          "a": "Dit los op, dus kan jy dit nie sien nie, maar dit is steeds in die water.",
+          "b": "Oplosbare besoedeling verdwyn, dus is dit skadeloos.",
           "c": "Net dinge wat jy kan sien, kan water besoedel."
         },
         "hint": "Kan jy 'n opgeloste stof sien?",
-        "why": "Oplosbare besoedeling los op, so dit kan nie gesien word nie, maar dit is steeds in die water en kan lewende dinge skaad."
+        "why": "Oplosbare besoedeling los op, dus kan jy dit nie sien nie, maar dit is steeds in die water en kan lewende dinge skaad."
       },
       "answer": "a",
       "mixUps": {
@@ -8463,7 +8463,7 @@
       "af": {
         "prompt": "Suur wat in 'n stroom inlek, dryf bo-op die water, waar dit maklik gesien kan word, soos olie.",
         "hint": "Is suur 'n oplosbare of 'n onoplosbare besoedelstof?",
-        "why": "Onwaar. Sure is oplosbaar: hulle los in die water op en kan nie gesien word nie. Olie is onoplosbaar, so dit dryf bo-op."
+        "why": "Onwaar. Sure is oplosbaar: hulle los in die water op en kan nie gesien word nie. Olie is onoplosbaar, dus dryf dit bo-op."
       },
       "answer": "false",
       "mixUps": {
@@ -8593,7 +8593,7 @@
         "options": {
           "a": "Die vleiland verwyder van die oplosbare en onoplosbare stowwe uit die water.",
           "b": "Die vleiland se modder maak die water vuiler, nie skoner nie.",
-          "c": "Vleilande is nuttelose grond, so hulle doen niks aan die water nie."
+          "c": "Vleilande is nuttelose grond, dus doen hulle niks aan die water nie."
         },
         "hint": "Wat doen vleilande met die water wat deurvloei?",
         "why": "Natuurlike vleilande is belangrik om oplosbare en onoplosbare stowwe te verwyder uit die water wat deur hulle vloei."
@@ -8614,9 +8614,9 @@
         "why": "False: natural wetlands remove soluble and insoluble substances from water. Without the wetland, the river would lose this cleaning."
       },
       "af": {
-        "prompt": "Om 'n vleiland droog te lê om huise te bou, sal die rivierwater stroomaf skoner maak.",
+        "prompt": "As mense 'n vleiland droog lê om huise te bou, sal die rivierwater stroomaf skoner word.",
         "hint": "Watter werk doen 'n vleiland vir water?",
-        "why": "Onwaar: natuurlike vleilande verwyder oplosbare en onoplosbare stowwe uit water. Sonder die vleiland verloor die rivier hierdie skoonmaak."
+        "why": "Onwaar: natuurlike vleilande verwyder oplosbare en onoplosbare stowwe uit water. Sonder die vleiland word die rivierwater nie meer so skoongemaak nie."
       },
       "answer": "false",
       "mixUps": {
@@ -8736,7 +8736,7 @@
           "c": "Dit laat water vinniger in die rivier afvloei."
         },
         "hint": "Wat doen 'n spons met water?",
-        "why": "'n Vleiland suig water op as daar baie is, en laat dit stadig uit, so dit reguleer die vloei van water."
+        "why": "'n Vleiland suig water op as daar baie is, en laat dit stadig uit, dus reguleer dit die vloei van water."
       },
       "answer": "a",
       "mixUps": {
@@ -8811,7 +8811,7 @@
           "b": "Dit kan nie help nie; 'n vleiland is nuttelose grond."
         },
         "hint": "'n Vleiland werk soos 'n spons.",
-        "why": "'n Vleiland suig water in die reënseisoen op en laat dit stadig uit, so dit reguleer die vloei en help die rivier om aan te hou vloei as dit droog is."
+        "why": "'n Vleiland suig water in die reënseisoen op en laat dit stadig uit. Dit reguleer dus die vloei en help die rivier om aan te hou vloei as dit droog is."
       },
       "answer": "a",
       "mixUps": {
@@ -8840,7 +8840,7 @@
           "c": "stop vir altyd"
         },
         "hint": "Dink aan wat 'n vleiland doen aan die spoed en hoeveelheid water wat 'n rivier bereik.",
-        "why": "'n Vleiland reguleer die vloei van water: dit hou water ná reën terug en laat dit stadig uit, so die rivier oorstroom nie so maklik nie en droog nie so gou op nie."
+        "why": "'n Vleiland reguleer die vloei van water: dit hou water ná reën terug en laat dit stadig uit. Die rivier oorstroom dus nie so maklik nie en droog nie so gou op nie."
       },
       "answer": "a",
       "mixUps": {
@@ -8865,12 +8865,12 @@
       "af": {
         "prompt": "'n Vleiland langs 'n dorp is met paaie en geboue bedek. Sedertdien oorstroom die rivier meer dikwels ná swaar reën. Wat is die beste rede?",
         "options": {
-          "a": "Die vleiland suig nie meer die reën op en laat dit stadig uit nie, so die water stroom die rivier in.",
+          "a": "Die vleiland suig nie meer die reën op en laat dit stadig uit nie, dus stroom die water die rivier in.",
           "b": "Vleilande maak net water skoon; hulle het niks met vloede te doen nie.",
-          "c": "Vleilande veroorsaak vloede, so om dit te bedek, moes hulle gestop het."
+          "c": "Vleilande veroorsaak vloede, dus moes daar minder vloede gewees het nadat dit bedek is."
         },
         "hint": "Wat het die vleiland met swaar reën gedoen voordat dit bedek is?",
-        "why": "Die vleiland het reën soos 'n spons opgesuig en dit stadig uitgelaat. Daarsonder stroom die reënwater alles op een slag die rivier in, so dit oorstroom makliker."
+        "why": "Die vleiland het reën soos 'n spons opgesuig en dit stadig uitgelaat. Daarsonder stroom die reënwater alles op een slag die rivier in, dus oorstroom dit makliker."
       },
       "answer": "a",
       "mixUps": {
@@ -9036,7 +9036,7 @@
           "c": "Besoedeling maak net saak as mense die water drink."
         },
         "hint": "Het visse en plante ook skoon water nodig?",
-        "why": "'n Skoon watervoorraad is belangrik vir mense, plante en diere. Visse en waterplante hang van die rivier af, so gif of kieme daarin kan hulle siek maak of doodmaak."
+        "why": "'n Skoon watervoorraad is belangrik vir mense, plante en diere. Visse en waterplante hang van die rivier af, dus kan gif of kieme daarin hulle siek maak of doodmaak."
       },
       "answer": "a",
       "mixUps": {
@@ -9152,7 +9152,7 @@
         "options": {
           "a": "Die diere is van die rivier afhanklik, en die olie maak die water skadelik vir hulle.",
           "b": "Olie maak net saak as mense die water drink.",
-          "c": "Olie los op en verdwyn, so dit kan geen skade doen nie."
+          "c": "Olie los op en verdwyn, dus kan dit geen skade doen nie."
         },
         "hint": "Wie is van die rivierwater afhanklik?",
         "why": "Die seekoeie, visse en voëls is van die rivierwater afhanklik. Olie maak die water skadelik vir hulle, so 'n skoon watervoorraad is ook vir diere belangrik."
@@ -9249,7 +9249,7 @@
         "prompt": "Gefiltreerde water lyk helder. Hoekom moet dit steeds gekook word voor dit gedrink word?",
         "options": {
           "a": "Kieme kan steeds daarin wees, en kook maak hulle dood.",
-          "b": "Helder water is altyd veilig, so dit is nie nodig nie.",
+          "b": "Helder water is altyd veilig, dus is dit nie nodig nie.",
           "c": "Kook maak die water helderder."
         },
         "hint": "'n Filter vang nie alles nie.",
@@ -9271,7 +9271,7 @@
         "why": "True: sieving removes big bits, such as leaves and sticks, from water. It does not remove germs."
       },
       "af": {
-        "prompt": "Blare en stokkies kan deur sif uit water gehaal word.",
+        "prompt": "Blare en stokkies kan met 'n sif uit water gehaal word.",
         "hint": "Is blare en stokkies groter as die gate in 'n sif?",
         "why": "Waar: sif haal groot stukke, soos blare en stokkies, uit water. Dit haal nie kieme uit nie."
       },
@@ -9327,7 +9327,7 @@
         "options": {
           "a": "Uitsak en filtreer haal die vuilgoed uit; kook maak dan die kieme dood.",
           "b": "Kook alleen haal die modder uit.",
-          "c": "Uitsak maak die kieme dood, so kook is nie regtig nodig nie."
+          "c": "Uitsak maak die kieme dood, dus is kook nie regtig nodig nie."
         },
         "hint": "Verskillende stappe doen verskillende werk.",
         "why": "Uitsak en filtreer haal die modder en vuilgoed uit. Kook maak dan die kieme dood, wat uitsak en filtreer nie kan doen nie."
@@ -9353,14 +9353,14 @@
         "why": "Pouring the clearer water off the settled mud is called decanting. It usually follows settling."
       },
       "af": {
-        "prompt": "Nadat die modder uitgesak het, giet Thandi die helderder water versigtig bo-af in 'n ander houer. Dit word ___ genoem.",
+        "prompt": "Nadat die modder uitgesak het, gooi Thandi die helderder water bo-op versigtig in 'n ander houer. Dit word ___ genoem.",
         "options": {
           "a": "afgiet",
           "b": "filtreer",
           "c": "kook"
         },
-        "hint": "Watter metode beteken om 'n vloeistof van die uitgesakte vaste stof af te giet?",
-        "why": "Om die helderder water van die uitgesakte modder af te giet, word afgiet genoem. Dit volg gewoonlik op uitsak."
+        "hint": "Watter metode skei 'n vloeistof van 'n vaste stof wat reeds uitgesak het?",
+        "why": "As jy die helderder water versigtig in 'n ander houer gooi sodat die modder agterbly, word dit afgiet genoem. Dit volg gewoonlik op uitsak."
       },
       "answer": "a",
       "mixUps": {
@@ -9407,7 +9407,7 @@
       "af": {
         "prompt": "Munisipale water word skoongemaak voordat ons dit gebruik en weer nadat ons dit gebruik het.",
         "hint": "Dink aan die watersuiweringswerke en die rioolwerke.",
-        "why": "Waar: munisipale water word voor en ná ons dit gebruik, skoongemaak."
+        "why": "Waar: munisipale water word skoongemaak voordat ons dit gebruik en weer daarna."
       },
       "answer": "true"
     },
@@ -9601,7 +9601,7 @@
         "prompt": "Dorp A en Dorp B lê aan dieselfde rivier. Dorp B is stroomaf van Dorp A. Hoe kan Dorp B rivierwater wat Dorp A reeds gebruik het, veilig gebruik?",
         "options": {
           "a": "Dorp A maak sy gebruikte water skoon voordat dit na die rivier teruggaan, en Dorp B maak dit weer skoon voor gebruik.",
-          "b": "Gebruikte water is reeds skoon, so nie een van die dorpe hoef dit skoon te maak nie.",
+          "b": "Gebruikte water is reeds skoon, dus hoef nie een van die dorpe dit skoon te maak nie.",
           "c": "As die rivierwater helder lyk, kan Dorp B dit gebruik sonder om dit skoon te maak."
         },
         "hint": "Dink aan wat met gebruikte water gebeur voordat dit terug in die rivier gaan, en voordat Dorp B dit gebruik.",
@@ -9777,10 +9777,10 @@
         "options": {
           "a": "Die drade het hul eie energie opgebruik en moet vervang word.",
           "b": "Die sel kan nie meer energie gee wat die stroombaan na die motortjie kan dra nie.",
-          "c": "Die motortjie maak sy eie energie, so die motortjie moet stukkend wees."
+          "c": "Die motortjie maak sy eie energie, dus moet die motortjie stukkend wees."
         },
         "hint": "Dink aan wat die stroombaan met energie doen.",
-        "why": "'n Pap sel het nie meer energie om te gee nie, so die stroombaan kan nie energie na die motortjie oordra nie."
+        "why": "'n Pap sel het nie meer energie om te gee nie, dus kan die stroombaan nie energie na die motortjie oordra nie."
       },
       "answer": "b",
       "mixUps": {
@@ -9902,11 +9902,11 @@
         "prompt": "Sipho verbind 'n gloeilamp met drade aan 'n battery en voeg 'n gonser by, maar haal die battery uit. Hoekom werk niks nie?",
         "options": {
           "a": "Daar is nie meer 'n energiebron nie.",
-          "b": "'n Stroombaan het net drade nodig, so die gloeilamp moet stukkend wees.",
+          "b": "'n Stroombaan het net drade nodig, dus moet die gloeilamp stukkend wees.",
           "c": "'n Gonser en 'n gloeilamp kan nie saam in 'n stroombaan wees nie."
         },
         "hint": "Watter deel gee die energie?",
-        "why": "Sonder die battery is daar geen energiebron nie, so die gloeilamp en gonser kry geen elektrisiteit nie."
+        "why": "Sonder die battery is daar geen energiebron nie, dus kry die gloeilamp en gonser geen elektrisiteit nie."
       },
       "answer": "a",
       "mixUps": {
@@ -10074,7 +10074,7 @@
       },
       "af": {
         "prompt": "'n Gloeilamp sal steeds brand as daar 'n gaping in die stroombaan is.",
-        "hint": "Elektrisiteit het 'n pad heel rond nodig.",
+        "hint": "Elektrisiteit het 'n volledige pad nodig, al in die rondte.",
         "why": "Onwaar: 'n stroombaan moet 'n volledige, ongebroke pad wees. 'n Gaping keer die elektrisiteit."
       },
       "answer": "false",
@@ -10128,12 +10128,12 @@
       "af": {
         "prompt": "Een draad het van die gloeilamp losgekom. Hoekom brand die gloeilamp nie?",
         "options": {
-          "a": "Die los draad breek die pad, so elektrisiteit kan nie heel rond vloei nie.",
-          "b": "Die gloeilamp kry steeds elektrisiteit van die ander draad, so dit moet stukkend wees.",
+          "a": "Die los draad breek die pad, dus kan elektrisiteit nie al in die rondte vloei nie.",
+          "b": "Die gloeilamp kry steeds elektrisiteit van die ander draad, dus moet dit stukkend wees.",
           "c": "Die sel het sy energie verloor omdat 'n draad geskuif het."
         },
         "hint": "Volg die pad van die sel en terug.",
-        "why": "Die los draad maak 'n gaping, so die pad is nie meer volledig nie en elektrisiteit kan nie vloei nie."
+        "why": "Die los draad maak 'n gaping. Die pad is dus nie meer volledig nie en elektrisiteit kan nie vloei nie."
       },
       "answer": "a",
       "mixUps": {
@@ -10183,7 +10183,7 @@
       "af": {
         "prompt": "'n Gloeilamp wat met net een draad aan 'n sel verbind is, en niks anders raak aan die sel nie, sal brand.",
         "hint": "Kan die elektrisiteit terugkom na die sel?",
-        "why": "Met een draad is daar geen volledige pad terug na die sel nie, so die gloeilamp brand nie."
+        "why": "Met een draad is daar geen volledige pad terug na die sel nie, dus brand die gloeilamp nie."
       },
       "answer": "false",
       "mixUps": {
@@ -10214,7 +10214,7 @@
           "d": "al die drade is styf verbind"
         },
         "hint": "Watter van hulle maak 'n breuk in die pad?",
-        "why": "'n Los draad, 'n geknipte draad of 'n gloeilamp wat uitgehaal is, breek elkeen die pad, so die gloeilamp gaan dood. Stywe verbindings hou die pad volledig."
+        "why": "'n Los draad, 'n geknipte draad of 'n gloeilamp wat uitgehaal is, breek elkeen die pad, dus gaan die gloeilamp af. Stywe verbindings hou die pad volledig."
       },
       "answer": ["a", "b", "c"]
     },
@@ -10239,8 +10239,8 @@
           "b": "Verbind die draadpunte, sodat die pad volledig is.",
           "c": "Los dit: 'n klein gaping maak nie saak vir 'n stroombaan nie."
         },
-        "hint": "Wat het elektrisiteit nodig om heel rond te vloei?",
-        "why": "As sy die draadpunte verbind, is die pad volledig en ongebroke, so elektrisiteit kan vloei en die gloeilamp brand."
+        "hint": "Wat het elektrisiteit nodig om al in die rondte te vloei?",
+        "why": "As sy die draadpunte verbind, is die pad volledig en ongebroke. Elektrisiteit kan dus vloei en die gloeilamp brand."
       },
       "answer": "b",
       "mixUps": {
@@ -10317,7 +10317,7 @@
           "b": "Dit brand."
         },
         "hint": "'n Oop skakelaar laat 'n gaping.",
-        "why": "'n Oop skakelaar breek die pad, so die gloeilamp brand nie."
+        "why": "'n Oop skakelaar breek die pad, dus brand die gloeilamp nie."
       },
       "answer": "a",
       "mixUps": {
@@ -10336,7 +10336,7 @@
       "af": {
         "prompt": "As jy 'n skakelaar toemaak, word die stroombaan voltooi sodat die gloeilamp kan brand.",
         "hint": "Toe beteken geen gaping.",
-        "why": "Waar: 'n toe skakelaar voltooi die pad, so elektrisiteit kan vloei."
+        "why": "Waar: 'n toe skakelaar voltooi die pad, dus kan elektrisiteit vloei."
       },
       "answer": "true",
       "mixUps": {
@@ -10362,10 +10362,10 @@
         "options": {
           "a": "Die skakelaar stoor die elektrisiteit totdat jy dit weer nodig het.",
           "b": "Die skakelaar gebruik al die elektrisiteit in die drade op.",
-          "c": "Die skakelaar breek die pad, so elektrisiteit bereik nie meer die gloeilamp nie."
+          "c": "Die skakelaar breek die pad, dus bereik elektrisiteit nie meer die gloeilamp nie."
         },
         "hint": "Wat doen 'n skakelaar met die pad?",
-        "why": "Die skakelaar breek die pad, so elektrisiteit kan nie meer na die gloeilamp vloei nie."
+        "why": "Die skakelaar breek die pad, dus kan elektrisiteit nie meer na die gloeilamp vloei nie."
       },
       "answer": "c",
       "mixUps": {
@@ -10440,7 +10440,7 @@
           "b": "breek"
         },
         "hint": "Los 'n oop skakelaar 'n gaping?",
-        "why": "As jy 'n skakelaar oopmaak, maak dit 'n gaping, so dit breek die stroombaan."
+        "why": "As jy 'n skakelaar oopmaak, maak dit 'n gaping, en dit breek die stroombaan."
       },
       "answer": "b",
       "mixUps": {
@@ -10469,7 +10469,7 @@
           "c": "'n langer draad"
         },
         "hint": "Watter deel kan die pad breek en voltooi?",
-        "why": "'n Skakelaar laat haar die pad breek of voltooi, so die lig gaan af en aan."
+        "why": "'n Skakelaar laat haar die pad breek of voltooi, dus gaan die lig af en aan."
       },
       "answer": "a",
       "mixUps": {
@@ -10580,7 +10580,7 @@
           "2": "gloeilamp",
           "3": "draad"
         },
-        "hint": "Watter deel verbind alles, watter stoor energie, watter gee lig?",
+        "hint": "Watter deel verbind alles, watter deel stoor energie en watter deel gee lig?",
         "why": "'n Lang streep langs 'n kort streep wys 'n sel. 'n Sirkel met 'n kruis wys 'n gloeilamp. 'n Reguit lyn wys 'n draad."
       },
       "answer": {
@@ -10604,7 +10604,7 @@
         "why": "A line with a lifted end and a gap shows an open switch: the pathway is broken."
       },
       "af": {
-        "prompt": "In 'n stroombaandiagram wys 'n lyn met 'n gaping, waar een punt opgelig is, wat?",
+        "prompt": "Wat wys 'n lyn met 'n gaping, waar een punt opgelig is, in 'n stroombaandiagram?",
         "options": {
           "a": "'n toe skakelaar",
           "b": "'n oop skakelaar",
@@ -10630,7 +10630,7 @@
       },
       "af": {
         "prompt": "In 'n stroombaandiagram wys 'n sirkel met 'n kruis binne-in 'n sel.",
-        "hint": "Watter deel staan die sirkel met 'n kruis vir?",
+        "hint": "Vir watter deel staan die sirkel met 'n kruis?",
         "why": "'n Sirkel met 'n kruis wys 'n gloeilamp. 'n Sel word met 'n lang streep langs 'n kort streep gewys."
       },
       "answer": "false",
@@ -10686,7 +10686,7 @@
           "b": "oop"
         },
         "hint": "Kan elektrisiteit oor hierdie skakelaar gaan?",
-        "why": "Sonder 'n gaping is die pad volledig, so die simbool wys 'n toe skakelaar. 'n Oop skakelaar word met een punt opgelig geteken, met 'n gaping."
+        "why": "Sonder 'n gaping is die pad volledig, dus wys die simbool 'n toe skakelaar. 'n Oop skakelaar word met een punt opgelig geteken, met 'n gaping."
       },
       "answer": "a",
       "mixUps": {
@@ -10773,12 +10773,12 @@
         "options": {
           "a": "'n koperdraad",
           "b": "'n ysterspyker",
-          "c": "'n staal skuifspeld",
+          "c": "'n staalskuifspeld",
           "d": "'n plastiekliniaal",
           "e": "'n houtlepel"
         },
         "hint": "Soek die metale.",
-        "why": "'n Koperdraad, 'n ysterspyker en 'n staal skuifspeld is metale, so hulle gelei elektrisiteit. 'n Plastiekliniaal en 'n houtlepel doen dit nie."
+        "why": "'n Koperdraad, 'n ysterspyker en 'n staalskuifspeld is metale, dus gelei hulle elektrisiteit. 'n Plastiekliniaal en 'n houtlepel doen dit nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -10794,7 +10794,7 @@
       "af": {
         "prompt": "Koper word binne-in elektriese drade gebruik omdat dit elektrisiteit goed gelei.",
         "hint": "Watter metaal word binne-in die meeste drade gebruik?",
-        "why": "Koper is 'n metaal wat elektrisiteit baie goed gelei, so dit word binne-in drade gebruik."
+        "why": "Koper is 'n metaal wat elektrisiteit baie goed gelei, dus word dit binne-in drade gebruik."
       },
       "answer": "true",
       "mixUps": {
@@ -10819,11 +10819,11 @@
         "prompt": "Zanele sit 'n staallepel in die gaping van haar stroombaan en die gloeilamp brand. Hoekom?",
         "options": {
           "a": "Die lepel gee die stroombaan ekstra energie.",
-          "b": "Staal is 'n isolator, so elektrisiteit vloei om dit.",
+          "b": "Staal is 'n isolator, dus vloei elektrisiteit daaromheen.",
           "c": "Staal is 'n metaal, en die meeste metale gelei elektrisiteit."
         },
         "hint": "Watter soort materiaal is staal?",
-        "why": "Staal is 'n metaal, en die meeste metale gelei elektrisiteit, so die lepel voltooi die pad."
+        "why": "Staal is 'n metaal, en die meeste metale gelei elektrisiteit, dus voltooi die lepel die pad."
       },
       "answer": "c",
       "mixUps": {
@@ -10853,7 +10853,7 @@
           "c": "'n drinkstrooitjie"
         },
         "hint": "Watter een is 'n metaal?",
-        "why": "Aluminium is 'n metaal, en die meeste metale gelei elektrisiteit, so die foelie kan die gaping toemaak. Tou en 'n drinkstrooitjie is isolators."
+        "why": "Aluminium is 'n metaal, en die meeste metale gelei elektrisiteit, dus kan die foelie die gaping toemaak. Tou en 'n drinkstrooitjie is isolators."
       },
       "answer": "a",
       "mixUps": {
@@ -10897,12 +10897,12 @@
       "format": "true_false",
       "en": {
         "prompt": "Copper is the only metal that conducts electricity.",
-        "hint": "Does the objective say copper only, or most metals?",
+        "hint": "Does only copper conduct electricity, or do most metals?",
         "why": "Most metals conduct electricity. Copper is especially good, but iron, steel and aluminium conduct too."
       },
       "af": {
         "prompt": "Koper is die enigste metaal wat elektrisiteit gelei.",
-        "hint": "Sê die doelwit net koper, of die meeste metale?",
+        "hint": "Gelei net koper elektrisiteit, of die meeste metale?",
         "why": "Die meeste metale gelei elektrisiteit. Koper is besonder goed, maar yster, staal en aluminium gelei ook."
       },
       "answer": "false",
@@ -10951,7 +10951,7 @@
       "af": {
         "prompt": "As jy 'n isolator in die gaping in 'n stroombaan sit, brand die gloeilamp.",
         "hint": "Laat 'n isolator elektrisiteit deur?",
-        "why": "Onwaar: 'n isolator gelei nie elektrisiteit nie, so die stroombaan bly gebreek."
+        "why": "Onwaar: 'n isolator gelei nie elektrisiteit nie, dus bly die stroombaan gebreek."
       },
       "answer": "false",
       "mixUps": {
@@ -10986,7 +10986,7 @@
           "2": "die gloeilamp brand nie"
         },
         "hint": "Metale gelei; plastiek nie.",
-        "why": "'n Metaalsleutel is 'n geleier, so die gloeilamp brand. 'n Plastiekstrooitjie is 'n isolator, so dit brand nie."
+        "why": "'n Metaalsleutel is 'n geleier, dus brand die gloeilamp. 'n Plastiekstrooitjie is 'n isolator, dus brand dit nie."
       },
       "answer": {
         "a": "1",
@@ -11010,12 +11010,12 @@
       "af": {
         "prompt": "Hoekom dra 'n elektrisiën rubberhandskoene wanneer sy met drade werk?",
         "options": {
-          "a": "Rubber is 'n isolator, so elektrisiteit kan nie tot by haar hande deurgaan nie.",
+          "a": "Rubber is 'n isolator, dus kan elektrisiteit nie tot by haar hande deurgaan nie.",
           "b": "Rubber gelei elektrisiteit weg van haar hande af.",
           "c": "Rubber laat die elektrisiteit in die drade vinniger vloei."
         },
         "hint": "Laat rubber elektrisiteit deur?",
-        "why": "Rubber is 'n isolator: dit gelei nie elektrisiteit nie, so elektrisiteit kan nie na haar hande gaan nie."
+        "why": "Rubber is 'n isolator: dit gelei nie elektrisiteit nie, dus kan elektrisiteit nie na haar hande gaan nie."
       },
       "answer": "a",
       "mixUps": {
@@ -11047,7 +11047,7 @@
           "d": "'n metaalteelepel"
         },
         "hint": "Watter van hulle is isolators?",
-        "why": "Glas, karton en rubber is isolators, so die gloeilamp bly af. 'n Metaalteelepel gelei, so die gloeilamp brand."
+        "why": "Glas, karton en rubber is isolators, dus bly die gloeilamp af. 'n Metaalteelepel gelei, dus brand die gloeilamp."
       },
       "answer": ["a", "b", "c"]
     },
@@ -11063,7 +11063,7 @@
       "af": {
         "prompt": "Elektrisiteit kan nie maklik deur 'n isolator vloei nie.",
         "hint": "Wat doen 'n isolator met elektrisiteit?",
-        "why": "'n Isolator gelei nie elektrisiteit nie, so elektrisiteit vloei nie daardeur nie."
+        "why": "'n Isolator gelei nie elektrisiteit nie, dus vloei elektrisiteit nie daardeur nie."
       },
       "answer": "true",
       "mixUps": {
@@ -11087,12 +11087,12 @@
       "af": {
         "prompt": "Kabelo se gloeilamp wil nie brand nie. 'n Stuk plastiekband sit tussen twee draadpunte vas. Wat is die waarskynlikste rede?",
         "options": {
-          "a": "Die band is 'n geleier, so te veel elektrisiteit vloei.",
-          "b": "Die band is 'n isolator, so dit breek die pad.",
+          "a": "Die band is 'n geleier, dus vloei te veel elektrisiteit.",
+          "b": "Die band is 'n isolator, dus breek dit die pad.",
           "c": "Die stroombaan het meer drade nodig."
         },
         "hint": "Gelei plastiekband elektrisiteit?",
-        "why": "Plastiekband is 'n isolator, so dit breek die pad tussen die draadpunte."
+        "why": "Plastiekband is 'n isolator, dus breek dit die pad tussen die draadpunte."
       },
       "answer": "b",
       "mixUps": {
@@ -11157,7 +11157,7 @@
           "c": "aluminium"
         },
         "hint": "Die meeste nie-metale gelei nie.",
-        "why": "Plastiek is 'n nie-metaal en gelei nie elektrisiteit nie, so dit is 'n isolator."
+        "why": "Plastiek is 'n nie-metaal en gelei nie elektrisiteit nie, dus is dit 'n isolator."
       },
       "answer": "a",
       "mixUps": {
@@ -11182,12 +11182,12 @@
       "af": {
         "prompt": "Hoekom is elektriese drade met plastiek bedek?",
         "options": {
-          "a": "Plastiek gelei nie elektrisiteit nie, so die draad is veilig om aan te raak.",
+          "a": "Plastiek gelei nie elektrisiteit nie, dus is die draad veilig om aan te raak.",
           "b": "Plastiek gelei elektrisiteit beter as koper.",
           "c": "Plastiek gee die draad ekstra energie."
         },
         "hint": "Wat doen plastiek nie?",
-        "why": "Plastiek is 'n isolator, so dit hou die elektrisiteit binne-in die koper en maak die draad veilig om aan te raak."
+        "why": "Plastiek is 'n isolator. Dit hou dus die elektrisiteit binne-in die koper en maak die draad veilig om aan te raak."
       },
       "answer": "a",
       "mixUps": {
@@ -11256,7 +11256,7 @@
         "why": "Plastic is a non-metal, and most non-metals do not conduct electricity."
       },
       "af": {
-        "prompt": "Plastiek is 'n ___, so dit gelei nie elektrisiteit nie.",
+        "prompt": "Plastiek is 'n ___, dus gelei dit nie elektrisiteit nie.",
         "options": {
           "a": "metaal",
           "b": "nie-metaal"
@@ -11287,11 +11287,11 @@
         "prompt": "'n Prop het metaalpenne en 'n plastiekdop. Hoekom?",
         "options": {
           "a": "Die plastiek gelei die elektrisiteit en die metaalpenne keer dit.",
-          "b": "Die metaalpenne gelei elektrisiteit; die plastiek nie, so dit is veilig om vas te hou.",
-          "c": "Plastiek is 'n metaal, so dit maak die prop sterker."
+          "b": "Die metaalpenne gelei elektrisiteit; die plastiek nie, dus is dit veilig om vas te hou.",
+          "c": "Plastiek is 'n metaal, dus maak dit die prop sterker."
         },
         "hint": "Watter deel moet elektrisiteit dra, en aan watter deel hou jy vas?",
-        "why": "Die metaalpenne gelei elektrisiteit na die toestel. Die plastiek is 'n nie-metaal wat nie gelei nie, so dit is veilig om vas te hou."
+        "why": "Die metaalpenne gelei elektrisiteit na die toestel. Die plastiek is 'n nie-metaal wat nie gelei nie, dus is dit veilig om vas te hou."
       },
       "answer": "b",
       "mixUps": {
@@ -11333,14 +11333,14 @@
         "why": "A wooden ice-cream stick is a non-metal, so it does not conduct electricity and the bulb stays off. Steel and aluminium are metals that conduct."
       },
       "af": {
-        "prompt": "'n Gloeilamp, 'n sel en drade maak 'n stroombaan met 'n gaping daarin. Watter een hiervan, oor die gaping gesit, sal die gloeilamp AF hou?",
+        "prompt": "'n Gloeilamp, 'n sel en drade maak 'n stroombaan met 'n gaping daarin. Watter een hiervan sal die gloeilamp AF hou as jy dit oor die gaping sit?",
         "options": {
           "a": "'n roomysstokkie van hout",
           "b": "'n skuifspeld van staal",
           "c": "'n strook aluminiumfoelie"
         },
         "hint": "Is dit 'n metaal of 'n nie-metaal?",
-        "why": "'n Roomysstokkie van hout is 'n nie-metaal, so dit gelei nie elektrisiteit nie en die gloeilamp bly af. Staal en aluminium is metale wat gelei."
+        "why": "'n Roomysstokkie van hout is 'n nie-metaal, dus gelei dit nie elektrisiteit nie en bly die gloeilamp af. Staal en aluminium is metale wat gelei."
       },
       "answer": "a",
       "mixUps": {
@@ -11371,7 +11371,7 @@
           "c": "verkeersligte",
           "d": "'n houtleer"
         },
-        "hint": "Watter het elektrisiteit nodig om te werk?",
+        "hint": "Watter van hierdie het elektrisiteit nodig om te werk?",
         "why": "Straatligte, alarms en verkeersligte gebruik almal elektriese stroombane. 'n Houtleer doen dit nie."
       },
       "answer": ["a", "b", "c"]
@@ -11437,7 +11437,7 @@
           "b": "'n verwarmer",
           "c": "'n elektriese hek"
         },
-        "hint": "Dit sê vir motors wanneer om te stop en te ry.",
+        "hint": "Dit sê vir motors wanneer hulle moet stop en wanneer hulle mag ry.",
         "why": "Verkeersligte gebruik elektriese stroombane om te beheer wanneer motors stop en ry."
       },
       "answer": "a"
@@ -11632,7 +11632,7 @@
           "c": "'n plastiekstrooitjie"
         },
         "hint": "Dit verander elektrisiteit in lig.",
-        "why": "'n Gloeilamp verander elektrisiteit in lig, so dit kan die vuurtoring se lig wees."
+        "why": "'n Gloeilamp verander elektrisiteit in lig, dus kan dit die vuurtoring se lig wees."
       },
       "answer": "a",
       "mixUps": {
@@ -11670,7 +11670,7 @@
           "2": "'n gonser",
           "3": "'n gloeilamp"
         },
-        "hint": "Watter gee lig, klank of beweging?",
+        "hint": "Watter van hierdie gee lig, klank of beweging?",
         "why": "'n Motortjie laat 'n speelgoedmotor se wiele draai, 'n gonser laat 'n deurklokkie klink, en 'n gloeilamp verlig 'n speelgoedflits."
       },
       "answer": {
@@ -11722,7 +11722,7 @@
         "why": "The cells (batteries) are the source of energy. The motor uses the energy and the switch only breaks or completes the pathway."
       },
       "af": {
-        "prompt": "In die meeste batteryspeelgoed, watter deel is die energiebron?",
+        "prompt": "Watter deel is die energiebron in die meeste batteryspeelgoed?",
         "options": {
           "a": "die motortjie",
           "b": "die selle (batterye)",
@@ -11749,7 +11749,7 @@
       "af": {
         "prompt": "'n Speelding se stroombaan werk steeds as sy selle uitgehaal is.",
         "hint": "Wat het elke stroombaan nodig?",
-        "why": "Sonder die selle is daar geen energiebron nie, so die speelding se stroombaan kan nie werk nie."
+        "why": "Sonder die selle is daar geen energiebron nie, dus kan die speelding se stroombaan nie werk nie."
       },
       "answer": "false",
       "mixUps": {
@@ -11778,7 +11778,7 @@
           "c": "Want 'n model kan nie sonder 'n skakelaar werk nie."
         },
         "hint": "Wat kan 'n skakelaar doen wat drade nie kan nie?",
-        "why": "'n Skakelaar breek of voltooi die pad, so jy kan die lig aan- en afskakel sonder om die stroombaan uitmekaar te haal."
+        "why": "'n Skakelaar breek of voltooi die pad, dus kan jy die lig aan- en afskakel sonder om die stroombaan uitmekaar te haal."
       },
       "answer": "b",
       "mixUps": {
@@ -11808,7 +11808,7 @@
           "c": "gonser"
         },
         "hint": "Watter toestel verander elektrisiteit in beweging?",
-        "why": "'n Motortjie verander elektrisiteit in beweging, so dit draai die waaier se lemme."
+        "why": "'n Motortjie verander elektrisiteit in beweging, dus draai dit die waaier se lemme."
       },
       "answer": "b",
       "mixUps": {
@@ -12203,7 +12203,7 @@
         "why": "Coal, oil and natural gas are all fossil fuels. Wind, sunlight, wood and water are not."
       },
       "af": {
-        "prompt": "Watter groep het net fossielbrandstowwe daarin?",
+        "prompt": "Watter groep bevat net fossielbrandstowwe?",
         "options": {
           "a": "steenkool, wind, sonlig",
           "b": "olie, hout, water",
@@ -12354,7 +12354,7 @@
         "options": {
           "a": "Steenkool word meestal gebruik om paaie te bou.",
           "b": "Steenkool word meestal as brandstof in kragstasies gebruik om elektrisiteit op te wek.",
-          "c": "Steenkool groei vinnig terug, so dit is maklik om meer te myn."
+          "c": "Steenkool groei vinnig terug, dus is dit maklik om meer te myn."
         },
         "hint": "Waarvoor word die meeste steenkool gebrand?",
         "why": "In Suid-Afrika word steenkool meestal as brandstof in kragstasies gebruik, wat ons elektrisiteit opwek."
@@ -12387,7 +12387,7 @@
           "c": "hout"
         },
         "hint": "Wat brand die meeste Suid-Afrikaanse kragstasies?",
-        "why": "Die meeste Suid-Afrikaanse kragstasies brand steenkool, so die elektrisiteit kom waarskynlik van steenkool."
+        "why": "Die meeste Suid-Afrikaanse kragstasies brand steenkool, dus kom die elektrisiteit waarskynlik van steenkool."
       },
       "answer": "b",
       "mixUps": {
@@ -12414,12 +12414,12 @@
         "prompt": "Watter sinne oor steenkool in Suid-Afrika is waar? Tik almal.",
         "options": {
           "a": "Die meeste daarvan word as brandstof in kragstasies gebrand.",
-          "b": "Om dit in kragstasies te brand, maak baie van ons elektrisiteit.",
+          "b": "Baie van ons elektrisiteit word opgewek deur dit in kragstasies te brand.",
           "c": "Die meeste daarvan word gebruik om voedsel by die huis te kook.",
           "d": "Die meeste daarvan word gebruik om paaie te bou."
         },
         "hint": "Waarvoor word die meeste van ons steenkool gebrand?",
-        "why": "In Suid-Afrika word steenkool meestal as brandstof in kragstasies gebruik, en om dit daar te brand, maak baie van ons elektrisiteit. Die meeste daarvan word nie vir kook of vir paaie gebruik nie."
+        "why": "In Suid-Afrika word steenkool meestal as brandstof in kragstasies gebruik, en so word baie van ons elektrisiteit opgewek. Die meeste daarvan word nie vir kook of vir paaie gebruik nie."
       },
       "answer": ["a", "b"]
     },
@@ -12467,7 +12467,7 @@
         "why": "The Sun's energy was taken in by plants. The plants died long ago and became fossilised as coal."
       },
       "af": {
-        "prompt": "Sit die energie in steenkool in volgorde, van waar dit begin het.",
+        "prompt": "Sit die pad van die energie in steenkool in volgorde. Begin waar die energie vandaan kom.",
         "options": {
           "a": "die Son",
           "b": "plante lank gelede",
@@ -12672,7 +12672,7 @@
           "d": "Dit het van die grond gekom, nie van sonlig nie."
         },
         "hint": "Waaruit het steenkool gevorm, en hoe het daardie lewende dinge hul energie gekry?",
-        "why": "Steenkool het gevorm uit plante wat lank gelede gelewe het. Daardie plante het sonlig gebruik om voedsel te maak, so die energie in steenkool het oorspronklik van die Son gekom."
+        "why": "Steenkool het gevorm uit plante wat lank gelede gelewe het. Daardie plante het sonlig gebruik om voedsel te maak, dus het die energie in steenkool oorspronklik van die Son gekom."
       },
       "answer": ["a", "b"]
     },
@@ -12877,10 +12877,10 @@
         "options": {
           "a": "Sonder steenkool is daar geen stoom om die turbine en die generator te draai nie.",
           "b": "Die generator wek elektrisiteit reguit uit steenkool op, en nou het dit niks nie.",
-          "c": "Die turbine brand self die steenkool, so dit het niks om te brand nie."
+          "c": "Die turbine brand self die steenkool, dus het dit niks om te brand nie."
         },
         "hint": "Gaan terug deur die stappe.",
-        "why": "Sonder brandende steenkool kook geen water nie, so daar is geen stoom om die turbine te draai nie, en die turbine kan nie die generator draai nie."
+        "why": "Sonder brandende steenkool kook geen water nie. Daar is dus geen stoom om die turbine te draai nie, en die turbine kan nie die generator draai nie."
       },
       "answer": "a",
       "mixUps": {
@@ -12954,12 +12954,12 @@
       "af": {
         "prompt": "Hoekom word fossielbrandstowwe nie-hernubaar genoem?",
         "options": {
-          "a": "Hulle het miljoene jare geneem om te vorm, so hulle kan nie vervang word sodra hulle opgebruik is nie.",
-          "b": "Nuwe steenkool vorm elke jaar, so dit kan nooit opraak nie.",
+          "a": "Hulle het miljoene jare geneem om te vorm, dus kan hulle nie vervang word sodra hulle opgebruik is nie.",
+          "b": "Nuwe steenkool vorm elke jaar, dus kan dit nooit opraak nie.",
           "c": "Hulle kan weer gebruik word nadat hulle gebrand is."
         },
         "hint": "Hoe lank het steenkool geneem om te vorm?",
-        "why": "Fossielbrandstowwe het miljoene jare geneem om te vorm, so sodra ons hulle opgebruik, kan hulle nie vervang word nie."
+        "why": "Fossielbrandstowwe het miljoene jare geneem om te vorm. Sodra ons hulle opgebruik, kan hulle dus nie vervang word nie."
       },
       "answer": "a",
       "mixUps": {
@@ -13020,7 +13020,7 @@
           "e": "vloeiende water"
         },
         "hint": "Watter van hulle sal eendag opraak?",
-        "why": "Steenkool en aardgas is fossielbrandstowwe, so hulle is nie-hernubaar. Wind, sonlig en vloeiende water sal nie opraak nie."
+        "why": "Steenkool en aardgas is fossielbrandstowwe, dus is hulle nie-hernubaar. Wind, sonlig en vloeiende water sal nie opraak nie."
       },
       "answer": ["a", "b"]
     },
@@ -13036,7 +13036,7 @@
       "af": {
         "prompt": "Sodra steenkool gebrand is, kan dit nie weer gebruik word nie.",
         "hint": "Wat bly oor nadat steenkool gebrand het?",
-        "why": "Gebrande steenkool is opgebruik; dit word as en gasse. Nuwe steenkool neem miljoene jare om te vorm, so steenkool is nie-hernubaar."
+        "why": "Gebrande steenkool is opgebruik; dit word as en gasse. Nuwe steenkool neem miljoene jare om te vorm, dus is steenkool nie-hernubaar."
       },
       "answer": "true",
       "mixUps": {
@@ -13097,10 +13097,10 @@
         "options": {
           "a": "Nuwe steenkool vorm elke jaar in die grond.",
           "b": "Gebrande steenkool word weer nuwe steenkool.",
-          "c": "Steenkool het miljoene jare geneem om te vorm, so dit sal opraak."
+          "c": "Steenkool het miljoene jare geneem om te vorm, dus sal dit opraak."
         },
-        "hint": "Hoe lank het dit geneem vir steenkool om te vorm?",
-        "why": "Steenkool is nie-hernubaar: dit het miljoene jare geneem om te vorm, so sodra dit opgebruik is, kan dit nie vervang word nie."
+        "hint": "Hoe lank het steenkool geneem om te vorm?",
+        "why": "Steenkool is nie-hernubaar: dit het miljoene jare geneem om te vorm. Sodra dit opgebruik is, kan dit dus nie vervang word nie."
       },
       "answer": "c",
       "mixUps": {
@@ -13130,7 +13130,7 @@
           "c": "sonlig"
         },
         "hint": "Watter een is 'n fossielbrandstof?",
-        "why": "Olie is 'n fossielbrandstof, so dit is nie-hernubaar en sal opraak. Wind en sonlig nie."
+        "why": "Olie is 'n fossielbrandstof, dus is dit nie-hernubaar en sal dit opraak. Wind en sonlig nie."
       },
       "answer": "b",
       "mixUps": {
@@ -13266,7 +13266,7 @@
         "options": {
           "a": "Mense gebruik meer verwarmers, en verwarmingstoestelle gebruik die meeste elektrisiteit.",
           "b": "Ligte gebruik meer elektrisiteit as verwarmers.",
-          "c": "Elke toestel gebruik ewe veel, so die rekening behoort nie te verander nie."
+          "c": "Elke toestel gebruik ewe veel, dus behoort die rekening nie te verander nie."
         },
         "hint": "Watter toestelle gebruik mense meer as dit koud is?",
         "why": "In die winter gebruik mense meer verwarmingstoestelle, en verwarmingstoestelle gebruik die meeste elektrisiteit."
@@ -13303,7 +13303,7 @@
           "e": "'n klein radio"
         },
         "hint": "Watter van hulle maak dinge warm?",
-        "why": "'n Ketel, 'n elektriese stoof en 'n geiser maak almal dinge warm, so hulle gebruik baie elektrisiteit. 'n Foonlaaier en 'n klein radio gebruik baie minder."
+        "why": "'n Ketel, 'n elektriese stoof en 'n geiser maak almal dinge warm, dus gebruik hulle baie elektrisiteit. 'n Foonlaaier en 'n klein radio gebruik baie minder."
       },
       "answer": ["a", "b", "c"]
     },
@@ -13388,8 +13388,8 @@
       "af": {
         "prompt": "Hoekom moet ons minder elektrisiteit gebruik?",
         "options": {
-          "a": "Om meer te gebruik beteken meer betaal en meer steenkool opgebruik.",
-          "b": "Om meer te gebruik laat nuwe steenkool vinniger vorm.",
+          "a": "As ons meer gebruik, betaal ons meer en word meer steenkool opgebruik.",
+          "b": "As ons meer gebruik, vorm nuwe steenkool vinniger.",
           "c": "Elektrisiteit is ewe duur, hoeveel ons ook al gebruik."
         },
         "hint": "Dink aan geld en aan steenkool.",
@@ -13413,7 +13413,7 @@
       "af": {
         "prompt": "Hoe meer elektrisiteit ons gebruik, hoe meer steenkool word opgebruik.",
         "hint": "Waar kom die meeste van ons elektrisiteit vandaan?",
-        "why": "Waar: die meeste van ons elektrisiteit kom van steenkool, so meer gebruik maak meer steenkool op."
+        "why": "Waar: die meeste van ons elektrisiteit kom van steenkool, dus word meer steenkool opgebruik as ons meer elektrisiteit gebruik."
       },
       "answer": "true"
     },
@@ -13466,7 +13466,7 @@
           "c": "Gesin A betaal meer, en meer steenkool word daarvoor gebrand."
         },
         "hint": "Wat gebeur as jy meer gebruik?",
-        "why": "Gesin A gebruik meer, so dit betaal meer, en meer steenkool word gebrand om sy elektrisiteit op te wek."
+        "why": "Gesin A gebruik meer. Dit betaal dus meer, en meer steenkool word gebrand om sy elektrisiteit op te wek."
       },
       "answer": "c",
       "mixUps": {
@@ -13484,7 +13484,7 @@
         "why": "Using less electricity means power stations need to burn less coal."
       },
       "af": {
-        "prompt": "Om ligte af te skakel wat niemand gebruik nie, beteken minder steenkool word by die kragstasie gebrand.",
+        "prompt": "As ons ligte afskakel wat niemand gebruik nie, word minder steenkool by die kragstasie gebrand.",
         "hint": "Waar kom die meeste van ons elektrisiteit vandaan?",
         "why": "As ons minder elektrisiteit gebruik, hoef kragstasies minder steenkool te brand."
       },
@@ -13517,7 +13517,7 @@
           "d": "Die steenkool groei vinniger terug."
         },
         "hint": "Dink aan die rekening en die kragstasie.",
-        "why": "Meer elektrisiteit word gebruik, so die gesin betaal meer en meer steenkool word gebrand. Steenkool groei nie terug nie."
+        "why": "Meer elektrisiteit word gebruik, dus betaal die gesin meer en word meer steenkool gebrand. Steenkool groei nie terug nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -13543,7 +13543,7 @@
           "c": "wind"
         },
         "hint": "Watter brandstof brand die meeste van ons kragstasies?",
-        "why": "Die meeste van ons kragstasies brand steenkool, so as ons minder elektrisiteit gebruik, word minder steenkool gebrand."
+        "why": "Die meeste van ons kragstasies brand steenkool. As ons minder elektrisiteit gebruik, word daar dus minder steenkool gebrand."
       },
       "answer": "b",
       "mixUps": {
@@ -13562,7 +13562,7 @@
       },
       "af": {
         "prompt": "Hoeveel ons vir elektrisiteit betaal, hang nie af van hoeveel ons gebruik nie.",
-        "hint": "Beteken meer gebruik 'n groter rekening?",
+        "hint": "Is die rekening hoër as jy meer gebruik?",
         "why": "Hoe meer elektrisiteit ons gebruik, hoe meer betaal ons."
       },
       "answer": "false",
@@ -13594,7 +13594,7 @@
           "d": "die verwarmer die hele nag aan los"
         },
         "hint": "Twee is in die klas genoem; een is 'n gewoonte.",
-        "why": "Energiebesparende gloeilampe, sonwaterverwarmers en ligte afskakel spaar almal energie. Om die verwarmer die hele nag aan te los, gebruik meer."
+        "why": "Energiebesparende gloeilampe, sonwaterverwarmers en ligte wat afgeskakel word, spaar almal energie. 'n Verwarmer wat die hele nag aan bly, gebruik meer."
       },
       "answer": ["a", "b", "c"]
     },
@@ -13618,7 +13618,7 @@
           "b": "'n elektriese geiser wat heeldag aan is"
         },
         "hint": "Dit gebruik hitte van die Son.",
-        "why": "'n Sonwaterverwarmer gebruik die Son se hitte, so dit spaar elektrisiteit."
+        "why": "'n Sonwaterverwarmer gebruik die Son se hitte, dus spaar dit elektrisiteit."
       },
       "answer": "a",
       "mixUps": {
@@ -13688,12 +13688,12 @@
       "af": {
         "prompt": "Hoe help energiebesparende gloeilampe 'n gesin?",
         "options": {
-          "a": "Hulle wek elektrisiteit op, so die gesin het geen kragstasie nodig nie.",
-          "b": "Hulle gee lig, maar gebruik minder elektrisiteit, so die gesin betaal minder.",
+          "a": "Hulle wek elektrisiteit op, dus het die gesin geen kragstasie nodig nie.",
+          "b": "Hulle gee lig, maar gebruik minder elektrisiteit, dus betaal die gesin minder.",
           "c": "Hulle gebruik meer elektrisiteit, maar hulle hou vir altyd."
         },
         "hint": "Vergelyk hoeveel elektrisiteit hulle gebruik.",
-        "why": "Hulle gee lig, maar gebruik minder elektrisiteit, so die gesin betaal minder en minder steenkool word gebrand."
+        "why": "Hulle gee lig, maar gebruik minder elektrisiteit, dus betaal die gesin minder en word minder steenkool gebrand."
       },
       "answer": "b",
       "mixUps": {
@@ -13723,7 +13723,7 @@
           "c": "om die TV aan te los as niemand kyk nie"
         },
         "hint": "Twee van hulle is maniere om energie te spaar.",
-        "why": "Om die TV aan te los as niemand kyk nie, mors energie. Energiebesparende gloeilampe en sonwaterverwarmers spaar energie."
+        "why": "'n TV wat aan bly terwyl niemand kyk nie, mors energie. Energiebesparende gloeilampe en sonwaterverwarmers spaar energie."
       },
       "answer": "c",
       "mixUps": {
@@ -13755,7 +13755,7 @@
           "d": "los die verwarmer oor die naweek aan"
         },
         "hint": "Watter van hulle beteken dat minder elektrisiteit gebruik word?",
-        "why": "Om ligte en rekenaars af te skakel wat nie gebruik word nie, en energiebesparende gloeilampe te gebruik, spaar almal energie. Om 'n verwarmer oor die naweek aan te los, mors dit."
+        "why": "Die skool spaar energie as ligte en rekenaars wat nie gebruik word nie, afgeskakel word, en as daar energiebesparende gloeilampe is. 'n Verwarmer wat oor die naweek aan bly, mors dit."
       },
       "answer": ["a", "b", "c"]
     },
@@ -13781,7 +13781,7 @@
           "c": "wind"
         },
         "hint": "Waarna verwys 'son' in die naam?",
-        "why": "'n Sonwaterverwarmer gebruik energie van die Son, so dit spaar elektrisiteit."
+        "why": "'n Sonwaterverwarmer gebruik energie van die Son, dus spaar dit elektrisiteit."
       },
       "answer": "b",
       "mixUps": {
@@ -13828,8 +13828,8 @@
           "c": "vloeiende water",
           "d": "steenkool"
         },
-        "hint": "Watter sal nooit opraak nie?",
-        "why": "Sonlig, wind en vloeiende water sal nie opraak nie, so hulle is hernubaar. Steenkool is 'n nie-hernubare fossielbrandstof."
+        "hint": "Watter van hierdie sal nooit opraak nie?",
+        "why": "Sonlig, wind en vloeiende water sal nie opraak nie, dus is hulle hernubaar. Steenkool is 'n nie-hernubare fossielbrandstof."
       },
       "answer": ["a", "b", "c"]
     },
@@ -13851,11 +13851,11 @@
         "prompt": "Hoekom soek mense na hernubare maniere om elektrisiteit op te wek?",
         "options": {
           "a": "Steenkool sal eendag opraak, maar sonlig en wind nie.",
-          "b": "Steenkool vorm elke jaar weer, so daar is baie.",
+          "b": "Steenkool vorm elke jaar weer, dus is daar baie.",
           "c": "Kragstasies kan nie meer steenkool gebruik nie."
         },
         "hint": "Wat sal eendag met steenkool gebeur?",
-        "why": "Fossielbrandstowwe soos steenkool is nie-hernubaar en sal opraak, so ons het bronne nodig wat nie sal opraak nie."
+        "why": "Fossielbrandstowwe soos steenkool is nie-hernubaar en sal opraak, dus het ons bronne nodig wat nie sal opraak nie."
       },
       "answer": "a",
       "mixUps": {
@@ -13885,7 +13885,7 @@
           "c": "'n aardgaskragstasie"
         },
         "hint": "Watter manier brand nie 'n brandstof nie?",
-        "why": "Sonpanele gebruik sonlig, wat hernubaar is en baie in die Noord-Kaap is."
+        "why": "Sonpanele gebruik sonlig, wat hernubaar is en waarvan daar baie in die Noord-Kaap is."
       },
       "answer": "b",
       "mixUps": {
@@ -13998,10 +13998,10 @@
         "options": {
           "a": "Om steenkool te brand, besoedel die lug, maar sonpanele en windturbines brand niks nie.",
           "b": "Wind en sonlig sal gouer as steenkool opraak.",
-          "c": "Steenkool vorm vinnig weer, so dit sal nooit opraak nie."
+          "c": "Steenkool vorm vinnig weer, dus sal dit nooit opraak nie."
         },
         "hint": "Vergelyk wat gebeur wanneer steenkool gebruik word met wat gebeur wanneer sonlig of wind gebruik word.",
-        "why": "Om steenkool te brand, gee rook en gasse af wat die lug besoedel. Sonpanele en windturbines wek elektrisiteit op sonder om iets te brand, en sonlig en wind sal nie opraak nie."
+        "why": "Steenkool wat brand, gee rook en gasse af wat die lug besoedel. Sonpanele en windturbines wek elektrisiteit op sonder om iets te brand, en sonlig en wind sal nie opraak nie."
       },
       "answer": "a",
       "mixUps": {
@@ -14030,7 +14030,7 @@
           "b": "die Aarde",
           "c": "die Maan"
         },
-        "hint": "Die planete beweeg om dit.",
+        "hint": "Die planete wentel daarom.",
         "why": "Die Son is in die middel van ons Sonnestelsel."
       },
       "answer": "a",
@@ -14125,7 +14125,7 @@
         "prompt": "Hoekom word die Son 'n ster genoem, maar die Aarde nie?",
         "options": {
           "a": "Die Son is 'n baie warm planeet.",
-          "b": "Die Aarde is in die middel, en die sterre gaan om dit.",
+          "b": "Die Aarde is in die middel, en die sterre beweeg daaromheen.",
           "c": "Die Son gee sy eie hitte en lig af; die Aarde nie."
         },
         "hint": "Watter een gee sy eie hitte en lig af?",
@@ -14422,7 +14422,7 @@
           "c": "Jupiter"
         },
         "hint": "Venus is die tweede planeet vanaf die Son.",
-        "why": "Die volgorde is Mercurius, Venus, Aarde, so Venus is tussen Mercurius en die Aarde."
+        "why": "Die volgorde is Mercurius, Venus, Aarde, dus is Venus tussen Mercurius en die Aarde."
       },
       "answer": "b",
       "mixUps": {
@@ -14597,11 +14597,11 @@
         "prompt": "Robotte het al op Mars geland, maar niks kan op dieselfde manier op Jupiter se oppervlak land nie. Hoekom?",
         "options": {
           "a": "Mars is rotsagtig met 'n vaste oppervlak; Jupiter is 'n gasplaneet.",
-          "b": "Jupiter het geen mane nie, so daar is nêrens om te stop nie.",
+          "b": "Jupiter het geen mane nie, dus is daar nêrens om te stop nie.",
           "c": "Mars is nader aan die Son as die Aarde."
         },
         "hint": "Watter planeet is rotsagtig?",
-        "why": "Mars is 'n rotsplaneet met 'n vaste oppervlak. Jupiter is 'n gasplaneet, so dit het geen vaste oppervlak om op te land nie."
+        "why": "Mars is 'n rotsplaneet met 'n vaste oppervlak. Jupiter is 'n gasplaneet, dus het dit geen vaste oppervlak om op te land nie."
       },
       "answer": "a",
       "mixUps": {
@@ -14683,12 +14683,12 @@
       "af": {
         "prompt": "Hoekom neem Neptunus baie langer as die Aarde om een keer om die Son te gaan?",
         "options": {
-          "a": "Neptunus is baie verder weg, so sy pad om die Son is baie langer.",
+          "a": "Neptunus is baie verder weg, dus is sy pad om die Son baie langer.",
           "b": "Neptunus is nader aan die Son as die Aarde.",
           "c": "Neptunus gaan om die Aarde, nie om die Son nie."
         },
         "hint": "Vergelyk hul wentelbane.",
-        "why": "Neptunus is baie verder van die Son af, so sy wentelbaan is baie langer en dit neem meer tyd om rond te gaan."
+        "why": "Neptunus is baie verder van die Son af, dus is sy wentelbaan baie langer en neem dit meer tyd om rond te gaan."
       },
       "answer": "a",
       "mixUps": {
@@ -14707,8 +14707,8 @@
       },
       "af": {
         "prompt": "Al die planete neem ewe lank om om die Son te gaan.",
-        "hint": "Hul wentelbane is verskillende groottes.",
-        "why": "Onwaar: die planete en asteroïdes neem verskillende tye om om die Son te wentel."
+        "hint": "Hul wentelbane is nie ewe groot nie.",
+        "why": "Onwaar: die planete en asteroïdes neem nie ewe lank om om die Son te wentel nie."
       },
       "answer": "false"
     },
@@ -14734,7 +14734,7 @@
           "c": "Neptunus"
         },
         "hint": "Dit het die kortste pad.",
-        "why": "Mercurius is naaste aan die Son, so sy wentelbaan is die kortste en dit gaan die vinnigste rond."
+        "why": "Mercurius is naaste aan die Son, dus is sy wentelbaan die kortste en gaan dit die vinnigste rond."
       },
       "answer": "a",
       "mixUps": {
@@ -14764,7 +14764,7 @@
           "c": "hulle neem ewe lank"
         },
         "hint": "Watter een is verder van die Son af?",
-        "why": "Uranus is verder van die Son af as Jupiter, so sy pad is langer en dit neem langer om een keer om die Son te gaan."
+        "why": "Uranus is verder van die Son af as Jupiter, dus is sy pad langer en neem dit langer om een keer om die Son te gaan."
       },
       "answer": "b",
       "mixUps": {
@@ -14784,7 +14784,7 @@
       "af": {
         "prompt": "Mars neem langer as die Aarde om een keer om die Son te gaan.",
         "hint": "Is Mars nader aan die Son as die Aarde, of verder weg?",
-        "why": "Mars is verder van die Son af as die Aarde, so dit neem langer om een keer om die Son te gaan."
+        "why": "Mars is verder van die Son af as die Aarde, dus neem dit langer om een keer om die Son te gaan."
       },
       "answer": "true",
       "mixUps": {
@@ -14839,7 +14839,7 @@
           "b": "langer"
         },
         "hint": "Dink aan hoe lank die pad is.",
-        "why": "'n Planeet verder van die Son af het 'n langer pad, so dit neem langer."
+        "why": "'n Planeet verder van die Son af het 'n langer pad, dus neem dit langer."
       },
       "answer": "b",
       "mixUps": {
@@ -14868,7 +14868,7 @@
           "c": "Dit is presies dieselfde."
         },
         "hint": "'n Jaar is een reis om die Son.",
-        "why": "Venus is nader aan die Son, so dit gaan in minder tyd om die Son. 'n Jaar op Venus is korter."
+        "why": "Venus is nader aan die Son, dus gaan dit in minder tyd om die Son. 'n Jaar op Venus is korter."
       },
       "answer": "b",
       "mixUps": {
@@ -15078,7 +15078,7 @@
           "c": "Die Maan is 'n ster wat besig is om af te koel."
         },
         "hint": "Waar kom die Maan se warmte vandaan?",
-        "why": "Die Maan gee nie sy eie hitte af nie. Net die kant waarop die Son skyn, word warm, so die kant wat wegkyk, bly baie koud."
+        "why": "Die Maan gee nie sy eie hitte af nie. Net die kant waarop die Son skyn, word warm, dus bly die kant wat wegkyk, baie koud."
       },
       "answer": "a",
       "mixUps": {
@@ -15232,7 +15232,7 @@
           "c": "Die Maan gloei net wanneer die Aarde na hom kyk."
         },
         "hint": "Skyn sonlig bedags ook op die Maan?",
-        "why": "Sonlig skyn bedags ook op die Maan se oppervlak, so die Maan is verlig en ons kan dit sien."
+        "why": "Sonlig skyn bedags ook op die Maan se oppervlak, dus is die Maan verlig en kan ons dit sien."
       },
       "answer": "b",
       "mixUps": {
@@ -15408,7 +15408,7 @@
       },
       "af": {
         "prompt": "Die ligter gebiede wat ons op die Maan sien, is berge.",
-        "hint": "Ligter of donkerder gebiede: watter is die berge?",
+        "hint": "Watter gebiede is die berge: die ligter of die donkerder gebiede?",
         "why": "Die ligter gebiede op die Maan is berge. Die donkerder gebiede is plat vlaktes."
       },
       "answer": "true",
@@ -15436,7 +15436,7 @@
           "b": "'n donkerder skakering"
         },
         "hint": "Is die vlaktes die ligter of die donkerder gebiede?",
-        "why": "Die plat vlaktes is die donkerder gebiede op die Maan, so sy moet hulle donkerder inkleur."
+        "why": "Die plat vlaktes is die donkerder gebiede op die Maan, dus moet sy hulle donkerder inkleur."
       },
       "answer": "b",
       "mixUps": {
@@ -15609,7 +15609,7 @@
       "af": {
         "prompt": "Wanneer dit dag in Suid-Afrika is, is dit nag aan die oorkant van die Aarde.",
         "hint": "Kan die Son op albei kante van die Aarde tegelyk skyn?",
-        "why": "Net die kant van die Aarde wat na die Son gedraai is, het dag. Die oorkantste kant, wat weg is van die Son, het nag."
+        "why": "Net die kant van die Aarde wat na die Son gedraai is, het dag. Die teenoorgestelde kant, wat weg is van die Son, het nag."
       },
       "answer": "true",
       "mixUps": {
@@ -15635,10 +15635,10 @@
         "options": {
           "a": "Die Son gaan een keer per dag om die Aarde.",
           "b": "Die Maan stoot die Son oor die lug.",
-          "c": "Die Aarde draai, so ons draai na die Son toe en dan weg van die Son af."
+          "c": "Die Aarde draai, dus draai ons na die Son toe en dan weg van die Son af."
         },
         "hint": "Wat beweeg regtig: die Aarde of die Son?",
-        "why": "Die Aarde draai om sy as, so ons draai na die Son toe en dan weer weg. Dit lyk net asof die Son beweeg."
+        "why": "Die Aarde draai om sy as, dus draai ons na die Son toe en dan weer weg. Dit lyk net asof die Son beweeg."
       },
       "answer": "c",
       "mixUps": {
@@ -15697,7 +15697,7 @@
           "d": "Een rotasie neem 'n jaar."
         },
         "hint": "Rotasie beteken draai.",
-        "why": "Een rotasie neem omtrent 24 uur en gee ons 'n dag en 'n nag. Elke planeet roteer om sy eie as. 'n Jaar kom van om die Son gaan, nie van draai nie."
+        "why": "Een rotasie neem omtrent 24 uur en gee ons 'n dag en 'n nag. Elke planeet roteer om sy eie as. 'n Jaar ontstaan omdat die Aarde om die Son beweeg, nie omdat dit draai nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -15717,7 +15717,7 @@
         "why": "As the Earth spins, Durban turns to face the Sun (morning), faces it most (midday), turns away (evening) and then faces away (night)."
       },
       "af": {
-        "prompt": "Begin by sonop in Durban. Sit wat gebeur terwyl die Aarde draai in volgorde.",
+        "prompt": "Begin by sonop in Durban. Wat gebeur terwyl die Aarde draai? Sit dit in volgorde.",
         "options": {
           "a": "Durban draai na die Son toe: oggend",
           "b": "Durban kyk die meeste na die Son: middag",
@@ -15776,7 +15776,7 @@
           "2": "in 'n wentelbaan om die Son beweeg"
         },
         "hint": "Een is draai, een is reis.",
-        "why": "Om te roteer is om om 'n as te draai. Om te wentel is om in 'n wentelbaan om iets te beweeg."
+        "why": "Roteer beteken om om 'n as te draai. Wentel beteken om in 'n wentelbaan om iets te beweeg."
       },
       "answer": {
         "a": "1",
@@ -15883,7 +15883,7 @@
           "c": "Hulle deel een pad, maar beweeg almal ewe vinnig."
         },
         "hint": "Dink aan elke planeet se pad.",
-        "why": "Elke planeet beweeg in sy eie wentelbaan om die Son, so hul paaie bly uitmekaar."
+        "why": "Elke planeet beweeg in sy eie wentelbaan om die Son, dus bly hul paaie uitmekaar."
       },
       "answer": "b",
       "mixUps": {
@@ -15934,7 +15934,7 @@
           "d": "die Son"
         },
         "hint": "Watter van hulle is planete?",
-        "why": "Mercurius, Saturnus en die Aarde is planete, so hulle wentel om die Son. Die Son is in die middel; dit wentel nie om homself nie."
+        "why": "Mercurius, Saturnus en die Aarde is planete, dus wentel hulle om die Son. Die Son is in die middel; dit wentel nie om homself nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -16101,7 +16101,7 @@
           "c": "Elke vier jaar neem die Son langer om om die Aarde te gaan."
         },
         "hint": "Wat gebeur met vier kwartdae?",
-        "why": "Een omwenteling neem 365 ¼ dae. Na vier jaar tel die vier kwartdae op tot een hele dag, so ons voeg dit by die kalender."
+        "why": "Een omwenteling neem 365 ¼ dae. Ná vier jaar tel die vier kwartdae op tot een hele dag, en daarom voeg ons dit by die kalender."
       },
       "answer": "a",
       "mixUps": {
@@ -16129,7 +16129,7 @@
           "b": "omtrent 4 000 keer"
         },
         "hint": "Een reis om die Son is een jaar.",
-        "why": "Elke reis om die Son is een jaar, so die Aarde het 11 keer om die Son gegaan. Omtrent 4 000 is die aantal dae (rotasies)."
+        "why": "Elke reis om die Son is een jaar, dus het die Aarde 11 keer om die Son gegaan. Omtrent 4 000 is die aantal dae (rotasies)."
       },
       "answer": "a",
       "mixUps": {
@@ -16275,7 +16275,7 @@
           "c": "Die Maan draai een keer in omtrent 28 dae, dieselfde tyd as een reis om die Aarde."
         },
         "hint": "Vergelyk die Maan se draai met sy reis om die Aarde.",
-        "why": "Die Maan draai een keer in omtrent 28 dae, dieselfde tyd wat dit neem om een keer om die Aarde te gaan, so dieselfde kant kyk altyd na ons."
+        "why": "Die Maan draai een keer in omtrent 28 dae, dieselfde tyd wat dit neem om een keer om die Aarde te gaan, dus kyk dieselfde kant altyd na ons."
       },
       "answer": "c",
       "mixUps": {
@@ -16393,7 +16393,7 @@
         "why": "The Moon revolves around the Earth."
       },
       "af": {
-        "prompt": "Waar wentel die Maan om?",
+        "prompt": "Om wat wentel die Maan?",
         "options": {
           "a": "die Aarde",
           "b": "Mars",
@@ -16549,7 +16549,7 @@
           "b": "Sy is reg: rotasie en omwenteling beteken dieselfde.",
           "c": "Dit is 'n omwenteling, en dit neem omtrent 'n jaar."
         },
-        "hint": "Een woord beteken om op sy eie as te draai; die ander beteken om om iets anders te beweeg.",
+        "hint": "Een woord beteken om om sy eie as te draai; die ander beteken om om iets anders te beweeg.",
         "why": "'n Reis om 'n ander liggaam is 'n omwenteling. 'n Rotasie is 'n draai om sy eie as. Die Maan wentel een keer in omtrent 28 dae om die Aarde."
       },
       "answer": "a",
@@ -16580,7 +16580,7 @@
           "c": "365 keer"
         },
         "hint": "Hoeveel keer pas 28 dae in 365 dae?",
-        "why": "Een omwenteling neem omtrent 28 dae, en 13 × 28 = 364, so die Maan wentel omtrent 13 keer in 'n jaar om die Aarde."
+        "why": "Een omwenteling neem omtrent 28 dae, en 13 × 28 = 364, dus wentel die Maan omtrent 13 keer in 'n jaar om die Aarde."
       },
       "answer": "a",
       "mixUps": {
@@ -17040,7 +17040,7 @@
         "why": "SALT (the Southern African Large Telescope) is one of the largest telescopes, and South Africa built it."
       },
       "af": {
-        "prompt": "SALT, in Sutherland in die Noord-Kaap, is een van die grootste wat?",
+        "prompt": "SALT, in Sutherland in die Noord-Kaap, is een van die grootste ___.",
         "options": {
           "a": "teleskope",
           "b": "kragstasies",
@@ -17073,7 +17073,7 @@
           "c": "Die Maan maak meer lig oor Suid-Afrika."
         },
         "hint": "Wat het Suid-Afrika gebou?",
-        "why": "Suid-Afrika het van die grootste teleskope gebou en gebruik hulle, so wetenskaplikes kom hierheen om inligting oor die ruimte in te samel."
+        "why": "Suid-Afrika het van die grootste teleskope gebou en gebruik hulle, dus kom wetenskaplikes hierheen om inligting oor die ruimte in te samel."
       },
       "answer": "a",
       "mixUps": {
@@ -17096,7 +17096,7 @@
         "why": "MeerKAT is a large South African telescope made of many dish antennas."
       },
       "af": {
-        "prompt": "MeerKAT, in die Karoo in die Noord-Kaap, is wat?",
+        "prompt": "Wat is MeerKAT, in die Karoo in die Noord-Kaap?",
         "options": {
           "a": "'n robot wat Mars verken",
           "b": "'n groot teleskoop wat uit baie skottels bestaan",
@@ -17491,9 +17491,9 @@
       "af": {
         "prompt": "Hoekom stuur ons robotte, nie mense nie, om Mars te verken?",
         "options": {
-          "a": "Mense het nog nie na Mars gegaan nie, so robot-Marsvoertuie verken dit vir ons.",
+          "a": "Mense het nog nie na Mars gegaan nie, dus verken robot-Marsvoertuie dit vir ons.",
           "b": "Mense woon reeds op Mars en bestuur die voertuie.",
-          "c": "Mars is nader as die Maan, so robotte is genoeg."
+          "c": "Mars is nader as die Maan, dus is robotte genoeg."
         },
         "hint": "Was mense al daar?",
         "why": "Mense het nog nie Mars besoek nie; robotte genaamd Marsvoertuie kan soontoe reis en die oppervlak vir ons verken."

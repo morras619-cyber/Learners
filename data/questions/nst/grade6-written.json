@@ -54,7 +54,10 @@
           "water, sonlig en koolstofdioksied",
           "koolstofdioksied, water en sonlig",
           "lig, koolstofdioksied en water",
-          "son, water en koolstofdioksied"
+          "son, water en koolstofdioksied",
+          "water, koolstofdioksied en sonlig",
+          "koolstofdioksied, sonlig en water",
+          "sonlig koolstofdioksied water"
         ]
       },
       "spellingCounts": false
@@ -115,7 +118,7 @@
         "model": "Plante gebruik koolstofdioksied en gee suurstof af tydens fotosintese. Diere en mense asem daardie suurstof in en asem koolstofdioksied uit, wat plante weer gebruik.",
         "points": [
           "Plante gee suurstof af wat diere/mense vir asemhaling gebruik",
-          "Diere/mense gee koolstofdioksied uit wat plante vir fotosintese gebruik"
+          "Diere/mense gee koolstofdioksied af wat plante vir fotosintese gebruik"
         ]
       }
     },
@@ -363,7 +366,12 @@
           "met 'n sif",
           "uitsoek met die hand",
           "sorteer met die hand",
-          "haal die klippies uit"
+          "haal die klippies uit",
+          "handsorteer",
+          "handsortering",
+          "sif dit",
+          "met die hand sorteer",
+          "met die hand uitsoek"
         ]
       },
       "spellingCounts": false
@@ -418,7 +426,7 @@
         "accept": ["a saturated solution", "saturated", "saturated solution", "it is saturated"]
       },
       "af": {
-        "prompt": "Wat noem ons 'n oplossing waarin geen meer opgeloste stof kan oplos nie?",
+        "prompt": "Wat noem ons 'n oplossing waarin daar nie nog opgeloste stof kan oplos nie?",
         "model": "'n versadigde oplossing",
         "points": ["Versadigde oplossing"],
         "accept": ["'n versadigde oplossing", "versadig", "versadigde oplossing", "dit is versadig"]
@@ -608,7 +616,7 @@
       },
       "af": {
         "prompt": "Hoekom is elektriese drade met plastiek bedek?",
-        "model": "Plastiek is 'n isolator: dit gelei nie elektrisiteit nie, so dit keer dat die elektrisiteit mense bereik en beskerm ons teen skokke.",
+        "model": "Plastiek is 'n isolator: dit gelei nie elektrisiteit nie. Dit keer dus dat die elektrisiteit mense bereik, en dit beskerm ons teen skokke.",
         "points": [
           "Plastiek is 'n isolator / gelei nie elektrisiteit nie",
           "Dit beskerm mense teen skokke"
@@ -639,7 +647,7 @@
         ]
       },
       "af": {
-        "prompt": "Noem een manier hoe elektriese stroombane in 'n dorp gebruik word om probleme op te los.",
+        "prompt": "Noem een manier waarop elektriese stroombane in 'n dorp gebruik word om probleme op te los.",
         "model": "straatligte",
         "points": ["Enige een: straatligte, verkeersligte, alarms, elektriese hekke"],
         "accept": [
@@ -652,7 +660,13 @@
           "elektriese hekke",
           "'n elektriese hek",
           "elektriese heinings",
-          "ligte"
+          "ligte",
+          "diefalarm",
+          "diefalarms",
+          "'n diefalarm",
+          "inbraakalarms",
+          "straatlampe",
+          "straatlig"
         ]
       },
       "spellingCounts": false
@@ -711,7 +725,7 @@
         "points": ["One sensible way to save electricity", "A second, different way"]
       },
       "af": {
-        "prompt": "Gee twee maniere hoe 'n gesin by die huis elektrisiteit kan bespaar.",
+        "prompt": "Gee twee maniere waarop 'n gesin by die huis elektrisiteit kan bespaar.",
         "model": "Gebruik energiebesparende gloeilampe en skakel ligte en toestelle af as hulle nie gebruik word nie. (Ook reg: 'n sonwaterverwarmer, korter warm storte, kook net die water wat jy nodig het.)",
         "points": ["Een sinvolle manier om elektrisiteit te bespaar", "'n Tweede, ander manier"]
       }
@@ -762,7 +776,12 @@
           "hidro-elektrisiteit",
           "waterkrag",
           "golwe",
-          "golfkrag"
+          "golfkrag",
+          "son",
+          "die wind",
+          "hidro-elektriese krag",
+          "hidrokrag",
+          "sonkragpanele"
         ]
       },
       "spellingCounts": false
@@ -832,7 +851,9 @@
           "asteroïdes",
           "die asteroïdes",
           "asteroiedegordel",
-          "die asteroiedegordel"
+          "die asteroiedegordel",
+          "die asteroïde-gordel",
+          "asteroïde-gordel"
         ]
       },
       "spellingCounts": false
@@ -916,7 +937,7 @@
         ]
       },
       "af": {
-        "prompt": "Hoe lank neem dit die Aarde om een keer om die Son te wentel?",
+        "prompt": "Hoe lank neem die Aarde om een keer om die Son te wentel?",
         "model": "365 ¼ dae",
         "points": ["Omtrent 365 ¼ dae (een jaar)"],
         "accept": [

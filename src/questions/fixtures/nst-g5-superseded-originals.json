@@ -1,5 +1,5 @@
 {
-  "note": "The four Grade 5 NST questions as first imported (commit 78f98d8), before their marking was corrected in f7ee310. Used by superseded.db.test.ts to rebuild a database that still holds them.",
+  "note": "The four Grade 5 NST questions as first imported (commit 78f98d8), before their marking was corrected in f7ee310. Used by superseded.db.test.ts to rebuild a database that still holds them. The two of 2 January 2027 (bene/beendere) are as they stood before that change.",
   "questions": [
     {
       "id": "NST-G5-T4-01-01-Q2",
@@ -99,6 +99,64 @@
       "mixUps": {
         "false": "MIXES_UP_ROCK_USES"
       }
+    },
+    {
+      "id": "NST-G5-T1-01-05-Q8",
+      "objective": "NST-G5-T1-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these animals have bones? Tap all of them.",
+        "options": {
+          "a": "lizard",
+          "b": "ostrich",
+          "c": "whale",
+          "d": "ant",
+          "e": "slug"
+        },
+        "hint": "Think of animals with a backbone.",
+        "why": "A lizard, an ostrich and a whale have bones, so they are vertebrates. An ant and a slug have no bones."
+      },
+      "af": {
+        "prompt": "Watter van hierdie diere het bene? Tik almal.",
+        "options": {
+          "a": "akkedis",
+          "b": "volstruis",
+          "c": "walvis",
+          "d": "mier",
+          "e": "naakslak"
+        },
+        "hint": "Dink aan diere met 'n ruggraat.",
+        "why": "'n Akkedis, 'n volstruis en 'n walvis het bene, so hulle is werweldiere. 'n Mier en 'n naakslak het geen bene nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G5-T1-01-04-Q1",
+      "objective": "NST-G5-T1-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are invertebrates (no bones)? Tap all of them.",
+        "options": {
+          "a": "a snail",
+          "b": "a crab",
+          "c": "a beetle",
+          "d": "a dog"
+        },
+        "hint": "Some have a hard outer skin or shell.",
+        "why": "A snail, a crab and a beetle have no bones, so they are invertebrates. A dog has bones."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is ongewerwelde diere (geen bene nie)? Tik almal.",
+        "options": {
+          "a": "'n slak",
+          "b": "'n krap",
+          "c": "'n kewer",
+          "d": "'n hond"
+        },
+        "hint": "Sommige het 'n harde buitevel of dop.",
+        "why": "'n Slak, 'n krap en 'n kewer het geen bene nie, so hulle is ongewerwelde diere. 'n Hond het bene."
+      },
+      "answer": ["a", "b", "c"]
     }
   ]
 }

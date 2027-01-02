@@ -1,6 +1,6 @@
 /**
- * Superseded questions (founder, 13 December 2026). Four Grade 5 NST questions had their marking
- * corrected after the hosted database already held them, so the import (rightly) refused them.
+ * Superseded questions (founder, 13 December 2026). Four Grade 5 NST questions (and two more on
+ * 2 January 2027) had their marking corrected after the hosted database already held them, so the import (rightly) refused them.
  * The corrections now have new ids, and the file lists the old ids as superseded:
  *  - a database that still holds the originals retires them (never chosen again) and keeps
  *    their rows and every answer children gave, so learning history stays;
@@ -54,7 +54,7 @@ describe("superseded questions", () => {
   it("a fresh database gets only the corrected questions", async () => {
     expect((await rows(OLD)).length).toBe(0);
     const fresh = await rows(NEW);
-    expect(fresh.map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
+    expect(fresh.map((r) => r.status)).toEqual(OLD.map(() => "draft"));
     expect(await supersededLog()).toBe(0);
   });
 
@@ -63,7 +63,7 @@ describe("superseded questions", () => {
     await db.question.deleteMany({ where: { authoredKey: { in: NEW } } });
     await importQuestionFile(db, before());
     const originals = await rows(OLD);
-    expect(originals.map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
+    expect(originals.map((r) => r.status)).toEqual(OLD.map(() => "draft"));
 
     // A child answered each original question once.
     const child = await db.learnerProfile.create({
@@ -101,10 +101,10 @@ describe("superseded questions", () => {
 
     // The fix.
     const result = await importQuestionFile(db, current());
-    expect(result).toEqual({ created: 4, reworded: 0, retired: 4 });
+    expect(result).toEqual({ created: OLD.length, reworded: 0, retired: OLD.length });
 
     const after = await rows(OLD);
-    expect(after.map((r) => r.status)).toEqual(["retired", "retired", "retired", "retired"]);
+    expect(after.map((r) => r.status)).toEqual(OLD.map(() => "retired"));
     // The originals are unchanged apart from their status: same row, same marking.
     for (const r of after) {
       const was = originals.find((o) => o.id === r.id)!;
@@ -117,14 +117,14 @@ describe("superseded questions", () => {
       select: { questionId: true, isCorrect: true },
     });
     expect(answers.map((a) => a.questionId).sort()).toEqual(originals.map((o) => o.id).sort());
-    expect((await rows(NEW)).map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
+    expect((await rows(NEW)).map((r) => r.status)).toEqual(OLD.map(() => "draft"));
 
     // Recorded in the audit log, once per question.
     const log = await db.auditLog.findMany({
       where: { action: "content.question_superseded" },
       select: { actorType: true, targetId: true, metadata: true },
     });
-    expect(log.length).toBe(4);
+    expect(log.length).toBe(OLD.length);
     expect(log.every((l) => l.actorType === "system")).toBe(true);
     expect(log.map((l) => l.targetId).sort()).toEqual(originals.map((o) => o.id).sort());
 
@@ -173,7 +173,7 @@ describe("superseded questions", () => {
     await expect(importQuestionFile(db, current())).rejects.toThrow(QuestionImportError);
     await expect(importQuestionFile(db, current())).rejects.toThrow(/has been reviewed/);
     const still = await rows(OLD);
-    expect(still.filter((r) => r.status === "draft").length).toBe(3);
+    expect(still.filter((r) => r.status === "draft").length).toBe(OLD.length - 1);
     expect(still.find((r) => r.authoredKey === OLD[3])!.status).toBe("in_review");
     expect(await supersededLog()).toBe(logBefore);
   });

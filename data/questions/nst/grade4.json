@@ -154,7 +154,7 @@
     },
     "SEED_GIVES_SAME_PLANT": {
       "en": "Does not yet link a seed or cutting to the plant it came from (a pumpkin seed grows a pumpkin plant).",
-      "af": "Verbind nog nie 'n saad of steggie met die plant waarvan dit kom nie ('n pampoensaad groei 'n pampoenplant)."
+      "af": "Verbind nog nie 'n saad of steggie met die plant waarvan dit kom nie ('n pampoensaad word 'n pampoenplant)."
     },
     "HABITAT_MEANS_SOMETHING_ELSE": {
       "en": "Mixes up the word habitat with something else, such as an animal's food or a kind of animal.",
@@ -174,7 +174,7 @@
     },
     "MIXES_UP_HABITAT_NEEDS": {
       "en": "Mixes up the different things a habitat gives an animal: food, water, shelter, a place for babies and a way to escape danger.",
-      "af": "Verwar die verskillende dinge wat 'n habitat vir 'n dier gee: voedsel, water, skuiling, 'n plek vir kleintjies en 'n manier om gevaar te ontsnap."
+      "af": "Verwar die verskillende dinge wat 'n habitat vir 'n dier gee: voedsel, water, skuiling, 'n plek vir kleintjies en 'n manier om aan gevaar te ontsnap."
     },
     "MIXES_UP_NATURAL_AND_HUMAN_MADE": {
       "en": "Mixes up natural animal shelters (nests, shells, hollow trees) and shelters people make (kennels, cages, kraals, stables).",
@@ -421,7 +421,7 @@
           "c": "'n sampioen",
           "d": "'n rots"
         },
-        "hint": "Lewende dinge voed, groei en kry kleintjies.",
+        "hint": "Lewende dinge neem voedsel in, groei en kry kleintjies.",
         "why": "'n Boom, 'n padda en 'n sampioen is lewende dinge. 'n Rots lewe nie."
       },
       "answer": ["a", "b", "c"]
@@ -448,7 +448,7 @@
           "c": "'n wolk"
         },
         "hint": "Dit groei en het voedsel nodig.",
-        "why": "'n Kewer is 'n lewende ding: dit voed, groei en beweeg."
+        "why": "'n Kewer is 'n lewende ding: dit eet, groei en beweeg."
       },
       "answer": "a",
       "mixUps": {
@@ -497,7 +497,7 @@
       },
       "af": {
         "prompt": "Net diere is lewende dinge. Plante lewe nie.",
-        "hint": "Groei 'n plant, voed dit en maak dit sade?",
+        "hint": "Groei 'n plant, neem dit voedsel in en maak dit sade?",
         "why": "Plante is ook lewende dinge. Daar is baie soorte lewende dinge: plante sowel as diere."
       },
       "answer": "false",
@@ -763,7 +763,7 @@
       "af": {
         "prompt": "'n Plant voer al sewe lewensprosesse uit, al loop dit nie rond nie.",
         "hint": "'n Sonneblom draai na die Son. Is dit 'n soort beweging?",
-        "why": "'n Plant lewe, so dit voer al sewe lewensprosesse uit. Dit beweeg stadig, byvoorbeeld wanneer dit sy blare of blomme na die lig draai."
+        "why": "'n Plant lewe, dus voer dit al sewe lewensprosesse uit. Dit beweeg stadig, byvoorbeeld wanneer dit sy blare of blomme na die lig draai."
       },
       "answer": "true",
       "mixUps": {
@@ -794,7 +794,7 @@
           "d": "voortplanting"
         },
         "hint": "Volg die hond stap vir stap: snuif, hardloop, eet.",
-        "why": "Om die lug te snuif is waarneming, hardloop is beweging en eet is voeding. Die hond kry nie kleintjies nie, so dit is nie voortplanting nie."
+        "why": "Om die lug te snuif is waarneming, hardloop is beweging en eet is voeding. Die hond kry nie kleintjies nie, dus is dit nie voortplanting nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -920,7 +920,7 @@
         "why": "A fertilised egg is living. In the right conditions, such as warmth from a sitting hen, the chick grows and hatches."
       },
       "af": {
-        "prompt": "'n Bevrugte voëleier beweeg nie. Wat het dit nodig sodat dit kan verder lewe en uitbroei?",
+        "prompt": "'n Bevrugte voëleier beweeg nie. Wat het dit nodig sodat dit verder kan lewe en uitbroei?",
         "options": {
           "a": "om warm gehou te word, byvoorbeeld onder 'n broeiende hen",
           "b": "om koud gehou te word in 'n yskas",
@@ -1061,7 +1061,7 @@
       },
       "af": {
         "prompt": "Nie-lewende dinge kan nie al sewe lewensprosesse uitvoer nie.",
-        "hint": "Kan 'n klip voed of groei?",
+        "hint": "Kan 'n klip voedsel inneem of groei?",
         "why": "Waar: nie-lewende dinge kan nie al sewe lewensprosesse uitvoer nie."
       },
       "answer": "true"
@@ -1087,8 +1087,8 @@
           "b": "Dit lewe, omdat dit beweeg.",
           "c": "Dit is te klein om te lewe."
         },
-        "hint": "Kan dit voed, groei of kleintjies kry?",
-        "why": "'n Speelgoedmotor kan beweeg, maar dit kan nie voed, groei, asemhaal of voortplant nie, so dit lewe nie."
+        "hint": "Kan dit voedsel inneem, groei of kleintjies kry?",
+        "why": "'n Speelgoedmotor kan beweeg, maar dit kan nie voedsel inneem, groei, asemhaal of voortplant nie, dus lewe dit nie."
       },
       "answer": "a",
       "mixUps": {
@@ -1117,8 +1117,8 @@
           "b": "'n kat",
           "c": "'n boom"
         },
-        "hint": "Dit kan nie voed of groei nie.",
-        "why": "'n Klip kan nie die lewensprosesse uitvoer nie, so dit is nie-lewend."
+        "hint": "Dit kan nie voedsel inneem of groei nie.",
+        "why": "'n Klip kan nie die lewensprosesse uitvoer nie, dus is dit nie-lewend."
       },
       "answer": "a",
       "mixUps": {
@@ -1148,8 +1148,8 @@
           "c": "'n selfoon",
           "d": "'n bok"
         },
-        "hint": "Watter kan nie voed, groei of voortplant nie?",
-        "why": "'n Fiets, 'n wolk en 'n selfoon kan nie al sewe lewensprosesse uitvoer nie. 'n Bok kan, so dit lewe."
+        "hint": "Watter van hulle kan nie voedsel inneem, groei of voortplant nie?",
+        "why": "'n Fiets, 'n wolk en 'n selfoon kan nie al sewe lewensprosesse uitvoer nie. 'n Bok kan, dus lewe dit."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1175,7 +1175,7 @@
           "c": "Dit lewe nie omdat dit wit is."
         },
         "hint": "Beweeg en groter word is net twee van die sewe.",
-        "why": "'n Wolk kan beweeg en groter word, maar dit kan nie voed, asemhaal of voortplant nie. Nie-lewende dinge kan nie al sewe lewensprosesse uitvoer nie."
+        "why": "'n Wolk kan beweeg en groter word, maar dit kan nie voedsel inneem, asemhaal of voortplant nie. Nie-lewende dinge kan nie al sewe lewensprosesse uitvoer nie."
       },
       "answer": "a",
       "mixUps": {
@@ -1194,8 +1194,8 @@
       },
       "af": {
         "prompt": "'n Robot wat kan beweeg en geluide maak, is 'n lewende ding.",
-        "hint": "Kan 'n robot voed, groei en voortplant?",
-        "why": "'n Robot kan beweeg, maar dit kan nie voed, groei of voortplant nie. Dit kan nie al sewe lewensprosesse uitvoer nie, so dit lewe nie."
+        "hint": "Kan 'n robot voedsel inneem, groei en voortplant?",
+        "why": "'n Robot kan beweeg, maar dit kan nie voedsel inneem, groei of voortplant nie. Dit kan nie al sewe lewensprosesse uitvoer nie, dus lewe dit nie."
       },
       "answer": "false",
       "mixUps": {
@@ -1221,8 +1221,8 @@
           "a": "nie-lewende",
           "b": "lewende"
         },
-        "hint": "Om te beweeg maak iets nie lewend nie.",
-        "why": "'n Rivier en 'n motor kan beweeg, maar hulle kan nie voed, groei of voortplant nie. Hulle is nie-lewend."
+        "hint": "Iets lewe nie net omdat dit beweeg nie.",
+        "why": "'n Rivier en 'n motor kan beweeg, maar hulle kan nie voedsel inneem, groei of voortplant nie. Hulle is nie-lewend."
       },
       "answer": "a",
       "mixUps": {
@@ -1246,12 +1246,12 @@
       "af": {
         "prompt": "'n Selfoon lig op en gons wanneer dit aangeraak word. Is dit lewend of nie-lewend?",
         "options": {
-          "a": "nie-lewend: dit kan nie voed, groei of voortplant nie",
+          "a": "nie-lewend: dit kan nie voedsel inneem, groei of voortplant nie",
           "b": "lewend: dit kan 'n aanraking waarneem",
           "c": "lewend: dit beweeg wanneer dit gons"
         },
         "hint": "Kyk na al sewe lewensprosesse, nie net na een nie.",
-        "why": "'n Selfoon kan reageer en gons, maar dit kan nie voed, groei of voortplant nie, so dit is nie-lewend."
+        "why": "'n Selfoon kan reageer en gons, maar dit kan nie voedsel inneem, groei of voortplant nie, dus is dit nie-lewend."
       },
       "answer": "a",
       "mixUps": {
@@ -1389,7 +1389,7 @@
       },
       "af": {
         "prompt": "'n Droë blaar wat op die grond lê, kan nog al sewe lewensprosesse uitvoer.",
-        "hint": "Kan 'n droë blaar wat afgeval het, nog groei of voed?",
+        "hint": "Kan 'n droë blaar wat afgeval het, nog groei of voedsel inneem?",
         "why": "'n Droë blaar het eens gelewe, maar dit is nou dood. Dit kan nie meer die lewensprosesse uitvoer nie."
       },
       "answer": "false",
@@ -1449,7 +1449,7 @@
           "c": "nooit lewend nie"
         },
         "hint": "Dit het eens gelewe. Kan dit nog groei?",
-        "why": "Die braaihout kom van 'n lewende boom, maar dit kan nie meer groei of voed nie. Dit is dood."
+        "why": "Die braaihout kom van 'n lewende boom, maar dit kan nie meer groei of voedsel inneem nie. Dit is dood."
       },
       "answer": "a",
       "mixUps": {
@@ -1479,7 +1479,7 @@
           "c": "Dit het nooit gelewe nie, soos 'n klip."
         },
         "hint": "Waar kom die veer vandaan? Kan dit nog groei?",
-        "why": "Die veer was eens deel van 'n lewende voël. Op die grond kan dit nie groei of voed nie, so dit is nou dood. 'n Klip het nooit gelewe nie."
+        "why": "Die veer was eens deel van 'n lewende voël. Op die grond kan dit nie groei of voed nie, dus is dit nou dood. 'n Klip het nooit gelewe nie."
       },
       "answer": "a",
       "mixUps": {
@@ -1645,7 +1645,7 @@
         "why": "The roots are in the soil, the stem grows up from them, and the big flower is at the top."
       },
       "af": {
-        "prompt": "Begin onder aan 'n sonneblom en gaan op na bo. Sit die dele in volgorde.",
+        "prompt": "Begin heel onder by 'n sonneblom en werk op tot bo. Sit die dele in volgorde.",
         "options": {
           "a": "wortels",
           "b": "stam",
@@ -1865,12 +1865,12 @@
       "af": {
         "prompt": "Hoe verskil die wortels van 'n patatplant van die wortels van gras?",
         "options": {
-          "a": "Die patat is 'n dik, geswelde wortel; graswortels is dun en baie.",
+          "a": "Die patat is 'n dik, geswelde wortel; gras het 'n klomp dun worteltjies.",
           "b": "Gras het geen wortels nie.",
           "c": "Hulle lyk presies dieselfde."
         },
         "hint": "Sien voor jou hoe jy 'n patatplant en 'n graspol uitgrawe.",
-        "why": "Plante verskil in die grootte, vorm en kleur van hul wortels. 'n Patat is 'n dik, geswelde wortel; gras het baie dun wortels."
+        "why": "Plante verskil in die grootte, vorm en kleur van hul wortels. 'n Patat is 'n dik, geswelde wortel; gras het 'n klomp dun worteltjies."
       },
       "answer": "a",
       "mixUps": {
@@ -1919,7 +1919,7 @@
           "c": "vorm"
         },
         "hint": "Groen, rooi en pers is almal ...",
-        "why": "Groen, rooi en pers is kleure, so dit is 'n verskil in kleur."
+        "why": "Groen, rooi en pers is kleure, dus verskil hulle in kleur."
       },
       "answer": "a",
       "mixUps": {
@@ -1945,7 +1945,7 @@
         "prompt": "'n Protea het 'n groot blom en 'n grasplant het piepklein blommetjies. Wat wys dit?",
         "options": {
           "a": "Plante kan verskil in die grootte van hul blomme.",
-          "b": "Gras is nie 'n plant nie, so dit het nie regte blomme nie.",
+          "b": "Gras is nie 'n plant nie, dus het dit nie regte blomme nie.",
           "c": "Alle plante het blomme van dieselfde grootte."
         },
         "hint": "Albei is plante. Vergelyk hul blomme.",
@@ -2091,7 +2091,7 @@
       "af": {
         "prompt": "'n Vis gebruik sy vinne as ledemate, om te swem en te stuur.",
         "hint": "Wat gebruik 'n vis om in die water te beweeg en te stuur?",
-        "why": "Vinne is 'n vis se ledemate. Dit gebruik hulle om te swem en te stuur, soos ander diere bene of vlerke gebruik."
+        "why": "Vinne is 'n vis se ledemate. Hy gebruik dit om te swem en te stuur, soos ander diere bene of vlerke gebruik."
       },
       "answer": "true",
       "mixUps": {
@@ -2155,7 +2155,7 @@
       "af": {
         "prompt": "Elke dier het vier ledemate.",
         "hint": "Dink aan 'n slang, 'n kewer en 'n spinnekop.",
-        "why": "Diere het verskillende getalle ledemate. 'n Slang het geen ledemate nie, 'n kewer het ses pote en 'n spinnekop het agt pote."
+        "why": "Nie alle diere het ewe veel ledemate nie. 'n Slang het geen ledemate nie, 'n kewer het ses pote en 'n spinnekop het agt pote."
       },
       "answer": "false",
       "mixUps": {
@@ -2177,7 +2177,7 @@
         "why": "A lizard's head is in front, its body is in the middle (with its limbs) and its tail is at the back."
       },
       "af": {
-        "prompt": "Begin voor aan 'n akkedis en gaan na agter. Sit die dele in volgorde.",
+        "prompt": "Begin voor by 'n akkedis en werk na agter toe. Sit die dele in volgorde.",
         "options": {
           "a": "kop",
           "b": "lyf",
@@ -2333,7 +2333,7 @@
           "b": "Albei is met vere bedek.",
           "c": "'n Padda het pels en 'n skilpad het vere."
         },
-        "hint": "Dink hoe elkeen sal voel as jy daaraan raak.",
+        "hint": "Dink aan hoe elkeen sal voel as jy daaraan raak.",
         "why": "Diere verskil in liggaamsbedekking. 'n Skilpad het 'n harde dop en 'n padda het 'n gladde, nat vel."
       },
       "answer": "a",
@@ -2483,7 +2483,7 @@
         "why": "The plant on the windowsill grows better, because plants need light as well as water and air."
       },
       "af": {
-        "prompt": "Twee plante kry dieselfde water. Een is op 'n sonnige vensterbank en een in 'n donker boks. Watter groei beter, en hoekom?",
+        "prompt": "Twee plante kry ewe veel water. Een is op 'n sonnige vensterbank en een in 'n donker boks. Watter een groei beter, en hoekom?",
         "options": {
           "a": "Die een op die vensterbank, want plante het lig nodig.",
           "b": "Hulle groei ewe veel, want water is al wat 'n plant nodig het.",
@@ -2636,7 +2636,7 @@
         "options": {
           "a": "Dit groei na die lig wat dit nodig het.",
           "b": "Dit het die koue van die vensterglas nodig.",
-          "c": "Plante het net water nodig, so dit buig toevallig."
+          "c": "Plante het net water nodig, dus buig dit net toevallig."
         },
         "hint": "Wat kom deur 'n venster in?",
         "why": "Plante het lig nodig om te groei, so 'n plant binnenshuis groei na die lig van die venster."
@@ -2662,7 +2662,7 @@
         "why": "New plants can grow from seeds and from cuttings. They cannot grow from stones."
       },
       "af": {
-        "prompt": "Nuwe plante kan uit watter van hierdie groei? Tik almal.",
+        "prompt": "Waaruit kan nuwe plante groei? Tik almal.",
         "options": {
           "a": "sade",
           "b": "steggies",
@@ -2735,7 +2735,7 @@
           "c": "'n sonneblomsaad"
         },
         "hint": "'n Nuwe plant kan uit 'n stuk van 'n ander plant groei.",
-        "why": "Nuwe plante kan uit steggies sowel as sade groei. 'n Spekboomsteggie groei 'n nuwe spekboom; 'n sonneblomsaad sal 'n sonneblom groei."
+        "why": "Nuwe plante kan uit steggies sowel as sade groei. Uit 'n spekboomsteggie groei 'n nuwe spekboom; uit 'n sonneblomsaad groei 'n sonneblom."
       },
       "answer": "a",
       "mixUps": {
@@ -2759,7 +2759,7 @@
         "why": "First take the cutting, then plant it in damp soil and keep it watered. Roots grow, and then new leaves appear."
       },
       "af": {
-        "prompt": "Sit die stappe om 'n nuwe plant uit 'n steggie te groei in volgorde.",
+        "prompt": "Sit die stappe om 'n nuwe plant uit 'n steggie te kweek in volgorde.",
         "options": {
           "a": "Sny 'n kort stukkie stam van 'n gesonde plant af.",
           "b": "Druk die gesnyde punt in klam grond.",
@@ -2783,7 +2783,7 @@
       "af": {
         "prompt": "'n Saad van 'n pampoen sal 'n nuwe pampoenplant word.",
         "hint": "Van watter plant kom die saad?",
-        "why": "'n Saad groei in dieselfde soort plant as waarvan dit kom, so 'n pampoensaad word 'n pampoenplant."
+        "why": "Uit 'n saad groei dieselfde soort plant as die een waarvan dit kom. 'n Pampoensaad word dus 'n pampoenplant."
       },
       "answer": "true",
       "mixUps": {
@@ -2837,7 +2837,7 @@
       "af": {
         "prompt": "Watter van hierdie is 'n steggie?",
         "options": {
-          "a": "'n stuk stam wat van 'n plant afgesny is om 'n nuwe plant te groei",
+          "a": "'n stuk stam wat van 'n plant afgesny is om 'n nuwe plant te kweek",
           "b": "'n saad wat uit 'n vrug gehaal is",
           "c": "'n droë, dooie blaar van die grond"
         },
@@ -2944,7 +2944,7 @@
       "af": {
         "prompt": "Mieliesaad wat in 'n droë, warm kas gebêre word, begin in die pakkie ontkiem.",
         "hint": "Die sade is warm. Wat kort hulle nog?",
-        "why": "Onwaar: sade het water én warmte nodig om te ontkiem. Droë sade in 'n pakkie het geen water nie, so hulle bly rus."
+        "why": "Onwaar: sade het water én warmte nodig om te ontkiem. Droë sade in 'n pakkie het geen water nie, dus bly hulle rus."
       },
       "answer": "false",
       "mixUps": {
@@ -3120,7 +3120,7 @@
         "why": "True: a habitat is the place where a plant or animal lives."
       },
       "af": {
-        "prompt": "'n Vis se habitat is die water waarin dit woon.",
+        "prompt": "'n Vis se habitat is die water waarin hy woon.",
         "hint": "Waar woon 'n vis?",
         "why": "Waar: 'n habitat is die plek waar 'n plant of dier woon."
       },
@@ -3307,7 +3307,7 @@
           "3": "woud"
         },
         "hint": "Waar kan elkeen voedsel kry?",
-        "why": "'n Dolfyn woon in die see, 'n sebra in grasveld, en 'n aap in 'n woud."
+        "why": "'n Dolfyn woon in die see, 'n sebra op die grasveld, en 'n aap in 'n woud."
       },
       "answer": {
         "a": "1",
@@ -3366,7 +3366,7 @@
           "b": "'n woud",
           "c": "'n woestyn"
         },
-        "hint": "Dit swem en lê op die wal.",
+        "hint": "Hy swem en lê op die wal.",
         "why": "'n Krokodil woon in 'n rivierhabitat."
       },
       "answer": "a"
@@ -3487,7 +3487,7 @@
           "c": "rivier"
         },
         "hint": "Waar is dit skaduryk omdat daar baie bome is?",
-        "why": "'n Woud het baie hoë bome wat dig bymekaar groei, so dit is skaduryk daarbinne."
+        "why": "'n Woud het baie hoë bome wat dig bymekaar groei, dus is dit skaduryk daarbinne."
       },
       "answer": "a",
       "mixUps": {
@@ -3547,7 +3547,7 @@
           "d": "om televisie te kyk"
         },
         "hint": "Voedsel, water, skuiling, kleintjies, veiligheid.",
-        "why": "'n Habitat gee diere voedsel, water, skuiling, 'n plek om kleintjies te kry en 'n manier om van gevaar te ontsnap."
+        "why": "'n Habitat gee diere voedsel, water, skuiling, 'n plek om kleintjies te kry en 'n manier om aan gevaar te ontsnap."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3562,8 +3562,8 @@
       },
       "af": {
         "prompt": "'n Dier se habitat is net 'n plek om te slaap.",
-        "hint": "Waar kry dit voedsel en water?",
-        "why": "Onwaar: 'n habitat gee ook voedsel, water, 'n plek om kleintjies te kry en om van gevaar te ontsnap."
+        "hint": "Waar kry hy voedsel en water?",
+        "why": "Onwaar: 'n habitat gee ook voedsel, water, 'n plek om kleintjies te kry en om aan gevaar te ontsnap."
       },
       "answer": "false",
       "mixUps": {
@@ -3589,7 +3589,7 @@
         "options": {
           "a": "Dit gee skuiling en hou sy kleintjies veilig teen gevaar.",
           "b": "Voëls eet dorings as voedsel.",
-          "c": "'n Habitat is net om te slaap, so dit maak nie saak waar nie."
+          "c": "'n Habitat is net om te slaap, dus maak dit nie saak waar nie."
         },
         "hint": "Dink aan diere wat sy eiers kan eet.",
         "why": "Die doringbos gee skuiling en hou die eiers en kuikens veilig teen gevaar."
@@ -3631,12 +3631,12 @@
         },
         "targets": {
           "1": "water",
-          "2": "gevaar ontsnap",
+          "2": "aan gevaar ontsnap",
           "3": "kleintjies kry",
           "4": "voedsel"
         },
         "hint": "Vra: wat kry die dier uit sy habitat?",
-        "why": "Die sebra kry water, die haas ontsnap gevaar, die wewer kry sy kleintjies en die kameelperd kry voedsel."
+        "why": "Die sebra kry water, die haas ontsnap aan gevaar, die wewer kry sy kleintjies en die kameelperd kry voedsel."
       },
       "answer": {
         "a": "1",
@@ -3667,7 +3667,7 @@
           "c": "Ape het nie 'n habitat nodig nie."
         },
         "hint": "Noem alles wat die woud vir die ape gegee het.",
-        "why": "'n Habitat gee diere voedsel, water, skuiling, 'n plek vir kleintjies en 'n manier om gevaar te ontsnap. Sonder die woud verloor die ape dit alles."
+        "why": "'n Habitat gee diere voedsel, water, skuiling, 'n plek vir kleintjies en 'n manier om aan gevaar te ontsnap. Sonder die woud verloor die ape dit alles."
       },
       "answer": "a",
       "mixUps": {
@@ -3709,14 +3709,14 @@
         "why": "The jackal is a danger to the tortoise. Thick bushes in its habitat help it escape from danger."
       },
       "af": {
-        "prompt": "'n Skilpad skuil in digte bosse sodat 'n jakkals hom nie kan vang nie. Sy habitat help hom om ___ te ontsnap.",
+        "prompt": "'n Skilpad skuil in digte bosse sodat 'n jakkals hom nie kan vang nie. Sy habitat help hom om aan ___ te ontsnap.",
         "options": {
           "a": "gevaar",
           "b": "water",
           "c": "voedsel"
         },
         "hint": "Wat is die jakkals vir die skilpad?",
-        "why": "Die jakkals is 'n gevaar vir die skilpad. Digte bosse in sy habitat help hom om gevaar te ontsnap."
+        "why": "Die jakkals is 'n gevaar vir die skilpad. Digte bosse in sy habitat help hom om aan gevaar te ontsnap."
       },
       "answer": "a",
       "mixUps": {
@@ -3842,7 +3842,7 @@
           "c": "'n stal"
         },
         "hint": "Geen mens het dit gebou nie.",
-        "why": "'n Perdebynes is deur perdebye gemaak, so dit is 'n natuurlike skuiling."
+        "why": "'n Perdebynes is deur perdebye gemaak, dus is dit 'n natuurlike skuiling."
       },
       "answer": "a"
     },
@@ -3903,7 +3903,7 @@
       "af": {
         "prompt": "'n Hol boom is 'n skuiling wat deur mense gemaak is.",
         "hint": "Wie het die holte in die boom gemaak?",
-        "why": "'n Hol boom vorm in die natuur, so dit is 'n natuurlike skuiling. Hondehokke, hokke, krale en stalle word deur mense gemaak."
+        "why": "'n Hol boom vorm in die natuur, dus is dit 'n natuurlike skuiling. Hondehokke, hokke, krale en stalle word deur mense gemaak."
       },
       "answer": "false",
       "mixUps": {
@@ -3932,7 +3932,7 @@
           "c": "'n natuurlike skuiling, soos 'n slak se dop"
         },
         "hint": "Wie het dit gebou?",
-        "why": "Die boer het dit gebou, so dit is 'n mensgemaakte skuiling. 'n Kring van takke vir diere is 'n kraal."
+        "why": "Die boer het dit gebou, dus is dit 'n mensgemaakte skuiling. 'n Kring van takke vir diere is 'n kraal."
       },
       "answer": "a",
       "mixUps": {
@@ -3960,7 +3960,7 @@
           "b": "mensgemaakte"
         },
         "hint": "Het mense die dop gemaak?",
-        "why": "Die skilpad groei sy eie dop. Niemand het dit gemaak nie, so dit is 'n natuurlike skuiling."
+        "why": "Die skilpad se dop groei saam met sy lyf. Niemand het dit gemaak nie, dus is dit 'n natuurlike skuiling."
       },
       "answer": "a",
       "mixUps": {
@@ -4098,7 +4098,7 @@
           "c": "'n kleipot wat as nes gebruik word"
         },
         "hint": "'n Raamstruktuur bestaan uit dele wat aan mekaar verbind is.",
-        "why": "Die hoenderhok bestaan uit pale wat verbind is, so dit is 'n raamstruktuur. 'n Skilpaddop en 'n kleipot is dopstrukture."
+        "why": "Die hoenderhok bestaan uit pale wat verbind is, dus is dit 'n raamstruktuur. 'n Skilpaddop en 'n kleipot is dopstrukture."
       },
       "answer": "a",
       "mixUps": {
@@ -4180,7 +4180,7 @@
         "why": "A shell structure is a solid outer covering that protects what is inside, like a snail's or a tortoise's shell."
       },
       "af": {
-        "prompt": "'n Slak se dop en 'n skilpad se dop is albei dopstrukture. Wat het dopstrukture in gemeen?",
+        "prompt": "'n Slak se dop en 'n skilpad se dop is albei dopstrukture. Wat het dopstrukture gemeen?",
         "options": {
           "a": "'n Soliede buitebedekking beskerm wat binne is.",
           "b": "Hulle bestaan uit pale wat aan mekaar verbind is.",
@@ -4214,10 +4214,10 @@
         "options": {
           "a": "Skuilings word in verskillende groottes gemaak om by die diere te pas wat dit gebruik.",
           "b": "Alle skuilings moet dieselfde grootte wees.",
-          "c": "'n Kraal is 'n dopstruktuur, so dit moet groot wees."
+          "c": "'n Kraal is 'n dopstruktuur, dus moet dit groot wees."
         },
         "hint": "Vergelyk die grootte van 'n koei en 'n voël.",
-        "why": "Dierskuilings het verskillende vorms en groottes. Beeste is groot, so hul kraal is groot; 'n voël is klein, so sy nes is klein."
+        "why": "Dierskuilings het verskillende vorms en groottes. Beeste is groot, dus is hul kraal groot; 'n voël is klein, dus is sy nes klein."
       },
       "answer": "a",
       "mixUps": {
@@ -4303,7 +4303,7 @@
           "2": "vloeistof",
           "3": "gas"
         },
-        "hint": "Kan jy dit gooi? Versprei dit?",
+        "hint": "Kan jy dit skink? Versprei dit?",
         "why": "Hout is 'n vaste stof, sap is 'n vloeistof, en stoom is 'n gas."
       },
       "answer": {
@@ -4523,7 +4523,7 @@
           "c": "Dit versprei en vul die kamer."
         },
         "hint": "Vloeistowwe vloei.",
-        "why": "'n Vloeistof vloei en neem die vorm van sy houer aan, so die water neem die glas se vorm aan."
+        "why": "'n Vloeistof vloei en neem die vorm van sy houer aan, dus neem die water die glas se vorm aan."
       },
       "answer": "a",
       "mixUps": {
@@ -4550,7 +4550,7 @@
         "options": {
           "a": "Lug versprei tensy iets dit inhou.",
           "b": "Lug behou sy eie vorm, soos 'n klip.",
-          "c": "Lug is nie 'n materiaal nie, so dit het 'n bedekking nodig."
+          "c": "Lug is nie 'n materiaal nie, dus het dit 'n bedekking nodig."
         },
         "hint": "Wat doen 'n gas as niks dit hou nie?",
         "why": "'n Gas het nie 'n eie vorm nie en versprei, maar dit kan ingehou word, soos in 'n ballon."
@@ -4635,7 +4635,7 @@
           "d": "'n albaster",
           "e": "'n houtlepel"
         },
-        "hint": "Watter een vloei?",
+        "hint": "Watter van hulle vloei?",
         "why": "Sap, kookolie en water is vloeistowwe: hulle vloei en neem die vorm van hul houer aan. 'n Albaster en 'n lepel is vaste stowwe wat hul vorm behou."
       },
       "answer": ["a", "b", "c"]
@@ -5506,7 +5506,7 @@
       "af": {
         "prompt": "Glas is 'n vervaardigde materiaal: mense maak dit van sand.",
         "hint": "Grawe ons glas uit die grond?",
-        "why": "Glas word deur mense van sand gemaak, so dit is 'n vervaardigde materiaal. Sand is die grondstof."
+        "why": "Glas word deur mense van sand gemaak, dus is dit 'n vervaardigde materiaal. Sand is die grondstof."
       },
       "answer": "true",
       "mixUps": {
@@ -5561,11 +5561,11 @@
         "prompt": "Hoekom gebruik bouers glas, en nie hout nie, vir vensters?",
         "options": {
           "a": "Glas laat lig deur, en hout nie.",
-          "b": "Hout is 'n vervaardigde materiaal, so dit kan nie gebruik word nie.",
+          "b": "Hout is 'n vervaardigde materiaal, dus kan dit nie gebruik word nie.",
           "c": "Glas is sag en buigsaam."
         },
         "hint": "Wat moet 'n venster in 'n kamer inlaat?",
-        "why": "Ons kies materiale vir hul eienskappe. Glas laat lig deur, so dit is goed vir vensters."
+        "why": "Ons kies materiale vir hul eienskappe. Glas laat lig deur, dus is dit goed vir vensters."
       },
       "answer": "a",
       "mixUps": {
@@ -5587,7 +5587,7 @@
         "why": "Raw and manufactured materials have their own properties. Wool soaks up water, but plastic keeps it out: plastic is waterproof."
       },
       "af": {
-        "prompt": "Rou skaapwol is sag en absorberend. 'n Plastiek-reënjas is ___, so die reën loop daarvan af.",
+        "prompt": "Rou skaapwol is sag en absorberend. 'n Plastiek-reënjas is ___, dus loop die reën daarvan af.",
         "options": {
           "a": "waterdig",
           "b": "absorberend"
@@ -5631,7 +5631,7 @@
           "2": "absorberend",
           "3": "buigsaam"
         },
-        "hint": "Voel elkeen in jou gedagtes.",
+        "hint": "Stel jou voor hoe elkeen voel.",
         "why": "'n Reënjas is waterdig, 'n spons is absorberend, en 'n rekkie is buigsaam."
       },
       "answer": {
@@ -5761,7 +5761,7 @@
           "c": "stywe karton"
         },
         "hint": "'n Handdoek moet water opsuig.",
-        "why": "'n Handdoek moet water opsuig, so dit het 'n absorberende materiaal soos katoenlap nodig."
+        "why": "'n Handdoek moet water opsuig, dus het dit 'n absorberende materiaal soos katoenlap nodig."
       },
       "answer": "a",
       "mixUps": {
@@ -5791,7 +5791,7 @@
           "c": "sag"
         },
         "hint": "Die oortreksel mag nie water deurlaat nie.",
-        "why": "'n Waterdigte materiaal laat nie water deur nie, so die reën loop van die sambreel af."
+        "why": "'n Waterdigte materiaal laat nie water deur nie, dus loop die reën van die sambreel af."
       },
       "answer": "a",
       "mixUps": {
@@ -5823,7 +5823,7 @@
           "d": "swaar"
         },
         "hint": "Kan dit buig? Is dit maklik om op te tel?",
-        "why": "'n Rekkie buig maklik, so dit is buigsaam, en dit weeg baie min, so dit is lig."
+        "why": "'n Rekkie buig maklik. Dit is dus buigsaam. Dit weeg ook baie min en is dus lig."
       },
       "answer": ["a", "b"]
     },
@@ -5839,7 +5839,7 @@
       "af": {
         "prompt": "'n Sneesdoekie is waterdig.",
         "hint": "Wat gebeur as gemorste water met 'n sneesdoekie opgevee word?",
-        "why": "'n Sneesdoekie suig water op, so dit is absorberend, nie waterdig nie."
+        "why": "'n Sneesdoekie suig water op, dus is dit absorberend, nie waterdig nie."
       },
       "answer": "false",
       "mixUps": {
@@ -5858,7 +5858,7 @@
           "c": "square",
           "d": "flat sheet"
         },
-        "hint": "Three shapes were named.",
+        "hint": "Three of these answers are right.",
         "why": "Paper can be folded into hollow pillars that are circular, triangular or square."
       },
       "af": {
@@ -5869,7 +5869,7 @@
           "c": "vierkantig",
           "d": "plat vel"
         },
-        "hint": "Drie vorms is genoem.",
+        "hint": "Drie van hierdie antwoorde is reg.",
         "why": "Papier kan in hol pilare gevou word wat rond, driehoekig of vierkantig is."
       },
       "answer": ["a", "b", "c"]
@@ -5910,7 +5910,7 @@
       "af": {
         "prompt": "'n Plat vel papier kan 'n boek beter dra as dieselfde papier wat in 'n buis gerol is.",
         "hint": "Probeer dit by die huis.",
-        "why": "Onwaar: om papier in pilare en buise te vou of te rol, maak dit baie sterker."
+        "why": "Onwaar: papier word baie sterker as jy dit in pilare vou of in buise rol."
       },
       "answer": "false"
     },
@@ -5936,7 +5936,7 @@
           "c": "enkele dun sneesdoekies"
         },
         "hint": "Plat papier buig maklik. Hoe kan ons sy vorm verander?",
-        "why": "Om papier in hol pilare te vou, maak dit baie sterker as plat papier, so die pilare dra die boksie die beste."
+        "why": "Papier wat in hol pilare gevou is, is baie sterker as plat papier. Die pilare dra dus die boksie die beste."
       },
       "answer": "a",
       "mixUps": {
@@ -5959,7 +5959,7 @@
         "why": "Take a sheet, roll it tightly into a long, thin tube, and tape the edge. The tube is a strut."
       },
       "af": {
-        "prompt": "Sit die stappe om 'n papierstut te maak in volgorde.",
+        "prompt": "Hoe maak jy 'n papierstut? Sit die stappe in volgorde.",
         "options": {
           "a": "Neem 'n vel papier.",
           "b": "Rol dit styf op in 'n lang, dun buis.",
@@ -6118,9 +6118,9 @@
         "why": "True: limb bones are struts in the skeleton's frame."
       },
       "af": {
-        "prompt": "Die bene in jou arms en bene werk soos stutte.",
+        "prompt": "Die beendere in jou arms en bene werk soos stutte.",
         "hint": "'n Geraamte is 'n raam.",
-        "why": "Waar: ledemaatbene is stutte in die geraamte se raam."
+        "why": "Waar: die beendere in jou arms en bene is stutte in die geraamte se raam."
       },
       "answer": "true"
     },
@@ -6141,7 +6141,7 @@
       "af": {
         "prompt": "Hoekom word die stutte in 'n kragmas in driehoeke verbind?",
         "options": {
-          "a": "Driehoeke behou hul vorm as daarop gedruk word, so die kragmas bly sterk en stabiel.",
+          "a": "Driehoeke behou hul vorm as daarop gedruk word, dus bly die kragmas sterk en stabiel.",
           "b": "Vierkante sou sterker wees, maar driehoeke lyk mooier.",
           "c": "Die driehoeke is net daar om die kragmas te versier."
         },
@@ -6393,11 +6393,11 @@
         "prompt": "Hoekom kan takke as stutte vir 'n tradisionele huis gebruik word?",
         "options": {
           "a": "Hulle is lank en sterk, en kan in 'n raamwerk verbind word.",
-          "b": "Hulle is absorberend, so hulle suig die reën op.",
+          "b": "Hulle is absorberend, dus suig hulle die reën op.",
           "c": "Takke maak 'n dopstruktuur, nie 'n raam nie."
         },
         "hint": "Wat is 'n stut?",
-        "why": "'n Stut is 'n lang, sterk deel van 'n raam. Takke is lank en sterk, so hulle kan in 'n raamwerk verbind word."
+        "why": "'n Stut is 'n lang, sterk deel van 'n raam. Takke is lank en sterk, dus kan hulle in 'n raamwerk verbind word."
       },
       "answer": "a",
       "mixUps": {
@@ -6460,7 +6460,7 @@
           "b": "dopstruktuur"
         },
         "hint": "Is dit 'n soliede bedekking, of dele wat aan mekaar verbind is?",
-        "why": "Die matjieshuis word gebou van takke wat aan mekaar verbind is, so dit is 'n raamstruktuur."
+        "why": "Die matjieshuis word gebou van takke wat aan mekaar verbind is, dus is dit 'n raamstruktuur."
       },
       "answer": "a",
       "mixUps": {
@@ -6576,7 +6576,7 @@
       },
       "af": {
         "prompt": "Ons gebruik net energie wanneer ons hardloop of speel, nie wanneer ons stilsit nie.",
-        "hint": "'n Mens se hart klop aan, selfs wanneer hy stilsit.",
+        "hint": "'n Mens se hart hou aan klop, selfs wanneer jy stilsit.",
         "why": "Onwaar: ons gebruik energie vir alles wat ons doen, selfs om te sit, te dink en asem te haal."
       },
       "answer": "false",
@@ -6661,11 +6661,11 @@
         "prompt": "Hoekom het mense energie nodig selfs terwyl hulle slaap?",
         "options": {
           "a": "Hulle het nie: 'n mens wat slaap, gebruik geen energie nie.",
-          "b": "Die liggaam werk aan: die hart klop en die longe haal asem.",
+          "b": "Die liggaam hou aan werk: die hart klop en die longe haal asem.",
           "c": "Net masjiene gebruik energie, nie mense nie."
         },
-        "hint": "Wat werk aan binne-in 'n mens wat slaap?",
-        "why": "Die liggaam werk aan terwyl ons slaap: die hart klop en ons haal aan asem. Dit gebruik energie."
+        "hint": "Wat hou aan werk binne-in 'n mens wat slaap?",
+        "why": "Die liggaam hou aan werk terwyl ons slaap: die hart klop en ons bly asemhaal. Dit gebruik energie."
       },
       "answer": "b",
       "mixUps": {
@@ -6683,9 +6683,9 @@
         "why": "True: thinking is something we do, so it uses energy too."
       },
       "af": {
-        "prompt": "Om hard te dink om 'n legkaart op te los, gebruik energie.",
+        "prompt": "'n Mens gebruik energie as jy hard dink om 'n legkaart op te los.",
         "hint": "Ons gebruik energie vir alles wat ons doen.",
-        "why": "Waar: dink is iets wat ons doen, so dit gebruik ook energie."
+        "why": "Waar: dink is iets wat ons doen, dus gebruik dit ook energie."
       },
       "answer": "true",
       "mixUps": {
@@ -6753,10 +6753,10 @@
         "options": {
           "a": "Voedsel gee hulle die energie wat hulle nodig het om te hardloop.",
           "b": "Voedsel maak hulle swaarder sodat hulle vinniger hardloop.",
-          "c": "Hardloop gebruik geen energie nie, so dit maak nie saak nie."
+          "c": "Hardloop gebruik geen energie nie, dus maak dit nie saak nie."
         },
         "hint": "Wat gee voedsel vir ons?",
-        "why": "Voedsel gee ons energie, en om 'n wedloop te hardloop, gebruik baie energie."
+        "why": "Voedsel gee ons energie, en 'n atleet gebruik baie energie in 'n wedloop."
       },
       "answer": "a",
       "mixUps": {
@@ -6837,8 +6837,8 @@
           "d": "'n glas water",
           "e": "'n kussing"
         },
-        "hint": "Watter kan ons eet?",
-        "why": "Pap, brood en boontjies is voedsel, so hulle gee vir ons energie. Water en 'n kussing is nie voedsel nie."
+        "hint": "Watter van hulle kan ons eet?",
+        "why": "Pap, brood en boontjies is voedsel, dus gee hulle vir ons energie. Water en 'n kussing is nie voedsel nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -6862,7 +6862,7 @@
           "b": "klank"
         },
         "hint": "Wat gee voedsel vir ons?",
-        "why": "Voedsel gee vir ons energie, so die piesang gee die atleet energie om te hardloop."
+        "why": "Voedsel gee vir ons energie, dus gee die piesang die atleet energie om te hardloop."
       },
       "answer": "a"
     },
@@ -6883,12 +6883,12 @@
       "af": {
         "prompt": "Hoekom moet ons elke dag eet?",
         "options": {
-          "a": "Slaap gee vir ons al ons energie, so voedsel is net vir die smaak.",
+          "a": "Slaap gee vir ons al ons energie, dus is voedsel net vir die smaak.",
           "b": "Ons kry ons energie uit die lug wat ons inasem.",
           "c": "Voedsel gee vir ons die energie wat ons vir alles gebruik."
         },
         "hint": "Wat gebruik ons elke dag op?",
-        "why": "Ons gebruik energie vir alles wat ons doen, en voedsel gee vir ons daardie energie, so ons moet telkens weer eet."
+        "why": "Ons gebruik energie vir alles wat ons doen, en voedsel gee vir ons daardie energie. Ons moet dus telkens weer eet."
       },
       "answer": "c",
       "mixUps": {
@@ -6911,7 +6911,7 @@
         "why": "Plants use energy from the Sun to make food for themselves, for animals and for people."
       },
       "af": {
-        "prompt": "Waar kom die energie in ons voedsel eerste vandaan?",
+        "prompt": "Waar kom die energie in ons voedsel oorspronklik vandaan?",
         "options": {
           "a": "die Son",
           "b": "die winkel",
@@ -6963,7 +6963,7 @@
         "prompt": "Jy eet 'n appel. Hoekom kan ons sê jy het energie van die Son gekry?",
         "options": {
           "a": "Die appelboom het die Son se energie gebruik om die appel te maak.",
-          "b": "Die appel was warm van in die son lê.",
+          "b": "Die appel was warm omdat dit in die son gelê het.",
           "c": "Appels maak hul eie energie sonder die Son."
         },
         "hint": "Waar het die appelboom sy energie gekry?",
@@ -6987,7 +6987,7 @@
       "af": {
         "prompt": "Plante maak hul eie voedsel, maar diere moet plante of ander diere eet.",
         "hint": "Watter lewende dinge kan hul eie voedsel maak?",
-        "why": "Waar: plante gebruik die Son se energie om voedsel te maak. Diere kan nie, so hulle eet plante of ander diere."
+        "why": "Waar: plante gebruik die Son se energie om voedsel te maak. Diere kan nie, dus eet hulle plante of ander diere."
       },
       "answer": "true",
       "mixUps": {
@@ -7049,8 +7049,8 @@
           "d": "'n bok",
           "e": "'n mens"
         },
-        "hint": "Watter een het blare wat sonlig vang?",
-        "why": "'n Mangoboom, mielieplante en gras is plante, so hulle maak hul eie voedsel met die Son se energie. 'n Bok en 'n mens moet voedsel eet."
+        "hint": "Watter van hulle het blare wat sonlig vang?",
+        "why": "'n Mangoboom, mielieplante en gras is plante, dus maak hulle hul eie voedsel met die Son se energie. 'n Bok en 'n mens moet voedsel eet."
       },
       "answer": ["a", "b", "c"]
     },
@@ -7104,7 +7104,7 @@
           "c": "Beesvleis kry sy energie deurdat dit op die stoof gaargemaak word."
         },
         "hint": "Wat het die beeste geëet?",
-        "why": "Die beeste het gras geëet, en die gras het die Son se energie gebruik om sy voedsel te maak. Dus het die energie in beesvleis eerste van die Son gekom."
+        "why": "Die beeste het gras geëet, en die gras het die Son se energie gebruik om sy voedsel te maak. Die energie in beesvleis kom dus oorspronklik van die Son."
       },
       "answer": "b",
       "mixUps": {
@@ -7256,14 +7256,14 @@
         "why": "The owl gets energy from the mouse, the mouse from the maize, and the maize from the Sun. So the energy first came from the Sun."
       },
       "af": {
-        "prompt": "Kyk na hierdie ketting: Son → mielies → muis → uil. Waar kom die uil se energie eerste vandaan?",
+        "prompt": "Kyk na hierdie ketting: Son → mielies → muis → uil. Waar kom die uil se energie oorspronklik vandaan?",
         "options": {
           "a": "die muis",
           "b": "die uil maak dit self",
           "c": "die Son"
         },
         "hint": "Volg die pyle terug tot heel aan die begin.",
-        "why": "Die uil kry energie van die muis, die muis van die mielies, en die mielies van die Son. Die energie het dus eerste van die Son gekom."
+        "why": "Die uil kry energie van die muis, die muis van die mielies, en die mielies van die Son. Die energie kom dus oorspronklik van die Son."
       },
       "answer": "c",
       "mixUps": {
@@ -7366,7 +7366,7 @@
           "e": "'n skaduwee"
         },
         "hint": "Beweging, hitte, lig, klank.",
-        "why": "Beweging, hitte, lig en klank is energie waarvan ons om ons bewus is. 'n Skaduwee is nie energie nie."
+        "why": "Beweging, hitte, lig en klank is soorte energie wat ons om ons opmerk. 'n Skaduwee is nie energie nie."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -7471,14 +7471,14 @@
         "why": "Oil products such as paraffin and petrol have energy stored in them. It comes out when they burn."
       },
       "af": {
-        "prompt": "Paraffien en petrol word van olie gemaak. Wat is in hulle gestoor?",
+        "prompt": "Paraffien en petrol word van olie gemaak. Wat stoor hulle?",
         "options": {
           "a": "klank",
           "b": "energie",
           "c": "glad niks nie"
         },
         "hint": "Wat laat 'n paraffienstoof of 'n motor werk?",
-        "why": "Olieprodukte soos paraffien en petrol het energie in hulle gestoor. Dit kom uit wanneer hulle brand."
+        "why": "Olieprodukte soos paraffien en petrol stoor energie. Dit kom uit wanneer hulle brand."
       },
       "answer": "b",
       "mixUps": {
@@ -7507,7 +7507,7 @@
         "why": "A rolling ball shows movement, a hot iron gives heat, a blown whistle gives sound, and a street light gives light."
       },
       "af": {
-        "prompt": "Pas elke ding by die energie wat ons die meeste daarvan merk.",
+        "prompt": "Pas elke ding by die energie wat ons die duidelikste daarby opmerk.",
         "options": {
           "a": "'n bal wat rol",
           "b": "'n warm strykyster",
@@ -7547,7 +7547,7 @@
         "why": "Maize meal is food, and firewood and petrol can burn, so they all have energy stored in them. Sand and an empty bottle do not."
       },
       "af": {
-        "prompt": "Watter van hierdie het energie in hulle gestoor? Tik almal.",
+        "prompt": "Watter van hierdie stoor energie? Tik almal.",
         "options": {
           "a": "'n sak mieliemeel",
           "b": "'n hoop brandhout",
@@ -7555,8 +7555,8 @@
           "d": "'n sak sand",
           "e": "'n leë bottel"
         },
-        "hint": "Watter kan ons eet of brand?",
-        "why": "Mieliemeel is voedsel, en brandhout en petrol kan brand, so hulle het almal energie in hulle gestoor. Sand en 'n leë bottel nie."
+        "hint": "Watter van hulle kan ons eet of brand?",
+        "why": "Mieliemeel is voedsel, en brandhout en petrol kan brand, dus stoor hulle almal energie. Sand en 'n leë bottel nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -7577,12 +7577,12 @@
       "af": {
         "prompt": "Hoekom kan 'n hoop hout gebruik word om voedsel gaar te maak?",
         "options": {
-          "a": "Hout het energie in hom gestoor, wat as hitte uitkom wanneer dit brand.",
+          "a": "Hout stoor energie, wat as hitte vrykom wanneer die hout brand.",
           "b": "Die rook maak die voedsel gaar; die hout het geen energie in hom nie.",
           "c": "Die pot maak self die hitte."
         },
         "hint": "Wat kom uit hout as dit brand?",
-        "why": "Hout het energie in hom gestoor. As dit brand, kom die energie uit as hitte, wat die voedsel gaarmaak."
+        "why": "Hout stoor energie. As die hout brand, kom die energie vry as hitte, wat die voedsel gaarmaak."
       },
       "answer": "a",
       "mixUps": {
@@ -7967,7 +7967,7 @@
           "d": "'n fiets",
           "e": "'n kruiwa"
         },
-        "hint": "Watter een se prop word ingeprop?",
+        "hint": "Watter van hulle het 'n prop wat jy in die muurprop steek?",
         "why": "'n Yskas, 'n mikrogolfoond en 'n elektriese ketel het elektrisiteit nodig. 'n Fiets en 'n kruiwa het 'n mens se beweging nodig."
       },
       "answer": ["a", "b", "c"]
@@ -8039,7 +8039,7 @@
           "c": "Dit het nie meer insetenergie om dit te laat werk nie."
         },
         "hint": "Wat is die grassnyer se insetenergie?",
-        "why": "Petrol is die grassnyer se insetenergie. Sonder petrol is daar geen inset van energie nie, so dit hou op werk."
+        "why": "Petrol is die grassnyer se insetenergie. Sonder petrol is daar geen inset van energie nie, dus hou dit op werk."
       },
       "answer": "c",
       "mixUps": {
@@ -8147,7 +8147,7 @@
       "af": {
         "prompt": "Die nuttige uitsetenergie van 'n stoof is hitte.",
         "hint": "Hoekom skakel ons 'n stoof aan?",
-        "why": "Waar: ons gebruik 'n stoof om voedsel gaar te maak, so sy nuttige uitsetenergie is hitte."
+        "why": "Waar: ons gebruik 'n stoof om voedsel gaar te maak, dus is hitte sy nuttige uitsetenergie."
       },
       "answer": "true",
       "mixUps": {
@@ -8176,7 +8176,7 @@
           "c": "klank"
         },
         "hint": "Wat wil ons hê moet 'n motor vir ons doen?",
-        "why": "Ons gebruik 'n motor om ons van plek tot plek te neem, so sy nuttige uitsetenergie is beweging. Petrol is sy inset."
+        "why": "Ons gebruik 'n motor om ons van plek tot plek te neem, dus is beweging sy nuttige uitsetenergie. Petrol is sy inset."
       },
       "answer": "b",
       "mixUps": {
@@ -8254,7 +8254,7 @@
           "d": "'n radio",
           "e": "'n gloeilamp"
         },
-        "hint": "Watter een gebruik ons om dinge warm of warmer te maak?",
+        "hint": "Watter van hulle gebruik ons om dinge warm of warmer te maak?",
         "why": "Ons gebruik 'n strykyster, 'n ketel en 'n elektriese kombers vir hul hitte. Ons gebruik 'n radio vir klank en 'n gloeilamp vir lig."
       },
       "answer": ["a", "b", "c"]
@@ -8348,7 +8348,7 @@
           "c": "lig"
         },
         "hint": "Jy slaan dit.",
-        "why": "'n Drom gebruik bewegingsinsetenergie: jy slaan dit."
+        "why": "'n Drom kry sy insetenergie uit beweging: jy slaan dit."
       },
       "answer": "a",
       "mixUps": {
@@ -8366,9 +8366,9 @@
         "why": "True: many instruments use movement input energy."
       },
       "af": {
-        "prompt": "Baie musiekinstrumente gebruik beweging, soos blaas, slaan en tokkel, om hulle te laat werk.",
+        "prompt": "Baie musiekinstrumente het beweging nodig, soos blaas, slaan of tokkel, om te werk.",
         "hint": "Dink aan hoe jy hulle speel.",
-        "why": "Waar: baie instrumente gebruik bewegingsinsetenergie."
+        "why": "Waar: baie instrumente kry hul insetenergie uit beweging."
       },
       "answer": "true"
     },
@@ -8478,7 +8478,7 @@
         "why": "A drum, a xylophone and a triangle are hit. A flute is blown and a guitar is plucked."
       },
       "af": {
-        "prompt": "Watter van hierdie instrumente kry hul insetenergie deur geslaan te word? Tik almal.",
+        "prompt": "Watter van hierdie instrumente kry hul insetenergie wanneer iemand hulle slaan? Tik almal.",
         "options": {
           "a": "'n drom",
           "b": "'n xilofoon",
@@ -8486,7 +8486,7 @@
           "d": "'n fluit",
           "e": "'n kitaar"
         },
-        "hint": "Watter word met 'n hand of 'n stokkie geslaan?",
+        "hint": "Watter van hulle word met 'n hand of 'n stokkie geslaan?",
         "why": "'n Drom, 'n xilofoon en 'n driehoek word geslaan. 'n Fluit word geblaas en 'n kitaar word getokkel."
       },
       "answer": ["a", "b", "c"]
@@ -8580,7 +8580,7 @@
           "a": "vibreer",
           "b": "smelt"
         },
-        "hint": "'n Vinnige heen-en-weer beweging.",
+        "hint": "'n Vinnige heen-en-weer-beweging.",
         "why": "Die tromvel vibreer."
       },
       "answer": "a"
@@ -8685,13 +8685,13 @@
         "why": "A quick to-and-fro movement, again and again, is a vibration."
       },
       "af": {
-        "prompt": "'n Baie vinnige heen-en-weer beweging, oor en oor, word 'n ___ genoem.",
+        "prompt": "'n Baie vinnige heen-en-weer-beweging, oor en oor, word 'n ___ genoem.",
         "options": {
           "a": "vibrasie",
           "b": "weerkaatsing"
         },
         "hint": "'n Kitaarsnaar wat getokkel word, doen dit.",
-        "why": "'n Vinnige heen-en-weer beweging, oor en oor, is 'n vibrasie."
+        "why": "'n Vinnige heen-en-weer-beweging, oor en oor, is 'n vibrasie."
       },
       "answer": "a"
     },
@@ -8775,7 +8775,7 @@
           "b": "beweging"
         },
         "hint": "Jy hoor dit.",
-        "why": "'n Marimba is 'n musiekinstrument, so sy hoof-uitsetenergie is klank."
+        "why": "'n Marimba is 'n musiekinstrument, dus is klank sy hoof-uitsetenergie."
       },
       "answer": "a",
       "mixUps": {
@@ -8820,7 +8820,7 @@
       "af": {
         "prompt": "Die hoof-uitsetenergie van 'n drom is klank.",
         "hint": "Hoekom speel mense tromme?",
-        "why": "Waar: om die drom te slaan (beweging) is die inset. Die hoof-uitsetenergie is klank."
+        "why": "Waar: die slaan van die drom (beweging) is die inset. Die hoof-uitsetenergie is klank."
       },
       "answer": "true",
       "mixUps": {
@@ -8884,7 +8884,7 @@
           "2": "uitsetenergie"
         },
         "hint": "Wat gaan in, en wat kom uit?",
-        "why": "Om die drom te slaan is die insetenergie. Die klank wat ons hoor, is die uitsetenergie."
+        "why": "Die slaan van die drom is die insetenergie. Die klank wat ons hoor, is die uitsetenergie."
       },
       "answer": {
         "a": "1",
@@ -8916,7 +8916,7 @@
           "d": "'n flits",
           "e": "'n verwarmer"
         },
-        "hint": "Watter een gebruik ons om musiek of 'n sein te maak wat ons hoor?",
+        "hint": "Watter van hulle gebruik ons om musiek of 'n sein te maak wat ons hoor?",
         "why": "'n Klavier, 'n fluitjie en 'n kitaar gee klank. 'n Flits gee lig en 'n verwarmer gee hitte."
       },
       "answer": ["a", "b", "c"]
@@ -8940,7 +8940,7 @@
         "options": {
           "a": "Klank is wat ons in die fluit insit om dit te laat werk.",
           "b": "Klank is die nuttige energie wat die fluit vir ons gee wanneer dit gespeel word.",
-          "c": "Die fluit hou die klank binne-in hom gestoor."
+          "c": "Die fluit stoor die klank binne-in."
         },
         "hint": "Uitset beteken wat uitkom.",
         "why": "Klank is die nuttige energie wat uit die fluit kom wanneer iemand dit speel. Blaas is die inset."
@@ -9018,7 +9018,7 @@
         "prompt": "Hoe maak musiekinstrumente klanke?",
         "options": {
           "a": "'n Deel vibreer en die vibrasies beweeg uitwaarts.",
-          "b": "Klank beweeg net deur lug, so die lug maak die musiek.",
+          "b": "Klank beweeg net deur lug, dus maak die lug die musiek.",
           "c": "Instrumente stoor klank en laat dit uit."
         },
         "hint": "Raak aan 'n drom nadat jy dit geslaan het.",
@@ -9050,7 +9050,7 @@
           "b": "mense aan elke kant van die klok"
         },
         "hint": "In watter rigting beweeg klank van die klok wat vibreer?",
-        "why": "Klank beweeg uitwaarts in alle rigtings van die klok wat vibreer, so mense aan elke kant kan dit hoor."
+        "why": "Klank beweeg uitwaarts in alle rigtings van die klok wat vibreer, dus kan mense aan elke kant dit hoor."
       },
       "answer": "b",
       "mixUps": {
@@ -9068,7 +9068,7 @@
       },
       "af": {
         "prompt": "Soms kan ons vibrasies voel, nie net hoor nie.",
-        "hint": "Dink aan om langs 'n groot luidspreker by 'n konsert te staan.",
+        "hint": "Stel jou voor jy staan langs 'n groot luidspreker by 'n konsert.",
         "why": "Waar: ons kan vibrasies as klank hoor, en ons kan hulle soms ook voel, byvoorbeeld naby 'n harde luidspreker."
       },
       "answer": "true"
@@ -9121,7 +9121,7 @@
           "b": "deur die water"
         },
         "hint": "Waar was die klippe en die swemmer?",
-        "why": "Die klippe en die swemmer was onder die water, so die vibrasies het deur die water beweeg."
+        "why": "Die klippe en die swemmer was onder die water, dus het die vibrasies deur die water beweeg."
       },
       "answer": "b",
       "mixUps": {
@@ -9145,7 +9145,7 @@
       "af": {
         "prompt": "'n Bouer tik aan die een kant van 'n lang metaalpyp. 'n Maat aan die ander kant hou sy oor teen die pyp en hoor die tik. Hoekom?",
         "options": {
-          "a": "Klank kan net deur lug beweeg, so dit het om die pyp gegaan.",
+          "a": "Klank kan net deur lug beweeg, dus het dit om die pyp gegaan.",
           "b": "Die klank het net terug na die bouer beweeg.",
           "c": "Die vibrasies het deur die metaalpyp beweeg."
         },
@@ -9205,7 +9205,7 @@
           "b": "Die klank word hoër."
         },
         "hint": "Harder slae, groter vibrasies.",
-        "why": "Om harder te slaan maak die klank harder: die volume verander."
+        "why": "As jy die drom harder slaan, word die klank harder: die volume verander."
       },
       "answer": "a",
       "mixUps": {
@@ -9238,9 +9238,9 @@
         "why": "True: a harder pluck makes bigger vibrations, so the sound is louder. A gentler pluck makes it softer."
       },
       "af": {
-        "prompt": "Om 'n kitaarsnaar harder te tokkel, maak die klank harder.",
+        "prompt": "As jy 'n kitaarsnaar harder tokkel, word die klank harder.",
         "hint": "'n Harder tokkel maak groter vibrasies.",
-        "why": "Waar: 'n harder tokkel maak groter vibrasies, so die klank is harder. 'n Sagter tokkel maak dit sagter."
+        "why": "Waar: 'n harder tokkel maak groter vibrasies, dus is die klank harder. 'n Sagter tokkel maak dit sagter."
       },
       "answer": "true",
       "mixUps": {
@@ -9297,7 +9297,7 @@
           "c": "die klank hoër maak"
         },
         "hint": "Sagte houe maak klein vibrasies.",
-        "why": "Om die drom saggies te slaan, maak kleiner vibrasies, so die klank is sagter."
+        "why": "As jy die drom saggies slaan, is die vibrasies kleiner en die klank sagter."
       },
       "answer": "b",
       "mixUps": {
@@ -9325,7 +9325,7 @@
           "b": "hoër"
         },
         "hint": "Volume gaan oor hard en sag.",
-        "why": "Volume is hoe hard of sag 'n klank is, so die volumeknoppie maak dit harder of sagter."
+        "why": "Volume is hoe hard of sag 'n klank is, dus maak die volumeknoppie dit harder of sagter."
       },
       "answer": "a",
       "mixUps": {
@@ -9390,15 +9390,15 @@
       }
     },
     {
-      "id": "NST-G4-T3-04-03-Q2",
+      "id": "NST-G4-T3-04-03-Q2v2",
       "objective": "NST-G4-T3-04-03",
       "format": "match",
       "en": {
         "prompt": "Match each sound to the word that describes it.",
         "options": {
-          "a": "a whistle",
-          "b": "a big drum",
-          "c": "a shout",
+          "a": "a chick cheeping",
+          "b": "a big bullfrog croaking",
+          "c": "a stadium crowd cheering",
           "d": "a whisper"
         },
         "targets": {
@@ -9408,14 +9408,14 @@
           "4": "soft"
         },
         "hint": "Volume is loud or soft; pitch is high or low.",
-        "why": "A whistle is high, a big drum is low, a shout is loud, and a whisper is soft."
+        "why": "A chick's cheep is high, a big bullfrog's croak is low, a cheering crowd is loud, and a whisper is soft."
       },
       "af": {
         "prompt": "Pas elke klank by die woord wat dit beskryf.",
         "options": {
-          "a": "'n fluitjie",
-          "b": "'n groot drom",
-          "c": "'n skree",
+          "a": "'n kuiken wat piep",
+          "b": "'n groot brulpadda wat kwaak",
+          "c": "'n skare wat in 'n stadion juig",
           "d": "'n fluistering"
         },
         "targets": {
@@ -9425,7 +9425,7 @@
           "4": "sag"
         },
         "hint": "Volume is hard of sag; toonhoogte is hoog of laag.",
-        "why": "'n Fluitjie is hoog, 'n groot drom is laag, 'n skree is hard, en 'n fluistering is sag."
+        "why": "'n Kuiken se gepiep is hoog, 'n groot brulpadda se gekwaak is laag, 'n skare wat juig, is hard, en 'n fluistering is sag."
       },
       "answer": {
         "a": "1",
@@ -9572,12 +9572,12 @@
       "af": {
         "prompt": "'n Klein klokkie en 'n groot drom word albei saggies gespeel. Hoekom klink hulle steeds verskillend?",
         "options": {
-          "a": "Hulle het 'n ander toonhoogte: die klokkie is hoog en die drom is laag.",
-          "b": "Hulle het 'n ander volume: die klokkie is baie harder.",
+          "a": "Hul toonhoogte verskil: die klokkie is hoog en die drom is laag.",
+          "b": "Hul volume verskil: die klokkie is baie harder.",
           "c": "Die drom het geen deel wat vibreer nie."
         },
-        "hint": "Hulle is albei sag, so dit is nie die volume nie.",
-        "why": "Hulle het 'n ander toonhoogte: die klein klokkie maak 'n hoë klank en die groot drom maak 'n lae klank."
+        "hint": "Hulle is albei sag, dus is dit nie die volume nie.",
+        "why": "Hul toonhoogte verskil: die klein klokkie maak 'n hoë klank en die groot drom maak 'n lae klank."
       },
       "answer": "a",
       "mixUps": {
@@ -9608,7 +9608,7 @@
           "c": "harde fabrieksmasjiene",
           "d": "sagte voëlgesang"
         },
-        "hint": "Hard, onaangenaam en duur lank.",
+        "hint": "Dit is hard en onaangenaam, en dit hou lank aan.",
         "why": "'n Harde boor die hele dag, harde musiek die hele nag en harde fabrieksmasjiene is geraasbesoedeling. Sagte voëlgesang nie."
       },
       "answer": ["a", "b", "c"]
@@ -9781,10 +9781,10 @@
           "b": "vliegtuie wat die hele dag laag oorvlieg",
           "c": "'n harde kragopwekker wat ure lank loop",
           "d": "kinders wat stil lees",
-          "e": "'n kort klok met pouse"
+          "e": "'n klok wat kort lui vir pouse"
         },
         "hint": "Hard en onaangenaam, vir 'n lang tyd.",
-        "why": "Vragmotors wat die hele dag toet, vliegtuie wat die hele dag laag oorvlieg en 'n harde kragopwekker wat ure lank loop, is hard en hou lank aan. Stil lees en 'n kort klok is nie geraasbesoedeling nie."
+        "why": "Vragmotors wat die hele dag toet, vliegtuie wat die hele dag laag oorvlieg en 'n harde kragopwekker wat ure lank loop, is hard en hou lank aan. Stil lees en 'n klok wat kort lui, is nie geraasbesoedeling nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -10313,14 +10313,14 @@
         "why": "Mountains are made of rock, so they are part of the land."
       },
       "af": {
-        "prompt": "Die Drakensberge is deel van watter vernaamste oppervlakkenmerk van die Aarde?",
+        "prompt": "Van watter vernaamste oppervlakkenmerk van die Aarde is die Drakensberge deel?",
         "options": {
           "a": "water",
           "b": "land",
           "c": "lug"
         },
         "hint": "Berge is van rots gemaak.",
-        "why": "Berge is van rots gemaak, so hulle is deel van die land."
+        "why": "Berge is van rots gemaak, dus is hulle deel van die land."
       },
       "answer": "b",
       "mixUps": {
@@ -10628,7 +10628,7 @@
           "b": "op water"
         },
         "hint": "Wat bedek die grootste deel van die aardbol?",
-        "why": "Die grootste deel van die Aarde se oppervlak is water, so die vinger sal heel waarskynlik op water land."
+        "why": "Die grootste deel van die Aarde se oppervlak is water, dus sal die vinger heel waarskynlik op water land."
       },
       "answer": "b",
       "mixUps": {
@@ -10657,7 +10657,7 @@
           "c": "presies die helfte blou en die helfte groen"
         },
         "hint": "Dink aan die oseane en seë op 'n aardbol.",
-        "why": "Die grootste deel van die Aarde se oppervlak is met water bedek (oseane en seë), so die grootste deel van die sirkel moet blou wees en 'n kleiner deel groen."
+        "why": "Die grootste deel van die Aarde se oppervlak is met water bedek (oseane en seë), dus moet die grootste deel van die sirkel blou wees en 'n kleiner deel groen."
       },
       "answer": "a",
       "mixUps": {
@@ -10706,7 +10706,7 @@
         "why": "South Africa is on the continent of Africa."
       },
       "af": {
-        "prompt": "Suid-Afrika is deel van watter vasteland?",
+        "prompt": "Van watter vasteland is Suid-Afrika deel?",
         "options": {
           "a": "Afrika",
           "b": "Europa",
@@ -10937,7 +10937,7 @@
         "options": {
           "a": "Lewende dinge het lug nodig om asem te haal.",
           "b": "Die lug maak die Aarde plat.",
-          "c": "Die lug bedek die meeste van die Aarde soos die oseane."
+          "c": "Die lug bedek die grootste deel van die Aarde soos die oseane."
         },
         "hint": "Wat doen jy met lug?",
         "why": "Lewende dinge het lug nodig om asem te haal, en die dun lagie lug om die Aarde gee dit vir hulle."
@@ -11049,8 +11049,8 @@
           "c": "die rots binne-in die Aarde",
           "d": "die land en oseane op die oppervlak"
         },
-        "hint": "Waarvan is die Aarde gemaak? Wat is om dit gedraai?",
-        "why": "Die Aarde is binne rots, dan die land en oseane op sy oppervlak, dan die dun lagie lug, en dan die ruimte."
+        "hint": "Waarvan is die Aarde gemaak? Wat is daaromheen?",
+        "why": "Binne-in is die Aarde rots. Dan kom die land en oseane op sy oppervlak, dan die dun lagie lug, en dan die ruimte."
       },
       "answer": ["c", "d", "a", "b"]
     },
@@ -11073,7 +11073,7 @@
         "options": {
           "a": "Lug in die ruimte is te vuil om in te asem.",
           "b": "Die lug om die Aarde gaan tot by die Maan, maar dit is te ver om te loop.",
-          "c": "Die dun lagie lug is net om die Aarde, so daar is geen lug buite in die ruimte nie."
+          "c": "Die dun lagie lug is net om die Aarde, dus is daar geen lug buite in die ruimte nie."
         },
         "hint": "Waar is die lagie lug?",
         "why": "Die dun lagie lug is net om die Aarde. Buite in die ruimte is daar geen lug om in te asem nie."
@@ -11238,7 +11238,7 @@
           "c": "'n grasveld"
         },
         "hint": "Waar kan plante en diere woon?",
-        "why": "'n Vleiland en 'n grasveld is habitatte op Aarde. Die Maan het geen lug of water nie, so dit is nie 'n habitat vir lewende dinge nie."
+        "why": "'n Vleiland en 'n grasveld is habitatte op Aarde. Die Maan het geen lug of water nie, dus is dit nie 'n habitat vir lewende dinge nie."
       },
       "answer": "b"
     },
@@ -11480,7 +11480,7 @@
           "c": "Dit gee sy eie hitte en lig af, soos die Son."
         },
         "hint": "Wat gee 'n ster af?",
-        "why": "'n Ster, soos die Son, gee sy eie hitte en lig af. Die Aarde doen dit nie, en dit beweeg om die Son, so dit is 'n planeet."
+        "why": "'n Ster, soos die Son, gee sy eie hitte en lig af. Die Aarde doen dit nie, en dit beweeg om die Son, dus is dit 'n planeet."
       },
       "answer": "a",
       "mixUps": {
@@ -11546,7 +11546,7 @@
       },
       "af": {
         "prompt": "Ons kan in die nag sterre van die Aarde af sien.",
-        "hint": "Kyk op op 'n helder nag.",
+        "hint": "Kyk boontoe op 'n helder nag.",
         "why": "Waar: van die Aarde af kan ons die Son, Maan en sterre sien."
       },
       "answer": "true"
@@ -11597,7 +11597,7 @@
       },
       "af": {
         "prompt": "Ons kan die Maan soms bedags sien.",
-        "hint": "Kyk op sommige helder middae op.",
+        "hint": "Kyk boontoe op sommige helder middae.",
         "why": "Waar: die Maan kan soms bedags sowel as in die nag gesien word."
       },
       "answer": "true"
@@ -11772,12 +11772,12 @@
       "af": {
         "prompt": "Die Son lyk klein in die lug. Hoekom?",
         "options": {
-          "a": "Dit is baie ver weg, so dit lyk klein.",
+          "a": "Dit is baie ver weg, dus lyk dit klein.",
           "b": "Dit is regtig kleiner as die Aarde.",
           "c": "Dit is nie 'n ster nie, net 'n klein liggie."
         },
         "hint": "Hoe ver weg is dit?",
-        "why": "Die Son is baie groot, baie groter as die Aarde, maar dit is baie ver weg, so dit lyk klein."
+        "why": "Die Son is baie groot, baie groter as die Aarde, maar dit is baie ver weg, dus lyk dit klein."
       },
       "answer": "a",
       "mixUps": {
@@ -11849,7 +11849,7 @@
         "why": "The Sun is very big, much bigger than the Earth. It looks small only because it is very far away."
       },
       "af": {
-        "prompt": "'n Klein flits wat naby gehou word, lyk groter as 'n groot spreilig ver oorkant 'n stadion. Wat help dit ons verstaan oor die Son?",
+        "prompt": "'n Klein flits wat naby gehou word, lyk groter as 'n groot spreilig ver weg aan die ander kant van 'n stadion. Wat help dit ons verstaan oor die Son?",
         "options": {
           "a": "Die Son is baie groot, maar dit lyk klein omdat dit baie ver weg is.",
           "b": "Die Son is klein, soos 'n flits.",
@@ -11947,7 +11947,7 @@
       "af": {
         "prompt": "Lewende dinge op Aarde het hitte en lig van die Son nodig.",
         "hint": "Plante het lig nodig om te groei.",
-        "why": "Waar: die Son voorsien hitte en lig aan die Aarde vir lewende dinge."
+        "why": "Waar: die Son voorsien die Aarde van hitte en lig vir lewende dinge."
       },
       "answer": "true"
     },
@@ -11973,7 +11973,7 @@
           "c": "Hulle sou vinniger in die donker groei."
         },
         "hint": "Wat het plante van die Son nodig?",
-        "why": "Plante het die Son se lig en hitte nodig om te lewe en te groei, so sonder dit sou hulle doodgaan."
+        "why": "Plante het die Son se lig en hitte nodig om te lewe en te groei. Daarsonder sou hulle dus doodgaan."
       },
       "answer": "a",
       "mixUps": {
@@ -12556,12 +12556,12 @@
         "why": "The Moon is closer to the Earth than the Sun."
       },
       "af": {
-        "prompt": "Watter is nader aan die Aarde?",
+        "prompt": "Watter een is nader aan die Aarde?",
         "options": {
           "a": "die Maan",
           "b": "die Son"
         },
-        "hint": "Een neem 'n paar dae om per vuurpyl te bereik.",
+        "hint": "'n Vuurpyl kan een van hulle binne 'n paar dae bereik.",
         "why": "Die Maan is nader aan die Aarde as die Son."
       },
       "answer": "a"
@@ -12623,7 +12623,7 @@
           "c": "Die Maan is met water bedek."
         },
         "hint": "Wat ontbreek op die Maan?",
-        "why": "Daar is geen lug op die Maan nie, so ruimtevaarders moes lug saamneem om asem te haal."
+        "why": "Daar is geen lug op die Maan nie, dus moes ruimtevaarders lug saamneem om asem te haal."
       },
       "answer": "b",
       "mixUps": {
@@ -12833,7 +12833,7 @@
         "why": "The pattern of the Moon's phases repeats about every 29½ days, which is about a month."
       },
       "af": {
-        "prompt": "Omtrent hoeveel dae neem dit vir die patroon van die Maan se fases om te herhaal?",
+        "prompt": "Ná omtrent hoeveel dae herhaal die patroon van die Maan se fases?",
         "options": {
           "a": "omtrent 7 dae",
           "b": "omtrent 29½ dae",
@@ -12866,7 +12866,7 @@
           "c": "Die Maan het gekrimp totdat dit weg is."
         },
         "hint": "Ons sien net die deel waarop die sonlig skyn.",
-        "why": "Die kant van die Maan waarop die sonlig skyn, wys weg van ons af, so ons kan dit nie sien nie."
+        "why": "Die kant van die Maan waarop die sonlig skyn, wys weg van ons af, dus kan ons dit nie sien nie."
       },
       "answer": "b",
       "mixUps": {
@@ -13060,7 +13060,7 @@
         "options": {
           "a": "'n Vuurpyl kan 'n voertuig die ruimte in stoot; 'n vliegtuig kan nie.",
           "b": "Vliegtuie kan ook daar uitkom, maar hulle is stadiger.",
-          "c": "Enige voertuig kan die Maan bereik, so dit maak nie saak nie."
+          "c": "Enige voertuig kan die Maan bereik, dus maak dit nie saak nie."
         },
         "hint": "Watter een kan 'n voertuig die ruimte in stoot?",
         "why": "'n Vuurpyl kan 'n voertuig die ruimte in stoot. 'n Gewone vliegtuig kan nie die ruimte in of na die Maan vlieg nie."
@@ -13286,7 +13286,7 @@
         "why": "A system is made of parts that work together to do a job. A drum's parts work together to make sound. A rocket's parts work together to propel a vehicle into space."
       },
       "af": {
-        "prompt": "'n Drom en 'n vuurpyl word albei stelsels genoem. Wat het hulle in gemeen?",
+        "prompt": "'n Drom en 'n vuurpyl word albei stelsels genoem. Wat het hulle gemeen?",
         "options": {
           "a": "Elkeen bestaan uit dele wat saamwerk om 'n werk te doen.",
           "b": "Elkeen is een enkele deel wat self werk.",
@@ -13389,7 +13389,7 @@
           "b": "agtertoe, saam met die gasse"
         },
         "hint": "Die teenoorgestelde rigting as die gasse.",
-        "why": "Die gasse stoot by die agterkant uit, so die vuurpyl beweeg vorentoe, die teenoorgestelde rigting."
+        "why": "Die gasse stoot by die agterkant uit, dus beweeg die vuurpyl vorentoe, die teenoorgestelde rigting."
       },
       "answer": "a",
       "mixUps": {
@@ -13493,7 +13493,7 @@
           "c": "by sy kante"
         },
         "hint": "Die vuurpyl beweeg in die ander rigting as die gasse.",
-        "why": "Uitlaatgasse word by die agterkant van die vuurpyl uitgestoot, so die vuurpyl beweeg vorentoe."
+        "why": "Uitlaatgasse word by die agterkant van die vuurpyl uitgestoot, dus beweeg die vuurpyl vorentoe."
       },
       "answer": "b",
       "mixUps": {
@@ -13541,6 +13541,13 @@
     {
       "objective": "NST-G4-T4-04-03",
       "why": "Moon stories differ from culture to culture and family to family. Children hear and share them in class and at home; we do not write our own versions to test."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "NST-G4-T3-04-03-Q2",
+      "by": "NST-G4-T3-04-03-Q2v2",
+      "why": "More than one fair match in both languages: a whistle is also loud and a shout can be high, so a child could swap them and be marked wrong. The new sounds allow only one match."
     }
   ]
 }

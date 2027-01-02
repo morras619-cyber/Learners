@@ -50,7 +50,7 @@
     },
     "ALL_METALS_ARE_MAGNETIC": {
       "en": "Thinks all metals stick to a magnet; only ferrous metals like iron and steel do.",
-      "af": "Dink alle metale kleef aan 'n magneet; net ysterhoudende metale soos yster en staal doen."
+      "af": "Dink alle metale kleef aan 'n magneet; net ysterhoudende metale soos yster en staal doen dit."
     },
     "CIRCUIT_WORKS_WITH_GAP": {
       "en": "Thinks a circuit works with a gap or an open switch; it must be a complete loop.",
@@ -293,7 +293,7 @@
           "d": "evalueer",
           "e": "kommunikeer"
         },
-        "hint": "I, D, M, E, C.",
+        "hint": "Jy moet eers die probleem verstaan, en jy kan net iets toets wat reeds gemaak is.",
         "why": "Ondersoek eers die probleem, ontwerp dan, maak, evalueer, en kommunikeer."
       },
       "answer": ["a", "b", "c", "d", "e"]
@@ -402,7 +402,7 @@
           "d": "ondersoek"
         },
         "hint": "Vind sy uit, beplan sy, bou sy, toets sy of deel sy?",
-        "why": "Sy bou die produk volgens haar tekening, so sy is in die maakfase."
+        "why": "Sy bou die produk volgens haar tekening, dus is sy in die maakfase."
       },
       "answer": "b",
       "mixUps": {
@@ -422,8 +422,8 @@
       },
       "af": {
         "prompt": "In die ontwerpproses mag jy na 'n vroeër fase teruggaan, byvoorbeeld om jou ontwerp te verbeter nadat jy dit geëvalueer het.",
-        "hint": "Kan toetsing jou iets wys om te verander?",
-        "why": "Waar: evaluering wys dikwels wat om te verbeter, so ontwerpers gaan terug en verander die ontwerp voordat hulle dit weer maak."
+        "hint": "Kan 'n toets jou wys wat jy moet verander?",
+        "why": "Waar: evaluering wys dikwels wat om te verbeter. Ontwerpers gaan dus terug en verander die ontwerp voordat hulle dit weer maak."
       },
       "answer": "true",
       "mixUps": {
@@ -452,7 +452,7 @@
           "c": "Om seker te maak die toestel sal mooi lyk."
         },
         "hint": "Wat moet jy weet voordat jy 'n goeie toestel kan beplan?",
-        "why": "Om eers te ondersoek wys die werklike probleem, wat redders nodig het en hoe bestaande toestelle werk, sodat die ontwerp die probleem goed kan oplos."
+        "why": "As jy eers ondersoek instel, sien jy die werklike probleem, wat redders nodig het en hoe bestaande toestelle werk, sodat die ontwerp die probleem goed kan oplos."
       },
       "answer": "a",
       "mixUps": {
@@ -519,10 +519,10 @@
         "targets": {
           "1": "die punt waarom dit draai",
           "2": "wat beweeg word",
-          "3": "die krag wat jy toepas"
+          "3": "hoe hard jy self druk of trek"
         },
         "hint": "Drie dele.",
-        "why": "Die steunpunt (spil) is die punt waarom dit draai, die las is wat beweeg word, en die krag is die krag wat jy toepas."
+        "why": "Die steunpunt (spil) is die punt waarom dit draai, die las is wat beweeg word, en die krag (inset) is hoe hard jy self druk of trek."
       },
       "answer": {
         "a": "1",
@@ -582,7 +582,7 @@
           "c": "Dit maak geen verskil waar die spil is nie."
         },
         "hint": "Jou kant moet die langer kant wees.",
-        "why": "Met die spil naby die las is die krag ver van die spil, so die meganiese voordeel is meer as 1."
+        "why": "Met die spil naby die las is die krag ver van die spil, dus is die meganiese voordeel meer as 1."
       },
       "answer": "a",
       "mixUps": {
@@ -605,14 +605,14 @@
         "why": "With equal distances, the effort must be as big as the load, so the mechanical advantage is 1."
       },
       "af": {
-        "prompt": "'n Eersteklashefboom het sy spil presies in die middel, so die krag en die las is ewe ver daarvan af. Wat is sy meganiese voordeel?",
+        "prompt": "'n Eersteklashefboom het sy spil presies in die middel, dus is die krag en die las ewe ver daarvan af. Wat is sy meganiese voordeel?",
         "options": {
           "a": "meer as 1",
           "b": "minder as 1",
           "c": "presies 1"
         },
         "hint": "Vergelyk die twee afstande van die spil af.",
-        "why": "Met gelyke afstande moet die krag so groot soos die las wees, so die meganiese voordeel is 1."
+        "why": "Met gelyke afstande moet die krag so groot soos die las wees, dus is die meganiese voordeel 1."
       },
       "answer": "c",
       "mixUps": {
@@ -879,7 +879,7 @@
           "c": "derdeklas"
         },
         "hint": "Vind wat in die middel is: spil, las of krag.",
-        "why": "Die stil punt is die steunpunt, die krag is in die middel en die las (die vis) is aan die punt, so dit is 'n derdeklashefboom."
+        "why": "Die stil punt is die steunpunt, die krag is in die middel en die las (die vis) is aan die punt, dus is dit 'n derdeklashefboom."
       },
       "answer": "c",
       "mixUps": {
@@ -986,7 +986,7 @@
           "b": "lug"
         },
         "hint": "Watter een kan saamgedruk word?",
-        "why": "Water word skaars saamgedruk, so dit dra die stoot amper heeltemal oor (hidroulika). Lug word saamgedruk, so 'n deel van die stoot gaan verlore (pneumatika)."
+        "why": "Water word skaars saamgedruk, dus dra dit die stoot amper heeltemal oor (hidroulika). Lug word saamgedruk, so 'n deel van die stoot gaan verlore (pneumatika)."
       },
       "answer": "a",
       "mixUps": {
@@ -1097,7 +1097,7 @@
           "b": "Dit beweeg presies so ver en so ferm uit soos met water."
         },
         "hint": "Wat doen lug wanneer dit gedruk word?",
-        "why": "Lug word eers saamgedruk, so die ander suier beweeg later en minder ver uit, en dit voel veerkragtig."
+        "why": "Lug word eers saamgedruk, dus beweeg die ander suier later en minder ver uit, en dit voel veerkragtig."
       },
       "answer": "a",
       "mixUps": {
@@ -1350,7 +1350,7 @@
         "options": {
           "a": "Het dit skerp rande?",
           "b": "Kan dit herwin word as dit breek?",
-          "c": "Sal sy harde knip ander in die klas steur?",
+          "c": "Sal die lawaai van sy knip ander in die klas steur?",
           "d": "Watter leerders sal dit skool toe dra?"
         },
         "targets": {
@@ -1563,7 +1563,7 @@
           "c": "Die voorwerp is 2 cm lank."
         },
         "hint": "Die eerste getal is die tekening, die tweede is die regte voorwerp.",
-        "why": "1:2 beteken 1 eenheid op die tekening staan vir 2 eenhede op die regte voorwerp, so die tekening is die helfte van die regte grootte."
+        "why": "1:2 beteken 1 eenheid op die tekening staan vir 2 eenhede op die regte voorwerp, dus is die tekening die helfte van die regte grootte."
       },
       "answer": "b",
       "mixUps": {
@@ -1593,7 +1593,7 @@
           "c": "'n netjiese skuinsprojeksie op vierkantjiespapier, met 'n liniaal"
         },
         "hint": "Het sy op hierdie stadium presiese groottes nodig?",
-        "why": "'n Vryhandskets is vinnig en het geen liniaal nodig nie, so dit is die regte manier om 'n eerste idee neer te skryf. Werkstekeninge en skuinsprojeksies kom later."
+        "why": "'n Vryhandskets is vinnig en het geen liniaal nodig nie, dus is dit die regte manier om 'n eerste idee neer te skryf. Werkstekeninge en skuinsprojeksies kom later."
       },
       "answer": "b",
       "mixUps": {
@@ -1662,7 +1662,7 @@
       "af": {
         "prompt": "Op vierkantjiespapier kan 'n 45°-dieptelyn geteken word deur skuins van hoek tot hoek oor die vierkantjies te gaan.",
         "hint": "Watter hoek maak die hoeklyn van 'n vierkant met sy sy?",
-        "why": "Waar: die hoeklyn van 'n vierkant maak 'n hoek van 45° met sy sye, so vierkantjiespapier maak dit maklik om dieptelyne vir skuinsprojeksie te teken."
+        "why": "Waar: die hoeklyn van 'n vierkant maak 'n hoek van 45° met sy sye. Vierkantjiespapier maak dit dus maklik om dieptelyne vir skuinsprojeksie te teken."
       },
       "answer": "true",
       "mixUps": {
@@ -2026,7 +2026,7 @@
         "why": "Cutting on a cutting board, wiping up spills straight away and carrying scissors with the points down are safe. Squirting water at others is not."
       },
       "af": {
-        "prompt": "Watter is veilige maniere om te werk terwyl jy die model maak? Tik almal.",
+        "prompt": "Watter van hierdie is veilige maniere om te werk terwyl jy die model maak? Tik almal.",
         "options": {
           "a": "sny karton met 'n snymes op 'n snyplank",
           "b": "vee gemorste water dadelik op",
@@ -2148,7 +2148,7 @@
         "prompt": "Pas elke struktuur by sy tipe.",
         "options": {
           "a": "eier",
-          "b": "elektrisiteitskragmas",
+          "b": "kragmas",
           "c": "damwal"
         },
         "targets": {
@@ -2228,7 +2228,7 @@
           "3": "beskerm",
           "4": "ondersteun"
         },
-        "hint": "Vra wat elkeen hoofsaaklik gebou is om te doen.",
+        "hint": "Waarvoor is elkeen hoofsaaklik gebou?",
         "why": "'n Brug oorspan 'n gaping, 'n watertenk bevat water, 'n veiligheidshelm beskerm 'n werker se kop, en 'n tafel ondersteun dinge wat daarop gesit word."
       },
       "answer": {
@@ -2260,7 +2260,7 @@
           "c": "'n klippilaar"
         },
         "hint": "Vergelyk hoe elkeen gebou is: saamgevoegde dele, 'n vel of 'n blok?",
-        "why": "'n Koeldrankblikkie is 'n dun, hol buitevel, so dit is 'n dopstruktuur. 'n Heining van pale en draad is 'n raam en 'n klippilaar is solied."
+        "why": "'n Koeldrankblikkie is 'n dun, hol buitevel, dus is dit 'n dopstruktuur. 'n Heining van pale en draad is 'n raam en 'n klippilaar is solied."
       },
       "answer": "b",
       "mixUps": {
@@ -2329,7 +2329,7 @@
       "af": {
         "prompt": "'n Boot se romp is 'n dopstruktuur: 'n dun buitevel wat die water uithou.",
         "hint": "Is 'n romp 'n geraamte, 'n soliede blok of 'n dun vel?",
-        "why": "Waar: 'n romp is 'n dun, geboë buitevel om 'n hol ruimte, so dit is 'n dopstruktuur wat ook beskerm en bevat."
+        "why": "Waar: 'n romp is 'n dun, geboë buitevel om 'n hol ruimte, dus is dit 'n dopstruktuur wat ook beskerm en bevat."
       },
       "answer": "true",
       "mixUps": {
@@ -2358,7 +2358,7 @@
           "c": "Driehoeke gebruik meer materiaal, wat die doel is."
         },
         "hint": "Probeer 'n vierkant en 'n driehoek uit vorm druk.",
-        "why": "'n Driehoek kan nie van vorm verander sonder om 'n sy te buig nie, so triangulering maak 'n raam styf en sterk."
+        "why": "'n Driehoek kan nie van vorm verander sonder om 'n sy te buig nie, dus maak triangulering 'n raam styf en sterk."
       },
       "answer": "a",
       "mixUps": {
@@ -2461,7 +2461,7 @@
           "c": "dit maak geen verskil nie"
         },
         "hint": "Dink aan die swaartepunt.",
-        "why": "Swaar dele laag af hou die swaartepunt laag, wat die toring moeiliker maak om om te val."
+        "why": "Swaar dele laag af hou die swaartepunt laag, sodat die toring moeiliker omval."
       },
       "answer": "b",
       "mixUps": {
@@ -2563,7 +2563,7 @@
         "why": "A good desk must be the right height for learners, strong enough to lean on and easy to clean. Being as heavy as possible is not a good specification."
       },
       "af": {
-        "prompt": "Watter is spesifikasies vir 'n skoolbank? Tik almal.",
+        "prompt": "Watter van hierdie is spesifikasies vir 'n skoolbank? Tik almal.",
         "options": {
           "a": "die regte hoogte vir leerders",
           "b": "sterk genoeg om op te leun",
@@ -2687,11 +2687,11 @@
         "options": {
           "a": "lugtyd of data kan vinnig opraak",
           "b": "die sein kan in sommige plattelandse gebiede baie flou wees",
-          "c": "dit is makliker om te verloor of gesteel te word",
+          "c": "dit kan makliker wegraak of gesteel word",
           "d": "jy kan dit saamdra"
         },
         "hint": "'n Nadeel is 'n probleem of 'n nadelige kant.",
-        "why": "Lugtyd en data raak op, die sein kan in sommige plattelandse gebiede baie flou wees, en 'n selfoon is makliker om te verloor of gesteel te word. Dat jy dit kan saamdra, is 'n voordeel."
+        "why": "Lugtyd en data raak op, die sein kan in sommige plattelandse gebiede baie flou wees, en 'n selfoon kan makliker wegraak of gesteel word. Dat jy dit kan saamdra, is 'n voordeel."
       },
       "answer": ["a", "b", "c"]
     },
@@ -2790,15 +2790,15 @@
         "why": "Rolling into tubes, folding and triangulation all stiffen materials or frames. Soaking paper in water makes it weaker."
       },
       "af": {
-        "prompt": "Watter is maniere om 'n materiaal of struktuur te verstyf? Tik almal.",
+        "prompt": "Watter van hierdie is maniere om 'n materiaal of struktuur te verstyf? Tik almal.",
         "options": {
           "a": "in buise rol",
           "b": "vou",
           "c": "triangulering",
           "d": "dit in water week"
         },
-        "hint": "Watter sou 'n papierstrook of 'n strooitjieraam moeiliker maak om te buig of uit vorm te druk?",
-        "why": "Om in buise te rol, te vou en triangulering verstyf almal materiale of rame. Om papier in water te week, maak dit swakker."
+        "hint": "Wat sal keer dat 'n papierstrook of 'n strooitjieraam maklik buig of uit vorm gedruk word?",
+        "why": "Jy kan materiale of rame verstyf deur hulle in buise te rol, te vou of te trianguleer. Om papier in water te week, maak dit swakker."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3017,7 +3017,7 @@
           "c": "internal cross-bracing",
           "d": "removing struts"
         },
-        "hint": "Named in the design notes.",
+        "hint": "Three of these make the frame stiffer.",
         "why": "Triangular webs, gussets and internal cross-bracing reinforce a frame. Removing struts weakens it."
       },
       "af": {
@@ -3028,7 +3028,7 @@
           "c": "interne kruisstutte",
           "d": "stutte verwyder"
         },
-        "hint": "Genoem in die ontwerpnotas.",
+        "hint": "Drie hiervan maak die raam stywer.",
         "why": "Driehoekige webbe, hoekplate en interne kruisstutte versterk 'n raam. Om stutte te verwyder, verswak dit."
       },
       "answer": ["a", "b", "c"]
@@ -3117,12 +3117,12 @@
           "c": "stut"
         },
         "targets": {
-          "1": "'n klein plat plaatjie wat oor 'n verbinding geplak word",
+          "1": "'n klein plat stukkie karton wat oor 'n verbinding geplak word",
           "2": "skuins stukke wat binne die raam kruis",
           "3": "'n lang staaf wat deel van die raam vorm"
         },
         "hint": "Dink aan verbindings, lang stukke en stukke wat kruis.",
-        "why": "'n Hoekplaat is 'n klein plat plaatjie wat oor 'n verbinding geplak word, kruisstutte is skuins stukke wat binne die raam kruis, en 'n stut is 'n lang staaf wat deel van die raam vorm."
+        "why": "'n Hoekplaat is 'n klein plat stukkie karton wat oor 'n verbinding geplak word, kruisstutte is skuins stukke wat binne die raam kruis, en 'n stut is 'n lang staaf wat deel van die raam vorm."
       },
       "answer": {
         "a": "1",
@@ -3147,7 +3147,7 @@
         "why": "Elephant grass stems, rolled newspaper dowels and used drinking straws are long, light and stiff enough. Wet clay and cooked spaghetti cannot hold their shape."
       },
       "af": {
-        "prompt": "Watter gevonde materiale kan vir die stutte van 'n modeltoring gebruik word? Tik almal.",
+        "prompt": "Watter afvalmateriale of materiale uit die natuur kan vir die stutte van 'n modeltoring gebruik word? Tik almal.",
         "options": {
           "a": "olifantsgrasstingels",
           "b": "gerolde koerantstokkies",
@@ -3282,7 +3282,7 @@
         "why": "Good evaluation looks at stability, reinforcement and visual impact. 'I don't like it' does not help improve a design."
       },
       "af": {
-        "prompt": "Watter is nuttige dinge om te sê wanneer jy 'n toringontwerp evalueer? Tik almal.",
+        "prompt": "Watter van hierdie is nuttige dinge om te sê wanneer jy 'n toringontwerp evalueer? Tik almal.",
         "options": {
           "a": "Die basis is te smal om stabiel te wees.",
           "b": "Dit het kruisstutte in die middel nodig.",
@@ -3318,7 +3318,7 @@
           "d": "Verbeter jou eie ontwerp."
         },
         "hint": "Skets, bespreek, evalueer, verbeter.",
-        "why": "Elke leerder skets, die groep bespreek die ontwerpe, evalueer voordele en nadele, en dan verbeter elke leerder hul eie idee."
+        "why": "Elke leerder skets, die groep bespreek die ontwerpe, evalueer voordele en nadele, en dan verbeter elke leerder sy of haar eie idee."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -3400,7 +3400,7 @@
       "af": {
         "prompt": "Watter opmerkings wys 'n nadeel van 'n toringontwerp uit? Tik almal.",
         "options": {
-          "a": "Dit is baie hoog vir so 'n ligte raam, so die wind kan dit buig.",
+          "a": "Dit is baie hoog vir so 'n ligte raam, dus kan die wind dit buig.",
           "b": "Dit het baie klein verbindings wat moeilik sal wees om te maak.",
           "c": "Dit sal teen die bome uitstaan.",
           "d": "Die kruisstutte maak dit baie styf."
@@ -3526,7 +3526,7 @@
       "af": {
         "prompt": "Om materiale en gereedskap te kies, is deel van die maakfase.",
         "hint": "Voordat jy bou.",
-        "why": "Waar: maak sluit werkstekeninge en die keuse van materiale en gereedskap in."
+        "why": "Waar: by die maakfase hoort werkstekeninge en die keuse van materiale en gereedskap."
       },
       "answer": "true"
     },
@@ -3592,7 +3592,7 @@
           "c": "nat koerantvelle"
         },
         "hint": "'n Stut moet reguit bly wanneer dit gedruk word.",
-        "why": "Gerolde papierstokkies is lig en styf, so hulle hou hul vorm wanneer hulle gedruk word. Tou buig en nat koerant hang slap."
+        "why": "Gerolde papierstokkies is lig en styf, dus hou hulle hul vorm wanneer hulle gedruk word. Tou buig en nat koerant hang slap."
       },
       "answer": "a",
       "mixUps": {
@@ -3702,7 +3702,7 @@
       "af": {
         "prompt": "'n Raamstruktuur met vierkantige dele is stywer as een wat met driehoeke gestut is.",
         "hint": "Druk op 'n vierkantige hoek.",
-        "why": "Onwaar: vierkante kan uit vorm gedruk word; driehoeke behou hul vorm, so trianguleerde rame is stywer."
+        "why": "Onwaar: vierkante kan uit vorm gedruk word; driehoeke behou hul vorm, dus is getrianguleerde rame stywer."
       },
       "answer": "false",
       "mixUps": {
@@ -3729,7 +3729,7 @@
           "b": "Dit is 'n ander soort papier."
         },
         "hint": "Vorm maak saak.",
-        "why": "Om in 'n buis te rol, verander die vorm van die materiaal, wat dit verstyf."
+        "why": "As jy die papier in 'n buis rol, verander sy vorm, en dit maak hom styf."
       },
       "answer": "a",
       "mixUps": {
@@ -3786,13 +3786,13 @@
         "prompt": "Watter van hierdie is raamstrukture? Tik almal.",
         "options": {
           "a": "'n leer",
-          "b": "'n bou-steier",
+          "b": "'n bousteier",
           "c": "'n klimraam op 'n speelgrond",
           "d": "'n plastiekemmer",
           "e": "'n betonblok"
         },
         "hint": "Soek 'n geraamte van dele wat saamgevoeg is.",
-        "why": "'n Leer, 'n bou-steier en 'n klimraam op 'n speelgrond is van dele gemaak wat saamgevoeg is. 'n Emmer is 'n dop en 'n betonblok is solied."
+        "why": "'n Leer, 'n bousteier en 'n klimraam op 'n speelgrond is van dele gemaak wat saamgevoeg is. 'n Emmer is 'n dop en 'n betonblok is solied."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3808,7 +3808,7 @@
       "af": {
         "prompt": "'n Raamstruktuur moet tussen sy dele solied opgevul word voordat dit sterk kan wees.",
         "hint": "Dink aan 'n kragmas: is dit solied?",
-        "why": "Onwaar: in 'n raamstruktuur dra die saamgevoegde dele die las, so dit kan sterk en lig wees met baie oop ruimte."
+        "why": "Onwaar: in 'n raamstruktuur dra die saamgevoegde dele die las, dus kan dit sterk en lig wees met baie oop ruimte."
       },
       "answer": "false",
       "mixUps": {
@@ -3837,7 +3837,7 @@
           "c": "triangulering"
         },
         "hint": "Watter vorm maak die skuins plank?",
-        "why": "Die skuins plank verdeel die hek in driehoeke, so dit is triangulering."
+        "why": "Die skuins plank verdeel die hek in driehoeke, dus is dit triangulering."
       },
       "answer": "c",
       "mixUps": {
@@ -3877,7 +3877,7 @@
           "3": "voeg skuins stukke by om driehoeke te maak"
         },
         "hint": "Rol, buig of voeg skuinsstukke by?",
-        "why": "Buise rol 'n plat vel in 'n hol buis, vou buig 'n vel in riwwe of hoeke, en triangulering voeg skuins stukke by om driehoeke te maak."
+        "why": "As jy 'n plat vel rol, kry jy 'n hol buis; as jy vou, kry die vel riwwe of hoeke; en met triangulering sit jy skuins stukke by om driehoeke te maak."
       },
       "answer": {
         "a": "1",
@@ -3950,12 +3950,12 @@
       "af": {
         "prompt": "Hoekom is 'n permanente magneet 'n probleem op 'n skrootmetaalhyskraan?",
         "options": {
-          "a": "Dit kan nie afgeskakel word nie, so die metaal is moeilik om te verwyder.",
+          "a": "Dit kan nie afgeskakel word nie, dus is die metaal moeilik om te verwyder.",
           "b": "Dit tel ook koper en aluminium op.",
           "c": "Dit werk net in die nag."
         },
         "hint": "Hoe los jy?",
-        "why": "'n Permanente magneet kan nie afgeskakel word nie, so dit is moeilik om die metaal wat daaraan kleef, te verwyder."
+        "why": "'n Permanente magneet kan nie afgeskakel word nie, dus is dit moeilik om die metaal wat daaraan kleef, te verwyder."
       },
       "answer": "a",
       "mixUps": {
@@ -4001,7 +4001,7 @@
           "c": "'n hoefystermagneet"
         },
         "hint": "Watter magneet kan aan- en afgeskakel word?",
-        "why": "'n Elektromagneet is net magneties terwyl 'n stroom vloei, so dit kan afgeskakel word om die las te laat val. Permanente magnete kan nie afgeskakel word nie."
+        "why": "'n Elektromagneet is net magneties terwyl 'n stroom vloei, dus kan dit afgeskakel word om die las te laat val. Permanente magnete kan nie afgeskakel word nie."
       },
       "answer": "b",
       "mixUps": {
@@ -4049,7 +4049,7 @@
       "af": {
         "prompt": "'n Magneet op 'n skrootmetaalhyskraan sal aluminiumblikkies saam met die staalblikkies optel.",
         "hint": "Watter metale trek 'n magneet aan?",
-        "why": "Onwaar: aluminium is nie magneties nie, so die aluminiumblikkies bly agter. Só sorteer die magneet die metale."
+        "why": "Onwaar: aluminium is nie magneties nie, dus bly die aluminiumblikkies agter. Só sorteer die magneet die metale."
       },
       "answer": "false",
       "mixUps": {
@@ -4117,7 +4117,7 @@
           "b": "Dit laat die hyskraan se magneet harder trek.",
           "c": "Dit is 'n ekstra las wat wag om opgetel te word."
         },
-        "hint": "Wat kan gebeur wanneer die hyskraan voor iets swaars optel?",
+        "hint": "Wat kan gebeur wanneer die hyskraan iets swaars aan sy voorkant optel?",
         "why": "Die blok is 'n teengewig: dit balanseer die las voor sodat die hyskraan nie omval nie."
       },
       "answer": "a",
@@ -4206,12 +4206,12 @@
       "af": {
         "prompt": "Hoekom is die diefstal van koper-telefoondraad en staalmangatdeksels skadelik?",
         "options": {
-          "a": "Dit sny dienste af, laat gevaarlike gate en benadeel eerlike herwinners.",
+          "a": "Dit sny dienste af, laat gevaarlike gate agter en benadeel eerlike herwinners.",
           "b": "Dit is reg, want die metaal word in elk geval herwin.",
           "c": "Dit maak net saak as die metaal magneties is."
         },
         "hint": "Wie word geraak?",
-        "why": "Dit sny mense se telefoonlyne af en laat gevaarlike oop gate, en dit bevlek die eerlike werk van mense wat skrootmetaal versamel."
+        "why": "Dit sny mense se telefoonlyne af en laat gevaarlike oop gate agter, en dit bevlek die eerlike werk van mense wat skrootmetaal versamel."
       },
       "answer": "a",
       "mixUps": {
@@ -4290,7 +4290,7 @@
           "c": "meestal by die twee punte"
         },
         "hint": "Waar is 'n magneet se trekkrag die sterkste?",
-        "why": "'n Magneet se trekkrag is die sterkste by sy punte (die pole), so die meeste spelde versamel daar en baie min kleef aan die middel."
+        "why": "'n Magneet se trekkrag is die sterkste by sy punte (die pole), dus versamel die meeste spelde daar en kleef baie min aan die middel."
       },
       "answer": "c",
       "mixUps": {
@@ -4361,7 +4361,7 @@
         "why": "A simple circuit has a cell (energy source), a switch, conducting wires and a bulb or buzzer. A magnet is not needed."
       },
       "af": {
-        "prompt": "Watter dele het 'n eenvoudige stroombaan nodig? Tik almal.",
+        "prompt": "Watter van hierdie dele het 'n eenvoudige stroombaan nodig? Tik almal.",
         "options": {
           "a": "'n sel",
           "b": "'n skakelaar",
@@ -4386,7 +4386,7 @@
       "af": {
         "prompt": "'n Gloeilamp in 'n stroombaan brand wanneer die skakelaar oop is.",
         "hint": "Oop = 'n gaping.",
-        "why": "Onwaar: 'n oop skakelaar maak 'n gaping, so geen stroom vloei nie. Die stroombaan moet 'n volledige lus wees."
+        "why": "Onwaar: 'n oop skakelaar maak 'n gaping, dus vloei geen stroom nie. Die stroombaan moet 'n volledige lus wees."
       },
       "answer": "false",
       "mixUps": {
@@ -4482,7 +4482,7 @@
           "c": "'n staalskuifspeld"
         },
         "hint": "Watter voorwerp laat stroom daardeur vloei?",
-        "why": "'n Staalskuifspeld is 'n metaal, so dit gelei elektrisiteit en voltooi die stroombaan. Plastiek en rubber is isolators."
+        "why": "'n Staalskuifspeld is 'n metaal, dus gelei dit elektrisiteit en voltooi dit die stroombaan. Plastiek en rubber is isolators."
       },
       "answer": "c",
       "mixUps": {
@@ -4502,7 +4502,7 @@
       "af": {
         "prompt": "'n Zoemer kan in plaas van 'n gloeilamp in 'n eenvoudige stroombaan gebruik word om te wys dat stroom vloei.",
         "hint": "Wat anders verander elektrisiteit in iets wat jy kan agterkom?",
-        "why": "Waar: 'n zoemer verander elektriese energie in klank, so dit kan wys dat die stroombaan volledig is, net soos 'n gloeilamp dit met lig wys."
+        "why": "Waar: 'n zoemer verander elektriese energie in klank. Dit kan dus wys dat die stroombaan volledig is, net soos 'n gloeilamp dit met lig wys."
       },
       "answer": "true",
       "mixUps": {
@@ -4598,7 +4598,7 @@
       "af": {
         "prompt": "Wanneer die stroom afgeskakel word, verdwyn die elektromagneet se magneetveld.",
         "hint": "Daarom gebruik hyskrane hulle.",
-        "why": "Waar: om die stroom af te skakel, laat die magneetveld verdwyn, so die las word gelos."
+        "why": "Waar: wanneer die stroom afgeskakel word, verdwyn die magneetveld en word die las gelos."
       },
       "answer": "true",
       "mixUps": {
@@ -4774,7 +4774,7 @@
           "1": "an adapted second-class lever",
           "2": "a type of wheel and axle"
         },
-        "hint": "From the ATP.",
+        "hint": "One has a handle; the other is a wheel with a groove.",
         "why": "A crank is an adaptation of a second-class lever, and a pulley is a type of wheel and axle."
       },
       "af": {
@@ -4787,7 +4787,7 @@
           "1": "'n aangepaste tweedeklashefboom",
           "2": "'n soort wiel en as"
         },
-        "hint": "Uit die ATP.",
+        "hint": "Een het 'n handvatsel, die ander is 'n wiel met 'n groef.",
         "why": "'n Kruk is 'n aanpassing van 'n tweedeklashefboom, en 'n katrol is 'n soort wiel en as."
       },
       "answer": {
@@ -4867,7 +4867,7 @@
           "e": "'n wipplank"
         },
         "hint": "Soek 'n handvatsel wat in die rondte draai.",
-        "why": "Die handvatsel wat 'n emmer uit 'n put opdraai, fietstrappers en die handvatsel van 'n potloodskerpmaker wat met die hand gedraai word, is almal krukke. 'n Haartangetjie en 'n wipplank is hefbome wat nie rondom draai nie."
+        "why": "Die handvatsel wat 'n emmer uit 'n put opdraai, fietstrappers en die handvatsel van 'n potloodskerpmaker wat met die hand gedraai word, is almal krukke. 'n Haartangetjie en 'n wipplank is hefbome wat nie in die rondte draai nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -4887,7 +4887,7 @@
       "af": {
         "prompt": "'n Vlag word gehys met 'n tou oor 'n enkele vaste katrol bo-op die paal. Wat doen die katrol?",
         "options": {
-          "a": "Dit verander die rigting van die trekkrag, so as jy aftrek, gaan die vlag op.",
+          "a": "Dit verander die rigting van die trekkrag. As jy aftrek, gaan die vlag dus op.",
           "b": "Dit halveer die krag wat nodig is om die vlag te hys."
         },
         "hint": "In watter rigting trek jy, en in watter rigting gaan die vlag?",
@@ -4908,9 +4908,9 @@
         "why": "False: a shorter handle puts the effort closer to the axle (the fulcrum), so more effort is needed. A longer handle makes turning easier."
       },
       "af": {
-        "prompt": "'n Korter kruk se handvatsel maak dieselfde las makliker om te draai.",
+        "prompt": "Met 'n korter krukhandvatsel is dieselfde las makliker om te draai.",
         "hint": "Dink aan die krag se afstand van die as af.",
-        "why": "Onwaar: 'n korter handvatsel plaas die krag nader aan die as (die steunpunt), so meer krag is nodig. 'n Langer handvatsel maak draai makliker."
+        "why": "Onwaar: 'n korter handvatsel plaas die krag nader aan die as (die steunpunt), dus is meer krag nodig. 'n Langer handvatsel maak draai makliker."
       },
       "answer": "false",
       "mixUps": {
@@ -4939,7 +4939,7 @@
           "c": "Soos alle tweedeklashefbome gee dit nooit 'n meganiese voordeel nie."
         },
         "hint": "Waar is die steunpunt, die las en die krag by 'n draaihandvatsel?",
-        "why": "Die as is die steunpunt, die las werk naby die as, en die krag is verder uit by die handvatsel, so die las is tussen die steunpunt en die krag."
+        "why": "Die as is die steunpunt, die las werk naby die as, en die krag is verder uit by die handvatsel, dus is die las tussen die steunpunt en die krag."
       },
       "answer": "a",
       "mixUps": {
@@ -4969,7 +4969,7 @@
           "c": "voeg skuins stutte by om driehoeke te vorm"
         },
         "hint": "Dink aan die vorm wat sy vorm behou.",
-        "why": "Om skuins stutte by te voeg, verander die raam in driehoeke, wat dit met baie min ekstra materiaal baie stywer maak."
+        "why": "Skuins stutte verdeel die raam in driehoeke. Met baie min ekstra materiaal word die raam dus baie stywer."
       },
       "answer": "c",
       "mixUps": {
@@ -5150,7 +5150,7 @@
           "c": "Die tekening is die regte grootte."
         },
         "hint": "Die eerste getal is die tekening, die tweede is die regte deel.",
-        "why": "2:1 beteken 2 eenhede op die tekening staan vir 1 eenheid op die regte deel, so die tekening is twee keer die regte grootte. Dit word vir klein dele gebruik."
+        "why": "2:1 beteken 2 eenhede op die tekening staan vir 1 eenheid op die regte deel, dus is die tekening twee keer die regte grootte. Dit word vir klein dele gebruik."
       },
       "answer": "a",
       "mixUps": {
@@ -5221,7 +5221,7 @@
           "e": "insulated copper wire",
           "f": "a plastic core"
         },
-        "hint": "From the making notes.",
+        "hint": "Think about the circuit, and about what sits inside the coil.",
         "why": "It needs a cell, a switch, a light bulb to show it is on, an iron core and a long insulated copper wire. A plastic core does not help."
       },
       "af": {
@@ -5234,7 +5234,7 @@
           "e": "geïsoleerde koperdraad",
           "f": "'n plastiekkern"
         },
-        "hint": "Uit die maaknotas.",
+        "hint": "Dink aan die stroombaan en aan wat binne die spoel sit.",
         "why": "Dit het 'n sel, 'n skakelaar, 'n gloeilamp om te wys dit is aan, 'n ysterkern en 'n lang geïsoleerde koperdraad nodig. 'n Plastiekkern help nie."
       },
       "answer": ["a", "b", "c", "d", "e"]
@@ -5307,7 +5307,7 @@
       "af": {
         "prompt": "'n 'Sagte' ysterkern word in die hyskraan se elektromagneet gebruik omdat dit sy magnetisme vinnig verloor wanneer die stroom afgeskakel word.",
         "hint": "Wat moet met die las gebeur wanneer jy afskakel?",
-        "why": "Waar: sagte yster word sterk magneties terwyl die stroom vloei en verloor dit vinnig wanneer afgeskakel word, sodat die hyskraan sy las kan laat val."
+        "why": "Waar: sagte yster word sterk magneties terwyl die stroom vloei en verloor sy magnetisme vinnig wanneer die stroom afgeskakel word, sodat die hyskraan sy las kan laat val."
       },
       "answer": "true",
       "mixUps": {
@@ -5336,7 +5336,7 @@
           "c": "lig die las hoër"
         },
         "hint": "Dink aan die basis en die agterkant van die hyskraan.",
-        "why": "Om die basis wyer te maak of 'n teengewig agter by te sit, hou die swaartepunt bo die basis, sodat die hyskraan regop bly."
+        "why": "'n Wyer basis of 'n teengewig agter hou die swaartepunt bo die basis, sodat die hyskraan regop bly."
       },
       "answer": "b",
       "mixUps": {
@@ -5366,7 +5366,7 @@
           "c": "druk 'n stokkie deur gate sodat dit om die stokkie draai"
         },
         "hint": "Die verbinding moet steeds kan draai.",
-        "why": "'n Stokkie deur gate werk as 'n as, sodat die arm daarom kan draai. Gom of stywe kleefband sal keer dat dit draai."
+        "why": "'n Stokkie deur gate werk as 'n as, sodat die arm om die stokkie kan draai. Gom of stywe kleefband sal keer dat dit draai."
       },
       "answer": "c",
       "mixUps": {
@@ -5421,12 +5421,12 @@
       "af": {
         "prompt": "Hoekom maak die sortering van skrootmetaal in tipes dit meer werd?",
         "options": {
-          "a": "Gesorteerde metale is makliker om te herwin, so hulle verkoop vir meer.",
+          "a": "Gesorteerde metale is makliker om te herwin, dus verkoop hulle vir meer.",
           "b": "Gemengde metale is meer werd.",
           "c": "Sortering maak al die metale magneties."
         },
         "hint": "Herwinners wil suiwer metale hê.",
-        "why": "Gesorteerde metale kan makliker herwin word, so handelaars betaal meer daarvoor."
+        "why": "Gesorteerde metale kan makliker herwin word, dus betaal handelaars meer daarvoor."
       },
       "answer": "a",
       "mixUps": {
@@ -5499,13 +5499,13 @@
       "af": {
         "prompt": "Watter van hierdie maak 'n elektromagneet sterker? Tik almal.",
         "options": {
-          "a": "draai meer draaie draad om die kern",
+          "a": "draai die draad meer kere om die kern",
           "b": "voeg nog 'n sel by vir 'n groter stroom",
           "c": "'n ysterkern binne die spoel",
           "d": "'n houtstokkie in plaas van die ysterkern"
         },
         "hint": "Dink aan die spoel, die stroom en die kern.",
-        "why": "Meer draaie draad, 'n groter stroom van nog 'n sel, en 'n ysterkern maak almal 'n elektromagneet sterker. 'n Houtkern doen dit nie."
+        "why": "Meer windings, 'n groter stroom van nog 'n sel, en 'n ysterkern maak almal 'n elektromagneet sterker. 'n Houtkern doen dit nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -5523,7 +5523,7 @@
         "why": "Every team member explains their own ideas and the role they played, and they share the job of spokesperson."
       },
       "af": {
-        "prompt": "Wanneer 'n span sy hyskraan aan die klas aanbied, wat moet elke spanlid doen?",
+        "prompt": "Wat moet elke spanlid doen wanneer 'n span sy hyskraan aan die klas aanbied?",
         "options": {
           "a": "Hul idees en die rol wat hulle gespeel het, verduidelik.",
           "b": "Stilbly en die beste spreker alles laat sê."
@@ -5551,10 +5551,10 @@
         "why": "Recycling metal means less new ore has to be mined, which saves raw materials and energy and creates less waste."
       },
       "af": {
-        "prompt": "Spanne verduidelik die waarde van die herwinning van metaal. Watter is die beste verduideliking?",
+        "prompt": "Spanne verduidelik die waarde van die herwinning van metaal. Watter verduideliking is die beste?",
         "options": {
-          "a": "Minder nuwe erts hoef gemyn te word, so grondstowwe en energie word gespaar.",
-          "b": "Herwinde metaal word magneties, so dit is makliker om te gebruik.",
+          "a": "Minder nuwe erts hoef gemyn te word, dus word grondstowwe en energie gespaar.",
+          "b": "Herwinde metaal word magneties, dus is dit makliker om te gebruik.",
           "c": "Herwinning maak net saak vir metale wat 'n magneet optel."
         },
         "hint": "Waar kom nuwe metaal vandaan?",
@@ -5803,7 +5803,7 @@
         "why": "False: copper conducts electricity very well, but it is not magnetic. Conducting and being attracted by a magnet are different properties."
       },
       "af": {
-        "prompt": "Koper is 'n goeie geleier van elektrisiteit, so dit word ook deur 'n magneet aangetrek.",
+        "prompt": "Koper is 'n goeie geleier van elektrisiteit, dus word dit ook deur 'n magneet aangetrek.",
         "hint": "Is om te gelei en om magneties te wees dieselfde ding?",
         "why": "Onwaar: koper gelei elektrisiteit baie goed, maar dit is nie magneties nie. Om te gelei en om deur 'n magneet aangetrek te word, is verskillende eienskappe."
       },
@@ -5901,7 +5901,7 @@
         "why": "Refugees often have no proper shelter, too little clean water, illness spreading in crowded places, and lost documents and belongings. Too many visitors is not a typical problem."
       },
       "af": {
-        "prompt": "Watter probleme kry vlugtelinge gewoonlik wanneer hulle eers by 'n kamp aankom? Tik almal.",
+        "prompt": "Watter probleme kry vlugtelinge gewoonlik wanneer hulle pas by 'n kamp aangekom het? Tik almal.",
         "options": {
           "a": "geen behoorlike skuiling nie",
           "b": "nie genoeg skoon water nie",
@@ -5926,7 +5926,7 @@
       "af": {
         "prompt": "Vlugtelinge kom gewoonlik by 'n kamp aan met alles wat hulle vir skuiling en kookwerk nodig het.",
         "hint": "Hoe vertrek mense gewoonlik in 'n noodgeval?",
-        "why": "Onwaar: mense vlug dikwels vinnig en kan baie min saamdra, so hulle het skuiling, water, voedsel en kooktoerusting by die kamp nodig."
+        "why": "Onwaar: mense vlug dikwels vinnig en kan baie min saamdra, dus het hulle skuiling, water, voedsel en kooktoerusting by die kamp nodig."
       },
       "answer": "false",
       "mixUps": {
@@ -5950,12 +5950,12 @@
       "af": {
         "prompt": "Hoekom moet beplanners van 'n vlugtelingkamp veral aan babas en ouer mense dink?",
         "options": {
-          "a": "Hulle word makliker deur koue, hitte en siekte benadeel, so hulle het ekstra beskerming nodig.",
+          "a": "Hulle word makliker deur koue, hitte en siekte benadeel, dus het hulle ekstra beskerming nodig.",
           "b": "Hulle het die meeste plek vir meubels nodig.",
           "c": "Hulle het nie skuiling nodig nie, want ander mense sorg vir hulle."
         },
         "hint": "Wie word die maklikste deur koue, hitte en siekte benadeel?",
-        "why": "Babas en ouer mense word makliker deur koue, hitte, honger en siekte benadeel, so die kamp moet hulle ekstra beskerming en sorg gee."
+        "why": "Babas en ouer mense word makliker deur koue, hitte, honger en siekte benadeel, dus moet die kamp hulle ekstra beskerming en sorg gee."
       },
       "answer": "a",
       "mixUps": {
@@ -5975,7 +5975,7 @@
       "af": {
         "prompt": "In 'n oorvol kamp kan vuil water vinnig siektes soos cholera versprei.",
         "hint": "Wat gebeur wanneer baie mense een waterbron deel?",
-        "why": "Waar: siektes wat deur water versprei word, soos cholera, versprei vinnig waar baie mense water deel, so skoon water is een van die eerste behoeftes."
+        "why": "Waar: siektes wat deur water versprei word, soos cholera, versprei vinnig waar baie mense water deel, dus is skoon water een van die eerste behoeftes."
       },
       "answer": "true",
       "mixUps": {
@@ -6042,11 +6042,11 @@
         "options": {
           "a": "mieliemeel",
           "b": "droë bone",
-          "c": "ingemaakte vis",
+          "c": "blikkiesvis",
           "d": "roomys"
         },
         "hint": "Hou goed, maklik om te kook, voedsaam.",
-        "why": "Mieliemeel, droë bone en ingemaakte vis hou goed en is voedsaam. Roomys kan nie sonder 'n vrieskas gestoor word nie."
+        "why": "Mieliemeel, droë bone en blikkiesvis hou goed en is voedsaam. Roomys kan nie sonder 'n vrieskas gestoor word nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -6189,7 +6189,7 @@
       "af": {
         "prompt": "'n Ontwerpopdrag om 100 vlugtelinge te voed, moet hoeveelhede uitwerk, soos hoeveel van elke voedsel elke persoon elke dag nodig het.",
         "hint": "Soorte voedsel is een deel. Wat is die ander?",
-        "why": "Waar: die opdrag gee die soorte en die hoeveelhede voedsel, so beplanners moet uitwerk hoeveel elke persoon elke dag nodig het."
+        "why": "Waar: die opdrag gee die soorte en die hoeveelhede voedsel, dus moet beplanners uitwerk hoeveel elke persoon elke dag nodig het."
       },
       "answer": "true",
       "mixUps": {
@@ -6298,7 +6298,7 @@
         "why": "Evaluate the item's flavour, texture and nutritional value. The price of the pot is not part of it."
       },
       "af": {
-        "prompt": "Hoe moet jy die kositem wat jy voorberei het, evalueer? Tik almal.",
+        "prompt": "Hoe moet jy die gereg wat jy voorberei het, evalueer? Tik almal.",
         "options": {
           "a": "geur",
           "b": "tekstuur",
@@ -6306,7 +6306,7 @@
           "d": "die prys van die pot"
         },
         "hint": "Drie dinge om te beoordeel.",
-        "why": "Evalueer die item se geur, tekstuur en voedingswaarde. Die prys van die pot is nie deel daarvan nie."
+        "why": "Evalueer die gereg se geur, tekstuur en voedingswaarde. Die prys van die pot is nie deel daarvan nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -6446,7 +6446,7 @@
           "c": "voedingswaarde"
         },
         "hint": "Praat sy van smaak, gevoel of voedingstowwe?",
-        "why": "'Klonterig' beskryf hoe die pap in die mond voel, so sy beoordeel die tekstuur."
+        "why": "'Klonterig' beskryf hoe die pap in die mond voel, dus beoordeel sy die tekstuur."
       },
       "answer": "b",
       "mixUps": {
@@ -6502,7 +6502,7 @@
         "why": "Firefighters need fire-resistant clothing; NSRI sea rescuers need waterproof clothing that helps them float."
       },
       "af": {
-        "prompt": "Pas elke werk by wat sy klere moet doen.",
+        "prompt": "Pas elke werker by wat sy of haar klere moet doen.",
         "options": {
           "a": "brandweerlid",
           "b": "NSRI-seereddingswerker"
@@ -6587,7 +6587,7 @@
           "c": "Dit laat water deurdring om hulle af te koel."
         },
         "hint": "Dink aan koue seewater.",
-        "why": "Neopreen is 'n rubberskuim vol klein gasborreltjies, so dit hou die redder warm in koue water en help hulle dryf."
+        "why": "Neopreen is 'n rubberskuim vol klein gasborreltjies, dus hou dit die redder warm in koue water en help dit hulle dryf."
       },
       "answer": "a",
       "mixUps": {
@@ -6664,7 +6664,7 @@
           "c": "Een dun laag sal beter teen hitte beskerm."
         },
         "hint": "Wat doen vasgevangde lug aan hitte?",
-        "why": "Die buitenste laag weerstaan vlamme, en die binneste lae vang lug vas, wat die hitte vertraag om tot by die brandweerlid deur te dring."
+        "why": "Die buitenste laag weerstaan vlamme, en die binneste lae vang lug vas, wat keer dat die hitte vinnig tot by die brandweerlid deurdring."
       },
       "answer": "a",
       "mixUps": {
@@ -6716,7 +6716,7 @@
           "d": "groot genoeg vir ses mense",
           "e": "pragtig versier"
         },
-        "hint": "Dink wat elke deel van die storie vra.",
+        "hint": "Dink aan wat elke deel van die storie vra.",
         "why": "'n Maand is lank, dus moet die skuiling stewig wees en die reën uithou. Hulle rig dit self op, dus moet dit maklik wees om op te rig. Ses mense moet daarin pas. Dit hoef nie versier te wees nie."
       },
       "answer": ["a", "b", "c", "d"]
@@ -6763,7 +6763,7 @@
       "af": {
         "prompt": "Gesondheid en veiligheid maak saak wanneer 'n skuiling vir rampslagoffers ontwerp word.",
         "hint": "Dink aan vuur en siekte.",
-        "why": "Waar: leerders moet bewus wees van die belangrikheid van gesondheid- en veiligheidskwessies."
+        "why": "Waar: leerders moet bewus wees van die belangrikheid van gesondheids- en veiligheidskwessies."
       },
       "answer": "true"
     },
@@ -6785,13 +6785,13 @@
       "af": {
         "prompt": "Watter gebeure kan 'n behoefte aan noodskuilings skep? Tik almal.",
         "options": {
-          "a": "brande in plakkershutte",
+          "a": "brande in informele nedersettings",
           "b": "aardbewings",
           "c": "politieke onrus (geweld)",
           "d": "'n kragonderbreking van een uur"
         },
         "hint": "Watter van hierdie kan gesinne sonder 'n huis laat?",
-        "why": "Brande in plakkershutte, aardbewings en politieke onrus kan almal mense hawelos laat. 'n Kort kragonderbreking doen dit nie."
+        "why": "Brande in informele nedersettings, aardbewings en politieke onrus kan almal mense hawelos laat. 'n Kort kragonderbreking doen dit nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -6863,7 +6863,7 @@
         "why": "True: when homes stand very close together, fire can jump from one to the next. This is why spacing matters when shelters are put up."
       },
       "af": {
-        "prompt": "Brande in plakkershutte versprei dikwels vinnig omdat die hutte baie naby aan mekaar gebou is.",
+        "prompt": "Brande in informele nedersettings versprei dikwels vinnig omdat die huise baie naby aan mekaar gebou is.",
         "hint": "Wat gebeur wanneer 'n vuur reg langs 'n ander huis is?",
         "why": "Waar: wanneer huise baie naby aan mekaar staan, kan vuur van een na die volgende oorspring. Daarom maak spasiëring saak wanneer skuilings opgerig word."
       },
@@ -6887,14 +6887,14 @@
         "why": "Tying it down with ropes and pegs driven into the ground keeps a light shelter in place, so it stays easy to carry and erect."
       },
       "af": {
-        "prompt": "Sterk winde word by die terrein verwag. Hoe moet 'n ligte noodskuiling gekeer word om weg te waai?",
+        "prompt": "Sterk winde word by die terrein verwag. Hoe keer jy dat 'n ligte noodskuiling wegwaai?",
         "options": {
           "a": "Bou dit oor van swaar betonblaaie.",
           "b": "Laat dit los sodat dit met die wind kan beweeg.",
-          "c": "Maak dit vas met toue en penne wat in die grond ingeslaan is."
+          "c": "Maak dit vas met toue en penne wat in die grond geslaan is."
         },
         "hint": "Dit moet steeds maklik wees om te dra en op te rig, maar ook stewig.",
-        "why": "Om dit met toue en penne wat in die grond ingeslaan is, vas te maak, hou 'n ligte skuiling op sy plek, sodat dit steeds maklik is om te dra en op te rig."
+        "why": "Toue en penne wat in die grond geslaan is, hou 'n ligte skuiling op sy plek, en dit bly steeds maklik om te dra en op te rig."
       },
       "answer": "c",
       "mixUps": {
@@ -6941,7 +6941,7 @@
           "b": "silk",
           "c": "paper"
         },
-        "hint": "Named in the ATP.",
+        "hint": "Which one is strong enough for a tent?",
         "why": "Canvas can be waterproofed with chemicals for tents and shelters."
       },
       "af": {
@@ -6951,7 +6951,7 @@
           "b": "sy",
           "c": "papier"
         },
-        "hint": "Genoem in die ATP.",
+        "hint": "Watter een is sterk genoeg vir 'n tent?",
         "why": "Seil kan met chemikalieë waterdig gemaak word vir tente en skuilings."
       },
       "answer": "a"
@@ -7144,13 +7144,13 @@
         "prompt": "Watter spesifikasies pas by 'n tekstiel vir 'n noodskuiling? Tik almal.",
         "options": {
           "a": "waterdig",
-          "b": "stadig om te brand",
+          "b": "brand stadig",
           "c": "sterk",
           "d": "lig om te vervoer",
           "e": "deurskynend"
         },
         "hint": "Dink aan reën, vuur en vervoer.",
-        "why": "Die tekstiel moet waterdig, stadig om te brand, sterk en lig om te vervoer wees. Deurskynende materiaal gee geen privaatheid of beskerming nie."
+        "why": "Die tekstiel moet waterdig, sterk en lig wees en moet stadig brand. Deurskynende materiaal gee geen privaatheid of beskerming nie."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -7320,7 +7320,7 @@
           "3": "warm son"
         },
         "hint": "Dink aan die weer oor 'n hele maand.",
-        "why": "Om skeur te weerstaan, help in sterk wind, om nie te vrot as dit klam is nie, help dat dit 'n maand in nat weer hou, en 'n ligte kleur weerkaats die son se hitte."
+        "why": "Materiaal wat nie maklik skeur nie, help in sterk wind. As dit nie vrot wanneer dit klam is nie, hou dit 'n maand in nat weer. 'n Ligte kleur weerkaats die son se hitte."
       },
       "answer": {
         "a": "1",
@@ -7345,7 +7345,7 @@
       "af": {
         "prompt": "'n Ontwerper wil die hele skuiling, selfs die vensteropeninge, met plastiek toemaak sodat glad geen lug kan inkom nie. Wat is die grootste probleem?",
         "options": {
-          "a": "Die mense binne het vars lug nodig, so die skuiling het openinge vir ventilasie nodig.",
+          "a": "Die mense binne het vars lug nodig, dus het die skuiling openinge vir ventilasie nodig.",
           "b": "Daar is geen probleem nie: hoe meer lugdig 'n skuiling is, hoe gesonder is dit.",
           "c": "Plastiek is altyd te swaar om op te lig."
         },

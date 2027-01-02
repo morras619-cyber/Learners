@@ -189,7 +189,7 @@
         "accept": ["molluscs", "mollusc", "mollusca", "mollusks", "mollusk"]
       },
       "af": {
-        "prompt": "Aan watter groep ongewerweldes behoort 'n slak?",
+        "prompt": "Aan watter groep ongewerwelde diere behoort 'n slak?",
         "model": "weekdiere",
         "points": ["Skryf “weekdiere” (Mollusca)"],
         "accept": ["weekdiere", "weekdier", "mollusca"]
@@ -329,7 +329,7 @@
       },
       "af": {
         "prompt": "Verduidelik waarom bye belangrik is vir boere wat voedselgewasse kweek.",
-        "model": "Bye bestuif die blomme van die gewasse. Sonder bestuiwing kan die plante nie sade en vrugte vorm nie, so daar sou minder voedsel wees.",
+        "model": "Bye bestuif die blomme van die gewasse. Sonder bestuiwing kan die plante nie sade en vrugte vorm nie, dus sou daar minder voedsel wees.",
         "points": [
           "Bye bestuif die blomme van die gewasse",
           "Sonder bestuiwing is daar geen / minder sade of vrugte (minder voedsel)"
@@ -427,7 +427,15 @@
         "prompt": "Wie het die eerste Periodieke Tabel van Elemente in die 1860's opgestel?",
         "model": "Dmitri Mendelejef",
         "points": ["Skryf Mendelejef (Mendeleev)"],
-        "accept": ["Dmitri Mendelejef", "Mendelejef", "Mendeleev", "Dmitri Mendeleev", "Mendelejev"]
+        "accept": [
+          "Dmitri Mendelejef",
+          "Mendelejef",
+          "Mendeleev",
+          "Dmitri Mendeleev",
+          "Mendelejev",
+          "Mendeleëf",
+          "Dmitri Mendeleëf"
+        ]
       },
       "spellingCounts": false
     },
@@ -506,7 +514,7 @@
       },
       "af": {
         "prompt": "Koper word gebruik om elektriese drade te maak. Gee twee eienskappe van koper wat dit geskik maak.",
-        "model": "Koper gelei elektrisiteit baie goed, en dit is rekbaar, so dit kan in dun drade uitgetrek word.",
+        "model": "Koper gelei elektrisiteit baie goed. Dit is ook rekbaar, dus kan dit in dun drade uitgetrek word.",
         "points": [
           "Dit is 'n goeie geleier van elektrisiteit",
           "Dit is rekbaar / kan in drade uitgetrek word (of buig sonder om te breek)"
@@ -528,7 +536,7 @@
       },
       "af": {
         "prompt": "Verduidelik een manier waarop plastiek die omgewing skade aandoen.",
-        "model": "Plastiek breek nie maklik af nie, so dit hoop op land en in die see op, waar diere daarin vasgevang word of dit eet.",
+        "model": "Plastiek breek nie maklik af nie, dus hoop dit op land en in die see op, waar diere daarin vasgevang word of dit eet.",
         "points": [
           "Noem 'n skade (besoedel land / water, skaad diere, giftige rook as dit verbrand word)",
           "Verduidelik waarom (breek nie af nie, diere eet dit of raak daarin vas)"
@@ -572,7 +580,7 @@
         "prompt": "Watter skeidingsmetode gee suiwer water uit seewater?",
         "model": "distillasie",
         "points": ["Skryf “distillasie”"],
-        "accept": ["distillasie", "distilleer"]
+        "accept": ["distillasie", "distilleer", "distillering"]
       },
       "spellingCounts": false
     },
@@ -685,7 +693,8 @@
           "suikerwater",
           "suikeroplossing",
           "kookolie",
-          "olie"
+          "olie",
+          "gedistilleerde water"
         ]
       },
       "spellingCounts": false
@@ -801,7 +810,7 @@
       },
       "af": {
         "prompt": "Hoekom het baie kookpotte plastiek- of houthandvatsels?",
-        "model": "Plastiek en hout is isolators (swak hittegeleiers), so die handvatsel bly koel en jy brand nie jou hand nie.",
+        "model": "Plastiek en hout is isolators (swak hittegeleiers), dus bly die handvatsel koel en jy brand nie jou hand nie.",
         "points": [
           "Plastiek / hout is isolators (gelei nie hitte goed nie)",
           "So bly die handvatsel koel / jy brand jou nie"
@@ -823,7 +832,7 @@
       },
       "af": {
         "prompt": "'n Verwarmer word naby die vloer van 'n koue kamer aangeskakel. Verduidelik hoe konveksie die hele kamer warm maak.",
-        "model": "Die lug naby die verwarmer word warm, sit uit en styg. Koeler lug sak om sy plek in te neem en word ook verhit, so 'n konveksiestroom beweeg warm lug deur die kamer.",
+        "model": "Die lug naby die verwarmer word warm, sit uit en styg. Koeler lug sak om sy plek in te neem en word ook verhit, en so beweeg 'n konveksiestroom warm lug deur die kamer.",
         "points": [
           "Warm lug styg (sit uit, word minder dig)",
           "Koel lug sak en word verhit ('n konveksiestroom)"
@@ -845,7 +854,7 @@
       },
       "af": {
         "prompt": "Hoekom verf mense in warm plekke dikwels hulle dakke wit of silwer?",
-        "model": "Ligte, blink oppervlakke weerkaats die Son se stralingshitte, so die huis bly koeler binne.",
+        "model": "Ligte, blink oppervlakke weerkaats die Son se stralingshitte, dus bly die huis binne koeler.",
         "points": [
           "Wit / blink oppervlakke weerkaats stralingshitte (absorbeer minder)",
           "So bly die huis koeler"
@@ -911,7 +920,7 @@
         "prompt": "Hoe lank neem dit die Aarde om een keer om sy as te draai?",
         "model": "een dag",
         "points": ["Een dag (24 uur)"],
-        "accept": ["een dag", "1 dag", "'n dag", "24 uur", "24 h", "24uur"]
+        "accept": ["een dag", "1 dag", "'n dag", "24 uur", "24 h", "24uur", "24 ure", "dag"]
       },
       "spellingCounts": false
     },
@@ -976,7 +985,7 @@
       },
       "af": {
         "prompt": "Hoekom word steenkool, olie en gas nie-hernubare energiebronne genoem?",
-        "model": "Hulle neem miljoene jare om te vorm, en ons gebruik hulle baie vinniger as wat hulle vorm, so hulle kan nie vervang word nie.",
+        "model": "Hulle neem miljoene jare om te vorm, en ons gebruik hulle baie vinniger as wat hulle vorm. Hulle kan dus nie vervang word nie.",
         "points": [
           "Hulle neem miljoene jare om te vorm",
           "Ons gebruik hulle vinniger as wat hulle vorm / hulle kan nie vervang word nie"
@@ -998,7 +1007,7 @@
         "prompt": "Watter krag hou die Maan in sy wentelbaan om die Aarde?",
         "model": "swaartekrag",
         "points": ["Skryf “swaartekrag”"],
-        "accept": ["swaartekrag", "gravitasie"]
+        "accept": ["swaartekrag", "gravitasie", "gravitasiekrag"]
       },
       "spellingCounts": false
     },

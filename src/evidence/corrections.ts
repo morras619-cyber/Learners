@@ -171,6 +171,10 @@ export const CORRECTIONS: readonly Correction[] = [
   { key: "AFRHL-G3-T1-02-07-Q8", kind: "wording", source: "superseded", recorded: "2027-01-01" },
   // It asked about a scenario that was not shown: a child could not know the whole answer.
   { key: "TECH-G7-T4-05-01-Q1", kind: "marking", source: "superseded", recorded: "2027-01-01" },
+  // FD-0140 (draft content version): more than one fair match, and "bene" read as "legs".
+  { key: "NST-G4-T3-04-03-Q2", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "NST-G5-T1-01-05-Q8", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "NST-G5-T1-01-04-Q1", kind: "marking", source: "superseded", recorded: "2027-01-02" },
 ];
 
 const BY_KEY = Map.groupBy(CORRECTIONS, (c) => c.key);
