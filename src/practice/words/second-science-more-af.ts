@@ -378,14 +378,9 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "'n Ma het krulhare en praat vier tale. Wat kan haar baba by geboorte van haar kry?": [
     see(
-      ["Albei: lang ore", "Een: gaan sit as jy so sê", "Een: 'n geskeurde oor"],
+      ["Albei: lang ore", "Een: gaan sit as jy so sê"],
       "Nog 'n manier: twee hondjies word in twee huise groot. Wat het van hul ma gekom?",
       [
-        card(
-          "die geskeurde oor",
-          false,
-          "Dit het in een huis gebeur. Haar volgende kleintjies word nie so gebore nie.",
-        ),
         card(
           "die lang ore",
           true,
@@ -904,8 +899,8 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "Jy meng gis, louwarm water en suiker. Gou borrel dit. Hoekom?": [
     see(
-      ["sand en skoon water: lyk dieselfde", "damwater: het groen geword"],
-      "Nog 'n manier: twee glase staan twee weke lank in die son. Wat het in die damwater gebeur?",
+      ["skoon water: nog helder", "damwater: nou groen"],
+      "Nog 'n manier: twee glase het twee weke in die son gestaan. Wat het in die damwater gebeur?",
       [
         card(
           "Die water het oud geword.",
@@ -947,7 +942,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "Teen 'n hawemuur leef klipmossels net in een strook. Hoekom daar?": [
     see(
-      ["oggend en aand: droog, en krappe kruip weg", "middag en middernag: onder die see"],
+      ["oggend en aand: droog, krappe skuil", "middag en middernag: onder die see"],
       "Nog 'n manier: hou dagboek van een plek halfpad teen die rotse af. Wat kom in die middag?",
       [
         card("niks nie", false, "Kyk na die tweede reël. Wat is dan oor die rotse?"),

@@ -375,14 +375,9 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
   ],
   "A mother has curly hair and speaks four languages. Which can her baby get from her at birth?": [
     see(
-      ["Both: long ears", "One: sits when you tell it", "One: a torn ear"],
+      ["Both: long ears", "One: sits when you tell it"],
       "Another way: two puppies grow up in two homes. What came from their mother?",
       [
-        card(
-          "the torn ear",
-          false,
-          "That happened in one home. Her next puppies will not be born like that.",
-        ),
         card("the long ears", true, "Yes. Both have them, in both homes. They came with the body."),
         card("sitting when told", false, "Only one can do that, because somebody taught it."),
       ],
@@ -874,8 +869,8 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
   ],
   "You mix yeast, warm water and sugar. Soon it bubbles. Why?": [
     see(
-      ["sand and clean water: looks the same", "pond water: has turned green"],
-      "Another way: two glasses stand in the sun for two weeks. What happened in the pond water?",
+      ["clean water: still clear", "pond water: now green"],
+      "Another way: two glasses stood in the sun for two weeks. What happened in the pond water?",
       [
         card("The water got old.", false, "The other glass is just as old, and it is still clear."),
         card(
