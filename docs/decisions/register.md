@@ -1963,3 +1963,11 @@ they are next relied on.
 - **Keeps:** what the child picks is a request for help, never a diagnosis; no compulsory check before teaching; the numbers in the research are provisional and not approved rules.
 - **Not included:** no merge, deployment, production, pilot or shared-step activation, spending, schema change, real children or claim that it works for children.
 - **Research stays private:** nothing from it is published in this repository.
+
+### FD-0138 · Combined teaching update and the worked solution on the shared preview: approved
+
+- **Date:** 2 January 2027
+- **Status:** Approved
+- **Founder:** "ChatGPT has independently approved commit 544b7d68995b92628b273f080c9cbe7cadfba037. I approve merging and deploying this exact version to our private integration preview. […] Keep both pilots and the shared learning step disabled. Production must remain untouched. Please avoid reopening previously accepted work unless a genuine regression or significant educational issue is discovered."
+- **Also asked:** preserve the recovery point, verify the website and shared database afterwards, send the website link and a fresh Expo Go link, and continue the diagnostic teaching work (IDT), the step-by-step teaching, the usability corrections and the shared learning step with ChatGPT.
+- **Scope:** private preview only. Content version `d9332ea8…` unchanged, no migration. Recovery point `0647958be78a17e39678bd17f490a97fcda53230`.
