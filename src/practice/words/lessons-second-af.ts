@@ -5,6 +5,7 @@
 import { card, inOrder, inTheText, tell, tryOut, type Card, type WordStep } from "./lesson";
 import { SECOND_LANGUAGE_AF } from "./second-language-af";
 import { SECOND_SCIENCE_AF } from "./second-science-af";
+import { SECOND_SCIENCE_MORE_AF } from "./second-science-more-af";
 import { SECOND_AFR_AF } from "./second-afr-af";
 import { SECOND_AFR_TERMS_AF } from "./second-afr-terms-af";
 import { SECOND_SUB_AF } from "./second-sub-af";
@@ -24,6 +25,7 @@ const HEK = [
 export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
   ...SECOND_LANGUAGE_AF,
   ...SECOND_SCIENCE_AF,
+  ...SECOND_SCIENCE_MORE_AF,
   ...SECOND_AFR_AF,
   ...SECOND_AFR_TERMS_AF,
   ...SECOND_SUB_AF,

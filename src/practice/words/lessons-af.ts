@@ -39,6 +39,7 @@ import { READING_LESSONS_AF } from "./lessons-reading-af";
 import { SECOND_WAYS_AF } from "./lessons-second-af";
 import { LANGUAGE_LESSONS_AF } from "./lessons-language-af";
 import { SOC_LESSONS_AF } from "./lessons-society-af";
+import { SCIENCE_LESSONS_AF } from "./lessons-science-more-af";
 import { SUB_LESSONS_AF } from "./lessons-sub-af";
 
 const p = (word: PictureWord, fits: boolean, reply: string) => pic(word, "af", fits, reply);
@@ -1848,4 +1849,5 @@ export const LESSONS_AF: WordLesson[] = withSecondWays(SECOND_WAYS_AF, [
   ...AFR_LESSONS_AF,
   ...SUB_LESSONS_AF,
   ...SOC_LESSONS_AF,
+  ...SCIENCE_LESSONS_AF,
 ]).map(oldRule);

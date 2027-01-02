@@ -7,6 +7,7 @@
 import { card, inOrder, inTheText, tell, tryOut, type Card, type WordStep } from "./lesson";
 import { SECOND_LANGUAGE_EN } from "./second-language-en";
 import { SECOND_SCIENCE_EN } from "./second-science-en";
+import { SECOND_SCIENCE_MORE_EN } from "./second-science-more-en";
 import { SECOND_ENG_EN } from "./second-eng-en";
 import { SECOND_ENG_MORE_EN } from "./second-eng-more-en";
 import { SECOND_SUB_EN } from "./second-sub-en";
@@ -32,6 +33,7 @@ const KETTLE = [
 export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
   ...SECOND_LANGUAGE_EN,
   ...SECOND_SCIENCE_EN,
+  ...SECOND_SCIENCE_MORE_EN,
   ...SECOND_ENG_EN,
   ...SECOND_ENG_MORE_EN,
   ...SECOND_SUB_EN,
