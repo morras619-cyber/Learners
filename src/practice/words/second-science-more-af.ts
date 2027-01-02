@@ -450,7 +450,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       "Nog 'n manier: gooi 'n maand lank 'n dik swart seil oor 'n hele groentetuin.",
       "slaai → slak → krimpvarkie",
     ),
-    inOrder("Wie kry eerste swaar? Tik hulle in volgorde.", [
+    inOrder("Wie kry eerste swaar? Tik in volgorde op elkeen.", [
       card("die slaai", true, "Ja. Geen lig val daarop nie, en dus kan dit nie voedsel maak nie."),
       card(
         "die slak",
@@ -1000,7 +1000,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "Jy sny 'n stuk laagkoek. Hoe verduidelik jy vir iemand waar elke laag lê?": [
     tell("Nog 'n manier: bou self die land in 'n hoë fles. Begin heel onder."),
-    inOrder("Wat gaan in die fles in? Tik dit in volgorde.", [
+    inOrder("Wat gaan in die fles in? Tik in volgorde op elkeen.", [
       card("groot klippe, styf teen mekaar", true, "Ja. Die hardste deel dra al die res."),
       card(
         "bleek, harde grond met min wortels",
