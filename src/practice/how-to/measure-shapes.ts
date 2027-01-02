@@ -115,7 +115,12 @@ function cornersFor(sides: number[], wide: number, high: number, top: number): P
 export function howToPerimeter(s: Setting): HowTo | null {
   const { rng } = s;
   const w = words5(s).perimeter;
-  const sides = likeSides(s, ownSides(s.own));
+  const labels = s.own.visual?.kind === "shape" ? s.own.visual.sideLabels : undefined;
+  const sides = ownOr(
+    s,
+    () => (labels && labels.length > 2 ? ownSides(s.own) : null),
+    () => likeSides(s, ownSides(s.own)),
+  );
   if (!sides) return null;
   const n = sides.length;
   const equal = sides.every((x) => x === sides[0]);
@@ -247,7 +252,12 @@ export function howToAreaCount(s: Setting): HowTo | null {
   const max = Math.min((s.params as { maxSide?: number } | null)?.maxSide ?? 6, 7);
   const grid = s.own.visual?.kind === "grid" ? s.own.visual : null;
   if (grid && grid.cells.length === grid.width * grid.height) return plainRows(s, max);
-  const found = search(() => {
+  // The child's own squares: one column has only its bottom square.
+  const ownRows = () =>
+    grid && grid.cells.length === (grid.width - 1) * (grid.height - 1) + grid.width
+      ? { long: grid.width, rows: grid.height }
+      : null;
+  const found = ownOr(s, ownRows, () => {
     const long = randomInt(rng, 4, max);
     const rows = randomInt(rng, 3, Math.min(6, max));
     return rows !== long - 1 && rows !== long ? { long, rows } : null;
@@ -348,7 +358,8 @@ function plainRows(s: Setting, max: number): HowTo | null {
   const w = words5(s).areaCount;
   const mine = s.own.visual?.kind === "grid" ? s.own.visual : null;
   const top = Math.max(5, max);
-  const found = search(() => {
+  const ownGrid = () => mine && { cols: mine.width, rows: mine.height };
+  const found = ownOr(s, ownGrid, () => {
     const [cols, rows] = [randomInt(rng, 3, top), randomInt(rng, 3, Math.min(6, top))];
     const same = mine && [cols, rows].sort().join() === [mine.width, mine.height].sort().join();
     return cols === rows || same ? null : { cols, rows };
@@ -419,13 +430,19 @@ export function howToAreaFormula(s: Setting): HowTo | null {
   if (!ol) return null;
   const mb = ob ?? ol;
   const square = own.prompt === m.mq.rectangleArea(true, f(ol), f(mb));
-  if (own.prompt === m.mq.triangleArea(f(ol), f(mb))) return triangle(s, Math.max(ol, mb) > 12);
+  if (own.prompt === m.mq.triangleArea(f(ol), f(mb))) {
+    return triangle(s, Math.max(ol, mb) > 12, [ol, mb]);
+  }
   const large = Math.max(ol, mb) > 12;
-  const found = search(() => {
-    const l = large ? randomInt(rng, 13, 19) : randomInt(rng, 7, 9);
-    const b = square ? l : large ? randomInt(rng, 11, l - 1) : randomInt(rng, 3, l - 1);
-    return (l === ol && b === mb) || (l === mb && b === ol) ? null : { l, b };
-  });
+  const found = ownOr(
+    s,
+    () => ({ l: ol, b: mb }),
+    () => {
+      const l = large ? randomInt(rng, 13, 19) : randomInt(rng, 7, 9);
+      const b = square ? l : large ? randomInt(rng, 11, l - 1) : randomInt(rng, 3, l - 1);
+      return (l === ol && b === mb) || (l === mb && b === ol) ? null : { l, b };
+    },
+  );
   if (!found) return null;
   const { l, b } = found;
   const w = words5(s).area;
@@ -523,30 +540,36 @@ export function howToAreaFormula(s: Setting): HowTo | null {
     prompt: m.mq.rectangleArea(square, L, B),
     answer: String(l * b),
     steps,
-    another: [
-      show(w.cut, pieces),
-      show(
-        w.pieces(L, f(one), f(two), `${f(one)} × ${B} = ${p1}`, `${f(two)} × ${B} = ${p2}`),
-        upToLit(pieces, 3),
-        { tap: w.tapCut },
-      ),
-      show(w.together(`${p1} + ${p2} = ${A}`), upToLit(pieces, 3)),
-      show(
-        Math.max(ol, mb) > 10
-          ? w.yoursCutTen
-          : Math.max(ol, mb) > 5
-            ? w.yoursCutFive
-            : w.yoursCutSmall,
-      ),
-    ],
+    another:
+      two <= 0
+        ? []
+        : [
+            show(w.cut, pieces),
+            show(
+              w.pieces(L, f(one), f(two), `${f(one)} × ${B} = ${p1}`, `${f(two)} × ${B} = ${p2}`),
+              upToLit(pieces, 3),
+              { tap: w.tapCut },
+            ),
+            show(w.together(`${p1} + ${p2} = ${A}`), upToLit(pieces, 3)),
+            show(
+              Math.max(ol, mb) > 10
+                ? w.yoursCutTen
+                : Math.max(ol, mb) > 5
+                  ? w.yoursCutFive
+                  : w.yoursCutSmall,
+            ),
+          ],
   };
 }
 
-function triangle(s: Setting, large: boolean): HowTo {
+function triangle(s: Setting, large: boolean, mine: [number, number]): HowTo {
   const { rng, m } = s;
   const w = words5(s).area;
-  const l = large ? randomInt(rng, 13, 19) : randomInt(rng, 6, 9);
-  const b = 2 * (large ? pick(rng, [5, 6, 7]) : pick(rng, [2, 3, 4]));
+  const draw = (): [number, number] => [
+    large ? randomInt(rng, 13, 19) : randomInt(rng, 6, 9),
+    2 * (large ? pick(rng, [5, 6, 7]) : pick(rng, [2, 3, 4])),
+  ];
+  const [l, b] = s.exact ? mine : draw();
   const [L, B, whole, A] = [l, b, l * b, (l * b) / 2].map(f);
   const top = 12;
   const { x, w: wide, h } = fit(l, b, 210, 124, top);
@@ -619,11 +642,15 @@ function triangle(s: Setting, large: boolean): HowTo {
       ),
       show(w.yoursHalf),
     ],
-    another: [
-      show(w.fold, turned),
-      show(w.turned(L, f(b / 2)), upToLit(turned, 2), { tap: w.tapTurn }),
-      show(w.low(`${L} × ${f(b / 2)} = ${A}`), upToLit(turned, 2)),
-      show(w.yoursTurn),
-    ],
+    // Half the height must be a whole number.
+    another:
+      b % 2
+        ? []
+        : [
+            show(w.fold, turned),
+            show(w.turned(L, f(b / 2)), upToLit(turned, 2), { tap: w.tapTurn }),
+            show(w.low(`${L} × ${f(b / 2)} = ${A}`), upToLit(turned, 2)),
+            show(w.yoursTurn),
+          ],
   };
 }

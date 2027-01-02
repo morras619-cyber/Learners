@@ -65,7 +65,8 @@ export const howTo12En = {
     askYears: (y: S) => `And how much interest in ${y} years?`,
     againEach: (year: S) => `Every year brings R${year} again. So we multiply.`,
     withSaved: "That is the savings and the interest together. We are asked only for the interest.",
-    years: (y: S, sum: S, ans: S) => `${y} years: ${sum}. The interest is R${ans}.`,
+    years: (y: S, sum: S, ans: S) =>
+      `${y} ${y === "1" ? "year" : "years"}: ${sum}. The interest is R${ans}.`,
     yours: "How many hundreds are there in yours? Find the interest for one year first.",
     altPercent: "The interest for 1%, for one year, and then year by year.",
     onePercent: (sum: S, one: S) => `Another way: 1% is one hundredth. ${sum}, so 1% is R${one}.`,
@@ -74,7 +75,8 @@ export const howTo12En = {
     divideRate: (r: S) => `That makes 1% smaller. ${r}% is more than 1%.`,
     rate: (r: S, sum: S, year: S) => `${r}% is ${sum}. That is R${year} every year.`,
     tapYears: "Tap to add one year at a time.",
-    add: (y: S, ans: S) => `Every year the same amount is added. After ${y} years: R${ans}.`,
+    add: (y: S, ans: S) =>
+      `Every year the same amount is added. After ${y} ${y === "1" ? "year" : "years"}: R${ans}.`,
     yoursPercent:
       "Find 1% of yours: divide by 100. Then find the percentage, and then all the years.",
   },

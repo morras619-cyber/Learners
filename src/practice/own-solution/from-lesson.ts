@@ -188,15 +188,24 @@ export function fromLesson(kind: string, q: Finished, words: Words): Solution | 
   const ways = [x.steps, x.another].map((steps) => inTwo(tidy(steps, t.oneOf)));
   const good = ways.filter((steps) => readable(steps));
   if (!good.length) return null;
-  const first = ending(asFirst(good[0]));
-  const text = bareOf(shownIn(first));
   // Every number of the question is on the board or in the words: it is this question, no other.
-  if (!numbersIn(q.prompt).every((n) => numbersIn(text).includes(n))) return null;
-  if (!readable(first)) return null;
-  const second = good[1];
+  const asked = numbersIn(q.prompt);
+  const ready = good.map((steps) => ending(asFirst(steps)));
+  const at = ready.findIndex((steps) => {
+    const there = numbersIn(bareOf(shownIn(steps)));
+    return readable(steps) && asked.every((n) => there.includes(n));
+  });
+  if (at < 0) return null;
+  const first = ready[at];
+  const second = at === 0 ? good[1] : undefined;
   return {
     steps: first,
-    ...(second && { another: [...second, say(t.bothWays(nice(x.answer)).replace("..", "."), line(nice(x.answer)))] }),
+    ...(second && {
+      another: [
+        ...second,
+        say(t.bothWays(nice(x.answer)).replace("..", "."), line(nice(x.answer))),
+      ],
+    }),
   };
 
   /** The whole sum at the end, and a check the other way round where the question is one sum. */

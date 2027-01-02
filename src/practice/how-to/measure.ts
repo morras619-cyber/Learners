@@ -58,25 +58,30 @@ function join(s: Setting, own: Story): HowTo | null {
   const q = (n: number) => `${f(n)} ${unit}`;
   const [from, to] = total <= 20 ? [7, 20] : total <= 99 ? [31, 99] : [210, 699];
   const close = !add && total > 20 && rest <= 10;
-  const picked = search(() => {
-    const t = randomInt(s.rng, from, Math.min(to, max));
-    const p = close ? t - randomInt(s.rng, 3, 9) : randomInt(s.rng, 2, t - 2);
-    const r = t - p;
-    if (
-      [t, p, r].includes(mine) ||
-      p === r ||
-      (add && p > r !== part > rest) ||
-      p === part ||
-      t === total
-    )
-      return null;
-    // A ten is passed (or not) like in the child's story; no part too small to be worth a bar.
-    if (total > 10 && passesTen(r, p) !== passesTen(rest, part)) return null;
-    if (total > 20 && !close && Math.min(p, r) < t / 6) return null;
-    if (total <= 20 && !passesTen(r, p) && p > 5) return null;
-    if (total > 99 && !close && [r, p].some((n) => String(n).includes("0") || n < 100)) return null;
-    return { t, p, r };
-  });
+  const picked = ownOr(
+    s,
+    () => ({ t: total, p: part, r: rest }),
+    () => {
+      const t = randomInt(s.rng, from, Math.min(to, max));
+      const p = close ? t - randomInt(s.rng, 3, 9) : randomInt(s.rng, 2, t - 2);
+      const r = t - p;
+      if (
+        [t, p, r].includes(mine) ||
+        p === r ||
+        (add && p > r !== part > rest) ||
+        p === part ||
+        t === total
+      )
+        return null;
+      // A ten is passed (or not) like in the child's story; no part too small to be worth a bar.
+      if (total > 10 && passesTen(r, p) !== passesTen(rest, part)) return null;
+      if (total > 20 && !close && Math.min(p, r) < t / 6) return null;
+      if (total <= 20 && !passesTen(r, p) && p > 5) return null;
+      if (total > 99 && !close && [r, p].some((n) => String(n).includes("0") || n < 100))
+        return null;
+      return { t, p, r };
+    },
+  );
   if (!picked) return null;
   const { t, p, r } = picked;
   const prompt = s.m.mq.measureStory(kind, op, f(add ? r : t), f(p), unit);
@@ -208,7 +213,8 @@ function equal(s: Setting, own: Story): HowTo | null {
   const mine = Number(s.own.answer);
   const big = ownE > 10;
   const q = (n: number) => `${f(n)} ${unit}`;
-  const picked = search(() => {
+  const ownParts = () => (Number.isInteger(ownE) ? { k: ownK, e: ownE, n: ownK * ownE } : null);
+  const picked = ownOr(s, ownParts, () => {
     const k = big
       ? times
         ? randomInt(s.rng, 3, 4)

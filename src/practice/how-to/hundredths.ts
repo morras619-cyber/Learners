@@ -95,7 +95,14 @@ export function howToHundredths(s: Setting): HowTo | null {
   // 1/5 may not be taught with 2/5 (see below), so then with tenths: 3/10, 7/10.
   const fifth = from === "f" && Math.round(mine) === 20;
   const all = [...(list.length > 1 ? list : [4, 5, 10]), ...(fifth ? [10] : [])];
-  const found = search(() => {
+  const ownOne = () => {
+    const h = Math.round(mine);
+    const asGiven = from === "f" ? Number(given.split("/")[1]) : 0;
+    const d = GROUP[100 / asGiven] ? asGiven : 100 / gcd(h, 100);
+    const withParts = from === "f" || to === "f";
+    return h > 0 && h < 100 && (!withParts || GROUP[100 / d]) ? { n: (h * d) / 100, d, h } : null;
+  };
+  const found = ownOr(s, ownOne, () => {
     const d = pick(rng, all);
     const n = randomInt(rng, 1, d - 1);
     const h = (n * 100) / d;

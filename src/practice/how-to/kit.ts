@@ -116,6 +116,10 @@ export function search<T>(make: () => T | null, tries = 400): T | null {
   return null;
 }
 /** The numbers of the lesson: the child's own for a worked solution, else drawn ones that fit. */
-export const ownOr = <T>(s: Setting, own: () => T | null, drawn: () => T | null): T | null =>
-  s.exact ? own() : search(drawn);
+export const ownOr = <T>(
+  s: Setting,
+  own: () => T | null,
+  drawn: () => T | null,
+  tries = 400,
+): T | null => (s.exact ? own() : search(drawn, tries));
 export { f };

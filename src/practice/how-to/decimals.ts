@@ -4,6 +4,7 @@
  * times too big or too small. Then the sum, with the reason for the place of the comma.
  */
 import { formatNumber as f, pick, randomInt } from "../numbers";
+import { ownSolutionFor } from "@/i18n/own-solution";
 import { decimal, shortDecimal } from "../maths/kit";
 import type { DoStep } from "./act";
 import { arrow, drawn, open, text, upToLit, type Drawn, type Part, type P } from "./draw";
@@ -121,7 +122,7 @@ export function howToDecimals(s: Setting): HowTo | null {
   if (op === "+" || op === "−") return addOrTake(s, op, a, b);
   if (power) return shift(s, op, a, String(b.n).length - 1);
   if (op === "÷") return share(s, a, b.n);
-  return b.places > 0 ? timesDecimal(s, a, b) : timesWhole(s, a);
+  return b.places > 0 ? timesDecimal(s, a, b) : timesWhole(s, a, b.n);
 }
 
 // ---------- + and − ----------
@@ -140,7 +141,12 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
   const ownChange = changes(same(ownA), same(ownB));
   const max = Math.min(60, (s.params as { maxWhole?: number }).maxWhole ?? 60);
   const unit = 10 ** places;
-  const got = search(() => {
+  const ownSum = () => {
+    const [a, b] = [same(ownA), same(ownB)];
+    const c = op === "+" ? a + b : a - b;
+    return c > 0 ? { a, b, c, ra: Math.round(a / unit), rb: Math.round(b / unit) } : null;
+  };
+  const got = ownOr(s, ownSum, () => {
     let a = randomInt(rng, 3 * unit, max * unit);
     let b = randomInt(rng, 2 * unit, max * unit);
     if (op === "−" && b > a) [a, b] = [b, a];
@@ -176,7 +182,8 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
   const sum = `${f(ra)} ${op} ${f(rb)}`;
 
   // The sum in columns; every tap works out one column, from the right.
-  const cols = String(op === "+" ? c : a).length;
+  const cols = Math.max(places + 1, String(op === "+" ? c : a).length);
+  const left = Math.max(places + 1, String(a).length, String(b).length);
   const [x, y] = [digitsAt(a, cols + 1), digitsAt(b, cols + 1)];
   const small2: Part[] = [];
   let over = 0;
@@ -212,9 +219,9 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
       ...small2,
       ...filled(inColumns(da, 48), "a"),
       ...filled(inColumns(db, 92), "b"),
-      text([xOf(String(a).length - places) - 8, 92], op, 30),
+      text([xOf(left - places) - 8, 92], op, 30),
       open("line", [
-        [xOf(String(a).length - places) - 20, 116],
+        [xOf(left - places) - 20, 116],
         [xOf(-places) + 18, 116],
       ]),
       ...inColumns(dc, 146, { fromAt: (p) => p + places + 1, ink: "lit" }).map((p) =>
@@ -340,20 +347,24 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
     prompt: `${ta} − ${tb} = ?`,
     answer: tc,
     steps,
-    another: [
-      show(w.gap(tb, ta), line),
-      show(w.jumped(shortDecimal(stops[1], places)), upToLit(line, jumps.length), {
-        tap: w.tapJump,
-      }),
-      // The wholes first: they are easy to add the bits to.
-      show(
-        w.addJumps(
-          `${[...jumps].sort((x, y) => Number(x.includes(",")) - Number(y.includes(","))).join(" + ")} = ${tc}`,
-        ),
-        upToLit(line, jumps.length),
-      ),
-      show(w.yoursGap),
-    ],
+    // Within one whole there is nothing to jump over.
+    another:
+      up > top || stops.length < 3
+        ? []
+        : [
+            show(w.gap(tb, ta), line),
+            show(w.jumped(shortDecimal(stops[1], places)), upToLit(line, jumps.length), {
+              tap: w.tapJump,
+            }),
+            // The wholes first: they are easy to add the bits to.
+            show(
+              w.addJumps(
+                `${[...jumps].sort((x, y) => Number(x.includes(",")) - Number(y.includes(","))).join(" + ")} = ${tc}`,
+              ),
+              upToLit(line, jumps.length),
+            ),
+            show(w.yoursGap),
+          ],
   };
 }
 
@@ -366,12 +377,14 @@ function shift(s: Setting, op: Op, ownA: Dec, noughts: number): HowTo | null {
   const places = Math.min(3, Math.max(1, ownA.places));
   const K = 10 ** noughts;
   // Never more than four places on either side of the comma.
-  const wholeDigits = Math.max(
-    1,
-    Math.min(times ? 4 - noughts : 3, String(Math.floor(val(ownA))).length),
-  );
-  const after = times ? places : Math.min(places, Math.max(1, 4 - noughts));
-  const got = search(() => {
+  const ownWhole = String(Math.floor(val(ownA))).length;
+  const wholeDigits = s.exact ? ownWhole : Math.max(1, Math.min(times ? 4 - noughts : 3, ownWhole));
+  const after = s.exact ? ownA.places : times ? places : Math.min(places, Math.max(1, 4 - noughts));
+  // The table goes from thousands to ten-thousandths.
+  const inTable = wholeDigits + (times ? noughts : 0) <= 4 && after + (times ? 0 : noughts) <= 4;
+  // A 0 at the end would not be read.
+  const ownDigits = () => (ownA.n % 10 !== 0 ? ownA.n : null);
+  const got = ownOr(s, ownDigits, () => {
     const ds = upTo(1, wholeDigits + after).map(() => randomInt(rng, 1, 9));
     return new Set(ds).size === ds.length ? Number(ds.join("")) : null;
   });
@@ -389,7 +402,7 @@ function shift(s: Setting, op: Op, ownA: Dec, noughts: number): HowTo | null {
   const left = 170 - (wide * list.length) / 2;
   const colX = (p: number) => left + (hi - p + 0.5) * wide;
   const comma = left + (hi + 1) * wide;
-  const digits = [...String(got)].map(Number); // first digit stands at wholeDigits − 1
+  const digits = [...String(got).padStart(wholeDigits + after, "0")].map(Number); // first digit stands at wholeDigits − 1
   const row = (move: number, y: number, when: { from?: number; to?: number }, ink: Part["ink"]) =>
     digits.map((d, i) =>
       text([colX(wholeDigits - 1 - i + move), y], String(d), 30, { ...when, ink }),
@@ -430,52 +443,60 @@ function shift(s: Setting, op: Op, ownA: Dec, noughts: number): HowTo | null {
   const calc = (x: number) => `${f(x)} ${by} = ${f(times ? x * K : x / K)}`;
   const between = [least, most].map((x) => f(times ? x * K : x / K));
 
-  const parts = digits.map((d, i) => {
+  const parts = digits.flatMap((d, i) => {
     const p = wholeDigits - 1 - i;
     const one = (q: number) => shortDecimal(d * 10 ** (q + 6), 6);
-    return { from: one(p), to: one(p + dir * noughts) };
+    return d ? [{ from: one(p), to: one(p + dir * noughts) }] : [];
   });
   const lines = parts.map((p) => `${p.from} ${by} = ${p.to}`);
   return {
     prompt: `${ta} ${by} = ?`,
     answer: tc,
-    steps: [
-      show(w.places, table(false)),
-      show(times ? w.moveLeft(f(noughts), f(K)) : w.moveRight(f(noughts), f(K)), moved, {
-        tap: times ? w.tapLeft : w.tapRight,
-      }),
-      show(filled.length ? w.filled(tc) : w.readNow(tc), upToLit(table(true), noughts), {
-        before: moved,
-        ...ask(rng, w.whichNow, tc, [
-          times
-            ? [`${decimal(a.n, a.places)}${"0".repeat(noughts)}`, w.noughtsBehind(ta)]
-            : [say({ n: a.n * K, places: a.places }), w.wrongWayBig],
-          times
-            ? [say({ n: a.n, places: a.places + noughts }), w.wrongWaySmall]
-            : [say({ n: a.n, places: a.places + noughts + 1 }), w.onePlaceMore],
-        ]),
-      }),
-      show(
-        w.lies(tc, between[0], between[1]),
-        lined(w.altBetween, [calc(least), `${ta} ${by} = ${tc}`, calc(most)], 25),
-      ),
-      show(times ? w.yoursLeft : w.yoursRight),
-    ],
-    another: [
-      show(w.breakUp(ta, parts.map((p) => p.from).join(" + ")), written(w.altParts(ta), lines, 25)),
-      show(
-        times ? w.eachTimes(f(K)) : w.eachShared(f(K)),
-        upToLit(written(w.altParts(ta), lines, 25), lines.length),
-        {
-          tap: w.tapParts,
-        },
-      ),
-      show(
-        w.together(`${parts.map((p) => p.to).join(" + ")} = ${tc}`),
-        upToLit(written(w.altParts(ta), lines, 25), lines.length),
-      ),
-      show(times ? w.yoursPartsTimes : w.yoursPartsShare),
-    ],
+    steps: !inTable
+      ? []
+      : [
+          show(w.places, table(false)),
+          show(times ? w.moveLeft(f(noughts), f(K)) : w.moveRight(f(noughts), f(K)), moved, {
+            tap: times ? w.tapLeft : w.tapRight,
+          }),
+          show(filled.length ? w.filled(tc) : w.readNow(tc), upToLit(table(true), noughts), {
+            before: moved,
+            ...ask(rng, w.whichNow, tc, [
+              times
+                ? [`${decimal(a.n, a.places)}${"0".repeat(noughts)}`, w.noughtsBehind(ta)]
+                : [say({ n: a.n * K, places: a.places }), w.wrongWayBig],
+              times
+                ? [say({ n: a.n, places: a.places + noughts }), w.wrongWaySmall]
+                : [say({ n: a.n, places: a.places + noughts + 1 }), w.onePlaceMore],
+            ]),
+          }),
+          show(
+            w.lies(tc, between[0], between[1]),
+            lined(w.altBetween, [calc(least), `${ta} ${by} = ${tc}`, calc(most)], 25),
+          ),
+          show(times ? w.yoursLeft : w.yoursRight),
+        ],
+    another:
+      parts.length < 2
+        ? []
+        : [
+            show(
+              w.breakUp(ta, parts.map((p) => p.from).join(" + ")),
+              written(w.altParts(ta), lines, 25),
+            ),
+            show(
+              times ? w.eachTimes(f(K)) : w.eachShared(f(K)),
+              upToLit(written(w.altParts(ta), lines, 25), lines.length),
+              {
+                tap: w.tapParts,
+              },
+            ),
+            show(
+              w.together(`${parts.map((p) => p.to).join(" + ")} = ${tc}`),
+              upToLit(written(w.altParts(ta), lines, 25), lines.length),
+            ),
+            show(times ? w.yoursPartsTimes : w.yoursPartsShare),
+          ],
   };
 }
 
@@ -485,12 +506,13 @@ function shift(s: Setting, op: Op, ownA: Dec, noughts: number): HowTo | null {
 const comma = (alt: string, top: string, bottom: string): Drawn =>
   drawn(150, alt, [text([170, 44], top, 28), text([170, 106], bottom, 36, { ink: "lit" })]);
 
-function timesWhole(s: Setting, ownA: Dec): HowTo | null {
+function timesWhole(s: Setting, ownA: Dec, ownK: number): HowTo | null {
   const { rng } = s;
   const w = words4(s).decimals;
   const places = Math.min(3, Math.max(1, ownA.places));
   const unit = 10 ** places;
-  const got = search(() => {
+  const ownTwo = () => (ownA.places === places ? { n: ownA.n, k: ownK } : null);
+  const got = ownOr(s, ownTwo, () => {
     const n = randomInt(rng, 3 * unit, 19 * unit);
     const k = randomInt(rng, 3, 8);
     const ds = digitsAt(n, places).slice(0, places);
@@ -507,48 +529,67 @@ function timesWhole(s: Setting, ownA: Dec): HowTo | null {
   const whole = `${f(n)} × ${f(k)} = ${f(n * k)}`;
   const easy = rounded(w.altRounded, [[ta, f(near)]]);
   const ds = [Math.floor(n / unit), ...digitsAt(n, places).slice(0, places).reverse()];
-  const parts = ds.map((d, i) => ({
-    from: shortDecimal(d * 10 ** (places - i), places),
-    to: shortDecimal(d * k * 10 ** (places - i), places),
-  }));
+  const parts = ds.flatMap((d, i) =>
+    d
+      ? [
+          {
+            from: shortDecimal(d * 10 ** (places - i), places),
+            to: shortDecimal(d * k * 10 ** (places - i), places),
+          },
+        ]
+      : [],
+  );
   const lines = parts.map((p) => `${p.from} × ${f(k)} = ${p.to}`);
   const list = written(w.altParts(ta), lines, 26);
   return {
     prompt: `${ta} × ${f(k)} = ?`,
     answer: tc,
-    steps: [
-      show(w.sizeFirst, easy),
-      show(
-        w.near(`${f(near)} × ${f(k)} = ${right}`, right),
-        easy,
-        ask(rng, w.about(`${f(near)} × ${f(k)}`), right, [
-          [big, w.tenTooBig],
-          [small, w.tenTooSmall],
-        ]),
-      ),
-      show(w.without(ta, f(n), kind, whole), comma(w.altWhole, `${ta} × ${f(k)}`, whole)),
-      show(
-        w.stillKind(f(n * k), kind, tc, right),
-        comma(w.altWhole, whole, `${ta} × ${f(k)} = ${tc}`),
-        {
-          before: comma(w.altWhole, whole, `${ta} × ${f(k)} = ?`),
-          ...ask(rng, w.whereComma(right), tc, [
-            [say({ n: c.n * 10, places }), w.tooFarFrom(right)],
-            [say({ n: c.n, places: places + 1 }), w.tooFarFrom(right)],
-          ]),
-        },
-      ),
-      show(ownA.places === 0 ? w.yoursNoComma : val(ownA) < 1 ? w.yoursLessThanOne : w.yoursTimes),
-    ],
-    another: [
-      show(w.breakUp(ta, parts.map((p) => p.from).join(" + ")), list),
-      show(w.eachTimes(f(k)), upToLit(list, lines.length), { tap: w.tapParts }),
-      show(
-        w.together(`${parts.map((p) => p.to).join(" + ")} = ${tc}`),
-        upToLit(list, lines.length),
-      ),
-      show(w.yoursPartsTimes),
-    ],
+    // Less than a half is about 0: that says nothing about the size.
+    steps:
+      near === 0
+        ? []
+        : [
+            show(w.sizeFirst, easy),
+            show(
+              w.near(`${f(near)} × ${f(k)} = ${right}`, right),
+              easy,
+              ask(rng, w.about(`${f(near)} × ${f(k)}`), right, [
+                [big, w.tenTooBig],
+                [small, w.tenTooSmall],
+              ]),
+            ),
+            show(w.without(ta, f(n), kind, whole), comma(w.altWhole, `${ta} × ${f(k)}`, whole)),
+            show(
+              w.stillKind(f(n * k), kind, tc, right),
+              comma(w.altWhole, whole, `${ta} × ${f(k)} = ${tc}`),
+              {
+                before: comma(w.altWhole, whole, `${ta} × ${f(k)} = ?`),
+                ...ask(rng, w.whereComma(right), tc, [
+                  [say({ n: c.n * 10, places }), w.tooFarFrom(right)],
+                  [say({ n: c.n, places: places + 1 }), w.tooFarFrom(right)],
+                ]),
+              },
+            ),
+            show(
+              ownA.places === 0
+                ? w.yoursNoComma
+                : val(ownA) < 1
+                  ? w.yoursLessThanOne
+                  : w.yoursTimes,
+            ),
+          ],
+    another:
+      parts.length < 2
+        ? []
+        : [
+            show(w.breakUp(ta, parts.map((p) => p.from).join(" + ")), list),
+            show(w.eachTimes(f(k)), upToLit(list, lines.length), { tap: w.tapParts }),
+            show(
+              w.together(`${parts.map((p) => p.to).join(" + ")} = ${tc}`),
+              upToLit(list, lines.length),
+            ),
+            show(w.yoursPartsTimes),
+          ],
   };
 }
 
@@ -557,8 +598,13 @@ function timesDecimal(s: Setting, ownA: Dec, ownB: Dec): HowTo | null {
   const w = words4(s).decimals;
   const places = Math.min(2, Math.max(1, ownA.places));
   // The second number less than 1: the answer gets smaller. That is a different thought.
-  const part = val(ownB) < 1 || val(ownA) < 1;
-  const got = search(() => {
+  const part = val(ownB) < 1 || (!s.exact && val(ownA) < 1);
+  const ownTwo = () => {
+    const [an, bn] = [ownA.n, ownB.n];
+    if (ownA.places !== places || ownB.places !== 1) return null;
+    return { an, bn, cn: an * bn, ra: oneDigit(val(ownA)), rb: oneDigit(val(ownB)) };
+  };
+  const got = ownOr(s, ownTwo, () => {
     const an = randomInt(rng, 2 * 10 ** places + 1, 20 * 10 ** places - 1);
     const bn = part ? randomInt(rng, 6, 9) : randomInt(rng, 21, 98);
     const cn = an * bn;
@@ -594,6 +640,8 @@ function timesDecimal(s: Setting, ownA: Dec, ownB: Dec): HowTo | null {
   ]);
   const up = 10 ** places;
   const back = 10 ** (places + 1);
+  // The sum with rounded numbers must be one in whole numbers, and really be close.
+  const close = ra >= 1 && Math.abs(ra * rb - val(c)) <= val(c) * 0.2;
   const chain = written(
     w.altChain,
     [`${ta} × ${f(up)} = ${f(an)}`, `${tb} × 10 = ${f(bn)}`, whole],
@@ -602,43 +650,52 @@ function timesDecimal(s: Setting, ownA: Dec, ownB: Dec): HowTo | null {
   return {
     prompt: `${ta} × ${tb} = ?`,
     answer: tc,
-    steps: [
-      show(part ? w.lessThanOne(tb) : w.sizeFirst, part ? piece : easy),
-      part
-        ? show(
-            w.lessNow(ta),
-            piece,
-            askEither(w.moreOrLess(tb, ta), [w.more(ta), w.less(ta)], 1, w.onlyPart(tb)),
-          )
-        : show(
-            w.near(`${f(ra)} × ${f(rb)} = ${right}`, right),
-            easy,
-            ask(rng, w.about(`${f(ra)} × ${f(rb)}`), right, [
-              [big, w.tenTooBig],
-              [small, w.tenTooSmall],
-            ]),
-          ),
-      show(w.noCommas(whole), comma(w.altWhole, `${ta} × ${tb}`, whole)),
-      show(
-        part ? w.goodSize(tc, ta) : w.fits(tc, right),
-        comma(w.altWhole, whole, `${ta} × ${tb} = ${tc}`),
-        {
-          before: comma(w.altWhole, whole, `${ta} × ${tb} = ?`),
-          ...ask(rng, part ? w.whereCommaLess(ta) : w.whereComma(right), tc, [
-            [say({ n: cn * 10, places: c.places }), part ? w.moreThan(ta) : w.tooFarFrom(right)],
-            [say({ n: cn, places: c.places + 1 }), part ? w.muchLess(tb) : w.tooFarFrom(right)],
-          ]),
-        },
-      ),
-      under(
-        show(
-          w.countPlaces(f(places + 1), w.kinds[places - 1], w.kinds[places]),
-          comma(w.altWhole, whole, `${ta} × ${tb} = ${tc}`),
-        ),
-        `${w.kinds[places - 1]} × ${w.kinds[0]} = ${w.kinds[places]}`,
-      ),
-      show(val(ownA) < 1 || val(ownB) < 1 ? w.yoursLessDecimal : w.yoursTimes),
-    ],
+    steps:
+      !part && !close
+        ? []
+        : [
+            show(part ? w.lessThanOne(tb) : w.sizeFirst, part ? piece : easy),
+            part
+              ? show(
+                  w.lessNow(ta),
+                  piece,
+                  askEither(w.moreOrLess(tb, ta), [w.more(ta), w.less(ta)], 1, w.onlyPart(tb)),
+                )
+              : show(
+                  w.near(`${f(ra)} × ${f(rb)} = ${right}`, right),
+                  easy,
+                  ask(rng, w.about(`${f(ra)} × ${f(rb)}`), right, [
+                    [big, w.tenTooBig],
+                    [small, w.tenTooSmall],
+                  ]),
+                ),
+            show(w.noCommas(whole), comma(w.altWhole, `${ta} × ${tb}`, whole)),
+            show(
+              part ? w.goodSize(tc, ta) : w.fits(tc, right),
+              comma(w.altWhole, whole, `${ta} × ${tb} = ${tc}`),
+              {
+                before: comma(w.altWhole, whole, `${ta} × ${tb} = ?`),
+                ...ask(rng, part ? w.whereCommaLess(ta) : w.whereComma(right), tc, [
+                  [
+                    say({ n: cn * 10, places: c.places }),
+                    part ? w.moreThan(ta) : w.tooFarFrom(right),
+                  ],
+                  [
+                    say({ n: cn, places: c.places + 1 }),
+                    part ? w.muchLess(tb) : w.tooFarFrom(right),
+                  ],
+                ]),
+              },
+            ),
+            under(
+              show(
+                w.countPlaces(f(places + 1), w.kinds[places - 1], w.kinds[places]),
+                comma(w.altWhole, whole, `${ta} × ${tb} = ${tc}`),
+              ),
+              `${w.kinds[places - 1]} × ${w.kinds[0]} = ${w.kinds[places]}`,
+            ),
+            show(val(ownA) < 1 || val(ownB) < 1 ? w.yoursLessDecimal : w.yoursTimes),
+          ],
     another: [
       show(w.makeWhole, chain),
       show(w.tooBigNow(f(up), "10", f(back)), upToLit(chain, 3), { tap: w.tapLines }),
@@ -662,7 +719,11 @@ function share(s: Setting, ownA: Dec, ownK: number): HowTo | null {
   // 93 ÷ 6: the child must go on after the last digit, 93,0. Then the example must too.
   const more = ownA.places < digits;
   const fill = more ? 10 ** (places - ownA.places) : 1;
-  const got = search(() => {
+  const ownShare = () => {
+    const a = ownA.n * 10 ** (places - ownA.places);
+    return Number.isInteger(a / ownK) ? { k: ownK, q: a / ownK, a } : null;
+  };
+  const got = ownOr(s, ownShare, () => {
     const k = randomInt(rng, 3, 8);
     const q = (randomInt(rng, (2 * unit * k) / fill, (9 * unit * k) / fill) * fill) / k;
     if (!Number.isInteger(q)) return null;
@@ -703,22 +764,29 @@ function share(s: Setting, ownA: Dec, ownK: number): HowTo | null {
   return {
     prompt: `${ta} ÷ ${f(k)} = ?`,
     answer: tq,
-    steps: [
-      show(w.easyToShare(f(near * k), f(k)), easy),
-      show(
-        w.near(`${f(near * k)} ÷ ${f(k)} = ${right}`, right),
-        easy,
-        ask(rng, w.about(`${f(near * k)} ÷ ${f(k)}`), right, [
-          [big, w.tenTooBig],
-          [small, w.tenTooSmall],
-        ]),
-      ),
-      show(more ? w.shareMore(ta, decimal(a, places)) : w.shareOn, upToLit(table, lines.length), {
-        tap: w.tapShare,
-      }),
-      under(show(w.commaAfter(tq, right), upToLit(table, lines.length)), w.close(tq, right)),
-      show(noComma ? w.yoursNoComma : w.yoursShare),
-    ],
+    steps:
+      near === 0
+        ? []
+        : [
+            show(w.easyToShare(f(near * k), f(k)), easy),
+            show(
+              w.near(`${f(near * k)} ÷ ${f(k)} = ${right}`, right),
+              easy,
+              ask(rng, w.about(`${f(near * k)} ÷ ${f(k)}`), right, [
+                [big, w.tenTooBig],
+                [small, w.tenTooSmall],
+              ]),
+            ),
+            show(
+              more ? w.shareMore(ta, decimal(a, places)) : w.shareOn,
+              upToLit(table, lines.length),
+              {
+                tap: w.tapShare,
+              },
+            ),
+            under(show(w.commaAfter(tq, right), upToLit(table, lines.length)), w.close(tq, right)),
+            show(noComma ? w.yoursNoComma : w.yoursShare),
+          ],
     another: [
       show(w.countSmall(kind), units),
       show(w.shareWhole(kind), upToLit(units, 3), { tap: w.tapLines }),
@@ -740,11 +808,17 @@ function round(s: Setting): HowTo | null {
   if (!x) return null;
   const places = Math.min(3, x[1].length - 1);
   if (places < 1) return null;
-  const last = pick(rng, [2, 3, 4, 6, 7, 8]);
-  const kept = randomInt(rng, 1, 40) * 10 ** places + randomInt(rng, 1, 10 ** places - 2);
-  if (kept % 10 > 8 || kept % 10 === 0) return null;
+  const draw = () => {
+    const last = pick(rng, [2, 3, 4, 6, 7, 8]);
+    const kept = randomInt(rng, 1, 40) * 10 ** places + randomInt(rng, 1, 10 ** places - 2);
+    return kept % 10 > 8 || kept % 10 === 0 ? null : { last, kept };
+  };
+  const mine = Number(x[0].replace(/\D/g, ""));
+  const made = s.exact ? { last: mine % 10, kept: Math.floor(mine / 10) } : draw();
+  if (!made) return null;
+  const { last, kept } = made;
   const n = kept * 10 + last;
-  const up = last > 5;
+  const up = last >= 5;
   const [lo, hi] = [decimal(kept, places), decimal(kept + 1, places)];
   const [number, right, other] = [decimal(n, places + 1), up ? hi : lo, up ? lo : hi];
   const X = (i: number) => 40 + i * 26;
@@ -811,18 +885,27 @@ function round(s: Setting): HowTo | null {
   return {
     prompt: m.mq.roundDecimal(number, m.mq.decimalPlaces(places)),
     answer: right,
-    steps: [
-      show(w.twoEnds(number, lo, hi), line),
-      show(w.stepsPast(f(last), lo), upToLit(line, last), { tap: w.tapSteps }),
-      show(
-        w.closer(number, right),
-        upToLit(line, last),
-        ask(rng, w.whichEnd(number), right, [[other, w.lookHalf]]),
-      ),
-      show(w.yoursRound),
-    ],
+    // Exactly halfway no end is closer: then the rule of the next digit says what we do.
+    steps:
+      last === 5
+        ? []
+        : [
+            show(w.twoEnds(number, lo, hi), line),
+            show(w.stepsPast(f(last), lo), upToLit(line, last), { tap: w.tapSteps }),
+            show(
+              w.closer(number, right),
+              upToLit(line, last),
+              ask(rng, w.whichEnd(number), right, [[other, w.lookHalf]]),
+            ),
+            show(w.yoursRound),
+          ],
     another: [
-      show(w.nextDigit(f(places)), cut),
+      show(
+        s.exact
+          ? `${ownSolutionFor(m).lesson.lookAt(number)} ${w.nextDigit(f(places)).replace(/^.*?: (\p{Ll})/u, (_, c: string) => c.toUpperCase())}`
+          : w.nextDigit(f(places)),
+        cut,
+      ),
       show(up ? w.pastHalf(f(last)) : w.beforeHalf(f(last)), upToLit(cut, 2), { tap: w.tapCut }),
       show(
         w.cutOff(right),

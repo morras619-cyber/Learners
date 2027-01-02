@@ -10,7 +10,7 @@
 import { randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { arrow, box, disc, drawn, text, upToLit, type P, type Part } from "./draw";
-import { f, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
+import { f, numbersIn, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words9 } from "./kit-9";
@@ -34,7 +34,12 @@ export function howToFlow(s: Setting): HowTo | null {
   const signs = v.ops.map((op) => op[0]);
   if (signs.length > 2 || !signs.every((x): x is Sign => "+−×".includes(x))) return null;
   const w = words9(s).flow;
-  const made = search(() => {
+  const ownBoxes = () => {
+    const n = numbersIn(v.input!)[0];
+    const ops = signs.map((sign, i): Op => ({ sign, k: numbersIn(v.ops[i])[0] }));
+    return ops.reduce(does, n) >= 0 ? { n, ops } : null;
+  };
+  const made = ownOr(s, ownBoxes, () => {
     const two = signs.length === 2;
     const n = !two
       ? signs[0] === "−"
@@ -65,11 +70,13 @@ export function howToFlow(s: Setting): HowTo | null {
   if (!made) return null;
   const { n, ops } = made;
   const out = ops.reduce(does, n);
+  // Counters only where a child can still see them all: one row of at most ten, and few of them.
+  const few = n > 0 && Math.max(n, does(n, ops[0]), out) <= 45 && (signs[0] !== "×" || n <= 9);
   return {
     prompt: w.prompt(f(n), ops.map(label)),
     answer: f(out),
     steps: ops.length === 1 ? oneBox(s, w, n, ops[0]) : twoBoxes(s, w, n, ops as [Op, Op]),
-    another: withCounters(s, w, n, ops),
+    another: few ? withCounters(s, w, n, ops) : [],
   };
 }
 
@@ -78,13 +85,15 @@ function machine(w: Words, n: number, ops: Op[]) {
   const y = 46;
   const wide = ops.length === 1 ? 92 : 54;
   const boxAt = ops.length === 1 ? [124] : [52, 202];
-  const stops = ops.length === 1 ? [46, 292] : [14, 154, 320];
+  const stops = ops.length === 1 ? [46, 292] : [n > 9 ? 20 : 14, 154, 320];
+  // Long numbers are written smaller, so that they stay inside the picture.
+  const size = (x: number) => [30, 30, 30, 22][String(x).length] ?? 17;
   const numbers = ops.reduce((all, op) => [...all, does(all.at(-1)!, op)], [n]);
   // A box shows its sum when it has worked; the number comes out with it.
   const at = (i: number) => (ops.length === 1 ? 2 : i ? 3 : 1);
   const back = ops.length === 1 ? 3 : 4;
   const parts: Part[] = [
-    text([stops[0], y], f(n), 30),
+    text([stops[0], y], f(n), size(n)),
     ...ops.flatMap((op, i): Part[] => [
       arrow(
         [
@@ -103,7 +112,10 @@ function machine(w: Words, n: number, ops: Op[]) {
         { ink: "line" },
       ),
       text([stops[i + 1], y], "?", 30, { to: at(i) - 1, ink: "soft" }),
-      text([stops[i + 1], y], f(numbers[i + 1]), 30, { from: at(i), ink: "good" }),
+      text([stops[i + 1], y], f(numbers[i + 1]), size(numbers[i + 1]), {
+        from: at(i),
+        ink: "good",
+      }),
       text([boxAt[i] + wide / 2, y + 44], work(numbers[i], op), 19, {
         from: ops.length === 1 ? 1 : at(i),
         ink: "soft",
@@ -123,9 +135,11 @@ function machine(w: Words, n: number, ops: Op[]) {
         ],
         { from: back },
       ),
-      text([stops[i], 132], f(numbers[i]), 22, { from: back }),
+      text([stops[i], 132], f(numbers[i]), Math.min(22, size(numbers[i])), { from: back }),
     ]),
-    text([stops.at(-1)!, 132], f(numbers.at(-1)!), 22, { from: back }),
+    text([stops.at(-1)!, 132], f(numbers.at(-1)!), Math.min(22, size(numbers.at(-1)!)), {
+      from: back,
+    }),
     ...(ops.length === 2 ? [disc("ring", [stops[1], y], 21, { from: 2, to: 2 })] : []),
   ];
   return drawn(152, w.altFlow(f(n), ops.map(label).join(", ")), parts, {
@@ -223,7 +237,7 @@ function withCounters(s: Setting, w: Words, n: number, ops: Op[]): DoStep[] {
   let lit = 0;
   const lits: number[] = [];
   /** The green counters: what one counter more would become. */
-  let extra: Dot[] = [grid ? { col: n, row: 0 } : cell(n)];
+  let extra: Dot[] = s.exact ? [] : [grid ? { col: n, row: 0 } : cell(n)];
   let rows = grid ? 1 : Math.ceil(n / perRow);
   ops.forEach((op, i) => {
     const alive = lived.filter((d) => d.gone === undefined);
@@ -234,13 +248,13 @@ function withCounters(s: Setting, w: Words, n: number, ops: Op[]): DoStep[] {
       );
       lived.push(...fresh.map((d): Lived => ({ ...d, ink: "b", from: lit + 1 })));
       taps.push(at(fresh[0]));
-      if (!grid) extra = [cell(lived.length)];
+      if (!grid && !s.exact) extra = [cell(lived.length)];
       lit++;
     } else if (op.sign === "−") {
       const away = alive.slice(-op.k);
       away.forEach((d) => (d.gone = lit + 1));
       taps.push(at(away[0]));
-      if (!grid) extra = [cell(lived.length)];
+      if (!grid && !s.exact) extra = [cell(lived.length)];
       lit++;
     } else {
       const copies = upTo(1, op.k - 1);
@@ -289,10 +303,15 @@ function withCounters(s: Setting, w: Words, n: number, ops: Op[]): DoStep[] {
   return [
     go(w.dots(f(n)), 0),
     ...ops.map((op, i) => go(said(op, totals[i]), lits[i], { tap: w.tapDo(label(op)) })),
-    go(scale > 1 ? w.extraTimes(f(scale)) : w.extraOne, lit + 1, {
-      before: upToLit(d, lit),
-      ...ask(s.rng, w.askExtra, f(scale), wrong),
-    }),
+    // One counter more is a question for the lesson; the child's own sum is done here.
+    ...(s.exact
+      ? []
+      : [
+          go(scale > 1 ? w.extraTimes(f(scale)) : w.extraOne, lit + 1, {
+            before: upToLit(d, lit),
+            ...ask(s.rng, w.askExtra, f(scale), wrong),
+          }),
+        ]),
     show(w.yoursDots),
   ];
 }

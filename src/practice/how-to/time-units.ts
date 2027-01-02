@@ -93,10 +93,7 @@ export function howToTimeUnits(s: Setting): HowTo | null {
                     box("a", 6 + side(i) + t * 26, y(i), 24, 26),
                     text([18 + side(i) + t * 26, y(i) + 13], "10", 16),
                   ]
-                : [
-                    box("a", 26 + t * 48, y(i), 44, 26),
-                    text([48 + t * 48, y(i) + 13], "10", 18),
-                  ]),
+                : [box("a", 26 + t * 48, y(i), 44, 26), text([48 + t * 48, y(i) + 13], "10", 18)]),
             ]),
           ),
           text([170, under], total, 24, { from: 1, ink: "good" }),

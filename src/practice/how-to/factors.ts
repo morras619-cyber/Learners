@@ -145,16 +145,19 @@ export function howToMultipleOf(s: Setting): HowTo | null {
 
 export function howToFactorOf(s: Setting): HowTo | null {
   // Every example would say that 1 is a factor: the child gets first steps instead (why/example.ts).
-  if (s.own.answer === "1") return null;
+  if (s.own.answer === "1" && !s.exact) return null;
   const [ownN] = numbersIn(s.own.prompt);
   const given = (s.own.choices ?? []).map((c) => numbersIn(c)[0]);
   const ownNumbers = () => {
     const [n, good] = [ownN, Number(s.own.answer.replace(/\D/g, ""))];
-    const pairs = upTo(2, Math.floor(Math.sqrt(n)))
+    // 1 × 7 only where the question needs it: every number has that pair.
+    const from = good === 1 || good === n ? 1 : 2;
+    const pairs = upTo(from, Math.floor(Math.sqrt(n)))
       .filter((a) => n % a === 0)
       .map((a): [number, number] => [a, n / a]);
-    const bad = given.find((q) => q > 1 && q < n && n % q !== 0);
-    return pairs.length && bad && good < n && n % good === 0 ? { n, pairs, good, bad } : null;
+    // A wrong choice to lay in rows; without one only the pairs are shown.
+    const bad = given.find((q) => q > 1 && q < n && n % q !== 0) ?? 0;
+    return pairs.length && n % good === 0 ? { n, pairs, good, bad } : null;
   };
   const made = ownOr(s, ownNumbers, () => {
     const n = pick(s.rng, [6, 8, 10, 12, 14, 15, 18, 20, 21, 24, 27, 28]);
@@ -225,7 +228,7 @@ export function howToFactorOf(s: Setting): HowTo | null {
     answer: G,
     // Rows of more than twelve do not fit, and 60 counters are too many to see.
     steps:
-      Math.max(good, bad) > 12 || n > 60
+      !bad || good === 1 || good === n || Math.max(good, bad) > 12 || n > 60
         ? []
         : [
             pic(w.start(N), 0),

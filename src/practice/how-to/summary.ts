@@ -29,6 +29,8 @@ export function howToSummary(s: Setting): HowTo | null {
   if (!stat) return null;
   const own = numbersIn(s.own.prompt.split("\n")[1] ?? "");
   // As big as the child's numbers, up to 60: a shorter list, so that the idea is what counts.
+  // The steps for the mode need a list that has been chosen for them.
+  if (s.exact && stat === "mode") return null;
   const top = Math.min(60, Math.max(10, Math.ceil(Math.max(...own) / 10) * 10));
   const made = { mean, median, mode, range }[stat](s, top);
   return (
@@ -40,6 +42,12 @@ export function howToSummary(s: Setting): HowTo | null {
     }
   );
 }
+
+/** The child's own list, as the question gives it. */
+const ownNumbers = (s: Setting) => {
+  const nums = numbersIn(s.own.prompt.split("\n")[1] ?? "");
+  return nums.length > 2 ? nums : null;
+};
 
 /** Different numbers from `low` to `top`, in no order. */
 const some = (s: Setting, n: number, low: number, top: number) =>
@@ -89,13 +97,18 @@ const cards = (nums: number[], y: number, when: When = {}) => {
 
 function mean(s: Setting, top: number): Made | null {
   const w = words10(s).data;
-  const nums = search(() => {
-    const ns = some(s, randomInt(s.rng, 4, 5), Math.ceil(top / 10) + 1, top);
-    const m = add(ns) / ns.length;
-    const apart = ns.every((n) => n === m || Math.abs(n - m) >= top / 10);
-    // The step from the smallest to the biggest may not be tiny either: the picture must show it.
-    return Number.isInteger(m) && apart && ns.filter((n) => n === m).length <= 1 ? ns : null;
-  }, 3000);
+  const nums = ownOr(
+    s,
+    () => ownNumbers(s),
+    () => {
+      const ns = some(s, randomInt(s.rng, 4, 5), Math.ceil(top / 10) + 1, top);
+      const m = add(ns) / ns.length;
+      const apart = ns.every((n) => n === m || Math.abs(n - m) >= top / 10);
+      // The step from the smallest to the biggest may not be tiny either: the picture must show it.
+      return Number.isInteger(m) && apart && ns.filter((n) => n === m).length <= 1 ? ns : null;
+    },
+    3000,
+  );
   if (!nums) return null;
   const [n, total] = [nums.length, add(nums)];
   const m = total / n;
@@ -205,12 +218,17 @@ function mean(s: Setting, top: number): Made | null {
 function median(s: Setting, top: number): Made | null {
   const w = words10(s).data;
   const gap = Math.max(1, Math.floor(top / 14));
-  const nums = search(() => {
-    const ns = some(s, pickCount(s), 2, top);
-    const sorted = inOrder(ns);
-    const clear = sorted.every((n, i) => !i || n - sorted[i - 1] >= gap);
-    return clear && ns[(ns.length - 1) / 2] !== sorted[(ns.length - 1) / 2] ? ns : null;
-  }, 3000);
+  const nums = ownOr(
+    s,
+    () => ownNumbers(s),
+    () => {
+      const ns = some(s, pickCount(s), 2, top);
+      const sorted = inOrder(ns);
+      const clear = sorted.every((n, i) => !i || n - sorted[i - 1] >= gap);
+      return clear && ns[(ns.length - 1) / 2] !== sorted[(ns.length - 1) / 2] ? ns : null;
+    },
+    3000,
+  );
   if (!nums) return null;
   const own = inOrder(numbersIn(s.own.prompt.split("\n")[1] ?? ""));
   const mine = own[(own.length - 1) / 2];
@@ -382,16 +400,20 @@ function mode(s: Setting, top: number): Made | null {
 
 function range(s: Setting, top: number): Made | null {
   const w = words10(s).data;
-  const nums = search(() => {
-    const ns = some(s, 5, 2, top);
-    const [low, high] = [Math.min(...ns), Math.max(...ns)];
-    const ends = [ns[0], ns[4]];
-    // First and last are not the smallest and the biggest, or the usual slip would be right.
-    return high - low >= top / 2 && !ends.includes(low) && !ends.includes(high) ? ns : null;
-  });
+  const nums = ownOr(
+    s,
+    () => ownNumbers(s),
+    () => {
+      const ns = some(s, 5, 2, top);
+      const [low, high] = [Math.min(...ns), Math.max(...ns)];
+      const ends = [ns[0], ns[4]];
+      // First and last are not the smallest and the biggest, or the usual slip would be right.
+      return high - low >= top / 2 && !ends.includes(low) && !ends.includes(high) ? ns : null;
+    },
+  );
   if (!nums) return null;
   const sorted = inOrder(nums);
-  const [low, high] = [sorted[0], sorted[4]];
+  const [low, high] = [sorted[0], sorted.at(-1)!];
   const far = high - low;
   const row = cards(nums, 30);
   const ring = (n: number) =>

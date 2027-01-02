@@ -354,22 +354,26 @@ export function howToInterest(s: Setting): HowTo | null {
   return {
     prompt: s.m.mq.interest(P, R, Y),
     answer: T,
-    steps: [
-      notes(w.start(R), 0),
-      notes(w.year(H, `${H} × ${R} = ${Q}`, Q), 1, {
-        ...ask(s.rng, w.askYear, `R${Q}`, [
-          [`R${R}`, w.onlyHundred],
-          [`R${f(hundreds + r)}`, w.notAdd(H, R)],
-        ]),
-      }),
-      notes(w.years(Y, `${Y} × ${Q} = ${T}`, T), 2, {
-        ...ask(s.rng, w.askYears(Y), `R${T}`, [
-          [`R${f(year + years)}`, w.againEach(Q)],
-          [`R${f(amount + year * years)}`, w.withSaved],
-        ]),
-      }),
-      show(w.yours),
-    ],
+    // Six notes of R100 fit next to each other.
+    steps:
+      hundreds > 6 || years > 4
+        ? []
+        : [
+            notes(w.start(R), 0),
+            notes(w.year(H, `${H} × ${R} = ${Q}`, Q), 1, {
+              ...ask(s.rng, w.askYear, `R${Q}`, [
+                [`R${R}`, w.onlyHundred],
+                [`R${f(hundreds + r)}`, w.notAdd(H, R)],
+              ]),
+            }),
+            notes(w.years(Y, `${Y} × ${Q} = ${T}`, T), 2, {
+              ...ask(s.rng, w.askYears(Y), `R${T}`, [
+                [`R${f(year + years)}`, w.againEach(Q)],
+                [`R${f(amount + year * years)}`, w.withSaved],
+              ]),
+            }),
+            show(w.yours),
+          ],
     another: [
       grow(w.onePercent(`${P} ÷ 100 = ${H}`, H), 0),
       grow(w.rate(R, `${R} × ${H} = ${Q}`, Q), 1, {
