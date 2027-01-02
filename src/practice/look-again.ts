@@ -16,6 +16,7 @@ import { restingTopics } from "@/exams/resting";
 import { kindNameFor } from "@/i18n/kind-names";
 import { heldObjectives } from "@/learning/planner/held-objectives";
 import { lessonFirstOffer, startWithLesson } from "./lesson-first";
+import { ofTwo } from "./one-of-two";
 import { SHORT_SESSION_LENGTH, type Variant } from "./session";
 import { waysThatFailed, type Way } from "./way-that-failed";
 import { wordKindOf, wordLessonsFor } from "./words/open";
@@ -55,13 +56,10 @@ const keyOf = (item: PlanItem, subject: string, grade: number) =>
 /** "True or false" is a way of asking, not something a child practises: never named here. */
 const ASKING_ONLY = ["true-parts", "true-all", "sound-true"];
 
-/** One of two answers can be a guess: it says nothing about doing something alone. */
-function ofTwo(item: PlanItem & StoredItem): boolean {
+/** One of two answers can be a guess (one-of-two.ts). */
+function asksOneOfTwo(item: PlanItem & StoredItem): boolean {
   const own = item.variants?.[(item.level ?? 1) - 1] ?? item;
-  const tap = own.tap ?? item.tap;
-  if (tap)
-    return tap.format === "true_false" || (tap.format === "choose_one" && tap.options.length <= 2);
-  return own.choices?.length === 2;
+  return ofTwo({ choices: own.choices, tap: own.tap ?? item.tap });
 }
 
 /** What went well and what went wrong in this child's own finished round, by kind of question. */
@@ -135,7 +133,7 @@ async function kindsOf(db: Db, learner: Child, sessionId: string): Promise<Kind[
       a.helpTries.length > 0 ||
       !!plan.exampleBefore?.includes(at) ||
       (plan.board?.[String(at)] ?? 0) > 0;
-    if (a.isCorrect && !ofTwo(item)) {
+    if (a.isCorrect && !asksOneOfTwo(item)) {
       k.right++;
       k.ids.push(a.id);
     }

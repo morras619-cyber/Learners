@@ -1,0 +1,203 @@
+{
+  "order-numbers": {
+    "en": [
+      "Now you. Count up. The last one is the biggest.",
+      "Now you. Find the biggest. Then the next biggest.",
+      "Now you. Find the smallest. Then the next smallest."
+    ],
+    "af": [
+      "Nou jy. Soek die grootste. Soek dan die volgende grootste.",
+      "Nou jy. Soek die kleinste. Soek dan die volgende kleinste.",
+      "Nou jy. Tel aan. Die laaste een is die grootste."
+    ]
+  },
+  "compare-symbol": {
+    "en": [
+      "Now your numbers. First compare the tens, then the ones.",
+      "Now your numbers. Make two rows. Which row is longer?",
+      "Now your numbers. Which one do you say last?",
+      "Your numbers: which has more digits? The same? Start left."
+    ],
+    "af": [
+      "Nou jou getalle. Maak twee rye. Watter ry is langer?",
+      "Nou jou getalle. Vergelyk eers die tiene, dan die ene.",
+      "Nou jou getalle. Watter een sê jy laaste?",
+      "Watter getal het meer syfers? Ewe veel? Begin links."
+    ]
+  },
+  "expand-number": {
+    "en": [
+      "Now your number. What is missing? Tens end in N.",
+      "Which digit has no part? What is it worth?"
+    ],
+    "af": [
+      "Nou jou getal. Wat ontbreek? 'n Tien eindig op N.",
+      "Nou jou getal. Watter deel ontbreek? Tiene eindig op N.",
+      "Watter syfer se deel ontbreek? Hoeveel is dit werd?"
+    ]
+  },
+  "round-off": {
+    "en": [
+      "Now you. Between which two numbers is yours? Which one is nearer? Exactly halfway? Round up.",
+      "Now you. Count in the same steps. Do you land on your number, or go past it?"
+    ],
+    "af": [
+      "Nou jy. Tel in dieselfde treë. Land jy op jou getal, of gaan jy daar verby?",
+      "Nou jy. Tussen watter twee getalle lê joune? Watter een is nader? Presies in die middel? Rond op."
+    ]
+  },
+  "add": {
+    "en": [
+      "Now you. Break up the second number. Biggest part first.",
+      "Now you. Jump on in tens only.",
+      "Now you. Start with the units. Ten or more in one place? Swap N for N in the next place.",
+      "Now you. Write units under units. Work from the units to the left, one place at a time.",
+      "Start on the bigger one. Break up the other."
+    ],
+    "af": [
+      "Begin by die groter een. Breek die ander een op.",
+      "Nou jy. Begin by die eenhede. Tien of meer in een plek? Ruil N vir N in die volgende plek.",
+      "Nou jy. Breek die tweede getal op. Grootste deel eerste.",
+      "Nou jy. Skryf eenhede onder eenhede. Werk van die eenhede af na links, een plek op 'n slag.",
+      "Nou jy. Spring net in tiene vorentoe."
+    ]
+  },
+  "subtract": {
+    "en": [
+      "Now you. Break up the second number. Biggest part first.",
+      "Now you. Jump back in tens only.",
+      "Now you. Start on the smaller number. Jump up.",
+      "Now you. Start with the units. Not enough? Open N from the next place. Is that a N? Go one place further.",
+      "Now you. Write units under units. Work from the units to the left, one place at a time."
+    ],
+    "af": [
+      "Nou jy. Begin by die eenhede. Te min? Maak N van die volgende plek los. Is dit 'n N? Gaan een plek verder.",
+      "Nou jy. Begin by die kleiner getal. Spring verder.",
+      "Nou jy. Breek die tweede getal op. Grootste deel eerste.",
+      "Nou jy. Skryf eenhede onder eenhede. Werk van die eenhede af na links, een plek op 'n slag.",
+      "Nou jy. Spring net in tiene terug."
+    ]
+  },
+  "missing-addend": {
+    "en": [
+      "Now you. Draw the whole. Colour the part you know.",
+      "Now you. How far from the part to the whole?"
+    ],
+    "af": [
+      "Nou jy. Hoe ver van die deel tot die geheel?",
+      "Nou jy. Teken die geheel. Kleur in wat jy ken."
+    ]
+  },
+  "multiply": {
+    "en": [
+      "Break up your numbers into easy parts. How many blocks do you get? Fill them all. Then add.",
+      "How many tens are in your number? Use the times table on them. Then say it as tens.",
+      "Now you. Use your times table first. How many times must it go × N after that?",
+      "Your digits move left: one place for every N after the N."
+    ],
+    "af": [
+      "Breek jou getalle in maklike dele op. Hoeveel blokke kry jy? Vul almal in. Tel dan op.",
+      "Hoeveel tiene is in jou getal? Gebruik die maaltafel daarmee. Sê dit dan weer as tiene.",
+      "Jou syfers skuif na links: een plek vir elke N ná die N.",
+      "Nou jy. Gebruik eers jou tafel. Hoeveel keer moet dit daarna nog × N?"
+    ]
+  },
+  "divide": {
+    "en": [
+      "How many groups fit into your number? Try a few. Do not go over.",
+      "How many tens of groups fit into your number? Take them off. How many more groups fit then?",
+      "Now you. How many groups of the second number fit?"
+    ],
+    "af": [
+      "Hoeveel groepe pas in jou getal? Probeer 'n paar. Moenie verbygaan nie.",
+      "Hoeveel tiene groepe pas in jou getal? Haal hulle af. Hoeveel groepe pas dan nog?",
+      "Jou syfers skuif na regs: een plek vir elke N ná die N.",
+      "Nou jy. Hoeveel groepe van die tweede getal pas?"
+    ]
+  },
+  "equivalent-fraction#numbers": {
+    "en": [
+      "How many times did your bottom number grow? The top number must grow just as many times.",
+      "How many times did your top number grow? The bottom number must grow just as many times."
+    ],
+    "af": [
+      "Hoeveel keer het jou boonste getal gegroei? Die onderste getal moet net soveel keer groei.",
+      "Hoeveel keer het jou onderste getal gegroei? Die boonste getal moet net soveel keer groei."
+    ]
+  },
+  "area-count": {
+    "en": [
+      "Are all your rows the same length? Then multiply. If one is longer, add it on its own.",
+      "How many squares are in one of your rows? How many rows are there? Multiply."
+    ],
+    "af": [
+      "Hoeveel blokkies is daar in een van jou rye? Hoeveel rye is daar? Vermenigvuldig.",
+      "Is al jou rye ewe lank? Vermenigvuldig dan. As een langer is, tel dit apart by."
+    ]
+  },
+  "surface-area": {
+    "en": [
+      "Now you. All your faces are equal. How big is one face, and how many are there?",
+      "Now you. How big is the front? One side? The top? Each of them is there twice."
+    ],
+    "af": [
+      "Nou jy. Al jou vlakke is gelyk. Hoe groot is een vlak, en hoeveel is daar?",
+      "Nou jy. Hoe groot is die voorkant? Een sykant? Die bokant? Elkeen is twee keer daar."
+    ]
+  },
+  "time-interval": {
+    "en": [
+      "Now your lesson. How many full hours first? What is left after that?",
+      "Now your lesson. How many minutes to the next full hour?",
+      "Now your lesson. Is the hour the same? Then look only at the minutes."
+    ],
+    "af": [
+      "Nou jou les. Hoeveel minute is dit tot by die volgende volle uur?",
+      "Nou jou les. Hoeveel vol ure is daar eers? Wat bly daarna oor?",
+      "Nou jou les. Is die uur dieselfde? Kyk dan net na die minute."
+    ]
+  },
+  "count-objects#one by one": {
+    "en": ["Touch each one once. What number comes last?", "Two full rows make N. Then count on."],
+    "af": [
+      "Raak elkeen een keer aan. Watter getal kom laaste?",
+      "Twee vol rye maak N. Tel dan verder."
+    ]
+  },
+  "number-names#toNumber": {
+    "en": [
+      "Now you. Count on from ten with your fingers.",
+      "Now your word. Count until you say it.",
+      "Now your word. Does it end in teen?",
+      "Now your word. What comes before the word hundred?",
+      "Now your word. Write the tens first."
+    ],
+    "af": [
+      "Nou jou woord. Eindig dit op tien?",
+      "Nou jou woord. Skryf die tiene eerste.",
+      "Nou jou woord. Tel totdat jy dit sê.",
+      "Nou jou woord. Wat staan voor honderd?",
+      "Nou jy. Tel van tien af met jou vingers."
+    ]
+  },
+  "missing-number#+": {
+    "en": [
+      "Now you. Draw the whole. Colour the part you know.",
+      "Now you. How far from the part to the whole?"
+    ],
+    "af": [
+      "Nou jy. Hoe ver van die deel tot die geheel?",
+      "Nou jy. Teken die geheel. Kleur in wat jy ken."
+    ]
+  },
+  "read-clock#minutes": {
+    "en": [
+      "Now you. Where is the long hand? The short one?",
+      "Now you. Which hour did the short hand pass?"
+    ],
+    "af": [
+      "Nou jy. Verby watter uur is die kort wyser?",
+      "Nou jy. Waar is die lang wyser? Die kort een?"
+    ]
+  }
+}

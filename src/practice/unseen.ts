@@ -3,7 +3,8 @@
  * skill step, planner/skill-check.ts). "The same question" is the evidence reader's own rule
  * (exams/own-work.ts, `sameQuestionKey`): a question made by code comes back with new numbers, but a
  * small set of pictures runs out, and then there is nothing new to ask. It never fills up with an
- * old one: too few is no check.
+ * old one: too few is no check. A question with only two answers is never asked: a right answer there
+ * can be a guess (one-of-two.ts).
  */
 import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
@@ -13,7 +14,8 @@ import { toLanguage } from "@/i18n/languages";
 import { LEVELS } from "./levels";
 import { questionKey } from "./no-repeats";
 import { seededRng, shuffle, type Rng } from "./numbers";
-import { templateVariant, type PracticeQuestion, type Variant } from "./session";
+import { ofTwo } from "./one-of-two";
+import { tapVariant, templateVariant, type PracticeQuestion, type Variant } from "./session";
 
 /** A question, and for one made by code how it is asked at every level. */
 export type Unseen = { question: PracticeQuestion; variants?: Variant[] };
@@ -70,7 +72,7 @@ export function unseenQuestions(
       for (let n = 0; n < DRAWS && variants.length < level; n++) {
         // The same start at every level: where the levels do not differ it is one question.
         const v = templateVariant(q.templateKey!, q.params, level, seededRng(start + n), m);
-        if (!taken.has(keyOf(q, v)) && !onScreen.has(questionKey(v))) variants.push(v);
+        if (!ofTwo(v) && !taken.has(keyOf(q, v)) && !onScreen.has(questionKey(v))) variants.push(v);
       }
       if (variants.length < level) return null;
     }
@@ -88,7 +90,9 @@ export function unseenQuestions(
       if (out.length === size) break;
       if (!q.templateKey) {
         // Hand-written: asked once, ever.
-        if (!met.ids.has(q.id)) out.push({ question: q });
+        const language = toLanguage(opts.language);
+        if (!met.ids.has(q.id) && !ofTwo(tapVariant(q.authoredKey!, q.content, language, rng)))
+          out.push({ question: q });
         continue;
       }
       const variants = made(q);

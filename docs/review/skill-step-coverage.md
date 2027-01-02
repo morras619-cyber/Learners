@@ -3,29 +3,46 @@
 2 January 2027. `SKILL_STEP` is off everywhere. These are best-case numbers from made-up children who
 answer everything right after the lesson. They say nothing about real children who learn.
 
-**Maths topics without a check-up** (197 topics, 813 objectives), in English, one pass. An objective
-counts when a question on it was asked in a check. The draws differ by about five from run to run.
+**Maths topics without a check-up** (197 topics, 813 objectives), in English, one pass. The draws differ
+by about five from run to run.
 
-| What may be asked alone                                                  | Alone | About a week later |
-| ------------------------------------------------------------------------ | ----- | ------------------ |
-| Before: every kind but "word-problem"                                    | 701   | 689                |
-| Without the nine kinds the review named, where their setting mixes tasks | 621   | 606                |
-| **Now:** only where the same lesson answers every question of the skill  | 318   | 305                |
+**What a count means.** One question on an objective in any check is enough to count it, also in the
+check of a child for whom another part was hard. It does not say that the objective was checked well.
 
-| Grade | Objectives | Alone before | Alone now | Later now |
-| ----- | ---------- | ------------ | --------- | --------- |
-| 1     | 202        | 191          | 102       | 100       |
-| 2     | 199        | 177          | 82        | 78        |
-| 3     | 203        | 176          | 64        | 64        |
-| 4     | 56         | 37           | 18        | 17        |
-| 5     | 50         | 35           | 15        | 14        |
-| 6     | 63         | 49           | 23        | 22        |
-| 7     | 40         | 36           | 14        | 10        |
+| What may be asked alone                                                                   | Alone | About a week later |
+| ----------------------------------------------------------------------------------------- | ----- | ------------------ |
+| Before: every kind but "word-problem"                                                     | 701   | 689                |
+| Also without four whole kinds, and without the mixed settings of five more (first review) | 621   | 606                |
+| Only where the same lesson answers every question of the skill                            | 318   | 305                |
+| **Now:** also without what the second review named (below)                                | 304   | 293                |
 
-The check is fairer now: the part that was hard for the child was asked in 98% of the checks alone,
-and in 89% of the later ones. The last drop comes from kinds such as counting on and back, where the
-lesson does one and the questions ask both. Splitting those by what was asked brings them back. The
-list is in `src/practice/skill-kinds.ts`.
+The four kinds: number-neighbours, add-subtract-within, lcm-hcf, squares-cubes. The five:
+fraction-decimal-percent, data-summary, ratio-rate, decimal-calc, solid-properties.
+
+| Grade | Objectives | Alone at first | Alone now | Later now |
+| ----- | ---------- | -------------- | --------- | --------- |
+| 1     | 202        | 191            | 102       | 98        |
+| 2     | 199        | 177            | 79        | 77        |
+| 3     | 203        | 176            | 64        | 64        |
+| 4     | 56         | 37             | 14        | 14        |
+| 5     | 50         | 35             | 12        | 12        |
+| 6     | 63         | 49             | 21        | 20        |
+| 7     | 40         | 36             | 12        | 8         |
+
+**Taken out after the second review:** naming shapes, solids, parts of a circle and kinds of angle (a
+lesson on one name does not teach the others); questions with only two answers (one of two can be a
+guess); tables with a far column (the easier levels ask the next column). The times tables are a
+skill apart from bigger numbers. A sum for which no written lesson was shown has no check after it.
+
+Of the checks that STARTED, 99% of those alone (283 of 286) asked the part that was hard for the
+child, and 89% of the later ones (249 of 281). A hard part for which no check came is not in these
+percentages.
+
+**What a split would bring back.** Counting on and back, neighbours and small sums are most of what is
+missing in Grades 1 to 3: the lesson does one and the questions ask both. They can come back once a
+skill is named by what was really asked, in the lesson, in every answer and in every new question,
+and once the next lesson after a check is about the same side. That needs no change to the templates.
+The list is in `src/practice/skill-kinds.ts`.
 
 Count again: `scripts/review/skill-step-coverage.ts`.
 

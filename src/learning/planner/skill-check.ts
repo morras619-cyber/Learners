@@ -21,6 +21,7 @@ import { doubted } from "@/evidence/doubted-questions";
 import { asNothingExplained } from "@/evidence/nothing-explained";
 import {
   CHECK_SIZE,
+  lessonsOn,
   readCheck,
   skillPlaces,
   type CheckStep,
@@ -34,8 +35,9 @@ import { daysBetween, todayInSA } from "@/lib/calendar";
 import { RULES as ACTIVITY } from "@/practice/activities";
 import { AT_END, explainsAtEnd } from "@/practice/explained-at-end";
 import { helpWaysHere, topicRounds } from "@/practice/help-round";
-import { checkedSkill } from "@/practice/lesson-first";
+import { checkedSkill, kindOf } from "@/practice/lesson-first";
 import type { Rng } from "@/practice/numbers";
+import { shownOfTwo } from "@/practice/one-of-two";
 import {
   createSession,
   isPuzzle,
@@ -98,12 +100,12 @@ const skillAsked = (q: PracticeQuestion, subjectCode: string, child: Child): str
   checkedSkill(q, subjectCode, child);
 
 /**
- * What the lesson of this help round was about. The same for a question made by code; for a
- * hand-written one only what its own screen really showed (words/open.ts): the phone has no maps, and
- * a clue teaches nothing about another question.
+ * What the lesson of this help round was about: only what its own screen really showed, kept when it
+ * was opened (show-me-how.ts, words/open.ts). Without that, no check follows: some sums have no
+ * written lesson, the phone has no maps, and a clue teaches nothing about another question.
  */
-const taughtIn = (r: Lesson, first: { skill: string | null; written: boolean } | undefined) =>
-  !first || (first.written && r.taught !== first.skill) ? null : first.skill;
+const taughtIn = (r: Lesson, asked: string | null | undefined) =>
+  asked && r.taught === asked ? asked : null;
 
 /** No puzzle, no question that somebody doubts, and none that was corrected and is not right yet. */
 export const mayBeAsked = (q: Pick<PracticeQuestion, "templateKey" | "authoredKey">, now: Date) =>
@@ -113,12 +115,12 @@ export const mayBeAsked = (q: Pick<PracticeQuestion, "templateKey" | "authoredKe
 const forLoop = (
   evidence: readonly EvidenceAnswer[],
   marked: ReadonlySet<string>,
-  about: (a: EvidenceAnswer) => string | null,
+  about: (a: EvidenceAnswer) => Pick<LoopAnswer, "about" | "ofTwo" | "lesson">,
   helped: ReadonlyMap<string, Date[]>,
 ): LoopAnswer[] =>
   asNothingExplained(evidence, marked).map((a) => ({
     ...a,
-    about: about(a),
+    ...about(a),
     doubted: doubted(a.question),
     helped: helped.get(a.id),
   }));
@@ -141,12 +143,13 @@ async function helpTimes(db: Db, learnerId: string, topicIds: string[]) {
 const lessonsOf = async (db: Db, learnerId: string, evidence: readonly EvidenceAnswer[]) =>
   (await topicRounds(db, learnerId, evidence)).filter((r) => r.way);
 type Lesson = Awaited<ReturnType<typeof lessonsOf>>[number];
-const asHelp = (r: Lesson, kind: string | null): LoopRound => ({
+const asHelp = (r: Lesson, kind: string | null, about?: string | null): LoopRound => ({
   id: r.id,
   topicId: r.topicId,
   at: r.startedAt,
   finished: r.finished,
   kind,
+  about,
   step: "help",
   opened: r.opened,
   way: r.used ?? r.way,
@@ -187,7 +190,7 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
     evidenceOf(db, child.id, ids),
     db.attempt.findMany({
       where: { ...mine, objective: { topicId: { in: ids } } },
-      select: { id: true, questionId: true },
+      select: { id: true, questionId: true, shown: true, exampleShown: true },
     }),
     questionsForTopics(db, child, ids, opts.allowDraftContent),
     heldObjectives(db, child, ids, now),
@@ -203,20 +206,29 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
   const about = new Map(
     questions.map((q) => [q.id, skillAsked(q, subjectOf.get(q.objective.topicId)!, child)]),
   );
-  const asked = new Map(attempts.map((a) => [a.id, a.questionId]));
+  const asked = new Map(attempts.map((a) => [a.id, a]));
+  // The kind without its task: also of a setting that is never asked alone.
+  const kinds = new Map(
+    questions.map((q) => [q.id, kindOf(q, subjectOf.get(q.objective.topicId)!, child)]),
+  );
   const marked = new Set(checks.flatMap((c) => (explainsAtEnd(c.plan) ? [c.id] : [])));
   const answers = forLoop(
     evidence,
     marked,
-    (a) => about.get(asked.get(a.id) ?? "") ?? null,
+    (a) => {
+      const row = asked.get(a.id);
+      const id = row?.questionId ?? "";
+      return {
+        about: about.get(id) ?? null,
+        ofTwo: shownOfTwo(row?.shown),
+        lesson: row?.exampleShown ? (kinds.get(id) ?? null) : null,
+      };
+    },
     await helpTimes(db, child.id, ids),
   );
   const helps = await lessonsOf(db, child.id, evidence);
-  const firsts = new Map(
-    questions.map((q) => [q.id, { skill: about.get(q.id) ?? null, written: !q.templateKey }]),
-  );
   const rounds: LoopRound[] = [
-    ...helps.map((r) => asHelp(r, taughtIn(r, firsts.get(r.first ?? "")))),
+    ...helps.map((r) => asHelp(r, taughtIn(r, about.get(r.first ?? "")), kinds.get(r.first ?? ""))),
     ...checks.flatMap((c) => {
       const p = SkillCheckIn.safeParse(c.plan);
       if (!p.success || !ids.includes(c.topicId)) return [];
@@ -316,9 +328,7 @@ async function quietParts(
     if (p.state !== "alone_seen" && p.state !== "later_due") continue;
     // Due, and not offered: there was a look back today already, so it waits one day more.
     if (due.some((d) => d.step === "later" && same(d.place, p))) continue;
-    const lesson = found.rounds.some(
-      (r) => r.step === "help" && r.opened && r.at > p.since && same(r, p),
-    );
+    const lesson = lessonsOn(p, found).some((x) => x.at > p.since);
     if (lesson || !(await toAsk(db, child, found, p, "later", rng))) continue;
     out.set(p.topicId, new Set([...(out.get(p.topicId) ?? []), ...p.objectives]));
   }
@@ -593,16 +603,16 @@ export async function skillCheckEnd(
   const { kind, step } = p.data.skillCheck;
   const rows = await db.attempt.findMany({
     where: { practiceSessionId: sessionId, learnerProfileId: child.id },
-    select: { id: true },
+    select: { id: true, shown: true },
   });
-  const here = new Set(rows.map((r) => r.id));
+  const here = new Map(rows.map((r) => [r.id, r.shown]));
   const evidence = await evidenceOf(db, child.id, [s.topicId]);
   const marked = new Set(explainsAtEnd(s.plan) ? [sessionId] : []);
   // The round asked this one kind only.
   const answers = forLoop(
     evidence,
     marked,
-    (a) => (here.has(a.id) ? kind : null),
+    (a) => ({ about: here.has(a.id) ? kind : null, ofTwo: shownOfTwo(here.get(a.id)) }),
     await helpTimes(db, child.id, [s.topicId]),
   );
   const rounds = (await lessonsOf(db, child.id, evidence)).map((r) => asHelp(r, null));

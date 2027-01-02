@@ -527,6 +527,8 @@ describe("on the phone, in a build that says it can keep an answer", () => {
       // The same teaching: the lesson on the phone.
       const taught = await ok(phoneStart(post({ topicId, lesson: true, size: 5 })));
       await ok(phoneExample(post({}), at({ sessionId: taught.sessionId })));
+      // Kept where the lesson is really sent.
+      expect(await planOf(db, taught.sessionId)).toMatchObject({ taughtSkill: key });
       for (let i = 0; i < (await count(taught.sessionId)); i++) {
         const answer = await scriptedAnswer(db, taught.sessionId, i, true);
         expect(await ok(phone.answer(taught.sessionId, { index: i, answer }))).toMatchObject({

@@ -119,6 +119,8 @@ describe("the shared skill step: where one taught kind stands", () => {
       { seenBefore: true },
       { correct: null },
       { doubted: true },
+      // One of two answers can be a guess.
+      { ofTwo: true },
       { how: "after_teaching" },
       { about: "take-away" },
     ] as Partial<LoopAnswer>[]) {
@@ -182,6 +184,50 @@ describe("the shared skill step: where one taught kind stands", () => {
     const part = plain();
     part.asked("r2", during, "1", { objectiveId: "o2" });
     expect(part.state(2)).toBe("alone_seen");
+  });
+
+  it("any lesson of the same kind in the topic starts the break again, whatever its setting", () => {
+    const seen = () => {
+      const w = work();
+      w.help(1);
+      w.check(2, "alone", "11111");
+      w.rounds.forEach((r) => (r.kind = "add#in a row"));
+      w.answers.forEach((a) => (a.about = "add#in a row"));
+      return w;
+    };
+    expect(seen().state(10)).toBe("later_due");
+    // A lesson of day 9 on a setting that may not be asked alone: it has no skill, only its kind.
+    const mixed = (change: object) => {
+      const w = seen();
+      const r = { ...w.rounds[0], id: "mixed", at: on(9), kind: null, about: "add", ...change };
+      w.rounds.push(r as LoopRound);
+      return w.state(10);
+    };
+    expect(mixed({})).toBe("alone_seen");
+    expect(mixed({ opened: false })).toBe("later_due");
+    expect(mixed({ about: "take-away" })).toBe("later_due");
+    expect(mixed({ topicId: "t2" })).toBe("later_due");
+    // Or "Show me how" with one question of an ordinary round, on another part of the topic.
+    const shown = seen();
+    shown.asked("r9", on(9), "1", { objectiveId: "o2", about: null, lesson: "add" });
+    expect(shown.state(10)).toBe("alone_seen");
+    // It never starts a check by itself.
+    const only = work();
+    only.help(1);
+    Object.assign(only.rounds[0], { kind: null, about: "add" });
+    expect(only.state(5)).toBeUndefined();
+    // And the first questions wait for a day without it too.
+    const first = work();
+    first.help(1);
+    first.rounds.push({
+      ...first.rounds[0],
+      id: "mixed",
+      at: on(2),
+      kind: null,
+      about: "add",
+    } as LoopRound);
+    expect(first.state(2)).toBe("taught");
+    expect(first.state(3)).toBe("alone_due");
   });
 
   it("remembers every way whose check asked for another one, until the long pause", () => {

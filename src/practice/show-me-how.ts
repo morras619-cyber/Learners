@@ -5,7 +5,8 @@
  * hints, and records that the child had help (so the answer counts as supported). Only then, and
  * only where draft content may be shown, a draft lesson that teaches how takes its place
  * (src/practice/how-to); kinds without one get a true "why" (src/practice/why). Marking, evidence
- * and stored questions are untouched.
+ * and stored questions are untouched. With the shared skill step on, the round also keeps which skill
+ * its first question's lesson was about, and only when that lesson was really given (`taughtSkill`).
  */
 import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
@@ -19,6 +20,7 @@ import type { Level } from "./levels";
 import type { Rng } from "./numbers";
 import { safeMove } from "./safe-move";
 import { tutorExample } from "./session";
+import { stepIsOn, taughtSkill } from "./skill-kinds";
 import type { Step } from "./tutor";
 import { beginsWith, secondWayFirst, startsWithSecondWay, type Way } from "./way-that-failed";
 import { whyFor } from "./why";
@@ -70,11 +72,18 @@ async function draftFor(db: Db, learnerId: string, sessionId: string, rng: Rng) 
     select: {
       templateKey: true,
       params: true,
-      objective: { select: { topic: { select: { grade: { select: { number: true } } } } } },
+      objective: {
+        select: {
+          topic: {
+            select: { grade: { select: { number: true } }, subject: { select: { code: true } } },
+          },
+        },
+      },
     },
   });
   if (!question?.templateKey) return null;
   const grade = question.objective.topic.grade.number;
+  const subject = question.objective.topic.subject.code;
   const h = howToMessagesFor(plan.language);
   const setting: Setting = {
     own: {
@@ -114,8 +123,22 @@ async function draftFor(db: Db, learnerId: string, sessionId: string, rng: Rng) 
       : !plan.pending && !!plan.exampleBefore?.includes(index);
   const answer = own.answer;
   const pending = plan.pending?.step;
-  return { lesson, fresh, helped, grade, answer, prompt: own.prompt, h, pending };
+  /** What a lesson on the round's first question would teach, before that is answered. */
+  const teaches =
+    lesson && index === 0 && !pending && stepIsOn(subject)
+      ? taughtSkill(subject, key, question.params, lesson.prompt)
+      : null;
+  return { lesson, fresh, helped, grade, answer, prompt: own.prompt, h, pending, teaches };
 }
+
+/** Kept only while the first question is not answered: after that it is no lesson before the work. */
+const keepTaught = (db: Db, learnerId: string, sessionId: string, skill: string) =>
+  db.$executeRaw`
+    UPDATE app.practice_sessions s
+    SET plan = jsonb_set(s.plan, '{taughtSkill}', to_jsonb(${skill}::text))
+    WHERE s.id = ${sessionId}::uuid AND s."learnerProfileId" = ${learnerId}::uuid
+      AND s.plan->'pending' IS NULL
+      AND NOT EXISTS (SELECT 1 FROM app.attempts a WHERE a."practiceSessionId" = s.id)`;
 
 /** Did the first way not help this child with this kind of question today? */
 async function failedForThisKind(db: Db, learnerId: string, sessionId: string): Promise<boolean> {
@@ -157,6 +180,7 @@ export async function showMeHow(
       handsOn: handsOn(same.steps, grade, !!same.another, answer, same.another),
     };
   }
+  if (draft.teaches && draft.helped) await keepTaught(db, learnerId, sessionId, draft.teaches);
   return {
     prompt: lesson.prompt,
     steps: lesson.steps,

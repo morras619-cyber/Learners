@@ -18,6 +18,7 @@ import { RULES, saDay } from "@/diagnosis/evidence";
 import { recheckOutcome, retentionDue, retentionOutcome } from "@/diagnosis/progression";
 import { BRAIN_RULES } from "@/learning/brain";
 import { daysBetween } from "@/lib/calendar";
+import { kindIn } from "@/practice/skill-kinds";
 import type { EvidenceAnswer } from "./child";
 import { afterABreak, isOwn } from "./classes";
 
@@ -44,6 +45,10 @@ export type LoopAnswer = Pick<
   about: string | null;
   /** Somebody doubts the question (doubted-questions.ts). */
   doubted: boolean;
+  /** It had only two answers, so a right one can be a guess (practice/one-of-two.ts). */
+  ofTwo?: boolean;
+  /** The kind (without its task) of the lesson that was opened with this question, if one was. */
+  lesson?: string | null;
   /** When the child tried again after help on this question, or was shown the answer: teaching. */
   helped?: readonly Date[];
 };
@@ -58,6 +63,11 @@ export type LoopRound = {
 } & (
   | {
       step: "help";
+      /**
+       * The kind of its lesson without its task, also where that lesson may not start a check: what
+       * was explained ends a break, whichever setting of the kind it was about.
+       */
+      about?: string | null;
       /** The lesson was really opened. */
       opened: boolean;
       /** The child's answers after it went well (planner/own-work.ts, `helpWentWell`). */
@@ -123,6 +133,7 @@ export function readCheck(
       a.unaided &&
       !a.seenBefore &&
       !a.doubted &&
+      !a.ofTwo &&
       isOwn(a.how),
   );
   if (counted.length < size) return null;
@@ -148,6 +159,26 @@ export function readCheck(
   };
 }
 
+/** When a lesson on this kind was opened in this topic, whichever of its settings it was about. */
+export const lessonsOn = (
+  place: { topicId: string; kind: string },
+  { answers, rounds }: { answers: readonly LoopAnswer[]; rounds: readonly LoopRound[] },
+): { at: Date; session: string }[] => [
+  ...rounds.flatMap((r) =>
+    r.step === "help" &&
+    r.opened &&
+    r.topicId === place.topicId &&
+    (r.kind === place.kind || r.about === kindIn(place.kind))
+      ? [{ at: r.at, session: r.id }]
+      : [],
+  ),
+  ...answers.flatMap((a) =>
+    a.topicId === place.topicId && a.lesson === kindIn(place.kind)
+      ? [{ at: a.at, session: a.session }]
+      : [],
+  ),
+];
+
 /** Every kind that was taught, one place for each topic and kind. */
 export function skillPlaces(input: {
   answers: readonly LoopAnswer[];
@@ -172,8 +203,8 @@ export function skillPlaces(input: {
   const rested = (place: SkillPlace, at: Date, but?: string) => {
     const work = [
       ...past.filter((a) => !!a.objectiveId && place.objectives.includes(a.objectiveId)),
-      ...rounds.filter((r) => r.step === "help" && r.opened && keyOf(r) === keyFor(place)),
-    ].flatMap((x) => (x.at < at && ("session" in x ? x.session : x.id) !== but ? [x.at] : []));
+      ...lessonsOn(place, { answers: past, rounds }),
+    ].flatMap((x) => (x.at < at && x.session !== but ? [x.at] : []));
     const days = work.map(saDay);
     return !days.includes(saDay(at)) && afterABreak(saDay(at), days);
   };
@@ -253,9 +284,7 @@ export function skillPlaces(input: {
       const latest = Math.max(
         +p.since,
         ...past.flatMap((a) => (a.topicId === p.topicId && a.about === p.kind ? [+a.at] : [])),
-        ...rounds.flatMap((r) =>
-          r.step === "help" && r.opened && keyOf(r) === keyFor(p) ? [+r.at] : [],
-        ),
+        ...lessonsOn(p, { answers: past, rounds }).map((x) => +x.at),
       );
       const fits =
         saDay(new Date(latest)) < today &&

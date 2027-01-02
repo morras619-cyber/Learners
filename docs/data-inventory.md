@@ -212,9 +212,9 @@ Notes:
   one alone or the later one, and that its answers are explained after the last one (`explained`).
   Purpose: to know afterwards what that round was for and that nothing was explained in between, so
   that the next step can be worked out again from the answers. It holds no result and nothing about the child.
-  With that switch on, a round whose first question is hand-written also keeps `taughtSkill`: the
-  same kind of name, for the lesson its screen really showed. Purpose: a phone that cannot draw a
-  map never leads to questions about a lesson the child did not see.
+  With that switch on, a round also keeps `taughtSkill`: the same kind of name, for the lesson that was
+  really shown with its first question before that was answered. Purpose: no questions follow about a
+  lesson the child did not see (some sums have no written lesson, and a phone cannot draw a map).
 - `attempts.answerGiven` is a number or the choice tapped. Children cannot type free text
   (a number box only accepts digits; anything else gets "Please type a number." and is not
   stored).

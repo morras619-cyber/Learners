@@ -11,7 +11,7 @@
 import { getConfig } from "@/lib/config";
 
 type Params = Record<string, unknown>;
-/** True: one task, whatever the setting. Else the task of a setting; null when it mixes tasks. */
+/** True: one task, whatever the setting. Else the task of a setting ("": the kind's own name); null when it mixes tasks. */
 export type OneTask = true | ((params: Params) => string | null);
 
 const only =
@@ -25,6 +25,9 @@ const when =
   (p) =>
     JSON.stringify(p[field]) === JSON.stringify(value) ? task : null;
 
+const upTo = (range: unknown, most: number) =>
+  Number((range as { max?: unknown } | undefined)?.max) <= most;
+
 /**
  * Left out on purpose, with every setting mixing tasks: number-neighbours and add-subtract-within
  * (open question 621), word-problem, measure-story, add-subtract-fractions, count-on (forwards or
@@ -33,6 +36,12 @@ const when =
  * lcm-hcf, squares-cubes, exponents, powers-mixed, order-of-operations, flow-diagram, substitute,
  * triangle-type, area-formula, geometric-pattern, enlargement. Each needs a split by what was asked
  * before it can come back.
+ *
+ * Left out because one lesson teaches one name and not the others: circle-part, name-solid,
+ * name-shape, angle-type. Left out because most questions offer only two answers, and one of two can be a
+ * guess (one-of-two.ts): odd-even, prime-composite, decimal-compare, compare-measures, name-lines with
+ * pairs, integers (compare). Left out because the easier levels ask something else than the setting
+ * says: table-rule with a far column.
  */
 const MATH: Record<string, OneTask> = {
   // One task in every setting.
@@ -41,17 +50,16 @@ const MATH: Record<string, OneTask> = {
   "expand-number": true,
   "place-value": true,
   "round-off": true,
-  "odd-even": true,
   add: true,
   subtract: true,
   "add-zero": true,
   "missing-addend": true,
-  multiply: true,
+  // The tables have another lesson than bigger numbers, which are broken up.
+  multiply: (p) => (upTo(p.a, 10) && upTo(p.b, 10) ? "tables" : ""),
   divide: true,
   "divide-remainder": true,
   "multiple-of": true,
   "factor-of": true,
-  "prime-composite": true,
   "prime-factors": true,
   "name-fraction": true,
   "share-equally": true,
@@ -59,14 +67,9 @@ const MATH: Record<string, OneTask> = {
   "equivalent-fraction": (p) => (p.words ? "words" : "numbers"),
   "simplify-fraction": true,
   "decimal-place-value": true,
-  "decimal-compare": true,
   "shape-pattern": true,
-  "name-shape": true,
-  "name-solid": true,
   symmetry: true,
-  "circle-part": true,
   transformation: true,
-  "angle-type": true,
   perimeter: true,
   "area-count": true,
   "surface-area": true,
@@ -82,17 +85,15 @@ const MATH: Record<string, OneTask> = {
   "missing-number": when("+", "ops", ["+"]),
   "times-table": when("times", "divide", false),
   "number-pattern": only("kinds"),
-  "table-rule": (p) => (!p.farTerm ? "next" : p.withAdd ? "times and add" : "times"),
+  "table-rule": (p) => (p.farTerm ? null : "next"),
   "read-clock": when("minutes", "kinds", ["five", "minute"]),
   calendar: only("asks"),
   "time-units": only("pairs"),
-  "compare-measures": only("pairs"),
   "convert-decimal-units": only("pairs"),
   "read-pictograph": only("asks"),
   "count-sides": only("ask"),
   "solid-properties": only("ask"),
-  "name-lines": (p) =>
-    !Array.isArray(p.lines) ? null : p.lines.includes("parallel") ? "pairs" : "ends",
+  "name-lines": (p) => (Array.isArray(p.lines) && !p.lines.includes("parallel") ? "ends" : null),
   money: when("altogether", "change", false),
   "percent-of": when("part", "change", false),
   "fraction-decimal-percent": only("pairs"),
@@ -100,7 +101,6 @@ const MATH: Record<string, OneTask> = {
     const op = Array.isArray(p.ops) && p.ops.length === 1 ? p.ops[0] : null;
     return op === "×10" || op === "round" ? op : null;
   },
-  integers: when("compare", "ops", ["compare"]),
   "number-properties": only("laws"),
   "data-summary": only("stats"),
   "ratio-rate": when("rate", "kinds", ["rate"]),
@@ -134,6 +134,16 @@ export function skillName(
   if (task === null) return null;
   const side = [task, about.side ?? ""].filter(Boolean).join(", ");
   return side ? `${kind}#${side}` : kind;
+}
+/**
+ * What the lesson that was really shown taught. The name of its setting, but for 10 × 4 a setting with
+ * bigger numbers gives the lesson of the tables: that one has the tables' name.
+ */
+export function taughtSkill(subject: string, kind: string, params: unknown, example: string) {
+  const skill = skillName(subject, kind, { params });
+  if (kind !== "multiply" || !skill) return skill;
+  const numbers = (example.replace(/(?<=\d)\s(?=\d{3})/g, "").match(/\d+/g) ?? []).map(Number);
+  return numbers.every((n) => n <= 10) ? "multiply#tables" : skill;
 }
 /** The kind alone, which has a name for the child (i18n/kind-names.ts). */
 export const kindIn = (skill: string) => skill.split("#")[0];

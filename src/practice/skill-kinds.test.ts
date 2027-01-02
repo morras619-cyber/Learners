@@ -2,11 +2,20 @@
  * Which kinds may be asked alone (skill-kinds.ts). The maths kinds are held against the lessons that
  * are really made for every setting of the curriculum, at every level, in both languages.
  */
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resetConfigForTests } from "@/lib/config";
 import { HOW_TO_KINDS } from "./how-to";
 import { lessons, plain, ROWS } from "./how-to/test-lessons";
-import { ALLOWED_KINDS, kindIn, skillName, skillSubjects, stepIsOn } from "./skill-kinds";
+import { ofTwo } from "./one-of-two";
+import {
+  ALLOWED_KINDS,
+  kindIn,
+  skillName,
+  skillSubjects,
+  stepIsOn,
+  taughtSkill,
+} from "./skill-kinds";
 
 const maths = (kind: string, params: unknown) => skillName("MATH", kind, { params });
 const ALLOWED = Object.keys(ALLOWED_KINDS.MATH);
@@ -33,16 +42,58 @@ const SAME_WORK: Record<string, string> = {
   "equivalent-fraction": "how many times did it grow, then the same for top or bottom",
   "share-equally": "pizzas or pancakes",
   perimeter: "adds every side once round, whatever the shape is",
-  "name-shape": "counts the sides and compares their lengths, whatever the name is",
   volume: "layers of cubes, with or without cm",
-  "angle-type": "holds a square corner against the angle, drawn or in degrees",
   "time-passed": "counts full rounds of the clock, whatever the hours are",
   "solid-properties": "counts the same thing on another solid",
   calendar: "goes on from today day by day, whichever day it is",
   "decimal-calc": "looks at the next digit, for one place or more",
-  integers: "the further right on the line the bigger, with or without a minus",
   "read-pictograph": "counts the pictures of one row, whichever row it is",
 };
+
+/**
+ * The line a lesson ends with ("Now you. ...") is not the same in every lesson of these skills: why
+ * it is one skill all the same. The lines themselves are in the file beside it, so that a new one has
+ * to be read before it can pass. No teacher has judged them (open question 621).
+ */
+const SAME_END: Record<string, string> = {
+  "order-numbers": "look for the next one each time; counting up where the numbers are small",
+  "compare-symbol": "which is more: in rows, on the number line or by place, as the numbers grow",
+  "expand-number": "which part is missing: with tens and ones, or with hundreds too",
+  "round-off": "which end is nearer; a number that is an end itself stays",
+  add: "the same sum: by parts, by jumps or under each other, as the numbers ask",
+  subtract: "the same sum: by parts, by jumps, up from the smaller or under each other",
+  "missing-addend": "the whole less the part that is known, drawn or as a distance",
+  multiply: "break up and add; whole tens are the easy part of the same way",
+  divide: "take out groups, ten groups at a time where the number is big enough",
+  "equivalent-fraction#numbers": "grow the other number as many times, top or bottom",
+  "area-count": "rows times squares in a row; what sticks out is added",
+  "surface-area": "all the faces together; of a cube they are all equal",
+  "time-interval": "first to the full hour or full hours first, then the minutes",
+  "count-objects#one by one": "counts every one; above ten from a full ten",
+  "number-names#toNumber": "reads the word from its biggest part, which longer words have more of",
+  "missing-number#+": "the whole less the part that is known, drawn or as a distance",
+  "read-clock#minutes": "the same two hands; past the half hour the short one needs care",
+};
+type Ends = Record<string, Record<string, string[]>>;
+const ENDS = JSON.parse(
+  readFileSync("src/practice/__fixtures__/skill-lesson-ends.json", "utf8"),
+) as Ends;
+
+/** Per skill and language: the different lines its lessons end with, without the numbers. */
+function endsOf(kind: string): Ends {
+  const out: Record<string, Record<string, Set<string>>> = {};
+  for (const { row, lang, lesson } of lessons(kind, 12)) {
+    const skill = taughtSkill("MATH", kind, row.params, plain(lesson.prompt));
+    if (skill) ((out[skill] ??= {})[lang] ??= new Set()).add(task(lesson.steps.at(-1)!.say));
+  }
+  const asList = (x: Record<string, Set<string>>) =>
+    Object.fromEntries(Object.entries(x).map(([lang, lines]) => [lang, [...lines].sort()]));
+  return Object.fromEntries(
+    Object.entries(out).flatMap(([skill, x]) =>
+      Object.values(x).some((lines) => lines.size > 1) ? [[skill, asList(x)]] : [],
+    ),
+  );
+}
 
 describe("what may be asked alone", () => {
   it("is a list for maths only: no other subject has the step", () => {
@@ -78,6 +129,50 @@ describe("what may be asked alone", () => {
     expect(maths("times-table", {})).toBeNull();
     expect(kindIn(maths("times-table", { divide: false })!)).toBe("times-table");
   });
+  it("the tables are not the same skill as bigger numbers, in one topic", () => {
+    const sums = ROWS.filter((r) => r.templateKey === "multiply" && r.grade === 4);
+    expect(sums.map((r) => maths("multiply", r.params))).toEqual([
+      "multiply#tables",
+      "multiply",
+      "multiply",
+    ]);
+  });
+  it("the lesson of the tables never counts as the lesson about bigger numbers", () => {
+    const params = { a: { min: 10, max: 99 }, b: { min: 2, max: 9 } };
+    expect(taughtSkill("MATH", "multiply", params, "5 × 4 = □")).toBe("multiply#tables");
+    expect(taughtSkill("MATH", "multiply", params, "32 × 4 = □")).toBe("multiply");
+    // 1 000 is written with a space.
+    expect(taughtSkill("MATH", "multiply", params, "1\u00a0000 × 4 = □")).toBe("multiply");
+  });
+  it.each(["circle-part", "name-solid", "name-shape", "angle-type"])(
+    "%s: a lesson on one name does not teach the others, so it has no check",
+    (kind) => {
+      const rows = ROWS.filter((r) => r.templateKey === kind);
+      expect(rows.length).toBeGreaterThan(0);
+      for (const r of rows) expect(maths(kind, r.params)).toBeNull();
+    },
+  );
+  it("a table with a far column asks the next one at the easier levels: no skill", () => {
+    const rows = ROWS.filter((r) => r.templateKey === "table-rule");
+    const far = rows.filter((r) => (r.params as { farTerm: boolean }).farTerm);
+    expect(far.length).toBeGreaterThan(0);
+    for (const r of rows)
+      expect(maths("table-rule", r.params)).toBe(far.includes(r) ? null : "table-rule#next");
+  });
+  it.each([
+    "odd-even",
+    "prime-composite",
+    "decimal-compare",
+    "compare-measures",
+    "integers",
+    "name-lines",
+  ])("%s with only two answers has no check", (kind) => {
+    const two = new Set<string>();
+    for (const { own, row } of lessons(kind, 4, ["en"]))
+      if (own.type === "multiple_choice" && ofTwo(own)) two.add(JSON.stringify(row.params));
+    expect(two.size).toBeGreaterThan(0);
+    for (const params of two) expect(maths(kind, JSON.parse(params))).toBeNull();
+  });
   it("only kinds with a written lesson that the curriculum really asks", () => {
     for (const kind of ALLOWED) {
       expect(HOW_TO_KINDS, kind).toContain(kind);
@@ -97,11 +192,22 @@ describe("the same skill only if the same lesson answers both", () => {
       tasks.set(key, (tasks.get(key) ?? new Set()).add(task(lesson.prompt)));
     }
     expect(tasks.size).toBeGreaterThan(0);
+    const ends = endsOf(kind);
+    for (const skill of Object.keys(ends)) expect(Object.keys(SAME_END)).toContain(skill);
+    const known = Object.entries(ENDS).filter(([skill]) => kindIn(skill) === kind);
+    expect(ends).toEqual(Object.fromEntries(known));
     const mixed = [...tasks].filter(([, t]) => t.size > 1);
     if (Object.hasOwn(SAME_WORK, kind)) return;
     expect(mixed.map(([name, t]) => [name, ...t])).toEqual([]);
   });
+  it("no allowed question offers only two answers", () => {
+    for (const kind of ALLOWED)
+      for (const { own, row } of lessons(kind, 12, ["en"]))
+        if (maths(kind, row.params) && own.type === "multiple_choice")
+          expect(ofTwo(own), `${kind}: ${own.prompt}`).toBe(false);
+  });
   it("every reason is still needed", () => {
+    expect(Object.keys(ENDS).sort()).toEqual(Object.keys(SAME_END).sort());
     for (const kind of Object.keys(SAME_WORK)) {
       const seen = new Map<string, Set<string>>();
       for (const { row, lang, lesson } of lessons(kind, 12)) {
@@ -124,13 +230,9 @@ describe("the stored names stay as they are", () => {
         "add",
         "add-fractions",
         "add-zero",
-        "angle-type",
         "area-count",
         "calendar#daysLater",
-        "circle-part",
         "compare-collections#same",
-        "compare-measures#kg-g",
-        "compare-measures#l-ml",
         "compare-symbol",
         "convert-decimal-units#kg-g",
         "count-objects#one by one",
@@ -139,7 +241,6 @@ describe("the stored names stay as they are", () => {
         "data-summary#range",
         "decimal-calc#round",
         "decimal-calc#×10",
-        "decimal-compare",
         "decimal-place-value",
         "divide",
         "divide-remainder",
@@ -148,28 +249,23 @@ describe("the stored names stay as they are", () => {
         "expand-number",
         "factor-of",
         "fraction-decimal-percent#fp",
-        "integers#compare",
         "missing-addend",
         "missing-number#+",
         "money#altogether",
         "multiple-of",
         "multiply",
+        "multiply#tables",
         "name-fraction",
         "name-lines#ends",
-        "name-lines#pairs",
-        "name-shape",
-        "name-solid",
         "number-names#toNumber",
         "number-pattern#difference",
         "number-properties#distributive",
         "number-properties#one",
-        "odd-even",
         "order-numbers",
         "percent-of#part",
         "perimeter",
         "pie-chart",
         "place-value",
-        "prime-composite",
         "prime-factors",
         "ratio-rate#rate",
         "read-clock#minutes",
@@ -184,8 +280,6 @@ describe("the stored names stay as they are", () => {
         "surface-area",
         "symmetry",
         "table-rule#next",
-        "table-rule#times",
-        "table-rule#times and add",
         "time-interval",
         "time-passed",
         "time-units#week-day",
