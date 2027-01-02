@@ -2706,11 +2706,11 @@
       }
     },
     {
-      "id": "AFRFAL-G1-T1-02-38-Q7",
+      "id": "AFRFAL-G1-T1-02-38-Q7v2",
       "objective": "AFRFAL-G1-T1-02-38",
       "format": "true_false",
       "af": {
-        "prompt": "Die muis is so groot.",
+        "prompt": "Die muis is baie groot.",
         "hint": "Dink aan hoe groot 'n muis is.",
         "why": "'n Muis is klein, nie groot nie."
       },
@@ -15039,6 +15039,11 @@
       "id": "AFRFAL-G1-T2-02-22-Q2",
       "by": "AFRFAL-G1-T2-02-22-Q2v2",
       "why": "More than one right answer: 'Ben is groot' and 'Ben is bly' are also good sentences; in the new sentence only 'jammer' fits."
+    },
+    {
+      "id": "AFRFAL-G1-T1-02-38-Q7",
+      "by": "AFRFAL-G1-T1-02-38-Q7v2",
+      "why": "'Die muis is so groot' compares with nothing, so the answer hung on a guess. It now says the mouse is very big."
     }
   ]
 }

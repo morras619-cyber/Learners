@@ -4593,7 +4593,7 @@
       }
     },
     {
-      "id": "AFRFAL-G6-T3-04-02-Q1",
+      "id": "AFRFAL-G6-T3-04-02-Q1v2",
       "objective": "AFRFAL-G6-T3-04-02",
       "format": "spell",
       "af": {
@@ -4602,6 +4602,7 @@
         "why": "'n Skrywer is iemand wat boeke skryf."
       },
       "answer": "skrywer",
+      "accept": ["outeur", "skryfster"],
       "wordLanguage": "af"
     },
     {
@@ -6570,6 +6571,11 @@
       "id": "AFRFAL-G6-T3-04-05-Q9",
       "by": "AFRFAL-G6-T3-04-05-Q9v2",
       "why": "Two right answers: a sentence that opens with the object ('Die bal het Themba geskop.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-02-Q1",
+      "by": "AFRFAL-G6-T3-04-02-Q1v2",
+      "why": "Only 'skrywer' was marked right; outeur and skryfster are also one word for this person, and the Home Language question already accepts them."
     }
   ]
 }

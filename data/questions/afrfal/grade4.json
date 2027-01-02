@@ -6198,7 +6198,7 @@
       }
     },
     {
-      "id": "AFRFAL-G4-T4-04-01-Q1",
+      "id": "AFRFAL-G4-T4-04-01-Q1v2",
       "objective": "AFRFAL-G4-T4-04-01",
       "format": "spell",
       "af": {
@@ -6207,6 +6207,7 @@
         "why": "'n Onderwyser leer kinders in die skool."
       },
       "answer": "onderwyser",
+      "accept": ["onderwyseres", "juffrou", "opvoeder", "leerkrag"],
       "wordLanguage": "af"
     },
     {
@@ -7004,6 +7005,11 @@
       "id": "AFRFAL-G4-T3-04-04-Q3",
       "by": "AFRFAL-G4-T3-04-04-Q3v2",
       "why": "Two options are in the passive voice, and the question asked only for the passive form. It now asks for the sentence that says exactly the same in the passive, in the same tense."
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-01-Q1",
+      "by": "AFRFAL-G4-T4-04-01-Q1v2",
+      "why": "Only 'onderwyser' was marked right; onderwyseres, juffrou, opvoeder and leerkrag are also one word for this person."
     }
   ]
 }

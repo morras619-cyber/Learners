@@ -749,7 +749,7 @@
       }
     },
     {
-      "id": "AFRHL-G7-T1-02-03-Q3",
+      "id": "AFRHL-G7-T1-02-03-Q3v2",
       "objective": "AFRHL-G7-T1-02-03",
       "format": "choose_one",
       "passage": "t1-roman",
@@ -759,7 +759,7 @@
           "a": "Ek was twaalf daardie somer.",
           "b": "Die droogte het Pa se lag opgevreet.",
           "c": "Ek sal iets doen.",
-          "d": "Ma het haar rug styf gehou."
+          "d": "Ek weet net nog nie wat nie."
         },
         "hint": "'n Feit kan nagegaan word.",
         "why": "Dat Ruan twaalf was, kan nagegaan word. Die ander sinne gaan oor gevoelens en gedagtes."
@@ -7096,6 +7096,11 @@
       "id": "AFRHL-G7-T3-04-02-Q2",
       "by": "AFRHL-G7-T3-04-02-Q2v2",
       "why": "'Hoeke afsny' is an English idiom (to cut corners), not an Afrikaans one: an Afrikaans child could not know the joke. The new sign uses a real Afrikaans idiom, 'jou brood verdien'."
+    },
+    {
+      "id": "AFRHL-G7-T1-02-03-Q3",
+      "by": "AFRHL-G7-T1-02-03-Q3v2",
+      "why": "Two right answers: that Ma held her back stiff is also something anyone could see, so also a fact. The option is now a thought of the storyteller."
     }
   ]
 }

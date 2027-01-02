@@ -219,6 +219,10 @@ export const CORRECTIONS: readonly Correction[] = [
   { key: "SSG-G7-T4-01-04-Q6", kind: "marking", source: "superseded", recorded: "2027-01-02" },
   // FD-0142: the Afrikaans taught another word ("heelhartig") than the English ("generous"); the match was fair.
   { key: "SSH-G5-T2-01-03-Q7", kind: "wording", source: "superseded", recorded: "2027-01-02" },
+  { key: "AFRHL-G7-T1-02-03-Q3", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "AFRFAL-G1-T1-02-38-Q7", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "AFRFAL-G4-T4-04-01-Q1", kind: "marking", source: "superseded", recorded: "2027-01-02" },
+  { key: "AFRFAL-G6-T3-04-02-Q1", kind: "marking", source: "superseded", recorded: "2027-01-02" },
 ];
 
 const BY_KEY = Map.groupBy(CORRECTIONS, (c) => c.key);

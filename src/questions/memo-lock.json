@@ -392,6 +392,13 @@
       "now": "b751263cb7c18709",
       "why": "Extra accepted answer, nothing removed: yskoud, which the Grade 7 question already accepts.",
       "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-04-W2",
+      "was": "78a655f8dbbf993e",
+      "now": "aad1749b61615378",
+      "why": "The question mark now matters, because the task is to make a question: without it the parent marks. Accepted answers unchanged.",
+      "decision": "FD-0142"
     }
   ],
   "memos": {

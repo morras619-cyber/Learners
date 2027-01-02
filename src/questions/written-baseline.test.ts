@@ -84,10 +84,20 @@ describe("121 invented answers", () => {
       [120, "parent"],
     ]);
     // #144: an unknown word in a content question waits; it was 0 at once. Nothing became right.
-    const unknown = moved.filter(([n]) => !signs.includes(n as number));
+    // FD-0142: right Afrikaans words that were not on the list, and a question without its
+    // question mark, which now goes to the parent.
+    const afrikaans = [72, 96, 97, 105, 109];
+    expect(moved.filter(([n]) => afrikaans.includes(n as number))).toEqual([
+      [72, "right"],
+      [96, "right"],
+      [97, "right"],
+      [105, "parent"],
+      [109, "right"],
+    ]);
+    const unknown = moved.filter(([n]) => ![...signs, ...afrikaans].includes(n as number));
     expect(unknown.map(([n]) => n)).toEqual([
       3, 4, 5, 7, 8, 12, 13, 14, 17, 18, 35, 38, 39, 41, 42, 43, 46, 47, 48, 49, 52, 56, 59, 60, 66,
-      70, 71, 72, 74,
+      70, 71, 74,
     ]);
     for (const [n, verdict] of unknown) {
       expect(verdict, String(n)).toBe("parent");
@@ -98,9 +108,9 @@ describe("121 invented answers", () => {
   it("still holds the known faults, no more and no fewer", () => {
     const wrongly = (fair: Case["fair"], verdict: string) =>
       cases.filter((c) => c.fair === fair && now(c).verdict === verdict).map((c) => c.n);
-    // 18 before #144. These three are language questions, where only the listed words are right.
-    expect(wrongly("mark", "wrong")).toEqual([81, 96, 97]);
-    expect(wrongly("no mark", "right")).toEqual([87, 105]);
+    // 18 before #144, 3 before FD-0142. A language question, where only the listed words are right.
+    expect(wrongly("mark", "wrong")).toEqual([81]);
+    expect(wrongly("no mark", "right")).toEqual([87]);
   });
 
   it("no longer calls a wrong form or a copied question a spelling slip", () => {

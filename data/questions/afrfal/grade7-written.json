@@ -754,6 +754,7 @@
       "format": "type_short",
       "marks": 1,
       "spellingCounts": false,
+      "punctuationMatters": true,
       "af": {
         "prompt": "Maak 'n vraag van die sin: “Anele neem die flitslig.”",
         "model": "Neem Anele die flitslig?",

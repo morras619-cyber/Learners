@@ -44,7 +44,7 @@ describe("more Afrikaans questions (kinds-afr-more.ts)", () => {
   it("knows nothing of a question with a passage, or of ou and oue", () => {
     for (const q of bank) if (q.passage) expect(moreAsk(q), q.id).toBeNull();
     // "Koud, koue" would lead to "oue".
-    expect(moreAsk(at("AFRHL-G7-T2-04-03-Q1"))).toBeNull();
+    expect(moreAsk(at("AFRHL-G7-T2-04-03-Q1v2"))).toBeNull();
     // The same pattern as the example in the lesson about the doer: the older lesson stays.
     expect(taught("AFRHL-G5-T2-04-02-Q7").join()).toMatch(/lydende vorm/);
   });
