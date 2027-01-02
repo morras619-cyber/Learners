@@ -612,6 +612,81 @@ test("the switch off: the Study plan tile and its 'not connected' page are as th
   }
 });
 
+test("two children, two buddies: each sees only their own, there and back, in both languages", async () => {
+  const session = { expiresAt: "2027-03-03T12:00:00.000Z" };
+  // Made-up children. Neither has the lion, which is only the stand-in for an unknown buddy.
+  const kids = [
+    { id: "c1", nickname: "Neo", gradeNumber: 6, avatarKey: "penguin", language: "en", buddyName: "Penguin" },
+    { id: "c2", nickname: "Anele", gradeNumber: 4, avatarKey: "rhino", language: "af", buddyName: "Renoster" },
+  ];
+  const fetcher = async (url, options) => {
+    const path = new URL(url).pathname.replace("/api/mobile/v1", "");
+    const child = kids.find((k) => options?.headers?.Authorization === "Bearer " + k.id[1].repeat(43));
+    const reply = {
+      "/device/link": () => ({ deviceToken: "d".repeat(43) }),
+      "/device/children": () => ({ children: kids, studyInCalendar: true }),
+      "/session/login": () => ({
+        ...session,
+        sessionToken: JSON.parse(options.body).childId[1].repeat(43),
+      }),
+      "/session/logout": () => ({ ok: true }),
+      "/profile": () => ({ version: 1, profile: child, studyInCalendar: true }),
+      "/welcome": () => ({ version: 1, needed: false }),
+      "/next": () => ({ version: 1, next: null, skillName: null, showsDraft: false }),
+      "/home": () => ({
+        ...homeReply(child.language === "af" ? 1 : 0),
+        avatar: child.avatarKey,
+        buddyName: child.buddyName,
+        greeting: child.nickname + "!",
+      }),
+    }[path]?.();
+    return { ok: !!reply, status: reply ? 200 : 404, url, json: async () => reply ?? { error: "not_available" } };
+  };
+  const pictures = (app) =>
+    app
+      .all()
+      .filter((n) => n.type === "Image")
+      .map((n) => n.props.source?.uri ?? "")
+      .join(" ");
+  stored.clear();
+  studyInCalendar(false);
+  let app = await render(h(MobileAccess, { base: "https://test.invalid", fetcher }));
+  await app.type("Linking code", "AAAA-BBBB");
+  await app.tap("Connect");
+  const visit = async (child, other, [home, logOut]) => {
+    await app.tap(child.nickname);
+    // The PIN page, already in the one look, has this child's buddy only.
+    assert.match(pictures(app), new RegExp(child.avatarKey));
+    assert.doesNotMatch(pictures(app), new RegExp(`${other.avatarKey}|lion`));
+    assert.ok(!app.text().includes(other.nickname));
+    await app.type("PIN", "1234");
+    await app.tap(["Sign in", "Meld aan"].find((w) => app.text().includes(w)));
+    await app.layout();
+    const own = () => {
+      assert.ok(app.text().includes(child.nickname + "!"), app.text());
+      assert.ok(app.text().includes(child.buddyName));
+      assert.ok(!app.text().includes(other.nickname) && !app.text().includes(other.buddyName));
+      assert.doesNotMatch(pictures(app), new RegExp(`${other.avatarKey}|lion`));
+    };
+    own();
+    await app.tap(names(app)[3]);
+    await app.tap(home);
+    own();
+    await app.tap(logOut);
+  };
+  const [neo, anele] = kids;
+  await visit(neo, anele, ["Home", "Log out"]);
+  await visit(anele, neo, ["Tuis", "Teken uit"]);
+  await visit(neo, anele, ["Home", "Log out"]);
+  // The app closed and opened again.
+  await app.close();
+  app = await render(h(MobileAccess, { base: "https://test.invalid", fetcher }));
+  await visit(anele, neo, ["Tuis", "Teken uit"]);
+  await app.close();
+  studyInCalendar(false);
+  stored.clear();
+});
+
 test("signing in: the server's reply decides which tile the home has, for each child anew", async () => {
   const session = { sessionToken: "s".repeat(43), expiresAt: "2027-03-03T12:00:00.000Z" };
   const child = { id: "c1", nickname: "Neo", gradeNumber: 6, avatarKey: "lion", language: "en" };

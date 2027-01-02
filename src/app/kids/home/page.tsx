@@ -80,8 +80,8 @@ const PAGES: Record<DestinationId, string> = {
 };
 
 /**
- * A-PLN-2 (#38): the intelligent homepage in the Sketchbook look (founder approval, 24 December
- * 2026), only with INTELLIGENT_HOME. It is the whole page ("We have the main page and that's
+ * A-PLN-2 (#38): the intelligent homepage in the Soft Mint look (founder approval, 2 January
+ * 2027), only with INTELLIGENT_HOME. It is the whole page ("We have the main page and that's
  * it"). What it says and offers is worked out in src/lib/home-view.ts, for the phone too.
  */
 async function SketchbookHome({ learner, deviceId }: Awaited<ReturnType<typeof requireChild>>) {
@@ -91,7 +91,7 @@ async function SketchbookHome({ learner, deviceId }: Awaited<ReturnType<typeof r
     { world: getConfig().pizzaShop && (await pizzaGameReady()) },
   );
   const w = v.words;
-  const { title, mission, action, target, mascot, subject } = v.board;
+  const { title, mission, action, target, subject } = v.board;
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       <Sketchbook
@@ -100,7 +100,7 @@ async function SketchbookHome({ learner, deviceId }: Awaited<ReturnType<typeof r
         greeting={v.greeting}
         grades={v.grades}
         grade={v.grade}
-        {...{ title, mission, action, target, mascot }}
+        {...{ title, mission, action, target }}
         // #67 gap 11: the button opens the invited activity itself.
         open={v.activity ? openInvitationAction.bind(null, v.activity.topicId) : undefined}
         subject={

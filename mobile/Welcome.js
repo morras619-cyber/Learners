@@ -1,13 +1,25 @@
 import { WRAGGIES } from "./brandTheme";
 import React, { useState } from "react";
-import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { DISPLAY_SEMIBOLD } from "./displayTypography";
+import { INK, INK_SOFT, InkButton, TEXT, Taped, useSketch } from "./SketchParts";
 import Mascot from "./Mascot";
 import BuddyPicker from "./BuddyPicker";
 import { buddies, mascotExpression } from "./mascotAssets";
-import LiveCheckup, { Action, s } from "./LiveCheckup";
+import LiveCheckup, { Action as OldAction, s as old } from "./LiveCheckup";
 import LivePractice from "./LivePractice";
 const { centres } = require("./model.cjs");
 const { words, tourStops, togglePick, firstActivity, gameTopic, MAX_PICKS } = require("./welcomeFlow.cjs");
+
+const { MINT } = require("./softMint.cjs");
 
 const TOUR_ART = {
   practice: require("./assets/adventure/academy.webp"),
@@ -15,6 +27,13 @@ const TOUR_ART = {
   plan: require("./assets/adventure/plan.webp"),
   calendar: require("./assets/adventure/plan.webp"),
 };
+
+const MintAction = ({ primary, ...rest }) => (
+  <View style={mint.choices}>
+    <InkButton {...rest} other={!primary} />
+  </View>
+);
+const Card = ({ children, style }) => <View style={style}>{children}</View>;
 
 /**
  * The child's welcome (founder, 18 December 2026): pick a buddy, hello, which subjects you enjoy,
@@ -35,6 +54,11 @@ export default function Welcome({
   onPizzaShop,
 }) {
   const w = words(lang);
+  // The one learner look with the intelligent home; the same steps and words.
+  const sketch = useSketch();
+  const s = sketch ? mint : old;
+  const Action = sketch ? MintAction : OldAction;
+  const Frame = sketch ? Taped : Card;
   const [step, setStep] = useState(welcome.resumeAt || "buddy");
   const [line, setLine] = useState(0);
   const [buddyId, setBuddyId] = useState(welcome.avatarKey || "lion");
@@ -297,9 +321,9 @@ export default function Welcome({
 
   return (
     <ScrollView contentContainerStyle={s.root}>
-      <View style={s.card}>
+      <Frame style={s.card}>
         {body}
-        {busy && <ActivityIndicator color={WRAGGIES.teal} />}
+        {busy && <ActivityIndicator color={sketch ? INK : WRAGGIES.teal} />}
         {error && (
           <>
             <Text accessibilityRole="alert" style={s.body}>
@@ -308,7 +332,46 @@ export default function Welcome({
             <Action label={w.tryAgain} onPress={() => run(error)} />
           </>
         )}
-      </View>
+      </Frame>
     </ScrollView>
   );
 }
+
+const mint = {
+  ...old,
+  ...StyleSheet.create({
+    root: { padding: 20, paddingTop: 28, gap: 18, flexGrow: 1 },
+    card: { width: "100%", maxWidth: 560, alignSelf: "center", gap: 16 },
+    heading: {
+      fontFamily: DISPLAY_SEMIBOLD,
+      fontSize: 25,
+      lineHeight: 31,
+      color: TEXT,
+      textAlign: "center",
+    },
+    label: {
+      fontFamily: "NunitoSans_800ExtraBold",
+      fontSize: 17,
+      color: TEXT,
+      textAlign: "center",
+    },
+    body: { fontFamily: "NunitoSans_700Bold", fontSize: 17, color: TEXT, textAlign: "center" },
+    notice: {
+      fontFamily: "NunitoSans_700Bold",
+      fontSize: 15,
+      color: INK_SOFT,
+      textAlign: "center",
+    },
+    button: {
+      minHeight: 52,
+      justifyContent: "center",
+      borderWidth: 1.5,
+      borderColor: MINT.edge,
+      borderRadius: 10,
+      backgroundColor: "#fff",
+      padding: 12,
+    },
+    selected: { borderWidth: 2.5, borderColor: INK, backgroundColor: MINT.mint1 },
+    choices: { flexDirection: "row", justifyContent: "center" },
+  }),
+};

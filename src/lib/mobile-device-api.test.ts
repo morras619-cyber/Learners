@@ -60,6 +60,16 @@ describe("mobile device boundary", () => {
     vi.mocked(childrenForDevice).mockResolvedValue(null);
     expect((await mobileDeviceChildren(req())).status).toBe(401);
   });
+  it("tells the phone about the intelligent home with the children, and only while it is on", async () => {
+    const child = { id: childId, nickname: "Neo", avatarKey: "penguin" };
+    vi.mocked(childrenForDevice).mockResolvedValue([child] as never);
+    expect(await (await mobileDeviceChildren(req())).json()).toEqual({ children: [child] });
+    vi.mocked(getConfig).mockReturnValue({ intelligentHome: true } as ReturnType<typeof getConfig>);
+    expect(await (await mobileDeviceChildren(req())).json()).toEqual({
+      children: [child],
+      studyInCalendar: true,
+    });
+  });
   it("preserves PIN lockout", async () => {
     vi.mocked(childLogin).mockResolvedValue({
       ok: false,

@@ -1,4 +1,4 @@
-// The child's home on the phone, in the approved Sketchbook look: the same page as the website's
+// The child's home on the phone, in the Soft Mint look: the same page as the website's
 // (src/app/kids/home/Sketchbook.tsx). What it says and offers comes from the server's one planner
 // (GET home, src/lib/home-view.ts). One invitation, an equally clear other choice, and the six
 // destinations. Nothing here decides what the child should do.
@@ -14,34 +14,26 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { DISPLAY_SEMIBOLD } from "./displayTypography";
+import { poseArt } from "./livingMascot/poseArt";
 import {
-  Breathing,
-  DashedButton,
   DestinationPicture,
+  Heading,
   INK,
   INK_SOFT,
   InkButton,
   NoteGrid,
+  PAPER,
   Paper,
   PrototypeNotice,
   PrototypeWord,
   StickyNote,
   SubjectPicture,
+  TEXT,
   Taped,
+  DashedButton,
 } from "./SketchParts";
-const buddies = {
-  elephant: require("./assets/sketch/elephant-idle.webp"),
-  fox: require("./assets/sketch/fox-idle.webp"),
-  giraffe: require("./assets/sketch/giraffe-idle.webp"),
-  lion: require("./assets/sketch/lion-idle.webp"),
-  owl: require("./assets/sketch/owl-idle.webp"),
-  panda: require("./assets/sketch/panda-idle.webp"),
-  penguin: require("./assets/sketch/penguin-idle.webp"),
-  rabbit: require("./assets/sketch/rabbit-idle.webp"),
-  rhino: require("./assets/sketch/rhino-idle.webp"),
-  zebra: require("./assets/sketch/zebra-idle.webp"),
-};
 const logo = require("./assets/sketch/wraggies-logo.webp");
 
 /** `home`: the server's page (sketchHome.cjs), null while it is asked for the first time.
@@ -58,23 +50,34 @@ export default function SketchHome({
   onLogout,
 }) {
   const t = (en, af) => (lang ? af : en);
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const scroll = useRef(null);
   const choices = useRef(0);
   const [later, setLater] = useState(null);
   const toChoices = () => scroll.current?.scrollTo({ y: choices.current, animated: true });
-  // Short landscape phones: greeting and invitation side by side, so both are in view.
-  const low = height <= 420 && width > height;
-  const beside = low || width >= 960;
+  // Short landscape phones: a smaller top, and the words beside the two choices, so the invitation
+  // is in view at once. On a computer-wide screen too.
+  const low = height <= 430 && width > height;
+  const beside = fontScale <= 1.3 && (low || width >= 1040);
+  const roomy = width >= 500;
+  const wide = width >= 730;
+  const side = roomy ? (width >= 1092 ? 20 : width * 0.06) : width <= 370 ? 12 : 20;
+  const logoWidth = low ? 84 : width <= 370 ? 88 : 98;
   const w = home?.words;
   const young = home?.grades === "young" && !low;
   const senior = home?.grades === "senior";
-  const buddyHeight = low ? 88 : senior ? 96 : young ? Math.min(220, Math.max(132, width * 0.42)) : width >= 600 ? 180 : 132;
+  const buddyHeight = low ? 106 : wide ? 206 : roomy ? 180 : width <= 370 || fontScale > 1.3 ? 116 : 139;
+  const full = low ? 30 : width >= 1040 ? 50 : roomy ? 44 : senior || width <= 370 ? 31 : 36;
+  // A long name gets smaller letters, so it stays in one piece beside the buddy (as on the website).
+  const longest = Math.max(1, ...(home?.greeting ?? "").split(/\s+/).map((x) => x.length));
+  const room = width - (roomy ? 320 : 200);
+  const greeting = Math.min(full, Math.max(22, room / (longest * 0.57)));
 
   const invitation = () => {
     if (failed)
       return (
-        <View style={s.invite} accessibilityLiveRegion="polite">
+        <View accessibilityLiveRegion="polite">
           <Text style={s.about}>
             {t(
               "We can't open your page now. Your work is saved.",
@@ -97,32 +100,28 @@ export default function SketchHome({
     const b = home.board;
     const line = [
       s.line,
+      wide && { fontSize: 29, lineHeight: 35 },
       young && { fontSize: 28, lineHeight: 34 },
       senior && { fontSize: 21, lineHeight: 26 },
-      low && s.lowLine,
+      low && { fontSize: 20, lineHeight: 24 },
     ];
     return (
-      <>
-        {home.grades === "young" && b.subject ? (
-          <>
-            <Text style={line}>{b.title}</Text>
+      <View style={beside && s.row}>
+        <View style={beside && { flex: 1 }}>
+          {/* The mascot's hook or the plan's heading, then what it is about. */}
+          <Text style={[s.kicker, (young || (wide && !low)) && { fontSize: 18, lineHeight: 24 }]}>
+            {b.title}
+          </Text>
+          {home.grades === "young" && b.subject ? (
             <View style={s.subject}>
               <SubjectPicture code={b.subject.code} />
-              <Text style={s.subjectName}>{b.subject.name}</Text>
+              <Text style={line}>{b.subject.name}</Text>
             </View>
-          </>
-        ) : b.hook ? (
-          <>
-            <Text style={line}>{b.title}</Text>
-            <Text style={[s.about, young && { fontSize: 20 }]}>{b.line}</Text>
-          </>
-        ) : (
-          <>
-            <Text style={s.kicker}>{b.title}</Text>
+          ) : (
             <Text style={line}>{b.line}</Text>
-          </>
-        )}
-        <View style={[s.choices, low && { marginTop: 10 }]}>
+          )}
+        </View>
+        <View style={[s.choices, beside ? { flex: 1, marginTop: 0 } : wide && { maxWidth: 480 }]}>
           <InkButton
             label={b.action}
             arrow
@@ -138,77 +137,84 @@ export default function SketchHome({
             />
           )}
         </View>
-      </>
+      </View>
     );
   };
 
   return (
     <View style={s.screen}>
-      <Paper />
-      <SafeAreaView style={{ flex: 1 }}>
-        <ScrollView ref={scroll} contentContainerStyle={[s.page, low && { paddingTop: 8 }]}>
-          <View style={s.top}>
+      <ScrollView ref={scroll} contentContainerStyle={{ flexGrow: 1 }}>
+        {/* The paper moves with the page: the buddy stays on the mint. */}
+        <Paper scrolls curves={insets.top + (low ? 180 : wide ? 330 : roomy ? 270 : 310)} flat={roomy} />
+        <View
+          style={[
+            s.page,
+            {
+              paddingTop: insets.top,
+              paddingBottom: insets.bottom + 24,
+              paddingLeft: insets.left + side,
+              paddingRight: insets.right + side,
+            },
+          ]}
+        >
+          <View style={[s.top, { minHeight: low ? 50 : wide ? 82 : 68 }]}>
             <Image
               accessible
               accessibilityRole="image"
               accessibilityLabel={w?.logoAlt ?? "Wraggies"}
               source={logo}
               resizeMode="contain"
-              style={low ? { width: 83, height: 40 } : { width: 108, height: 52 }}
+              style={wide && !low ? { width: 125, height: 60 } : { width: logoWidth, height: logoWidth * 0.48 }}
             />
             {home?.showsDraft && <PrototypeWord word={w.prototype} notice={w.warning} />}
             <View style={{ marginLeft: "auto" }}>
               <DashedButton
+                plain
                 label={w?.logOut ?? t("Log out", "Teken uit")}
                 disabled={busy}
                 onPress={onLogout}
               />
             </View>
           </View>
-          <View style={[s.lead, beside && s.beside]}>
-            {home && (
-              <View style={[s.hello, beside && { flex: 1 }]}>
-                <View style={{ alignItems: "center" }}>
-                  <Breathing still={senior}>
-                    <Image
-                      accessible={false}
-                      source={buddies[home.avatar] ?? buddies.lion}
-                      resizeMode="contain"
-                      style={{ height: buddyHeight, width: buddyHeight * 0.66 }}
-                    />
-                  </Breathing>
-                  {!senior && !!home.buddyName && <Text style={s.tag}>{home.buddyName}</Text>}
-                </View>
-                <View style={{ flex: 1, minWidth: 0 }}>
-                  <Text
-                    accessibilityRole="header"
-                    style={[
-                      s.greeting,
-                      senior && { fontSize: 30, lineHeight: 34 },
-                      low && { fontSize: 30, lineHeight: 34 },
-                    ]}
-                  >
-                    {home.greeting}
-                  </Text>
-                  <View style={s.gradeRow}>
-                    <View style={s.highlight} />
-                    <Text style={s.grade}>{home.grade}</Text>
-                  </View>
-                </View>
+          {home ? (
+            <View style={[s.hello, { minHeight: buddyHeight - 7 }]}>
+              <View style={[s.name, roomy && { paddingLeft: 12 }, low && { paddingTop: 0, paddingBottom: 8 }]}>
+                <Text
+                  accessibilityRole="header"
+                  maxFontSizeMultiplier={1.6}
+                  style={[s.greeting, { fontSize: greeting, lineHeight: Math.round(greeting * 1.12) }]}
+                >
+                  {home.greeting}
+                </Text>
+                <Text style={[s.grade, roomy && !low && { fontSize: 19 }]}>
+                  {home.grade}
+                  {!senior && !!home.buddyName && ` · ${home.buddyName}`}
+                </Text>
               </View>
-            )}
-            <View style={beside && { flex: 1.3 }}>
-              <Taped compact={low}>
-                {invitation()}
-              </Taped>
+              {/* The child's own buddy, standing just behind the card's edge. */}
+              <Image
+                accessible={false}
+                source={(poseArt[home.avatar] ?? poseArt.lion).welcoming}
+                resizeMode="contain"
+                style={{
+                  width: buddyHeight,
+                  height: buddyHeight,
+                  marginBottom: -2,
+                  marginTop: low ? -24 : 0,
+                  marginRight: low ? "17%" : width >= 1040 ? "10%" : roomy ? "6%" : 5,
+                }}
+              />
             </View>
-          </View>
+          ) : (
+            <View style={{ height: 40 }} />
+          )}
+          <Taped compact={low} style={roomy && !low && { padding: 26 }}>
+            {invitation()}
+          </Taped>
           {home && (
             <View onLayout={(e) => (choices.current = e.nativeEvent.layout.y)}>
-              <Text accessibilityRole="header" style={s.pinned}>
-                {w.pinned}
-              </Text>
-              <NoteGrid six>
+              <Heading style={s.pinned}>{w.pinned}</Heading>
+              <NoteGrid>
                 {home.destinations.map((d, i) => (
                   <StickyNote
                     key={d.id}
@@ -216,21 +222,25 @@ export default function SketchHome({
                     label={d.label}
                     name={d.note ? `${d.label}. ${d.note}` : d.label}
                     note={d.note}
-                    picture={<DestinationPicture index={i} size={young ? 52 : 30} />}
+                    picture={<DestinationPicture index={i} size={young ? 52 : wide ? 44 : 36} />}
                     onPress={() => (d.ready ? onOpen(d.id) : setLater(d))}
                   />
                 ))}
               </NoteGrid>
             </View>
           )}
-          {home?.showsDraft && <PrototypeNotice>{w.warning}</PrototypeNotice>}
-        </ScrollView>
-      </SafeAreaView>
+          {home?.showsDraft && (
+            <View style={s.foot}>
+              <PrototypeNotice>{w.warning}</PrototypeNotice>
+            </View>
+          )}
+        </View>
+      </ScrollView>
       {later && (
         <Modal transparent animationType="fade" onRequestClose={() => setLater(null)}>
           <View style={s.shade}>
             <View style={s.dialog} accessibilityViewIsModal>
-              <Text accessibilityRole="header" style={s.subjectName}>
+              <Text accessibilityRole="header" style={s.line}>
                 {later.label}
               </Text>
               <Text style={[s.about, { textAlign: "center" }]}>
@@ -258,102 +268,51 @@ export default function SketchHome({
 }
 
 const BLACK = "NunitoSans_800ExtraBold";
+const BOLD = "NunitoSans_700Bold";
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#fffdf6" },
-  page: {
-    width: "100%",
-    maxWidth: 1132,
+  screen: { flex: 1, backgroundColor: PAPER },
+  page: { width: "100%", maxWidth: 1000, alignSelf: "center" },
+  top: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10 },
+  hello: { flexDirection: "row", alignItems: "flex-end", gap: 8 },
+  name: {
+    flex: 1,
+    minWidth: 0,
     alignSelf: "center",
-    padding: 16,
-    paddingBottom: 32,
-    gap: 18,
+    paddingTop: 10,
+    paddingBottom: 22,
+    paddingLeft: 8,
   },
-  top: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: 10,
-  },
-  lead: { gap: 24 },
-  beside: { flexDirection: "row", alignItems: "center" },
-  hello: { flexDirection: "row", alignItems: "center", gap: 12 },
-  tag: {
-    marginTop: -20,
-    borderWidth: 2,
-    borderColor: INK,
-    borderRadius: 8,
-    overflow: "hidden",
-    backgroundColor: "#fff",
-    paddingHorizontal: 10,
-    fontFamily: BLACK,
-    fontSize: 14,
-    color: INK,
-    transform: [{ rotate: "-3deg" }],
-  },
-  greeting: { fontFamily: BLACK, fontSize: 38, lineHeight: 42, color: INK },
-  gradeRow: { alignSelf: "flex-start", marginTop: 8 },
-  highlight: {
-    position: "absolute",
-    left: -2,
-    right: -2,
-    bottom: 1,
-    height: "45%",
-    backgroundColor: "#ffd99a",
-  },
-  grade: { fontFamily: BLACK, fontSize: 18, color: INK_SOFT },
-  invite: { gap: 8 },
+  greeting: { fontFamily: DISPLAY_SEMIBOLD, color: TEXT },
+  grade: { marginTop: 5, fontFamily: BOLD, fontSize: 16, color: TEXT },
   loading: { minHeight: 120 },
-  kicker: {
-    fontFamily: BLACK,
-    fontSize: 14,
-    letterSpacing: 1.1,
-    textTransform: "uppercase",
-    color: "#5b50c8",
-  },
+  row: { flexDirection: "row", alignItems: "center", gap: 20 },
+  kicker: { fontFamily: BOLD, fontSize: 15, lineHeight: 20, color: INK_SOFT },
   line: {
-    marginTop: 8,
-    fontFamily: BLACK,
-    fontSize: 24,
-    lineHeight: 30,
-    color: INK,
+    flexShrink: 1,
+    marginTop: 2,
+    fontFamily: DISPLAY_SEMIBOLD,
+    fontSize: 23,
+    lineHeight: 28,
+    color: TEXT,
   },
-  lowLine: { fontSize: 18, lineHeight: 22, marginTop: 2 },
-  about: {
-    marginTop: 8,
-    fontFamily: "NunitoSans_700Bold",
-    fontSize: 18,
-    lineHeight: 24,
-    color: INK,
-  },
-  subject: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    marginTop: 10,
-  },
-  subjectName: { flexShrink: 1, fontFamily: BLACK, fontSize: 22, color: INK },
-  choices: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginTop: 18 },
-  pinned: {
-    fontFamily: BLACK,
-    fontSize: 22,
-    color: INK,
-    marginTop: 8,
-    marginBottom: 4,
-  },
+  about: { fontFamily: BOLD, fontSize: 18, lineHeight: 24, color: TEXT },
+  subject: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 6 },
+  choices: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 15 },
+  pinned: { marginTop: 24, marginBottom: 2 },
+  foot: { marginTop: 14 },
   shade: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
     padding: 16,
-    backgroundColor: "rgba(16,91,86,0.35)",
+    backgroundColor: "rgba(16,91,86,0.4)",
   },
   dialog: {
     width: "100%",
     maxWidth: 360,
     alignItems: "center",
-    borderWidth: 2.5,
-    borderColor: INK,
-    borderRadius: 16,
+    borderRadius: 4,
+    borderBottomRightRadius: 18,
     backgroundColor: "#fff",
     padding: 20,
   },

@@ -102,7 +102,7 @@ async function expectQuietBuddy(page: Page) {
   expect(moving, "the buddy beside the question does not move").toBe(0);
 }
 
-/** The Sketchbook home is the whole page: subjects open from the Learn & Practise note. */
+/** The home is the whole page: subjects open from the Learn & Practise note. */
 async function openSubject(page: Page, name: RegExp) {
   // The first note (Learn & Practise / Leer en oefen) opens the subject list.
   await page.locator("#destinations").click();
@@ -899,7 +899,7 @@ test.describe("switch on", () => {
     await expect(page.getByText(/\d+ topics? you chose/).first()).toBeVisible();
   });
 
-  test("the child picker and PIN in the Sketchbook look; the PIN rules are unchanged (SK-5)", async ({
+  test("the child picker and PIN in the one learner look; the PIN rules are unchanged (SK-5)", async ({
     page,
   }) => {
     test.setTimeout(150_000);
@@ -963,8 +963,44 @@ test.describe("switch on", () => {
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
     expect(wide, "the PIN screen fits 390 px").toBe(false);
-    for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
-    await expect(page).toHaveURL(/\/kids\/home/);
+
+    // Each child's own buddy, there and back: at once after signing in, on another page and back,
+    // and after a reload, in English and Afrikaans, with nothing of the other child left.
+    const children = {
+      Lindi: { hi: "Hi Lindi!", buddy: "Elephant", art: "elephant", out: "Log out" },
+      Pieter: { hi: "Hallo Pieter!", buddy: "Zebra", art: "zebra", out: "Teken uit" },
+    };
+    for (const name of ["Lindi", "Pieter", "Lindi"] as const) {
+      const me = children[name];
+      const other = children[name === "Lindi" ? "Pieter" : "Lindi"];
+      if (!page.url().includes("/kids/")) await page.getByRole("link", { name }).click();
+      await expect(page.getByRole("heading", { name: me.hi, level: 1 })).toBeVisible();
+      for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
+      const onlyMine = async () => {
+        await expect(page).toHaveURL(/\/kids\/home/);
+        await expect(page.getByRole("heading", { name: me.hi, level: 1 })).toBeVisible();
+        const buddies = page.locator('img[src*="/mascots/"]').filter({ visible: true });
+        await expect(buddies).toHaveCount(1);
+        await expect(buddies).toHaveAttribute("src", `/mascots/${me.art}-welcoming.webp`);
+        const drawn = await buddies.evaluate(async (img: HTMLImageElement) => {
+          await img.decode();
+          return img.naturalWidth;
+        });
+        expect(drawn).toBeGreaterThan(0);
+        const words = await page.locator("main, body").first().innerText();
+        expect(words).not.toContain(other.hi);
+        expect(words).not.toContain(other.buddy);
+      };
+      await onlyMine();
+      await page.goto("/kids/progress");
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await page.goto("/kids/home");
+      await onlyMine();
+      await page.reload();
+      await onlyMine();
+      await page.getByRole("button", { name: me.out }).click();
+      await expect(page).toHaveURL(/\/kids$/);
+    }
   });
 
   test("a parent opens how it is going and the week, in English and Afrikaans (#67 gap 15)", async ({

@@ -27,7 +27,7 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
   if (!child) redirect("/kids");
   const t = messagesFor(child.language).kids;
   const closed = minutesLeft(child.pinLockedUntil);
-  // The Sketchbook look with the intelligent homepage switch (SK-5, founder, 24 December 2026).
+  // The one learner look with the intelligent homepage switch (SK-5; Soft Mint, 2 January 2027).
   // Looks only: the PIN check, wrong-PIN limits and lock-out are unchanged.
   if (getConfig().intelligentHome) {
     return (
@@ -36,17 +36,21 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
           <div className={sk.top}>
             <SketchBack href="/kids" label={t.notYou(child.nickname)} />
           </div>
-          <span className={sk.pinAvatar} aria-hidden>
-            <AnimalArt animal={child.avatarKey} px={58} />
-          </span>
-          <h1 className={sk.title}>{t.hi(child.nickname)}</h1>
-          <p className="text-xl font-bold">{t.typePin}</p>
-          <PinPad
-            action={pinLoginAction.bind(null, child.id)}
-            language={child.language}
-            closedMinutes={closed}
-            sketch
-          />
+          <div className={sk.pinWho}>
+            <span className={sk.pinAvatar} aria-hidden>
+              <AnimalArt animal={child.avatarKey} px={62} />
+            </span>
+            <h1 className={sk.title}>{t.hi(child.nickname)}</h1>
+          </div>
+          <div className={sk.sheet}>
+            <p className="text-lg font-bold">{t.typePin}</p>
+            <PinPad
+              action={pinLoginAction.bind(null, child.id)}
+              language={child.language}
+              closedMinutes={closed}
+              sketch
+            />
+          </div>
         </div>
       </SketchPage>
     );
@@ -77,7 +81,7 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
   );
 }
 
-/** The page frame with the switch off; with it on, PinScreen draws the Sketchbook frame itself. */
+/** The page frame with the switch off; with it on, PinScreen draws the new frame itself. */
 async function Framed({ params }: { params: Promise<{ childId: string }> }) {
   // Wait for the request, so the switch is read per request and never fixed at build time.
   await connection();

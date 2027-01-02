@@ -12,7 +12,7 @@ import { useState, type MouseEvent, type ReactNode } from "react";
 import sk from "./sketch.module.css";
 
 /** The note colours, in the order a grid uses them. */
-export const NOTE_COLOURS = ["mint", "amber", "lavender", "coral", "white", "yellow"] as const;
+export const NOTE_COLOURS = ["mint", "amber", "lavender", "coral", "sky", "yellow"] as const;
 /** How long a tapped note wiggles before it acts. */
 export const WIGGLE_MS = 280;
 

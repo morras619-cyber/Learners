@@ -10,7 +10,8 @@ import LiveLearner from "./LiveLearner";
 import { LiveConnection } from "./liveConnection";
 import { BrandHero } from "./BrandLogo";
 import { buddies } from "./mascotAssets";
-const { studyInCalendar } = require("./model.cjs");
+import SketchAccess from "./SketchAccess";
+const { studyInCalendar, intelligentHome } = require("./model.cjs");
 const { pinMessage } = require("./pinWords.cjs");
 const { createMobileApi } = require("./mobileApi.cjs");
 const { createDeviceStorage } = require("./deviceStorage.cjs");
@@ -89,6 +90,7 @@ export default function MobileAccess({
     try {
       const list = await api.children(device.current);
       if (active.current) {
+        studyInCalendar(list.studyInCalendar === true);
         K(list.children);
         S("children");
       }
@@ -224,6 +226,44 @@ export default function MobileAccess({
       </LiveConnection>
     );
   }
+  const problem =
+    error &&
+    (messages[error] ||
+      pinMessage(error, t(0, 1)) ||
+      (process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" &&
+      /^(Network request failed|The preview server|Preview access refused|Preview API not found|Preview server|The server did not return|Connection could not be verified)/.test(
+        error,
+      )
+        ? error
+        : null) ||
+      t("Could not connect. Please try again.", "Kon nie koppel nie. Probeer weer."));
+  const choose = (c) => {
+    H(c);
+    P("");
+    E("");
+    S("pin");
+  };
+  const toChildren = () => {
+    P("");
+    S("children");
+  };
+  // The one learner look while the server's intelligent home is on; the same steps and words.
+  if (intelligentHome())
+    return (
+      <SketchAccess
+        {...{ lang, stage, children, child, code, pin, busy, problem }}
+        connected={!!api}
+        onLang={() => L(!lang)}
+        onCode={C}
+        onPin={P}
+        onRetry={restore}
+        onLink={link}
+        onChoose={choose}
+        onSignIn={login}
+        onBack={toChildren}
+        onClose={onClose}
+      />
+    );
   return (
     <PageScene source={require("./assets/adventure/landscape.webp")}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
@@ -274,12 +314,7 @@ export default function MobileAccess({
                   <Pressable
                     key={c.id}
                     disabled={busy}
-                    onPress={() => {
-                      H(c);
-                      P("");
-                      E("");
-                      S("pin");
-                    }}
+                    onPress={() => choose(c)}
                     style={s.child}
                   >
                     <Image source={buddies[c.avatarKey] || buddies.lion} style={s.logo} />
@@ -307,25 +342,14 @@ export default function MobileAccess({
                 <ActionButton
                   variant="teal"
                   label={t("Back", "Terug")}
-                  onPress={() => {
-                    P("");
-                    S("children");
-                  }}
+                  onPress={toChildren}
                   disabled={busy}
                 />
               </>
             ) : null}
-            {error && (
+            {problem && (
               <Text accessibilityRole="alert" style={s.body}>
-                {messages[error] ||
-                  pinMessage(error, t(0, 1)) ||
-                  (process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" &&
-                  /^(Network request failed|The preview server|Preview access refused|Preview API not found|Preview server|The server did not return|Connection could not be verified)/.test(
-                    error,
-                  )
-                    ? error
-                    : null) ||
-                  t("Could not connect. Please try again.", "Kon nie koppel nie. Probeer weer.")}
+                {problem}
               </Text>
             )}
             {onClose && stage !== "profile" && stage !== "pin" && (

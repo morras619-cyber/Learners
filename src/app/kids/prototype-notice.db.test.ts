@@ -169,7 +169,7 @@ const FILES = readdirSync(path.join(process.cwd(), "src/app/kids"), {
 
 it("no page with the shared frame forgets the notice", () => {
   // Before a child is chosen: no curriculum content, so nothing that needs the notice.
-  const none = ["page.tsx", "[childId]/page.tsx"];
+  const none = ["page.tsx", "[childId]/page.tsx", "link/page.tsx"];
   expect(FILES.length).toBeGreaterThan(10);
   for (const { f, text } of FILES) {
     if (none.includes(f)) continue;

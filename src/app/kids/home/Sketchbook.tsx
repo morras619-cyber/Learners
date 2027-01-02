@@ -1,25 +1,25 @@
 "use client";
 /**
- * The Sketchbook home (founder approval, 24 December 2026: "This is definitely our new look";
- * docs/design/visual-direction.md). Shown only with the intelligent homepage switch
+ * The child's home, in the Soft Mint look (founder approval, 2 January 2027; it replaced the
+ * Sketchbook look of 24 December 2026). Shown only with the intelligent homepage switch
  * (INTELLIGENT_HOME, off by default and refused in production); with it off, the Horizon scene
  * is unchanged.
  *
- * The page is the child's own sketchbook: the Wraggies logo, the child's own buddy beside the
- * greeting, the one invitation on a taped note with an equally clear "Something else", and the
- * six destinations as pinned sticky notes. The words and links come from the same planner board
- * and destination list as before (A-PLN-2); only the look is new.
+ * The Wraggies logo, the greeting with the child's own buddy waving over the card, the one
+ * invitation on a taped white card with an equally clear "Something else", and the six
+ * destinations as pinned notes. The words and links come from the same planner board and
+ * destination list as before (A-PLN-2); only the look is new.
  *
  * Founder, 24 December 2026: this page is the whole home ("We have the main page and that's
- * it"), so the subject list lives behind the Learn & Practise note, and the page should feel
- * alive: notes wiggle when tapped, pin on as the page opens, and the buddy breathes and hops.
- * Every movement is off for children whose device asks for reduced motion.
+ * it"), so the subject list lives behind the Learn & Practise note. Notes pin on as the page opens
+ * and wiggle when tapped, and the buddy bounces when tapped; the page is still otherwise. Every
+ * movement is off for children whose device asks for reduced motion.
  *
  * LE1.08: one home for every grade, in three presentations (`grades`): Grades 1-3 bigger with
  * fewer words, Grade 7 calmer. The destinations and the invitation are the same for all.
  */
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { buddyArt } from "@/components/sketch/buddy-art";
 import { NOTE_ICONS } from "@/components/sketch/note-icons";
@@ -33,14 +33,12 @@ export type SketchbookProps = {
   avatar: string;
   buddyName: string;
   greeting: string;
-  /** The grade, with the highlighter. */
+  /** The grade, under the greeting. */
   grade: string;
-  /** The planner's board: heading, line, button and where it goes. */
+  /** The planner's board: heading (the mascot's hook, when it has one), line, button and where it
+   *  goes. */
   title: string;
   mission: string;
-  /** The mascot's own words: `title` is then its hook. Its greeting is not shown: the page's own
-   *  "Hi <name>!" stands right above (night review, 26 December 2026). */
-  mascot?: object;
   /** Grades 1-3: the subject's picture and name, shown instead of the plan's topic line. */
   subject?: { name: string; icon: ReactNode };
   action: string;
@@ -72,6 +70,9 @@ export type SketchbookProps = {
     close: string;
   };
 };
+
+/** How many letters the longest word has: a long name gets smaller letters, in the style sheet. */
+const longestWord = (words: string) => Math.max(...words.split(/\s+/).map((w) => w.length));
 
 /** Wraggies World is the fourth note: its games may not be there yet. */
 const WORLD = 3;
@@ -143,8 +144,15 @@ export function Sketchbook(p: SketchbookProps) {
 
       <div className={css.lead}>
         <div className={css.hello}>
-          {/* A tap on the buddy makes it hop: just for fun, so it is not a button. */}
-          <figure
+          <div>
+            <h1 style={{ "--letters": longestWord(p.greeting) } as CSSProperties}>{p.greeting}</h1>
+            <p>
+              <span>{p.grade}</span>
+              {p.grades !== "senior" && p.buddyName && <> · {p.buddyName}</>}
+            </p>
+          </div>
+          {/* A tap on the buddy makes it bounce: just for fun, so it is not a button. */}
+          <div
             className={css.buddy}
             data-hop={hop % 2 === 1 ? "a" : hop > 0 ? "b" : undefined}
             onClick={() => setHop((n) => n + 1)}
@@ -157,36 +165,22 @@ export function Sketchbook(p: SketchbookProps) {
               priority
               unoptimized
             />
-            {p.grades !== "senior" && <figcaption>{p.buddyName}</figcaption>}
-          </figure>
-          <div>
-            <h1>{p.greeting}</h1>
-            <p>
-              <mark>{p.grade}</mark>
-            </p>
           </div>
         </div>
 
         <div className={css.invite} data-board>
-          {p.subject ? (
-            <>
-              <p className={css.line}>{p.title}</p>
-              <p className={css.subject} data-testid="invited-subject">
+          <div>
+            {/* The mascot's hook or the plan's heading, then what it is about. */}
+            <p className={css.kicker}>{p.title}</p>
+            {p.subject ? (
+              <p className={css.line} data-testid="invited-subject">
                 <span aria-hidden="true">{p.subject.icon}</span>
                 {p.subject.name}
               </p>
-            </>
-          ) : p.mascot ? (
-            <>
-              <p className={css.line}>{p.title}</p>
-              <p className={css.about}>{p.mission}</p>
-            </>
-          ) : (
-            <>
-              <p className={css.kicker}>{p.title}</p>
+            ) : (
               <p className={css.line}>{p.mission}</p>
-            </>
-          )}
+            )}
+          </div>
           <div className={css.choices} data-board-choices>
             {p.open ? (
               <form action={p.open}>
@@ -212,7 +206,7 @@ export function Sketchbook(p: SketchbookProps) {
       </div>
 
       <h2 className={css.pinned}>{p.pinned}</h2>
-      <ul className={`${sk.grid} ${sk.six}`}>
+      <ul className={`${sk.grid} ${css.notes}`}>
         {p.le2.labels.map((label, i) => {
           const link = p.le2.links[i];
           const isCalendar = link === "/kids/calendar";
@@ -224,7 +218,7 @@ export function Sketchbook(p: SketchbookProps) {
           };
           const contents = (
             <>
-              <svg aria-hidden="true" viewBox="0 0 24 24">
+              <svg aria-hidden="true" viewBox="0 0 40 40">
                 <path d={NOTE_ICONS[i]} />
               </svg>
               <strong>{label}</strong>
@@ -290,7 +284,7 @@ export function Sketchbook(p: SketchbookProps) {
         )}
       </dialog>
 
-      {p.banner && <footer className={css.foot}>{p.banner}</footer>}
+      {p.banner && <footer className={`${css.foot} ${sk.quietNotice}`}>{p.banner}</footer>}
 
       <dialog className={css.notice} ref={dialog} aria-labelledby="sketch-notice">
         <h2 id="sketch-notice">{p.le2.labels[notice]}</h2>

@@ -21,7 +21,7 @@ export function PinPad({
   language: string;
   /** Closed after wrong PINs: the minutes left, by the server's clock. Null: open. */
   closedMinutes?: number | null;
-  /** The Sketchbook look (intelligent homepage switch); behaviour is the same. */
+  /** The one learner look (intelligent homepage switch); behaviour is the same. */
   sketch?: boolean;
 }) {
   const t = messagesFor(language).kids;

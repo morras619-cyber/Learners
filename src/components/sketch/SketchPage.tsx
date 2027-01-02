@@ -1,7 +1,8 @@
 /**
- * A child page in the Sketchbook look (founder, 24 December 2026: one platform, one look),
- * used in place of KidsPage while the intelligent homepage switch (INTELLIGENT_HOME) is on.
- * Server component: squared paper and the page column; the parts inside come from
+ * A child page in the one learner look (Soft Mint since 2 January 2027; founder, 24 December 2026:
+ * one platform, one look), used in place of KidsPage while the intelligent homepage switch
+ * (INTELLIGENT_HOME) is on. Server component: mint and dotted paper and the page column; the
+ * parts inside come from
  * sketch.module.css and StickyNote.
  */
 import Link from "next/link";
@@ -41,7 +42,7 @@ export function SketchPage({
       <main className={sk.page}>
         {children}
         {(draft || after) && (
-          <footer className={sk.foot}>
+          <footer className={`${sk.foot} ${sk.quietNotice}`}>
             {draft && <PrototypeBanner language={draft} />}
             {after}
           </footer>
@@ -73,7 +74,7 @@ export function SketchTop({
   );
 }
 
-/** The dashed Back button at the top left of a page. */
+/** The Back button at the top left of a page. */
 export function SketchBack({ href, label }: { href: string; label: string }) {
   return (
     <Link href={href} className={sk.back}>
