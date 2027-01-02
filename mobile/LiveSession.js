@@ -8,7 +8,7 @@ import TeacherMascot from "./TeacherMascot";
 import { mascotExpression } from "./mascotAssets";
 import LiveLesson from "./LiveLesson";
 import TeachingScene from "./teaching/TeachingScene";
-import { Action, Question, s } from "./LiveCheckup";
+import { Action, Question, useStyles } from "./LiveCheckup";
 const { sessionView, leaveSitting, endLines, endTitle, notYetToday, WORDS } = require("./tutorFlow.cjs");
 const { resultPose } = require("./livingMascot/phonePoses.cjs");
 
@@ -30,6 +30,7 @@ export default function LiveSession({
   onFinish,
   onExpired,
 }) {
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const w = WORDS[lang ? 1 : 0];
   const journey = source === "journey";
@@ -264,7 +265,7 @@ export default function LiveSession({
             source={mascotExpression(buddy, notYetToday(view) ? "neutral" : "excited")}
             style={s.mascot}
           />
-          <Text style={s.heading}>{endTitle(view, lang)}</Text>
+          <Text style={s.title}>{endTitle(view, lang)}</Text>
           {endLines(view, lang).map((line) => (
             <Text key={line} style={s.body}>
               {line}
@@ -366,6 +367,7 @@ export default function LiveSession({
       )}
       {!help && question?.hint && (
         <Action
+          help
           label={hint ? "💡 " + question.hint : t("Show me a hint", "Wys my 'n wenk")}
           disabled={busy || hint}
           onPress={() => setHint(true)}
@@ -380,7 +382,7 @@ export default function LiveSession({
         notSure={false}
         ruledOut={help?.step === "again" ? help.ruledOut || [] : []}
       />
-      {help && <Action label={w.showAnswer} disabled={busy} onPress={giveUp} />}
+      {help && <Action help label={w.showAnswer} disabled={busy} onPress={giveUp} />}
     </View>
   );
 }

@@ -7,6 +7,8 @@ const { React, loadScreen, render, stored } = require("./fixtures/renderNative.c
 const { bigEnough } = require("./fixtures/bigEnough.cjs");
 const { centres, studyInCalendar } = require("../model.cjs");
 const { WORDS } = require("../planWords.cjs");
+const fs = require("node:fs");
+const path = require("node:path");
 const h = React.createElement;
 const { default: LiveLearner } = loadScreen("LiveLearner.js");
 const { default: MobileAccess } = loadScreen("MobileAccess.js");
@@ -659,8 +661,15 @@ test("two children, two buddies: each sees only their own, there and back, in bo
     assert.match(pictures(app), new RegExp(child.avatarKey));
     assert.doesNotMatch(pictures(app), new RegExp(`${other.avatarKey}|lion`));
     assert.ok(!app.text().includes(other.nickname));
+    // The page speaks this child's language, and the page before it keeps its own.
+    const af = child.language === "af";
+    assert.ok(app.text().includes(af ? `Hallo ${child.nickname}!` : `Hi ${child.nickname}!`), app.text());
+    assert.ok(app.text().includes(af ? "Tik jou PIN" : "Type your PIN"));
+    await app.tap(af ? "Terug" : "Back");
+    assert.match(app.text(), /Who is learning\?/);
+    await app.tap(child.nickname);
     await app.type("PIN", "1234");
-    await app.tap(["Sign in", "Meld aan"].find((w) => app.text().includes(w)));
+    await app.tap(af ? "Meld aan" : "Sign in");
     await app.layout();
     const own = () => {
       assert.ok(app.text().includes(child.nickname + "!"), app.text());
@@ -673,6 +682,7 @@ test("two children, two buddies: each sees only their own, there and back, in bo
     await app.tap(home);
     own();
     await app.tap(logOut);
+    assert.match(app.text(), /Who is learning\?/);
   };
   const [neo, anele] = kids;
   await visit(neo, anele, ["Home", "Log out"]);
@@ -682,6 +692,49 @@ test("two children, two buddies: each sees only their own, there and back, in bo
   await app.close();
   app = await render(h(MobileAccess, { base: "https://test.invalid", fetcher }));
   await visit(anele, neo, ["Tuis", "Teken uit"]);
+  await app.close();
+  studyInCalendar(false);
+  stored.clear();
+});
+
+test("the PIN page's greeting is the website's, in both languages", () => {
+  const { PIN } = require("../pinWords.cjs");
+  for (const [lang, file] of LANGS) {
+    const words = fs.readFileSync(path.join(__dirname, `../../src/i18n/${file}.ts`), "utf8");
+    assert.ok(words.includes(`hi: (name: S) => \`${PIN[lang].hi("${name}")}\``));
+    assert.ok(words.includes(`typePin: "${PIN[lang].type}"`));
+  }
+});
+
+test("opening the app: plain paper until the server answers, and a way on without a connection", async () => {
+  const base = "https://test.invalid";
+  const child = { id: "c1", nickname: "Neo", avatarKey: "owl", language: "en" };
+  let online = true;
+  const fetcher = async (url) => {
+    if (!online) throw new TypeError("Network request failed");
+    const reply = url.endsWith("/device/link")
+      ? { deviceToken: "d".repeat(43) }
+      : { children: [child], studyInCalendar: true };
+    return { ok: true, status: 200, url, json: async () => reply };
+  };
+  const pictures = (app) => app.all().filter((n) => n.type === "Image").length;
+  stored.clear();
+  studyInCalendar(false);
+  let app = await render(h(MobileAccess, { base, fetcher }));
+  // The first linking cannot know the switch yet, so it keeps the earlier page.
+  assert.ok(pictures(app) > 0);
+  await app.type("Linking code", "AAAA-BBBB");
+  await app.tap("Connect");
+  await app.close();
+  // Opened again, as a new app that knows nothing of the look.
+  studyInCalendar(false);
+  online = false;
+  app = await render(h(MobileAccess, { base, fetcher }));
+  assert.equal(pictures(app), 0);
+  assert.deepEqual(names(app), ["Retry connection"]);
+  online = true;
+  await app.tap("Retry connection");
+  assert.match(app.text(), /Who is learning\?/);
   await app.close();
   studyInCalendar(false);
   stored.clear();

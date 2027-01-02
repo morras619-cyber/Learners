@@ -19,6 +19,8 @@ import BuddyPortrait from "./BuddyPortrait";
 import { buddies } from "./mascotAssets";
 const { deskBottomPercent, slimBottom } = require("./mascotGrounding.cjs");
 import { WRAGGIES } from "./brandTheme";
+import { INK, TEXT, useSketch } from "./SketchParts";
+const { MINT } = require("./softMint.cjs");
 
 const { tokens, clues, move } = require("./practiceDesk.cjs");
 const { quantityOf, boardIds, boardDisplay } = require("./teachingBoard.cjs");
@@ -26,6 +28,7 @@ const scene = require("./assets/practice-desk/classroom.webp");
 const { teal, ink } = WRAGGIES;
 
 function Tool({ icon, label, onPress, active, disabled, caption = false }) {
+  const s = useStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -46,6 +49,7 @@ function Tool({ icon, label, onPress, active, disabled, caption = false }) {
 }
 
 function MarkedQuestion({ prompt, hint, maths, marks = [], toggle, roles }) {
+  const s = useStyles();
   const parts = tokens(prompt);
   // Authored roles (teaching scenes) replace keyword clues: never guess emphasis twice.
   const focus = roles ? new Set() : clues(parts, hint, maths);
@@ -169,6 +173,7 @@ const keys = [
   ["0", ",", "=", "+"],
 ];
 function Editor({ state, write, close, maths, t, prompt, buddy, lang }) {
+  const s = useStyles();
   const { width, height } = useWindowDimensions();
   const [numbers, setNumbers] = useState(maths);
   const pad = useRef(null);
@@ -308,6 +313,7 @@ export default function PracticeDesk({
   board,
   askBoard,
 }) {
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const { width: windowWidth } = useWindowDimensions();
   const width = column ?? windowWidth;
@@ -568,3 +574,27 @@ const s = StyleSheet.create({
   },
   digit: { fontFamily: "NunitoSans_700Bold", fontSize: 23, color: ink },
 });
+// The one look with the intelligent home on (Soft Mint): the page, the keys and the words round the
+// desk. The classroom, the chalkboard, the slate and the meaning of every highlight stay the same.
+const mint = {
+  ...s,
+  ...StyleSheet.create({
+    bar: { ...s.bar, paddingHorizontal: 0, paddingVertical: 2 },
+    tool: { ...s.tool, borderRadius: 10 },
+    toolLabel: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 16, color: INK },
+    topic: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 16, color: INK, flexShrink: 1 },
+    prompt: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 21, lineHeight: 29, color: TEXT },
+    say: { fontFamily: "NunitoSans_700Bold", color: TEXT, fontSize: 17, lineHeight: 24, marginTop: 8 },
+    tip: { fontFamily: "NunitoSans_700Bold", color: INK, fontSize: 16, marginBottom: 6 },
+    page: { flex: 1, backgroundColor: "#fff" },
+    pad: { ...s.pad, paddingTop: 6, backgroundColor: MINT.mint1 },
+    key: {
+      ...s.key,
+      minHeight: 52,
+      borderWidth: 1.5,
+      borderColor: MINT.edge,
+    },
+    digit: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 23, color: INK },
+  }),
+};
+const useStyles = () => (useSketch() ? mint : s);

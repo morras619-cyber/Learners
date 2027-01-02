@@ -10,7 +10,9 @@ import BuddyPortrait from "../BuddyPortrait";
 import { useLearningMotion } from "../LearningMotion";
 import { buddies } from "../mascotAssets";
 import { DISPLAY_SEMIBOLD } from "../displayTypography";
+import { INK_SOFT, PAPER, TEXT, useSketch } from "../SketchParts";
 import { INK, Moving, TEAL, Words } from "./kit";
+const { MINT } = require("../softMint.cjs");
 const { spoken } = require("./lessonState.cjs");
 
 /** Big words on buttons and in the header grow with the phone's text size, but never push the lesson away. */
@@ -34,6 +36,7 @@ export function useRest(onPress) {
 }
 
 export function LessonButton({ label, icon, onPress, main = false, disabled = false, narrow = false }) {
+  const s = useStyles();
   const press = useRest(onPress);
   return (
     <Pressable
@@ -60,6 +63,7 @@ export function LessonButton({ label, icon, onPress, main = false, disabled = fa
 
 /** How far the child is: a bar for each step; the words are for a child who listens. */
 export function Steps({ i, n, part, count }) {
+  const s = useStyles();
   return (
     <View style={s.steps} accessible accessibilityLabel={[part, count].filter(Boolean).join(". ")}>
       {!!part && <Text maxFontSizeMultiplier={GROW} style={s.part}>{part}</Text>}
@@ -78,6 +82,7 @@ export function Steps({ i, n, part, count }) {
  * lesson, so the size of the words does not jump from step to step.
  */
 export function Say({ text, longest = 0, band, lookAgain = false, turn, buddy, portrait = true, language }) {
+  const s = useStyles();
   const words = useRef(null);
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -108,6 +113,8 @@ export function Say({ text, longest = 0, band, lookAgain = false, turn, buddy, p
 }
 
 export default function LessonFrame({ band, heading, prompt, close, onClose, turn, place, lang, language, footer, children }) {
+  const s = useStyles();
+  const sketch = !!useSketch();
   const { width, height } = useWindowDimensions();
   const moving = useLearningMotion();
   const [seen, setSeen] = useState(0);
@@ -131,7 +138,7 @@ export default function LessonFrame({ band, heading, prompt, close, onClose, tur
   const size = !prompt ? 22 : prompt.length > 110 ? 16 : prompt.length > 60 ? 18 : 22;
   return (
     <Modal visible animationType="none" onRequestClose={onClose} supportedOrientations={["portrait", "landscape"]}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle={sketch ? "dark-content" : "light-content"} />
       <SafeAreaProvider>
         <Changed.Provider value={changed}>
           <Moving.Provider value={moving}>
@@ -141,15 +148,15 @@ export default function LessonFrame({ band, heading, prompt, close, onClose, tur
                   <View accessible accessibilityRole="header" accessibilityLanguage={language} accessibilityLabel={spoken([heading, prompt].filter(Boolean).join(": "))} style={{ flex: 1 }}>
                     <Text maxFontSizeMultiplier={GROW} style={s.heading}>{heading}</Text>
                     {!!prompt && (
-                      <Words text={prompt} size={size} color="white" scale={GROW} />
+                      <Words text={prompt} size={size} color={s.prompt.color} scale={GROW} />
                     )}
                   </View>
                   <Pressable accessibilityRole="button" accessibilityLabel={close} onPress={onClose} style={s.close}>
-                    <Ionicons name="close" size={26} color="white" />
+                    <Ionicons name="close" size={26} color={s.prompt.color} />
                   </Pressable>
                 </View>
               </SafeAreaView>
-              <SafeAreaView edges={["bottom", "left", "right"]} style={[s.paper, older && { backgroundColor: "#f6f5f1" }]}>
+              <SafeAreaView edges={["bottom", "left", "right"]} style={[s.paper, older && !sketch && { backgroundColor: "#f6f5f1" }]}>
                 <ScrollView
                   ref={middle}
                   style={{ flex: 1, width: column }}
@@ -198,6 +205,7 @@ const s = StyleSheet.create({
   top: { alignItems: "center", backgroundColor: TEAL },
   header: { flexDirection: "row", alignItems: "flex-start", gap: 8, paddingHorizontal: 14, paddingVertical: 6 },
   heading: { fontFamily: "NunitoSans_700Bold", fontSize: 15, lineHeight: 20, color: "#dcebe8" },
+  prompt: { color: "white" },
   close: {
     width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center",
     backgroundColor: "rgba(255,255,255,0.12)", borderWidth: 1, borderColor: "rgba(255,255,255,0.3)",
@@ -238,3 +246,25 @@ const s = StyleSheet.create({
   },
   lookAgain: { borderColor: "#ffc83d", borderWidth: 2.5 },
 });
+// The one look with the intelligent home on (Soft Mint): the frame round the lesson; the pictures and
+// what there is to touch in the middle stay the same.
+const mint = {
+  ...s,
+  ...StyleSheet.create({
+    page: { flex: 1, backgroundColor: MINT.mint1 },
+    top: { alignItems: "center", backgroundColor: MINT.mint1 },
+    heading: { ...s.heading, fontSize: 16, color: INK_SOFT },
+    prompt: { color: TEXT },
+    close: {
+      width: 48, height: 48, borderRadius: 10, alignItems: "center", justifyContent: "center",
+      backgroundColor: "rgba(255,255,255,0.72)", borderWidth: 1.5, borderColor: MINT.edge,
+    },
+    paper: { flex: 1, alignItems: "center", backgroundColor: PAPER },
+    notice: { ...s.notice, fontFamily: "NunitoSans_700Bold", fontSize: 14, lineHeight: 18, color: INK_SOFT },
+    button: { ...s.button, borderRadius: 10 },
+    quiet: { backgroundColor: "white", borderWidth: 1.5, borderColor: MINT.edge },
+    bar: { ...s.bar, backgroundColor: MINT.mint2 },
+    bubble: { ...s.bubble, borderRadius: 10, borderColor: MINT.line },
+  }),
+};
+const useStyles = () => (useSketch() ? mint : s);

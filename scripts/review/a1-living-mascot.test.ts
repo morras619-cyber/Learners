@@ -523,14 +523,22 @@ describe("A1: one shared component, used only by teaching hosts", () => {
   });
 
   it("the home screen and other non-teaching screens do not use it (their approved mascot stays)", () => {
+    // Soft Mint (FD-0133): home and the picker may show Astra's still pictures. That table holds
+    // pictures and nothing else, so using it is not using the living mascot.
+    const table = read("mobile/livingMascot/poseArt.js").replace(/^\s*\/\/.*$/gm, "");
+    const rest = table.replace(/\w+: require\("\.\.\/assets\/mascots\/[\w/-]+\.webp"\),/g, "");
+    expect(rest.replace(/\s/g, "")).toMatch(/^exportconstposeArt=\{(\w+:\{\},)+\};$/);
+    const living = (code: string) =>
+      /LivingMascot|livingMascot\//.test(
+        code.replaceAll(/livingMascot\/poseArt(\.js)?(?=["'])/g, ""),
+      );
     const users: string[] = [];
     const scan = (d: string) => {
       for (const f of readdirSync(path.join(ROOT, d))) {
         const p = `${d}/${f}`;
         if (["node_modules", ".expo", "livingMascot"].includes(f) || f.startsWith("dist")) continue;
         if (statSync(path.join(ROOT, p)).isDirectory()) scan(p);
-        else if (/\.(js|jsx|ts|tsx|cjs)$/.test(f) && /LivingMascot|livingMascot\//.test(read(p)))
-          users.push(p);
+        else if (/\.(js|jsx|ts|tsx|cjs)$/.test(f) && living(read(p))) users.push(p);
       }
     };
     for (const d of ["mobile", "review", "src"]) scan(d);

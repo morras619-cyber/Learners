@@ -5,6 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
+import { mintLook, useLook } from "./mintLook";
 const {
   diagnosticAnswer,
   checkupView,
@@ -15,7 +16,8 @@ const {
 } = require("./liveCheckup.cjs");
 const { RESTING } = require("./restingWords.cjs");
 
-export function Action({ label, onPress, disabled, selected, primary, half }) {
+export function Action({ label, onPress, disabled, selected, primary, half, help }) {
+  const s = useStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -24,23 +26,25 @@ export function Action({ label, onPress, disabled, selected, primary, half }) {
       onPress={onPress}
       style={[
         s.button,
+        help && s.askHelp,
         half && s.half,
         primary && s.primary,
         selected && s.selected,
-        disabled && s.disabled,
+        disabled && (help ? s.helpOff : s.disabled),
       ]}
     >
-      <Text style={[s.label, primary && s.white]}>{label}</Text>
+      <Text style={[s.buttonText, primary && s.white]}>{label}</Text>
     </Pressable>
   );
 }
 
 export function Question({ question, lang, busy, submit, notSure = true, ruledOut = [] }) {
+  const s = useStyles();
   const [value, setValue] = useState("");
   const t = (en, af) => (lang ? af : en);
   const answer = diagnosticAnswer(question, value);
   return (
-    <View style={s.stack}>
+    <View style={[s.stack, s.sheet]}>
       <Text style={s.heading}>{question.prompt}</Text>
       {question.visual && (
         <PracticeVisual visual={question.visual} description={question.visualText} lang={lang} />
@@ -85,7 +89,7 @@ export function Question({ question, lang, busy, submit, notSure = true, ruledOu
                   style={s.key}
                   onPress={() => setValue((old) => (old + k).slice(0, 50))}
                 >
-                  <Text style={s.label}>{k === " " ? t("Space", "Spasie") : k}</Text>
+                  <Text style={s.buttonText}>{k === " " ? t("Space", "Spasie") : k}</Text>
                 </Pressable>
               ))}
           </View>
@@ -125,6 +129,7 @@ export default function LiveCheckup({
   onStop = onClose,
   onExpired,
 }) {
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const [view, setView] = useState(null);
   const [error, setError] = useState("");
@@ -278,7 +283,7 @@ export default function LiveCheckup({
         <ActivityIndicator color={WRAGGIES.teal} />
       ) : ask ? (
         <View style={s.card} accessibilityLiveRegion="polite">
-          <Text style={s.heading}>{why.title}</Text>
+          <Text style={s.title}>{why.title}</Text>
           <View style={s.pairs}>
             {ask.choices.map((c) => (
               <Action
@@ -296,7 +301,7 @@ export default function LiveCheckup({
         <View style={s.card}>
           {/* The same for every child: a check-up never says how it went. */}
           <Mascot source={mascotExpression(buddy, "neutral")} style={s.mascot} />
-          <Text style={s.heading}>{end.title}</Text>
+          <Text style={s.title}>{end.title}</Text>
           {end.lines.map((line) => (
             <Text key={line} style={s.body}>
               {line}
@@ -328,6 +333,18 @@ export default function LiveCheckup({
     </View>
   );
 }
+const heading = {
+  fontFamily: "NunitoSans_800ExtraBold",
+  fontSize: 24,
+  color: WRAGGIES.ink,
+  textAlign: "center",
+};
+const label = {
+  fontFamily: "NunitoSans_800ExtraBold",
+  fontSize: 17,
+  color: WRAGGIES.ink,
+  textAlign: "center",
+};
 export const s = StyleSheet.create({
   root: { padding: 18, gap: 18, flex: 1, backgroundColor: "#FFF7E6" },
   top: { flexDirection: "row", alignItems: "center", gap: 16 },
@@ -336,18 +353,10 @@ export const s = StyleSheet.create({
   pairs: { flexDirection: "row", flexWrap: "wrap", gap: 10, justifyContent: "space-between" },
   half: { width: "48%" },
   card: { backgroundColor: "white", padding: 20, borderRadius: 22, gap: 16 },
-  heading: {
-    fontFamily: "NunitoSans_800ExtraBold",
-    fontSize: 24,
-    color: WRAGGIES.ink,
-    textAlign: "center",
-  },
-  label: {
-    fontFamily: "NunitoSans_800ExtraBold",
-    fontSize: 17,
-    color: WRAGGIES.ink,
-    textAlign: "center",
-  },
+  title: heading,
+  heading,
+  label,
+  buttonText: label,
   body: {
     fontFamily: "NunitoSans_400Regular",
     fontSize: 16,
@@ -368,6 +377,7 @@ export const s = StyleSheet.create({
   white: { color: "white" },
   selected: { backgroundColor: "#D9ECE6", borderColor: WRAGGIES.teal, borderWidth: 2 },
   disabled: { opacity: 0.45 },
+  helpOff: { opacity: 0.45 },
   input: {
     borderWidth: 1,
     borderColor: WRAGGIES.teal,
@@ -389,3 +399,6 @@ export const s = StyleSheet.create({
   },
   mascot: { height: 125, width: 125, alignSelf: "center" },
 });
+const looks = mintLook(s);
+/** These styles, for every page that shares them: in the one look with the intelligent home on. */
+export const useStyles = () => useLook(s, looks);

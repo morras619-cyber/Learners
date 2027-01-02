@@ -141,7 +141,7 @@ export function InkButton({
     >
       <Text style={[s.buttonText, big && { fontSize: 22 }, !other && { color: "#fff" }]}>
         {label}
-        {arrow ? " →" : ""}
+        {arrow ? "\u00a0→" : ""}
       </Text>
     </Pressable>
   );
@@ -214,12 +214,13 @@ export const DestinationPicture = ({ index, size = 36 }) => (
   </Svg>
 );
 
-/** Pinned notes: two to a row on a phone, three where there is room. */
-export function NoteGrid({ children }) {
+/** Pinned notes: two to a row on a phone, three where there is room. `centre`: a row that is not
+ *  full stands in the middle ("Who is learning?"). */
+export function NoteGrid({ children, centre = false }) {
   const { width, fontScale } = useWindowDimensions();
   const columns = columnsFor(width, fontScale);
   return (
-    <View style={s.grid}>
+    <View style={[s.grid, centre && { justifyContent: "center" }]}>
       {React.Children.toArray(children).map((child, i) => (
         <View
           key={child.key ?? i}

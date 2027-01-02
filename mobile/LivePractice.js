@@ -11,6 +11,7 @@ import HandsOnLesson from "./HandsOnLesson";
 import WordLesson from "./WordLesson";
 import { ReadQuestion } from "./ReadToMe";
 import { Words } from "./sceneParts/kit";
+import { practiceLook, useLook } from "./mintLook";
 import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
 const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs");
@@ -35,6 +36,7 @@ function Button({
   variant = "option",
   horizontal = false,
 }) {
+  const s = useStyles();
   if (variant === "guide") {
     return (
       <Pressable accessibilityRole="button" accessibilityLabel={label}
@@ -61,13 +63,14 @@ function Button({
       ]}
     >
       {emoji && <Text style={s.picture}>{emoji}</Text>}
-      {!hideWord && <Text style={[s.label, variant === "primary" && s.primaryLabel]}>{label}</Text>}
+      {!hideWord && <Text style={[s.buttonText, variant === "primary" && s.primaryLabel]}>{label}</Text>}
     </Pressable>
   );
 }
 // A reading question's answer card: a neutral circle (one answer), box (several) or the
 // position chosen (ordering). Selection never shows whether the answer is right.
 function Choice({ soft, label, onPress, disabled, selected, mark, position }) {
+  const s = useStyles();
   return (
     <Pressable
       accessibilityRole={mark === "radio" ? "radio" : "checkbox"}
@@ -94,7 +97,8 @@ function Choice({ soft, label, onPress, disabled, selected, mark, position }) {
 }
 // A finished question. With a lesson from the server its steps are played, with pictures; without
 // one (an older server, or drafts off) they are written out as before.
-function Explanation({ value, onSteps }) {
+function Explanation({ value, onSteps, inside }) {
+  const s = useStyles();
   const steps = onSteps ? playable(value?.lesson) : null;
   // Steps without one picture say no more than the lines here.
   const lesson = steps?.ways.flat().some((step) => step.show || step.act) ? steps : null;
@@ -106,7 +110,7 @@ function Explanation({ value, onSteps }) {
     ),
   ];
   return value ? (
-    <View style={s.card}>
+    <View style={inside ? s.inner : s.card}>
       {!!value.correctAnswer && <Text style={s.label}>{value.correctAnswer}</Text>}
       {lines.map((line, i) => (
         <Text key={i} style={s.body}>
@@ -149,6 +153,7 @@ export function Question({
   // same question without it, so nothing is read there and nobody is told to ask.
   audio,
 }) {
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
   const [text, setText] = useState("");
@@ -194,7 +199,7 @@ export function Question({
   const choiceMark =
     format === "choose_all" ? "box" : ["order", "build_word"].includes(format) ? "number" : "radio";
   const body = (
-    <View style={[s.question, desk && s.desk, reading ? s.readingQuestion : hidden && { display: "none" }]}>
+    <View style={[s.question, desk ? s.desk : !reading && s.sheet, reading ? s.readingQuestion : hidden && { display: "none" }]}>
       {!reading && !!tap?.passage && (
         <>
           <Text style={s.label}>{tap.passage.title}</Text>
@@ -219,7 +224,7 @@ export function Question({
         <PracticeVisual visual={question.visual} description={question.visualText} lang={lang} />
       )}
       {assisted && help?.step === "again" && !!help.hint && (
-        <View style={reading ? s.hintPanel : undefined}>
+        <View style={reading ? s.hintPanel : s.help}>
           <Text style={s.body}>{help.hint}</Text>
         </View>
       )}
@@ -244,7 +249,7 @@ export function Question({
         />
       ) : format === "match" ? (
         options.map((option) => (
-          <View key={option.key} style={s.card}>
+          <View key={option.key} style={s.inner}>
             {option.emoji && <Text style={s.picture}>{option.emoji}</Text>}
             {!optionWordHidden(tap, option) && <Text style={s.label}>{option.text}</Text>}
             {(tap.targets || []).map((target) => (
@@ -341,7 +346,7 @@ export function Question({
           />
         ))}
       {hint && !noHints && !help && !!tap?.hint && (
-        <View style={reading ? s.hintPanel : undefined}>
+        <View style={reading ? s.hintPanel : s.help}>
           <Text style={s.body}>{tap.hint}</Text>
           {wordLessonButton}
         </View>
@@ -362,7 +367,7 @@ export function Question({
           onPress={() => onAnswer(encoded, hint)}
           style={({pressed}) => [s.check, (busy || encoded === null) && s.inactive, pressed && {opacity:0.8}]}
         >
-          <Text style={[s.label,{color: busy || encoded === null ? WRAGGIES.teal : "white"}]}>
+          <Text style={[s.buttonText,{color: busy || encoded === null ? WRAGGIES.teal : "white"}]}>
             {t("Check answer","Kontroleer antwoord")}
           </Text>
         </Pressable>
@@ -412,6 +417,7 @@ export function Question({
  * only where the child is free to stop, so the welcome and the Pizza Shop carry on as before.
  */
 function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const end = onNext && Array.isArray(view.end?.lines) ? view.end : null;
   const next = end && offeredStep(end.next);
@@ -499,6 +505,7 @@ export default function LivePractice({
   onExpired,
   viewportHeight,
 }) {
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const [view, setView] = useState(null);
   const [error, setError] = useState("");
@@ -740,10 +747,10 @@ export default function LivePractice({
           onPress={onClose}
           style={[s.close, readingShown && s.readingClose, illustrated && s.illustratedClose]}
         >
-          <Ionicons name="close" size={27} color={deskShown ? "white" : WRAGGIES.teal} />
+          <Ionicons name="close" size={27} color={deskShown ? s.deskIcon.color : WRAGGIES.teal} />
         </Pressable>
         <View
-          style={[s.track, (readingShown || deskShown) && s.readingTrack, illustrated && s.illustratedTrack]}
+          style={[s.track, readingShown && s.readingTrack, deskShown && s.deskTrack, illustrated && s.illustratedTrack]}
           accessibilityRole="progressbar"
           accessibilityValue={{
             min: 0,
@@ -756,7 +763,8 @@ export default function LivePractice({
           <View
             style={[
               s.fill,
-              (readingShown || deskShown) && s.readingFill,
+              readingShown && s.readingFill,
+              deskShown && s.deskFill,
               illustrated && s.illustratedFill,
               {
                 width:
@@ -773,7 +781,7 @@ export default function LivePractice({
           />
         </View>
         <Text
-          style={[s.counter, (readingShown || deskShown) && s.readingCounter, illustrated && s.illustratedCounter]}
+          style={[s.counter, readingShown && s.readingCounter, deskShown && s.deskCounter, illustrated && s.illustratedCounter]}
         >
           {view ? Math.min(view.index + 1, view.total) + "/" + view.total : "…"}
         </Text>
@@ -870,7 +878,7 @@ export default function LivePractice({
                   : t("Here is how.", "Hier is hoe.")}
               </Text>
               <Explanation value={feedback.explained || feedback}
-                onSteps={(hands) => setLesson({ hands, own: question?.prompt })} />
+                inside onSteps={(hands) => setLesson({ hands, own: question?.prompt })} />
               <Button
                 variant="primary"
                 label={t("Continue", "Gaan voort")}
@@ -922,6 +930,13 @@ export default function LivePractice({
     </View>
   );
 }
+const label = {
+  fontFamily: "NunitoSans_800ExtraBold",
+  color: WRAGGIES.ink,
+  fontSize: 17,
+  textAlign: "center",
+};
+const card = { backgroundColor: "white", borderRadius: 18, padding: 14, gap: 10 };
 const s = StyleSheet.create({
   lengthNote:{color:WRAGGIES.teal,fontSize:16,textAlign:"center",paddingHorizontal:12,fontFamily:"NunitoSans_700Bold"},
   guide:{minHeight:48,flexDirection:"row",alignItems:"center",gap:8},
@@ -955,19 +970,16 @@ const s = StyleSheet.create({
   teaching: { flex: 1, gap: 16, justifyContent: "center" },
   options: { gap: 8 },
   symbolRow: { flexDirection: "row", gap: 8 },
-  card: { backgroundColor: "white", borderRadius: 18, padding: 14, gap: 10 },
+  card,
+  inner: card,
   heading: {
     fontFamily: "NunitoSans_800ExtraBold",
     color: WRAGGIES.ink,
     fontSize: 23,
     textAlign: "center",
   },
-  label: {
-    fontFamily: "NunitoSans_800ExtraBold",
-    color: WRAGGIES.ink,
-    fontSize: 17,
-    textAlign: "center",
-  },
+  label,
+  buttonText: label,
   body: { fontFamily: "NunitoSans_400Regular", color: WRAGGIES.ink, fontSize: 17, lineHeight: 24 },
   button: {
     backgroundColor: "white",
@@ -1011,6 +1023,10 @@ const s = StyleSheet.create({
   readingTrack: { backgroundColor: "#A9D0C9" },
   readingFill: { backgroundColor: WRAGGIES.gold },
   readingCounter: { color: "#FFF7E6" },
+  deskIcon: { color: "white" },
+  deskTrack: { backgroundColor: "#A9D0C9" },
+  deskFill: { backgroundColor: WRAGGIES.gold },
+  deskCounter: { color: "#FFF7E6" },
   readingQuestion: { gap: 12 },
   hintPanel: {
     backgroundColor: "#E5F4EE",
@@ -1066,3 +1082,5 @@ const s = StyleSheet.create({
   },
   position: { color: "white", fontFamily: "NunitoSans_800ExtraBold", fontSize: 14 },
 });
+const looks = practiceLook(s);
+const useStyles = () => useLook(s, looks);
