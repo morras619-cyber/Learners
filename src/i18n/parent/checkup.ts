@@ -11,6 +11,7 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const s = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`;
 const list = (xs: string[], and: string) =>
   xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} ${and} ${xs[xs.length - 1]}`;
+const small = (text: string) => text.replace(/^./, (c) => c.toLowerCase());
 const capital = (text: string) => text.replace(/^./, (c) => c.toUpperCase());
 
 const EN = {
@@ -93,6 +94,11 @@ const EN = {
   wordProblems: "Word problems:",
   wordProblemsText: (n: string, sums: Count, stories: Count) =>
     `${n} does the plain calculations well (${sums.right} of ${sums.answers} right) but finds the same maths harder in a story (${stories.right} of ${stories.answers} right). Reading the question together, and asking "what must we find?", may help more than extra sums.`,
+  /** Where the word problems are read apart (stories.ts). No cause: nothing here shows one. */
+  wordProblemsApart: (n: string, skills: string[]) =>
+    `${n} does well with ${list(skills.map(small), "and")}, but finds it harder in a story. We can't tell why yet.`,
+  wordProblemsNotYet: (n: string, skills: string[]) =>
+    `We don't know yet how ${n} does with ${list(skills.map(small), "and")} in a story.`,
   nextSteps: (n: string) => `${n}'s next steps`,
   none: (grade: number) =>
     `There are no check-ups for Grade ${grade} yet. The first one is for Grade 6 fractions.`,
@@ -182,6 +188,10 @@ const AF: CheckupWords = {
   wordProblems: "Woordsomme:",
   wordProblemsText: (n, sums, stories) =>
     `${n} doen die gewone berekeninge goed (${sums.right} van ${sums.answers} reg), maar vind dieselfde wiskunde moeiliker in 'n storie (${stories.right} van ${stories.answers} reg). Om die vraag saam te lees, en te vra "wat moet ons uitvind?", help dalk meer as ekstra somme.`,
+  wordProblemsApart: (n, skills) =>
+    `${n} vaar goed met ${list(skills.map(small), "en")}, maar vind dit moeiliker in 'n storie. Ons kan nog nie sê hoekom nie.`,
+  wordProblemsNotYet: (n, skills) =>
+    `Ons weet nog nie hoe ${n} met ${list(skills.map(small), "en")} in 'n storie vaar nie.`,
   nextSteps: (n) => `${n} se volgende stappe`,
   none: (grade) =>
     `Daar is nog geen toets-jouself vir Graad ${grade} nie. Die eerste een is vir Graad 6-breuke.`,

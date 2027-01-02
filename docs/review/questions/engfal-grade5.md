@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade5.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+278 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28f: English First Additional Language Grade 5, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c), in simpler English than Home Language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -739,6 +739,20 @@ Written for this app, not copied from a book.
 | Hint                  | Ask: Is it true or made up? Who wrote it, the person or someone else?                                                                                                                                         |
 | Why (after answering) | A diary is written by a person about their own days. A biography is about a real person's life, written by someone else. A story is made up.                                                                  |
 
+### ENGFAL-G5-T1-02-02-Q9: Choose one
+
+|                       | English                                                                |
+| --------------------- | ---------------------------------------------------------------------- |
+| Passage               | t1-farm                                                                |
+| Question              | Who was waiting at the gate with a wide smile?                         |
+| Option a              | Sipho's mother                                                         |
+| Option b              | a farm worker                                                          |
+| Option c              | the driver of the bakkie                                               |
+| Option d ✔            | Aunt Nomvula                                                           |
+| Answer                | Aunt Nomvula                                                           |
+| Hint                  | Find the sentence with the word 'gate' in it.                          |
+| Why (after answering) | The text says: Aunt Nomvula was waiting at the gate with a wide smile. |
+
 ## ENGFAL-G5-T1-02-03
 
 ### ENGFAL-G5-T1-02-03-Q1: Choose one
@@ -858,6 +872,34 @@ Written for this app, not copied from a book.
 | Hint                                  | Read what Chloe says after she smiles.                                                   |
 | Why (after answering)                 | False. Chloe said, 'Tomorrow we will make a bigger one.' She did not give up.            |
 | Mix-up if true: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show. |
+
+### ENGFAL-G5-T1-02-03-Q9: Choose one
+
+|                       | English                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-story                                                                                                 |
+| Question              | Why did Sophie make the small cards?                                                                     |
+| Option a ✔            | She wanted to help Ethan practise.                                                                       |
+| Option b              | She also had a big test the next day.                                                                    |
+| Option c              | She was planning a birthday party.                                                                       |
+| Option d              | She wanted to win a prize at school.                                                                     |
+| Answer                | She wanted to help Ethan practise.                                                                       |
+| Hint                  | What did she write on the cards? What was Ethan worried about?                                           |
+| Why (after answering) | Ethan was worried about spelling. Sophie wrote a word on each card, and they used the cards to practise. |
+
+### ENGFAL-G5-T1-02-03-Q10: Choose one
+
+|                       | English                                                                                        |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| Passage               | t1-kite                                                                                        |
+| Question              | Why did Oliver start to cry?                                                                   |
+| Option a              | He had cut his hand on a thorn.                                                                |
+| Option b              | Chloe had shouted at him.                                                                      |
+| Option c              | The wind had blown him over.                                                                   |
+| Option d ✔            | The kite they made was broken.                                                                 |
+| Answer                | The kite they made was broken.                                                                 |
+| Hint                  | Read the sentence just before he cries.                                                        |
+| Why (after answering) | The kite crashed into a thorn tree and tore. He and Chloe had made it together, so he was sad. |
 
 ## ENGFAL-G5-T1-02-04
 
@@ -984,6 +1026,36 @@ Written for this app, not copied from a book.
 | Mix-up if a: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word. |
 | Mix-up if b: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word. |
 | Mix-up if d: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word. |
+
+### ENGFAL-G5-T1-02-04-Q9: Choose one
+
+|                             | English                                                                                                               |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Passage                     | t1-news                                                                                                               |
+| Question                    | How many computers does the new library have?                                                                         |
+| Option a                    | three                                                                                                                 |
+| Option b ✔                  | ten                                                                                                                   |
+| Option c                    | seventeen                                                                                                             |
+| Option d                    | five thousand                                                                                                         |
+| Answer                      | ten                                                                                                                   |
+| Hint                        | There are many numbers in the article. Look for the word 'computers'.                                                 |
+| Why (after answering)       | The article says the library has more than 5 000 books and ten computers. Three is how many books a child can borrow. |
+| Mix-up if a: DETAIL_MISREAD | Picks a different detail from the text, table or graph than the one the question asks about.                          |
+| Mix-up if d: DETAIL_MISREAD | Picks a different detail from the text, table or graph than the one the question asks about.                          |
+
+### ENGFAL-G5-T1-02-04-Q10: Choose one
+
+|                       | English                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-river                                                                                                  |
+| Question              | Why will the learners put up signs at the river?                                                          |
+| Option a              | to show people where to swim                                                                              |
+| Option b ✔            | to ask people not to drop rubbish there                                                                   |
+| Option c              | to tell people the name of the river                                                                      |
+| Option d              | to thank the principal                                                                                    |
+| Answer                | to ask people not to drop rubbish there                                                                   |
+| Hint                  | Read the words that will be on the signs.                                                                 |
+| Why (after answering) | The signs will say: Keep our river clean! The learners hope that people will then leave no rubbish there. |
 
 ## ENGFAL-G5-T1-02-05
 
@@ -2404,6 +2476,50 @@ The gap is shown as `___`.
 | Mix-up if b: PRONOUN_MIXED | Uses a pronoun of another kind or number than the sentence needs (for example 'us' for 'we', or 'himself' for a girl). |
 | Mix-up if c: PRONOUN_MIXED | Uses a pronoun of another kind or number than the sentence needs (for example 'us' for 'we', or 'himself' for a girl). |
 
+### ENGFAL-G5-T2-04-02-Q9: Choose one
+
+|                                  | English                                                                                                     |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                         | Which one is a compound sentence?                                                                           |
+| Option a                         | The tired children sat on the grass.                                                                        |
+| Option b ✔                       | The bus was full, so we walked home.                                                                        |
+| Option c                         | After the long walk, we drank cold water.                                                                   |
+| Option d                         | Because the bus was full.                                                                                   |
+| Answer                           | The bus was full, so we walked home.                                                                        |
+| Hint                             | Cut the sentence at the joining word. Can you say both parts alone?                                         |
+| Why (after answering)            | 'The bus was full' and 'we walked home' can both stand alone, and 'so' joins them. That makes it compound.  |
+| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
+
+### ENGFAL-G5-T2-04-02-Q10: Choose one
+
+|                                  | English                                                                                                     |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                         | Which one is a simple sentence?                                                                             |
+| Option a                         | My cousin plays the drum and I sing.                                                                        |
+| Option b                         | I sing when my cousin plays the drum.                                                                       |
+| Option c ✔                       | My cousin plays the drum in the hall.                                                                       |
+| Option d                         | My cousin plays well, but he is shy.                                                                        |
+| Answer                           | My cousin plays the drum in the hall.                                                                       |
+| Hint                             | Count the verbs. A simple sentence has one part only.                                                       |
+| Why (after answering)            | This sentence has one verb, 'plays', and one part. Each of the others has two parts with a joining word.    |
+| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
+| Mix-up if d: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
+
+### ENGFAL-G5-T2-04-02-Q11: Choose one
+
+|                                  | English                                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                         | Which one makes 'The lights went out' part of a compound sentence?                                                             |
+| Option a ✔                       | The lights went out, and Dad lit a lamp.                                                                                       |
+| Option b                         | All the lights went out in our long street.                                                                                    |
+| Option c                         | The lights went out after supper.                                                                                              |
+| Answer                           | The lights went out, and Dad lit a lamp.                                                                                       |
+| Hint                             | Look for a second part that has its own verb.                                                                                  |
+| Why (after answering)            | 'Dad lit a lamp' has its own verb and can stand alone. 'And' joins it to 'The lights went out'. The others have one part only. |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex.                    |
+| Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex.                    |
+
 ## ENGFAL-G5-T2-04-03
 
 ### ENGFAL-G5-T2-04-03-Q1: Choose one
@@ -2517,6 +2633,26 @@ The gap is shown as `___`.
 | Answer                | Please pass the salt., Wash your hands.                                                                                               |
 | Hint                  | A command tells someone to do something.                                                                                              |
 | Why (after answering) | 'Wash your hands' and 'Please pass the salt' tell someone to do something. The others are a statement, a question and an exclamation. |
+
+### ENGFAL-G5-T2-04-03-Q9: True or false
+
+|                                      | English                                                                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                             | True or false: 'The old clock on the wall stopped at midnight' is a simple sentence.                        |
+| Answer                               | True                                                                                                        |
+| Hint                                 | A long sentence can still have only one part. Count the verbs.                                              |
+| Why (after answering)                | There is one verb, 'stopped'. 'On the wall' and 'at midnight' have no verb, so there is only one part.      |
+| Mix-up if false: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
+
+### ENGFAL-G5-T2-04-03-Q10: True or false
+
+|                                      | English                                                                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                             | True or false: 'Themba kicked the ball, but the goalkeeper caught it' is a compound sentence.               |
+| Answer                               | True                                                                                                        |
+| Hint                                 | Say the part before 'but' alone. Then say the part after it alone.                                          |
+| Why (after answering)                | Both parts can stand alone: Themba kicked the ball. The goalkeeper caught it. The word 'but' joins them.    |
+| Mix-up if false: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
 
 ## ENGFAL-G5-T2-04-04
 
@@ -3359,6 +3495,22 @@ The gap is shown as `___`.
 | Mix-up if c: FIGURE_OF_SPEECH_MIXED | Mixes up personification, alliteration, assonance, simile and metaphor, or sees one in a plain sentence.              |
 | Mix-up if d: FIGURE_OF_SPEECH_MIXED | Mixes up personification, alliteration, assonance, simile and metaphor, or sees one in a plain sentence.              |
 
+### ENGFAL-G5-T3-04-02-Q9: Word bank
+
+|                              | English                                                                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                     | Next Friday Dad ___ the garden gate.                                                                                                                                |
+| Option a                     | painted                                                                                                                                                             |
+| Option b ✔                   | will paint                                                                                                                                                          |
+| Option c                     | painting                                                                                                                                                            |
+| Answer                       | will paint                                                                                                                                                          |
+| Hint                         | Has next Friday come yet?                                                                                                                                           |
+| Why (after answering)        | Next Friday must still come. For the future we use 'will' and the plain verb: 'will paint'.                                                                         |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                                                                         |
+| Mix-up if c: VERB_FORM_MIXED | Uses a verb form that does not fit, for example 'writed' for 'wrote', or mixes up a finite verb, an infinitive (to + verb) and a gerund (-ing word used as a noun). |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G5-T3-04-03
 
 ### ENGFAL-G5-T3-04-03-Q1: Word bank
@@ -3477,6 +3629,24 @@ The gap is shown as `___`.
 | Mix-up if b: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                         |
 | Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                         |
 | Mix-up if d: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                         |
+
+### ENGFAL-G5-T3-04-03-Q9: Word bank
+
+|                              | English                                                                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                     | Last month the farmer ___ two new goats.                                                                                                                            |
+| Option a                     | buys                                                                                                                                                                |
+| Option b                     | buyed                                                                                                                                                               |
+| Option c                     | will buy                                                                                                                                                            |
+| Option d ✔                   | bought                                                                                                                                                              |
+| Answer                       | bought                                                                                                                                                              |
+| Hint                         | Is last month over? 'Buy' has its own past form.                                                                                                                    |
+| Why (after answering)        | Last month is over. The past form of 'buy' is 'bought'.                                                                                                             |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                                                                         |
+| Mix-up if b: VERB_FORM_MIXED | Uses a verb form that does not fit, for example 'writed' for 'wrote', or mixes up a finite verb, an infinitive (to + verb) and a gerund (-ing word used as a noun). |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                                                                         |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G5-T3-04-04
 
@@ -3713,6 +3883,38 @@ The gap is shown as `___`.
 | Mix-up if a: RHYME_SPELLING | Thinks words rhyme because they start the same or look alike, instead of listening for the same end sound. |
 | Mix-up if b: RHYME_SPELLING | Thinks words rhyme because they start the same or look alike, instead of listening for the same end sound. |
 | Mix-up if c: RHYME_SPELLING | Thinks words rhyme because they start the same or look alike, instead of listening for the same end sound. |
+
+### ENGFAL-G5-T3-04-05-Q9: Word bank
+
+|                          | English                                                                                             |
+| ------------------------ | --------------------------------------------------------------------------------------------------- |
+| Question                 | The ducklings ___ in the puddle right now.                                                          |
+| Option a ✔               | are swimming                                                                                        |
+| Option b                 | swam                                                                                                |
+| Option c                 | will swim                                                                                           |
+| Answer                   | are swimming                                                                                        |
+| Hint                     | Two words in the sentence tell you when.                                                            |
+| Why (after answering)    | 'Right now' means it is happening as we speak. We say 'are' and the verb with -ing: 'are swimming'. |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                         |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                         |
+
+The gap is shown as `___`.
+
+### ENGFAL-G5-T3-04-05-Q10: Word bank
+
+|                                     | English                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                            | Please whisper. The baby ___ at the moment.                                           |
+| Option a                            | slept                                                                                 |
+| Option b                            | are sleeping                                                                          |
+| Option c ✔                          | is sleeping                                                                           |
+| Answer                              | is sleeping                                                                           |
+| Hint                                | When is 'at the moment'? How many babies are there?                                   |
+| Why (after answering)               | 'At the moment' means now. There is one baby, so we say 'is sleeping'.                |
+| Mix-up if a: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                           |
+| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G5-T4-02-01
 

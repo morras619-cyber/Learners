@@ -25,18 +25,18 @@ Note: Stage 39c draft: Life Skills Grade 2 from the CAPS (2011), Beginning Knowl
 | Hint                  | Growth, energy and health.                                           | Groei, energie en gesondheid.                                       |
 | Why (after answering) | Milk helps us grow, bread gives energy and fruit keeps us healthy.   | Melk help ons groei, brood gee energie en vrugte hou ons gesond.    |
 
-### LS-G2-T1-01-01-Q2: Choose one
+### LS-G2-T1-01-01-Q2v2: Choose one
 
-|                       | English                                    | Afrikaans                                        |
-| --------------------- | ------------------------------------------ | ------------------------------------------------ |
-| Question              | Which food gives us energy?                | Watter voedsel gee ons energie?                  |
-| Option a ✔            | 🍞 bread                                   | 🍞 brood                                         |
-| Option b              | 🍬 sweets                                  | 🍬 lekkers                                       |
-| Option c              | 🍫 chocolate                               | 🍫 sjokolade                                     |
-| Option d              | 🍦 ice cream                               | 🍦 roomys                                        |
-| Answer                | bread                                      | brood                                            |
-| Hint                  | It is healthy and filling.                 | Dit is gesond en maak versadig.                  |
-| Why (after answering) | Bread gives us energy. Sweets are a treat. | Brood gee ons energie. Lekkers is iets vir soms. |
+|                       | English                                                                    | Afrikaans                                                                 |
+| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Question              | Which food is mainly for energy?                                           | Watter voedsel is veral vir energie?                                      |
+| Option a              | 🥕 carrot                                                                  | 🥕 wortel                                                                 |
+| Option b              | 🥚 egg                                                                     | 🥚 eier                                                                   |
+| Option c ✔            | 🍞 bread                                                                   | 🍞 brood                                                                  |
+| Option d              | 🥦 broccoli                                                                | 🥦 broccoli                                                               |
+| Answer                | bread                                                                      | brood                                                                     |
+| Hint                  | Think of food that gives us power to play.                                 | Dink aan kos wat ons krag gee om te speel.                                |
+| Why (after answering) | Bread is mainly for energy. Eggs help us grow. Vegetables keep us healthy. | Brood is veral vir energie. Eiers help ons groei. Groente hou ons gesond. |
 
 ### LS-G2-T1-01-01-Q3: True or false
 

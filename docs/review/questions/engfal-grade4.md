@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade4.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+274 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28e: English First Additional Language Grade 4, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c), in simpler English than Home Language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -701,6 +701,20 @@ Written for this app, not copied from a book.
 | Answer                | Who wrote the diary? – Ayanda; When? – Monday, 3 February; Where? – at a new school in Mthatha; Why was Ayanda happy at the end? – Sophie became her friend |
 | Hint                  | Look at the date, the first paragraph and the second paragraph.                                                                                             |
 | Why (after answering) | Ayanda wrote it on Monday, 3 February, about her new school in Mthatha. She was happy because Sophie became her friend.                                     |
+
+### ENGFAL-G4-T1-02-02-Q9: Choose one
+
+|                       | English                                                   |
+| --------------------- | --------------------------------------------------------- |
+| Passage               | t1-novelette                                              |
+| Question              | What colour was the goat that Thabo looked for?           |
+| Option a              | brown                                                     |
+| Option b              | black                                                     |
+| Option c              | grey                                                      |
+| Option d ✔            | white                                                     |
+| Answer                | white                                                     |
+| Hint                  | Find the sentence that says how Gogo felt about the goat. |
+| Why (after answering) | The story says: Gogo loved that little white goat.        |
 
 ## ENGFAL-G4-T1-02-03
 
@@ -1790,6 +1804,16 @@ The gap is shown as `___`.
 | Mix-up if b: NOT_IN_TEXT    | Chooses an answer that sounds likely but that the text does not say or show.                    |
 | Mix-up if d: DETAIL_MISREAD | Picks a different detail from the text or table than the one the question asks about.           |
 
+### ENGFAL-G4-T2-02-01-Q9: True or false
+
+|                       | English                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| Passage               | t2-limerick                                                                                         |
+| Question              | True or false: The monkey ate bananas only in the morning.                                          |
+| Answer                | False                                                                                               |
+| Hint                  | Look at line 2. It names two times of the day.                                                      |
+| Why (after answering) | He liked bananas 'for breakfast and tea'. Breakfast is in the morning, but tea is later in the day. |
+
 ## ENGFAL-G4-T2-02-02
 
 ### ENGFAL-G4-T2-02-02-Q1: Choose one
@@ -1909,6 +1933,17 @@ The gap is shown as `___`.
 | Mix-up if a: COMPARE_ADDED  | Adds two numbers from a table when the question asks how many more one has than the other. |
 | Mix-up if c: DETAIL_MISREAD | Picks a different detail from the text or table than the one the question asks about.      |
 | Mix-up if d: DETAIL_MISREAD | Picks a different detail from the text or table than the one the question asks about.      |
+
+### ENGFAL-G4-T2-02-02-Q9: True or false
+
+|                                | English                                                                                |
+| ------------------------------ | -------------------------------------------------------------------------------------- |
+| Passage                        | t2-coldfront                                                                           |
+| Question                       | True or false: George will have a warmer morning than Gqeberha.                        |
+| Answer                         | False                                                                                  |
+| Hint                           | Min is the temperature early in the morning. Compare the two towns.                    |
+| Why (after answering)          | Look at the Min column. George has 8 °C and Gqeberha has 10 °C, so Gqeberha is warmer. |
+| Mix-up if true: DETAIL_MISREAD | Picks a different detail from the text or table than the one the question asks about.  |
 
 ## ENGFAL-G4-T2-02-03
 
@@ -2032,6 +2067,16 @@ The gap is shown as `___`.
 | Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                       |
 | Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                       |
 | Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                       |
+
+### ENGFAL-G4-T2-02-03-Q9: True or false
+
+|                       | English                                                     |
+| --------------------- | ----------------------------------------------------------- |
+| Passage               | t2-jersey                                                   |
+| Question              | True or false: Alex's name is on the inside of his jersey.  |
+| Answer                | True                                                        |
+| Hint                  | Ethan asks what the jersey looks like. Read what Alex says. |
+| Why (after answering) | Alex says: It is green, and my name is written inside.      |
 
 ## ENGFAL-G4-T2-02-04
 
@@ -3863,6 +3908,34 @@ The gap is shown as `___`.
 | Mix-up if b: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                      |
 | Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                     |
 
+### ENGFAL-G4-T4-02-01-Q9: Choose one
+
+|                       | English                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Passage               | t4-storm                                                                           |
+| Question              | What did Lucy put the clothes in?                                                  |
+| Option a              | a cupboard                                                                         |
+| Option b              | a plastic bag                                                                      |
+| Option c ✔            | a basket                                                                           |
+| Option d              | a bucket                                                                           |
+| Answer                | a basket                                                                           |
+| Hint                  | Read the part about the wind and the first raindrops again.                        |
+| Why (after answering) | The story says she grabbed the clothes one by one and pushed them into the basket. |
+
+### ENGFAL-G4-T4-02-01-Q10: Choose one
+
+|                       | English                                                               |
+| --------------------- | --------------------------------------------------------------------- |
+| Passage               | t4-story                                                              |
+| Question              | Why did Mama tell Emma to hurry?                                      |
+| Option a              | The puppy was hungry.                                                 |
+| Option b              | Breakfast was getting cold.                                           |
+| Option c              | It was starting to rain.                                              |
+| Option d ✔            | The taxi was on its way.                                              |
+| Answer                | The taxi was on its way.                                              |
+| Hint                  | Read Mama's words again. What does she say after 'Hurry, Emma!'?      |
+| Why (after answering) | Mama calls: 'The taxi is coming!' Emma could miss her ride to school. |
+
 ## ENGFAL-G4-T4-02-02
 
 ### ENGFAL-G4-T4-02-02-Q1: Choose one
@@ -3985,6 +4058,48 @@ The gap is shown as `___`.
 | Hint                        | Read the stage direction near the end.                                       |
 | Why (after answering)       | False. Liam walks onto the stage and sings, and everyone claps loudly.       |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G4-T4-02-02-Q9: Choose one
+
+|                       | English                                                                                        |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| Passage               | t4-talent                                                                                      |
+| Question              | Where does Liam stand before he sings?                                                         |
+| Option a ✔            | behind the curtain                                                                             |
+| Option b              | next to the door                                                                               |
+| Option c              | outside the hall                                                                               |
+| Option d              | between the people                                                                             |
+| Answer                | behind the curtain                                                                             |
+| Hint                  | Read the first words in brackets. They tell you where he is.                                   |
+| Why (after answering) | The first stage direction says: Liam stands behind the curtain. Later he walks onto the stage. |
+
+### ENGFAL-G4-T4-02-02-Q10: Choose one
+
+|                       | English                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------- |
+| Passage               | t4-play                                                                             |
+| Question              | Why does the farmer call his wife?                                                  |
+| Option a              | He wants her to cook the big carrot.                                                |
+| Option b ✔            | He cannot pull the carrot out alone.                                                |
+| Option c              | He wants her to hold the dog.                                                       |
+| Option d              | He has hurt his hand.                                                               |
+| Answer                | He cannot pull the carrot out alone.                                                |
+| Hint                  | The farmer pulls. What does the carrot do?                                          |
+| Why (after answering) | The carrot does not move when he pulls. He says it is too big and asks her to help. |
+
+### ENGFAL-G4-T4-02-02-Q11: Choose one
+
+|                       | English                                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Passage               | t4-talent                                                                                                      |
+| Question              | Why does Chloe tell Liam to look only at her?                                                                  |
+| Option a              | She wants to sing the song with him.                                                                           |
+| Option b              | She cannot hear him well.                                                                                      |
+| Option c ✔            | She wants him to feel less afraid.                                                                             |
+| Option d              | She has his microphone.                                                                                        |
+| Answer                | She wants him to feel less afraid.                                                                             |
+| Hint                  | What is Liam afraid of? Whom does Chloe tell him not to look at?                                               |
+| Why (after answering) | Liam is afraid that everyone will laugh. If he looks at his friend and not at the people, he will feel braver. |
 
 ## ENGFAL-G4-T4-02-03
 
@@ -4111,6 +4226,20 @@ The gap is shown as `___`.
 | Mix-up if a: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                           |
 | Mix-up if b: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                           |
 | Mix-up if d: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                           |
+
+### ENGFAL-G4-T4-02-03-Q9: Choose one
+
+|                       | English                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| Passage               | t4-news                                                                              |
+| Question              | Who gave the trees to the school?                                                    |
+| Option a              | the learners' parents                                                                |
+| Option b ✔            | a local nursery                                                                      |
+| Option c              | the reporter                                                                         |
+| Option d              | a farmer from Polokwane                                                              |
+| Answer                | a local nursery                                                                      |
+| Hint                  | A nursery can also be a place that grows and sells plants. Look for the word 'gave'. |
+| Why (after answering) | The article says: A local nursery gave the trees.                                    |
 
 ## ENGFAL-G4-T4-04-01
 

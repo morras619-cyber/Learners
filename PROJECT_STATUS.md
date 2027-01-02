@@ -2,7 +2,8 @@
 
 **Read this first** at the start of any session, after `AGENTS.md`, `CLAUDE.md` and
 `docs/learners-philosophy.md`. It says what is authoritative, what is experimental or inactive,
-what is protected, and what comes next. Last updated: 22 December 2026.
+what is protected, and what comes next. Last updated: 1 January 2027
+(preview baseline `integration` at `b736139`, content `263e9fef…`, FD-0128).
 
 - The full milestone history (MIF1-MIF3, K4, D1-D3, G3-G5, A1, the pilot, the simulations and
   the decisions of 10-22 December 2026) is kept unchanged in
@@ -137,7 +138,8 @@ A guard test (`src/learning/next/shadow.test.ts`) fails if any app file outside
 
 **Since 1 January 2027 the first educational priority is Universal Educational Intelligence** (#6, FD-0123, FD-0124), with
 Wraggies Marking Intelligence (#130). Coverage register: `docs/review/uei1/`; what comes next: `docs/specs/uei2-uei3-specification.md`.
-UEI2 and UEI3 start once ChatGPT has accepted UEI1. Nothing of it is active.
+UEI1, UEI2, UEI3 and the safeguards are on the preview (FD-0128). The next joined version is `feature/uei-next`. Since FD-0127 the work goes wide:
+[docs/specs/uei-scale-plan.md](docs/specs/uei-scale-plan.md). Nothing of it is active.
 
 1. One application and one permanent preview (`integration`, website and phone, one backend).
 2. Same-day teaching (day-one teaching, engine v4.5).

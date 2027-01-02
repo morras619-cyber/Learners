@@ -1289,22 +1289,22 @@
       }
     },
     {
-      "id": "AFRFAL-G3-T1-02-34-Q6",
+      "id": "AFRFAL-G3-T1-02-34-Q6v2",
       "objective": "AFRFAL-G3-T1-02-34",
       "format": "word_bank",
       "af": {
-        "prompt": "Die klas ___ vandag die nuwe juffrou.",
+        "prompt": "Kom ___ my nuwe maat, Neo!",
         "options": {
-          "a": "ontmoet",
-          "b": "vergewe",
-          "c": "terg"
+          "a": "geduldig",
+          "b": "ontmoet",
+          "c": "skaam"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Die klas sien die nuwe juffrou vir die eerste keer: hulle ontmoet haar."
+        "why": "Ontmoet beteken om iemand vir die eerste keer te sien en te groet."
       },
-      "answer": "a",
+      "answer": "b",
       "mixUps": {
-        "b": "SIN_PAS_NIE",
+        "a": "SIN_PAS_NIE",
         "c": "SIN_PAS_NIE"
       }
     },
@@ -3601,36 +3601,36 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T1-07-01-Q2",
+      "id": "AFRFAL-G3-T1-07-01-Q2v2",
       "objective": "AFRFAL-G3-T1-07-01",
       "format": "word_bank",
       "af": {
-        "prompt": "Sipho het ___ hond gewas.",
-        "options": {
-          "a": "sy",
-          "b": "haar",
-          "c": "ons"
-        },
-        "hint": "Lees die sin. Watter woord pas?",
-        "why": "Sipho is 'n seun: sy hond."
-      },
-      "answer": "a"
-    },
-    {
-      "id": "AFRFAL-G3-T1-07-01-Q3",
-      "objective": "AFRFAL-G3-T1-07-01",
-      "format": "word_bank",
-      "af": {
-        "prompt": "Lerato soek ___ skoen.",
+        "prompt": "Die fiets behoort aan die seun. Dit is ___ fiets.",
         "options": {
           "a": "haar",
           "b": "sy",
-          "c": "my"
+          "c": "ons"
         },
-        "hint": "Lees die sin. Watter woord pas?",
-        "why": "Lerato is 'n meisie: haar skoen."
+        "hint": "Lees die eerste sin weer. Wie se fiets is dit?",
+        "why": "Die fiets behoort aan 'n seun: dit is sy fiets."
       },
-      "answer": "a"
+      "answer": "b"
+    },
+    {
+      "id": "AFRFAL-G3-T1-07-01-Q3v2",
+      "objective": "AFRFAL-G3-T1-07-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die meisie pak ___ eie tas.",
+        "options": {
+          "a": "my",
+          "b": "sy",
+          "c": "haar"
+        },
+        "hint": "Wie se tas is dit? Let op die woord 'eie'.",
+        "why": "'Eie' sê die tas behoort aan die meisie self: haar eie tas."
+      },
+      "answer": "c"
     },
     {
       "id": "AFRFAL-G3-T1-07-01-Q4",
@@ -3673,28 +3673,28 @@
       }
     },
     {
-      "id": "AFRFAL-G3-T1-07-01-Q6",
+      "id": "AFRFAL-G3-T1-07-01-Q6v2",
       "objective": "AFRFAL-G3-T1-07-01",
       "format": "match",
       "af": {
-        "prompt": "Wie se bal is dit?",
+        "prompt": "Wie se hoed is dit?",
         "options": {
-          "a": "Sipho",
-          "b": "Lerato",
+          "a": "Oupa",
+          "b": "die meisie",
           "c": "Ben en Sara"
         },
         "targets": {
-          "1": "hulle bal",
-          "2": "sy bal",
-          "3": "haar bal"
+          "1": "haar hoed",
+          "2": "hulle hoed",
+          "3": "sy hoed"
         },
-        "hint": "Dink: is dit een seun, een meisie of meer as een?",
-        "why": "Sipho se bal is sy bal. Lerato se bal is haar bal. Ben en Sara se bal is hulle bal."
+        "hint": "Dink: is dit een man, een meisie of meer as een?",
+        "why": "Oupa se hoed is sy hoed. Die meisie se hoed is haar hoed. Ben en Sara se hoed is hulle hoed."
       },
       "answer": {
-        "a": "2",
-        "b": "3",
-        "c": "1"
+        "a": "3",
+        "b": "1",
+        "c": "2"
       }
     },
     {
@@ -3732,20 +3732,20 @@
       }
     },
     {
-      "id": "AFRFAL-G3-T1-07-02-Q1",
+      "id": "AFRFAL-G3-T1-07-02-Q1v2",
       "objective": "AFRFAL-G3-T1-07-02",
       "format": "word_bank",
       "af": {
-        "prompt": "Thabo is moeg. ___ slaap.",
+        "prompt": "Die seun is dors. ___ drink water.",
         "options": {
-          "a": "Hy",
-          "b": "Sy",
-          "c": "Ons"
+          "a": "Sy",
+          "b": "Hy",
+          "c": "Hom"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Thabo is 'n seun: hy slaap."
+        "why": "Die sin gaan oor een seun: hy drink water."
       },
-      "answer": "a"
+      "answer": "b"
     },
     {
       "id": "AFRFAL-G3-T1-07-02-Q2",
@@ -3780,23 +3780,23 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T1-07-02-Q4",
+      "id": "AFRFAL-G3-T1-07-02-Q4v2",
       "objective": "AFRFAL-G3-T1-07-02",
       "format": "word_bank",
       "af": {
-        "prompt": "Zola lees 'n grappige boek. ___ lag.",
+        "prompt": "Die meisie is bly. ___ lees haar eie boek.",
         "options": {
-          "a": "Sy",
-          "b": "Hy",
-          "c": "Hulle"
+          "a": "Hy",
+          "b": "Hulle",
+          "c": "Sy"
         },
-        "hint": "Lees die sin. Watter woord pas?",
-        "why": "Zola is een meisie: sy lag."
+        "hint": "Oor wie gaan die sin? Wie se boek is dit?",
+        "why": "Die sin gaan oor een meisie: sy lees haar eie boek."
       },
-      "answer": "a",
+      "answer": "c",
       "mixUps": {
-        "b": "VOORNAAMWOORD",
-        "c": "VOORNAAMWOORD"
+        "a": "VOORNAAMWOORD",
+        "b": "VOORNAAMWOORD"
       }
     },
     {
@@ -3820,28 +3820,28 @@
       }
     },
     {
-      "id": "AFRFAL-G3-T1-07-02-Q6",
+      "id": "AFRFAL-G3-T1-07-02-Q6v2",
       "objective": "AFRFAL-G3-T1-07-02",
       "format": "match",
       "af": {
         "prompt": "Watter woord pas?",
         "options": {
-          "a": "Ma en Pa",
-          "b": "Lina",
-          "c": "Ben"
+          "a": "die kinders",
+          "b": "die meisie",
+          "c": "die seun"
         },
         "targets": {
-          "1": "sy",
-          "2": "hy",
+          "1": "hy",
+          "2": "sy",
           "3": "hulle"
         },
         "hint": "Dink: een seun, een meisie, of meer as een?",
-        "why": "Ma en Pa is hulle. Lina is sy. Ben is hy."
+        "why": "Die kinders is hulle. Die meisie is sy. Die seun is hy."
       },
       "answer": {
         "a": "3",
-        "b": "1",
-        "c": "2"
+        "b": "2",
+        "c": "1"
       }
     },
     {
@@ -5811,7 +5811,7 @@
       }
     },
     {
-      "id": "AFRFAL-G3-T2-02-42-Q6",
+      "id": "AFRFAL-G3-T2-02-42-Q6v2",
       "objective": "AFRFAL-G3-T2-02-42",
       "format": "match",
       "af": {
@@ -5821,15 +5821,15 @@
           "b": "broer"
         },
         "targets": {
-          "1": "Ben is Lina se ___.",
-          "2": "Lina is Ben se ___."
+          "1": "Die meisie is Ben se ___.",
+          "2": "Die seun is Lina se ___."
         },
         "hint": "Lees elke sin met die woord in.",
-        "why": "Lina is 'n meisie: sy is Ben se suster. Ben is 'n seun: hy is Lina se broer."
+        "why": "Suster is vir 'n meisie: die meisie is Ben se suster. Broer is vir 'n seun: die seun is Lina se broer."
       },
       "answer": {
-        "a": "2",
-        "b": "1"
+        "a": "1",
+        "b": "2"
       }
     },
     {
@@ -8331,20 +8331,20 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T2-06-01-Q3",
+      "id": "AFRFAL-G3-T2-06-01-Q3v2",
       "objective": "AFRFAL-G3-T2-06-01",
       "format": "word_bank",
       "af": {
-        "prompt": "Elke dag ___ ek my boek.",
+        "prompt": "Elke dag ___ ons saam in die klas.",
         "options": {
-          "a": "lees",
-          "b": "gelees",
+          "a": "gesing",
+          "b": "sing",
           "c": "het"
         },
-        "hint": "Lees die sin. Watter woord pas?",
-        "why": "Elke dag lees ek: teenwoordige tyd."
+        "hint": "Lees die hele sin hardop met elke woord.",
+        "why": "Elke dag sing ons: teenwoordige tyd."
       },
-      "answer": "a"
+      "answer": "b"
     },
     {
       "id": "AFRFAL-G3-T2-06-01-Q4",
@@ -18684,36 +18684,36 @@
       }
     },
     {
-      "id": "AFRFAL-G3-T4-06-07-Q1",
+      "id": "AFRFAL-G3-T4-06-07-Q1v2",
       "objective": "AFRFAL-G3-T4-06-07",
       "format": "word_bank",
       "af": {
-        "prompt": "Lerato is siek. ___ bly by die huis.",
+        "prompt": "Die meisie is siek. ___ bly in die bed.",
         "options": {
           "a": "Sy",
           "b": "Hy",
-          "c": "Ons"
+          "c": "My"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Lerato is 'n meisie: sy."
+        "why": "Die sin gaan oor een meisie: sy bly in die bed."
       },
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T4-06-07-Q2",
+      "id": "AFRFAL-G3-T4-06-07-Q2v2",
       "objective": "AFRFAL-G3-T4-06-07",
       "format": "word_bank",
       "af": {
-        "prompt": "Sipho lees. ___ lees 'n storie.",
+        "prompt": "Die seun hou van boeke. ___ lees 'n storie.",
         "options": {
-          "a": "Hy",
+          "a": "My",
           "b": "Sy",
-          "c": "Hulle"
+          "c": "Hy"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Sipho is 'n seun: hy."
+        "why": "Die sin gaan oor een seun: hy lees 'n storie."
       },
-      "answer": "a"
+      "answer": "c"
     },
     {
       "id": "AFRFAL-G3-T4-06-07-Q3",
@@ -22231,6 +22231,63 @@
     {
       "objective": "AFRFAL-G3-T4-06-10",
       "why": "Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRFAL-G3-T1-07-02-Q1",
+      "by": "AFRFAL-G3-T1-07-02-Q1v2",
+      "why": "A name does not tell a gender, so hy and sy (or sy and haar) were both right; the sentence itself now says it."
+    },
+    {
+      "id": "AFRFAL-G3-T1-07-02-Q4",
+      "by": "AFRFAL-G3-T1-07-02-Q4v2",
+      "why": "A name does not tell a gender, so hy and sy (or sy and haar) were both right; the sentence itself now says it."
+    },
+    {
+      "id": "AFRFAL-G3-T1-07-02-Q6",
+      "by": "AFRFAL-G3-T1-07-02-Q6v2",
+      "why": "A name does not tell a gender, so hy and sy (or sy and haar) were both right; the sentence itself now says it."
+    },
+    {
+      "id": "AFRFAL-G3-T4-06-07-Q1",
+      "by": "AFRFAL-G3-T4-06-07-Q1v2",
+      "why": "A name does not tell a gender, so hy and sy (or sy and haar) were both right; the sentence itself now says it."
+    },
+    {
+      "id": "AFRFAL-G3-T4-06-07-Q2",
+      "by": "AFRFAL-G3-T4-06-07-Q2v2",
+      "why": "A name does not tell a gender, so hy and sy (or sy and haar) were both right; the sentence itself now says it."
+    },
+    {
+      "id": "AFRFAL-G3-T1-07-01-Q2",
+      "by": "AFRFAL-G3-T1-07-01-Q2v2",
+      "why": "More than one right answer: 'ons hond' also fits, and a name does not tell a gender; the sentence itself now says whose thing it is."
+    },
+    {
+      "id": "AFRFAL-G3-T1-07-01-Q3",
+      "by": "AFRFAL-G3-T1-07-01-Q3v2",
+      "why": "More than one right answer: 'my skoen' also fits, and a name does not tell a gender; the sentence itself now says whose thing it is."
+    },
+    {
+      "id": "AFRFAL-G3-T1-07-01-Q6",
+      "by": "AFRFAL-G3-T1-07-01-Q6v2",
+      "why": "A name does not tell a gender, so hy and sy (or sy and haar) were both right; the sentence itself now says it."
+    },
+    {
+      "id": "AFRFAL-G3-T2-02-42-Q6",
+      "by": "AFRFAL-G3-T2-02-42-Q6v2",
+      "why": "A name does not tell a gender, so suster and broer could both fit; the sentences themselves now say it."
+    },
+    {
+      "id": "AFRFAL-G3-T2-06-01-Q3",
+      "by": "AFRFAL-G3-T2-06-01-Q3v2",
+      "why": "Two right answers: 'Elke dag het ek my boek' is also good Afrikaans; in the new sentence only the present-tense verb fits."
+    },
+    {
+      "id": "AFRFAL-G3-T1-02-34-Q6",
+      "by": "AFRFAL-G3-T1-02-34-Q6v2",
+      "why": "More than one right answer: 'terg' and 'vergewe' also make good sentences; in the new sentence only 'ontmoet' fits."
     }
   ]
 }

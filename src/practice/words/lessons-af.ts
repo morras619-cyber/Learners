@@ -32,10 +32,12 @@ import { TERM_LESSONS_AF } from "./lessons-terms-af";
 import { USAGE_LESSONS_AF } from "./lessons-usage-af";
 import { TEXT_LESSONS_AF } from "./lessons-texts-af";
 import { asksYoung } from "./kinds-young";
+import { AFR_LESSONS_AF, oldRule } from "./lessons-afr-af";
 import { YOUNG_LESSONS_AF } from "./lessons-young-af";
 import { READING_LESSONS_AF } from "./lessons-reading-af";
 import { SECOND_WAYS_AF } from "./lessons-second-af";
 import { LANGUAGE_LESSONS_AF } from "./lessons-language-af";
+import { SUB_LESSONS_AF } from "./lessons-sub-af";
 
 const p = (word: PictureWord, fits: boolean, reply: string) => pic(word, "af", fits, reply);
 const letters = soundOf;
@@ -691,7 +693,7 @@ const opposite: WordLesson[] = [
     ],
     line: "[dik] ———————— ?",
     ends: [
-      card("nuut", false, "Nuut is op 'n ander lyn: nuut en oud."),
+      card("nuut", false, "Nuut sê nie hoe dik iets is nie."),
       card("dun", true, "Ja. Dik, 'n bietjie dik, dun."),
     ],
   }),
@@ -1396,7 +1398,7 @@ const order: WordLesson[] = [
         ),
       ]),
       tell("Lees dit van die begin af: eers, dan, laaste. Kan dit so gebeur?"),
-      tell("Nou jy. Wat het jy heel eerste nodig?"),
+      tell("Nou jy. Wat moet heel eerste kom? Wat kan eers daarna kom?"),
     ],
     another: [
       tryOut("Nog 'n manier: begin by die einde. Wat gebeur heel laaste?", [
@@ -1674,7 +1676,7 @@ const tense: WordLesson[] = [
         "'Gister' alleen is nie genoeg nie. Die werkwoord moet ook verander.",
         "gister + [het ... gekook]",
       ),
-      tell("Nou jy. Soek die werkwoord. Is albei dele daar?"),
+      tell("Nou jy. Is albei dele daar? Staan elkeen op sy plek?"),
     ],
     another: [
       tryOut(
@@ -1686,7 +1688,7 @@ const tense: WordLesson[] = [
         ],
         "Verlede week het Ma pap ___.",
       ),
-      tell("Nou jy. Sê elke sin hardop met 'verlede week'."),
+      tell("Nou jy. Sê elke sin met 'verlede week'. Het 'het' nog 'n werkwoord by hom?"),
     ],
   },
   {
@@ -1840,4 +1842,6 @@ export const LESSONS_AF: WordLesson[] = withSecondWays(SECOND_WAYS_AF, [
   ...TEXT_LESSONS_AF,
   ...YOUNG_LESSONS_AF,
   ...IDEA_LESSONS_AF,
-]);
+  ...AFR_LESSONS_AF,
+  ...SUB_LESSONS_AF,
+]).map(oldRule);

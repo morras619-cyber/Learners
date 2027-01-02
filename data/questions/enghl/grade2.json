@@ -8789,38 +8789,38 @@
       }
     },
     {
-      "id": "ENGHL-G2-T3-04-09-Q1",
+      "id": "ENGHL-G2-T3-04-09-Q1v2",
       "objective": "ENGHL-G2-T3-04-09",
       "format": "word_bank",
       "en": {
-        "prompt": "Zinhle is tall. ___ plays netball.",
+        "prompt": "My sister is in the team. ___ plays netball.",
         "options": {
-          "a": "She",
+          "a": "They",
           "b": "He",
-          "c": "They"
+          "c": "She"
         },
         "hint": "Who or what is the sentence about?",
-        "why": "Zinhle is a girl, so we say she."
+        "why": "A sister is one girl, so we say she."
       },
-      "answer": "a",
+      "answer": "c",
       "mixUps": {
-        "b": "PRONOUN_PERSON",
-        "c": "PRONOUN_PERSON"
+        "a": "PRONOUN_PERSON",
+        "b": "PRONOUN_PERSON"
       }
     },
     {
-      "id": "ENGHL-G2-T3-04-09-Q2",
+      "id": "ENGHL-G2-T3-04-09-Q2v2",
       "objective": "ENGHL-G2-T3-04-09",
       "format": "word_bank",
       "en": {
-        "prompt": "Pieter has a dog. ___ walks it every day.",
+        "prompt": "My uncle has a dog. ___ walks it every day.",
         "options": {
           "a": "He",
           "b": "She",
           "c": "It"
         },
-        "hint": "Who or what is the sentence about?",
-        "why": "Pieter is a boy, so we say he."
+        "hint": "Who walks the dog?",
+        "why": "An uncle is a man, so we say he."
       },
       "answer": "a",
       "mixUps": {
@@ -11919,6 +11919,18 @@
     {
       "objective": "ENGHL-G2-T4-05-06",
       "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "ENGHL-G2-T3-04-09-Q1",
+      "by": "ENGHL-G2-T3-04-09-Q1v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
+    },
+    {
+      "id": "ENGHL-G2-T3-04-09-Q2",
+      "by": "ENGHL-G2-T3-04-09-Q2v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
     }
   ]
 }

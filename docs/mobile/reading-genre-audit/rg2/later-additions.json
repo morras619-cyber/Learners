@@ -1,0 +1,1074 @@
+{
+  "version": "RG2-later-additions-v1",
+  "scope": "Content added after the RG2C freeze. New passages are not part of any genre rollout until an independent genre review accepts them.",
+  "passages": [
+    {
+      "passageId": "AFRFAL-G4-CORE-T1-REENJAS-AF",
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-reenjas",
+      "language": "af",
+      "title": "Die groot reënjas",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "d02b1b473b781165aa6edf6c1b0a7e7230189674c5c3361a30e802dd8d9fcd73",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T1-02-03-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T1-02-03-Q10"
+        }
+      ],
+      "questionSetSha256": "edf874b869643bb6fb5264765c27ddb651ef59a6ee57ebec6414d78cbe658c75"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T1-VOERBAK-AF",
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-voerbak",
+      "language": "af",
+      "title": "Die voëls by ons voerbak",
+      "genre": "data",
+      "subtype": "survey_table",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "cf1d373eafd2deefdb33d1bc2205940f2dc09199a51be837907257e184ae4f89",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T1-02-01-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T1-02-01-Q10"
+        }
+      ],
+      "questionSetSha256": "eb3f30c0aa1b5d05902e03b14142cb7fb5aa6a96e309164b6a44fb92b61fd665"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-TREIN-AF",
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t2-trein",
+      "language": "af",
+      "title": "Die trein",
+      "genre": "poetry",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "55376c07fa89ebee7dd745a260db1c44ad869f5a4282d57edb4d908d46ab89b6",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T2-02-01-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T2-02-01-Q10"
+        }
+      ],
+      "questionSetSha256": "6b4c3692f7b02ee38e96f41a8e7356785b6768feb231fa242a6aa260fc329d25"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-FIETS-AF",
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t2-fiets",
+      "language": "af",
+      "title": "Die pap band",
+      "genre": "dialogue",
+      "subtype": "scripted_dialogue",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "63e1661de925dc6ca647a9a26feed1cf9167b494f8018ad379714702f9ab0d44",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T2-02-03-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T2-02-03-Q10"
+        },
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T2-02-03-Q11"
+        }
+      ],
+      "questionSetSha256": "a5dbe2dac1dec2b478d8ef1465807452ae6f067258b96073d7767a6c7b3b9781"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-BOEKMERK-AF",
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t2-boekmerk",
+      "language": "af",
+      "title": "Maak 'n boekmerk",
+      "genre": "instructions",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "ca683f96bc471216ca1fc384ebd602b7bec6c01df0df54741fd9297648c9afe2",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T2-02-04-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T2-02-04-Q10"
+        }
+      ],
+      "questionSetSha256": "e884de2c4d88becdb05f6718b82d106659dc070618797a95d62bee3f77c3d08f"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-FLITS-AF",
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t4-flits",
+      "language": "af",
+      "title": "Diere op die muur",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "4fc71dc6c05dd8c844bd09be3f46c27abed39dff67a74429d51ee820c4ba67ff",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T4-02-01-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T4-02-01-Q10"
+        },
+        {
+          "source": "data/questions/afrfal/grade4.json",
+          "id": "AFRFAL-G4-T4-02-01-Q11"
+        }
+      ],
+      "questionSetSha256": "fc798ddcd709f9a2d3352d6656ef2ee563aacdb9b27ba88fa00c7b34a4509e6f"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-BANKIE-AF",
+      "source": "data/questions/afrfal/grade5.json",
+      "key": "t1-bankie",
+      "language": "af",
+      "title": "Leerders bou 'n bankie van bottels",
+      "genre": "newspaper",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "454dab4255ca7eb25dff36c4848f6a0e4f5ce6ec0441cc8de251db8b19cef941",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T1-02-04-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T1-02-04-Q10"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T1-02-04-Q11"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T1-02-04-Q12"
+        }
+      ],
+      "questionSetSha256": "b36276b7e7f47d2247d62887338f4113b58df697ca7da1bf833dfbe2c327ca20"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KAMP-AF",
+      "source": "data/questions/afrfal/grade5.json",
+      "key": "t1-kamp",
+      "language": "af",
+      "title": "Uit 'Die eerste kamp' - Hoofstuk 3",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "6c8519d7646134f27cdb960ea73b3e647425ec716eacb2579f5545a316c8bf16",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T1-02-02-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T1-02-02-Q10"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T1-02-02-Q11"
+        }
+      ],
+      "questionSetSha256": "d21fbb80f86eb48704ca54fa6227b19e8545e36accfc7b1ab4ce67a643b681b0"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-DRUP-AF",
+      "source": "data/questions/afrfal/grade5.json",
+      "key": "t2-drup",
+      "language": "af",
+      "title": "Drup, drup, drup (toneel)",
+      "genre": "drama",
+      "subtype": "stage",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "4fe9cc196ed2d66afe2206fa132fd54a4e7e0f62ebbbdbdfda36737c3a60c295",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T2-02-03-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T2-02-03-Q10"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T2-02-03-Q11"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T2-02-03-Q12"
+        }
+      ],
+      "questionSetSha256": "f5bc5d95b9d6ef8309c6fd0f6c34236b99524377e29c4e4bb1ee60ca4aa25aa8"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-GOLWE-AF",
+      "source": "data/questions/afrfal/grade5.json",
+      "key": "t2-golwe",
+      "language": "af",
+      "title": "Die weer: Saterdag 3 Augustus",
+      "genre": "weather",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "1ced25cb642ef35fee208b3250031d066d37ba0b5d8d8613fbb57a8b20f04ea8",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T2-02-02-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T2-02-02-Q10"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T2-02-02-Q11"
+        }
+      ],
+      "questionSetSha256": "0e3f26a9e3bbe7082e904317f7228b5f39da7c51dad2e01a878fe77c1dfc70e9"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T4-DORPSFEES-AF",
+      "source": "data/questions/afrfal/grade5.json",
+      "key": "t4-dorpsfees",
+      "language": "af",
+      "title": "Dorpsfees: program",
+      "genre": "schedule",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "a98e4f9b86cd87898945f59b3270929cd80a12de4611fde4c6d88b9636604784",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T4-02-03-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade5.json",
+          "id": "AFRFAL-G5-T4-02-03-Q10"
+        }
+      ],
+      "questionSetSha256": "817cf5675b85c5d07d547ee6e3f925dafb74c5b60a447f15654c9aee019d48f4"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-VIOOL-AF",
+      "source": "data/questions/afrfal/grade6.json",
+      "key": "t2-viool",
+      "language": "af",
+      "title": "Betyds",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "c96ae86496c84ed0e5ec34b13b191366b99f24b0e10e4eb819fcf3bf3cc5c246",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q10"
+        },
+        {
+          "source": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q11"
+        },
+        {
+          "source": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q12"
+        }
+      ],
+      "questionSetSha256": "cdddd2ea07942259573bc2bf654b9e8ab143ceb6494654e909bb72367cfa01b1"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-MIS-AF",
+      "source": "data/questions/afrfal/grade6.json",
+      "key": "t2-mis",
+      "language": "af",
+      "title": "Die weer: Vrydag 21 Junie",
+      "genre": "weather",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "ebe14d2589944817dee5431f77f6947eafc6dcb899c8e803c8482731764565b6",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-04-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-04-Q10"
+        },
+        {
+          "source": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-04-Q11"
+        }
+      ],
+      "questionSetSha256": "4b9c5adc21c3dfd3559486bb99d2ef558f11e22df1ab711240793be84c7465f4"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T4-TWEEDEKANS-AF",
+      "source": "data/questions/afrfal/grade7.json",
+      "key": "t4-tweedekans",
+      "language": "af",
+      "title": "Advertensie: Tweede Kans Fietse",
+      "genre": "advertisement",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "90d0eb00db9442d6f5438e94309bfbef23eb22b5235699eb70b33bc2e3213e07",
+      "questionSources": [
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-04-Q9"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-04-Q10"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-04-Q11"
+        }
+      ],
+      "questionSetSha256": "34e6f0577e23c48897afbd6cb78d81847f0390f1204826a44759095b793d8ca6"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-BOEKDOKTERS-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-boekdokters",
+      "language": "af",
+      "title": "Plakkaat",
+      "genre": "notice",
+      "subtype": "event_poster",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "7dd1c9f65e96090fc37780589a7a9d5df418ab3be0133f4d2ad71d7e7bd061af",
+      "questionSources": [
+        {
+          "source": "data/questions/afrhl/grade4.json",
+          "id": "AFRHL-G4-T1-02-05-Q9"
+        },
+        {
+          "source": "data/questions/afrhl/grade4.json",
+          "id": "AFRHL-G4-T1-02-05-Q10"
+        }
+      ],
+      "questionSetSha256": "77a38a3f4963fa8a8600cf4caf527fdbae541cd9ff0e711bb0bafd0b53b4c45b"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-STILKLOK-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-stilklok",
+      "language": "af",
+      "title": "Die stil klok",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "1e2c8543a15cfdcf7db246fa18234af36ec3e0665a43101783545022fafe93c4",
+      "questionSources": [
+        {
+          "source": "data/questions/afrhl/grade4.json",
+          "id": "AFRHL-G4-T1-02-03-Q9"
+        },
+        {
+          "source": "data/questions/afrhl/grade4.json",
+          "id": "AFRHL-G4-T1-02-03-Q10"
+        }
+      ],
+      "questionSetSha256": "e88e71b9ccbc7e11d8af23251b1e309a545ae2e3696ff069ab461c2bd2ed0a2a"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-NUWEHUIS-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-nuwehuis",
+      "language": "af",
+      "title": "Uit 'Nommer sewentien' - Hoofstuk 1",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "e699415a193ff053da2a40f43a3d02bd7fbceae962c55f2a9c8d0ece5576bbb1",
+      "questionSources": [
+        {
+          "source": "data/questions/afrhl/grade4.json",
+          "id": "AFRHL-G4-T1-02-02-Q9"
+        }
+      ],
+      "questionSetSha256": "3fd665cf76a031f8a7a6cca085238ee1547565120ba52528bbd4f1b5c8328768"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-LEESBUS-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t4-leesbus",
+      "language": "af",
+      "title": "Ou bus word 'n leeskamer",
+      "genre": "newspaper",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "606056df28d5f6b250aa0b25c022fb6a6f06c1d641ccf7d945592c137659f379",
+      "questionSources": [
+        {
+          "source": "data/questions/afrhl/grade4.json",
+          "id": "AFRHL-G4-T4-02-03-Q9"
+        },
+        {
+          "source": "data/questions/afrhl/grade4.json",
+          "id": "AFRHL-G4-T4-02-03-Q10"
+        },
+        {
+          "source": "data/questions/afrhl/grade4.json",
+          "id": "AFRHL-G4-T4-02-03-Q11"
+        }
+      ],
+      "questionSetSha256": "684ad6445bbfe6acd2d88a9bbe5c1b5b7ec51f89ee564b5002e5823243a43d8a"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-TREKKER-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "key": "t1-trekker",
+      "language": "af",
+      "title": "Die trekker in die skuur",
+      "genre": "poetry",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "d69167380dea6f6f412afa4713ac538a3439216a8a87ba3849183830d0e4df9e",
+      "questionSources": [
+        {
+          "source": "data/questions/afrhl/grade5.json",
+          "id": "AFRHL-G5-T1-02-05-Q9"
+        },
+        {
+          "source": "data/questions/afrhl/grade5.json",
+          "id": "AFRHL-G5-T1-02-05-Q10"
+        }
+      ],
+      "questionSetSha256": "4350772c652e7c0bf3f670b0240d9a4fe324017d444d7bdc0b5e9c224df70eeb"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-SNEEU-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "key": "t2-sneeu",
+      "language": "af",
+      "title": "Die weer vir die naweek",
+      "genre": "weather",
+      "subtype": null,
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "dc20bd6266fea81ff069633fc2e0aecc53335f094cb713afbbdb10223c344af2",
+      "questionSources": [
+        {
+          "source": "data/questions/afrhl/grade5.json",
+          "id": "AFRHL-G5-T2-02-02-Q9"
+        },
+        {
+          "source": "data/questions/afrhl/grade5.json",
+          "id": "AFRHL-G5-T2-02-02-Q10"
+        }
+      ],
+      "questionSetSha256": "825f9f63bd6c40f9b483e586024f3712da8382aafdf4b8b4c53e72dd4da10d20"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-SKOENMAKER-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "key": "t4-skoenmaker",
+      "language": "af",
+      "title": "Die laaste paar",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "verification": "later_addition_pending_review",
+      "review": "genre_classified_pending_independent_review",
+      "runtimeEligible": false,
+      "visualReview": "not_started",
+      "illustration": null,
+      "passageSha256": "26ab2aadc500f60ae8bd7fe114ca13bcedcd7e9d1c866fa1350d16d9cecb3d9e",
+      "questionSources": [
+        {
+          "source": "data/questions/afrhl/grade7.json",
+          "id": "AFRHL-G7-T4-02-04-Q9"
+        },
+        {
+          "source": "data/questions/afrhl/grade7.json",
+          "id": "AFRHL-G7-T4-02-04-Q10"
+        },
+        {
+          "source": "data/questions/afrhl/grade7.json",
+          "id": "AFRHL-G7-T4-02-04-Q11"
+        },
+        {
+          "source": "data/questions/afrhl/grade7.json",
+          "id": "AFRHL-G7-T4-02-04-Q12"
+        }
+      ],
+      "questionSetSha256": "460235dd05f3d96772fd23e0896009b7686b532bc87e835fadc24e64a078c1ab"
+    }
+  ],
+  "questions": [
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-NOVELETTE-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t1-novelette",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T1-02-02-Q9"
+        }
+      ],
+      "questionSetSha256": "dc83f77964bd3c47d9cee79be5c2ddc5e3f927eefffc834d51c75ede595ebbc7"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-STORY-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t4-story",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T4-02-01-Q10"
+        }
+      ],
+      "questionSetSha256": "009cd4a457f99edf22f871de11229f7761dcd1049d7d797b1d8bbdb7fe6152dd"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-PLAY-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t4-play",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T4-02-02-Q10"
+        }
+      ],
+      "questionSetSha256": "f7b7ac094fbe33a6ea381d0fdc04142e42f3d485b16fb1bb5ea0389ef6a78127"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-NEWS-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t4-news",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T4-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "d660e17374986d1c06ceb16cd0c2d1698cce0424cea8a9d68432834b0661ee6f"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-LIMERICK-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t2-limerick",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T2-02-01-Q9"
+        }
+      ],
+      "questionSetSha256": "90222f95a35c6be44371fd2d9e8e6dbe12f5170260d67a56793cbd5eba8fb70e"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-COLDFRONT-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t2-coldfront",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T2-02-02-Q9"
+        }
+      ],
+      "questionSetSha256": "981f3babb3be919fe836636147bfcc99108a262b94e7c40ac78633e9a2200c85"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-JERSEY-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t2-jersey",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T2-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "eedba3a8732b8a6ecd70e97ddeb80a99decd273ef78c773c514de35d357bb054"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-STORM-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t4-storm",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T4-02-01-Q9"
+        }
+      ],
+      "questionSetSha256": "2678987ba8178f5a5d2a18ec82b8a7172d13eb49e1a17e7ac36515bab64cd0a6"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-TALENT-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t4-talent",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T4-02-02-Q9"
+        },
+        {
+          "source": "data/questions/engfal/grade4.json",
+          "id": "ENGFAL-G4-T4-02-02-Q11"
+        }
+      ],
+      "questionSetSha256": "92dacdaef05a4f9c893b3db1340d36f850438631b7c19ac85f015bf053605f14"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-STORY-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "key": "t1-story",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade5.json",
+          "id": "ENGFAL-G5-T1-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "f943ee33d8d392285d9849283780bbb20f29516f2297dc58b17131baee6708bb"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-NEWS-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "key": "t1-news",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade5.json",
+          "id": "ENGFAL-G5-T1-02-04-Q9"
+        }
+      ],
+      "questionSetSha256": "32c36c68bba2d97f65f487161315dddd9485ab01d9f71e9219cf59441f559f30"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-FARM-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "key": "t1-farm",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade5.json",
+          "id": "ENGFAL-G5-T1-02-02-Q9"
+        }
+      ],
+      "questionSetSha256": "1be8f953032b2201bc164fc298ce5eb110b16e85d60fd4cc7267df24710f6254"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-KITE-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "key": "t1-kite",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade5.json",
+          "id": "ENGFAL-G5-T1-02-03-Q10"
+        }
+      ],
+      "questionSetSha256": "5092d97b5f3c006cb340454d8aafea7098198613acc3981645c5078de5f556fe"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-RIVER-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "key": "t1-river",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade5.json",
+          "id": "ENGFAL-G5-T1-02-04-Q10"
+        }
+      ],
+      "questionSetSha256": "531a238b406117ef7ddaf8ea256f689bab80334143ecdcbef46c94a9d0bccd6b"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NOVEL-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "key": "t1-novel",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade6.json",
+          "id": "ENGFAL-G6-T1-02-02-Q9"
+        }
+      ],
+      "questionSetSha256": "84157fa33367c8f9e63ac16eb22b7efa719bd5b318d605c08a6b8595bed61222"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-PERSUADE-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "key": "t1-persuade",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade6.json",
+          "id": "ENGFAL-G6-T1-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "78e0ee9624176337b96f5e0043df608b0e1200fec45e43f5af241b399d056507"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-STORY-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "key": "t1-story",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade6.json",
+          "id": "ENGFAL-G6-T1-02-04-Q9"
+        }
+      ],
+      "questionSetSha256": "64935cde8d60616ac26cd1c6b5059a21999b1b771fc056f144a4a6f77cc524eb"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-PLAY-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "key": "t1-play",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade6.json",
+          "id": "ENGFAL-G6-T1-02-05-Q9"
+        }
+      ],
+      "questionSetSha256": "019057b287e76fde27eafb05a84cfc24e3009f3032feb8083a1cbb6dd81c4455"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-STORY-DRAWING-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "key": "t1-story-drawing",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade6.json",
+          "id": "ENGFAL-G6-T1-02-04-Q10"
+        }
+      ],
+      "questionSetSha256": "d5e6a03363adfa4b9d9ee83733b0d6e3a8e6f9ac5cc0ea0087bf5b62a4dce694"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-NOVEL-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "key": "t2-novel",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T2-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "91a637b2c71b298c069ff5e999df0cbf517e15e4de4913736d64572090c7c8db"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-RESEARCH-STEPS-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "key": "t1-research-steps",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T1-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "4424f542a810717769ed2ac0eb8da467fa0ab11f15fb44847e60676d828886b6"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-STORY-MARKET-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "key": "t1-story-market",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T1-02-04-Q9"
+        }
+      ],
+      "questionSetSha256": "2d6f75e14a83f2b0a655677020ef647507636efa1dc4cac9859853a3117aa2d0"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "key": "t1-news-garden",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T1-02-05-Q9"
+        }
+      ],
+      "questionSetSha256": "3a5113f1a93c4bd328d4b046aaf9990aee628e6d91090bf94b6bc67f1a842c22"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-NOVEL-SPAZA-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "key": "t2-novel-spaza",
+      "questionSources": [
+        {
+          "source": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T2-02-03-Q10"
+        },
+        {
+          "source": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T2-02-03-Q11"
+        }
+      ],
+      "questionSetSha256": "1d3fe60a0343cd0d54db1e97b0f620836c81722e6abb6938ae2a1cc829b7add9"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-DIALOGUE-EN",
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t2-dialogue",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade4.json",
+          "id": "ENGHL-G4-T2-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "462b174fc98878069739f981185132802037ca3c84517348849de276c25fd293"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-PLAY-EN",
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t4-play",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade4.json",
+          "id": "ENGHL-G4-T4-02-02-Q9"
+        }
+      ],
+      "questionSetSha256": "af8521721d83772a3449cd80a2b4f81549457a42c8895616d62a26c57c47ebd0"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T1-KITE-EN",
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-kite",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade4.json",
+          "id": "ENGHL-G4-T1-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "f163851c141cb67c14af111573eb30e7ec16b06a62cf42bef70ca05c347753de"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T1-ICETEA-EN",
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-icetea",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade4.json",
+          "id": "ENGHL-G4-T1-02-04-Q9"
+        }
+      ],
+      "questionSetSha256": "7c31b33341b0f179522473be00b85b99d2f031dcceec4ced6d820645c5cbc107"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T1-FUNRUN-EN",
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-funrun",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade4.json",
+          "id": "ENGHL-G4-T1-02-05-Q9"
+        }
+      ],
+      "questionSetSha256": "e45a938cfbe5f8d3ed70ab4bea2f06ffff4e1c55ed3047eb114fb8aca41191de"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-FORECAST-EN",
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t2-forecast",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade4.json",
+          "id": "ENGHL-G4-T2-02-02-Q9"
+        }
+      ],
+      "questionSetSha256": "9cbd59ea85e3bd4c11d9c4ca46df5b51482f051344af698f1d359f539ee68d0c"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t4-bottles",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade4.json",
+          "id": "ENGHL-G4-T4-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "b5c676d4db9b0cfd900fd6c9144de7e85c75408e9923dddce8c33705d68a6a07"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-NOVELLA-EN",
+      "source": "data/questions/enghl/grade5.json",
+      "key": "t1-novella",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T1-02-02-Q9"
+        }
+      ],
+      "questionSetSha256": "563a5275be753ccc46e16643a1c97c9366ad259b36621b932aadbf1d210d3f4c"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-NEWS-EN",
+      "source": "data/questions/enghl/grade5.json",
+      "key": "t1-news",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T1-02-04-Q9"
+        }
+      ],
+      "questionSetSha256": "7d87af2cbf089f380854cc99e2157f46fb9434535dd98a3d0377c45c317f38b8"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-PLAY-EN",
+      "source": "data/questions/enghl/grade5.json",
+      "key": "t2-play",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T2-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "1b449bf3569107d4c4c22be33dafceee8efbfdd4fc01125457eaf2074e115360"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-KITE-EN",
+      "source": "data/questions/enghl/grade5.json",
+      "key": "t1-kite",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T1-02-03-Q9"
+        }
+      ],
+      "questionSetSha256": "1605c878e21c66731285d63d35b8fdb9c5af692ed2ed2b62694cf0f856edbb73"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-FEEDER-EN",
+      "source": "data/questions/enghl/grade5.json",
+      "key": "t1-feeder",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T1-02-05-Q9"
+        }
+      ],
+      "questionSetSha256": "257a936664ac23eea53900f2eab5ba2bf51220c39e4e4f3e473d3beb973c712d"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-LUNCHBOX-EN",
+      "source": "data/questions/enghl/grade5.json",
+      "key": "t2-lunchbox",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T2-02-03-Q10"
+        }
+      ],
+      "questionSetSha256": "ac98cc0043c6d7f5e89d6ded01256b1284d66c9dee7c5f012e0684715fb0e944"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-LITTER-EN",
+      "source": "data/questions/enghl/grade5.json",
+      "key": "t2-litter",
+      "questionSources": [
+        {
+          "source": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T2-02-04-Q9"
+        }
+      ],
+      "questionSetSha256": "bd7f3960ead8ab578721ab7fd4a86f2cbc58a4efe40788ccf598a7e58fc7cafc"
+    }
+  ]
+}

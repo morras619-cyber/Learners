@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade4.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+295 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 30a: Afrikaans Huistaal Grade 4, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -488,6 +488,59 @@ Written for this app, not copied from a book.
 >
 > Foto: Die span hou die blink trofee omhoog.
 
+### Passage t1-boekdokters
+
+**Plakkaat**
+
+> BOEKDOKTERS GESOEK!\
+> Help ons om die biblioteek se stukkende boeke reg te maak.
+>
+> Wanneer: elke Woensdag ná skool, 14:00 tot 15:00\
+> Waar: die skoolbiblioteek\
+> Wie: leerders in Graad 4 tot 7
+>
+> Hou asseblief jou kos en koeldrank buite. Nat of taai bladsye kan nie gered word nie!
+>
+> Skryf jou naam op die lys by mev. Petersen se toonbank.
+
+### Passage t1-stilklok
+
+**Die stil klok**
+
+> Die klok by Laerskool Vaalkrans het Maandagoggend nie gelui nie. Juffrou Mokoena het aan die tou getrek, maar sy het net 'n sagte gepiep gehoor.
+>
+> Karabo en Mila het opgekyk. Styf teen die klok het 'n nes van gras en vere gesit. Drie klein bekkies het wawyd oopgegaan.
+>
+> "Sjuut," het Mila gefluister. Juffrou Mokoena het die tou stadig laat los.
+>
+> Van daardie dag af het sy elke oggend met 'n handklokkie op die stoep gestaan. Eers toe die nes leeg was, het die groot klok weer oor die speelgrond gelui.
+
+### Passage t1-nuwehuis
+
+**Uit 'Nommer sewentien' - Hoofstuk 1**
+
+> Die nuwe huis ruik na verf. Tariq loop van kamer tot kamer, en sy stem weergalm teen die kaal mure.
+>
+> In die kombuis soek Ma die ketel tussen al die bokse. Pa dra die laaste stoel by die voordeur in. Tariq se suster, Nadia, sit op die trap met die kat op haar skoot.
+>
+> Toe klop iemand. 'n Seun met 'n skaakbord onder sy arm staan op die stoep. "Ek is Bongani van langsaan," sê hy. "Speel jy skaak?"
+>
+> Tariq se gesig breek oop in 'n glimlag.
+
+### Passage t4-leesbus
+
+**Ou bus word 'n leeskamer**
+
+> Deur Farah Isaacs
+>
+> WORCESTER - 'n Ou skoolbus staan nou stil, maar dit is elke middag vol kinders. Laerskool Bergrivier het die bus in 'n leeskamer verander.
+>
+> Ouers het die ou sitplekke uitgehaal en boekrakke ingebou. Die kunstenaar Vuyo Mbatha het 'n blou walvis op die buitekant geverf.
+>
+> "Ons biblioteek was te klein," het die bibliotekaris, mev. Louw, gesê. "Nou het almal sitplek op die groot kussings."
+>
+> Die leeskamer is elke skooldag van 13:30 tot 15:00 oop.
+
 ## AFRHL-G4-T1-02-01
 
 ### AFRHL-G4-T1-02-01-Q1: Choose one
@@ -741,6 +794,21 @@ Written for this app, not copied from a book.
 | Hint                  | Dink aan wie die teks skryf, en of dit waar is of uitgedink.                                                                                                                                                                           |
 | Why (after answering) | 'n Dagboek skryf jy self oor jou eie dae. 'n Biografie vertel iemand anders se ware lewe. 'n Storie is uitgedink.                                                                                                                      |
 
+### AFRHL-G4-T1-02-02-Q9: Choose all that apply
+
+|                       | Afrikaans                                                                     |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Passage               | t1-nuwehuis                                                                   |
+| Question              | Kies AL die mense wat in die nuwe huis kom woon het.                          |
+| Option a ✔            | Nadia                                                                         |
+| Option b ✔            | Pa                                                                            |
+| Option c              | Bongani                                                                       |
+| Option d ✔            | Tariq                                                                         |
+| Option e ✔            | Ma                                                                            |
+| Answer                | Nadia, Pa, Tariq, Ma                                                          |
+| Hint                  | Vra by elke naam: waar woon hierdie mens?                                     |
+| Why (after answering) | Tariq, Ma, Pa en Nadia trek in. Bongani kom van langsaan: hy is die buurseun. |
+
 ## AFRHL-G4-T1-02-03
 
 ### AFRHL-G4-T1-02-03-Q1: Choose one
@@ -868,6 +936,34 @@ Written for this app, not copied from a book.
 | Answer                | rooi papier, lappies vir die stert, dun latte                                                           |
 | Hint                  | Lees die eerste paragraaf weer.                                                                         |
 | Why (after answering) | Hulle het latte, rooi papier en lappies gebruik. Die leer was later om die vlieër uit die boom te haal. |
+
+### AFRHL-G4-T1-02-03-Q9: Choose one
+
+|                       | Afrikaans                                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-stilklok                                                                                                    |
+| Question              | Hoekom het juffrou Mokoena 'n handklokkie gebruik?                                                             |
+| Option a ✔            | Omdat sy nie die klein voëltjies wou steur nie                                                                 |
+| Option b              | Omdat iemand die groot klok se tou gesteel het                                                                 |
+| Option c              | Omdat die kinders oor die harde klok gekla het                                                                 |
+| Option d              | Omdat Karabo die groot klok per ongeluk gebreek het                                                            |
+| Answer                | Omdat sy nie die klein voëltjies wou steur nie                                                                 |
+| Hint                  | Wat het hulle by die klok gesien? Wat het juffrou toe met die tou gedoen?                                      |
+| Why (after answering) | Daar was klein voëltjies in die nes teen die klok. Juffrou het die tou laat los en gewag tot die nes leeg was. |
+
+### AFRHL-G4-T1-02-03-Q10: Choose all that apply
+
+|                       | Afrikaans                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-stilklok                                                                                             |
+| Question              | Kies AL die dinge waarvan die nes gemaak is.                                                            |
+| Option a              | modder                                                                                                  |
+| Option b ✔            | gras                                                                                                    |
+| Option c              | tou                                                                                                     |
+| Option d ✔            | vere                                                                                                    |
+| Answer                | gras, vere                                                                                              |
+| Hint                  | Soek die sin waarin die nes die eerste keer genoem word.                                                |
+| Why (after answering) | Die teks sê: ''n nes van gras en vere'. Die tou hoort by die klok, en modder staan nie in die teks nie. |
 
 ## AFRHL-G4-T1-02-04
 
@@ -1116,6 +1212,35 @@ Written for this app, not copied from a book.
 | Why (after answering)         | Onwaar: die skoonmaakdag is van 08:00 tot 11:00, net 'n deel van die oggend. |
 | Mix-up if true: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.    |
 
+### AFRHL-G4-T1-02-05-Q9: Choose one
+
+|                       | Afrikaans                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-boekdokters                                                                                                |
+| Question              | Hoekom moet die helpers hul kos en koeldrank buite hou?                                                       |
+| Option a              | Omdat die biblioteek te klein is vir soveel mense                                                             |
+| Option b              | Omdat mev. Petersen self vir almal kos gaan gee                                                               |
+| Option c ✔            | Omdat dit die boeke vuil en nat kan maak                                                                      |
+| Option d              | Omdat die boekdokters net een uur lank werk                                                                   |
+| Answer                | Omdat dit die boeke vuil en nat kan maak                                                                      |
+| Hint                  | Lees die sin oor nat en taai bladsye.                                                                         |
+| Why (after answering) | Die plakkaat sê nat of taai bladsye kan nie gered word nie. Kos maak bladsye taai, en koeldrank maak dit nat. |
+
+### AFRHL-G4-T1-02-05-Q10: Choose all that apply
+
+|                       | Afrikaans                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| Passage               | t1-boekdokters                                                                            |
+| Question              | Kies AL die leerders wat boekdokters mag wees.                                            |
+| Option a ✔            | Amahle in Graad 4                                                                         |
+| Option b              | Luca in Graad 2                                                                           |
+| Option c ✔            | Riaan in Graad 7                                                                          |
+| Option d              | Tasneem in Graad 3                                                                        |
+| Option e ✔            | Busi in Graad 6                                                                           |
+| Answer                | Amahle in Graad 4, Riaan in Graad 7, Busi in Graad 6                                      |
+| Hint                  | Lees wat ná 'Wie:' staan. Toets dan elke leerder apart.                                   |
+| Why (after answering) | Die plakkaat vra leerders in Graad 4 tot 7. Graad 4, 6 en 7 pas daarby; Graad 2 en 3 nie. |
+
 ## AFRHL-G4-T1-04-01
 
 ### AFRHL-G4-T1-04-01-Q1: Put in order
@@ -1238,6 +1363,53 @@ The gap is shown as `___`.
 | Why (after answering)               | Die sin sê die juffrou IS 'n woordeboek, sonder 'soos'. Dit is 'n metafoor: sy weet die betekenis van baie woorde.                                 |
 | Mix-up if b: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 | Mix-up if c: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
+
+### AFRHL-G4-T1-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | Die klas beplan Vrydag se markdag. Watter sin is in die toekomende tyd?                                                       |
+| Option a ✔               | Ons sal pannekoek verkoop.                                                                                                    |
+| Option b                 | Ons het pannekoek verkoop.                                                                                                    |
+| Option c                 | Ons verkoop gereeld pannekoek.                                                                                                |
+| Option d                 | Ons sal verkoop pannekoek.                                                                                                    |
+| Answer                   | Ons sal pannekoek verkoop.                                                                                                    |
+| Hint                     | Die markdag moet nog kom. Soek 'sal' en kyk waar die ander werkwoord staan.                                                   |
+| Why (after answering)    | 'Sal' wys dat dit nog moet gebeur, en 'verkoop' staan aan die einde.                                                          |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if d: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G4-T1-04-01-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die skilpad byt aan 'n blaar.' Watter sin is in die verlede tyd?                                           |
+| Option a                 | Die skilpad sal aan 'n blaar byt.                                                                           |
+| Option b                 | Die skilpad byt nou weer aan 'n blaar.                                                                      |
+| Option c ✔               | Die skilpad het aan 'n blaar gebyt.                                                                         |
+| Option d                 | Die skilpad het aan 'n blaar byt.                                                                           |
+| Answer                   | Die skilpad het aan 'n blaar gebyt.                                                                         |
+| Hint                     | Die verlede tyd het hier twee dele nodig. Is albei daar?                                                    |
+| Why (after answering)    | 'Het' en 'gebyt' wys saam dat dit verby is.                                                                 |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G4-T1-04-01-Q11: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin in Zinhle se storie is in die verlede tyd?                                                       |
+| Option a                 | Die maan skyn oor die dam.                                                                                  |
+| Option b ✔               | Die paddas het hard gekwaak.                                                                                |
+| Option c                 | 'n Uil sal vannag in die boom roep.                                                                         |
+| Option d                 | Iets roer tussen die riete.                                                                                 |
+| Answer                   | Die paddas het hard gekwaak.                                                                                |
+| Hint                     | Vra by elke sin: gebeur dit nou, later, of is dit verby?                                                    |
+| Why (after answering)    | 'Het' en 'gekwaak' wys dat dit verby is. Die ander sinne vertel van nou of van later.                       |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
 
 ## AFRHL-G4-T1-04-02
 
@@ -1367,6 +1539,37 @@ The gap is shown as `___`.
 | Mix-up if a: GENDER_FORM_MIXED       | Verwar die manlike en vroulike vorm van 'n woord, of maak 'n vroulike vorm wat nie bestaan nie.   |
 | Mix-up if b: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 | Mix-up if c: GENDER_FORM_MIXED       | Verwar die manlike en vroulike vorm van 'n woord, of maak 'n vroulike vorm wat nie bestaan nie.   |
+
+### AFRHL-G4-T1-04-02-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die tuinier snoei die rose.' Watter sin is in die verlede tyd?                                                               |
+| Option a                 | Die tuinier gesnoei die rose.                                                                                                 |
+| Option b                 | Die tuinier het gesnoei die rose.                                                                                             |
+| Option c                 | Die tuinier sal die rose snoei.                                                                                               |
+| Option d ✔               | Die tuinier het die rose gesnoei.                                                                                             |
+| Answer                   | Die tuinier het die rose gesnoei.                                                                                             |
+| Hint                     | Soek die helper 'het'. Kyk dan waar die ander werkwoord staan.                                                                |
+| Why (after answering)    | 'Het' staan tweede en 'gesnoei' staan aan die einde.                                                                          |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+
+### AFRHL-G4-T1-04-02-Q10: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Eers het Riaan die deeg geknie.' Watter sin vertel in die verlede tyd verder?                                                |
+| Option a ✔               | Daarna het hy koekies gevorm.                                                                                                 |
+| Option b                 | Nou vorm hy klein koekies.                                                                                                    |
+| Option c                 | Netnou sal hy koekies vorm.                                                                                                   |
+| Option d                 | Daarna hy het koekies gevorm.                                                                                                 |
+| Answer                   | Daarna het hy koekies gevorm.                                                                                                 |
+| Hint                     | Die eerste sin is verby. Watter sin is ook verby, met die woorde in die regte volgorde?                                       |
+| Why (after answering)    | 'Het' en 'gevorm' wys dat dit verby is. Ná 'daarna' kom eers 'het' en dan 'hy'.                                               |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if d: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 
 ## AFRHL-G4-T1-04-03
 
@@ -1615,6 +1818,37 @@ The gap is shown as `___`.
 | Mix-up if c: INFLECTION_MIXED       | Gebruik die onverboë vorm van die byvoeglike naamwoord voor 'n selfstandige naamwoord (bv. 'n goed dag), of verbuig dit op 'n manier wat nie bestaan nie. |
 | Mix-up if d: DEGREE_INTENSIVE_MIXED | Verwar die trappe van vergelyking (groot, groter, grootste) met mekaar of met intensiewe vorme (yskoud, pikdonker).                                       |
 
+### AFRHL-G4-T1-04-04-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die uitstappie is in die verlede tyd?                                                        |
+| Option a                 | Die gids het 'n groot sambreel.                                                                             |
+| Option b                 | Almal sal na die diere kyk.                                                                                 |
+| Option c                 | Die gids wag vir ons by die groot hek.                                                                      |
+| Option d ✔               | Ons bus het langs die pad gestop.                                                                           |
+| Answer                   | Ons bus het langs die pad gestop.                                                                           |
+| Hint                     | 'Het' alleen is nie genoeg nie. Soek ook die tweede deel.                                                   |
+| Why (after answering)    | 'Het' en 'gestop' hoort saam: dit is verby. In 'het 'n groot sambreel' sê 'het' net wat die gids nou besit. |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G4-T1-04-04-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Oupa sal die hemp stryk.' Watter sin is in die verlede tyd?                                                |
+| Option a                 | Oupa stryk die hemp.                                                                                        |
+| Option b ✔               | Oupa het die hemp gestryk.                                                                                  |
+| Option c                 | Oupa het die hemp stryk.                                                                                    |
+| Option d                 | Oupa sal die hemp gestryk.                                                                                  |
+| Answer                   | Oupa het die hemp gestryk.                                                                                  |
+| Hint                     | Verander die helper. Verander dan ook die werkwoord aan die einde.                                          |
+| Why (after answering)    | 'Sal' word 'het', en 'stryk' word 'gestryk'.                                                                |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
 ## AFRHL-G4-T1-04-05
 
 ### AFRHL-G4-T1-04-05-Q1: Match
@@ -1648,19 +1882,19 @@ The gap is shown as `___`.
 | Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if d: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 
-### AFRHL-G4-T1-04-05-Q3: Put in order
+### AFRHL-G4-T1-04-05-Q3v2: Put in order
 
-|                       | Afrikaans                                                     |
-| --------------------- | ------------------------------------------------------------- |
-| Question              | Rangskik die woorde om 'n sin te maak.                        |
-| Option a (place 5)    | skool toe                                                     |
-| Option b (place 1)    | Ek                                                            |
-| Option c (place 2)    | gaan                                                          |
-| Option d (place 3)    | môre                                                          |
-| Option e (place 4)    | per bus                                                       |
-| Answer                | Ek → gaan → môre → per bus → skool toe                        |
-| Hint                  | Onderwerp, werkwoord, tyd, wyse, plek.                        |
-| Why (after answering) | Ek gaan môre per bus skool toe: eers tyd, dan wyse, dan plek. |
+|                       | Afrikaans                                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n sin te maak.                                                                                     |
+| Option a (place 4)    | die sleutels                                                                                                               |
+| Option b (place 2)    | weet                                                                                                                       |
+| Option c (place 5)    | is nie.                                                                                                                    |
+| Option d (place 1)    | Niemand                                                                                                                    |
+| Option e (place 3)    | waar                                                                                                                       |
+| Answer                | Niemand → weet → waar → die sleutels → is nie.                                                                             |
+| Hint                  | Begin by die hoofletter. Waar staan die werkwoord ná 'waar'?                                                               |
+| Why (after answering) | Niemand weet waar die sleutels is nie: ná 'waar' staan die werkwoord aan die einde, en 'niemand' kry 'n 'nie' heel laaste. |
 
 ### AFRHL-G4-T1-04-05-Q4: Choose one
 
@@ -3328,6 +3562,54 @@ The gap is shown as `___`.
 | Mix-up if b: LITERAL_FIGURATIVE_MIXED | Verwar letterlike taal (die woorde beteken presies wat hulle sê) met figuurlike taal (die woorde beteken iets anders). |
 | Mix-up if d: LITERAL_FIGURATIVE_MIXED | Verwar letterlike taal (die woorde beteken presies wat hulle sê) met figuurlike taal (die woorde beteken iets anders). |
 
+### AFRHL-G4-T3-04-01-Q9: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die rivier vloei vinnig.                                                                             |
+| Option a                      | Die rivier vloei nie vinnig.                                                                                                  |
+| Option b                      | Die rivier nie vloei vinnig nie.                                                                                              |
+| Option c ✔                    | Die rivier vloei nie vinnig nie.                                                                                              |
+| Option d                      | Die rivier vloei vinnig nie.                                                                                                  |
+| Answer                        | Die rivier vloei nie vinnig nie.                                                                                              |
+| Hint                          | Tel die 'nie's. Kyk dan of die eerste een ná die werkwoord staan.                                                             |
+| Why (after answering)         | Die eerste 'nie' staan ná 'vloei'. Die tweede 'nie' sluit die sin.                                                            |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if b: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G4-T3-04-01-Q10: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die vragmotor kan oor die brug ry.                                                                   |
+| Option a ✔                    | Die vragmotor kan nie oor die brug ry nie.                                                                                    |
+| Option b                      | Die vragmotor kan oor die brug ry nie.                                                                                        |
+| Option c                      | Die vragmotor nie kan oor die brug ry nie.                                                                                    |
+| Option d                      | Die vragmotor kan nie oor die brug ry.                                                                                        |
+| Answer                        | Die vragmotor kan nie oor die brug ry nie.                                                                                    |
+| Hint                          | Hier is twee werkwoorde: 'kan' en 'ry'. Ná watter een kom die eerste 'nie'?                                                   |
+| Why (after answering)         | Die eerste 'nie' kom ná 'kan'. Die tweede 'nie' kom heel laaste, ná 'ry'.                                                     |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G4-T3-04-01-Q11: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Tannie Wilma dra altyd 'n hoed.                                                                      |
+| Option a                      | Tannie Wilma dra nooit 'n hoed.                                                                                               |
+| Option b                      | Tannie Wilma dra altyd 'n hoed nie.                                                                                           |
+| Option c                      | Tannie Wilma nooit dra 'n hoed nie.                                                                                           |
+| Option d ✔                    | Tannie Wilma dra nooit 'n hoed nie.                                                                                           |
+| Answer                        | Tannie Wilma dra nooit 'n hoed nie.                                                                                           |
+| Hint                          | 'Altyd' het 'n eie nee-woord. Wat moet nog aan die einde kom?                                                                 |
+| Why (after answering)         | 'Altyd' word 'nooit', en een 'nie' sluit die sin.                                                                             |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
 ## AFRHL-G4-T3-04-02
 
 ### AFRHL-G4-T3-04-02-Q1: Choose one
@@ -3456,6 +3738,53 @@ The gap is shown as `___`.
 | Mix-up if b: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
 
+### AFRHL-G4-T3-04-02-Q9: Choose one
+
+|                         | Afrikaans                                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Maak die sin ontkennend: Die baba slaap.                                                                                      |
+| Option a                | Die baba nie slaap nie.                                                                                                       |
+| Option b ✔              | Die baba slaap nie.                                                                                                           |
+| Option c                | Die baba slaap nie nie.                                                                                                       |
+| Option d                | Die baba nie slaap.                                                                                                           |
+| Answer                  | Die baba slaap nie.                                                                                                           |
+| Hint                    | Kom daar nog iets ná die eerste 'nie'? Dink of jy dan 'n tweede een nodig het.                                                |
+| Why (after answering)   | Ná 'slaap nie' kom niks meer nie. Dan is een 'nie' genoeg.                                                                    |
+| Mix-up if a: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G4-T3-04-02-Q10: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Iemand woon in die ou huis.                                                                          |
+| Option a ✔                    | Niemand woon in die ou huis nie.                                                                                              |
+| Option b                      | Niemand woon in die ou huis.                                                                                                  |
+| Option c                      | Niemand in die ou huis woon nie.                                                                                              |
+| Option d                      | Iemand woon in die ou huis nie.                                                                                               |
+| Answer                        | Niemand woon in die ou huis nie.                                                                                              |
+| Hint                          | Die nee-woord van 'iemand' begin met die letter n. Sluit dan die sin.                                                         |
+| Why (after answering)         | 'Iemand' word 'niemand', 'woon' bly tweede, en 'nie' sluit die sin.                                                           |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+
+### AFRHL-G4-T3-04-02-Q11: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die koerier het die pakkie gebring.                                                                  |
+| Option a                      | Die koerier nie het die pakkie gebring nie.                                                                                   |
+| Option b                      | Die koerier het nie die pakkie gebring.                                                                                       |
+| Option c ✔                    | Die koerier het nie die pakkie gebring nie.                                                                                   |
+| Option d                      | Die koerier het die pakkie gebring nie.                                                                                       |
+| Answer                        | Die koerier het nie die pakkie gebring nie.                                                                                   |
+| Hint                          | Die eerste 'nie' kom iewers ná 'het'. Wat staan dan heel laaste?                                                              |
+| Why (after answering)         | Die eerste 'nie' staan ná 'het', en die tweede staan ná 'gebring'.                                                            |
+| Mix-up if a: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+
 ## AFRHL-G4-T3-04-03
 
 ### AFRHL-G4-T3-04-03-Q1: Choose one
@@ -3581,6 +3910,34 @@ The gap is shown as `___`.
 | Mix-up if a: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, kommapunt, aanhalingstekens) en waar elkeen kom. |
 | Mix-up if b: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, kommapunt, aanhalingstekens) en waar elkeen kom. |
 | Mix-up if d: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, kommapunt, aanhalingstekens) en waar elkeen kom. |
+
+### AFRHL-G4-T3-04-03-Q9: Choose one
+
+|                                  | Afrikaans                                                                                                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | Wat is die meervoud van 'vraag'?                                                                                            |
+| Option a                         | vrage                                                                                                                       |
+| Option b                         | vraags                                                                                                                      |
+| Option c ✔                       | vrae                                                                                                                        |
+| Option d                         | vraë                                                                                                                        |
+| Answer                           | vrae                                                                                                                        |
+| Hint                             | Sê dit hardop: een vraag, twee ... Hoor jy nog die g?                                                                       |
+| Why (after answering)            | Die g val weg: een vraag, twee vrae. Ons skryf dit sonder deelteken, soos in 'dae' en 'vlae'.                               |
+| Mix-up if a: SOUND_CHANGE_MISSED | Vergeet dat die klank of spelling binne-in die woord verander in die meervoud of verkleining (bv. skip - skepe, dag - dae). |
+| Mix-up if d: WRITING_MARK_MIXED  | Verwar of vergeet die skryftekens: kappie (ê), deelteken (ë), afkappingsteken (') en koppelteken (-).                       |
+
+### AFRHL-G4-T3-04-03-Q10: Choose one
+
+|                       | Afrikaans                                                                 |
+| --------------------- | ------------------------------------------------------------------------- |
+| Question              | Wat is die verkleinwoord van 'pad'?                                       |
+| Option a              | padkie                                                                    |
+| Option b ✔            | paadjie                                                                   |
+| Option c              | padtjie                                                                   |
+| Option d              | paddetjie                                                                 |
+| Answer                | paadjie                                                                   |
+| Hint                  | Sê eers die meervoud: een pad, twee ... Is die klank nou lank?            |
+| Why (after answering) | In 'paaie' is die klank lank. Dit bly lank in die verkleinwoord: paadjie. |
 
 ## AFRHL-G4-T3-04-04
 
@@ -3829,6 +4186,113 @@ The gap is shown as `___`.
 | Mix-up if c: INFLECTION_MIXED | Gebruik die onverboë vorm van die byvoeglike naamwoord voor 'n selfstandige naamwoord (bv. 'n goed dag), of verbuig dit op 'n manier wat nie bestaan nie. |
 
 The gap is shown as `___`.
+
+### AFRHL-G4-T3-04-05-Q9: Choose one
+
+|                       | Afrikaans                                                             |
+| --------------------- | --------------------------------------------------------------------- |
+| Question              | Wat is die meervoud van 'wa'?                                         |
+| Option a              | waers                                                                 |
+| Option b ✔            | waens                                                                 |
+| Option c              | wae                                                                   |
+| Option d              | wa's                                                                  |
+| Answer                | waens                                                                 |
+| Hint                  | Sê dit in 'n sin: Die trekker trek twee ...                           |
+| Why (after answering) | Een wa, twee waens. Dit is een van die woorde wat 'ens' agteraan kry. |
+
+### AFRHL-G4-T3-04-05-Q10: Choose one
+
+|                                 | Afrikaans                                                                                             |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Question                        | Wat is die meervoud van 'menu'?                                                                       |
+| Option a                        | menus                                                                                                 |
+| Option b                        | menue                                                                                                 |
+| Option c                        | menuus                                                                                                |
+| Option d ✔                      | menu's                                                                                                |
+| Answer                          | menu's                                                                                                |
+| Hint                            | Op watter letter eindig 'menu'? Wat kom dan voor die s?                                               |
+| Why (after answering)           | Ná 'n u aan die einde kom daar 'n afkappingsteken en 'n s: menu's.                                    |
+| Mix-up if a: WRITING_MARK_MIXED | Verwar of vergeet die skryftekens: kappie (ê), deelteken (ë), afkappingsteken (') en koppelteken (-). |
+
+### AFRHL-G4-T3-04-05-Q11: Choose one
+
+|                                 | Afrikaans                                                                                             |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Question                        | Wat is die meervoud van 'sleutel'?                                                                    |
+| Option a ✔                      | sleutels                                                                                              |
+| Option b                        | sleutele                                                                                              |
+| Option c                        | sleutelle                                                                                             |
+| Option d                        | sleutel's                                                                                             |
+| Answer                          | sleutels                                                                                              |
+| Hint                            | Klap die woord. Hoe klink die laaste deel?                                                            |
+| Why (after answering)           | 'Sleu-tel' eindig sag op -el. Dan kom daar net 'n s by: sleutels.                                     |
+| Mix-up if d: WRITING_MARK_MIXED | Verwar of vergeet die skryftekens: kappie (ê), deelteken (ë), afkappingsteken (') en koppelteken (-). |
+
+### AFRHL-G4-T3-04-05-Q12: Choose one
+
+|                       | Afrikaans                                                                     |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Question              | Wat is die meervoud van 'trein'?                                              |
+| Option a              | treins                                                                        |
+| Option b              | treiners                                                                      |
+| Option c ✔            | treine                                                                        |
+| Option d              | treinens                                                                      |
+| Answer                | treine                                                                        |
+| Hint                  | Hoeveel keer klap jy vir 'trein'?                                             |
+| Why (after answering) | 'Trein' is een klap. Die meeste kort woorde kry 'n e: een trein, twee treine. |
+
+### AFRHL-G4-T3-04-05-Q13: Choose one
+
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Question              | Wat is die verkleinwoord van 'hoed'?                  |
+| Option a              | hoedtjie                                              |
+| Option b ✔            | hoedjie                                               |
+| Option c              | hoedetjie                                             |
+| Option d              | hoedpie                                               |
+| Answer                | hoedjie                                               |
+| Hint                  | Kyk na die laaste letter van 'hoed'.                  |
+| Why (after answering) | 'Hoed' eindig op 'n d. Dan kom net 'jie' by: hoedjie. |
+
+### AFRHL-G4-T3-04-05-Q14: Choose one
+
+|                       | Afrikaans                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Question              | Wat is die verkleinwoord van 'droom'?                                        |
+| Option a              | droomjie                                                                     |
+| Option b              | droomtjie                                                                    |
+| Option c              | drommetjie                                                                   |
+| Option d ✔            | droompie                                                                     |
+| Answer                | droompie                                                                     |
+| Hint                  | Is die oo-klank lank of kort? Wat doen jou lippe by die m?                   |
+| Why (after answering) | Ná 'n lang klank en 'n m kom 'pie': droompie. 'Drommetjie' is 'n klein drom. |
+
+### AFRHL-G4-T3-04-05-Q15: Word bank
+
+|                       | Afrikaans                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Question              | Kies die verkleinwoord: Bo die berg blink een klein ___.                                                               |
+| Option a ✔            | sterretjie                                                                                                             |
+| Option b              | stertjie                                                                                                               |
+| Option c              | sterpie                                                                                                                |
+| Answer                | sterretjie                                                                                                             |
+| Hint                  | Hoe klink die e in 'ster': kort of lank?                                                                               |
+| Why (after answering) | 'Ster' het 'n kort klank voor die r. Dan kom 'etjie', en die r verdubbel: sterretjie. 'n 'Stertjie' is 'n klein stert. |
+
+The gap is shown as `___`.
+
+### AFRHL-G4-T3-04-05-Q16: Choose one
+
+|                       | Afrikaans                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| Question              | Wat is die verkleinwoord van 'emmer'?                         |
+| Option a              | emmerretjie                                                   |
+| Option b              | emmerpie                                                      |
+| Option c ✔            | emmertjie                                                     |
+| Option d              | emmerjie                                                      |
+| Answer                | emmertjie                                                     |
+| Hint                  | Sê 'emmer' stadig. Eindig dit hard of sag?                    |
+| Why (after answering) | 'Em-mer' eindig sag op -er. Dan kom net 'tjie' by: emmertjie. |
 
 ## AFRHL-G4-T4-02-01
 
@@ -4221,6 +4685,55 @@ The gap is shown as `___`.
 | Mix-up if a: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse). |
 | Mix-up if b: CONTEXT_CLUE_MISSED   | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.           |
 | Mix-up if c: CONTEXT_CLUE_MISSED   | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.           |
+
+### AFRHL-G4-T4-02-03-Q9: Choose one
+
+|                           | Afrikaans                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t4-leesbus                                                                                                    |
+| Question                  | Wie het die walvis op die bus geverf?                                                                         |
+| Option a                  | Farah Isaacs                                                                                                  |
+| Option b                  | die ouers                                                                                                     |
+| Option c                  | mev. Louw                                                                                                     |
+| Option d ✔                | Vuyo Mbatha                                                                                                   |
+| Answer                    | Vuyo Mbatha                                                                                                   |
+| Hint                      | Soek die woord 'walvis' in die berig.                                                                         |
+| Why (after answering)     | Die berig sê die kunstenaar Vuyo Mbatha het 'n blou walvis op die buitekant geverf.                           |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+
+### AFRHL-G4-T4-02-03-Q10: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t4-leesbus                                                                |
+| Question                 | Wat het die ouers uit die bus gehaal?                                     |
+| Option a                 | die boekrakke                                                             |
+| Option b ✔               | die ou sitplekke                                                          |
+| Option c                 | die groot kussings                                                        |
+| Option d                 | die vensters                                                              |
+| Answer                   | die ou sitplekke                                                          |
+| Hint                     | Soek wat die ouers gedoen het. Wat is uitgehaal, en wat is ingebou?       |
+| Why (after answering)    | Ouers het die ou sitplekke uitgehaal. Die boekrakke is daarna ingebou.    |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRHL-G4-T4-02-03-Q11: Choose one
+
+|                           | Afrikaans                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t4-leesbus                                                                                                    |
+| Question                  | Hoe laat sluit die leeskamer?                                                                                 |
+| Option a ✔                | om 15:00                                                                                                      |
+| Option b                  | om 13:30                                                                                                      |
+| Option c                  | om 14:00                                                                                                      |
+| Option d                  | om 17:00                                                                                                      |
+| Answer                    | om 15:00                                                                                                      |
+| Hint                      | Soek die sin met die tye. Watter tyd kom ná 'tot'?                                                            |
+| Why (after answering)     | Die leeskamer is van 13:30 tot 15:00 oop. Dit sluit dus om 15:00.                                             |
+| Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                     |
+| Mix-up if d: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                     |
 
 ## AFRHL-G4-T4-04-01
 

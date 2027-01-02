@@ -10,6 +10,9 @@ const art = require("../storyIllustrationRegistry.json");
 const root = path.join(__dirname, "../..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const hash = (value) => createHash("sha256").update(value).digest("hex");
+// FD-0129 (1 January 2027): questions added to a registered passage later. They are sealed apart from
+// the frozen registry and stay held until they get their own visual review.
+const laterOn = new Map(JSON.parse(read("docs/mobile/reading-genre-audit/rg2/later-additions.json")).questions.map((r) => [r.passageId, r.questionSources]));
 test("SS1–SS3: all 290 stories match the frozen registry, preserve source and retain question routes", () => {
   const subjects = ["enghl", "engfal", "afrhl", "afrfal"];
   const registry = subjects.flatMap((s) => JSON.parse(read("docs/mobile/reading-genre-audit/rg2/" + s + ".json")).records.filter((r) => r.genre === "story"));
@@ -20,13 +23,15 @@ test("SS1–SS3: all 290 stories match the frozen registry, preserve source and 
   let eligible = 0, held = 0;
   for (const e of storyEntries) {
     const r = registry.find((x) => x.passageId === e.passageId);
+    const later = laterOn.get(e.passageId) || [];
     const p = bank(e.source).passages[e.key][e.language];
     assert.deepEqual({ title: e.title, text: e.text }, p);
     assert.equal(hash(JSON.stringify([p.title, p.text])), r.passageSha256, e.passageId);
     assert.equal(e.art, r.illustration || null);
-    assert.deepEqual([...e.questions, ...e.held].map((q) => q.id).sort(), [...new Set([...r.questionIds, ...r.writtenQuestionIds])].sort());
+    assert.deepEqual([...e.questions, ...e.held].map((q) => q.id).sort(), [...new Set([...r.questionIds, ...r.writtenQuestionIds, ...later.map((q) => q.id)])].sort());
+    for (const q of later) assert.ok(e.held.some((h) => h.id === q.id), q.id);
     for (const q of [...e.questions, ...e.held]) {
-      const source = bank(r.questionSources.find((x) => x.id === q.id).source).questions.find((x) => x.id === q.id);
+      const source = bank([...r.questionSources, ...later].find((x) => x.id === q.id).source).questions.find((x) => x.id === q.id);
       assert.equal(q.prompt, source[e.language].prompt);
       assert.equal(q.format, source.format);
       const input = { type: "tap", prompt: q.prompt, tap: { format: q.format, passage: { title: e.title, text: e.text } } };
@@ -49,7 +54,7 @@ test("SS1–SS3: all 290 stories match the frozen registry, preserve source and 
   }
   assert.equal(eligible, 1458);
   // WUI3R (17 Dec 2026): questions integration added later are held until they get a visual review.
-  assert.equal(held, 80 + 7);
+  assert.equal(held, 80 + 7 + 16);
   assert.equal(storyEntries.filter((e) => e.art).length, 30);
   assert.equal(storyEntries.filter((e) => !e.art).length, 260);
   assert.deepEqual(storyEntries.filter((e) => e.art).map((e) => e.art).sort(), art.filter((e) => e.filename !== "g4-engfal-ayandas-diary-v01.webp").map((e) => e.filename).sort());

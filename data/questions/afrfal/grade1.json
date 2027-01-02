@@ -3717,18 +3717,18 @@
       "showWords": false
     },
     {
-      "id": "AFRFAL-G1-T2-02-22-Q2",
+      "id": "AFRFAL-G1-T2-02-22-Q2v2",
       "objective": "AFRFAL-G1-T2-02-22",
       "format": "word_bank",
       "af": {
-        "prompt": "Ben het Lina gestamp. Ben is ___.",
+        "prompt": "Ek het jou gestamp. Ek is ___.",
         "options": {
           "a": "jammer",
-          "b": "bly",
-          "c": "groot"
+          "b": "pret",
+          "c": "vrede"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Ben is jammer: so sê ons as ons iemand seergemaak het."
+        "why": "So sê ons as ons iemand gestamp het: Ek is jammer."
       },
       "answer": "a"
     },
@@ -15033,5 +15033,12 @@
     "VOORNAAMWOORD": {
       "af": "Het 'n woord vir 'n ander persoon gekies (hy, sy, hulle, julle)."
     }
-  }
+  },
+  "superseded": [
+    {
+      "id": "AFRFAL-G1-T2-02-22-Q2",
+      "by": "AFRFAL-G1-T2-02-22-Q2v2",
+      "why": "More than one right answer: 'Ben is groot' and 'Ben is bly' are also good sentences; in the new sentence only 'jammer' fits."
+    }
+  ]
 }

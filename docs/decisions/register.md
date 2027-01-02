@@ -1841,3 +1841,72 @@ they are next relied on.
 - **Finish and review:** "Complete UEI2, UEI3, the comparator and the remaining defect corrections. Coordinate independent acceptance directly with ChatGPT through GitHub."
 - **Preview:** "Once the compatible improvements are independently accepted, prepare one consolidated preview approval for me so I can experience everything together." This is not yet an approval of any version.
 - **Unchanged:** "Keep all existing educational validation and deployment restrictions in place."
+
+### FD-0127 · Educational intelligence across the whole app, not one concept at a time
+
+**Date:** 1 January 2027. **Issue:** #6.
+
+- **First:** "Complete the consolidated preview as the immediate priority. Do not allow the decimals trial to unnecessarily delay otherwise accepted improvements."
+- **Decimals:** finish "in a bounded manner and extract all reusable educational, diagnostic, assessment, teaching and retention components."
+- **Streams:** parallel development for mathematics, Afrikaans, English and the remaining CAPS subjects, "using the same Universal Educational Brain. Begin with already-authorised work and the approved language pilot."
+- **Frameworks:** "Group curriculum objectives into reusable educational frameworks. Avoid developing bespoke intelligence separately for thousands of objectives."
+- **Levels:** "Not every objective requires misconception-specific diagnosis. Use the appropriate level of educational intelligence for each objective."
+- **Measure:** "actual curriculum coverage, teaching availability, independent assessment, retention and complete learner experiences, rather than primarily through completed engineering tasks."
+- **Unchanged:** "Preserve all existing safety, educational validation, curriculum approval, content approval and deployment requirements." No new broad research. ChatGPT is coordinated with directly.
+- **Plan:** [docs/specs/uei-scale-plan.md](../specs/uei-scale-plan.md).
+
+### FD-0128 · The consolidated UEI preview: approved
+
+**Date:** 1 January 2027. **Issue:** #6.
+
+- **Founder:** "You may merge app version 64eebb0fa8a92426c18596e8e0df737d4b788a80 into integration and update the shared preview database to content version 263e9fef70dd87583475fd08c08326cb02c1fcbb8773e69ede141a93568280cf."
+- **Before and after:** "Record the recovery point, complete the preflight checks, verify deployment and confirm that existing learner answers, marks and progress are preserved."
+- **Limits:** "Keep production untouched, both pilots and the shared learning step disabled, and all existing safety and validation restrictions in place."
+- **Next:** "Continue the parallel teaching expansion across mathematics, Afrikaans, English and the remaining CAPS subjects without interruption." Deployment verification is coordinated with ChatGPT on GitHub.
+- **Not included:** the decimals questions, word problems read apart, and the new lesson batches. They need their own approval.
+- **Done, 1 January 2027, 20:08 UTC:** merged as `b736139` (#183). The hosted database reads back `263e9fef…`, 40 migrations, 23,425 questions, no conflicts (runs 53192475217 before, 53193078156 after). Learner records on the hosted database were not read; the founder's own look confirms them. Evidence: #6, comment 8290006683.
+
+### FD-0129 · Expanding teaching never shrinks the question bank or coverage
+
+**Date:** 1 January 2027. **Issue:** #6; marking corrections also #117.
+
+- **Keep:** "Do not remove a valid question simply because a new reusable lesson is unsuitable for it. Correct the lesson or its association instead."
+- **Replace:** for incorrect, ambiguous or wrongly marked questions, "prioritise creating accurate replacements rather than permanently reducing curriculum coverage."
+- **History:** "Preserve existing answers, marks and learning histories. Where defective questions may have influenced educational conclusions, identify the impact and propose an appropriate correction without silently changing historical marks."
+- **Lessons:** the audit findings go into the shared instructions; "The independent practice step must genuinely test understanding." See [lesson-writing.md](../standards/lesson-writing.md).
+- **Report:** a before-and-after content report for every combined update, with added, corrected, retired and replaced questions, teaching gained and lost, alternative explanations, coverage by subject and grade, objectives with enough questions, and draft, independently reviewed, teacher-validated and learner-accessible coverage apart.
+- **Coverage:** "Flag any reduction in the educational coverage of a subject, grade or objective. Do not conceal reductions behind improvements in overall question totals."
+- **Carry on** with teaching across all subjects through the shared Brain. "Do not start another extensive audit or research programme." The approved preview is not delayed.
+- **Unchanged:** all existing approval requirements. New or replaced questions need the founder's approval of the exact content version.
+
+### FD-0131 · The next teaching update on the shared preview: approved
+
+**Date:** 1 January 2027. **Issue:** #6. (FD-0130 is the WhatsApp decision, recorded on a later branch.)
+
+- **Founder:** "Merge app version 9aee4b5078059413b8348bf900820793c7e8457f into integration and update the shared preview database to content version 21db37e0bfb1aeaadb81de6b249027cdeb066e57f1b2d6b19d06a464f62fa391."
+- **Before and after:** "Complete the pre-deployment checks, establish a recovery point, preserve existing learner answers, marks and progress, and verify the deployment afterwards."
+- **Limits:** "Both educational pilots and the shared learning step must remain disabled. Production must remain untouched. This approval is for our private testing environment only."
+- **Next:** "Continue the existing parallel development work without interruption, including the shared learning step for both website and phone, and expanded teaching across all subjects."
+- **Content report:** [2027-01-01-next-update.md](../review/content/2027-01-01-next-update.md).
+- **Done, 2 January 2027:** merged as `8c2bd57` (#185). Read back from the live database: content `21db37e0…`, 40 migrations, 23,767 stored questions, no conflicts. Recovery point: #185.
+
+### FD-0132 · Only `integration` and `main` are deployed (permanent)
+
+**Date:** 1 January 2027. **Issue:** #6. Rules for the work: [deployment safety, section 12](../deployment-safety.md).
+
+- **Founder:** "integration: Automatic deployment to our shared development and testing environment. main: Production deployment only following my explicit release approval. All other development and feature branches: Automatic Vercel deployments disabled by default. Special testing branches: Temporary deployments only when genuinely necessary and explicitly authorised."
+- **Work goes on:** "Do not disable GitHub CI, automated testing, database tests, mobile compatibility checks, branch protection rules or ChatGPT's independent review processes. We are restricting unnecessary hosting deployments, not engineering activity."
+- **The shared preview:** unnecessary builds cannot use up the allowance; feature branches cannot change the preview or production database; a failed deployment does not harm the working preview; approved updates go first; recovery points and checks afterwards stay mandatory; the address does not change.
+- **By settings, not memory:** "Do not rely solely on developers remembering to skip deployments manually."
+- **Money:** "No hosting upgrade, paid service, additional subscription or new expenditure is authorised." A real need comes to the founder with the problem, the alternatives and the expected cost.
+- **Oversight:** ChatGPT checks this as part of its ongoing technical review.
+- "This is a permanent requirement across all future Wraggies development."
+
+### FD-0133 · Soft Mint is the look of every learner screen
+
+**Date:** 2 January 2027. **Issue:** #66. **Replaces** the Sketchbook look (approved in December 2026, FD-0079 and FD-0080) for learner screens.
+
+- **Founder:** "Yes I confirm Soft Mint. Please build it in development." This answers the question whether it is the look for all learner screens, on website, tablet and phone.
+- **Look only.** The Brain, marking, evidence, curriculum, parent dashboard and games stay as they are, and so do the routes, the six destinations and each child's own buddy. Touch targets stay at least 48px.
+- Built in stages behind `INTELLIGENT_HOME`. The Sketchbook version stays in the history, so that the way back is to undo the change.
+- It comes to the founder as its own approval before it reaches the shared preview. Production is a separate decision.

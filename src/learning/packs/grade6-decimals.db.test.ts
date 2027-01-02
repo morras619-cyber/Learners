@@ -108,7 +108,7 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
       include: { items: true, lessons: true, objectives: { include: { objective: true } } },
     });
     expect(skill.status).toBe("draft");
-    expect(skill.items.length).toBe(7);
+    expect(skill.items.length).toBe(10);
     expect(skill.items.every((i) => i.status === "draft")).toBe(true);
     expect(skill.lessons.map((l) => `${l.language}${l.explanation}`).sort()).toEqual([
       "af1",
@@ -131,13 +131,14 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
     const j = await startJourney(db, learner.id, SKILL, null, NOW);
     expect(j).toMatchObject({
       packKey: "grade6-decimals",
-      poolVersion: "d2-pool-1",
+      poolVersion: "d2-pool-4",
       basis: "skill_gap",
       mixUp: null,
       rulesVersion: "v4.4",
       stepBackSkill: null,
     });
-    expect(j.observed).toMatchObject({ skill: SKILL, state: "needs_help", right: 1, answers: 6 });
+    // Six answers, one of them on a story: that one is read apart (stories.ts).
+    expect(j.observed).toMatchObject({ skill: SKILL, state: "needs_help", right: 1, answers: 5 });
     // No mix-up journey, whatever the code.
     const mix = await journeyStartCheck(db, learner.id, SKILL, "WHOLE_NUMBER_THINKING");
     expect(mix.error).toBeInstanceOf(EngineOffError);

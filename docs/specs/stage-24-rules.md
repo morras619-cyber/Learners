@@ -59,6 +59,11 @@ learnt (from the next day) → a quiet re-check about a week later.**
 
 Answers given in "practise with help" (with hints) **never** count.
 
+Comparing decimals (FD-0126): judged by its questions without a story, and a check-up opens with
+those until the skill reads **Strong** and the newest such answer is right; then the stories come too.
+After a slip they wait again. So while a child is still learning it, a check-up tells us nothing about
+decimal stories, and once it reads Strong the parent reads "we don't know yet" until one is answered.
+
 ## 5. Before and after practice (for parents)
 
 - "Before: x of y right → after: x of y right" is shown only with **6+ answers before** practice

@@ -27,6 +27,12 @@
         "format": "choose_one",
         "prompt": "What are the words in brackets, like '(pulling)'?",
         "reason": "Existing pilot hold"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-02-Q10",
+        "format": "choose_one",
+        "prompt": "Why does the farmer call his wife?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
       }
     ]
   },
@@ -67,6 +73,18 @@
         "format": "choose_one",
         "prompt": "Why is there a colon (:) after each character's name, like 'CHLOE:'?",
         "reason": "Existing pilot hold"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-02-Q9",
+        "format": "choose_one",
+        "prompt": "Where does Liam stand before he sings?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-02-Q11",
+        "format": "choose_one",
+        "prompt": "Why does Chloe tell Liam to look only at her?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
       }
     ]
   },
@@ -174,6 +192,12 @@
         "format": "true_false",
         "prompt": "True or false: The words in brackets are spoken by the actors.",
         "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-05-Q9",
+        "format": "choose_one",
+        "prompt": "Why is Lebo worried at the start of the play?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
       }
     ]
   },

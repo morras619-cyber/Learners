@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade5.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+279 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 30b: Afrikaans Huistaal Grade 5, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -460,6 +460,32 @@ Written for this app, not copied from a book.
 > Sleutel: tent = kampplek, boom = piekniekplek, voël = voëlkykhut
 >
 > Die kampplek is naby die hek. Besoekers mag nie in die rivier swem nie, want die water vloei vinnig.
+
+### Passage t1-trekker
+
+**Die trekker in die skuur**
+
+> Die ou, rooi trekker staan stil in die skuur,\
+> met stof op sy neus en 'n pap agterband.\
+> Eens het hy gebrom van die vroegste uur\
+> en vore getrek oor die hele land.
+>
+> Nou slaap daar 'n hen op sy sitplek se strooi,\
+> en swaeltjies vlieg in en weer uit.\
+> Maar Oupa vryf saans nog sy ligte mooi\
+> en staan dan 'n rukkie en fluit.
+
+### Passage t2-sneeu
+
+**Die weer vir die naweek**
+
+> Vrydag bereik 'n koue front Kaapstad teen middernag. Swaar reën word verwag.
+>
+> Saterdag trek die front oor die Karoo. Op Sutherland daal die temperatuur tot -4 °C, en dit kan op die hoë berge sneeu.
+>
+> Sondag bereik die front die Vrystaat. Bloemfontein kry sterk wind, maar geen reën nie.
+>
+> Gastehuise op Sutherland is reeds vol. Baie mense ry daarheen om die wit berge te sien.
 
 ## AFRHL-G5-T1-02-01
 
@@ -1111,6 +1137,38 @@ Written for this app, not copied from a book.
 | Mix-up if b: PREDICTION_NO_CLUE | Maak 'n voorspelling wat nie op die leidrade in die titel, opskrif of prent gebaseer is nie.              |
 | Mix-up if d: PREDICTION_NO_CLUE | Maak 'n voorspelling wat nie op die leidrade in die titel, opskrif of prent gebaseer is nie.              |
 
+### AFRHL-G5-T1-02-05-Q9: Choose one
+
+|                          | Afrikaans                                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Passage                  | t1-trekker                                                                                                      |
+| Question                 | Hoekom kan die hen rustig op die trekker slaap?                                                                 |
+| Option a                 | Omdat Oupa vir haar 'n hok op die trekker gebou het                                                             |
+| Option b                 | Omdat die trekker se enjin haar snags warm hou                                                                  |
+| Option c                 | Omdat die swaeltjies haar teen gevaar beskerm                                                                   |
+| Option d ✔               | Omdat niemand meer met die trekker werk nie                                                                     |
+| Answer                   | Omdat niemand meer met die trekker werk nie                                                                     |
+| Hint                     | Hoe lyk die trekker in die eerste twee reëls?                                                                   |
+| Why (after answering)    | Die trekker staan vol stof en het 'n pap band. Hy trek nie meer vore nie, daarom kan die hen rustig daar slaap. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                       |
+
+### AFRHL-G5-T1-02-05-Q10: Choose one
+
+|                          | Afrikaans                                                                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| Passage                  | t1-trekker                                                                                   |
+| Question                 | Hoe voel Oupa oor die ou trekker?                                                            |
+| Option a ✔               | Hy is nog altyd lief daarvoor.                                                               |
+| Option b                 | Hy is kwaad omdat dit nie werk nie.                                                          |
+| Option c                 | Hy is bang om naby dit te kom.                                                               |
+| Option d                 | Hy gee niks meer daarvoor om nie.                                                            |
+| Answer                   | Hy is nog altyd lief daarvoor.                                                               |
+| Hint                     | Wat doen Oupa saans by die trekker?                                                          |
+| Why (after answering)    | Oupa vryf nog elke aand die ligte mooi en staan dan daar en fluit. So maak iemand wat omgee. |
+| Mix-up if b: FEELING_MIX | Kies 'n gevoel wat nie pas by wat 'n karakter in die teks doen of sê nie.                    |
+| Mix-up if c: FEELING_MIX | Kies 'n gevoel wat nie pas by wat 'n karakter in die teks doen of sê nie.                    |
+| Mix-up if d: FEELING_MIX | Kies 'n gevoel wat nie pas by wat 'n karakter in die teks doen of sê nie.                    |
+
 ## AFRHL-G5-T1-04-01
 
 ### AFRHL-G5-T1-04-01-Q1: Choose one
@@ -1232,6 +1290,22 @@ The gap is shown as `___`.
 | Hint                                   | Kyk watter woord twee dinge met mekaar vergelyk.                                                                                                   |
 | Why (after answering)                  | Nie waar nie: dit is 'n vergelyking, want die klas word met 'soos' met 'n muis vergelyk. 'n Spreekwoord gee 'n les oor die lewe.                   |
 | Mix-up if true: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
+
+### AFRHL-G5-T1-04-01-Q9: Choose one
+
+|                                   | Afrikaans                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| Question                          | Watter woord is die werkwoord in die sin? Oupa timmer 'n hok vir die hoenders.           |
+| Option a                          | hok                                                                                      |
+| Option b                          | Oupa                                                                                     |
+| Option c                          | hoenders                                                                                 |
+| Option d ✔                        | timmer                                                                                   |
+| Answer                            | timmer                                                                                   |
+| Hint                              | Sê die sin vir gister. Watter woord verander?                                            |
+| Why (after answering)             | Gister het Oupa 'n hok getimmer. 'Timmer' sê wat Oupa doen, dus is dit die werkwoord.    |
+| Mix-up if a: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+| Mix-up if b: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+| Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
 
 ## AFRHL-G5-T1-04-02
 
@@ -1360,6 +1434,22 @@ The gap is shown as `___`.
 | Mix-up if c: SYLLABLE_COUNT | Tel of breek die lettergrepe van 'n woord op 'n ander plek as waar ons dit uitspreek en verdeel. |
 | Mix-up if d: SYLLABLE_COUNT | Tel of breek die lettergrepe van 'n woord op 'n ander plek as waar ons dit uitspreek en verdeel. |
 
+### AFRHL-G5-T1-04-02-Q9: Choose one
+
+|                                   | Afrikaans                                                                                     |
+| --------------------------------- | --------------------------------------------------------------------------------------------- |
+| Question                          | Watter woord is 'n byvoeglike naamwoord? Die nuwe leerder sing hard.                          |
+| Option a ✔                        | nuwe                                                                                          |
+| Option b                          | hard                                                                                          |
+| Option c                          | leerder                                                                                       |
+| Option d                          | sing                                                                                          |
+| Answer                            | nuwe                                                                                          |
+| Hint                              | Soek eers die selfstandige naamwoord. Watter woord sê watter soort?                           |
+| Why (after answering)             | Watter soort leerder? 'n Nuwe leerder. 'Hard' sê hoe die leerder sing, dus is dit 'n bywoord. |
+| Mix-up if b: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).      |
+| Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).      |
+| Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).      |
+
 ## AFRHL-G5-T1-04-03
 
 ### AFRHL-G5-T1-04-03-Q1: Choose all that apply
@@ -1481,6 +1571,69 @@ The gap is shown as `___`.
 | Mix-up if b: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).  |
 | Mix-up if c: MEANING_RELATED       | Kies 'n woord wat by die onderwerp pas, maar nie die betekenis het waarna die vraag vra nie.              |
 
+### AFRHL-G5-T1-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die veldwagter tel die aasvoëls.' Watter sin is in die verlede tyd?                                                          |
+| Option a                 | Die veldwagter sal die aasvoëls tel.                                                                                          |
+| Option b                 | Die veldwagter het getel die aasvoëls.                                                                                        |
+| Option c ✔               | Die veldwagter het die aasvoëls getel.                                                                                        |
+| Option d                 | Die veldwagter tel al die aasvoëls.                                                                                           |
+| Answer                   | Die veldwagter het die aasvoëls getel.                                                                                        |
+| Hint                     | Soek twee dele wat sê dat die werk klaar is. Kyk ook waar elke deel staan.                                                    |
+| Why (after answering)    | 'Het' staan tweede en 'getel' staan aan die einde.                                                                            |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+
+### AFRHL-G5-T1-04-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die skip is in die verlede tyd?                                                              |
+| Option a ✔               | Die matroos het 'n tou geknoop.                                                                             |
+| Option b                 | Die skip het twee hoë maste.                                                                                |
+| Option c                 | Die skip sal môre anker gooi.                                                                               |
+| Option d                 | Die matroos loop vinnig oor die dek.                                                                        |
+| Answer                   | Die matroos het 'n tou geknoop.                                                                             |
+| Hint                     | Twee sinne het 'het'. In watter een werk 'het' saam met 'n ander werkwoord?                                 |
+| Why (after answering)    | 'Het' en 'geknoop' sê wat gebeur het. In 'het twee hoë maste' sê 'het' net wat die skip nou besit.          |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G5-T1-04-03-Q11: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die span het die tent opgeslaan.' Watter sin is in die toekomende tyd?                                                       |
+| Option a                 | Die span slaan die tent op.                                                                                                   |
+| Option b                 | Die span sal opslaan die tent.                                                                                                |
+| Option c                 | Die span sal die tent opgeslaan.                                                                                              |
+| Option d ✔               | Die span sal die tent opslaan.                                                                                                |
+| Answer                   | Die span sal die tent opslaan.                                                                                                |
+| Hint                     | Ruil 'het' vir 'sal'. Het die ander werkwoord dan nog 'n '-ge-' nodig?                                                        |
+| Why (after answering)    | Saam met 'sal' staan 'opslaan' sonder '-ge-', heel aan die einde.                                                             |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+
+### AFRHL-G5-T1-04-03-Q12: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | Busi skryf: 'Gister bou ons 'n sandkasteel.' Hoe lyk haar sin in die verlede tyd?                                             |
+| Option a                 | Gister ons het 'n sandkasteel gebou.                                                                                          |
+| Option b ✔               | Gister het ons 'n sandkasteel gebou.                                                                                          |
+| Option c                 | Gister sal ons 'n sandkasteel bou.                                                                                            |
+| Option d                 | Gister het ons 'n sandkasteel bou.                                                                                            |
+| Answer                   | Gister het ons 'n sandkasteel gebou.                                                                                          |
+| Hint                     | Die woord 'gister' verander nie die werkwoord vanself nie. Wat moet nog bykom?                                                |
+| Why (after answering)    | 'Het' kom dadelik ná 'gister', en 'gebou' staan aan die einde.                                                                |
+| Mix-up if a: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+
 ## AFRHL-G5-T1-04-04
 
 ### AFRHL-G5-T1-04-04-Q1: Choose one
@@ -1599,6 +1752,53 @@ The gap is shown as `___`.
 | Answer                | Waar → het → Thandi → haar tas → gelos?                                                                 |
 | Hint                  | Die vraagwoord kom eerste, en die tweede werkwoord staan aan die einde.                                 |
 | Why (after answering) | Waar het Thandi haar tas gelos? Die vraagwoord, dan 'het', dan die onderwerp, en 'gelos' aan die einde. |
+
+### AFRHL-G5-T1-04-04-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Skil jy die aartappels?' Watter vraag is in die verlede tyd?                                               |
+| Option a ✔               | Het jy die aartappels geskil?                                                                               |
+| Option b                 | Sal jy die aartappels skil?                                                                                 |
+| Option c                 | Het jy die aartappels skil?                                                                                 |
+| Option d                 | Skil jy nou al die aartappels?                                                                              |
+| Answer                   | Het jy die aartappels geskil?                                                                               |
+| Hint                     | 'n Vraag in die verlede tyd het ook twee dele nodig. Waar staan die eerste deel?                            |
+| Why (after answering)    | 'Het' begin die vraag en 'geskil' sluit dit af.                                                             |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G5-T1-04-04-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin uit die weerberig is in die toekomende tyd?                                                      |
+| Option a                 | Die mis het vroeg gelig.                                                                                    |
+| Option b                 | Die wind waai nou sterk.                                                                                    |
+| Option c ✔               | Die son sal ná middagete skyn.                                                                              |
+| Option d                 | Dit het in die nag gereën.                                                                                  |
+| Answer                   | Die son sal ná middagete skyn.                                                                              |
+| Hint                     | Watter sin vertel van iets wat nog moet kom?                                                                |
+| Why (after answering)    | 'Sal ... skyn' wys vooruit. Die ander sinne is verby of gebeur nou.                                         |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G5-T1-04-04-Q11: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die pottebakker draai 'n beker.' Watter sin is in die toekomende tyd?                                                        |
+| Option a                 | Die pottebakker sal draai 'n beker.                                                                                           |
+| Option b                 | Die pottebakker het 'n beker gedraai.                                                                                         |
+| Option c                 | Die pottebakker sal 'n beker gedraai.                                                                                         |
+| Option d ✔               | Die pottebakker sal 'n beker draai.                                                                                           |
+| Answer                   | Die pottebakker sal 'n beker draai.                                                                                           |
+| Hint                     | Drie sinne het 'sal' of 'het'. Toets ook die vorm en die plek van 'draai'.                                                    |
+| Why (after answering)    | 'Sal' staan tweede en 'draai' staan sonder 'ge-' aan die einde.                                                               |
+| Mix-up if a: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
 
 ## AFRHL-G5-T1-04-05
 
@@ -1722,6 +1922,38 @@ The gap is shown as `___`.
 | Hint                                 | Tel die hoofsinne, en kyk hoe hulle verbind is.                                                                                                              |
 | Why (after answering)                | Waar: twee hoofsinne word met die voegwoord 'want' verbind. Ná 'want' bly die woordorde soos in 'n hoofsin.                                                  |
 | Mix-up if false: SENTENCE_TYPE_MIXED | Verwar die soorte sinne: enkelvoudige sin (een gesegde), saamgestelde sin (twee hoofsinne met 'n voegwoord) en komplekse sin (met 'n bysin, bv. ná 'omdat'). |
+
+### AFRHL-G5-T1-04-05-Q9: Choose one
+
+|                                   | Afrikaans                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| Question                          | Watter woord is 'n bywoord van tyd? Ons kuier môre by tannie Fatima.                     |
+| Option a                          | kuier                                                                                    |
+| Option b                          | Ons                                                                                      |
+| Option c ✔                        | môre                                                                                     |
+| Option d                          | tannie                                                                                   |
+| Answer                            | môre                                                                                     |
+| Hint                              | Vra vir die werkwoord: wanneer?                                                          |
+| Why (after answering)             | Wanneer kuier ons? Môre. 'Môre' is dus 'n bywoord van tyd.                               |
+| Mix-up if a: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+| Mix-up if b: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+| Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+
+### AFRHL-G5-T1-04-05-Q10: Choose one
+
+|                                   | Afrikaans                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| Question                          | Watter woord is 'n bywoord van wyse? Die klein baba slaap rustig.                        |
+| Option a                          | klein                                                                                    |
+| Option b ✔                        | rustig                                                                                   |
+| Option c                          | slaap                                                                                    |
+| Option d                          | baba                                                                                     |
+| Answer                            | rustig                                                                                   |
+| Hint                              | Vra vir die werkwoord: hoe?                                                              |
+| Why (after answering)             | Hoe slaap die baba? Rustig. 'Klein' vertel van die baba, nie van die slaap nie.          |
+| Mix-up if a: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+| Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+| Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
 
 ## AFRHL-G5-T2-02-01
 
@@ -1973,6 +2205,35 @@ The gap is shown as `___`.
 | Mix-up if a: TEXT_FEATURE_MIXED | Verwar die kenmerke van 'n teks (bv. 'Van:' en 'Aan:', opskrif, tyd by 'n sms, toneelaanwysing) en wat elkeen doen. |
 | Mix-up if b: TEXT_FEATURE_MIXED | Verwar die kenmerke van 'n teks (bv. 'Van:' en 'Aan:', opskrif, tyd by 'n sms, toneelaanwysing) en wat elkeen doen. |
 | Mix-up if d: TEXT_TYPE_MIXED    | Verwar die soorte tekste (bv. dagboek, biografie, verhaal, koerantberig, sms) en hul kenmerke.                      |
+
+### AFRHL-G5-T2-02-02-Q9: Choose one
+
+|                          | Afrikaans                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| Passage                  | t2-sneeu                                                                                   |
+| Question                 | Wanneer bereik die koue front die Vrystaat?                                                |
+| Option a                 | Vrydag                                                                                     |
+| Option b                 | Saterdag                                                                                   |
+| Option c ✔               | Sondag                                                                                     |
+| Option d                 | Maandag                                                                                    |
+| Answer                   | Sondag                                                                                     |
+| Hint                     | Die front beweeg elke dag verder. Soek die woord 'Vrystaat'.                               |
+| Why (after answering)    | Die front is Vrydag by Kaapstad en Saterdag oor die Karoo. Sondag bereik dit die Vrystaat. |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                  |
+
+### AFRHL-G5-T2-02-02-Q10: Choose one
+
+|                       | Afrikaans                                                           |
+| --------------------- | ------------------------------------------------------------------- |
+| Passage               | t2-sneeu                                                            |
+| Question              | Waar kan dit die naweek sneeu?                                      |
+| Option a              | in die strate van Kaapstad                                          |
+| Option b ✔            | op die hoë berge by Sutherland                                      |
+| Option c              | op die strate van Bloemfontein                                      |
+| Option d              | oral in die Vrystaat                                                |
+| Answer                | op die hoë berge by Sutherland                                      |
+| Hint                  | Soek die woord 'sneeu' en lees daardie hele sin.                    |
+| Why (after answering) | Die berig sê dit kan Saterdag by Sutherland op die hoë berge sneeu. |
 
 ## AFRHL-G5-T2-02-03
 
@@ -3477,20 +3738,19 @@ The gap is shown as `___`.
 
 ## AFRHL-G5-T3-04-03
 
-### AFRHL-G5-T3-04-03-Q1: Put in order
+### AFRHL-G5-T3-04-03-Q1v2: Put in order
 
-|                       | Afrikaans                                                                     |
-| --------------------- | ----------------------------------------------------------------------------- |
-| Question              | Rangskik die woorde om 'n sin te maak.                                        |
-| Option a (place 6)    | gery                                                                          |
-| Option b (place 1)    | Ons                                                                           |
-| Option c (place 2)    | het                                                                           |
-| Option d (place 3)    | gister                                                                        |
-| Option e (place 4)    | met die trein                                                                 |
-| Option f (place 5)    | Durban toe                                                                    |
-| Answer                | Ons → het → gister → met die trein → Durban toe → gery                        |
-| Hint                  | Onderwerp, werkwoord, tyd, wyse, plek, en die laaste werkwoord aan die einde. |
-| Why (after answering) | Ons het gister met die trein Durban toe gery: tyd, dan wyse, dan plek.        |
+|                       | Afrikaans                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Question              | Rangskik die woorde om 'n sin te maak.                                                     |
+| Option a (place 3)    | hardloop                                                                                   |
+| Option b (place 5)    | buitentoe.                                                                                 |
+| Option c (place 1)    | Toe die reën                                                                               |
+| Option d (place 4)    | die kinders                                                                                |
+| Option e (place 2)    | ophou,                                                                                     |
+| Answer                | Toe die reën → ophou, → hardloop → die kinders → buitentoe.                                |
+| Hint                  | Begin by die hoofletter. Die komma wys waar die eerste deel eindig.                        |
+| Why (after answering) | Toe die reën ophou, hardloop die kinders buitentoe: ná die komma kom die werkwoord eerste. |
 
 ### AFRHL-G5-T3-04-03-Q2: Word bank
 
@@ -3524,19 +3784,19 @@ The gap is shown as `___`.
 | Mix-up if c: SYNONYM_ANTONYM_MIXED     | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).                        |
 | Mix-up if d: COMPOUND_DERIVATIVE_MIXED | Verwar 'n samestelling (twee woorde saam, bv. voetbal) en 'n afleiding ('n woord met 'n voor- of agtervoegsel, bv. vriendskap). |
 
-### AFRHL-G5-T3-04-03-Q4: Put in order
+### AFRHL-G5-T3-04-03-Q4v2: Put in order
 
-|                       | Afrikaans                                                                       |
-| --------------------- | ------------------------------------------------------------------------------- |
-| Question              | Rangskik die woorde om 'n sin te maak.                                          |
-| Option a (place 2)    | ry                                                                              |
-| Option b (place 4)    | met haar fiets                                                                  |
-| Option c (place 5)    | in die park.                                                                    |
-| Option d (place 1)    | Thandi                                                                          |
-| Option e (place 3)    | elke middag                                                                     |
-| Answer                | Thandi → ry → elke middag → met haar fiets → in die park.                       |
-| Hint                  | Wie, doen wat, wanneer, hoe, waar?                                              |
-| Why (after answering) | Thandi ry elke middag met haar fiets in die park: eers tyd, dan wyse, dan plek. |
+|                       | Afrikaans                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n sin te maak.                                             |
+| Option a (place 3)    | dat ons                                                                            |
+| Option b (place 1)    | Juffrou                                                                            |
+| Option c (place 5)    | moet lees.                                                                         |
+| Option d (place 4)    | die boek                                                                           |
+| Option e (place 2)    | sê                                                                                 |
+| Answer                | Juffrou → sê → dat ons → die boek → moet lees.                                     |
+| Hint                  | Begin by die hoofletter. Waar staan die werkwoorde ná 'dat'?                       |
+| Why (after answering) | Juffrou sê dat ons die boek moet lees: ná 'dat' skuif die werkwoorde na die einde. |
 
 ### AFRHL-G5-T3-04-03-Q5: Choose one
 

@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade6.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-256 questions on 32 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+271 questions on 32 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33a: Afrikaans Huistaal Grade 6, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2198,19 +2198,19 @@ The gap is shown as `___`.
 | Hint                  | Vra: wie doen iets, wat doen hulle, en waarop is die handeling gerig? |
 | Why (after answering) | Die span (onderwerp) wen (gesegde) die beker (voorwerp).              |
 
-### AFRHL-G6-T2-04-01-Q7: Word bank
+### AFRHL-G6-T2-04-01-Q7v2: Word bank
 
-|                            | Afrikaans                                                                                                                                                     |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Thandi het ___ fiets by die skool vergeet.                                                                                                                    |
-| Option a                   | sy                                                                                                                                                            |
-| Option b                   | hare                                                                                                                                                          |
-| Option c ✔                 | haar                                                                                                                                                          |
-| Answer                     | haar                                                                                                                                                          |
-| Hint                       | Aan wie behoort die fiets? Staan daar 'n naamwoord ná die gaping?                                                                                             |
-| Why (after answering)      | Haar is die besitlike voornaamwoord vir 'n meisie of vrou, voor 'n naamwoord: haar fiets. Hare staan alleen (die fiets is hare), en sy is die onderwerpsvorm. |
-| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom).                 |
-| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom).                 |
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | My suster soek ___ eie fiets by die skool.                                                                                                    |
+| Option a ✔                 | haar                                                                                                                                          |
+| Option b                   | hare                                                                                                                                          |
+| Option c                   | sy                                                                                                                                            |
+| Answer                     | haar                                                                                                                                          |
+| Hint                       | Aan wie behoort die fiets? Staan daar 'n naamwoord ná die gaping?                                                                             |
+| Why (after answering)      | Haar is die besitlike voornaamwoord vir 'n meisie of vrou, voor 'n naamwoord: haar eie fiets. Hare staan alleen: die fiets is hare.           |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
 
 The gap is shown as `___`.
 
@@ -2229,6 +2229,33 @@ The gap is shown as `___`.
 | Mix-up if a: AFFIX_MIXED               | Verwar 'n voorvoegsel (voor die stamwoord), 'n agtervoegsel (ná die stamwoord) en die stamwoord self.                                                      |
 | Mix-up if b: AFFIX_MIXED               | Verwar 'n voorvoegsel (voor die stamwoord), 'n agtervoegsel (ná die stamwoord) en die stamwoord self.                                                      |
 | Mix-up if c: COMPOUND_DERIVATIVE_MIXED | Verwar 'n samestelling (twee woorde saam, bv. voetbal) en 'n afleiding ('n woord met 'n voor- of agtervoegsel, bv. vriendskap).                            |
+
+### AFRHL-G6-T2-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Question                 | Wat is die stamwoord van 'werkloosheid'?                                                              |
+| Option a                 | werkloos                                                                                              |
+| Option b ✔               | werk                                                                                                  |
+| Option c                 | loosheid                                                                                              |
+| Option d                 | heid                                                                                                  |
+| Answer                   | werk                                                                                                  |
+| Hint                     | Haal die stukkies agter een vir een af.                                                               |
+| Why (after answering)    | Haal '-heid' af: werkloos. Haal '-loos' af: werk. 'Werk' kan nie verder gesny word nie.               |
+| Mix-up if a: AFFIX_MIXED | Verwar 'n voorvoegsel (voor die stamwoord), 'n agtervoegsel (ná die stamwoord) en die stamwoord self. |
+
+### AFRHL-G6-T2-04-01-Q10: Choose one
+
+|                       | Afrikaans                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| Question              | Watter agtervoegsel maak van 'eet' 'n woord wat 'kan geëet word' beteken?            |
+| Option a              | -loos                                                                                |
+| Option b              | -skap                                                                                |
+| Option c ✔            | -baar                                                                                |
+| Option d              | -heid                                                                                |
+| Answer                | -baar                                                                                |
+| Hint                  | Dink aan 'n ander woord wat 'kan gedoen word' beteken.                               |
+| Why (after answering) | 'Eetbaar' beteken dit kan geëet word, net soos 'wasbaar' beteken dit kan gewas word. |
 
 ## AFRHL-G6-T2-04-02
 
@@ -2476,6 +2503,46 @@ The gap is shown as `___`.
 | Answer                | skoonheid – skoon; herskilder – skilder; onveilig – veilig; bakker – bak                                                               |
 | Hint                  | Haal die voorvoegsels en agtervoegsels af. Wat bly oor?                                                                                |
 | Why (after answering) | Skoon + -heid, her- + skilder, on- + veilig en bak + -er (die k verdubbel om die a kort te hou): die stamwoord is die deel wat oorbly. |
+
+### AFRHL-G6-T2-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Question                 | Wat is die stamwoord van 'onleesbaar'?                                                                |
+| Option a                 | leesbaar                                                                                              |
+| Option b                 | onlees                                                                                                |
+| Option c                 | baar                                                                                                  |
+| Option d ✔               | lees                                                                                                  |
+| Answer                   | lees                                                                                                  |
+| Hint                     | Haal eers af wat voor aangelas is, en dan wat agter aangelas is.                                      |
+| Why (after answering)    | Sonder 'on-' bly 'leesbaar' oor, en sonder '-baar' bly 'lees' oor. 'Lees' is die stamwoord.           |
+| Mix-up if a: AFFIX_MIXED | Verwar 'n voorvoegsel (voor die stamwoord), 'n agtervoegsel (ná die stamwoord) en die stamwoord self. |
+
+### AFRHL-G6-T2-04-03-Q10: Choose one
+
+|                       | Afrikaans                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Question              | Watter voorvoegsel maak van 'orde' 'n woord wat 'geen orde' beteken?                    |
+| Option a ✔            | wan-                                                                                    |
+| Option b              | her-                                                                                    |
+| Option c              | mede-                                                                                   |
+| Option d              | ge-                                                                                     |
+| Answer                | wan-                                                                                    |
+| Hint                  | Sê elke voorvoegsel saam met 'orde'. Watter woord ken jy vir 'n deurmekaar plek?        |
+| Why (after answering) | 'Wanorde' beteken dat daar geen orde is nie, soos in 'n kamer waar alles deurmekaar lê. |
+
+### AFRHL-G6-T2-04-03-Q11: Choose one
+
+|                       | Afrikaans                                                                      |
+| --------------------- | ------------------------------------------------------------------------------ |
+| Question              | Watter agtervoegsel maak van 'draad' 'n woord wat 'sonder draad' beteken?      |
+| Option a              | -baar                                                                          |
+| Option b ✔            | -loos                                                                          |
+| Option c              | -agtig                                                                         |
+| Option d              | -heid                                                                          |
+| Answer                | -loos                                                                          |
+| Hint                  | Hoe noem ons 'n muis of 'n foon wat sonder 'n draad werk?                      |
+| Why (after answering) | 'Draadloos' beteken sonder draad. '-loos' beteken sonder, soos in 'kosteloos'. |
 
 ## AFRHL-G6-T2-04-04
 
@@ -3222,6 +3289,22 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### AFRHL-G6-T3-04-01-Q9: Choose one
+
+|                                   | Afrikaans                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                          | 'Die wind het die tent omgewaai.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?    |
+| Option a                          | Die tent word deur die wind omgewaai.                                                                       |
+| Option b                          | Die wind is deur die tent omgewaai.                                                                         |
+| Option c ✔                        | Die tent is deur die wind omgewaai.                                                                         |
+| Option d                          | Die tent het die wind omgewaai.                                                                             |
+| Answer                            | Die tent is deur die wind omgewaai.                                                                         |
+| Hint                              | Wat is omgewaai? Begin daarmee, en hou die tyd verby.                                                       |
+| Why (after answering)             | Die tent is omgewaai, dus staan dit eerste. 'Het omgewaai' is verby, daarom kom 'is' en nie 'word' nie.     |
+| Mix-up if a: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
+| Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
+
 ## AFRHL-G6-T3-04-02
 
 ### AFRHL-G6-T3-04-02-Q1: Choose one
@@ -3345,6 +3428,70 @@ The gap is shown as `___`.
 | Hint                  | Stel jou elkeen voor: 'n middelpunt met lyne, pyle van blok na blok, of rye en kolomme.                                                            |
 | Why (after answering) | 'n Breinkaart sit een onderwerp in die middel met idees rondom, 'n vloeidiagram wys stappe met pyle, en 'n tabel vergelyk dinge in rye en kolomme. |
 
+### AFRHL-G6-T3-04-02-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die brandweer blus die veldbrand.' Watter sin is in die verlede tyd?                                                                  |
+| Option a                 | Die brandweer het geblus die veldbrand.                                                                                                |
+| Option b                 | Die brandweer blus steeds die veldbrand.                                                                                               |
+| Option c                 | Die brandweer sal die veldbrand blus.                                                                                                  |
+| Option d ✔               | Die brandweer het die veldbrand geblus.                                                                                                |
+| Answer                   | Die brandweer het die veldbrand geblus.                                                                                                |
+| Hint                     | Soek albei dele van die werkwoord. Watter deel staan aan die einde?                                                                    |
+| Why (after answering)    | 'Het' staan tweede en 'geblus' sluit die sin af.                                                                                       |
+| Mix-up if a: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+
+### AFRHL-G6-T3-04-02-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin is heeltemal in die verlede tyd?                                                                 |
+| Option a                 | Die reën het gestop en die son skyn.                                                                        |
+| Option b ✔               | Die reën het gestop en die son het geskyn.                                                                  |
+| Option c                 | Die reën stop, maar die son het geskyn.                                                                     |
+| Option d                 | Die reën sal stop en die son sal skyn.                                                                      |
+| Answer                   | Die reën het gestop en die son het geskyn.                                                                  |
+| Hint                     | Elke sin het twee dele. Toets die werkwoord in albei.                                                       |
+| Why (after answering)    | 'Het gestop' en 'het geskyn' is albei verby. In die ander sinne is minstens een deel nie verby nie.         |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G6-T3-04-02-Q11: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die ingenieur het die brug getoets.' Watter sin is in die toekomende tyd?                                                             |
+| Option a ✔               | Die ingenieur sal die brug toets.                                                                                                      |
+| Option b                 | Die ingenieur sal toets die brug.                                                                                                      |
+| Option c                 | Die ingenieur sal die brug getoets.                                                                                                    |
+| Option d                 | Die ingenieur toets weer die brug.                                                                                                     |
+| Answer                   | Die ingenieur sal die brug toets.                                                                                                      |
+| Hint                     | 'Sal' is nie die enigste verandering nie. Kyk ook na die tweede werkwoord.                                                             |
+| Why (after answering)    | Saam met 'sal' verloor 'getoets' sy 'ge-', en dit bly aan die einde.                                                                   |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+
+### AFRHL-G6-T3-04-02-Q12: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Amina lag omdat die aap 'n piesang steel.' Watter sin is heeltemal in die verlede tyd?                                                |
+| Option a                 | Amina lag omdat die aap 'n piesang gesteel het.                                                                                        |
+| Option b                 | Amina sal lag omdat die aap 'n piesang steel.                                                                                          |
+| Option c ✔               | Amina het gelag omdat die aap 'n piesang gesteel het.                                                                                  |
+| Option d                 | Amina het gelag omdat die aap het 'n piesang gesteel.                                                                                  |
+| Answer                   | Amina het gelag omdat die aap 'n piesang gesteel het.                                                                                  |
+| Hint                     | Verander albei werkwoorde. Waar staan 'het' ná 'omdat'?                                                                                |
+| Why (after answering)    | 'Het gelag' en 'gesteel het' is albei verby. Ná 'omdat' skuif 'het' na die einde.                                                      |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if d: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
 ## AFRHL-G6-T3-04-03
 
 ### AFRHL-G6-T3-04-03-Q1: Word bank
@@ -3460,6 +3607,53 @@ The gap is shown as `___`.
 | Hint                                     | Sê albei woorde hardop. Klink hulle dieselfde? Word hulle dieselfde gespel?                            |
 | Why (after answering)                    | Waar: lei en ly klink dieselfde, maar word anders gespel en beteken iets anders. Dit is homofone.      |
 | Mix-up if false: HOMONYM_HOMOPHONE_MIXED | Verwar homonieme (dieselfde woord, ander betekenis) en homofone (klink dieselfde, word anders gespel). |
+
+### AFRHL-G6-T3-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Question                 | Watter sin oor die skoolkonsert is in die verlede tyd?                                                       |
+| Option a                 | Die orkes het twintig lede.                                                                                  |
+| Option b                 | Die orkes speel graag walse.                                                                                 |
+| Option c                 | Die orkes sal nog 'n wals speel.                                                                             |
+| Option d ✔               | Die orkes het 'n wals gespeel.                                                                               |
+| Answer                   | Die orkes het 'n wals gespeel.                                                                               |
+| Hint                     | Soek 'n sin wat vertel wat die orkes klaar gedoen het.                                                       |
+| Why (after answering)    | 'Het' en 'gespeel' hoort saam. In 'het twintig lede' is 'het' die enigste werkwoord, en dit is nou nog waar. |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).  |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).  |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).  |
+
+### AFRHL-G6-T3-04-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin op die koor se plakkaat is in die toekomende tyd?                                                |
+| Option a                 | Ons koor soek nuwe stemme.                                                                                  |
+| Option b ✔               | Ons koor sal in Mei toer.                                                                                   |
+| Option c                 | Ons koor het mooi baadjies.                                                                                 |
+| Option d                 | Ons koor het twee pryse gewen.                                                                              |
+| Answer                   | Ons koor sal in Mei toer.                                                                                   |
+| Hint                     | Watter sin vertel van iets wat die koor nog gaan doen?                                                      |
+| Why (after answering)    | 'Sal ... toer' moet nog gebeur. Die ander sinne is nou waar of verby.                                       |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G6-T3-04-03-Q11: Choose one
+
+|                          | Afrikaans                                                                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Question                 | Themba se sin meng twee tye: 'Ek het die deksel gelig en ruik die kerrie.' Hoe lyk dit heeltemal in die verlede tyd? |
+| Option a ✔               | Ek het die deksel gelig en die kerrie geruik.                                                                        |
+| Option b                 | Ek lig die deksel en ruik die kerrie.                                                                                |
+| Option c                 | Ek sal die deksel lig en die kerrie ruik.                                                                            |
+| Option d                 | Ek het die deksel gelig en die kerrie ruik.                                                                          |
+| Answer                   | Ek het die deksel gelig en die kerrie geruik.                                                                        |
+| Hint                     | Soek die twee werkwoorde. Watter een is nog nie verby nie?                                                           |
+| Why (after answering)    | Een 'het' werk hier vir albei: 'gelig' en 'geruik'.                                                                  |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).          |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).          |
 
 ## AFRHL-G6-T3-04-04
 
@@ -3580,6 +3774,22 @@ The gap is shown as `___`.
 | Hint                                  | Wie bak in albei sinne, en wat word gebak?                                                                              |
 | Why (after answering)                 | Waar: in albei sinne bak Ouma die koek. Die lydende vorm verander net die woordorde en die klem, nie die betekenis nie. |
 | Mix-up if false: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                  |
+
+### AFRHL-G6-T3-04-04-Q9: Choose one
+
+|                                   | Afrikaans                                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Question                          | 'Die bus word elke Vrydag deur meneer Jacobs skoongemaak.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd? |
+| Option a ✔                        | Meneer Jacobs maak die bus elke Vrydag skoon.                                                                                        |
+| Option b                          | Meneer Jacobs het die bus elke Vrydag skoongemaak.                                                                                   |
+| Option c                          | Die bus maak meneer Jacobs elke Vrydag skoon.                                                                                        |
+| Option d                          | Meneer Jacobs word elke Vrydag deur die bus skoongemaak.                                                                             |
+| Answer                            | Meneer Jacobs maak die bus elke Vrydag skoon.                                                                                        |
+| Hint                              | Wie staan ná 'deur'? Begin met hom. Is dit nou of verby?                                                                             |
+| Why (after answering)             | Meneer Jacobs doen die werk, dus staan hy eerste. 'Word skoongemaak' is teenwoordige tyd: hy maak die bus skoon.                     |
+| Mix-up if b: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                          |
+| Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                               |
+| Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                               |
 
 ## AFRHL-G6-T3-04-05
 
@@ -3708,6 +3918,22 @@ The gap is shown as `___`.
 | Answer                | Gister, hard                                                                                                                |
 | Hint                  | Watter woorde sê wanneer en hoe die span geoefen het?                                                                       |
 | Why (after answering) | Gister (wanneer: tyd) en hard (hoe: wyse) is bywoorde. Span en veld is selfstandige naamwoorde, en geoefen is 'n werkwoord. |
+
+### AFRHL-G6-T3-04-05-Q9: Choose one
+
+|                                   | Afrikaans                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question                          | 'Die bal is deur die doelwagter gekeer.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd? |
+| Option a                          | Die bal het die doelwagter gekeer.                                                                                 |
+| Option b                          | Die doelwagter keer die bal.                                                                                       |
+| Option c ✔                        | Die doelwagter het die bal gekeer.                                                                                 |
+| Option d                          | Die doelwagter is deur die bal gekeer.                                                                             |
+| Answer                            | Die doelwagter het die bal gekeer.                                                                                 |
+| Hint                              | Wie staan ná 'deur'? Begin daar. Is dit nou of verby?                                                              |
+| Why (after answering)             | Die doelwagter het gekeer en staan dus eerste. 'Is gekeer' is verby: 'het' ... 'gekeer'.                           |
+| Mix-up if a: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').             |
+| Mix-up if b: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).        |
+| Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').             |
 
 ## AFRHL-G6-T4-02-01
 

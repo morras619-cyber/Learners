@@ -873,19 +873,19 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T1-02-34-Q6: Word bank
+### AFRFAL-G3-T1-02-34-Q6v2: Word bank
 
-|                          | Afrikaans                                                               |
-| ------------------------ | ----------------------------------------------------------------------- |
-| Question                 | Die klas ___ vandag die nuwe juffrou.                                   |
-| Option a ✔               | ontmoet                                                                 |
-| Option b                 | vergewe                                                                 |
-| Option c                 | terg                                                                    |
-| Answer                   | ontmoet                                                                 |
-| Hint                     | Lees die sin. Watter woord pas?                                         |
-| Why (after answering)    | Die klas sien die nuwe juffrou vir die eerste keer: hulle ontmoet haar. |
-| Mix-up if b: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie.                         |
-| Mix-up if c: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie.                         |
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Question                 | Kom ___ my nuwe maat, Neo!                                         |
+| Option a                 | geduldig                                                           |
+| Option b ✔               | ontmoet                                                            |
+| Option c                 | skaam                                                              |
+| Answer                   | ontmoet                                                            |
+| Hint                     | Lees die sin. Watter woord pas?                                    |
+| Why (after answering)    | Ontmoet beteken om iemand vir die eerste keer te sien en te groet. |
+| Mix-up if a: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie.                    |
+| Mix-up if c: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie.                    |
 
 The gap is shown as `___`.
 
@@ -2602,31 +2602,31 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T1-07-01-Q2: Word bank
+### AFRFAL-G3-T1-07-01-Q2v2: Word bank
 
-|                       | Afrikaans                       |
-| --------------------- | ------------------------------- |
-| Question              | Sipho het ___ hond gewas.       |
-| Option a ✔            | sy                              |
-| Option b              | haar                            |
-| Option c              | ons                             |
-| Answer                | sy                              |
-| Hint                  | Lees die sin. Watter woord pas? |
-| Why (after answering) | Sipho is 'n seun: sy hond.      |
+|                       | Afrikaans                                         |
+| --------------------- | ------------------------------------------------- |
+| Question              | Die fiets behoort aan die seun. Dit is ___ fiets. |
+| Option a              | haar                                              |
+| Option b ✔            | sy                                                |
+| Option c              | ons                                               |
+| Answer                | sy                                                |
+| Hint                  | Lees die eerste sin weer. Wie se fiets is dit?    |
+| Why (after answering) | Die fiets behoort aan 'n seun: dit is sy fiets.   |
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T1-07-01-Q3: Word bank
+### AFRFAL-G3-T1-07-01-Q3v2: Word bank
 
-|                       | Afrikaans                        |
-| --------------------- | -------------------------------- |
-| Question              | Lerato soek ___ skoen.           |
-| Option a ✔            | haar                             |
-| Option b              | sy                               |
-| Option c              | my                               |
-| Answer                | haar                             |
-| Hint                  | Lees die sin. Watter woord pas?  |
-| Why (after answering) | Lerato is 'n meisie: haar skoen. |
+|                       | Afrikaans                                                   |
+| --------------------- | ----------------------------------------------------------- |
+| Question              | Die meisie pak ___ eie tas.                                 |
+| Option a              | my                                                          |
+| Option b              | sy                                                          |
+| Option c ✔            | haar                                                        |
+| Answer                | haar                                                        |
+| Hint                  | Wie se tas is dit? Let op die woord 'eie'.                  |
+| Why (after answering) | 'Eie' sê die tas behoort aan die meisie self: haar eie tas. |
 
 The gap is shown as `___`.
 
@@ -2662,20 +2662,20 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T1-07-01-Q6: Match
+### AFRFAL-G3-T1-07-01-Q6v2: Match
 
-|                       | Afrikaans                                                                           |
-| --------------------- | ----------------------------------------------------------------------------------- |
-| Question              | Wie se bal is dit?                                                                  |
-| Option a              | Sipho                                                                               |
-| Option b              | Lerato                                                                              |
-| Option c              | Ben en Sara                                                                         |
-| Partner 1             | hulle bal                                                                           |
-| Partner 2             | sy bal                                                                              |
-| Partner 3             | haar bal                                                                            |
-| Answer                | Sipho – sy bal; Lerato – haar bal; Ben en Sara – hulle bal                          |
-| Hint                  | Dink: is dit een seun, een meisie of meer as een?                                   |
-| Why (after answering) | Sipho se bal is sy bal. Lerato se bal is haar bal. Ben en Sara se bal is hulle bal. |
+|                       | Afrikaans                                                                                    |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| Question              | Wie se hoed is dit?                                                                          |
+| Option a              | Oupa                                                                                         |
+| Option b              | die meisie                                                                                   |
+| Option c              | Ben en Sara                                                                                  |
+| Partner 1             | haar hoed                                                                                    |
+| Partner 2             | hulle hoed                                                                                   |
+| Partner 3             | sy hoed                                                                                      |
+| Answer                | Oupa – sy hoed; die meisie – haar hoed; Ben en Sara – hulle hoed                             |
+| Hint                  | Dink: is dit een man, een meisie of meer as een?                                             |
+| Why (after answering) | Oupa se hoed is sy hoed. Die meisie se hoed is haar hoed. Ben en Sara se hoed is hulle hoed. |
 
 ### AFRFAL-G3-T1-07-01-Q7: Choose one
 
@@ -2703,17 +2703,17 @@ The gap is shown as `___`.
 
 ## AFRFAL-G3-T1-07-02
 
-### AFRFAL-G3-T1-07-02-Q1: Word bank
+### AFRFAL-G3-T1-07-02-Q1v2: Word bank
 
-|                       | Afrikaans                       |
-| --------------------- | ------------------------------- |
-| Question              | Thabo is moeg. ___ slaap.       |
-| Option a ✔            | Hy                              |
-| Option b              | Sy                              |
-| Option c              | Ons                             |
-| Answer                | Hy                              |
-| Hint                  | Lees die sin. Watter woord pas? |
-| Why (after answering) | Thabo is 'n seun: hy slaap.     |
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Die seun is dors. ___ drink water.         |
+| Option a              | Sy                                         |
+| Option b ✔            | Hy                                         |
+| Option c              | Hom                                        |
+| Answer                | Hy                                         |
+| Hint                  | Lees die sin. Watter woord pas?            |
+| Why (after answering) | Die sin gaan oor een seun: hy drink water. |
 
 The gap is shown as `___`.
 
@@ -2745,19 +2745,19 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T1-07-02-Q4: Word bank
+### AFRFAL-G3-T1-07-02-Q4v2: Word bank
 
 |                            | Afrikaans                                                                  |
 | -------------------------- | -------------------------------------------------------------------------- |
-| Question                   | Zola lees 'n grappige boek. ___ lag.                                       |
-| Option a ✔                 | Sy                                                                         |
-| Option b                   | Hy                                                                         |
-| Option c                   | Hulle                                                                      |
+| Question                   | Die meisie is bly. ___ lees haar eie boek.                                 |
+| Option a                   | Hy                                                                         |
+| Option b                   | Hulle                                                                      |
+| Option c ✔                 | Sy                                                                         |
 | Answer                     | Sy                                                                         |
-| Hint                       | Lees die sin. Watter woord pas?                                            |
-| Why (after answering)      | Zola is een meisie: sy lag.                                                |
+| Hint                       | Oor wie gaan die sin? Wie se boek is dit?                                  |
+| Why (after answering)      | Die sin gaan oor een meisie: sy lees haar eie boek.                        |
+| Mix-up if a: VOORNAAMWOORD | Het 'n voornaamwoord vir 'n ander persoon gekies (bv. hy in plaas van sy). |
 | Mix-up if b: VOORNAAMWOORD | Het 'n voornaamwoord vir 'n ander persoon gekies (bv. hy in plaas van sy). |
-| Mix-up if c: VOORNAAMWOORD | Het 'n voornaamwoord vir 'n ander persoon gekies (bv. hy in plaas van sy). |
 
 The gap is shown as `___`.
 
@@ -2777,20 +2777,20 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T1-07-02-Q6: Match
+### AFRFAL-G3-T1-07-02-Q6v2: Match
 
-|                       | Afrikaans                                   |
-| --------------------- | ------------------------------------------- |
-| Question              | Watter woord pas?                           |
-| Option a              | Ma en Pa                                    |
-| Option b              | Lina                                        |
-| Option c              | Ben                                         |
-| Partner 1             | sy                                          |
-| Partner 2             | hy                                          |
-| Partner 3             | hulle                                       |
-| Answer                | Ma en Pa – hulle; Lina – sy; Ben – hy       |
-| Hint                  | Dink: een seun, een meisie, of meer as een? |
-| Why (after answering) | Ma en Pa is hulle. Lina is sy. Ben is hy.   |
+|                       | Afrikaans                                               |
+| --------------------- | ------------------------------------------------------- |
+| Question              | Watter woord pas?                                       |
+| Option a              | die kinders                                             |
+| Option b              | die meisie                                              |
+| Option c              | die seun                                                |
+| Partner 1             | hy                                                      |
+| Partner 2             | sy                                                      |
+| Partner 3             | hulle                                                   |
+| Answer                | die kinders – hulle; die meisie – sy; die seun – hy     |
+| Hint                  | Dink: een seun, een meisie, of meer as een?             |
+| Why (after answering) | Die kinders is hulle. Die meisie is sy. Die seun is hy. |
 
 ### AFRFAL-G3-T1-07-02-Q7: Choose one
 
@@ -4320,18 +4320,18 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T2-02-42-Q6: Match
+### AFRFAL-G3-T2-02-42-Q6v2: Match
 
-|                       | Afrikaans                                                                    |
-| --------------------- | ---------------------------------------------------------------------------- |
-| Question              | Pas die woord by die sin.                                                    |
-| Option a              | suster                                                                       |
-| Option b              | broer                                                                        |
-| Partner 1             | Ben is Lina se ___.                                                          |
-| Partner 2             | Lina is Ben se ___.                                                          |
-| Answer                | suster – Lina is Ben se ___.; broer – Ben is Lina se ___.                    |
-| Hint                  | Lees elke sin met die woord in.                                              |
-| Why (after answering) | Lina is 'n meisie: sy is Ben se suster. Ben is 'n seun: hy is Lina se broer. |
+|                       | Afrikaans                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question              | Pas die woord by die sin.                                                                              |
+| Option a              | suster                                                                                                 |
+| Option b              | broer                                                                                                  |
+| Partner 1             | Die meisie is Ben se ___.                                                                              |
+| Partner 2             | Die seun is Lina se ___.                                                                               |
+| Answer                | suster – Die meisie is Ben se ___.; broer – Die seun is Lina se ___.                                   |
+| Hint                  | Lees elke sin met die woord in.                                                                        |
+| Why (after answering) | Suster is vir 'n meisie: die meisie is Ben se suster. Broer is vir 'n seun: die seun is Lina se broer. |
 
 ### AFRFAL-G3-T2-02-42-Q7: Choose all that apply
 
@@ -6214,17 +6214,17 @@ The gap is shown as `___`.
 | Hint                  | Dink aan iets wat gister gebeur het. |
 | Why (after answering) | Gister het ek geloop: dit is verby.  |
 
-### AFRFAL-G3-T2-06-01-Q3: Word bank
+### AFRFAL-G3-T2-06-01-Q3v2: Word bank
 
-|                       | Afrikaans                           |
-| --------------------- | ----------------------------------- |
-| Question              | Elke dag ___ ek my boek.            |
-| Option a ✔            | lees                                |
-| Option b              | gelees                              |
-| Option c              | het                                 |
-| Answer                | lees                                |
-| Hint                  | Lees die sin. Watter woord pas?     |
-| Why (after answering) | Elke dag lees ek: teenwoordige tyd. |
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Elke dag ___ ons saam in die klas.       |
+| Option a              | gesing                                   |
+| Option b ✔            | sing                                     |
+| Option c              | het                                      |
+| Answer                | sing                                     |
+| Hint                  | Lees die hele sin hardop met elke woord. |
+| Why (after answering) | Elke dag sing ons: teenwoordige tyd.     |
 
 The gap is shown as `___`.
 
@@ -14094,31 +14094,31 @@ The gap is shown as `___`.
 
 ## AFRFAL-G3-T4-06-07
 
-### AFRFAL-G3-T4-06-07-Q1: Word bank
+### AFRFAL-G3-T4-06-07-Q1v2: Word bank
 
-|                       | Afrikaans                            |
-| --------------------- | ------------------------------------ |
-| Question              | Lerato is siek. ___ bly by die huis. |
-| Option a ✔            | Sy                                   |
-| Option b              | Hy                                   |
-| Option c              | Ons                                  |
-| Answer                | Sy                                   |
-| Hint                  | Lees die sin. Watter woord pas?      |
-| Why (after answering) | Lerato is 'n meisie: sy.             |
+|                       | Afrikaans                                       |
+| --------------------- | ----------------------------------------------- |
+| Question              | Die meisie is siek. ___ bly in die bed.         |
+| Option a ✔            | Sy                                              |
+| Option b              | Hy                                              |
+| Option c              | My                                              |
+| Answer                | Sy                                              |
+| Hint                  | Lees die sin. Watter woord pas?                 |
+| Why (after answering) | Die sin gaan oor een meisie: sy bly in die bed. |
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T4-06-07-Q2: Word bank
+### AFRFAL-G3-T4-06-07-Q2v2: Word bank
 
-|                       | Afrikaans                       |
-| --------------------- | ------------------------------- |
-| Question              | Sipho lees. ___ lees 'n storie. |
-| Option a ✔            | Hy                              |
-| Option b              | Sy                              |
-| Option c              | Hulle                           |
-| Answer                | Hy                              |
-| Hint                  | Lees die sin. Watter woord pas? |
-| Why (after answering) | Sipho is 'n seun: hy.           |
+|                       | Afrikaans                                     |
+| --------------------- | --------------------------------------------- |
+| Question              | Die seun hou van boeke. ___ lees 'n storie.   |
+| Option a              | My                                            |
+| Option b              | Sy                                            |
+| Option c ✔            | Hy                                            |
+| Answer                | Hy                                            |
+| Hint                  | Lees die sin. Watter woord pas?               |
+| Why (after answering) | Die sin gaan oor een seun: hy lees 'n storie. |
 
 The gap is shown as `___`.
 

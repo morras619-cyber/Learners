@@ -39,7 +39,7 @@ setting is made, everything below is unchanged. See `docs/specs/cra5e3/a2-databa
 | S2  | Question preflight before any question is written                                                                             | `src/questions/preflight.ts`, called by `scripts/db/seed.ts`                                                                                                                          | partial imports; one-conflict-at-a-time surprises                                          |
 | S3  | One import at a time (database lock)                                                                                          | `src/db/import-lock.ts`, used by `scripts/db/seed.ts`                                                                                                                                 | two builds importing together                                                              |
 | S4  | Only `integration` and `main` may change the shared database                                                                  | `scripts/build/database-branches.ts`, `scripts/vercel-build.ts`                                                                                                                       | any other branch's preview writing to it                                                   |
-| S5  | The website is never built from `learners-mobile-development`                                                                 | `vercel.json` (`git.deploymentEnabled`, both branches), `scripts/build/vercel-ignore.mjs`, the phone branch's own refusing build script                                               | phone-branch website builds (and their reset)                                              |
+| S5  | Only `integration` and `main` are ever deployed (founder, FD-0132; section 12)                                                | `vercel.json` (`git.deploymentEnabled`), `scripts/build/vercel-ignore.mjs`, test `scripts/build/vercel-ignore.test.ts`; the phone branch's own refusing build script                  | side branches using up the day's builds; phone-branch website builds (and their reset)     |
 | S6  | Read-only preflight against the hosted database                                                                               | `scripts/db/preflight-questions.ts`, `scripts/db/read-only-role.sql`, `.github/workflows/question-preflight.yml`                                                                      | deploying blind; checking with a login that could write                                    |
 | S7  | No build ever resets or wipes a database                                                                                      | `scripts/vercel-build.ts`, test `scripts/vercel-build.test.ts` (existing, 12 December)                                                                                                | data loss                                                                                  |
 | S8  | Replacement instead of change (superseded questions)                                                                          | `superseded` list in question files, `src/questions/import.ts` (approved 12 December)                                                                                                 | rewriting what old answers mean                                                            |
@@ -508,6 +508,51 @@ Undoing it: Neon's six-hour history, to the time written on #113 before the merg
 
 Open question (before any real family data): delete the test family with the parent's own
 delete-account flow, or start the live database fresh. Listed in `docs/open-questions.md`.
+
+## 12. Which branches are deployed (founder, 1 January 2027, permanent, FD-0132)
+
+| Branch                   | Vercel                                                                                   |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| `integration`            | Deployed automatically: the one shared preview, always at the same address               |
+| `main`                   | Production, only after the founder's explicit release approval                           |
+| Every other branch       | No deployment at all. GitHub checks run as always                                        |
+| A special testing branch | Only when genuinely necessary and explicitly approved by the founder, for a limited time |
+
+**Why.** The free plan allows 100 deployments a day. On 1 January 2027 pushes to side branches used
+them up, just as an approved update had to go out.
+
+**How.** `git.deploymentEnabled` in `vercel.json`: `*` and `**` (every branch name, with or without
+a `/`) are `false`, `integration` and `main` are `true`. Vercel deploys a branch that matches any
+`true`, and deploys a branch no rule names, so both patterns are needed. The skip script
+(`vercel-ignore.mjs`) is only the second layer: a build that it skips still counts as a
+deployment. A test in GitHub's checks fails if any other branch is switched on, or if these
+branches stop being the same ones that may change a database.
+
+**Limits of this.** Vercel reads the `vercel.json` of the pushed commit. A new branch starts from
+`integration` and so has the rules. An old branch without them would still be deployed when
+somebody pushes to it: before the first push, merge `integration` into it, or copy `vercel.json`.
+The same goes for any branch that has no `vercel.json`.
+
+**Before an approved update is merged** into `integration`:
+
+1. Look at the newest Vercel status on GitHub. "Deployment rate limited" means no place is free.
+2. Push nothing else that would be deployed until the update is live.
+3. Recovery point, read-only preflight, merge, then the checks afterwards, as in section 4.
+
+**If the deployment is refused or fails,** the last good preview stays at its address. A refused
+deployment never starts, so the database is not touched either. Try again when places come free
+(the count looks back 24 hours): with "Redeploy" in Vercel (founder), or with the next approved
+merge. One thing to know: a build imports content before it builds the website. If the website
+step fails after the import, the old website runs on the new content until the next good build.
+Replaced questions stay stored, and migrations need their own approval, but check the preview at
+once in that case.
+
+**A special testing branch.** The founder's approval names the branch, the reason and the end date,
+and goes into the decision register. Then its name is added as `true` in `vercel.json`, in
+`BUILD_BRANCHES` and in the test, on that branch only, and never to `DATABASE_WRITE_BRANCHES`.
+
+**Money.** No upgrade, paid service or subscription to get past a limit. If one is truly needed: the
+problem, the alternatives and the expected cost go to the founder first.
 
 ## Approval list
 

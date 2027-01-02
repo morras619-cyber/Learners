@@ -5,6 +5,8 @@
 import { card, inOrder, inTheText, tell, tryOut, type Card, type WordStep } from "./lesson";
 import { SECOND_LANGUAGE_AF } from "./second-language-af";
 import { SECOND_SCIENCE_AF } from "./second-science-af";
+import { SECOND_AFR_AF } from "./second-afr-af";
+import { SECOND_SUB_AF } from "./second-sub-af";
 
 const see = (show: string[], say: string, cards: Card[], frame?: string): WordStep => ({
   ...tryOut(say, cards, frame),
@@ -21,6 +23,8 @@ const HEK = [
 export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
   ...SECOND_LANGUAGE_AF,
   ...SECOND_SCIENCE_AF,
+  ...SECOND_AFR_AF,
+  ...SECOND_SUB_AF,
   "Sit die storie in volgorde.": [
     see(KOS, "Nog 'n manier: hoe eindig die storie?", [
       card("Hulle deel die brood.", true, "Ja. Dit is die laaste ding wat gebeur."),
@@ -94,6 +98,13 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
       card("iets wat ek nie verwag nie", true, "Ja. 'Maar' is die woord wat daarheen lei."),
     ]),
     tell("Nou jy. Lees met elke woord tot by die gaping. Wat moet dan kom?"),
+  ],
+  "Die bus ry stadig. Die pad is nat. Maak een sin.": [
+    tryOut("Nog 'n manier: lees net die deel ná die gaping. Is dit 'n goeie sin op sy eie?", [
+      card("die pad is nat", true, "Ja, dit staan op sy eie. Dan pas 'want'."),
+      card("die pad nat is", false, "Nee, die werkwoord staan agter. Dan pas 'omdat'."),
+    ]),
+    tell("Nou jy. Lees jou deel alleen. Klink dit soos 'n gewone sin?"),
   ],
   "Die kraan is stukkend, ___ haal ons water by die rivier.": [
     tell(

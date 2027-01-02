@@ -5,6 +5,7 @@
 import type { Ask } from "./kinds";
 import { asks } from "./kinds-language";
 import { card, keep, mixed, tell, tryOut, type WordLesson } from "./lesson";
+import { ABSTRACT_AGAIN, SEMICOLON_AGAIN } from "./second-eng-en";
 
 const not = (rule: (q: Ask) => boolean) => (q: Ask) => !rule(q);
 
@@ -143,6 +144,7 @@ const semicolon: WordLesson = {
     ]),
     tell("Now you. Put a full stop in its place. Do you get two good sentences?"),
   ],
+  another: SEMICOLON_AGAIN,
 };
 
 // ---- kinds of words
@@ -226,6 +228,7 @@ const abstractNoun: WordLesson = {
     ]),
     tell("Now you. Is it a name? Then ask: could it ever go in the box?"),
   ],
+  another: ABSTRACT_AGAIN,
 };
 const countNoun: WordLesson = {
   kind: "count-noun",
