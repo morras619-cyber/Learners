@@ -1,4 +1,5 @@
 import { htmlLang, LANGUAGE_NAMES, toLanguage, type Language } from "@/i18n/languages";
+import { smallPageWords } from "@/i18n/parent/small-pages";
 import { parentWords } from "@/i18n/parent";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -382,13 +383,11 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
             <div className="border-t border-zinc-200">
               <RowLink href="/account/notifications">{t.notifications}</RowLink>
             </div>
-            <EnglishOnly language={language}>
-              <section>
-                <Fold boxed testId="consent" title="What you agreed to">
-                  {consent}
-                </Fold>
-              </section>
-            </EnglishOnly>
+            <section>
+              <Fold boxed testId="consent" title={smallPageWords(language).agreed}>
+                <EnglishOnly language={language}>{consent}</EnglishOnly>
+              </Fold>
+            </section>
             {signedIn}
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
               <form action={logoutAction}>
@@ -398,7 +397,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 href="/account/delete"
                 className="flex min-h-12 items-center text-base text-red-800 underline"
               >
-                <span lang="en-ZA">Delete my account</span>
+                {smallPageWords(language).deleteMine}
               </Link>
             </div>
           </section>

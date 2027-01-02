@@ -25,6 +25,7 @@ import { childProgress } from "@/dashboard/dashboard";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { evidenceReader } from "@/evidence/child";
 import { evidenceLines } from "@/i18n/parent/evidence";
+import { smallPageWords } from "@/i18n/parent/small-pages";
 import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import { classTopicsForLearner, learnerOptions } from "@/curriculum/browse";
 import { todayInSA } from "@/lib/calendar";
@@ -75,6 +76,7 @@ async function Progress({ params, searchParams }: Props) {
   const language = await parentLanguage();
   const w = parentWords(language);
   const t = w.child;
+  const own = smallPageWords(language);
   // Only this parent's own children; anything else is "not found".
   const evidence = evidenceReader(db);
   const p = await childProgress(getDb(), parent.userId, childId, {
@@ -306,29 +308,24 @@ async function Progress({ params, searchParams }: Props) {
             </div>
           </div>
           {/* Download and delete are never folded away. */}
-          <EnglishOnly language={language}>
-            <section className={card}>
-              <h2 className="text-xl font-bold">{child.nickname}&apos;s data</h2>
-              <form method="post" action={`${base}/export`}>
-                <button
-                  type="submit"
-                  className="flex min-h-12 w-full items-center justify-between text-left text-base font-semibold"
-                >
-                  Download {child.nickname}&apos;s data <span aria-hidden="true">›</span>
-                </button>
-              </form>
-              <p className="text-sm text-zinc-700">
-                A file with everything Wraggies stores about {child.nickname} (a JSON file, readable
-                in any text editor).
-              </p>
-              <Link
-                href={`${base}/delete`}
-                className="flex min-h-12 items-center justify-between border-t border-zinc-200 text-base font-semibold text-red-800"
+          <section className={card}>
+            <h2 className="text-xl font-bold">{own.dataOf(child.nickname)}</h2>
+            <form method="post" action={`${base}/export`}>
+              <button
+                type="submit"
+                className="flex min-h-12 w-full items-center justify-between text-left text-base font-semibold"
               >
-                Delete {child.nickname}&apos;s profile <span aria-hidden="true">›</span>
-              </Link>
-            </section>
-          </EnglishOnly>
+                {own.download(child.nickname)} <span aria-hidden="true">›</span>
+              </button>
+            </form>
+            <p className="text-sm text-zinc-700">{own.file(child.nickname)}</p>
+            <Link
+              href={`${base}/delete`}
+              className="flex min-h-12 items-center justify-between border-t border-zinc-200 text-base font-semibold text-red-800"
+            >
+              {own.deleteProfile(child.nickname)} <span aria-hidden="true">›</span>
+            </Link>
+          </section>
         </ParentBody>
       </InLanguage>
     );

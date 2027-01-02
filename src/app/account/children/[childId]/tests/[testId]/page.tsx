@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Icon } from "@/app/account/dashboard/[childId]/Icon";
@@ -6,15 +5,15 @@ import { InLanguage, parentTitle } from "@/components/ParentLanguage";
 import { ParentBody, ParentHead, ParentLoading, ParentPage } from "@/components/parent/ParentPage";
 import { LOOK, ResultBadge, ResultCounts, ResultIcon } from "@/components/parent/ResultMark";
 import { subjectLook } from "@/components/parent/subject-look";
-import { Alert, SecondaryButton } from "@/components/ui";
+import { Alert, Button, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { correctedLater } from "@/i18n/parent/evidence";
 import { eventTitle } from "@/i18n/event-title";
 import { htmlLang, type Language } from "@/i18n/languages";
 import { parentWords } from "@/i18n/parent";
-import { resultWords } from "@/i18n/parent/test-results";
+import { marksSoFar, resultWords } from "@/i18n/parent/test-results";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
-import { checkedMarks, waitingWords } from "@/i18n/waiting-answers";
+import { waitingWords } from "@/i18n/waiting-answers";
 import { displayTitle } from "@/components/kids/title";
 import { formatDay, formatTime } from "@/dashboard/format";
 import { type AnswerState, answerState, tallyOf } from "@/exams/answer-state";
@@ -26,10 +25,22 @@ import { ChildNotFoundError } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { checkAnswerAction, deleteTestAction } from "../actions";
+import { AnswerDeck } from "./AnswerDeck";
 
 type Answer = NonNullable<Awaited<ReturnType<typeof checkedTestReport>>>["answers"][number];
 
-const card = "rounded-2xl border border-[#d5e0de] bg-white shadow-xs";
+/** One kind of card on the whole page: white, with a soft shadow and no lines round it. */
+const card =
+  "rounded-2xl bg-white shadow-[0_1px_2px_rgba(11,63,59,0.07),0_10px_24px_-14px_rgba(11,63,59,0.25)]";
+/** The arrow of something that opens: it turns. */
+const Turns = () => (
+  <span
+    aria-hidden="true"
+    className="inline-block group-open:rotate-180 motion-safe:transition-transform"
+  >
+    ▾
+  </span>
+);
 
 /** One answer in its own box: whose it is, in small letters, and the answer itself. */
 function AnswerBox({
@@ -46,11 +57,11 @@ function AnswerBox({
   const look = LOOK[state];
   return (
     <div
-      className="flex min-w-0 flex-1 flex-col gap-0.5 rounded-xl border px-3 py-2"
-      style={{ background: look.tint, borderColor: look.line }}
+      className="flex min-w-0 flex-1 flex-col gap-1 rounded-xl px-4 py-3"
+      style={{ background: look.tint }}
     >
-      <span className="flex items-center gap-1.5 text-sm font-semibold text-zinc-700">
-        <ResultIcon state={state} size={16} />
+      <span className="flex items-center gap-2 text-sm font-semibold text-zinc-700">
+        <ResultIcon state={state} size={18} />
         {label}
       </span>
       <strong lang={lang} className="text-lg leading-snug wrap-break-word whitespace-pre-line">
@@ -83,7 +94,7 @@ function TappedAnswer({
   );
   return (
     <>
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <AnswerBox label={t.answer(name)} state={state} lang={lang}>
           {a.given}
         </AnswerBox>
@@ -95,15 +106,15 @@ function TappedAnswer({
       </div>
       {a.workedStep &&
         (state === "right" ? (
-          <details>
+          <details className="group">
             <summary className="flex min-h-12 cursor-pointer items-center gap-2 text-base text-zinc-700">
               <span className="underline underline-offset-4">{r.how}</span>
-              <span aria-hidden="true">▾</span>
+              <Turns />
             </summary>
             {how}
           </details>
         ) : (
-          <div className="flex flex-col gap-0.5 border-l-4 border-[#d5e0de] pl-3">
+          <div className="flex flex-col gap-1">
             <h4 className="text-sm font-semibold text-zinc-700">{r.how}</h4>
             {how}
           </div>
@@ -143,13 +154,20 @@ function WrittenCheck({
   );
   const ownPoints = memo.points.join("|") !== memo.pointsEn.join("|");
   const waiting = a.markedBy === "waiting";
+  const modelShown = state === "wrong" || state === "partly";
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       {memo.format === "on_paper" ? (
         <p className="text-base">{t.wroteOnPaper(name)}</p>
       ) : (
         <AnswerBox label={t.answer(name)} state={state} lang={lang}>
           {a.given}
+        </AnswerBox>
+      )}
+      {/* A good answer, not "the right one": other words can earn the marks too. */}
+      {modelShown && (
+        <AnswerBox label={t.good} state="right" lang={lang}>
+          {a.right}
         </AnswerBox>
       )}
       <p className="text-base">
@@ -167,15 +185,17 @@ function WrittenCheck({
           {t.slip} <strong>{a.nearMiss}</strong>. {memo.spellingCounts ? t.slipCounts : t.slipFine}
         </p>
       )}
-      <details open={waiting} className="rounded-xl border border-zinc-300 bg-zinc-50 px-3">
+      <details open={waiting} className="group rounded-xl bg-[#f3f6f5] px-4">
         <summary className="flex min-h-12 cursor-pointer items-center gap-2 py-2 text-base font-semibold">
           <span className="min-w-0 flex-1">{r.memo}</span>
-          <span aria-hidden="true">▾</span>
+          <Turns />
         </summary>
         <div className="flex flex-col gap-2 pb-3 text-base">
-          <p className="whitespace-pre-line">
-            {t.good} <span lang={lang}>{a.right}</span>
-          </p>
+          {!modelShown && (
+            <p className="whitespace-pre-line">
+              {t.good} <span lang={lang}>{a.right}</span>
+            </p>
+          )}
           {memo.accept.length > 1 && (
             <p className="text-sm text-zinc-700">
               {t.also} <span lang={lang}>{memo.accept.slice(1).join("; ")}</span>
@@ -209,7 +229,11 @@ function WrittenCheck({
                 </label>
               ))}
             </fieldset>
-            <SecondaryButton type="submit">{waiting ? t.saveMarks : t.changeMarks}</SecondaryButton>
+            {waiting ? (
+              <Button type="submit">{t.saveMarks}</Button>
+            ) : (
+              <SecondaryButton type="submit">{t.changeMarks}</SecondaryButton>
+            )}
           </form>
         </div>
       </details>
@@ -224,7 +248,7 @@ async function Report({
   searchParams,
 }: {
   params: Promise<{ childId: string; testId: string }>;
-  searchParams: Promise<{ notice?: string; show?: string }>;
+  searchParams: Promise<{ notice?: string; show?: string; q?: string }>;
 }) {
   const parent = await requireParent();
   const { childId, testId } = await params;
@@ -233,7 +257,7 @@ async function Report({
   const marks = parentWords(language).tests.marks;
   const ww = waitingWords(language);
   const rw = resultWords(language);
-  const { notice, show } = await searchParams;
+  const { notice, show, q } = await searchParams;
   // Only this parent's own children and their tests; anything else is "not found".
   const r = await checkedTestReport(getDb(), parent.userId, childId, testId, {
     language,
@@ -259,7 +283,9 @@ async function Report({
   const missed = r.answers.filter((a) => ["wrong", "partly"].includes(answerState(a)));
   const someMissed = missed.length > 0 && missed.length < r.answers.length;
   const filtered = show === "missed" && missed.length > 0;
-  const shownAnswers = filtered ? missed : r.answers;
+  // The card a saved mark comes back to.
+  const start = r.answers.some((a) => String(a.index + 1) === q) ? Number(q) : null;
+  const told = notice === "checked" || notice === "bad";
   const here = `/account/children/${child.id}/tests/${test.id}`;
   const look = subjectLook(r.subjectCode);
   // Questions in the other language than the page are read out in their own, and it says why.
@@ -277,9 +303,7 @@ async function Report({
         draft
       />
       <ParentBody>
-        {notice === "checked" && <Alert kind="info">{t.checked}</Alert>}
-        {notice === "bad" && <Alert kind="error">{t.bad}</Alert>}
-        <section className={`${card} flex flex-col gap-4 p-4 sm:p-6`} aria-labelledby="mark">
+        <section className={`${card} flex flex-col gap-5 p-5 sm:p-6`} aria-labelledby="mark">
           <div className="flex items-center gap-3">
             <span
               className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl"
@@ -307,13 +331,7 @@ async function Report({
           <div className="flex flex-col gap-2">
             <p className="text-brand-teal-dark font-(family-name:--font-display) text-4xl leading-tight font-bold sm:text-5xl">
               {test.completed
-                ? checkedMarks(
-                    language,
-                    marks,
-                    test.marksAwarded,
-                    test.marksChecked,
-                    waiting.length,
-                  )
+                ? marksSoFar(language, marks, test.marksAwarded, test.marksChecked, waiting.length)
                 : t.notFinished(r.answers.length, test.total)}
             </p>
             <p className="text-lg">
@@ -326,12 +344,8 @@ async function Report({
           </div>
           {test.completed && waiting.length > 0 && (
             <p
-              className="flex items-start gap-2 rounded-xl border px-3 py-2 text-base font-semibold"
-              style={{
-                background: LOOK.waiting.tint,
-                borderColor: LOOK.waiting.line,
-                color: LOOK.waiting.ink,
-              }}
+              className="flex items-start gap-2 rounded-xl px-4 py-3 text-base font-semibold"
+              style={{ background: LOOK.waiting.tint, color: LOOK.waiting.ink }}
             >
               <ResultIcon state="waiting" />
               {t.waiting(
@@ -340,45 +354,8 @@ async function Report({
               )}
             </p>
           )}
-          <nav aria-labelledby="glance" className="flex flex-col gap-2" data-testid="glance">
-            <h3 id="glance" className="text-base font-bold">
-              {rw.glance}
-            </h3>
-            <ol className="-mx-1 flex flex-wrap gap-1">
-              {all.map((state, i) => (
-                <li key={i}>
-                  {states.has(i) ? (
-                    <a
-                      href={filtered ? `${here}#answer-${i + 1}` : `#answer-${i + 1}`}
-                      className="flex min-h-14 w-12 flex-col items-center justify-center gap-0.5 rounded-xl border border-transparent text-sm font-semibold text-zinc-700 hover:border-[#a9bdba] hover:bg-[#f2f7f5]"
-                    >
-                      <span className="sr-only">{rw.question(i + 1, rw.state[state])}</span>
-                      <ResultIcon state={state} size={28} />
-                      <span aria-hidden="true">{i + 1}</span>
-                    </a>
-                  ) : (
-                    <span className="flex min-h-14 w-12 flex-col items-center justify-center gap-0.5 text-sm font-semibold text-zinc-600">
-                      <span className="sr-only">{rw.question(i + 1, rw.state[state])}</span>
-                      <ResultIcon state={state} size={28} />
-                      <span aria-hidden="true">{i + 1}</span>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ol>
-            <p className="text-sm text-zinc-700">{rw.tapOne}</p>
-            {/* A plain link to the same page, so it works without JavaScript too. */}
-            {someMissed && (
-              <Link
-                href={filtered ? `${here}#answers` : `${here}?show=missed#answers`}
-                className="border-brand-teal text-brand-teal flex min-h-12 items-center justify-center rounded-xl border bg-white px-4 py-2 text-center text-base font-semibold sm:self-start"
-              >
-                {filtered ? rw.showAll : rw.onlyMissed}
-              </Link>
-            )}
-          </nav>
-          <div className="flex flex-col gap-2 border-t border-zinc-200 pt-4 text-sm text-zinc-700">
-            <p className="text-base">
+          <div className="flex flex-col gap-1.5 text-sm text-zinc-600">
+            <p>
               {test.minutesTaken !== null
                 ? t.taken(test.minutesTaken, test.minutes)
                 : t.suggested(test.minutes)}
@@ -392,6 +369,96 @@ async function Report({
               <p data-testid="corrected-later">{correctedLater(r.corrected.length, language)}</p>
             )}
           </div>
+        </section>
+
+        <section className="flex flex-col gap-2" aria-labelledby="answers">
+          <h2 id="answers" className="scroll-mt-4 text-xl font-bold">
+            {t.every}
+          </h2>
+          {other && (
+            <p className="text-base text-zinc-700" data-testid="question-language">
+              {rw.questionsIn(name, /^(ENG|AFR)/.test(r.subjectCode))}
+            </p>
+          )}
+          {/* Beside the card that was marked, not far above it. */}
+          {told && (
+            <Alert kind={notice === "checked" ? "info" : "error"}>
+              {notice === "checked" ? t.checked : t.bad}
+            </Alert>
+          )}
+          {r.answers.length > 0 && (
+            <AnswerDeck
+              key={`${notice}-${q}-${show}`}
+              testId={test.id}
+              start={start}
+              onlyMissed={filtered}
+              links={
+                someMissed
+                  ? { all: `${here}#answers`, missed: `${here}?show=missed#answers` }
+                  : null
+              }
+              items={all.map((state, i) => ({
+                n: i + 1,
+                state,
+                position: rw.position(i + 1, test.total),
+                label: rw.question(i + 1, test.total, rw.state[state]),
+                card: states.has(i),
+                missed: state === "wrong" || state === "partly",
+              }))}
+              words={{
+                glance: rw.glance,
+                previous: rw.previous,
+                next: rw.next,
+                cards: rw.cards,
+                filter: rw.filter,
+                all: rw.showAll,
+                missed: rw.onlyMissed,
+              }}
+            >
+              <ol className="flex w-max items-start gap-3 py-3.5 pl-0.5 md:gap-6 md:px-[calc((100cqi-min(42rem,100cqi-10rem))/2)]">
+                {r.answers.map((a) => {
+                  const state = answerState(a);
+                  const own = { a, state, name, language, lang };
+                  return (
+                    <li
+                      key={a.index}
+                      id={`answer-${a.index + 1}`}
+                      hidden={filtered && !missed.includes(a)}
+                      data-result={
+                        a.markedBy === "waiting" ? "waiting" : a.correct ? "right" : "wrong"
+                      }
+                      data-state={state}
+                      className={`${card} w-[calc(100cqi-2.25rem)] shrink-0 snap-start p-5 text-base inert:opacity-60 motion-safe:transition-opacity md:w-[min(42rem,100cqi-10rem)] md:snap-center md:p-7`}
+                    >
+                      <div
+                        role="group"
+                        aria-label={rw.question(a.index + 1, test.total, rw.state[state])}
+                        className="flex flex-col gap-4"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-sm font-semibold text-zinc-600">
+                            {t.question(a.index + 1)}
+                          </span>
+                          <ResultBadge state={state} language={language} />
+                        </div>
+                        <h3
+                          lang={lang}
+                          className="text-xl leading-snug font-bold wrap-break-word whitespace-pre-line md:text-2xl"
+                        >
+                          {a.prompt}
+                        </h3>
+                        {a.written && test.completed ? (
+                          <WrittenCheck {...own} childId={child.id} testId={test.id} />
+                        ) : (
+                          <TappedAnswer {...own} />
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </AnswerDeck>
+          )}
         </section>
 
         {exam && (
@@ -440,7 +507,7 @@ async function Report({
                     <li key={s.title}>
                       {s.title} {x.parent.ofSchool(s.schoolMarks)}:{" "}
                       <strong>
-                        {checkedMarks(language, marks, s.marksAwarded, s.marksChecked, s.waiting)}
+                        {marksSoFar(language, marks, s.marksAwarded, s.marksChecked, s.waiting)}
                       </strong>
                       {test.completed && s.waiting > 0 && ` · ${ww.waiting(s.waiting)}`}
                     </li>
@@ -481,7 +548,7 @@ async function Report({
                       {displayTitle(p.title)}
                     </h3>
                     <strong className="text-brand-teal-dark shrink-0 text-lg leading-tight">
-                      {checkedMarks(language, marks, p.marksAwarded, p.marksChecked, p.waiting)}
+                      {marksSoFar(language, marks, p.marksAwarded, p.marksChecked, p.waiting)}
                     </strong>
                   </div>
                   <span aria-hidden="true" className="flex flex-wrap gap-1">
@@ -501,20 +568,22 @@ async function Report({
         </section>
 
         {test.completed && waiting.length > 0 && (
-          <section className={`${card} flex flex-col gap-2 p-4`} aria-labelledby="to-check">
+          <section className={`${card} flex flex-col gap-2 p-5`} aria-labelledby="to-check">
             <h2 id="to-check" className="text-xl font-bold">
               {t.toCheck}
             </h2>
-            <ul className="list-disc pl-5 text-base">
+            <ul className="flex flex-col divide-y divide-zinc-200 text-base">
               {waiting.map((a) => (
                 <li key={a.index}>
                   <a
                     href={`#answer-${a.index + 1}`}
-                    className="inline-flex min-h-12 items-center text-blue-700 underline"
+                    className="flex min-h-12 flex-col justify-center gap-0.5 py-3"
                   >
-                    {t.question(a.index + 1)}
+                    <span className="font-bold text-blue-700 underline underline-offset-4">
+                      {t.question(a.index + 1)}
+                    </span>
+                    <span lang={lang}>{a.prompt}</span>
                   </a>
-                  : {a.prompt}
                 </li>
               ))}
             </ul>
@@ -522,7 +591,7 @@ async function Report({
         )}
 
         {test.completed && r.workOnNext.length + r.notKnownYet.length > 0 && (
-          <section className={`${card} flex flex-col gap-2 p-4`} aria-labelledby="work-on">
+          <section className={`${card} flex flex-col gap-2 p-5`} aria-labelledby="work-on">
             <h2 id="work-on" className="text-xl font-bold">
               {t.next}
             </h2>
@@ -547,7 +616,7 @@ async function Report({
         )}
 
         {r.mixUps.length > 0 && (
-          <section className={`${card} flex flex-col gap-2 p-4`} aria-labelledby="mix-ups">
+          <section className={`${card} flex flex-col gap-2 p-5`} aria-labelledby="mix-ups">
             <h2 id="mix-ups" className="text-xl font-bold">
               {t.mistakes}
             </h2>
@@ -563,7 +632,7 @@ async function Report({
         )}
 
         {r.onPaper.length + r.missingTopics.length + r.partsNotAsked.length > 0 && (
-          <section className={`${card} flex flex-col gap-2 p-4`} aria-labelledby="not-in-test">
+          <section className={`${card} flex flex-col gap-2 p-5`} aria-labelledby="not-in-test">
             <h2 id="not-in-test" className="text-xl font-bold">
               {t.notIn}
             </h2>
@@ -600,62 +669,20 @@ async function Report({
           </section>
         )}
 
-        <section className="flex flex-col gap-3" aria-labelledby="answers">
-          <div className="flex flex-wrap items-center justify-between gap-x-6">
-            <h2 id="answers" className="scroll-mt-4 text-xl font-bold">
-              {t.every}
-            </h2>
-            {someMissed && (
-              <Link
-                href={filtered ? `${here}#answers` : `${here}?show=missed#answers`}
-                className="flex min-h-12 items-center text-base font-semibold text-blue-700 underline underline-offset-4"
-              >
-                {filtered ? rw.showAll : rw.onlyMissed}
-              </Link>
-            )}
-          </div>
-          {filtered && <p className="text-base">{rw.onlyMissedOn}</p>}
-          {other && (
-            <p className="text-base text-zinc-700" data-testid="question-language">
-              {rw.questionsIn(name, /^(ENG|AFR)/.test(r.subjectCode))}
-            </p>
-          )}
-          <ol className="flex flex-col gap-3">
-            {shownAnswers.map((a) => {
-              const state = answerState(a);
-              const own = { a, state, name, language, lang };
-              return (
-                <li
-                  key={a.index}
-                  id={`answer-${a.index + 1}`}
-                  data-result={a.markedBy === "waiting" ? "waiting" : a.correct ? "right" : "wrong"}
-                  data-state={state}
-                  className={`${card} flex scroll-mt-4 flex-col gap-3 border-l-8 p-4 text-base sm:px-5`}
-                  style={{ borderLeftColor: LOOK[state].ink }}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-zinc-700">
-                      {t.question(a.index + 1)}
-                    </h3>
-                    <ResultBadge state={state} language={language} />
-                  </div>
-                  <p lang={lang} className="text-lg leading-snug font-semibold">
-                    {a.prompt}
-                  </p>
-                  {a.written && test.completed ? (
-                    <WrittenCheck {...own} childId={child.id} testId={test.id} />
-                  ) : (
-                    <TappedAnswer {...own} />
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <form action={deleteTestAction.bind(null, child.id, test.id)}>
-          <SecondaryButton type="submit">{t.delete}</SecondaryButton>
-        </form>
+        {/* Apart from everything else, and never one tap away. */}
+        <details className="group mt-6 border-t border-[#cfdad7] pt-2">
+          <summary className="flex min-h-12 cursor-pointer items-center gap-2 text-base text-zinc-700">
+            <span className="underline underline-offset-4">{t.delete}</span>
+            <Turns />
+          </summary>
+          <form
+            action={deleteTestAction.bind(null, child.id, test.id)}
+            className="flex flex-col items-start gap-3 py-2"
+          >
+            <p className="text-base">{rw.deleteSure}</p>
+            <SecondaryButton type="submit">{t.delete}</SecondaryButton>
+          </form>
+        </details>
       </ParentBody>
     </InLanguage>
   );

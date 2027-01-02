@@ -280,13 +280,19 @@ describe("The parent's own pages in the parent's language", () => {
       expect(home).toContain(x);
   });
 
-  it("consent, privacy and deletion stay English, are read out so, and say why", async () => {
+  it("consent and its withdrawal stay English, are read out so, and say why; links and headings do not", async () => {
     switchTo(true, "af");
     const home = await PAGES.home();
     const note = parentWords("af").englishOnly!;
     expect(textsOf(home)).toContain(note);
-    expect(home).toMatch(/<div lang="en-ZA"[^]*What you agreed to/);
-    expect(textsOf(await PAGES.child())).toContain(note);
+    expect(home).toMatch(/Waartoe u ingestem het[^]*<div lang="en-ZA"[^]*Withdraw my consent/);
+    expect(home).toContain("Vee my rekening uit");
+    expect(home).not.toMatch(/What you agreed to|Delete my account/);
+    // FD-0139: the child's own page has no English part left.
+    const child = await PAGES.child();
+    expect(textsOf(child)).not.toContain(note);
+    expect(child).toMatch(/ se data af[^]*Vee .* se profiel uit/);
+    expect(child).not.toMatch(/Download |Delete /);
     // Adding a child: what we store, and the consent sentence.
     const add = await PAGES.newChild();
     expect(add).toContain(`<span lang="en-ZA">${WHAT_WE_ASK}</span>`);

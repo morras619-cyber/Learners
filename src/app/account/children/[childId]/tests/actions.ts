@@ -40,7 +40,8 @@ export async function checkAnswerAction(
     },
   );
   if (!r.ok && r.reason !== "bad_points") notFound();
+  // `q`: the card the parent was on, opened again; the anchor does the same without JavaScript.
   redirect(
-    `/account/children/${childId}/tests/${testId}?notice=${r.ok ? "checked" : "bad"}#answer-${index + 1}`,
+    `/account/children/${childId}/tests/${testId}?notice=${r.ok ? "checked" : "bad"}&q=${index + 1}#answer-${index + 1}`,
   );
 }

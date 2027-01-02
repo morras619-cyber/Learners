@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Icon } from "@/app/account/dashboard/[childId]/Icon";
 import { InLanguage, parentTitle } from "@/components/ParentLanguage";
-import { LOOK, ResultCounts } from "@/components/parent/ResultMark";
+import { LOOK, ResultCounts, ResultIcon } from "@/components/parent/ResultMark";
 import { subjectLook } from "@/components/parent/subject-look";
 import { Alert } from "@/components/ui";
 import { getDb } from "@/db/client";
@@ -13,7 +13,7 @@ import { eventTitle } from "@/i18n/event-title";
 import { parentWords } from "@/i18n/parent";
 import { youngCheckWords } from "@/i18n/parent/young-checks";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
-import { checkedMarks } from "@/i18n/waiting-answers";
+import { marksSoFar } from "@/i18n/parent/test-results";
 import { formatDay, formatTime } from "@/dashboard/format";
 import { canChooseTest } from "@/exams/centre";
 import { checkedTestsForParent } from "@/exams/checked-answers";
@@ -84,7 +84,7 @@ async function Tests({
                 <li key={test.id}>
                   <Link
                     href={`/account/children/${child.id}/tests/${test.id}`}
-                    className="flex h-full min-h-12 flex-col gap-3 rounded-2xl border border-[#d5e0de] bg-white p-4 text-base shadow-xs hover:border-[#7fa39d]"
+                    className="flex h-full min-h-12 flex-col gap-3 rounded-2xl bg-white p-5 text-base shadow-[0_1px_2px_rgba(11,63,59,0.07),0_10px_24px_-14px_rgba(11,63,59,0.25)] hover:shadow-[0_0_0_2px_#7fa39d]"
                   >
                     <span className="flex items-center gap-3">
                       <span
@@ -111,7 +111,7 @@ async function Tests({
                     </span>
                     <span className="text-brand-teal-dark text-2xl leading-tight font-bold">
                       {test.completedAt
-                        ? checkedMarks(
+                        ? marksSoFar(
                             language,
                             t.marks,
                             test.marksAwarded,
@@ -120,19 +120,18 @@ async function Tests({
                           )
                         : t.notFinished(test.questionCount, test.total)}
                     </span>
-                    {test.completedAt && <ResultCounts tally={test.tally} language={language} />}
+                    {test.completedAt && (
+                      <ResultCounts tally={{ ...test.tally, waiting: 0 }} language={language} />
+                    )}
                     {test.completedAt && test.byParent > 0 && (
                       <span className="text-zinc-700">{overviewWords(language).byParent}</span>
                     )}
                     {test.completedAt && test.waitingCount > 0 && (
                       <span
-                        className="rounded-xl border px-3 py-2 font-semibold"
-                        style={{
-                          color: LOOK.waiting.ink,
-                          background: LOOK.waiting.tint,
-                          borderColor: LOOK.waiting.line,
-                        }}
+                        className="flex items-center gap-2 rounded-xl px-4 py-3 font-semibold"
+                        style={{ color: LOOK.waiting.ink, background: LOOK.waiting.tint }}
                       >
+                        <ResultIcon state="waiting" />
                         {t.toCheck(test.waitingCount)}
                       </span>
                     )}

@@ -19,13 +19,16 @@ export function Fold({
       id={testId}
       data-testid={testId}
       open={open}
-      className={boxed ? "rounded-lg border border-zinc-300 bg-white px-3" : "text-zinc-700"}
+      className={`group ${boxed ? "rounded-lg border border-zinc-300 bg-white px-3" : "text-zinc-700"}`}
     >
       <summary
         className={`flex min-h-12 cursor-pointer items-center gap-2 py-2 text-base ${boxed ? "font-semibold" : ""}`}
       >
         <span className={`min-w-0 flex-1 ${boxed ? "" : "underline"}`}>{title}</span>
-        <span aria-hidden="true" className="text-zinc-600">
+        <span
+          aria-hidden="true"
+          className="text-zinc-600 group-open:rotate-180 motion-safe:transition-transform"
+        >
           ▾
         </span>
       </summary>
