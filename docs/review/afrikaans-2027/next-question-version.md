@@ -28,3 +28,11 @@ A child can be marked wrong unfairly; replace or reword first, and add to the do
 - **NST-G4-T3-04-03-Q2** (English too): a whistle is also loud and a shout can be high, so more than one matching is fair. New sounds needed.
 - **TECH-G7-T3-02-01-Q1** (English too): says a simple circuit needs a switch; a Grade 6 note teaches that it does not. Teacher decides.
 - "plakkershutte" (Grade 7 Technology, T4-05-01-Q4 and Q7) is hurtful: "informele nedersettings".
+
+## Afrikaans Home Language (q-afrhl.jsonl, 579 lines, 471 questions)
+Checked against the files:
+- **AFRHL-G4-T1-04-03-Q3 and AFRHL-G7-T2-04-04-Q4:** teach that days and months take no capital (false). Already held (#114); the proposal is in `docs/review/holds/afrikaans-capitals-proposal.json`.
+- **AFRHL-G7-T2-04-02-Q1:** asks which sentence is in the passive; two are (a and d). Ask for the one that says exactly the same, in the same tense.
+- **AFRHL-G5-T1-04-02-Q8:** "watermeloen" is not Afrikaans; "waatlemoen" has three syllables, so nothing is right. Use "televisie".
+- **AFRHL-G2-T2-05-11-Q2:** every option spells "gunstelingdier" wrongly (the marking itself is fair).
+Reported by the reader, still to be checked: AFRHL-G7-T4-04-02-Q1 and Q8 (two right options), and the teacher rows.
