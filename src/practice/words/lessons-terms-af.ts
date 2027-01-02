@@ -157,9 +157,7 @@ export const TERM_LESSONS_AF: WordLesson[] = mixed([
           "Sulke idees kan jy rondskuif. Kan jy die blom voor die saad sit?",
         ),
       ]),
-      tell(
-        "Nou jy. Moet dit wys wat dieselfde en anders is, 'n volgorde, of idees oor een onderwerp?",
-      ),
+      tell("Nou jy. Moet jou tekening vergelyk, 'n volgorde wys, of idees versamel?"),
     ],
   },
   {
@@ -188,9 +186,7 @@ export const TERM_LESSONS_AF: WordLesson[] = mixed([
           "Sulke idees kan jy rondskuif. Kan jy die blom voor die saad sit?",
         ),
       ]),
-      tell(
-        "Nou jy. Moet dit wys wat dieselfde en anders is, 'n volgorde, of idees oor een onderwerp?",
-      ),
+      tell("Nou jy. Moet jou tekening vergelyk, 'n volgorde wys, of idees versamel?"),
     ],
   },
   {
@@ -218,9 +214,7 @@ export const TERM_LESSONS_AF: WordLesson[] = mixed([
         ),
         card("baie idees oor een onderwerp", false, "Hier is twee onderwerpe: bye en miere."),
       ]),
-      tell(
-        "Nou jy. Moet dit wys wat dieselfde en anders is, 'n volgorde, of idees oor een onderwerp?",
-      ),
+      tell("Nou jy. Moet jou tekening vergelyk, 'n volgorde wys, of idees versamel?"),
     ],
   },
   {
