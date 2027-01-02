@@ -208,7 +208,7 @@ export const G4_IDEAS_AF: WordLesson[] = [
   ),
   idea(
     "idea-solid-liquid-gas",
-    "Sit 'n lepel, sap en jou asem in drie ballonne. Wat doen elkeen?",
+    "Sit 'n lepel, sap en jou asem elkeen in sy eie ballon. Wat doen elkeen?",
     tell(
       "Die lepel bly 'n lepel. Die sap loop af en lê onder. Jou asem maak alles vol.",
       "vaste stof: hou sy vorm",

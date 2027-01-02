@@ -420,7 +420,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
     ]),
     tell("Nou jy. Vul die sirkels vir jou twee in. Wat kom in die middel, en wat nie?"),
   ],
-  "Sit 'n lepel, sap en jou asem in drie ballonne. Wat doen elkeen?": [
+  "Sit 'n lepel, sap en jou asem elkeen in sy eie ballon. Wat doen elkeen?": [
     tell(
       "Nog 'n manier: haal dit uit sy houer, sit dit op 'n bord en wag een minuut.",
       "Dit staan daar soos dit was: vaste stof",

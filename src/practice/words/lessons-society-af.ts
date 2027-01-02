@@ -448,7 +448,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
       tell("Nog 'n manier: volg een druppel, en kyk waar dit beland."),
       tryOut("Die druppel gaan in 'n goudvistenk in. Wat doen dit daar?", [
         card("dit hou diere aan die lewe", true, "Ja. Die druppel se laaste plek wys sy werk."),
-        card("dit was 'n motor", false, "Wie woon waar die druppel nou is?"),
+        card("dit maak 'n motor skoon", false, "Wie woon waar die druppel nou is?"),
       ]),
       tell("Nou volg jy 'n druppel in jou vraag. Waarin, waarop of om wie beland dit?"),
     ],
@@ -1013,7 +1013,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         card("by 2 m", true, "Ja. Niemand kan twee kilometer rots afhaal nie."),
         card("by 2 km", false, "Dink aan 'n gat so diep soos 'n halfuur se stap."),
       ]),
-      tell("Nou tel jy vir jou vraag. Wat lê bo-op, en wat kom uit na die lig?"),
+      tell("Nou tel jy vir jou vraag. Wat lê bo-op, en wat word boontoe gebring, na die lig toe?"),
     ],
   },
   {
@@ -1056,7 +1056,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         ),
       ]),
       tell(
-        "Nou wees jy die vuilheid in jou vraag. Wie kom jy langs die pad teë, en wat kan jou keer?",
+        "Nou is jy die vuilheid in jou vraag. Wie kom jy langs die pad teë, en wat kan jou keer?",
       ),
     ],
   },
@@ -2159,7 +2159,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         ),
         card("raai, en vra wie stem saam", false, "Kan baie mense saam ook verkeerd raai?"),
       ]),
-      tell("Nou wees jy die speurder in jou vraag. Wat was anders?"),
+      tell("Nou is jy die speurder in jou vraag. Wat was anders?"),
     ],
   },
   {

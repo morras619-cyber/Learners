@@ -128,7 +128,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
       card("Vir die uil verander niks.", false, "Wat eet die uil? En wat eet daardie dier?"),
       card("Die uil sal gras eet.", false, "'n Uil kan nie van plante leef nie. Wat eet hy?"),
     ]),
-    tell("Nou jy. Wat eet hierdie dier, en wat het daardie kos self geëet?"),
+    tell("Nou jy. Wat eet hierdie dier, en wat het daardie voedsel self geëet?"),
   ),
   idea(
     "idea-food-chain",
@@ -141,7 +141,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
       card(
         "Die arend eet die eekhoring.",
         true,
-        "Die pyltjie wys na die een wat eet. Die energie in die kos gaan ook daarheen.",
+        "Die pyltjie wys na die een wat eet. Die energie in die voedsel gaan ook daarheen.",
       ),
       card(
         "Die eekhoring eet die arend.",
@@ -151,7 +151,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
       card(
         "Hulle is ewe groot.",
         false,
-        "'n Voedselketting sê niks oor grootte nie. Dit gaan net oor kos.",
+        "'n Voedselketting sê niks oor grootte nie. Dit gaan net oor voedsel.",
       ),
     ]),
     tell(
@@ -159,7 +159,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
       "'n Akkerboom maak sy eie voedsel met lig van die Son.",
       "Kan 'n eekhoring dit doen? Kan 'n arend?",
     ),
-    tell("Nou jy. Sê by elke pyltjie: word geëet deur. Watter kant toe gaan die kos?"),
+    tell("Nou jy. Sê by elke pyltjie: word geëet deur. Watter kant toe gaan die voedsel?"),
   ),
   idea(
     "idea-grow-change",

@@ -179,7 +179,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
       ),
       tryOut("Jy is 'n motorfiets met 'n boks agterop. Watter werk vat jy?", [
         card("medisyne deur die stad", true, "Ja. Klein, lig en haastig: dis jy."),
-        card("'n klavier plaas toe", false, "Voel hoe swaar is dit. Wat kan jou boks hou?"),
+        card("'n klavier plaas toe", false, "Voel hoe swaar dit is. Wat kan jou boks hou?"),
       ]),
       tryOut("Jy is 'n kruiwa. Wanneer sê jy: nie vir my nie?", [
         card("sand vir die volgende dorp", true, "Ja. Dit is veels te ver vir een mens."),
@@ -378,7 +378,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
     ],
     another: [
       tell("'n Ander manier: help 'n gesin pak. Vat net wat pas by hoe hulle leef."),
-      tryOut("Hierdie gesin leef van veldkos en stap ver. Wat los jy uit?", [
+      tryOut("Hierdie gesin leef van veldkos en stap ver. Wat laat jy agter?", [
         card("'n ploeg", true, "Ja. Hulle plant niks nie, en dit is swaar om te dra."),
         card("'n sak vir bessies", false, "Dit gebruik hulle elke dag. Wat gebruik hulle nooit?"),
       ]),
@@ -572,7 +572,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("nee, dis vir ons huis", true, "Ja. Dit geld net in ons huis."),
         card("ja, dis vir almal", false, "Moet jou buurman ook daarby hou?"),
       ]),
-      tell("Nou bring jy jou vraag by die regte kantoor, of jy los dit tuis. Wie moet daarby hou?"),
+      tell("Nou neem jy jou vraag na die regte kantoor, of jy laat dit tuis. Wie moet daarby hou?"),
     ],
   },
   {
@@ -604,7 +604,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card(
           "niemand kan water kry nie",
           true,
-          "Ja. Dit was hul werk: om die water diep onder te haal.",
+          "Ja. Dit was hul werk: om water van diep onder af op te bring.",
         ),
         card("die put droog op", false, "Die water is nog daar. Wat kan mense nou nie doen nie?"),
       ]),
@@ -729,7 +729,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
       tell(
         "Teken 'n sirkel met ses skywe. Sit die drie primêre kleure in, en slaan elke keer een skyf oor.",
         "rooi · ? · geel · ? · blou · ?",
-        "elke ? is die mengsel van die twee langs dit",
+        "elke ? is die mengsel van die twee weerskante daarvan",
       ),
       tryOut("Jy staan op een skyf. Hoeveel skywe verder is die een reg oorkant jou?", [
         card("drie", true, "Ja. Kleure reg oorkant mekaar is komplementêr."),
@@ -739,7 +739,9 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("van dieselfde verf", true, "Ja. Daarom lyk hulle na mekaar. Hulle is verwant."),
         card("niks nie", false, "Een van hulle is met die ander gemeng. Kyk na die sirkel."),
       ]),
-      tell("Kleure oorkant mekaar verskil die meeste. Langs mekaar staan hulle sterk uit."),
+      tell(
+        "Kleure oorkant mekaar op die wiel verskil die meeste. Sit hulle in 'n prent langs mekaar: albei staan sterk uit.",
+      ),
       tell("Nou vul jy jou sirkel self in. Waar staan die kleure van jou vraag?"),
     ],
     another: [
@@ -815,7 +817,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         "Van idee tot produk is 'n reis met stopplekke.",
         "vind uit → beplan → maak → toets → wys",
       ),
-      inOrder("Tik die stappe van Themba se reis in die regte volgorde.", [
+      inOrder("Tik op die stappe van Themba se reis in die regte volgorde.", [
         card("meet haar kop", true, "Ja. Vind eers uit wat nodig is."),
         card("teken die hoed", true, "Ja. Nou is daar 'n plan.", "Hy weet nog nie hoe groot nie."),
         card("knip en stik dit", true, "Ja. Nou maak hy dit.", "Waar moet hy knip sonder 'n plan?"),
@@ -951,7 +953,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
           true,
           "Ja. Dieselfde vrag, dieselfde reën, dieselfde pad.",
         ),
-        card("vat die nuutste sak", false, "Dra nuut beter? Toets dit."),
+        card("vat die nuutste sak", false, "Dra 'n nuwe sak beter? Toets dit."),
       ]),
       tell(
         "Nou stuur jy die ding in jou vraag werk toe. Wat gaan daar goed, en wat loop verkeerd?",
