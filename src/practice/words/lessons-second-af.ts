@@ -138,6 +138,32 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     ]),
     tell("Nou jy. Maak van jou sin 'n vraag. Antwoord dan met nee."),
   ],
+  "Almal is uit die huis. Watter ontkennende sin sê dieselfde?": [
+    see(
+      ["Almal is uit die huis."],
+      "Nog 'n manier: maak 'n prentjie in jou kop van die eerste sin. Wie sien jy binne?",
+      [
+        card("geen mens nie", true, "Ja. Die kamers is stil. Dit is wat 'niemand' sê."),
+        card("net een mens", false, "'Almal' is uit. Daar bly nie eens een agter nie."),
+      ],
+    ),
+    tell("Nou jy. Watter sin pas by presies dieselfde prentjie?"),
+  ],
+  "Dit is ons bal. Die bal is ___.": [
+    tryOut(
+      "Nog 'n manier: toets met 'n naam.",
+      [
+        card("Hanna se", false, "Hanna se wat? Dit soek nog 'n ding."),
+        card("Hanna s'n", true, "Dit kan alleen staan."),
+      ],
+      "Die bal is ___.",
+    ),
+    tell("Nou jy. Pas 'se' of 's'n' in jou gaping? Kies dan die woord wat dieselfde werk doen."),
+  ],
+  "Die kind ___ skoen weg is, huil.": [
+    tell("Nog 'n manier: maak twee sinne.", "Die kind huil.", "Die kind [se] skoen is weg."),
+    tell("Nou jy. Staan daar 'se' in jou tweede sin? Dan pas 'wie se'."),
+  ],
   "Wie vra, en wie vertel?": [
     tryOut("Nog 'n manier: probeer antwoord. Op watter een kan jy antwoord?", [
       card("Wanneer eet ons", true, "Ek kan sê: om een. Dit vra dus."),

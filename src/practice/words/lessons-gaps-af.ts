@@ -103,7 +103,7 @@ const who: WordLesson = {
       "Kies só:",
       "die mens, dier of ding self → wat",
       "iets wat aan iemand behoort → wie se",
-      "'n mens ná 'met', 'vir' of 'van' → wie",
+      "'n mens ná 'met', 'vir', 'by' of 'van' → wie",
     ),
     tell(
       "Nou jy. Wat staan net voor die gaping? Noem die volgende woord iets wat daaraan behoort?",

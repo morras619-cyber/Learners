@@ -309,6 +309,9 @@ function byTerm(q: Ask): LanguageAsk | null {
   if (q.format === "choose_one" && long && /\b(negative|ontken\w*|negatiewe)\b/.test(bare)) {
     if (q.language === "en")
       return /\b(do|does|did)(n't| not)\b/.test(right) ? { kind: "negative", ask: "do" } : null;
+    // The same meaning said with "nie", not the opposite: a lesson of its own.
+    if (/\bontkennende sin sê (dieselfde|dat)\b/.test(bare))
+      return { kind: "negative", ask: "same" };
     return { kind: "negative", ask: /\b(niks|niemand|nooit)\b/.test(right) ? "word" : "nie" };
   }
   const part =
