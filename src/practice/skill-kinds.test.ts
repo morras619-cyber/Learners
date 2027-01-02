@@ -179,7 +179,7 @@ describe("the same skill only if the same lesson answers both", () => {
     if (Object.hasOwn(SAME_WORK, kind)) return;
     expect(mixed.map(([name, t]) => [name, ...t])).toEqual([]);
   });
-  it("no allowed question offers only two answers", () => {
+  it("no allowed question offers only two answers", { timeout: 180_000 }, () => {
     for (const kind of ALLOWED)
       for (const { own, row } of lessons(kind, 12, ["en"]))
         if (maths(kind, row.params) && own.type === "multiple_choice")

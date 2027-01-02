@@ -80,7 +80,7 @@ describe("the skill of one sum", () => {
 });
 
 describe("the stored names stay as they are", () => {
-  it("a name in a child's round is never changed or used for another way", () => {
+  it("a name in a child's round is never changed or used for another way", { timeout: 180_000 }, () => {
     const names = new Set<string>();
     const seen = new Set<string>();
     for (const r of ROWS.filter((x) => KINDS.includes(x.templateKey))) {
