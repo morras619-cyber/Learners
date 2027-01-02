@@ -343,23 +343,20 @@ export const G4_IDEAS_AF: WordLesson[] = [
   idea(
     "idea-energy-chain",
     "Jy drink 'n glas melk. Waar het die energie in die melk begin?",
-    tell("Gaan een stap op 'n slag terug.", "melk ← koei ← blare ← ?"),
-    tryOut("Die blare het niks geëet nie. Hoe het hulle dus energie gekry?", [
+    tell("Gaan een stap op 'n slag terug.", "melk ← koei ← lusern ← ?"),
+    tryOut("Die lusern het niks geëet nie. Hoe het dit dus energie gekry?", [
       card(
-        "Hulle het lig van bo af gevang.",
+        "Dit het lig van bo af gevang.",
         true,
-        "Blare kan met lig hul eie voedsel maak. Geen dier kan dit doen nie.",
+        "Lusern kan met lig sy eie voedsel maak. Geen dier kan dit doen nie.",
       ),
       card(
-        "Hulle het die grond geëet.",
+        "Dit het die grond geëet.",
         false,
-        "Blare het nie 'n mond nie. Dink wat heeldag op 'n blaar val.",
+        "Lusern het nie 'n mond nie. Dink wat heeldag daarop val.",
       ),
     ]),
-    tell(
-      "In 'n ketting wys die pyl na die een wat die energie kry.",
-      "blare → ruspe → janfrederik",
-    ),
+    tell("In 'n ketting wys die pyl na die een wat die energie kry.", "wortel → haas → jakkals"),
     tell("Nou jy. Gaan terug na die heel eerste stap. Of volg die pyle: wie gee, en wie kry?"),
   ),
   idea(
@@ -462,15 +459,12 @@ export const G4_IDEAS_AF: WordLesson[] = [
   ),
   idea(
     "idea-land-sea",
-    "Jy vaar met 'n boot om Robbeneiland en kom weer uit waar jy begin het. Wat sê dit vir jou?",
-    tryOut("Wat lê aan elke kant van Robbeneiland?", [
-      card("die see", true, "Daarom kon jy reg rondom die eiland vaar."),
+    "Jy vaar om 'n stuk land en kom weer uit waar jy begin het. Wat sê dit vir jou?",
+    tryOut("Wat lê aan elke kant van daardie stuk land?", [
+      card("die see", true, "Daarom kon jy reg rondom vaar."),
       card("nog land", false, "Dan sou jou boot op 'n strand vasgeloop het."),
     ]),
-    tell(
-      "Vra dan hoe groot dit is. Jy kan in omtrent 'n uur oor Robbeneiland stap.",
-      "Die vasteland Afrika: weke met die motor van punt tot punt",
-    ),
+    tell("Vra dan hoe groot dit is. Kan jy in 'n uur daaroor stap, of duur dit maande?"),
     tell("Nou jy. Is dit land of water? Wat lê daaromheen? Hoe groot is dit?"),
   ),
   idea(

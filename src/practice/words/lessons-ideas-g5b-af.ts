@@ -39,8 +39,12 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
     "idea-trace-back",
     "'n Trui is van wol gemaak. Waar het dit begin?",
     tell("Gaan stap vir stap terug. Vra elke keer: en waar kom dit vandaan?", "trui ← wol ← skaap"),
-    tryOut("Gaan terug van 'n vel papier af. Waar het dit begin?", [
-      card("as 'n boom", true, "Papier word van hout gemaak, en hout kom van 'n boom."),
+    tryOut("Gaan terug van 'n pakkie slaptjips af. Waar het dit begin?", [
+      card(
+        "as 'n plant",
+        true,
+        "Slaptjips word van aartappels gesny, en 'n aartappel groei aan 'n plant.",
+      ),
       card("in 'n winkel", false, "Die winkel verkoop dit net. Wie het dit gemaak, en waarvan?"),
       card("in 'n fabriek", false, "Die fabriek het dit van iets gemaak. Wat was dit?"),
     ]),

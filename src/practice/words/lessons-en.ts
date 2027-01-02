@@ -258,33 +258,33 @@ const when: WordLesson[] = [
   {
     kind: "gap-when",
     band: "1-3",
-    prompt: "Tomorrow Dad ___ the car.",
+    prompt: "Tomorrow Dad ___ the fence.",
     steps: [
       tryOut("When does it happen? Tap the word that tells when.", [
         card("Dad", false, "The word 'Dad' tells who does it. I want to know when."),
         card("Tomorrow", true, "Yes. Tomorrow is the day after today. It must still come."),
-        card("the car", false, "'The car' tells what. I want to know when."),
+        card("the fence", false, "'The fence' tells what. I want to know when."),
       ]),
       tryOut(
         "It must still come. Now try each word in the gap.",
         [
-          card("washed", false, "'Washed' is over. Tomorrow must still come."),
-          card("will wash", true, "Yes! It must still come, so: will wash."),
-          card("washing", false, "Washing needs a helper word: Dad is washing the car."),
+          card("painted", false, "'Painted' is over. Tomorrow must still come."),
+          card("will paint", true, "Yes! It must still come, so: will paint."),
+          card("painting", false, "Painting needs a helper word: Dad is painting the fence."),
         ],
-        "Tomorrow Dad ___ the car.",
+        "Tomorrow Dad ___ the fence.",
       ),
       tell("Now you. Find your time word. Over, now, or still coming?"),
     ],
     another: [
       tell(
         "Another way: put it on a time line.",
-        ...TIMELINE("Dad wash[ed]", "Dad is washing", "Dad [will] wash"),
+        ...TIMELINE("Dad paint[ed]", "Dad is painting", "Dad [will] paint"),
       ),
       tryOut("Where does tomorrow go on the line?", [
         card("before now", false, "Before now is over. Tomorrow must still come."),
         card("now", false, "Now is this minute. Tomorrow is the next day."),
-        card("later", true, "Yes. So I need the words from that line: will wash."),
+        card("later", true, "Yes. So I need the words from that line: will paint."),
       ]),
       tell("Now you. Where does your sentence go on the line?"),
     ],

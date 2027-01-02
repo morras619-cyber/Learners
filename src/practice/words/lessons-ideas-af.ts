@@ -298,7 +298,11 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
         false,
         "Dit beweeg nie. Sy energie is gestoor en wag: potensieel.",
       ),
-      card("'n vol battery in 'n laai", false, "Niks beweeg nie. Sy energie is gestoor en wag."),
+      card(
+        "'n boks vuurhoutjies in 'n laai",
+        false,
+        "Niks beweeg nie. Sy energie is gestoor en wag.",
+      ),
     ]),
     tell("Nou jy. Beweeg iets, of is energie gestoor en wag dit?"),
   ),
@@ -445,18 +449,14 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
   ),
   idea(
     "idea-seasons",
-    "Hoekom is dit in Januarie warm in Suid-Afrika, maar koud in Frankryk?",
+    "Hoekom is dit in Februarie warm in Suid-Afrika, maar koud in Frankryk?",
     tell(
       "Die Aarde se as is gekantel, dus leun een helfte van die Aarde na die Son toe.",
-      "Januarie: ons helfte leun na die Son toe",
-      "Julie: ons helfte leun weg van die Son af",
+      "Februarie: ons helfte leun na die Son toe",
+      "Augustus: ons helfte leun weg van die Son af",
     ),
     tryOut("Hoekom word dit warm op die helfte wat na die Son toe leun?", [
-      card(
-        "Die lig val meer direk.",
-        true,
-        "Dan kry elke stukkie grond meer. Die dae is ook langer daar.",
-      ),
+      card("Die lig val meer direk.", true, "Ja. Dan kry elke stukkie grond meer."),
       card(
         "Daardie helfte is baie nader aan die Son.",
         false,
@@ -465,7 +465,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       card(
         "Die Son brand dan warmer.",
         false,
-        "Dan sou dit in Januarie ook in Frankryk warm wees.",
+        "Dan sou dit in Februarie ook in Frankryk warm wees.",
       ),
     ]),
     tell(

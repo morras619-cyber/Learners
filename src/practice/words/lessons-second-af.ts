@@ -244,19 +244,19 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     ),
     tell("Nou jy. Word die hitte aangegee, deur iets saamgedra, of oorgegooi?"),
   ],
-  "Hoekom is dit in Januarie warm in Suid-Afrika, maar koud in Frankryk?": [
+  "Hoekom is dit in Februarie warm in Suid-Afrika, maar koud in Frankryk?": [
     tell(
       "Nog 'n manier: sit papier plat neer. Skyn met 'n flits reguit af daarop, en dan skuins.",
       "Reguit af: 'n klein, helder kol",
       "Skuins: 'n lang, flou kol",
     ),
-    tryOut("In Januarie leun ons helfte na die Son toe. Watter kol is soos ons lig?", [
+    tryOut("In Februarie leun ons helfte na die Son toe. Watter kol is soos ons lig?", [
       card(
         "die klein, helder kol",
         true,
         "Ja. Dieselfde lig op minder grond, dus word dit warmer.",
       ),
-      card("die lang, flou kol", false, "So val die lig in Januarie op Frankryk."),
+      card("die lang, flou kol", false, "So val die lig in Februarie op Frankryk."),
     ]),
     tell("Nou jy. Is die lig daar soos die klein kol, of soos die lang kol?"),
   ],

@@ -33,7 +33,7 @@ const money: WordLesson[] = [
       tell(
         "There are two sorts of needs. Ask which one comes first.",
         "without it you cannot stay alive → primary need",
-        "without it, work and home get hard → secondary need",
+        "without it, every day gets hard → secondary need",
       ),
       tell("Now your question. Say about each thing: what happens without it?"),
     ],
@@ -44,12 +44,16 @@ const money: WordLesson[] = [
         "stays behind → wants",
       ),
       tryOut("There is room for one more thing. What goes in?", [
-        card("a warm jersey", true, "Yes. The night is cold. You cannot do without it."),
+        card("your glasses", true, "Yes. Without them you cannot see the path well."),
         card("the music speaker", false, "Nobody is worse off without music for a while."),
       ]),
       tryOut("The bag is too heavy. What goes out first?", [
         card("the box with toys", true, "Yes. You would miss them, but you are fine without them."),
-        card("the food", false, "You will be hungry. What can you do without?"),
+        card(
+          "the soap",
+          false,
+          "You must wash your hands before you eat. What can you do without?",
+        ),
       ]),
       tell("Now pack the things in your question. What goes in first?"),
     ],
@@ -61,11 +65,11 @@ const money: WordLesson[] = [
     steps: [
       tell(
         "Follow a thing back to where it began. Did somebody change it on the way?",
-        "from the earth, a farm or the sea → raw material (primary)",
+        "nobody has changed it yet → primary",
         "worked into something new → manufactured (secondary)",
       ),
       tryOut("A potter digs clay out of the river bank. Is anything changed yet?", [
-        card("No, it is as it came", true, "Yes. It was only dug up. It is still a raw material."),
+        card("No, it is as it came", true, "Yes. It was only dug up. Nobody has worked on it yet."),
         card("Yes, it is a new thing", false, "Digging up does not make a new thing. Look again."),
       ]),
       inOrder("Put the journey of the pot in order.", [
@@ -701,9 +705,9 @@ const shared = (band: WordLesson["band"]): WordLesson[] => [
     prompt: "Where does a straw hat come from?",
     steps: [
       tell("Go back one step at a time. What was it before?", "straw hat → dry grass → a plant"),
-      tryOut("Ice cream is made from cream. What gave the cream?", [
-        card("an animal", true, "Yes. The cream comes from a farm animal."),
-        card("a plant", false, "Cream does not grow on a stem. Who gives it?"),
+      tryOut("This comb is made of horn. What gave the horn?", [
+        card("an animal", true, "Yes. The horn grew on an animal's head."),
+        card("a plant", false, "Horn does not grow on a stem. What has horns?"),
       ]),
       tell(
         "So there are three places to begin.",
@@ -724,9 +728,9 @@ const shared = (band: WordLesson["band"]): WordLesson[] => [
         card("It came from something with eyes", true, "Yes. It was once a fish in the sea."),
         card("It grew on a plant", false, "Look past the crumbs. What is inside?"),
       ]),
-      tryOut("A wooden spoon. Which question gets a yes?", [
-        card("It grew", true, "Yes. The wood was once a tree."),
-        card("It was dug up", false, "Wood is not under the ground. Think of a tree."),
+      tryOut("Rooibos tea. Which question gets a yes?", [
+        card("It grew", true, "Yes. The tea was once part of a bush."),
+        card("It was dug up", false, "Tea is not under the ground. Look inside the bag."),
       ]),
       tell("Now ask the three questions about your answers. Where is the yes?"),
     ],
@@ -867,7 +871,7 @@ const older: WordLesson[] = [
         "Ask what happens to the thing itself.",
         "same thing, used once more → reuse",
         "same thing, made whole → repair",
-        "broken down into something new → recycle",
+        "the thing is gone, only its material is used → recycle",
         "take less of it from the start → reduce",
       ),
       tryOut("A flower grows in an old boot. What happened to the boot?", [
@@ -875,7 +879,7 @@ const older: WordLesson[] = [
         card("It was melted down", false, "You can still see the boot. Nothing melted."),
       ]),
       tryOut("A factory grinds old soles and makes a mat for a playground. And now?", [
-        card("The soles are gone", true, "Yes. They became a new product. That is recycling."),
+        card("The soles are gone", true, "Yes. No sole is left, only its rubber."),
         card("The soles are whole", false, "They were ground. Can you still wear them?"),
       ]),
       tell("Now your question. Is it still the same thing, made whole, or something new?"),
@@ -885,7 +889,7 @@ const older: WordLesson[] = [
         "Another way: ask who does the work.",
         "I use it again → reuse",
         "I, or somebody, mend it → repair",
-        "a factory makes something else of it → recycle",
+        "a factory breaks it down first → recycle",
       ),
       tryOut("Ntombi glues the heel back onto her shoe. Who works, and at what?", [
         card("she mends her own shoe", true, "Yes. That is repair."),
@@ -1088,9 +1092,9 @@ const young: WordLesson[] = [
     ],
     another: [
       tell("Another way: leave it in the soil for a year. Then dig it up."),
-      tryOut("You dig up a cabbage leaf after a year. What do you find?", [
+      tryOut("You dig up a slice of bread after a year. What do you find?", [
         card("only dark soil", true, "Yes. It rotted. That is good for plants."),
-        card("a green leaf", false, "Worms and tiny creatures were at it for a year!"),
+        card("fresh bread", false, "Worms and tiny creatures were at it for a year!"),
       ]),
       tryOut("You dig up a marble after a year. What do you find?", [
         card("the same marble", true, "Yes. It does not rot."),

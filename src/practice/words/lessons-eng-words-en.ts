@@ -1222,7 +1222,7 @@ const people: WordLesson[] = [
       tryOut("Put each word in the picture.", [
         card("under the mat", true, "The mat is on top. I cannot see the mouse."),
         card("on the mat", false, "Then it sits on top. I can see it."),
-        card("between the mat", false, "Between needs two things: between the mat and the door."),
+        card("beside the mat", false, "Then the mat does not cover it. I can see it."),
       ]),
       tell("Now you. See the picture. Where can it really be?"),
     ],

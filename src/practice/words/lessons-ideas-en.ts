@@ -280,7 +280,11 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
         false,
         "It is not moving. Its energy is stored and waiting: potential.",
       ),
-      card("a full battery in a drawer", false, "Nothing moves. Its energy is stored and waiting."),
+      card(
+        "a box of matches in a drawer",
+        false,
+        "Nothing moves. Its energy is stored and waiting.",
+      ),
     ]),
     tell("Now you. Is something moving, or is energy stored and waiting?"),
   ),
@@ -420,18 +424,14 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
   ),
   idea(
     "idea-seasons",
-    "Why is it hot in South Africa in January, but cold in France?",
+    "Why is it hot in South Africa in February, but cold in France?",
     tell(
       "The Earth's axis is tilted, so one half of the Earth leans towards the Sun.",
-      "January: our half leans towards the Sun",
-      "July: our half leans away from the Sun",
+      "February: our half leans towards the Sun",
+      "August: our half leans away from the Sun",
     ),
     tryOut("Why does it get hot on the half that leans towards the Sun?", [
-      card(
-        "The light falls more directly.",
-        true,
-        "Then each piece of ground gets more. The days are longer there too.",
-      ),
+      card("The light falls more directly.", true, "Yes. Then each piece of ground gets more."),
       card(
         "That half is much closer to the Sun.",
         false,
@@ -440,7 +440,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       card(
         "The Sun burns hotter then.",
         false,
-        "If that were so, France would also be hot in January.",
+        "If that were so, France would also be hot in February.",
       ),
     ]),
     tell(

@@ -548,6 +548,14 @@ export const NOT_THESE = new Set([
   "NS-G7-T1-02-07-Q2",
   "NS-G7-T2-01-01-Q7",
   "NS-G7-T1-03-01-Q3",
+  // About the length of the day, which the lesson on seasons does not teach.
+  "NS-G7-T4-01-11-Q1",
+  "NS-G7-T4-01-11-Q3",
+  "NS-G7-T4-01-11-Q4",
+  "NS-G7-T4-01-11-Q5",
+  "NS-G7-T4-01-11-Q7",
+  // Sweet but still an acid: that is the example of the lesson.
+  "NS-G7-T2-04-04-Q8",
 ]);
 
 /** The other formats have their own lesson: decide about each answer with the question's clue. */

@@ -92,7 +92,7 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
   "Tomato, toothpaste, petroleum jelly: three groups. How do you sort them?": [
     tell(
       "Another way: walk through a house with three boxes.",
-      "kitchen: things like lemon → box 1, acids",
+      "kitchen: things like sour milk → box 1, acids",
       "under the sink: things like soap → box 2, bases",
       "what is like neither → box 3, neutral",
     ),
@@ -102,11 +102,11 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
         true,
         "Yes. Ash in water is a base, like soap. It can burn skin: leave it to grown-ups.",
       ),
-      card("the one with lemon", false, "Ash is not sour food. What do they use it for?"),
+      card("the one with sour milk", false, "Ash is not sour food. What do they use it for?"),
     ]),
-    tryOut("You find a naartjie. It is sweet, but a little sharp as well. Which box?", [
-      card("the one with lemon", true, "Yes. It is family of the lemon, sweet or not."),
-      card("the third box", false, "Think of its family. Which fruit is like a naartjie?"),
+    tryOut("You find a granadilla. It is sweet, but a little sharp as well. Which box?", [
+      card("the one with sour milk", true, "Yes. Sweet or not, it is a sharp fruit."),
+      card("the third box", false, "Think of the taste. Is there nothing sharp in it?"),
     ]),
     tell("Now walk through your question with the three boxes. Never taste a cleaner!"),
   ],

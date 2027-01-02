@@ -104,7 +104,7 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
   "Tamatie, tandepasta, petroleumjellie: drie groepe. Hoe sorteer jy hulle?": [
     tell(
       "Nog 'n manier: loop met drie bokse deur 'n huis.",
-      "kombuis: goed soos suurlemoen → boks 1, sure",
+      "kombuis: goed soos suurmelk → boks 1, sure",
       "onder die wasbak: goed soos seep → boks 2, basisse",
       "wat soos geen van die twee is nie → boks 3, neutraal",
     ),
@@ -114,11 +114,11 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
         true,
         "Ja. As in water is 'n basis, soos seep. Dit kan jou vel brand: los dit vir grootmense.",
       ),
-      card("die een met suurlemoen", false, "As is nie suur kos nie. Waarvoor gebruik hulle dit?"),
+      card("die een met suurmelk", false, "As is nie suur kos nie. Waarvoor gebruik hulle dit?"),
     ]),
-    tryOut("Jy kry 'n nartjie. Dit is soet, maar ook so 'n bietjie skerp. Watter boks?", [
-      card("die een met suurlemoen", true, "Ja. Dit is familie van die suurlemoen, soet of nie."),
-      card("die derde boks", false, "Dink aan sy familie. Watter vrug is soos 'n nartjie?"),
+    tryOut("Jy kry 'n grenadella. Dit is soet, maar ook so 'n bietjie skerp. Watter boks?", [
+      card("die een met suurmelk", true, "Ja. Soet of nie, dit is 'n skerp vrug."),
+      card("die derde boks", false, "Dink aan die smaak. Is daar niks skerps in nie?"),
     ]),
     tell("Nou loop jy met die drie bokse deur jou vraag. Moet nooit 'n skoonmaakmiddel proe nie!"),
   ],

@@ -68,67 +68,14 @@ const hits = askedQuestions(process.cwd())
   .sort();
 
 /**
- * Found in lessons that were there before this check, each group with its reason (sorted by AI, not by
- * a teacher). Take a number out when its lesson is changed. Never add one for a new lesson: change the
+ * Found in lessons that were there before this check, each group with its reason. Sorted by AI, not by
+ * a teacher: a second reader (AI) looked at 43 of them and found 1 in the wrong place, so expect more.
+ * Not seen here: true or false questions, and answers of fewer than six letters (open question 626).
+ * Take a number out when its lesson is changed. Never add one for a new lesson: change the
  * lesson.
  */
 const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
-  // 63 found
-  "Gives the answer, or nearly. New wording is proposed; a reader looks at it before it is used.": {
-    "af: aangepas": "NS-G7-T1-01-06-Q3",
-    "af: agstenoot": "CAMUSIC-G7-T4-01-03-Q7",
-    "af: angiosperme": "NS-G7-T1-02-13-Q2",
-    "af: battery": "NS-G7-T3-02-01-Q1",
-    "af: begeerte": "EMS-G7-T1-03-01-Q5",
-    "af: behoefte": "EMS-G7-T1-03-01-Q5",
-    "af: blaar": "LS-G3-T2-04-07-Q7",
-    "af: eiland": "NST-G4-T4-01-04-Q5 NST-G4-T4-01-04-Q6 NST-G4-T4-01-04-Q8",
-    "af: gimnosperme": "NS-G7-T1-02-13-Q2",
-    "af: grondstof": "EMS-G7-T3-01-04-Q4",
-    "af: halfnoot": "CAMUSIC-G7-T4-01-03-Q7",
-    "af: heelnoot": "CAMUSIC-G7-T4-01-03-Q7",
-    "af: herwinning": "EMS-G7-T1-04-02-Q2",
-    "af: hout": "LS-G3-T4-01-01-Q2",
-    "af: inkomste": "EMS-G7-T2-04-02-Q8",
-    "af: januarie": "NS-G7-T4-01-08-Q7",
-    "af: koppelwerkwoord": "AFRHL-G6-T2-04-02-Q2",
-    "af: langer": "NS-G7-T4-01-11-Q3",
-    "af: neutraal": "NS-G7-T2-04-03-Q1 NS-G7-T2-04-03-Q4",
-    "af: papier": "NST-G4-T2-02-01-Q1",
-    "af: soogdiere": "NS-G7-T1-02-08-Q4",
-    "af: tussen": "AFRFAL-G5-T1-04-04-Q6",
-    "af: vasteland": "NST-G4-T4-01-04-Q5 NST-G4-T4-01-04-Q6 NST-G4-T4-01-04-Q8",
-    "af: winter": "NS-G7-T4-01-08-Q7",
-    "en: adapted": "NS-G7-T1-01-06-Q3",
-    "en: angiosperms": "NS-G7-T1-02-13-Q2",
-    "en: animal": "SSG-G4-T3-01-01-Q1",
-    "en: battery": "NS-G7-T3-02-01-Q1",
-    "en: between": "ENGFAL-G3-T4-07-06-Q5",
-    "en: caterpillar": "NST-G4-T3-01-04-Q7",
-    "en: continent": "NST-G4-T4-01-04-Q5 NST-G4-T4-01-04-Q6 NST-G4-T4-01-04-Q8",
-    "en: expenditure": "EMS-G7-T2-04-02-Q8",
-    "en: feathers": "NS-G7-T1-02-08-Q4",
-    "en: food": "EMS-G7-T1-03-01-Q1 EMS-G7-T1-03-02-Q1",
-    "en: gymnosperms": "NS-G7-T1-02-13-Q2",
-    "en: income": "EMS-G7-T2-04-02-Q8",
-    "en: island": "NST-G4-T4-01-04-Q5 NST-G4-T4-01-04-Q6 NST-G4-T4-01-04-Q8",
-    "en: january": "NS-G7-T4-01-08-Q7",
-    "en: leaf": "LS-G3-T2-04-07-Q7",
-    "en: leaves": "NST-G4-T3-01-04-Q7",
-    "en: longer": "NS-G7-T4-01-11-Q3",
-    "en: mammals": "NS-G7-T1-02-08-Q4",
-    "en: material": "EMS-G7-T3-01-04-Q4",
-    "en: neutral": "NS-G7-T2-04-03-Q1 NS-G7-T2-04-03-Q4",
-    "en: quaver": "CAMUSIC-G7-T4-01-03-Q7",
-    "en: recycling": "EMS-G7-T1-04-02-Q2",
-    "en: semibreve": "CAMUSIC-G7-T4-01-03-Q7",
-    "en: semiquaver": "CAMUSIC-G7-T4-01-03-Q7",
-    "en: washed": "ENGHL-G2-T3-02-03-Q7",
-    "en: washing": "ENGHL-G2-T3-02-03-Q7",
-    "en: winter": "NS-G7-T4-01-08-Q7",
-    "en: wood": "LS-G3-T4-01-01-Q2",
-  },
-  // 104 found
+  // 102 found
   "Seen by a second reader (AI, 1 January 2027): the name of what the lesson teaches, or harmless.":
     {
       "af: bo op":
@@ -139,7 +86,6 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
       "af: gewone asblik": "LS-G3-T2-04-05-Q8",
       "af: gloeilamp brand": "NST-G6-T3-02-02-Q3",
       "af: in die park": "AFRFAL-G2-T3-03-08-Q1 AFRHL-G3-T2-03-03-Q2 AFRHL-G3-T3-03-03-Q5",
-      "af: in keëls": "NS-G7-T1-02-14-Q3",
       "af: kommersiële boerdery": "SSG-G4-T3-01-03-Q1 SSG-G4-T3-01-04-Q1",
       "af: meer as 1": "TECH-G7-T1-02-01-Q4 TECH-G7-T1-02-01-Q6",
       "af: onder die grond": "LS-G1-T3-05-02-Q4",
@@ -162,7 +108,6 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
       "en: compost heap": "LS-G3-T2-04-05-Q8",
       "en: dirty water and food": "SSG-G7-T3-01-04-Q1",
       "en: first class": "TECH-G7-T1-02-02-Q1 TECH-G7-T1-02-02-Q4",
-      "en: in cones": "NS-G7-T1-02-14-Q3",
       "en: mind map":
         "ENGFAL-G4-T3-04-02-Q6 ENGFAL-G6-T3-04-02-Q6 ENGHL-G4-T3-02-02-Q6 ENGHL-G6-T3-02-02-Q5",
       "en: more than 1": "TECH-G7-T1-02-01-Q4 TECH-G7-T1-02-01-Q6",
@@ -264,8 +209,9 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
       "en: himself": "ENGFAL-G5-T1-04-02-Q5",
       "en: theirs": "ENGHL-G6-T2-04-01-Q6",
     },
-  // 82 found
+  // 92 found
   "Names of groups in science: the child still has to see where the new example belongs.": {
+    "af: angiosperm": "NS-G7-T1-02-13-Q8",
     "af: arthropoda": "NS-G7-T1-02-09-Q2",
     "af: chromatografie": "NS-G7-T2-03-04-Q6",
     "af: distillasie": "NS-G7-T2-03-03-Q2",
@@ -275,6 +221,7 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "af: geleiding":
       "NS-G7-T3-03-03-Q2 NS-G7-T3-03-03-Q4 NS-G7-T3-04-01-Q4 NS-G7-T3-04-02-Q4 NS-G7-T3-04-02-Q8",
     "af: generator": "NST-G6-T3-04-05-Q2",
+    "af: gimnosperm": "NS-G7-T1-02-13-Q8",
     "af: herbivoor": "NST-G5-T1-04-03-Q4 NST-G5-T1-04-03-Q6",
     "af: konveksie":
       "NS-G7-T3-03-03-Q2 NS-G7-T3-03-03-Q4 NS-G7-T3-04-01-Q4 NS-G7-T3-04-02-Q4 NS-G7-T3-04-02-Q8",
@@ -282,6 +229,7 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "af: metaal": "NS-G7-T2-01-03-Q7 NS-G7-T2-01-07-Q3",
     "af: mollusca": "NS-G7-T1-02-09-Q2",
     "af: naakslak": "NST-G5-T1-01-05-Q8",
+    "af: neutraal": "NS-G7-T2-04-03-Q1 NS-G7-T2-04-03-Q4",
     "af: omnivoor": "NST-G5-T1-04-03-Q4",
     "af: soogdier": "NS-G7-T1-02-08-Q1",
     "af: soogdiere": "NS-G7-T1-02-08-Q5",
@@ -295,7 +243,8 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "af: verdamping": "NS-G7-T2-03-04-Q6",
     "af: vloeistof": "NST-G4-T2-01-01-Q3 NST-G4-T2-01-01-Q7",
     "af: werweldier": "NS-G7-T1-02-07-Q1 NST-G5-T1-01-05-Q3",
-    "af: winter": "NS-G7-T4-01-09-Q1",
+    "af: winter": "NS-G7-T4-01-08-Q7 NS-G7-T4-01-09-Q1",
+    "en: angiosperm": "NS-G7-T1-02-13-Q8",
     "en: animal": "NS-G7-T1-01-03-Q4",
     "en: chromatography": "NS-G7-T2-03-04-Q6",
     "en: conduction":
@@ -305,6 +254,7 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "en: dicotyledon": "NS-G7-T1-02-15-Q2",
     "en: electricity": "NST-G6-T3-04-05-Q2 NST-G6-T3-04-05-Q8",
     "en: generator": "NST-G6-T3-04-05-Q2",
+    "en: gymnosperm": "NS-G7-T1-02-13-Q8",
     "en: herbivore": "NST-G5-T1-04-03-Q4 NST-G5-T1-04-03-Q6",
     "en: higher": "NST-G4-T3-04-02-Q7",
     "en: invertebrate": "NST-G5-T1-01-05-Q3",
@@ -313,15 +263,16 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "en: mammal": "NS-G7-T1-02-08-Q1",
     "en: mammals": "NS-G7-T1-02-08-Q5",
     "en: monocotyledon": "NS-G7-T1-02-15-Q2",
+    "en: neutral": "NS-G7-T2-04-03-Q1 NS-G7-T2-04-03-Q4",
     "en: omnivore": "NST-G5-T1-04-03-Q4",
     "en: pollen": "NS-G7-T1-03-09-Q8",
     "en: radiation":
       "NS-G7-T3-03-03-Q2 NS-G7-T3-03-03-Q4 NS-G7-T3-04-01-Q4 NS-G7-T3-04-02-Q4 NS-G7-T3-04-02-Q8",
     "en: vertebrate": "NS-G7-T1-02-07-Q1 NST-G5-T1-01-05-Q3",
     "en: whisper": "NST-G4-T3-04-03-Q2",
-    "en: winter": "NS-G7-T4-01-09-Q1",
+    "en: winter": "NS-G7-T4-01-08-Q7 NS-G7-T4-01-09-Q1",
   },
-  // 194 found
+  // 193 found
   "Names in art, music, Technology, EMS and Life Skills: the child applies them to a new case.": {
     "af: agstenoot": "CAMUSIC-G7-T4-01-03-Q2",
     "af: balans":
@@ -337,7 +288,6 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "af: herhaling": "LS-G6-T4-04-02-Q4 LS-G6-T4-04-02-Q5 LS-G6-T4-04-02-Q7 LS-G6-T4-04-02-Q8",
     "af: herstel": "EMS-G7-T1-04-02-Q4",
     "af: herwin": "LS-G3-T2-04-02-Q7 LS-G4-T4-01-06-Q7",
-    "af: herwinning": "EMS-G7-T1-04-02-Q4",
     "af: inkomste": "EMS-G7-T2-02-01-Q7 EMS-G7-T2-03-02-Q1 EMS-G7-T2-03-02-Q6",
     "af: klem": "LS-G6-T4-04-02-Q8",
     "af: komposhoop": "LS-G3-T2-04-05-Q8",
@@ -365,6 +315,7 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "af: uitgawe": "EMS-G7-T2-02-01-Q7 EMS-G7-T2-03-02-Q1 EMS-G7-T2-03-02-Q6",
     "af: verminder": "LS-G4-T4-01-06-Q7",
     "af: vitamiene": "LS-G3-T2-01-01-Q1 LS-G3-T2-01-01-Q7 LS-G3-T2-01-01-Q8",
+    "en: animal": "SSG-G4-T3-01-01-Q1",
     "en: balance":
       "CAVISUAL-G7-T1-01-02-Q2 CAVISUAL-G7-T1-01-02-Q6 CAVISUAL-G7-T1-04-01-Q1 CAVISUAL-G7-T1-04-01-Q6",
     "en: bicycle": "EMS-G7-T2-03-01-Q2",
@@ -390,7 +341,7 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "en: proteins": "LS-G3-T2-01-01-Q1 LS-G3-T2-01-01-Q7 LS-G3-T2-01-01-Q8",
     "en: quaver": "CAMUSIC-G7-T4-01-03-Q2",
     "en: recycle": "LS-G4-T4-01-06-Q7",
-    "en: recycling": "EMS-G7-T1-04-02-Q4 LS-G3-T2-04-02-Q7",
+    "en: recycling": "LS-G3-T2-04-02-Q7",
     "en: reduce": "LS-G4-T4-01-06-Q7",
     "en: repetition": "LS-G6-T4-04-02-Q4 LS-G6-T4-04-02-Q5 LS-G6-T4-04-02-Q7 LS-G6-T4-04-02-Q8",
     "en: semibreve": "CAMUSIC-G7-T4-01-02-Q3",

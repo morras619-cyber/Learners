@@ -78,7 +78,7 @@ export type SubKind = (typeof SUB_KINDS)[number];
 type Named = Record<string, string>;
 
 const SKILLS: Record<SubKind, Named> = {
-  "sub-need-want": { "EMS-G7-T1-03-01": "1 3 4 5 6 7", "EMS-G7-T1-03-02": "1 3 4 5 7 8" },
+  "sub-need-want": { "EMS-G7-T1-03-01": "1 3 4 6 7", "EMS-G7-T1-03-02": "1 3 4 5 7 8" },
   "sub-made-stage": {
     "SSG-G6-T2-01-03": "1 4 6 7",
     "SSG-G6-T2-01-04": "2 3 4 6 8",
@@ -93,7 +93,7 @@ const SKILLS: Record<SubKind, Named> = {
     "EMS-G7-T2-03-01": "2 3 4 6 7",
     "EMS-G7-T2-03-02": "1 3 4 5 6 7",
     "EMS-G7-T2-04-01": "6",
-    "EMS-G7-T2-04-02": "2 4 8",
+    "EMS-G7-T2-04-02": "2 4",
   },
   "sub-farm-kind": { "SSG-G4-T3-01-03": "1 2 4 5", "SSG-G4-T3-01-04": "1 3 4 6 8" },
   "sub-before-after": {
@@ -225,7 +225,7 @@ const SKILLS: Record<SubKind, Named> = {
     "CAMUSIC-G7-T2-01-01": "2 3 4 5 6 7 8",
     "CAMUSIC-G7-T3-01-03": "4 6",
     "CAMUSIC-G7-T4-01-02": "1 2 3 8",
-    "CAMUSIC-G7-T4-01-03": "1 2 5 7",
+    "CAMUSIC-G7-T4-01-03": "1 2 5",
     "LS-G4-T1-04-03": "1 2 6 7",
     "LS-G4-T4-11-01": "2 3",
     "LS-G5-T1-04-03": "1 2 3 6 7",
@@ -484,7 +484,7 @@ const MORE_FORMATS: Named = {
   "NS-G7-T1-01-06": "1 2 7 8",
   "NS-G7-T1-02-01": "6 7",
   "NS-G7-T1-02-07": "1",
-  "NS-G7-T1-02-08": "1 4 8",
+  "NS-G7-T1-02-08": "1 8",
   "NS-G7-T1-02-09": "2 5",
   "NS-G7-T1-02-11": "4",
   "NS-G7-T1-02-13": "8",
@@ -728,7 +728,7 @@ export function subjectKind(q: Ask): WordKind | null {
  */
 export const SUB_SIDES: Partial<Record<SubKind, Record<string, Named>>> = {
   "sub-need-want": {
-    "need or want": { "EMS-G7-T1-03-01": "1 3 4 5 6 7", "EMS-G7-T1-03-02": "8" },
+    "need or want": { "EMS-G7-T1-03-01": "1 3 4 6 7", "EMS-G7-T1-03-02": "8" },
     "how wants behave": { "EMS-G7-T1-03-02": "3 5" },
     "first or second need": { "EMS-G7-T1-03-02": "1 4 7" },
   },
@@ -751,7 +751,7 @@ export const SUB_SIDES: Partial<Record<SubKind, Record<string, Named>>> = {
       "EMS-G7-T2-02-02": "2 6",
       "EMS-G7-T2-03-02": "3 4 5 6 7",
       "EMS-G7-T2-04-01": "6",
-      "EMS-G7-T2-04-02": "2 4 8",
+      "EMS-G7-T2-04-02": "2 4",
     },
     "own or owe": { "EMS-G7-T2-02-01": "5", "EMS-G7-T2-03-01": "2 3 4 6 7" },
   },

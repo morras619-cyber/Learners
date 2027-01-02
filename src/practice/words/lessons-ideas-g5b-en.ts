@@ -46,8 +46,8 @@ export const G5_LATER_IDEAS_EN: WordLesson[] = [
       "Go back one step at a time. Ask each time: and where did that come from?",
       "jersey ← wool ← sheep",
     ),
-    tryOut("Go back from a sheet of paper. Where did it begin?", [
-      card("as a tree", true, "Paper is made from wood, and wood is from a tree."),
+    tryOut("Go back from a packet of hot chips. Where did it begin?", [
+      card("as a plant", true, "Chips are cut from potatoes, and a potato grows on a plant."),
       card("in a shop", false, "The shop only sells it. Who made it, and from what?"),
       card("in a factory", false, "The factory made it from something. What was that?"),
     ]),
