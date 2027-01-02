@@ -206,12 +206,8 @@ const reader: WordLesson = {
   prompt: "Vir wie is hierdie advertensie?",
   steps: [
     inTheText("Met wie praat die skrywer? Tik op die leidrade.", [
-      card("Moeg daarvan om swaar sakke hondekos te dra?", true, "Wie koop hondekos? 'n Leidraad."),
-      card(
-        "Ons bring dit tot by jou deur.",
-        false,
-        "Dit is wat hulle doen. Dit wys nog nie vir wie nie.",
-      ),
+      card("Swaar sakke hondekos?", true, "Wie koop hondekos? 'n Leidraad."),
+      card("Ons bring dit!", false, "Dit is wat hulle doen. Dit wys nog nie vir wie nie."),
       card("Jou hond sal jou bedank!", true, "'Jou hond': die leser het 'n hond. 'n Leidraad."),
     ]),
     tryOut("Wie pas by albei leidrade?", [

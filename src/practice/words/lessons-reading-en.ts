@@ -202,9 +202,9 @@ const reader: WordLesson = {
   prompt: "Who is this advert for?",
   steps: [
     inTheText("Who does the writer talk to? Tap the clues.", [
-      card("Tired of carrying heavy bags of dog food?", true, "Who buys dog food? A clue."),
+      card("Heavy bags of dog food?", true, "Who buys dog food? A clue."),
       card(
-        "We bring it to your door.",
+        "We bring them!",
         false,
         "This is what they do. It does not show yet who the advert is for.",
       ),

@@ -198,6 +198,8 @@ describe("never a reason", () => {
     // An objective whose doubted questions are listed one by one, as it has sound ones too, is covered.
     const listed = (id: string) => doubted(id) || [...DOUBTED].some((d) => d.startsWith(`${id}-Q`));
     const open = [...new Set(ids)].filter((id) => !listed(id) && !settled.includes(id));
+    // Two found on 2 January 2027 wait for the next content version: ENGHL-G2-T3-02-06-Q8 is to be
+    // replaced, ENGHL-G3-T1-04-02-Q2 to join the doubted ones.
     expect(open.sort()).toEqual([
       "AFRFAL-G3-T2-06-05",
       "AFRHL-G1-T2-03-09-Q1",
@@ -207,6 +209,8 @@ describe("never a reason", () => {
       "ENGFAL-G3-T4-07-03-Q7",
       "ENGFAL-G4-T4-04-02-Q8",
       "ENGHL-G2-T2-04-04-Q1",
+      "ENGHL-G2-T3-02-06-Q8",
+      "ENGHL-G3-T1-04-02-Q2",
       "ENGHL-G4-T1-04-02-Q1",
       "ENGHL-G7-T2-04-03-Q2",
       "LS-G1-T2-04-04-Q3",
