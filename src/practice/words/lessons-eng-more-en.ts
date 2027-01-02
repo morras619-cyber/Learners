@@ -113,7 +113,7 @@ const sounds: WordLesson[] = [
     [
       tell("Only one letter goes out. The others stay where they are.", "[b] e d"),
       tryOut("Take b out. Put r in its place. What does it say?", [
-        card("rib", false, "Now e is gone too. Only b must go."),
+        card("rib", false, "Now e and d are gone too. Only b must go."),
         card("red", true, "Yes. R came in, and e and d stayed."),
         card("bed", false, "That is the old word. B is still there."),
       ]),
@@ -146,9 +146,9 @@ const sounds: WordLesson[] = [
       tell("Another way: look in a mirror. What do your lips do?", "oi"),
       tryOut("Say oi. What do your lips do?", [
         card("first round, then wide", true, "Yes. Say boy: it does the same."),
-        card("they stay shut", false, "Then no sound comes out. Say oi aloud."),
+        card("they stay shut", false, "Then you cannot say oi. Try it aloud."),
       ]),
-      tell("Now you. Say your sound. Which words feel the same when you say them?"),
+      tell("Now you. Say your sound. Feel your lips, teeth and tongue. Which words feel the same?"),
     ],
   ),
   young(
@@ -174,7 +174,7 @@ const sounds: WordLesson[] = [
         card("land", true, "Yes: l in front of and."),
         card("lamp", false, "L is there, but then comes amp."),
       ]),
-      tell("Now you. Write your part. Which word can you make with it?"),
+      tell("Now you. Which word has your part? None? Then listen for the same sound."),
     ],
   ),
   young(
@@ -223,7 +223,7 @@ const wordsLessons: WordLesson[] = [
         card("darkk, and that is no word", true, "So this one is wrong."),
         card("dark", false, "Look well. There are two k's."),
       ]),
-      tell("Now you. Cover the ending in each word. Is the small word right?"),
+      tell("Now you. Cover the ending. Look. Then cover the small word. Is each part right?"),
     ],
   ),
   young(
@@ -360,7 +360,7 @@ const theOne = (make: typeof young, asks: string[]) =>
         card("after the first line", true, "Yes: a spoon is any spoon."),
         card("after the second line", false, "No, there you want that red one."),
       ]),
-      tell("Now you. May it be any one, or must it be that one?"),
+      tell("Now you. Does your friend know which one? Or is it any one, or new?"),
     ],
   );
 
@@ -530,7 +530,7 @@ const small: WordLesson[] = [
     ["he-his"],
     "Pule is a boy. I sit next to ___. (he, him, she)",
     [
-      tell("First find out: a boy or a girl? The question tells you.", "Pule is a [boy]."),
+      tell("First look: a boy or a girl? The question often tells you.", "Pule is a [boy]."),
       tryOut("What is the gap for?", [
         card("for the one who does it", false, "I sit. Pule does not do it here."),
         card("for the one after next to", true, "Yes. So we do not say: next to he."),
@@ -598,7 +598,7 @@ const sentences: WordLesson[] = [
   ),
   young(
     "step-word",
-    ["one"],
+    ["later"],
     "___, open the tin. Then eat the beans.",
     [
       tell(
@@ -614,7 +614,7 @@ const sentences: WordLesson[] = [
         "Each place has its own words.",
         "the start: First",
         "after another step: Next, Then",
-        "the end: Last, In the end",
+        "the end: Last, or a word made from [final]",
       ),
       tell("Now you. Is your step at the start, after another step, or at the end?"),
     ],
@@ -624,7 +624,35 @@ const sentences: WordLesson[] = [
         card("number 1", true, "Yes. Nothing comes before it."),
         card("number 2", false, "That is the eating. It comes after the gap."),
       ]),
-      tell("Now you. Number your steps. Is the gap the first number, or the last?"),
+      tell("Now you. Number your steps. Is the gap first, in the middle or last?"),
+    ],
+  ),
+  // The answer is a word for the start: there the example has its gap in the second step.
+  young(
+    "step-word",
+    ["start"],
+    "Pack your bag. ___, walk to school.",
+    [
+      tell("Read all of it. Look at the other step too.", "[Pack your bag.] ___, walk to school."),
+      tryOut("Where does walking to school come?", [
+        card("at the start", false, "Is the bag not packed before that?"),
+        card("after another step", true, "Yes. The packing comes before it."),
+      ]),
+      tell(
+        "Each place has its own words.",
+        "the start: First",
+        "after another step: Next, Then",
+        "the end: Last, or a word made from [final]",
+      ),
+      tell("Now you. Is your step at the start, after another step, or at the end?"),
+    ],
+    [
+      tell("Another way: number the steps.", "1 pack your bag", "2 walk to school"),
+      tryOut("What is the number of the step with the gap?", [
+        card("number 1", false, "That is the packing. It has no gap."),
+        card("number 2", true, "Yes. One step comes before it."),
+      ]),
+      tell("Now you. Number your steps. Is the gap first, in the middle or last?"),
     ],
   ),
 ];
@@ -637,21 +665,21 @@ const grammar: WordLesson[] = [
     "Which are proper nouns: camel, Kalahari, desert, Themba?",
     [
       tell(
-        "A common noun names a kind of thing. A proper noun is the own name of one.",
+        "A common noun names a kind of thing. A proper noun is the special name of one.",
         "a [desert] is a kind of place",
         "the [Kalahari] is the name of one",
       ),
-      tryOut("Which of these is an own name?", [
+      tryOut("Which of these is a special name?", [
         card("desert", false, "There are many deserts. This word fits them all."),
         card("camel", false, "Every camel is a camel. That is its kind."),
         card("Kalahari", true, "Yes. It is the name of one place, so it has a capital letter."),
       ]),
-      tell("Days and months have their own names too. Verbs are no nouns at all."),
-      tell("Now you. Which kind do you need? Is each noun a kind, or an own name?"),
+      tell("Days and months have special names too. Verbs are not nouns."),
+      tell("Now you. Which kind do you need? Is each noun a kind, or a special name?"),
     ],
     [
       tell(
-        "Another way: make pairs, a kind with an own name.",
+        "Another way: make pairs, a kind with a special name.",
         "country + Botswana",
         "day + Sunday",
         "pet + Wagter",
@@ -732,7 +760,7 @@ const grammar: WordLesson[] = [
         card("only one verb", false, "'Were' belongs to the verb too."),
       ]),
       tell(
-        "No -ing? Then it is a simple tense.",
+        "No -ing, and no has, have or had? Then it is a simple tense.",
         "croak, croaks → simple present",
         "croaked, slept → simple past",
         "will croak → simple future",
@@ -762,7 +790,7 @@ const grammar: WordLesson[] = [
         ),
         card("the first and the third", false, "Look for -ing, and for something that is over."),
       ]),
-      tell("Now you. Say your sentence in these times. Which line has the same kind of verb?"),
+      tell("Now you. Which line, or which two together, has the same kind of verb?"),
     ],
   ),
   older(
@@ -771,7 +799,7 @@ const grammar: WordLesson[] = [
     "Join: 'The hill was steep.' 'We reached the top.'",
     [
       tell(
-        "Three things must be right: both parts are there, a joining word, and it makes sense.",
+        "Three things must be right: both parts, one sentence only, and a joining word that makes sense.",
         "[The hill was steep.]  [We reached the top.]",
       ),
       tryOut("Which one has all three?", [
@@ -793,7 +821,9 @@ const grammar: WordLesson[] = [
         "and, but, or, so → compound",
         "because, when, although, if → complex",
       ),
-      tell("Now you. Are both parts there? Does the joining word fit, and is it the right kind?"),
+      tell(
+        "Now you. Are both parts there, in one sentence? Does the joining word fit, and is it the right kind?",
+      ),
     ],
     [
       tell("Another way: pull each answer apart again. Do you get both sentences back?"),
@@ -806,7 +836,9 @@ const grammar: WordLesson[] = [
         "Although the hill was steep, we won. → works: complex",
         "But we won, the hill was steep. → does not: compound",
       ),
-      tell("Now you. Pull each answer apart. Then move the joining word's part to the front."),
+      tell(
+        "Now you. One sentence, both parts? Does it make sense? Then move the joining word's part to the front.",
+      ),
     ],
   ),
   older(
@@ -815,12 +847,12 @@ const grammar: WordLesson[] = [
     "Which one is right: 'In June we saw Ouma Sannie.' or 'In june we ...'?",
     [
       tell(
-        "Walk through the sentence. Stop at each word: first word, or own name?",
+        "Walk through the sentence. Stop at each word: first word, or special name?",
         "[I]n [J]une we saw [O]uma [S]annie.",
       ),
       tryOut("Which sentence has no capital too few, and none too many?", [
-        card("In june we saw Ouma Sannie.", false, "Months have their own names: June."),
-        card("In June We Saw Ouma Sannie.", false, "'We' and 'saw' are no names."),
+        card("In june we saw Ouma Sannie.", false, "Months have special names: June."),
+        card("In June We Saw Ouma Sannie.", false, "'We' and 'saw' are not names."),
         card("In June we saw Ouma Sannie.", true, "The first word, the month and the name."),
       ]),
       tell(
@@ -828,7 +860,7 @@ const grammar: WordLesson[] = [
         "I, when you speak of yourself",
         "Ouma or Uncle, as part of somebody's name",
       ),
-      tell("Now you. First word? Own name? Every other word gets a small letter."),
+      tell("Now you. First word? Special name? Every other word gets a small letter."),
     ],
     [
       tell(
@@ -843,6 +875,56 @@ const grammar: WordLesson[] = [
       tell("Now you. Find a word that differs. Cross out what is wrong. Go on to the next word."),
     ],
   ),
+  // "Musa said that he was late" has the shape of "Ali said that he was tired": another example.
+  older(
+    "speech-indirect",
+    ["twin"],
+    'The boys said, "We like mangoes." Change it to indirect speech.',
+    [
+      tell(
+        "Now YOU tell what the boys said. You do not copy their words.",
+        '"We like mangoes."  →  they ...',
+      ),
+      tryOut("Which sentence tells it in the right way?", [
+        card(
+          "The boys said that we like mangoes.",
+          false,
+          "'We' means the boys. Now it says that you like them too.",
+        ),
+        card(
+          "The boys said that they liked mangoes.",
+          true,
+          "'We' became 'they', and 'like' became 'liked'. No quotation marks.",
+        ),
+        card(
+          "The boys said, they liked mangoes.",
+          false,
+          "The comma is for their own words. Use 'that', or nothing.",
+        ),
+      ]),
+      tell(
+        "Check three things: who, the verb, and the marks.",
+        "I → [he] or [she],  we → [they]",
+        "am → [was],  are → [were],  like → [liked]",
+        '" "  →  [that]',
+      ),
+      tell(
+        "Now you. Who is speaking? Change that word first, then the verb. Then look at the marks.",
+      ),
+    ],
+    [
+      tell("Another way: be the messenger. The boys told you this. Tomorrow you tell a friend."),
+      tryOut("What do you say to your friend?", [
+        card("We like mangoes.", false, "Your friend thinks that you are one of them."),
+        card(
+          "They liked mangoes.",
+          true,
+          "Now it is clear who. Put 'The boys said that' in front.",
+        ),
+      ]),
+      tell("Now you. Be the messenger. How would you tell it a day later?"),
+    ],
+  ),
   older(
     "pronoun-kind",
     ["one"],
@@ -851,14 +933,14 @@ const grammar: WordLesson[] = [
       tell("Ask what the word does in the sentence.", "[Something] fell off the roof."),
       tryOut("Do you know now what fell?", [
         card("No, it can be anything.", true, "So this word names no certain thing."),
-        card("Yes, the speaker points at it.", false, "For that we say 'this' or 'that'."),
+        card("Yes, the speaker points at it.", false, "Then we say 'that' or 'these'."),
         card("Yes, it tells who owns it.", false, "For that we say 'mine' or 'yours'."),
       ]),
       tell(
         "Each kind has its own work.",
         "I, we, you → a certain person: personal",
         "mine, yours → the owner: possessive",
-        "this, these → points: demonstrative",
+        "that, these → points: demonstrative",
         "something, anyone → no certain one: indefinite",
       ),
       tell(
@@ -880,7 +962,9 @@ const grammar: WordLesson[] = [
         "These are ripe. → pronoun",
         "These plums are ripe. → adjective",
       ),
-      tell("Now you. Act your word. Does it stand alone, or next to a noun?"),
+      tell(
+        "Now you. Act your word. Do your hands point, hold or go up? Or is it a certain person?",
+      ),
     ],
   ),
   older(
@@ -959,7 +1043,7 @@ const grammar: WordLesson[] = [
         card(
           "Then we glued paper on them.",
           true,
-          "'Them' are the sticks. So the sticks come before.",
+          "'Them' stands for the sticks, so the sticks come before.",
           "Who are 'them'? Something must come before this.",
         ),
         card(
@@ -978,7 +1062,7 @@ const grammar: WordLesson[] = [
         card("No: who are 'them'?", true, "Right. The sticks must be named before it."),
         card("Yes, it can.", false, "A reader would ask: glued paper on what?"),
       ]),
-      tell("Now you. Look for it, he, them, this or these. What must be named before?"),
+      tell("Now you. Look for it, he, them, this or these. None? Ask what must happen first."),
     ],
   ),
 ];

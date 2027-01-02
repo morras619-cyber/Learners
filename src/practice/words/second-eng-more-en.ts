@@ -156,7 +156,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
   "'in march our dog wagter ran away.' Which words need a capital letter?": [
     tell(
       "Another way: use a list, and hold every word next to it.",
-      "the first word of the sentence",
+      "the first word of the sentence, and the word I",
       "names of people, pets and places",
       "days, months and languages",
     ),
@@ -204,6 +204,10 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       card("one", true, "Yes. So this is right for one cow, but not for many."),
       card("many", false, "You see 'cow' without an s. That is one."),
     ]),
+    tell(
+      "If the owners already end in s, no second s comes after the apostrophe.",
+      "cows + ' → cows'",
+    ),
     tell("Now you. Cover from each apostrophe on. Do you see the right owner?"),
   ],
   "Where does the apostrophe go in 'isnt'?": [
@@ -288,7 +292,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       "Can Lwazi kick the ball?",
       "Yes, he [can].",
     ),
-    tryOut("Which verb was too long for the short answer?", [
+    tryOut("Which verb is gone from the short answer?", [
       card("can", false, "'Can' is still there: 'Yes, he can.' It is the helper."),
       card("kick", true, "It is gone. The verb that falls away is the main verb."),
     ]),
@@ -305,7 +309,11 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       card("It is lost: do not eat", false, "'Do' goes with I, you, we and they. Lwazi is one."),
       card("It moves: does not eat", true, "Yes. 'Does' took the s, and 'eat' is plain."),
     ]),
-    tell("Some verbs have a past form of their own. They go back to the plain verb too."),
+    tell(
+      "Some verbs have their own past form: that goes to 'did'. A plain verb just gets 'do not'.",
+      "ran → d[id] not run",
+      "I sing → I [do] not sing",
+    ),
     tell("Now you. What does your verb lose? Give that to 'do', and keep the verb plain."),
   ],
   "___ are you late? Because the bus broke down.": [
@@ -343,7 +351,11 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
     tryOut(
       "Which word can take its place?",
       [
-        card("then", true, "Yes: we went home then. 'Then' is an adverb, and so this part is."),
+        card(
+          "then",
+          true,
+          "Yes: we went home then. 'Then' is an adverb, so this part works like one.",
+        ),
         card("it", false, "'We went home it' does not work. So it is not a noun."),
       ],
       "We went home ___.",
@@ -351,7 +363,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
     tell(
       "The word that fits tells you the kind.",
       "then, there, for that reason → adverb",
-      "it → noun",
+      "it (after 'hope': for it) → noun",
       "a word like 'tall' next to a noun → adjective",
     ),
     tell("Now you. Which one word can take the place of your clause?"),
@@ -369,7 +381,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
     tell(
       "The word that fits tells you the kind.",
       "then, there, for that reason → adverb",
-      "it → noun",
+      "it (after 'hope': for it) → noun",
       "a word like 'tall' next to a noun → adjective",
     ),
     tell("Now you. Which one word can take the place of your clause?"),
@@ -415,7 +427,9 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       card("he to win", false, "That is no sentence. With 'to' in front it is an infinitive."),
       card("he hopes", true, "Yes. It has its own person, so it is finite."),
     ]),
-    tell("Now you. Put 'he' or 'they' in front of each. Which can stand there? Which has 'to'?"),
+    tell(
+      "Now you. Put 'he' or 'she' straight in front of each. Which can stand there? Which has 'to'?",
+    ),
   ],
   "When I looked up, two birds ___ on the roof.": [
     tell(
@@ -458,6 +472,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       card("do", false, "'Yes, they do.' But Zodwa is one person."),
     ]),
     tell("The helper has the s now. So the verb does not need it.", "[Does] Zodwa play chess?"),
+    tell("A word like 'where' still comes first.", "[Where] [does] she work?"),
     tell("Now you. Give a short answer first. Use its last word in front of the person."),
   ],
   "'Yuck! This milk is sour.' What does 'yuck' do here?": [
@@ -509,8 +524,8 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
   "In which sentence is the -ing word a gerund?": [
     tell(
       "Another way: look at the neighbours of the -ing word.",
-      "is, was, are in front → busy doing it",
-      "a noun straight after it → it describes",
+      "is, was, are in front → mostly busy doing it",
+      "a noun straight after it → often describes",
     ),
     tryOut("'Fishing makes Oupa happy.' Who are the neighbours?", [
       card("neither of these two", true, "So it can be a name here: the gerund."),
@@ -587,15 +602,15 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       "wolf → ?",
     ),
     tryOut("Which one follows them?", [
-      card("wolfs", false, "Then it would be 'halfs' and 'shelfs' too."),
+      card("wolfs", false, "This word changes, just like half and shelf."),
       card("wolves", true, "Yes: f becomes v, and then es."),
     ]),
-    tell("Now you. Do you know a word that ends like yours? What happens to it?"),
+    tell("Now you. Find a word that rhymes with yours. What happens to its f for two?"),
   ],
   "What is the plural of 'bush'?": [
     tell("Another way: clap the word for one, and then for two.", "bush: 1 clap"),
     tryOut("How many claps do you need for two or more of them?", [
-      card("2 claps", true, "Bush-es. The extra clap is written as es."),
+      card("2 claps", true, "Bush-es. Here the extra clap is written as es."),
       card("1 clap", false, "'Bushs' in one clap: try it. Your tongue gets stuck."),
     ]),
     tell("Now you. Clap your word for one and for many. Is there an extra clap?"),
@@ -625,11 +640,11 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
   // ---- meaning and pictures in words
   "The wet floor was as slippery as ___.": [
     tell("Another way: start with the answers. What does everybody know about each thing?"),
-    tryOut("What is gravel known for?", [
-      card("It is slippery.", false, "Feel it in your mind. Your foot does not slide."),
+    tryOut("What is a brick known for?", [
+      card("It is slippery.", false, "Feel it in your mind. Your finger does not slide."),
       card("It is rough.", true, "Yes. So it does not help with a slippery floor."),
     ]),
-    tell("Do the same with every answer.", "wet soap: [slippery]", "gravel: [rough]"),
+    tell("Do the same with every answer.", "wet soap: [slippery]", "brick: [rough]"),
     tell("Now you. What is each thing known for? Which one matches your sentence?"),
   ],
   "'Busi has a mountain of homework.' Is it a real mountain?": [
@@ -653,7 +668,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
   "'Sipho hit the man with the umbrella.' What is strange here?": [
     tell(
       "Another way: put a few more words at the end. Try to change who has the umbrella.",
-      "... with the umbrella [in his own hand].",
+      "... with the umbrella [that Sipho was carrying].",
       "... with the umbrella [that the man was carrying].",
     ),
     tryOut("Did the first part have to change?", [
@@ -687,7 +702,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       "none of the ten → I am sure it will not",
     ),
     tryOut("A late bus, ten times. How often do you miss the start?", [
-      card("every time", false, "Sometimes the driver goes faster, or the show starts late."),
+      card("every time", false, "Sometimes the start is late too."),
       card("some of the times", true, "Yes. So you need a word for 'perhaps'."),
     ]),
     tell("Now you. Think of ten such days. How often does it happen?"),
@@ -822,7 +837,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       card("the eyes of the child with the key", true, "Yes. 'I' and 'my' put you in that child."),
       card("nobody's: I look from above", false, "Then it would say 'he' or 'she', not 'I'."),
     ]),
-    tell("Now you. Is the camera inside one person, or does it look at everybody?"),
+    tell("Now you. Does the one who films say 'I', or call everybody he, she or they?"),
   ],
   "How many more birds did Kabelo see on Tuesday than on Monday?": [
     tell(
@@ -889,7 +904,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
     ),
     tryOut("Who says that sentence to whom?", [
       card("Sipho to the people who watch", false, "He does not say it. He does it."),
-      card("the writer to the actor", true, "Yes. It is a note for the one who acts."),
+      card("the writer to the actor", true, "Yes. Now think what the note is for."),
     ]),
     tell("Now you. Make it a full sentence. Who gives the note, and who uses it?"),
   ],

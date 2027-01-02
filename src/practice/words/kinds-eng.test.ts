@@ -294,7 +294,7 @@ describe("askedSide", () => {
   it("says nothing about English after Grade 3", () => {
     for (const q of all.filter((x) => x.subject.startsWith("ENG")))
       // kinds-eng-more.ts has sides for every grade.
-      if (askedSide(q) !== null && !moreAsk(q))
+      if (askedSide(q) !== null && moreAsk(q)?.kind !== wordKind(q))
         expect(`${q.language} ${q.grade}`).toMatch(/^en [123]$/);
   });
 });

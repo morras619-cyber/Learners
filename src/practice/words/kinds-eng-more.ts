@@ -77,7 +77,7 @@ function gap(q: Ask): Found {
   if (only(o, "is are am was were") && /___ \p{L}+ing\b/u.test(p))
     return { kind: "be-ing", ask: "one" };
   if (o.every((w) => /^(first|next|finally|then|once upon a time)$/.test(w)))
-    return { kind: "step-word", ask: "one" };
+    return { kind: "step-word", ask: right === "first" ? "start" : "later" };
   if (
     /ly$/.test(right) &&
     o.some((w) => w !== right && right.startsWith(w)) &&
@@ -179,7 +179,10 @@ function older(q: Ask): Found {
   if (/^which sentence uses capital (?:and lowercase )?letters correctly\?$/i.test(p))
     return { kind: "capitals", ask: "sentence" };
   if (/^choose the (?:reported|indirect)\b.*\bsaid\b/i.test(p))
-    return { kind: "speech-indirect", ask: "one" };
+    return {
+      kind: "speech-indirect",
+      ask: /\bthat (?:he|she) was \p{L}+$/u.test(right.replace(/\.$/, "")) ? "twin" : "one",
+    };
   if (/^choose the direct speech for\b/i.test(p)) return { kind: "speech-direct", ask: "one" };
   if (
     /\b(?:indefinite|possessive|personal) pronouns?\b|\bwhat kind of pronoun\b/i.test(p) ||

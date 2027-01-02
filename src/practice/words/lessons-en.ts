@@ -35,6 +35,7 @@ import { USAGE_LESSONS_EN } from "./lessons-usage-en";
 import { TEXT_LESSONS_EN } from "./lessons-texts-en";
 import { YOUNG_LESSONS_EN } from "./lessons-young-en";
 import { ENG_SOUND_LESSONS } from "./lessons-eng-sounds-en";
+import { asksMore } from "./kinds-eng-more";
 import { ENG_MORE_LESSONS } from "./lessons-eng-more-en";
 import { ENG_WORD_LESSONS, STORY_AGAIN } from "./lessons-eng-words-en";
 import { READING_LESSONS_EN } from "./lessons-reading-en";
@@ -1838,6 +1839,7 @@ const speech: WordLesson[] = [
     kind: "speech-indirect",
     band: "4-7",
     prompt: 'Musa said, "I am late." Change it to indirect speech.',
+    when: (q) => !asksMore("twin")(q),
     steps: [
       tell("Now YOU tell what Musa said. You do not copy his words.", '"I am late."  →  he ... '),
       tryOut("Which sentence tells it in the right way?", [
