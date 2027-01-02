@@ -4,6 +4,8 @@ For the founder (#191). Checked on 2 January 2027 against the Department of Basi
 
 The proposed corrections are ours, not official wording, and no Afrikaans teacher has confirmed them yet. Nothing in the app changes until the founder approves. Page numbers are the printed ones.
 
+**Founder's direction (FD-0142, 2 January 2027):** the printed wording, source and page stay as they are, for traceability. Wraggies teaches what is correct, and every corrected line is clearly marked as ours, never as Department wording. Each correction still needs an Afrikaans teacher.
+
 ## Wrong science or the opposite meaning (1 to 5)
 
 ### 1. Grade 6 Natural Sciences and Technology
@@ -12,6 +14,7 @@ The proposed corrections are ours, not official wording, and no Afrikaans teache
 - **Official English:** moons, including our Moon do not give out their own heat and light
 - **What is wrong:** Wrong science: says moons **do** give off their own light.
 - **Proposed correction:** mane, insluitend ons Maan gee nie hulle eie hitte en lig af nie
+- **What Wraggies teaches with it:** we see the Moon because its surface reflects sunlight ("die Maan weerkaats sonlig").
 - **Source:** KABV Natuurwetenskappe en Tegnologie Gr 4-6 (2011), p. 61. Our reference: NST-G6-T4-01-05
 
 ### 2. Grade 6 Natural Sciences and Technology
@@ -70,6 +73,7 @@ The proposed corrections are ours, not official wording, and no Afrikaans teache
 - **Official English:** the Moon is spinning and one complete rotation takes about 28 days
 - **What is wrong:** Uses a word also printed for an orbit; the heading above it says "Rotasie". "About" is missing.
 - **Proposed correction:** die Maan maak een volledige rotasie in ongeveer 28 dae
+- **What Wraggies teaches with it:** two different movements. Rotation (rotasie): the Moon turns once around its own axis. Revolution (omwenteling): the Moon travels once around the Earth. Each takes about 28 days in CAPS, which is why we always see the same side.
 - **Source:** KABV Natuurwetenskappe en Tegnologie Gr 4-6 (2011), p. 63. Our reference: NST-G6-T4-03-01
 
 ### 9. Grade 4 Natural Sciences and Technology
@@ -84,8 +88,10 @@ The proposed corrections are ours, not official wording, and no Afrikaans teache
 
 - **Printed:** Hou ‘n reëlmatige ritme met tempoveranderinge terwyl die hande geklap word, of beweeg in pas met die musiek, soos om handeviervoet te loop, met ‘n maat te huppel
 - **Official English:** … moving in time to music such as walking in fours, skipping in twos
-- **What is wrong:** "Handeviervoet" is crawling on hands and feet.
-- **Proposed correction:** Hou ‘n reëlmatige ritme met tempoveranderinge terwyl die hande geklap word, of beweeg in pas met die musiek, soos om in viere te loop, met ‘n maat te huppel
+- **What is wrong:** "Handeviervoet" is crawling on hands and feet. "Met 'n maat" (with a friend) is also not in the English.
+- **What the line means:** it is about keeping a steady beat to music. "Fours" and "twos" most likely mean the count: walk to four beats, skip to two. The same book later asks for "3- of 4-tydritmes" and "2-, 3- of 4-tyd" (PDF text). "In rows of four" is possible but fits the sentence less well.
+- **Proposed correction (replaces our first one, "in viere te loop, met 'n maat te huppel"):** … beweeg in pas met die musiek, soos om in viertyd te stap en in tweetyd te huppel
+- **Status:** a Foundation Phase or music teacher must confirm the meaning first. No child is affected: this is a movement activity for class, and Wraggies asks no question on it.
 - **Source:** KABV Lewensvaardigheid Gr R-3 (2011), p. 36. Our reference: LS-G1-T1-05-07
 
 ### 11. Grade 1 Life Skills
