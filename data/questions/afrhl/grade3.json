@@ -2117,7 +2117,7 @@
       "objective": "AFRHL-G3-T1-03-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat doen jy nadat jy weggepak het?",
+        "prompt": "Wat doen jy ná stap 1?",
         "options": {
           "a": "Was jou hande",
           "b": "Stap uit die klas",
@@ -2823,7 +2823,7 @@
       "objective": "AFRHL-G3-T1-04-11",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter sin sê dat iets reeds gebeur het?",
+        "prompt": "Watter sin vertel van gister?",
         "options": {
           "a": "Ek het gesing.",
           "b": "Ek sing.",
@@ -2839,7 +2839,7 @@
       "objective": "AFRHL-G3-T1-04-11",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter sin sê dat iets nog gaan gebeur?",
+        "prompt": "Watter sin vertel van môre?",
         "options": {
           "a": "Hy sal swem.",
           "b": "Hy swem.",
@@ -5005,7 +5005,7 @@
       "objective": "AFRHL-G3-T2-03-08",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoe weet ons dat Kameelperd verander het?",
+        "prompt": "Wat wys dat Kameelperd verander het?",
         "options": {
           "a": "Hy sê dankie en dat hulle mekaar nodig het",
           "b": "Hy word korter",
@@ -7380,7 +7380,7 @@
       "objective": "AFRHL-G3-T3-03-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter woord wys dat die wind ondeund is?",
+        "prompt": "Watter woord beteken hier 'ondeund'?",
         "options": {
           "a": "stout",
           "b": "blare",
@@ -10170,7 +10170,7 @@
       "objective": "AFRHL-G3-T4-03-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat wys dat dit vir grootmense is?",
+        "prompt": "Wat wys dis net vir grootmense?",
         "options": {
           "a": "Kinders onder 12 nie toegelaat nie",
           "b": "'n Warm swembad",

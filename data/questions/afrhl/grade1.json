@@ -8728,7 +8728,7 @@
       "objective": "AFRHL-G1-T3-04-05",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoe voel die hond aan die begin?",
+        "prompt": "Hoe voel die hond eers?",
         "options": {
           "a": "Honger en dors",
           "b": "Vol en bly",
@@ -8745,7 +8745,7 @@
       "objective": "AFRHL-G1-T3-04-05",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat wys dat die hond bly is?",
+        "prompt": "Wat doen die bly hond?",
         "options": {
           "a": "Hy kwispel",
           "b": "Hy huil",
@@ -9490,7 +9490,7 @@
       "objective": "AFRHL-G1-T3-04-10",
       "format": "true_false",
       "af": {
-        "prompt": "Dit is gesond om elke dag lekkers te eet.",
+        "prompt": "Baie lekkers is gesond vir ons.",
         "hint": "Is lekkers gesond?",
         "why": "Lekkers is net vir soms. Ons eet elke dag vrugte en groente."
       },
@@ -10596,7 +10596,7 @@
       "objective": "AFRHL-G1-T3-04-17",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter twee het die woordjie son in?",
+        "prompt": "In watter twee woorde staan son?",
         "options": {
           "a": "sonneblom",
           "b": "seun",
@@ -11884,7 +11884,7 @@
       "objective": "AFRHL-G1-T3-05-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter woord is 'n dorp se naam?",
+        "prompt": "Watter woord is 'n dorpsnaam?",
         "options": {
           "a": "pannekoek",
           "b": "Paarl",
@@ -15953,7 +15953,7 @@
       "objective": "AFRHL-G1-T4-04-11",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter twee het die woordjie boom in?",
+        "prompt": "In watter twee woorde staan boom?",
         "options": {
           "a": "palmboom",
           "b": "boot",

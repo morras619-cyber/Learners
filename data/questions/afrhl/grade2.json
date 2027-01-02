@@ -3119,7 +3119,7 @@
       "objective": "AFRHL-G2-T1-04-09",
       "format": "choose_one",
       "af": {
-        "prompt": "Sê nou Zola luister nie. Wat gebeur dan?",
+        "prompt": "Zola luister nie. Wat gebeur dan?",
         "options": {
           "a": "Amy sal hartseer bly",
           "b": "Amy sal lag",
@@ -16041,7 +16041,7 @@
       "objective": "AFRHL-G2-T4-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Wanneer is ons vlag die eerste keer gehys?",
+        "prompt": "Sedert wanneer waai ons vlag?",
         "options": {
           "a": "1994",
           "b": "1984",
@@ -19517,7 +19517,7 @@
     {
       "id": "AFRHL-G2-T1-04-09-Q1",
       "by": "AFRHL-G2-T1-04-09-Q1v2",
-      "why": "The sad child in the text is Amy, but the right option said Zola stays sad. Key and options now follow the text."
+      "why": "In the text Zola is the one who listens and Amy the one who is sad; the question had them the other way round. Question, key and options now follow the text."
     }
   ]
 }
