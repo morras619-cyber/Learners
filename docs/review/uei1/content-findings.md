@@ -1,5 +1,7 @@
 # UEI1: questions and sources to look at again
 
+**1 January 2027:** 54 questions were replaced ([list and effect](../content/2027-01-01-defective-questions.md)); 18 of them are named below.
+
 Gathered from the subject audits, each written once here and owned here. **Nothing was changed.** A question that a child
 may already have answered is never edited in place: a correction gets a new id, a `superseded` entry, a new content version
 and the founder's approval. Owners: teacher (#26), first-language reader (#29), written memos (#130).

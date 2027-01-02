@@ -12133,20 +12133,20 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G1-T3-05-06-Q2",
+      "id": "AFRHL-G1-T3-05-06-Q2v2",
       "objective": "AFRHL-G1-T3-05-06",
       "format": "word_bank",
       "af": {
-        "prompt": "Sipho is lank. ___ is Lerato se maat.",
+        "prompt": "Die seun roep die hond. ___ fluit hard.",
         "options": {
-          "a": "Hy",
-          "b": "Sy",
+          "a": "Sy",
+          "b": "Hy",
           "c": "Dit"
         },
         "hint": "Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding?",
-        "why": "Sipho is 'n seun, so ons sê hy."
+        "why": "Vir 'n seun sê ons hy."
       },
-      "answer": "a"
+      "answer": "b"
     },
     {
       "id": "AFRHL-G1-T3-05-06-Q3",
@@ -12284,18 +12284,18 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G1-T3-05-07-Q3",
+      "id": "AFRHL-G1-T3-05-07-Q3v2",
       "objective": "AFRHL-G1-T3-05-07",
       "format": "word_bank",
       "af": {
-        "prompt": "Die blom is mooi. ___ is rooi.",
+        "prompt": "My suster plant 'n saad. ___ gee dit water.",
         "options": {
-          "a": "Dit",
+          "a": "Sy",
           "b": "Hy",
-          "c": "Sy"
+          "c": "Dit"
         },
         "hint": "Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding?",
-        "why": "'n Blom is 'n ding, so ons sê dit."
+        "why": "'n Suster is 'n meisie, so ons sê sy."
       },
       "answer": "a"
     },
@@ -12340,23 +12340,23 @@
       }
     },
     {
-      "id": "AFRHL-G1-T3-05-07-Q6",
+      "id": "AFRHL-G1-T3-05-07-Q6v2",
       "objective": "AFRHL-G1-T3-05-07",
       "format": "word_bank",
       "af": {
-        "prompt": "Die blomme is mooi. ___ is geel.",
+        "prompt": "Twee bye sit op die blom. ___ soek kos.",
         "options": {
-          "a": "Dit",
-          "b": "Hulle",
-          "c": "Sy"
+          "a": "Hy",
+          "b": "Sy",
+          "c": "Hulle"
         },
-        "hint": "Is daar een blom of baie blomme?",
-        "why": "Daar is baie blomme, so ons sê hulle."
+        "hint": "Is daar een by of meer as een?",
+        "why": "Daar is twee bye, so ons sê hulle."
       },
-      "answer": "b",
+      "answer": "c",
       "mixUps": {
         "a": "VOORNAAMWOORD",
-        "c": "VOORNAAMWOORD"
+        "b": "VOORNAAMWOORD"
       }
     },
     {
@@ -19336,5 +19336,22 @@
     "WOORD_LETTER_SIN": {
       "af": "Is nog nie seker wat 'n letter, 'n woord en 'n sin is nie."
     }
-  }
+  },
+  "superseded": [
+    {
+      "id": "AFRHL-G1-T3-05-06-Q2",
+      "by": "AFRHL-G1-T3-05-06-Q2v2",
+      "why": "A name does not tell a gender, so hy and sy (or sy and haar) were both right; the sentence itself now says it."
+    },
+    {
+      "id": "AFRHL-G1-T3-05-07-Q3",
+      "by": "AFRHL-G1-T3-05-07-Q3v2",
+      "why": "Two right answers: Afrikaans also uses 'hy' for a thing such as a flower; the sentence is now about a person."
+    },
+    {
+      "id": "AFRHL-G1-T3-05-07-Q6",
+      "by": "AFRHL-G1-T3-05-07-Q6v2",
+      "why": "Ambiguous: 'Dit is geel' is also said of flowers; the new sentence is about two bees and leaves 'dit' out."
+    }
+  ]
 }

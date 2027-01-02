@@ -6845,36 +6845,36 @@
       }
     },
     {
-      "id": "ENGHL-G1-T3-04-06-Q1",
+      "id": "ENGHL-G1-T3-04-06-Q1v2",
       "objective": "ENGHL-G1-T3-04-06",
       "format": "word_bank",
       "en": {
-        "prompt": "Sipho is tall. ___ is my friend.",
+        "prompt": "That boy is kind. ___ is my friend.",
         "options": {
           "a": "He",
-          "b": "She",
-          "c": "It"
+          "b": "It",
+          "c": "She"
         },
         "hint": "Who is the sentence about? A boy, a girl or a thing?",
-        "why": "Sipho is a boy, so we say he."
+        "why": "For a boy we say he."
       },
       "answer": "a"
     },
     {
-      "id": "ENGHL-G1-T3-04-06-Q2",
+      "id": "ENGHL-G1-T3-04-06-Q2v2",
       "objective": "ENGHL-G1-T3-04-06",
       "format": "word_bank",
       "en": {
-        "prompt": "Lerato has a hat. ___ likes it.",
+        "prompt": "The girl has a hat. ___ likes it.",
         "options": {
-          "a": "She",
+          "a": "It",
           "b": "He",
-          "c": "It"
+          "c": "She"
         },
         "hint": "Who is the sentence about? A boy, a girl or a thing?",
-        "why": "Lerato is a girl, so we say she."
+        "why": "For a girl we say she."
       },
-      "answer": "a"
+      "answer": "c"
     },
     {
       "id": "ENGHL-G1-T3-04-06-Q3",
@@ -8644,20 +8644,20 @@
       }
     },
     {
-      "id": "ENGHL-G1-T4-04-02-Q1",
+      "id": "ENGHL-G1-T4-04-02-Q1v2",
       "objective": "ENGHL-G1-T4-04-02",
       "format": "word_bank",
       "en": {
-        "prompt": "Musa has a ball. ___ kicks it.",
+        "prompt": "My brother has a ball. ___ kicks it.",
         "options": {
-          "a": "He",
-          "b": "She",
-          "c": "It"
+          "a": "It",
+          "b": "He",
+          "c": "She"
         },
-        "hint": "Who is the sentence about? A boy, a girl or a thing?",
-        "why": "Musa is a boy, so we say he."
+        "hint": "Who kicks the ball? A boy, a girl or a thing?",
+        "why": "A brother is a boy, so we say he."
       },
-      "answer": "a"
+      "answer": "b"
     },
     {
       "id": "ENGHL-G1-T4-04-02-Q2",
@@ -9093,18 +9093,18 @@
       "answer": "a"
     },
     {
-      "id": "ENGHL-G1-T4-04-05-Q2",
+      "id": "ENGHL-G1-T4-04-05-Q2v2",
       "objective": "ENGHL-G1-T4-04-05",
       "format": "word_bank",
       "en": {
-        "prompt": "Every day I ___ my teeth.",
+        "prompt": "We play with the dog ___.",
         "options": {
-          "a": "brush",
-          "b": "brushed",
-          "c": "brushing"
+          "a": "every day",
+          "b": "yesterday",
+          "c": "last night"
         },
-        "hint": "Is it happening now, or did it happen before?",
-        "why": "Every day I brush my teeth."
+        "hint": "We play. Did it happen before, or does it still happen?",
+        "why": "We play every day. For yesterday and last night we say played."
       },
       "answer": "a"
     },
@@ -9335,23 +9335,22 @@
       }
     },
     {
-      "id": "ENGHL-G1-T4-04-06-Q7",
+      "id": "ENGHL-G1-T4-04-06-Q7v2",
       "objective": "ENGHL-G1-T4-04-06",
       "format": "word_bank",
       "en": {
-        "prompt": "Every morning Gran ___ tea.",
+        "prompt": "Look! Gran is ___ tea.",
         "options": {
           "a": "drinks",
           "b": "drank",
           "c": "drinking"
         },
-        "hint": "Does it happen every day?",
-        "why": "It happens every morning, so we say drinks."
+        "hint": "She is busy with it now. Read the whole sentence aloud.",
+        "why": "Gran is busy with it now: she is drinking tea."
       },
-      "answer": "a",
+      "answer": "c",
       "mixUps": {
-        "b": "TENSE_MIX",
-        "c": "VERB_FORM"
+        "b": "TENSE_MIX"
       }
     },
     {
@@ -10205,5 +10204,32 @@
     "WORD_ORDER": {
       "en": "Chose words in an order that does not make a sentence."
     }
-  }
+  },
+  "superseded": [
+    {
+      "id": "ENGHL-G1-T4-04-05-Q2",
+      "by": "ENGHL-G1-T4-04-05-Q2v2",
+      "why": "Two right answers: a habit can also be in the past. 'Every day I brushed my teeth' was marked wrong but is right English; the verb now fixes the time word."
+    },
+    {
+      "id": "ENGHL-G1-T4-04-06-Q7",
+      "by": "ENGHL-G1-T4-04-06-Q7v2",
+      "why": "Two right answers: a habit can also be in the past. 'Every morning Gran drank tea' was marked wrong but is right English; 'is' now leaves one form that fits."
+    },
+    {
+      "id": "ENGHL-G1-T3-04-06-Q1",
+      "by": "ENGHL-G1-T3-04-06-Q1v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
+    },
+    {
+      "id": "ENGHL-G1-T3-04-06-Q2",
+      "by": "ENGHL-G1-T3-04-06-Q2v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
+    },
+    {
+      "id": "ENGHL-G1-T4-04-02-Q1",
+      "by": "ENGHL-G1-T4-04-02-Q1v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
+    }
+  ]
 }

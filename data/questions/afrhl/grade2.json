@@ -9626,23 +9626,23 @@
       "showWords": false
     },
     {
-      "id": "AFRHL-G2-T3-03-01-Q4",
+      "id": "AFRHL-G2-T3-03-01-Q4v2",
       "objective": "AFRHL-G2-T3-03-01",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die beginklank van stroom?",
+        "prompt": "Met watter drie klanke begin stroom?",
         "options": {
-          "a": "str",
-          "b": "st",
-          "c": "s"
+          "a": "spr",
+          "b": "str",
+          "c": "skr"
         },
         "hint": "Sê die woord stadig. Watter klanke hoor jy eerste?",
-        "why": "Str-oom: die beginklank is str."
+        "why": "Str-oom: dit begin met s, t en r."
       },
-      "answer": "a",
+      "answer": "b",
       "mixUps": {
-        "b": "BLEND_PART",
-        "c": "BLEND_PART"
+        "a": "BLEND_MIXUP",
+        "c": "BLEND_MIXUP"
       }
     },
     {
@@ -10299,22 +10299,22 @@
       }
     },
     {
-      "id": "AFRHL-G2-T3-03-05-Q8",
+      "id": "AFRHL-G2-T3-03-05-Q8v2",
       "objective": "AFRHL-G2-T3-03-05",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die beginklank van prys?",
+        "prompt": "Met watter twee klanke begin prys?",
         "options": {
-          "a": "p",
-          "b": "pr",
-          "c": "pl"
+          "a": "pr",
+          "b": "pl",
+          "c": "br"
         },
         "hint": "Sê die woord stadig. Watter klanke hoor jy eerste?",
-        "why": "Pr-ys: die beginklank is pr."
+        "why": "Pr-ys: dit begin met p en r."
       },
-      "answer": "b",
+      "answer": "a",
       "mixUps": {
-        "a": "BLEND_PART",
+        "b": "BLEND_MIXUP",
         "c": "BLEND_MIXUP"
       }
     },
@@ -10588,23 +10588,23 @@
       "answer": ["a", "d"]
     },
     {
-      "id": "AFRHL-G2-T3-03-07-Q7",
+      "id": "AFRHL-G2-T3-03-07-Q7v2",
       "objective": "AFRHL-G2-T3-03-07",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die beginklank van smelt?",
+        "prompt": "Met watter twee klanke begin smelt?",
         "options": {
-          "a": "sm",
-          "b": "s",
-          "c": "sn"
+          "a": "sn",
+          "b": "sl",
+          "c": "sm"
         },
         "hint": "Sê die woord stadig. Watter klanke hoor jy eerste?",
-        "why": "Sm-elt: die beginklank is sm."
+        "why": "Sm-elt: dit begin met s en m."
       },
-      "answer": "a",
+      "answer": "c",
       "mixUps": {
-        "b": "BLEND_PART",
-        "c": "BLEND_MIXUP"
+        "a": "BLEND_MIXUP",
+        "b": "BLEND_MIXUP"
       }
     },
     {
@@ -10743,22 +10743,22 @@
       "answer": ["c", "d"]
     },
     {
-      "id": "AFRHL-G2-T3-03-08-Q7",
+      "id": "AFRHL-G2-T3-03-08-Q7v2",
       "objective": "AFRHL-G2-T3-03-08",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die beginklank van stok?",
+        "prompt": "Met watter twee klanke begin stok?",
         "options": {
           "a": "st",
-          "b": "s",
+          "b": "sk",
           "c": "sp"
         },
         "hint": "Sê die woord stadig. Watter klanke hoor jy eerste?",
-        "why": "St-ok: die beginklank is st."
+        "why": "St-ok: dit begin met s en t."
       },
       "answer": "a",
       "mixUps": {
-        "b": "BLEND_PART",
+        "b": "BLEND_MIXUP",
         "c": "BLEND_MIXUP"
       }
     },
@@ -10898,22 +10898,22 @@
       "answer": ["b", "c"]
     },
     {
-      "id": "AFRHL-G2-T3-03-09-Q7",
+      "id": "AFRHL-G2-T3-03-09-Q7v2",
       "objective": "AFRHL-G2-T3-03-09",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die beginklank van steen?",
+        "prompt": "Met watter twee klanke begin stert?",
         "options": {
-          "a": "st",
-          "b": "s",
-          "c": "sw"
+          "a": "sw",
+          "b": "st",
+          "c": "sm"
         },
         "hint": "Sê die woord stadig. Watter klanke hoor jy eerste?",
-        "why": "St-een: die beginklank is st."
+        "why": "St-ert: dit begin met s en t."
       },
-      "answer": "a",
+      "answer": "b",
       "mixUps": {
-        "b": "BLEND_PART",
+        "a": "BLEND_MIXUP",
         "c": "BLEND_MIXUP"
       }
     },
@@ -17504,21 +17504,20 @@
       "answer": ["a", "b"]
     },
     {
-      "id": "AFRHL-G2-T4-05-03-Q1",
+      "id": "AFRHL-G2-T4-05-03-Q1v2",
       "objective": "AFRHL-G2-T4-05-03",
       "format": "order",
       "af": {
-        "prompt": "Sit die woorde in volgorde.",
+        "prompt": "Sit die sinne in volgorde.",
         "options": {
-          "a": "Eers",
-          "b": "Toe",
-          "c": "Daarna",
-          "d": "Uiteindelik"
+          "a": "Uiteindelik blom die plant.",
+          "b": "Eendag plant Gogo 'n saad.",
+          "c": "Toe groei daar 'n plantjie."
         },
-        "hint": "Watter woord sê wat eerste gebeur? Watter een sê wat laaste gebeur?",
-        "why": "Eers, toe, daarna, uiteindelik."
+        "hint": "Wat gebeur heel eerste? Wat kan eers heel aan die einde gebeur?",
+        "why": "Eers die saad, dan die plantjie, en heel laaste die blomme."
       },
-      "answer": ["a", "b", "c", "d"]
+      "answer": ["b", "c", "a"]
     },
     {
       "id": "AFRHL-G2-T4-05-03-Q2",
@@ -19463,5 +19462,37 @@
     "SOUND_NOT_HEARD": {
       "af": "Hoor nog nie watter klank in die woord is nie, en kies 'n woord met 'n ander klank."
     }
-  }
+  },
+  "superseded": [
+    {
+      "id": "AFRHL-G2-T3-03-01-Q4",
+      "by": "AFRHL-G2-T3-03-01-Q4v2",
+      "why": "Ambiguous: the plan calls str-, dr- and pl- 'beginklanke', but also says 'die eerste klank', so a child could fairly choose the single first sound; the question now says how many sounds to look for."
+    },
+    {
+      "id": "AFRHL-G2-T3-03-05-Q8",
+      "by": "AFRHL-G2-T3-03-05-Q8v2",
+      "why": "Ambiguous: the plan calls str-, dr- and pl- 'beginklanke', but also says 'die eerste klank', so a child could fairly choose the single first sound; the question now says how many sounds to look for."
+    },
+    {
+      "id": "AFRHL-G2-T3-03-07-Q7",
+      "by": "AFRHL-G2-T3-03-07-Q7v2",
+      "why": "Ambiguous: the plan calls str-, dr- and pl- 'beginklanke', but also says 'die eerste klank', so a child could fairly choose the single first sound; the question now says how many sounds to look for."
+    },
+    {
+      "id": "AFRHL-G2-T3-03-08-Q7",
+      "by": "AFRHL-G2-T3-03-08-Q7v2",
+      "why": "Ambiguous: the plan calls str-, dr- and pl- 'beginklanke', but also says 'die eerste klank', so a child could fairly choose the single first sound; the question now says how many sounds to look for."
+    },
+    {
+      "id": "AFRHL-G2-T3-03-09-Q7",
+      "by": "AFRHL-G2-T3-03-09-Q7v2",
+      "why": "Ambiguous: the plan calls str-, dr- and pl- 'beginklanke', but also says 'die eerste klank', so a child could fairly choose the single first sound; the question now says how many sounds to look for."
+    },
+    {
+      "id": "AFRHL-G2-T4-05-03-Q1",
+      "by": "AFRHL-G2-T4-05-03-Q1v2",
+      "why": "Two right orders: 'toe' and 'daarna' can swap; the new sentences tell one story with one possible order."
+    }
+  ]
 }

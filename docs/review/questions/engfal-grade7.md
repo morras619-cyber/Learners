@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade7.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-288 questions on 36 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+297 questions on 36 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28h: English First Additional Language Grade 7, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c), in simpler English than Home Language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1117,6 +1117,23 @@ Written for this app, not copied from a book.
 | Mix-up if b: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                                                  |
 | Mix-up if d: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                                                  |
 
+### ENGFAL-G7-T1-02-03-Q9: Choose one
+
+|                           | English                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t1-research-steps                                                                                                |
+| Question                  | Which sentence states a fact about the text?                                                                     |
+| Option a                  | Choosing a topic is the hardest step.                                                                            |
+| Option b                  | Reading sources is boring.                                                                                       |
+| Option c ✔                | Ms Khumalo's tip is about step 3.                                                                                |
+| Option d                  | Every learner should enjoy research.                                                                             |
+| Answer                    | Ms Khumalo's tip is about step 3.                                                                                |
+| Hint                      | For which sentence can you look in the text and check?                                                           |
+| Why (after answering)     | You can look at the tip and see that it is about step 3. The other sentences tell what somebody thinks or wants. |
+| Mix-up if a: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                      |
+| Mix-up if b: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                      |
+| Mix-up if d: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                      |
+
 ## ENGFAL-G7-T1-02-04
 
 ### ENGFAL-G7-T1-02-04-Q1: Choose one
@@ -1242,6 +1259,23 @@ Written for this app, not copied from a book.
 | Answer                | A customer leaves without her change., Zanele's aunt rewards her honesty., Zanele runs after her and returns the money.        |
 | Hint                  | Which sentences would someone need to understand what happens in the story?                                                    |
 | Why (after answering) | The main ideas are the problem (no change), what Zanele does, and how it ends. The umbrella and the vetkoek are small details. |
+
+### ENGFAL-G7-T1-02-04-Q9: Choose one
+
+|                           | English                                                                                                                          |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t1-story-market                                                                                                                  |
+| Question                  | Which of these sentences is an opinion?                                                                                          |
+| Option a ✔                | Saturday is the best day to visit a market.                                                                                      |
+| Option b                  | The woman bought a bag of oranges.                                                                                               |
+| Option c                  | The stall stands under a green umbrella.                                                                                         |
+| Option d                  | Zanele works with her aunt on Saturdays.                                                                                         |
+| Answer                    | Saturday is the best day to visit a market.                                                                                      |
+| Hint                      | Three sentences can be checked in the story. Which one can people argue about?                                                   |
+| Why (after answering)     | 'Best' shows that somebody is judging. Another person may like a different day. The other sentences can be checked in the story. |
+| Mix-up if b: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                                      |
+| Mix-up if c: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                                      |
+| Mix-up if d: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                                      |
 
 ## ENGFAL-G7-T1-02-05
 
@@ -1369,6 +1403,23 @@ Written for this app, not copied from a book.
 | Mix-up if a: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word or a word that looks alike. |
 | Mix-up if c: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word or a word that looks alike. |
 | Mix-up if d: LITERAL_READING    | Reads a figure of speech or idiom word for word instead of for its meaning.                                                      |
+
+### ENGFAL-G7-T1-02-05-Q9: Choose one
+
+|                           | English                                                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t1-news-garden                                                                                                                  |
+| Question                  | Which sentence gives a fact about the garden?                                                                                   |
+| Option a                  | It is the prettiest garden in the town.                                                                                         |
+| Option b                  | Gardening is more fun than sport.                                                                                               |
+| Option c                  | Every learner should work in it.                                                                                                |
+| Option d ✔                | A group of 25 learners started it.                                                                                              |
+| Answer                    | A group of 25 learners started it.                                                                                              |
+| Hint                      | Which sentence could you check by counting or by asking the school?                                                             |
+| Why (after answering)     | You can count the learners and check the number in the article. 'Prettiest', 'more fun' and 'should' show what somebody thinks. |
+| Mix-up if a: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                                     |
+| Mix-up if b: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                                     |
+| Mix-up if c: FACT_OPINION | Takes an opinion (what someone thinks or feels) for a fact (something that can be checked).                                     |
 
 ## ENGFAL-G7-T1-04-01
 
@@ -2350,6 +2401,48 @@ The gap is shown as `___`.
 | Hint                            | Look at her raised eyebrows and at the litter around the bin.                                                                                 |
 | Why (after answering)           | False. She is joking (being sarcastic). Her raised eyebrows show she is surprised that people drop litter next to a bin they can clearly see. |
 | Mix-up if true: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                                                                   |
+
+### ENGFAL-G7-T2-02-03-Q9: Choose one
+
+|                       | English                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage               | t2-novel                                                                                               |
+| Question              | Why did Emily want to stop running?                                                                    |
+| Option a              | Her brother shouted that she must rest.                                                                |
+| Option b ✔            | Her knee was hurt by the fall.                                                                         |
+| Option c              | She had already won the race.                                                                          |
+| Option d              | It was getting too dark to see.                                                                        |
+| Answer                | Her knee was hurt by the fall.                                                                         |
+| Hint                  | What happened to her at the first corner?                                                              |
+| Why (after answering) | She had tripped and fallen. Her knee was bleeding and everyone was far ahead, so it was hard to go on. |
+
+### ENGFAL-G7-T2-02-03-Q10: Choose one
+
+|                       | English                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| Passage               | t2-novel-spaza                                                                                     |
+| Question              | Why did Lwazi paint the new sign?                                                                  |
+| Option a ✔            | He wanted to help Gogo's shop.                                                                     |
+| Option b              | The old sign had been stolen.                                                                      |
+| Option c              | The neighbours had asked him to.                                                                   |
+| Option d              | He earned money by painting signs.                                                                 |
+| Answer                | He wanted to help Gogo's shop.                                                                     |
+| Hint                  | How did Lwazi feel when he saw Gogo on her chair?                                                  |
+| Why (after answering) | He could not bear to see Gogo so sad. The sign tells people what the supermarket cannot give them. |
+
+### ENGFAL-G7-T2-02-03-Q11: Choose one
+
+|                       | English                                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-novel-spaza                                                                                                        |
+| Question              | Why did the neighbours start to come back to Gogo?                                                                    |
+| Option a              | The supermarket had closed down.                                                                                      |
+| Option b              | Her shop was now bigger and brighter.                                                                                 |
+| Option c ✔            | In her shop they were known by name.                                                                                  |
+| Option d              | Lwazi was giving bread away.                                                                                          |
+| Answer                | In her shop they were known by name.                                                                                  |
+| Hint                  | What did Lwazi write for everybody to see?                                                                            |
+| Why (after answering) | The new sign reminded them that Gogo knows their names. The supermarket had many things, but it did not know anybody. |
 
 ## ENGFAL-G7-T2-02-04
 
@@ -3845,6 +3938,49 @@ The gap is shown as `___`.
 | Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).       |
 | Mix-up if d: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).       |
 
+### ENGFAL-G7-T3-04-02-Q9: Choose one
+
+|                                | English                                                                                                                 |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Which word describes, in a positive way, a person who does not give up?                                                 |
+| Option a                       | stubborn                                                                                                                |
+| Option b ✔                     | determined                                                                                                              |
+| Option c                       | pig-headed                                                                                                              |
+| Answer                         | determined                                                                                                              |
+| Hint                           | Imagine your friend says each word to you. After which one would you say thank you?                                     |
+| Why (after answering)          | 'Determined' praises someone who keeps trying. 'Stubborn' and 'pig-headed' say that a person will not listen to others. |
+| Mix-up if a: CONNOTATION_MIXED | Mixes up the feeling a word carries (its connotation) with its dictionary meaning (its denotation).                     |
+| Mix-up if c: CONNOTATION_MIXED | Mixes up the feeling a word carries (its connotation) with its dictionary meaning (its denotation).                     |
+
+### ENGFAL-G7-T3-04-02-Q10: Choose one
+
+|                            | English                                                                                                                   |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | 'Save the photo as a JPEG and send it to me.' Which word is computer jargon?                                              |
+| Option a                   | photo                                                                                                                     |
+| Option b                   | send                                                                                                                      |
+| Option c ✔                 | JPEG                                                                                                                      |
+| Option d                   | me                                                                                                                        |
+| Answer                     | JPEG                                                                                                                      |
+| Hint                       | Which word would you have to explain to someone who never works with a computer?                                          |
+| Why (after answering)      | JPEG is the name of a kind of picture file. People who work with computers use it. The other words are used by everybody. |
+| Mix-up if a: JARGON_MISSED | Does not recognise jargon: special words used by one group, job or sport.                                                 |
+| Mix-up if b: JARGON_MISSED | Does not recognise jargon: special words used by one group, job or sport.                                                 |
+| Mix-up if d: JARGON_MISSED | Does not recognise jargon: special words used by one group, job or sport.                                                 |
+
+### ENGFAL-G7-T3-04-02-Q11: Choose one
+
+|                       | English                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Question              | 'Yoh, that maths test was hectic!' What kind of language is this?                          |
+| Option a              | formal language for a business letter                                                      |
+| Option b              | jargon that only scientists use                                                            |
+| Option c              | a proverb with a lesson                                                                    |
+| Option d ✔            | colloquial (relaxed, everyday) language                                                    |
+| Answer                | colloquial (relaxed, everyday) language                                                    |
+| Hint                  | Think who would say this, and to whom.                                                     |
+| Why (after answering) | 'Yoh' and 'hectic' are words that friends use when they chat. That is colloquial language. |
+
 ## ENGFAL-G7-T3-04-03
 
 ### ENGFAL-G7-T3-04-03-Q1: Spell it
@@ -5040,19 +5176,19 @@ The gap is shown as `___`.
 
 ## ENGFAL-G7-T4-04-04
 
-### ENGFAL-G7-T4-04-04-Q1: Word bank
+### ENGFAL-G7-T4-04-04-Q1v2: Word bank
 
-|                                   | English                                                                                 |
-| --------------------------------- | --------------------------------------------------------------------------------------- |
-| Question                          | The players blamed ___ for losing.                                                      |
-| Option a ✔                        | themselves                                                                              |
-| Option b                          | them                                                                                    |
-| Option c                          | their                                                                                   |
-| Answer                            | themselves                                                                              |
-| Hint                              | They blamed the same people.                                                            |
-| Why (after answering)             | 'Themselves' is a reflexive pronoun.                                                    |
-| Mix-up if b: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
-| Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
+|                            | English                                                                   |
+| -------------------------- | ------------------------------------------------------------------------- |
+| Question                   | The learners behaved ___ on the museum trip.                              |
+| Option a ✔                 | themselves                                                                |
+| Option b                   | them                                                                      |
+| Option c                   | their                                                                     |
+| Answer                     | themselves                                                                |
+| Hint                       | The doers and the receivers of this action are the same people.           |
+| Why (after answering)      | 'Themselves' points back to the learners: it is a reflexive pronoun.      |
+| Mix-up if b: PRONOUN_MIXED | Uses a pronoun of another kind, person or number than the sentence needs. |
+| Mix-up if c: PRONOUN_MIXED | Uses a pronoun of another kind, person or number than the sentence needs. |
 
 The gap is shown as `___`.
 

@@ -39,3 +39,7 @@ Two `questionSetSha256` values follow accepted question changes; no passage, gen
 
 - `ENGFAL-G7-CORE-T4-GRAPH-EN`: question W2 lost its `closed` mark (#144).
 - `AFRHL-G6-CORE-T3-FABEL-AF`: one wrong option now reads "Oumas" instead of "Ouma's".
+
+## Content added after the freeze (1 January 2027, FD-0127 and FD-0129)
+
+`later-additions.json` seals 21 new Afrikaans passages (56 questions) and 40 new questions on passages that were already registered. The frozen records were not edited. Claude classified the new passages; an independent genre review is still open, so they keep the existing reading renderer and are in no rollout. After adding language content, run `register-later-additions.cjs`, check the difference, and update the two counts in `verify.cjs`.

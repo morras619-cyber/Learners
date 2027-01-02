@@ -6664,33 +6664,33 @@ The gap is shown as `___`.
 
 ## ENGHL-G2-T3-04-09
 
-### ENGHL-G2-T3-04-09-Q1: Word bank
+### ENGHL-G2-T3-04-09-Q1v2: Word bank
 
 |                             | English                                                                                            |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
-| Question                    | Zinhle is tall. ___ plays netball.                                                                 |
-| Option a ✔                  | She                                                                                                |
+| Question                    | My sister is in the team. ___ plays netball.                                                       |
+| Option a                    | They                                                                                               |
 | Option b                    | He                                                                                                 |
-| Option c                    | They                                                                                               |
+| Option c ✔                  | She                                                                                                |
 | Answer                      | She                                                                                                |
 | Hint                        | Who or what is the sentence about?                                                                 |
-| Why (after answering)       | Zinhle is a girl, so we say she.                                                                   |
+| Why (after answering)       | A sister is one girl, so we say she.                                                               |
+| Mix-up if a: PRONOUN_PERSON | Uses a pronoun for the wrong person or number (he for a girl, it for a person, he for two people). |
 | Mix-up if b: PRONOUN_PERSON | Uses a pronoun for the wrong person or number (he for a girl, it for a person, he for two people). |
-| Mix-up if c: PRONOUN_PERSON | Uses a pronoun for the wrong person or number (he for a girl, it for a person, he for two people). |
 
 The gap is shown as `___`.
 
-### ENGHL-G2-T3-04-09-Q2: Word bank
+### ENGHL-G2-T3-04-09-Q2v2: Word bank
 
 |                             | English                                                                                            |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
-| Question                    | Pieter has a dog. ___ walks it every day.                                                          |
+| Question                    | My uncle has a dog. ___ walks it every day.                                                        |
 | Option a ✔                  | He                                                                                                 |
 | Option b                    | She                                                                                                |
 | Option c                    | It                                                                                                 |
 | Answer                      | He                                                                                                 |
-| Hint                        | Who or what is the sentence about?                                                                 |
-| Why (after answering)       | Pieter is a boy, so we say he.                                                                     |
+| Hint                        | Who walks the dog?                                                                                 |
+| Why (after answering)       | An uncle is a man, so we say he.                                                                   |
 | Mix-up if b: PRONOUN_PERSON | Uses a pronoun for the wrong person or number (he for a girl, it for a person, he for two people). |
 | Mix-up if c: PRONOUN_PERSON | Uses a pronoun for the wrong person or number (he for a girl, it for a person, he for two people). |
 

@@ -3046,17 +3046,17 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### ENGHL-G3-T1-04-06-Q3: Word bank
+### ENGHL-G3-T1-04-06-Q3v2: Word bank
 
-|                       | English                                                             |
-| --------------------- | ------------------------------------------------------------------- |
-| Question              | Every day she ___ her teeth.                                        |
-| Option a ✔            | brushes                                                             |
-| Option b              | brushed                                                             |
-| Option c              | will brush                                                          |
-| Answer                | brushes                                                             |
-| Hint                  | Is it happening now, did it happen before, or will it happen later? |
-| Why (after answering) | Every day: brushes.                                                 |
+|                       | English                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Question              | Thabo walks to school ___.                                                                                        |
+| Option a              | yesterday                                                                                                         |
+| Option b ✔            | every day                                                                                                         |
+| Option c              | last week                                                                                                         |
+| Answer                | every day                                                                                                         |
+| Hint                  | Look at the verb. Is it about the past or the present?                                                            |
+| Why (after answering) | 'Walks' is the present tense, for what happens again and again: every day. Yesterday and last week need 'walked'. |
 
 The gap is shown as `___`.
 
@@ -6482,18 +6482,18 @@ The gap is shown as `___`.
 | Mix-up if a: SENTENCE_KIND | Mixed up the kinds of sentence (a statement tells, a question asks, a command tells someone to do something). |
 | Mix-up if b: SENTENCE_KIND | Mixed up the kinds of sentence (a statement tells, a question asks, a command tells someone to do something). |
 
-### ENGHL-G3-T3-04-04-Q6: Word bank
+### ENGHL-G3-T3-04-04-Q6v2: Word bank
 
 |                            | English                                                                                    |
 | -------------------------- | ------------------------------------------------------------------------------------------ |
-| Question                   | Lerato is hungry, so ___ eats.                                                             |
-| Option a ✔                 | she                                                                                        |
-| Option b                   | he                                                                                         |
-| Option c                   | it                                                                                         |
-| Answer                     | she                                                                                        |
-| Hint                       | Lerato is a girl.                                                                          |
-| Why (after answering)      | she stands for Lerato.                                                                     |
-| Mix-up if b: PRONOUN_MATCH | Chose a pronoun that does not match the person or thing it stands for (he, she, it, they). |
+| Question                   | The boy is hungry, so ___ eats.                                                            |
+| Option a                   | it                                                                                         |
+| Option b ✔                 | he                                                                                         |
+| Option c                   | she                                                                                        |
+| Answer                     | he                                                                                         |
+| Hint                       | Which word can stand in the place of 'the boy'?                                            |
+| Why (after answering)      | He stands for the boy.                                                                     |
+| Mix-up if a: PRONOUN_MATCH | Chose a pronoun that does not match the person or thing it stands for (he, she, it, they). |
 | Mix-up if c: PRONOUN_MATCH | Chose a pronoun that does not match the person or thing it stands for (he, she, it, they). |
 
 The gap is shown as `___`.

@@ -5500,20 +5500,20 @@
       }
     },
     {
-      "id": "ENGFAL-G1-T2-02-42-Q1",
+      "id": "ENGFAL-G1-T2-02-42-Q1v2",
       "objective": "ENGFAL-G1-T2-02-42",
       "format": "word_bank",
       "en": {
-        "prompt": "They ___ my friends.",
+        "prompt": "They ___ at the park.",
         "options": {
-          "a": "are",
+          "a": "love",
           "b": "and",
-          "c": "love"
+          "c": "are"
         },
         "hint": "Read the sentence. Which word fits?",
-        "why": "They are my friends."
+        "why": "They are at the park."
       },
-      "answer": "a"
+      "answer": "c"
     },
     {
       "id": "ENGFAL-G1-T2-02-42-Q2",
@@ -17713,6 +17713,13 @@
     {
       "objective": "ENGFAL-G1-T4-05-10",
       "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "ENGFAL-G1-T2-02-42-Q1",
+      "by": "ENGFAL-G1-T2-02-42-Q1v2",
+      "why": "Two right answers: 'They love my friends' was marked wrong but is right English; in the new sentence only 'are' fits."
     }
   ]
 }

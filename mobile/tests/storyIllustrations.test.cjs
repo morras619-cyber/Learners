@@ -15,6 +15,17 @@ const input = (e, q) => ({
   tap: { format: q.format, passage: { title: e.title, text: e.text } },
 });
 
+// FD-0129 (1 January 2027): questions added later keep the existing renderer, without a picture,
+// until they get their own visual review.
+const later = new Set(
+  JSON.parse(
+    fs.readFileSync(
+      path.join(root, "docs/mobile/reading-genre-audit/rg2/later-additions.json"),
+      "utf8",
+    ),
+  ).questions.flatMap((r) => r.questionSources.map((q) => q.id)),
+);
+
 test("registered approved files, current source text and supported tap questions", () => {
   assert.ok(registry.length >= 10);
   assert.equal(new Set(registry.map((e) => e.filename)).size, registry.length);
@@ -28,9 +39,14 @@ test("registered approved files, current source text and supported tap questions
     assert.equal(e.title, p.title);
     assert.equal(e.text, p.text);
     assert.equal(hash(JSON.stringify([p.title, p.text])), e.exactContentSha256);
-    const sourceQs = b.questions.filter(
+    const onPassage = b.questions.filter(
       (q) => q.passage === e.key && READING_FORMATS.has(q.format),
     );
+    const sourceQs = onPassage.filter((q) => !later.has(q.id));
+    for (const q of onPassage.filter((x) => later.has(x.id))) {
+      const held = input(e, { format: q.format, prompt: q[e.language].prompt });
+      assert.equal(readingLayout(held, { allowIllustration: true })?.illustration, undefined, q.id);
+    }
     assert.deepEqual(
       e.questions,
       sourceQs.map((q) => ({

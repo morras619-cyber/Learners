@@ -2865,38 +2865,38 @@
       "answer": "a"
     },
     {
-      "id": "ENGFAL-G3-T1-07-02-Q6",
+      "id": "ENGFAL-G3-T1-07-02-Q6v2",
       "objective": "ENGFAL-G3-T1-07-02",
       "format": "word_bank",
       "en": {
-        "prompt": "Sipho is my friend. ___ likes soccer.",
+        "prompt": "My brother is strong. ___ carries the bags.",
+        "options": {
+          "a": "She",
+          "b": "They",
+          "c": "He",
+          "d": "We"
+        },
+        "hint": "He is for a boy or man. She is for a girl or woman.",
+        "why": "A brother is a boy or a man. He carries the bags."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "ENGFAL-G3-T1-07-02-Q7v2",
+      "objective": "ENGFAL-G3-T1-07-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The girl is tall. ___ runs fast.",
         "options": {
           "a": "He",
           "b": "She",
           "c": "They",
-          "d": "We"
-        },
-        "hint": "He is for a boy or man. She is for a girl or woman.",
-        "why": "Sipho is my friend. He likes soccer."
-      },
-      "answer": "a"
-    },
-    {
-      "id": "ENGFAL-G3-T1-07-02-Q7",
-      "objective": "ENGFAL-G3-T1-07-02",
-      "format": "word_bank",
-      "en": {
-        "prompt": "Naledi is tall. ___ runs fast.",
-        "options": {
-          "a": "She",
-          "b": "He",
-          "c": "They",
           "d": "I"
         },
         "hint": "He is for a boy or man. She is for a girl or woman.",
-        "why": "Naledi is tall. She runs fast."
+        "why": "The sentence is about one girl. She runs fast."
       },
-      "answer": "a"
+      "answer": "b"
     },
     {
       "id": "ENGFAL-G3-T1-07-02-Q8",
@@ -19369,6 +19369,86 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G3-T4-07-03-Q9",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We painted ___ own classroom.",
+        "options": {
+          "a": "her",
+          "b": "our",
+          "c": "your"
+        },
+        "hint": "Who does the sentence tell about? Whose thing is it?",
+        "why": "We painted our own classroom. We did it, so we say our."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "ENGFAL-G3-T4-07-03-Q10",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "My brother can tie ___ own laces.",
+        "options": {
+          "a": "our",
+          "b": "my",
+          "c": "his"
+        },
+        "hint": "Who does the sentence tell about? Whose thing is it?",
+        "why": "My brother can tie his own laces. For a brother we say his."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "ENGFAL-G3-T4-07-03-Q11",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "My sister feeds ___ own cat.",
+        "options": {
+          "a": "her",
+          "b": "his",
+          "c": "your"
+        },
+        "hint": "Who does the sentence tell about? Whose thing is it?",
+        "why": "My sister feeds her own cat. For a sister we say her."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G3-T4-07-03-Q12",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I shut ___ eyes and went to sleep.",
+        "options": {
+          "a": "your",
+          "b": "my",
+          "c": "their"
+        },
+        "hint": "Who does the sentence tell about? Whose eyes are they?",
+        "why": "I shut my eyes. I talk about me, so I say my."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "ENGFAL-G3-T4-07-03-Q13",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Neo, put up ___ hand if you need help.",
+        "options": {
+          "a": "their",
+          "b": "our",
+          "c": "your"
+        },
+        "hint": "Who do I talk to? Whose hand is it?",
+        "why": "Put up your hand. I talk to Neo, so I say your."
+      },
+      "answer": "c"
+    },
+    {
       "id": "ENGFAL-G3-T4-07-04-Q1",
       "objective": "ENGFAL-G3-T4-07-04",
       "format": "word_bank",
@@ -20973,6 +21053,18 @@
     {
       "objective": "ENGFAL-G3-T4-06-10",
       "why": "Writing revision with the teacher in class."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "ENGFAL-G3-T1-07-02-Q6",
+      "by": "ENGFAL-G3-T1-07-02-Q6v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
+    },
+    {
+      "id": "ENGFAL-G3-T1-07-02-Q7",
+      "by": "ENGFAL-G3-T1-07-02-Q7v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
     }
   ]
 }

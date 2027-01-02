@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade3.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-690 questions on 86 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+693 questions on 86 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Afrikaans Huistaal Grade 3, Terms 1-4, from the KABV Afrikaans Huistaal Grondslagfase Graad R-3 (2011), PDF pages 107-131 (no Grade 3 Huistaal teaching plan is on the DBE website), written by Claude in Afrikaans only. Klanke: single sounds, aa/ee/oo/uu, ie/oe/ou/ui/eu/ei, ooi/aai/oei/eeu, spr-/skr-/str-, -t/-d, syllables (also open and closed), days and months, rhyme, -er/-el, -lm, -ng/-nk, -like/-ige, plurals (long vowels, doubling), diminutives (-ie/-tjie/-pie/-jie, doubling, -etjie, -inkie), deelteken and kappie words, ABC order and spelling. Reading uses stories, poems, a short play, adverts, a timetable, a weather list, a bar chart, a contents page, dictionary pages and non-fiction of at most 120 words written for this app. Writing questions cover punctuation, tenses, word classes, pronouns, prepositions, sentence types, conjunctions, compound words, word banks and the dictionary. Listening and speaking, dictation, shared big-book reading, group guided and pair reading, opinions, the child's own writing and handwriting are classroom only. Draft, not teacher-reviewed.
 
@@ -981,18 +981,18 @@ The gap is shown as `___`.
 | Hint                  | Waar kom die breek as daar twee k's is?   |
 | Why (after answering) | Lek-ker: ons verdeel tussen die twee k's. |
 
-### AFRHL-G3-T1-02-07-Q8: Choose all that apply
+### AFRHL-G3-T1-02-07-Q8v2: Choose all that apply
 
-|                       | Afrikaans                                                                 |
-| --------------------- | ------------------------------------------------------------------------- |
-| Question              | Watter woorde het twee lettergrepe?                                       |
-| Option a ✔            | sussie                                                                    |
-| Option b ✔            | lepel                                                                     |
-| Option c              | son                                                                       |
-| Option d              | banana                                                                    |
-| Answer                | sussie, lepel                                                             |
-| Hint                  | Twee is reg. Klap elke woord.                                             |
-| Why (after answering) | Sus-sie en le-pel het twee lettergrepe. Son het een en ba-na-na het drie. |
+|                       | Afrikaans                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Question              | Watter woorde het drie lettergrepe?                                                |
+| Option a ✔            | tamatie                                                                            |
+| Option b              | piesang                                                                            |
+| Option c ✔            | aartappel                                                                          |
+| Option d              | brood                                                                              |
+| Answer                | tamatie, aartappel                                                                 |
+| Hint                  | Twee is reg. Klap elke woord.                                                      |
+| Why (after answering) | Ta-ma-tie en aart-ap-pel het drie lettergrepe. Pie-sang het twee en brood het een. |
 
 ## AFRHL-G3-T1-02-08
 
@@ -2881,6 +2881,40 @@ The gap is shown as `___`.
 | Answer                | rm                                                           |
 | Hint                  | Kyk mooi na die tweede laaste letter.                        |
 | Why (after answering) | Warm eindig op -rm, nie -lm nie. Kalm en helm eindig op -lm. |
+
+### AFRHL-G3-T2-02-03-Q9: Choose one
+
+|                       | Afrikaans                                                   |
+| --------------------- | ----------------------------------------------------------- |
+| Question              | Watter woord eindig op -lm?                                 |
+| Option a              | kam                                                         |
+| Option b ✔            | palm                                                        |
+| Option c              | pal                                                         |
+| Answer                | palm                                                        |
+| Hint                  | Die l en die m staan langs mekaar.                          |
+| Why (after answering) | Palm eindig op -lm. Jou palm is die binnekant van jou hand. |
+
+### AFRHL-G3-T2-02-03-Q10: Choose all that apply
+
+|                       | Afrikaans                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| Question              | Watter woorde eindig op -lm?                                         |
+| Option a ✔            | film                                                                 |
+| Option b              | kam                                                                  |
+| Option c ✔            | skelm                                                                |
+| Option d              | pal                                                                  |
+| Answer                | film, skelm                                                          |
+| Hint                  | Kyk na die laaste twee letters van elke woord.                       |
+| Why (after answering) | Film en skelm eindig op -lm. Kam eindig op -am en pal eindig op -al. |
+
+### AFRHL-G3-T2-02-03-Q11: True or false
+
+|                       | Afrikaans                                            |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Wolk eindig op -lm.                                  |
+| Answer                | Onwaar                                               |
+| Hint                  | Watter letter staan heel laaste?                     |
+| Why (after answering) | Onwaar: w-o-l-k. Wolk eindig op -lk, nie op -lm nie. |
 
 ## AFRHL-G3-T2-02-04
 
@@ -6923,17 +6957,17 @@ The gap is shown as `___`.
 | Hint                  | 'n Voorsetsel sê waar iets is.          |
 | Why (after answering) | Onder sê waar iets is: onder die tafel. |
 
-### AFRHL-G3-T3-04-07-Q3: Word bank
+### AFRHL-G3-T3-04-07-Q3v2: Word bank
 
-|                       | Afrikaans                                          |
-| --------------------- | -------------------------------------------------- |
-| Question              | Naledi het 'n nuwe fiets. ___ ry elke dag daarmee. |
-| Option a ✔            | Sy                                                 |
-| Option b              | Hy                                                 |
-| Option c              | Hulle                                              |
-| Answer                | Sy                                                 |
-| Hint                  | Naledi is een meisie.                              |
-| Why (after answering) | Sy staan in die plek van Naledi.                   |
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Question              | My suster het 'n nuwe fiets. ___ ry elke dag daarmee. |
+| Option a ✔            | Sy                                                    |
+| Option b              | Hy                                                    |
+| Option c              | Haar                                                  |
+| Answer                | Sy                                                    |
+| Hint                  | Watter woord kan in die plek van 'my suster' staan?   |
+| Why (after answering) | Sy staan in die plek van 'my suster'.                 |
 
 The gap is shown as `___`.
 

@@ -9086,17 +9086,17 @@ The gap is shown as `___`.
 | Hint                  | Kyk na die eerste letter.      |
 | Why (after answering) | Kobus begin met 'n hoofletter. |
 
-### AFRHL-G1-T3-05-06-Q2: Word bank
+### AFRHL-G1-T3-05-06-Q2v2: Word bank
 
 |                       | Afrikaans                                            |
 | --------------------- | ---------------------------------------------------- |
-| Question              | Sipho is lank. ___ is Lerato se maat.                |
-| Option a ✔            | Hy                                                   |
-| Option b              | Sy                                                   |
+| Question              | Die seun roep die hond. ___ fluit hard.              |
+| Option a              | Sy                                                   |
+| Option b ✔            | Hy                                                   |
 | Option c              | Dit                                                  |
 | Answer                | Hy                                                   |
 | Hint                  | Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding? |
-| Why (after answering) | Sipho is 'n seun, so ons sê hy.                      |
+| Why (after answering) | Vir 'n seun sê ons hy.                               |
 
 The gap is shown as `___`.
 
@@ -9207,17 +9207,17 @@ The gap is shown as `___`.
 | Hint                  | Wat drink water uit die grond?  |
 | Why (after answering) | Die wortels is onder die grond. |
 
-### AFRHL-G1-T3-05-07-Q3: Word bank
+### AFRHL-G1-T3-05-07-Q3v2: Word bank
 
 |                       | Afrikaans                                            |
 | --------------------- | ---------------------------------------------------- |
-| Question              | Die blom is mooi. ___ is rooi.                       |
-| Option a ✔            | Dit                                                  |
+| Question              | My suster plant 'n saad. ___ gee dit water.          |
+| Option a ✔            | Sy                                                   |
 | Option b              | Hy                                                   |
-| Option c              | Sy                                                   |
-| Answer                | Dit                                                  |
+| Option c              | Dit                                                  |
+| Answer                | Sy                                                   |
 | Hint                  | Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding? |
-| Why (after answering) | 'n Blom is 'n ding, so ons sê dit.                   |
+| Why (after answering) | 'n Suster is 'n meisie, so ons sê sy.                |
 
 The gap is shown as `___`.
 
@@ -9249,19 +9249,19 @@ The gap is shown as `___`.
 | Mix-up if b: WOORDBETEKENIS | Is nog nie seker wat die woord beteken nie.     |
 | Mix-up if c: WOORDBETEKENIS | Is nog nie seker wat die woord beteken nie.     |
 
-### AFRHL-G1-T3-05-07-Q6: Word bank
+### AFRHL-G1-T3-05-07-Q6v2: Word bank
 
 |                            | Afrikaans                                                                               |
 | -------------------------- | --------------------------------------------------------------------------------------- |
-| Question                   | Die blomme is mooi. ___ is geel.                                                        |
-| Option a                   | Dit                                                                                     |
-| Option b ✔                 | Hulle                                                                                   |
-| Option c                   | Sy                                                                                      |
+| Question                   | Twee bye sit op die blom. ___ soek kos.                                                 |
+| Option a                   | Hy                                                                                      |
+| Option b                   | Sy                                                                                      |
+| Option c ✔                 | Hulle                                                                                   |
 | Answer                     | Hulle                                                                                   |
-| Hint                       | Is daar een blom of baie blomme?                                                        |
-| Why (after answering)      | Daar is baie blomme, so ons sê hulle.                                                   |
+| Hint                       | Is daar een by of meer as een?                                                          |
+| Why (after answering)      | Daar is twee bye, so ons sê hulle.                                                      |
 | Mix-up if a: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
-| Mix-up if c: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
+| Mix-up if b: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 
 The gap is shown as `___`.
 

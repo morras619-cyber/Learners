@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade5.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+276 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28c: English Home Language Grade 5, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -731,6 +731,21 @@ Written for this app, not copied from a book.
 | Mix-up if b: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter).         |
 | Mix-up if c: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter).         |
 
+### ENGHL-G5-T1-02-02-Q9: Choose one
+
+|                                  | English                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Passage                          | t1-novella                                                                                           |
+| Question                         | Lesedi 'struggled' to keep up with Tumelo. What does 'struggled' mean here?                          |
+| Option a                         | had a fight with someone                                                                             |
+| Option b                         | ran far ahead                                                                                        |
+| Option c ✔                       | found it hard                                                                                        |
+| Option d                         | stood still to rest                                                                                  |
+| Answer                           | found it hard                                                                                        |
+| Hint                             | Read what Lesedi calls out next. Is she in front, or behind?                                         |
+| Why (after answering)            | Lesedi is behind Tumelo and asks how much further it is. Walking as fast as he does is hard for her. |
+| Mix-up if a: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                          |
+
 ## ENGHL-G5-T1-02-03
 
 ### ENGHL-G5-T1-02-03-Q1: Choose one
@@ -860,6 +875,20 @@ Written for this app, not copied from a book.
 | Mix-up if c: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                     |
 | Mix-up if d: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                     |
 
+### ENGHL-G5-T1-02-03-Q9: Choose one
+
+|                       | English                                                                                        |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| Passage               | t1-kite                                                                                        |
+| Question              | What does 'drifted' mean in the story about Kagiso's kite?                                     |
+| Option a ✔            | floated slowly along                                                                           |
+| Option b              | fell like a stone                                                                              |
+| Option c              | was pulled back                                                                                |
+| Option d              | stood still in the air                                                                         |
+| Answer                | floated slowly along                                                                           |
+| Hint                  | The string has snapped. Read where the kite goes next.                                         |
+| Why (after answering) | The kite is free, and it moves away over the rooftops on the wind. So it floated slowly along. |
+
 ## ENGHL-G5-T1-02-04
 
 ### ENGHL-G5-T1-02-04-Q1: Choose one
@@ -986,6 +1015,22 @@ Written for this app, not copied from a book.
 | Why (after answering)          | True. Builders from a nearby company helped the learners join the eco-bricks with cement. |
 | Mix-up if false: DETAIL_MISSED | Misses or misreads a detail that the text states clearly.                                 |
 
+### ENGHL-G5-T1-02-04-Q9: Choose one
+
+|                                  | English                                                                                                              |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Passage                          | t1-news                                                                                                              |
+| Question                         | The Sea View learners 'fitted' new taps. What does 'fitted' mean here?                                               |
+| Option a                         | were the right size                                                                                                  |
+| Option b                         | tried on                                                                                                             |
+| Option c                         | painted                                                                                                              |
+| Option d ✔                       | put in place                                                                                                         |
+| Answer                           | put in place                                                                                                         |
+| Hint                             | Try each meaning in the sentence. What did the learners do with the taps?                                            |
+| Why (after answering)            | The learners put in taps that switch off by themselves. 'Fitted' can also be about clothes, but not in this article. |
+| Mix-up if a: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                          |
+| Mix-up if b: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                          |
+
 ## ENGHL-G5-T1-02-05
 
 ### ENGHL-G5-T1-02-05-Q1: Put in order
@@ -1108,21 +1153,35 @@ Written for this app, not copied from a book.
 | Mix-up if b: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                     |
 | Mix-up if c: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                     |
 
+### ENGHL-G5-T1-02-05-Q9: Choose one
+
+|                       | English                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-feeder                                                                                                |
+| Question              | Step 1 asks for holes on 'opposite' sides of the bottle. What does 'opposite' mean?                      |
+| Option a              | the same                                                                                                 |
+| Option b ✔            | facing each other                                                                                        |
+| Option c              | close together                                                                                           |
+| Option d              | at the bottom                                                                                            |
+| Answer                | facing each other                                                                                        |
+| Hint                  | In step 2 one spoon goes through both holes. Where must the holes be?                                    |
+| Why (after answering) | A straight spoon can only go through both holes and stick out on each side if the holes face each other. |
+
 ## ENGHL-G5-T1-04-01
 
-### ENGHL-G5-T1-04-01-Q1: Word bank
+### ENGHL-G5-T1-04-01-Q1v2: Word bank
 
-|                                     | English                                                                               |
-| ----------------------------------- | ------------------------------------------------------------------------------------- |
-| Question                            | Every morning my father ___ the newspaper.                                            |
-| Option a ✔                          | reads                                                                                 |
-| Option b                            | read                                                                                  |
-| Option c                            | will reading                                                                          |
-| Answer                              | reads                                                                                 |
-| Hint                                | Something he does every day, and 'my father' is one person.                           |
-| Why (after answering)               | The simple present for one person adds -s: my father reads.                           |
-| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject. |
-| Mix-up if c: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                           |
+|                                     | English                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                            | Each evening my father ___ the vegetable garden.                                                             |
+| Option a                            | water                                                                                                        |
+| Option b                            | will watering                                                                                                |
+| Option c ✔                          | waters                                                                                                       |
+| Answer                              | waters                                                                                                       |
+| Hint                                | 'My father' is one person. Which form goes with one person?                                                  |
+| Why (after answering)               | The simple present for one person adds -s: my father waters.                                                 |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                        |
+| Mix-up if b: VERB_FORM_MIXED        | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
 
 The gap is shown as `___`.
 
@@ -1225,6 +1284,38 @@ The gap is shown as `___`.
 | Hint                             | This is an idiom. It is not about a real cat.                                   |
 | Why (after answering)            | True. 'To let the cat out of the bag' means to tell a secret, often by mistake. |
 | Mix-up if false: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.     |
+
+### ENGHL-G5-T1-04-01-Q9: Word bank
+
+|                              | English                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                     | Next Tuesday the plumber ___ the leaking tap.                                                                |
+| Option a                     | fixed                                                                                                        |
+| Option b                     | fixing                                                                                                       |
+| Option c ✔                   | will fix                                                                                                     |
+| Answer                       | will fix                                                                                                     |
+| Hint                         | Is next Tuesday over, or must it still come?                                                                 |
+| Why (after answering)        | Next Tuesday must still come. The simple future is 'will' and the plain verb: 'will fix'.                    |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                  |
+| Mix-up if b: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T1-04-01-Q10: Word bank
+
+|                                     | English                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question                            | These days Lindiwe ___ to school with her cousin.                                                      |
+| Option a ✔                          | walks                                                                                                  |
+| Option b                            | walk                                                                                                   |
+| Option c                            | walked                                                                                                 |
+| Answer                              | walks                                                                                                  |
+| Hint                                | 'These days' tells you what is usual now. Who is the sentence about?                                   |
+| Why (after answering)               | It is usual now, so we use the simple present. Lindiwe is one person, so the verb takes an s: 'walks'. |
+| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                  |
+| Mix-up if c: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                                            |
+
+The gap is shown as `___`.
 
 ## ENGHL-G5-T1-04-02
 
@@ -1355,6 +1446,24 @@ The gap is shown as `___`.
 | Hint                  | Ask what job each word does: shows feeling, joins, tells how, or describes a noun.                                                               |
 | Why (after answering) | 'Wow!' shows feeling (interjection), 'because' joins ideas (conjunction), 'quietly' tells how (adverb) and 'shiny' describes a noun (adjective). |
 
+### ENGHL-G5-T1-04-02-Q9: Word bank
+
+|                                   | English                                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------- |
+| Question                          | Last Saturday my uncle ___ a nest in the gutter.                                             |
+| Option a                          | finds                                                                                        |
+| Option b                          | finded                                                                                       |
+| Option c                          | will find                                                                                    |
+| Option d ✔                        | found                                                                                        |
+| Answer                            | found                                                                                        |
+| Hint                              | Last Saturday is over. Does this verb take -ed?                                              |
+| Why (after answering)             | The simple past is needed. 'Find' does not take -ed: its past form is 'found'.               |
+| Mix-up if a: TENSE_MIXED          | Uses the wrong tense for the time the sentence talks about.                                  |
+| Mix-up if b: IRREGULAR_PAST_MIXED | Adds -ed to a verb that has an irregular past form (for example 'telled' instead of 'told'). |
+| Mix-up if c: TENSE_MIXED          | Uses the wrong tense for the time the sentence talks about.                                  |
+
+The gap is shown as `___`.
+
 ## ENGHL-G5-T1-04-03
 
 ### ENGHL-G5-T1-04-03-Q1: Match
@@ -1466,6 +1575,24 @@ The gap is shown as `___`.
 | Hint                                  | Synonyms are words with the same meaning.                                                                                          |
 | Why (after answering)                 | False. 'Begin' and 'finish' have opposite meanings, so they are antonyms. A synonym of 'begin' is 'start'.                         |
 | Mix-up if true: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+
+### ENGHL-G5-T1-04-03-Q9: Word bank
+
+|                                   | English                                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------- |
+| Question                          | Yesterday the cyclists ___ twenty kilometres.                                                |
+| Option a                          | rided                                                                                        |
+| Option b ✔                        | rode                                                                                         |
+| Option c                          | ride                                                                                         |
+| Option d                          | will ride                                                                                    |
+| Answer                            | rode                                                                                         |
+| Hint                              | Find the time word. Then think of the past form of 'ride'.                                   |
+| Why (after answering)             | Yesterday is over. 'Ride' has its own past form: 'rode'.                                     |
+| Mix-up if a: IRREGULAR_PAST_MIXED | Adds -ed to a verb that has an irregular past form (for example 'telled' instead of 'told'). |
+| Mix-up if c: TENSE_MIXED          | Uses the wrong tense for the time the sentence talks about.                                  |
+| Mix-up if d: TENSE_MIXED          | Uses the wrong tense for the time the sentence talks about.                                  |
+
+The gap is shown as `___`.
 
 ## ENGHL-G5-T1-04-04
 
@@ -1591,6 +1718,22 @@ The gap is shown as `___`.
 | Answer                | Grandpa → milks → the → goats → daily.                                                           |
 | Hint                  | Start with who does the action. The full stop shows the last word.                               |
 | Why (after answering) | Who (Grandpa) + action (milks) + what (the goats) + when (daily): Grandpa milks the goats daily. |
+
+### ENGHL-G5-T1-04-04-Q9: Word bank
+
+|                          | English                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Question                 | Two kites ___ above the field right now.                                              |
+| Option a                 | flew                                                                                  |
+| Option b ✔               | are flying                                                                            |
+| Option c                 | will fly                                                                              |
+| Answer                   | are flying                                                                            |
+| Hint                     | What does 'right now' tell you about the time?                                        |
+| Why (after answering)    | It is happening while we speak, so we use 'are' and the verb with -ing: 'are flying'. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                           |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                           |
+
+The gap is shown as `___`.
 
 ## ENGHL-G5-T1-04-05
 
@@ -2087,6 +2230,34 @@ The gap is shown as `___`.
 | Mix-up if b: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                               |
 | Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                               |
 
+### ENGHL-G5-T2-02-03-Q9: Choose one
+
+|                       | English                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-play                                                                                                 |
+| Question              | Why does Sipho want to run away?                                                                        |
+| Option a              | He wants to fetch the ball from the street.                                                             |
+| Option b              | He is late for soccer practice.                                                                         |
+| Option c ✔            | He is afraid that they are in trouble.                                                                  |
+| Option d              | He is racing Kabelo to the corner.                                                                      |
+| Answer                | He is afraid that they are in trouble.                                                                  |
+| Hint                  | What has just happened when he whispers?                                                                |
+| Why (after answering) | The ball has just gone through Mrs Botha's window. He whispers and wants to leave before she comes out. |
+
+### ENGHL-G5-T2-02-03-Q10: Choose one
+
+|                       | English                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-lunchbox                                                                                                      |
+| Question              | Why does Riyaad point at the doorway?                                                                            |
+| Option a ✔            | to show a clue about who was there                                                                               |
+| Option b              | to show that the rain has stopped                                                                                |
+| Option c              | to ask Zinhle to close the door                                                                                  |
+| Option d              | to send Zinhle out of the classroom                                                                              |
+| Answer                | to show a clue about who was there                                                                               |
+| Hint                  | Read what Riyaad says while he points.                                                                           |
+| Why (after answering) | He sees muddy paw prints there. They are a clue that an animal came in, and later we hear that it was the puppy. |
+
 ## ENGHL-G5-T2-02-04
 
 ### ENGHL-G5-T2-02-04-Q1: Choose one
@@ -2212,6 +2383,20 @@ The gap is shown as `___`.
 | Hint                           | Compare the numbers for sweet wrappers and cans.                                         |
 | Why (after answering)          | True. There were 40 sweet wrappers and 20 cans. 40 is twice 20.                          |
 | Mix-up if false: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+
+### ENGHL-G5-T2-02-04-Q9: Choose one
+
+|                       | English                                                                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-litter                                                                                                                                 |
+| Question              | Why have the learners asked for a bin next to the tuck shop counter?                                                                      |
+| Option a              | The tuck shop sells more paper than drinks.                                                                                               |
+| Option b              | The other bins at school are broken.                                                                                                      |
+| Option c              | The caretaker needs a place to store cans.                                                                                                |
+| Option d ✔            | People can recycle their bottles there.                                                                                                   |
+| Answer                | People can recycle their bottles there.                                                                                                   |
+| Hint                  | What does the tuck shop sell most drinks in?                                                                                              |
+| Why (after answering) | Most drinks are sold in plastic bottles, and these were the biggest problem. A bin close by lets people recycle the bottle straight away. |
 
 ## ENGHL-G5-T2-04-01
 
@@ -3327,19 +3512,19 @@ The gap is shown as `___`.
 
 ## ENGHL-G5-T3-04-02
 
-### ENGHL-G5-T3-04-02-Q1: Word bank
+### ENGHL-G5-T3-04-02-Q1v2: Word bank
 
-|                          | English                                                     |
-| ------------------------ | ----------------------------------------------------------- |
-| Question                 | Next week our class ___ a play.                             |
-| Option a ✔               | will perform                                                |
-| Option b                 | performed                                                   |
-| Option c                 | performs                                                    |
-| Answer                   | will perform                                                |
-| Hint                     | 'Next week' is in the future.                               |
-| Why (after answering)    | The simple future uses 'will': will perform.                |
-| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
-| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+|                              | English                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                     | Next month the choir ___ at the town hall.                                                                   |
+| Option a                     | singing                                                                                                      |
+| Option b                     | sang                                                                                                         |
+| Option c ✔                   | will sing                                                                                                    |
+| Answer                       | will sing                                                                                                    |
+| Hint                         | When does it happen? The verb must also be complete.                                                         |
+| Why (after answering)        | 'Next month' is in the future, so we use the simple future tense: will sing. 'Singing' needs a helping verb. |
+| Mix-up if a: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+| Mix-up if b: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                  |
 
 The gap is shown as `___`.
 
@@ -3402,20 +3587,20 @@ The gap is shown as `___`.
 | Mix-up if c: LITERAL_FIGURATIVE_MIXED | Mixes up words used literally (meaning exactly what they say) and words used figuratively (with a special meaning). |
 | Mix-up if d: LITERAL_FIGURATIVE_MIXED | Mixes up words used literally (meaning exactly what they say) and words used figuratively (with a special meaning). |
 
-### ENGHL-G5-T3-04-02-Q6: Word bank
+### ENGHL-G5-T3-04-02-Q6v2: Word bank
 
 |                                     | English                                                                                                      |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Question                            | The sun ___ in the east every morning.                                                                       |
-| Option a                            | rose                                                                                                         |
+| Question                            | The sun ___ in the east and sets in the west.                                                                |
+| Option a ✔                          | rises                                                                                                        |
 | Option b                            | rise                                                                                                         |
-| Option c ✔                          | rises                                                                                                        |
+| Option c                            | rising                                                                                                       |
 | Option d                            | will rose                                                                                                    |
 | Answer                              | rises                                                                                                        |
-| Hint                                | This is something that happens every day. Which tense do we use for habits and facts?                        |
-| Why (after answering)               | We use the simple present tense for things that always happen. 'The sun' is singular, so: rises.             |
-| Mix-up if a: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                                                  |
+| Hint                                | Both verbs in this sentence tell a fact about the same sun. Look at the form of the second verb.             |
+| Why (after answering)               | Facts that are always true take the simple present tense. 'The sun' is singular, so: rises, just like sets.  |
 | Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                        |
+| Mix-up if c: VERB_FORM_MIXED        | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
 | Mix-up if d: VERB_FORM_MIXED        | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
 
 The gap is shown as `___`.

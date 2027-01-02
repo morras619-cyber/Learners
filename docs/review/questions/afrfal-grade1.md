@@ -2728,17 +2728,17 @@ The gap is shown as `___`.
 
 The child sees the pictures without their words.
 
-### AFRFAL-G1-T2-02-22-Q2: Word bank
+### AFRFAL-G1-T2-02-22-Q2v2: Word bank
 
-|                       | Afrikaans                                              |
-| --------------------- | ------------------------------------------------------ |
-| Question              | Ben het Lina gestamp. Ben is ___.                      |
-| Option a ✔            | jammer                                                 |
-| Option b              | bly                                                    |
-| Option c              | groot                                                  |
-| Answer                | jammer                                                 |
-| Hint                  | Lees die sin. Watter woord pas?                        |
-| Why (after answering) | Ben is jammer: so sê ons as ons iemand seergemaak het. |
+|                       | Afrikaans                                          |
+| --------------------- | -------------------------------------------------- |
+| Question              | Ek het jou gestamp. Ek is ___.                     |
+| Option a ✔            | jammer                                             |
+| Option b              | pret                                               |
+| Option c              | vrede                                              |
+| Answer                | jammer                                             |
+| Hint                  | Lees die sin. Watter woord pas?                    |
+| Why (after answering) | So sê ons as ons iemand gestamp het: Ek is jammer. |
 
 The gap is shown as `___`.
 

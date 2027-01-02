@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade6.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+268 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28a: English Home Language Grade 6, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1305,19 +1305,18 @@ The gap is shown as `___`.
 | Hint                  | Ancient means very old.                                             |
 | Why (after answering) | Ancient means very old; its opposite is modern. 'Old' is a synonym. |
 
-### ENGHL-G6-T1-04-02-Q3: Word bank
+### ENGHL-G6-T1-04-02-Q3v2: Word bank
 
-|                          | English                                                                     |
-| ------------------------ | --------------------------------------------------------------------------- |
-| Question                 | Tomorrow we ___ the museum.                                                 |
-| Option a ✔               | will visit                                                                  |
-| Option b                 | visited                                                                     |
-| Option c                 | visit                                                                       |
-| Answer                   | will visit                                                                  |
-| Hint                     | 'Tomorrow' tells you the time.                                              |
-| Why (after answering)    | 'Tomorrow' is in the future, so we use the simple future tense: will visit. |
-| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                 |
-| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                 |
+|                          | English                                                                                                        |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                 | Next month my cousins ___ the museum in Kimberley.                                                             |
+| Option a                 | visited                                                                                                        |
+| Option b ✔               | will visit                                                                                                     |
+| Option c                 | visiting                                                                                                       |
+| Answer                   | will visit                                                                                                     |
+| Hint                     | When does it happen? The verb must also be complete.                                                           |
+| Why (after answering)    | 'Next month' is in the future, so we use the simple future tense: will visit. 'Visiting' needs a helping verb. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                                    |
 
 The gap is shown as `___`.
 
@@ -2276,17 +2275,17 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### ENGHL-G6-T2-04-01-Q2: Word bank
+### ENGHL-G6-T2-04-01-Q2v2: Word bank
 
-|                       | English                                                                            |
-| --------------------- | ---------------------------------------------------------------------------------- |
-| Question              | The children taught ___ to swim.                                                   |
-| Option a ✔            | themselves                                                                         |
-| Option b              | theirselves                                                                        |
-| Option c              | them                                                                               |
-| Answer                | themselves                                                                         |
-| Hint                  | The children did it to the children.                                               |
-| Why (after answering) | The reflexive pronoun for 'children' is 'themselves'. 'Theirselves' is not a word. |
+|                       | English                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question              | The twins baked the bread all by ___.                                                                |
+| Option a              | theirselves                                                                                          |
+| Option b              | them                                                                                                 |
+| Option c ✔            | themselves                                                                                           |
+| Answer                | themselves                                                                                           |
+| Hint                  | Nobody else helped. Which word is correct and points back to the twins?                              |
+| Why (after answering) | The reflexive pronoun for 'the twins' is 'themselves'. 'Theirselves' is not a standard English word. |
 
 The gap is shown as `___`.
 
@@ -3351,6 +3350,20 @@ The gap is shown as `___`.
 | Why (after answering)                 | True. The windows (the thing done to) come first, and the doers come after 'by'. That is the passive voice. |
 | Mix-up if false: ACTIVE_PASSIVE_MIXED | Mixes up active voice (the doer comes first) and passive voice (the thing done to comes first).             |
 
+### ENGHL-G6-T3-04-01-Q9: Choose one
+
+|                          | English                                                                                                         |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Question                 | Change to the passive voice: 'The librarian repaired the torn atlas.'                                           |
+| Option a                 | The librarian was repaired by the torn atlas.                                                                   |
+| Option b                 | The torn atlas is repaired by the librarian.                                                                    |
+| Option c                 | The torn atlas repaired the librarian.                                                                          |
+| Option d ✔               | The torn atlas was repaired by the librarian.                                                                   |
+| Answer                   | The torn atlas was repaired by the librarian.                                                                   |
+| Hint                     | What needed mending? Let the sentence begin there, and check the time.                                          |
+| Why (after answering)    | The atlas receives the action, so it becomes the subject. 'Repaired' is in the past, so we need 'was repaired'. |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                                     |
+
 ## ENGHL-G6-T3-04-02
 
 ### ENGHL-G6-T3-04-02-Q1: Choose one
@@ -3696,6 +3709,20 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGHL-G6-T3-04-04-Q9: Choose one
+
+|                          | English                                                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Question                 | Change to the active voice: 'The winning goal was scored by the smallest player.'                                      |
+| Option a                 | The winning goal scored the smallest player.                                                                           |
+| Option b ✔               | The smallest player scored the winning goal.                                                                           |
+| Option c                 | The smallest player was scored by the winning goal.                                                                    |
+| Option d                 | The smallest player scores the winning goal.                                                                           |
+| Answer                   | The smallest player scored the winning goal.                                                                           |
+| Hint                     | The word 'by' leads you to the doer.                                                                                   |
+| Why (after answering)    | The smallest player does the scoring, so the player comes first. 'Was scored' is in the past, so the verb is 'scored'. |
+| Mix-up if d: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                                            |
+
 ## ENGHL-G6-T3-04-05
 
 ### ENGHL-G6-T3-04-05-Q1: Choose one
@@ -3810,6 +3837,30 @@ The gap is shown as `___`.
 | Answer                | hungry, warm, soft                                                                                                  |
 | Hint                  | Adjectives describe nouns. Find the nouns first.                                                                    |
 | Why (after answering) | 'Hungry' describes the puppy, and 'warm' and 'soft' describe the bread. 'Quickly' is an adverb and 'ate' is a verb. |
+
+### ENGHL-G6-T3-04-05-Q9: True or false
+
+|                                      | English                                                                                                                             |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Question                             | True or false: 'The choir will sing three songs' is in the passive voice.                                                           |
+| Answer                               | False                                                                                                                               |
+| Hint                                 | Who sings? Look where that person or group stands in the sentence.                                                                  |
+| Why (after answering)                | The choir does the singing and comes first, so the sentence is active. The passive would be: Three songs will be sung by the choir. |
+| Mix-up if true: ACTIVE_PASSIVE_MIXED | Mixes up active voice (the doer comes first) and passive voice (the thing done to comes first).                                     |
+
+### ENGHL-G6-T3-04-05-Q10: Choose one
+
+|                          | English                                                                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | Change to the passive voice: 'The vet treats the rescued penguins.'                                                          |
+| Option a ✔               | The rescued penguins are treated by the vet.                                                                                 |
+| Option b                 | The vet is treated by the rescued penguins.                                                                                  |
+| Option c                 | The rescued penguins were treated by the vet.                                                                                |
+| Option d                 | The rescued penguins treat the vet.                                                                                          |
+| Answer                   | The rescued penguins are treated by the vet.                                                                                 |
+| Hint                     | Who gets the help? Is the sentence about now or about the past?                                                              |
+| Why (after answering)    | The penguins receive the action, so they come first. 'Treats' is in the present, and there are many penguins: 'are treated'. |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                                                  |
 
 ## ENGHL-G6-T4-02-01
 

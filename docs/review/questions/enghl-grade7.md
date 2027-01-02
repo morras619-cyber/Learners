@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade7.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-289 questions on 36 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+292 questions on 36 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28d: English Home Language Grade 7, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1502,21 +1502,21 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### ENGHL-G7-T1-04-01-Q6: Word bank
+### ENGHL-G7-T1-04-01-Q6v2: Word bank
 
-|                                     | English                                                                                                   |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Question                            | Every morning, Lebo ___ the bus to school.                                                                |
-| Option a                            | catch                                                                                                     |
-| Option b                            | caught                                                                                                    |
-| Option c ✔                          | catches                                                                                                   |
-| Option d                            | catched                                                                                                   |
-| Answer                              | catches                                                                                                   |
-| Hint                                | 'Every morning' tells you something happens as a habit, now. Who does it: one person or more?             |
-| Why (after answering)               | 'Every morning' needs the simple present tense, and Lebo is one person, so the verb takes -es: 'catches'. |
-| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                     |
-| Mix-up if b: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                                               |
-| Mix-up if d: VERB_FORM_MIXED        | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have').          |
+|                                     | English                                                                                                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                            | Nowadays my cousin ___ the early bus to school.                                                                                                                           |
+| Option a                            | catch                                                                                                                                                                     |
+| Option b ✔                          | catches                                                                                                                                                                   |
+| Option c                            | catched                                                                                                                                                                   |
+| Option d                            | catching                                                                                                                                                                  |
+| Answer                              | catches                                                                                                                                                                   |
+| Hint                                | How many people is the sentence about? The verb must agree with the subject and must stand on its own.                                                                    |
+| Why (after answering)               | 'Nowadays' needs the simple present tense, and 'my cousin' is one person, so the verb takes -es: 'catches'. 'Catching' needs a helping verb, and 'catched' is not a word. |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                                                                                     |
+| Mix-up if c: VERB_FORM_MIXED        | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have').                                                                          |
+| Mix-up if d: VERB_FORM_MIXED        | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have').                                                                          |
 
 The gap is shown as `___`.
 
@@ -3874,6 +3874,52 @@ The gap is shown as `___`.
 | Mix-up if a: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                             |
 | Mix-up if b: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                             |
 | Mix-up if d: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                             |
+
+### ENGHL-G7-T3-04-02-Q9: Choose one
+
+|                                | English                                                                                                                    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Which word has a negative connotation for someone who likes to lead a group?                                               |
+| Option a                       | confident                                                                                                                  |
+| Option b ✔                     | bossy                                                                                                                      |
+| Option c                       | capable                                                                                                                    |
+| Option d                       | decisive                                                                                                                   |
+| Answer                         | bossy                                                                                                                      |
+| Hint                           | Three of these words could stand in a good school report. Which one sounds like a complaint?                               |
+| Why (after answering)          | 'Bossy' suggests that the person orders others around. 'Confident', 'capable' and 'decisive' are all praise for a leader.  |
+| Mix-up if a: CONNOTATION_MIXED | Misses the feeling a word carries (its connotation) and treats words with the same basic meaning as if they felt the same. |
+| Mix-up if c: CONNOTATION_MIXED | Misses the feeling a word carries (its connotation) and treats words with the same basic meaning as if they felt the same. |
+| Mix-up if d: CONNOTATION_MIXED | Misses the feeling a word carries (its connotation) and treats words with the same basic meaning as if they felt the same. |
+
+### ENGHL-G7-T3-04-02-Q10: Choose one
+
+|                                | English                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                       | Which word has a positive connotation for someone who spends many hours on one hobby?                                          |
+| Option a                       | obsessed                                                                                                                       |
+| Option b                       | fixated                                                                                                                        |
+| Option c ✔                     | dedicated                                                                                                                      |
+| Answer                         | dedicated                                                                                                                      |
+| Hint                           | All three people spend the same number of hours. Which word admires them for it?                                               |
+| Why (after answering)          | 'Dedicated' admires the time and care. 'Obsessed' and 'fixated' suggest that the person cannot stop or think of anything else. |
+| Mix-up if a: CONNOTATION_MIXED | Misses the feeling a word carries (its connotation) and treats words with the same basic meaning as if they felt the same.     |
+| Mix-up if b: CONNOTATION_MIXED | Misses the feeling a word carries (its connotation) and treats words with the same basic meaning as if they felt the same.     |
+
+### ENGHL-G7-T3-04-02-Q11: Choose one
+
+|                             | English                                                                                                                |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Question                    | Which sentence is written in colloquial language?                                                                      |
+| Option a ✔                  | We're gonna miss the bus, hey!                                                                                         |
+| Option b                    | Kindly confirm your attendance by Friday.                                                                              |
+| Option c                    | Applicants must complete the form in black ink.                                                                        |
+| Option d                    | The meeting will begin at nine o'clock.                                                                                |
+| Answer                      | We're gonna miss the bus, hey!                                                                                         |
+| Hint                        | Which sentence would you hear between friends, and not read in an official letter?                                     |
+| Why (after answering)       | 'Gonna' and 'hey' belong to relaxed, everyday speech. The other three use the careful language of letters and notices. |
+| Mix-up if b: REGISTER_MIXED | Mixes up formal language and informal, chatty or colloquial language.                                                  |
+| Mix-up if c: REGISTER_MIXED | Mixes up formal language and informal, chatty or colloquial language.                                                  |
+| Mix-up if d: REGISTER_MIXED | Mixes up formal language and informal, chatty or colloquial language.                                                  |
 
 ## ENGHL-G7-T3-04-03
 

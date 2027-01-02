@@ -1864,3 +1864,27 @@ they are next relied on.
 - **Limits:** "Keep production untouched, both pilots and the shared learning step disabled, and all existing safety and validation restrictions in place."
 - **Next:** "Continue the parallel teaching expansion across mathematics, Afrikaans, English and the remaining CAPS subjects without interruption." Deployment verification is coordinated with ChatGPT on GitHub.
 - **Not included:** the decimals questions, word problems read apart, and the new lesson batches. They need their own approval.
+- **Done, 1 January 2027, 20:08 UTC:** merged as `b736139` (#183). The hosted database reads back `263e9fef…`, 40 migrations, 23,425 questions, no conflicts (runs 53192475217 before, 53193078156 after). Learner records on the hosted database were not read; the founder's own look confirms them. Evidence: #6, comment 8290006683.
+
+### FD-0129 · Expanding teaching never shrinks the question bank or coverage
+
+**Date:** 1 January 2027. **Issue:** #6; marking corrections also #117.
+
+- **Keep:** "Do not remove a valid question simply because a new reusable lesson is unsuitable for it. Correct the lesson or its association instead."
+- **Replace:** for incorrect, ambiguous or wrongly marked questions, "prioritise creating accurate replacements rather than permanently reducing curriculum coverage."
+- **History:** "Preserve existing answers, marks and learning histories. Where defective questions may have influenced educational conclusions, identify the impact and propose an appropriate correction without silently changing historical marks."
+- **Lessons:** the audit findings go into the shared instructions; "The independent practice step must genuinely test understanding." See [lesson-writing.md](../standards/lesson-writing.md).
+- **Report:** a before-and-after content report for every combined update, with added, corrected, retired and replaced questions, teaching gained and lost, alternative explanations, coverage by subject and grade, objectives with enough questions, and draft, independently reviewed, teacher-validated and learner-accessible coverage apart.
+- **Coverage:** "Flag any reduction in the educational coverage of a subject, grade or objective. Do not conceal reductions behind improvements in overall question totals."
+- **Carry on** with teaching across all subjects through the shared Brain. "Do not start another extensive audit or research programme." The approved preview is not delayed.
+- **Unchanged:** all existing approval requirements. New or replaced questions need the founder's approval of the exact content version.
+
+### FD-0131 · The next teaching update on the shared preview: approved
+
+**Date:** 1 January 2027. **Issue:** #6. (FD-0130 is the WhatsApp decision, recorded on a later branch.)
+
+- **Founder:** "Merge app version 9aee4b5078059413b8348bf900820793c7e8457f into integration and update the shared preview database to content version 21db37e0bfb1aeaadb81de6b249027cdeb066e57f1b2d6b19d06a464f62fa391."
+- **Before and after:** "Complete the pre-deployment checks, establish a recovery point, preserve existing learner answers, marks and progress, and verify the deployment afterwards."
+- **Limits:** "Both educational pilots and the shared learning step must remain disabled. Production must remain untouched. This approval is for our private testing environment only."
+- **Next:** "Continue the existing parallel development work without interruption, including the shared learning step for both website and phone, and expanded teaching across all subjects."
+- **Content report:** [2027-01-01-next-update.md](../review/content/2027-01-01-next-update.md).

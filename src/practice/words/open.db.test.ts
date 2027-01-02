@@ -33,8 +33,17 @@ const store = (id: string, plan: Plan) =>
 const makeChild = (gradeNumber: number, nickname = "Lindi") =>
   db.learnerProfile.create({ data: { nickname, gradeNumber, avatarKey: "lion", pinHash: "x" } });
 
-/** A round whose first question is a hand-written "choose one" with a lesson. */
-async function wordRound(subject = "ENGHL", grade = 2, language = "en", format = "choose_one") {
+/**
+ * A round whose first question is a hand-written "choose one" with a lesson. `clueOnly`: one that no
+ * written lesson covers, so its lesson is made from the question's own clue.
+ */
+async function wordRound(
+  subject = "ENGHL",
+  grade = 2,
+  language = "en",
+  format = "choose_one",
+  clueOnly = false,
+) {
   const child = await makeChild(grade);
   const topics = await db.topic.findMany({
     where: {
@@ -53,9 +62,13 @@ async function wordRound(subject = "ENGHL", grade = 2, language = "en", format =
       { allowDraftContent: true, rng: seededRng(seed) },
     );
     if (!id) continue;
-    const first = (await planOf(id)).items[0].tap;
-    if (first?.format === format && (await wordLessonOffered(db, child.id, id, on)))
-      return { child, id };
+    const item = (await planOf(id)).items[0];
+    const fits =
+      item.tap?.format === format &&
+      (!clueOnly ||
+        (subjectLessonsOf(item, subject, grade).length === 0 &&
+          wordLessonsFor(item, subject, grade).every((l) => l.kind === "clue")));
+    if (fits && (await wordLessonOffered(db, child.id, id, on))) return { child, id };
     await db.practiceSession.delete({ where: { id } });
   }
   throw new Error("No round starts with a question that has a lesson");
@@ -170,7 +183,7 @@ describe("openWordLesson", () => {
   });
 
   it("a clue lesson is built from the child's own question, never says what is right, and is help", async () => {
-    const { child, id } = await wordRound("LS", 3, "en", "choose_all");
+    const { child, id } = await wordRound("LS", 3, "en", "choose_all", true);
     const lesson = await openWordLesson(db, child.id, id, on);
     expect(lesson).toMatchObject({ own: true, language: "en" });
     const { tap, mark } = (await planOf(id)).items[0];

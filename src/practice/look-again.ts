@@ -53,7 +53,7 @@ const keyOf = (item: PlanItem, subject: string, grade: number) =>
   item.templateKey ?? wordKindOf(item, subject, grade);
 
 /** "True or false" is a way of asking, not something a child practises: never named here. */
-const ASKING_ONLY = ["true-parts", "true-all"];
+const ASKING_ONLY = ["true-parts", "true-all", "sound-true"];
 
 /** One of two answers can be a guess: it says nothing about doing something alone. */
 function ofTwo(item: PlanItem & StoredItem): boolean {

@@ -5,8 +5,10 @@
 import { pick, type Rng } from "../numbers";
 import { clueLesson } from "./clue";
 import { wordKind, type Ask, type WordKind } from "./kinds";
+import { afrAsk } from "./kinds-afr";
 import { IDEA_KINDS } from "./ideas";
 import { LANGUAGE_KINDS } from "./kinds-language";
+import { SUB_KINDS } from "./kinds-sub";
 import { soundOf, type Card, type WordLesson } from "./lesson";
 import { LESSONS_AF } from "./lessons-af";
 import { LESSONS_EN } from "./lessons-en";
@@ -59,15 +61,34 @@ const FEW_ANSWERS: WordKind[] = [
   "point-word",
   "who-which",
   "sounds-alike",
+  "who-word",
   "ask-word",
   "time-helper",
   "picture-plan",
   "before-noun",
+  "sound-box",
+  "stand-in",
+  "more-less",
   // The name of the group follows from the clue in the question, not from the lesson alone.
   "idea-seed-leaves",
   "idea-seed-place",
   "idea-alkali",
   "idea-adapted",
+  // Names of groups: the lesson has to say what each one is called.
+  "sub-need-want",
+  "sub-made-stage",
+  "sub-money-way",
+  "sub-farm-kind",
+  "sub-stiff-shape",
+  "sub-reuse",
+  "sub-which-bin",
+  "sub-eye-art",
+  "sub-art-element",
+  "sub-note-beats",
+  "sub-where-from",
+  "sub-dirty-what",
+  "sub-food-job",
+  "sub-colour-mix",
 ];
 
 /**
@@ -79,6 +100,7 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   // "Put the words in order" is the task, not the question: there the cards decide.
   if (kind !== "sentence-order" && !kind.startsWith("order-") && flat(q.prompt) === flat(l.prompt))
     return true;
+  if (q.format === "true_false" && afrAsk(q)?.kind === kind && ownWordOnCard(l, q)) return true;
   if (kind === "true-parts" || kind === "true-all" || kind === "read-true") return false;
   const right = q.right.map(flat).filter(Boolean);
   const theirs = [
@@ -91,7 +113,7 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   // "True" is not an answer that a lesson can show: its statement is another one.
   if (
     q.format === "true_false" &&
-    ([...LANGUAGE_KINDS, ...IDEA_KINDS] as readonly string[]).includes(kind)
+    ([...LANGUAGE_KINDS, ...IDEA_KINDS, ...SUB_KINDS] as readonly string[]).includes(kind)
   )
     return false;
   if (FEW_ANSWERS.includes(kind)) return cards.some((c) => c.fits && right.includes(flat(c.text)));
@@ -106,6 +128,26 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   const unquoted = (s: string) => s.replace(/(^| )'+|'+(?= |$)/g, "$1");
   const text = ` ${unquoted(flat(textOf(l)))} `;
   return right.map(unquoted).some((r) => r.length >= 4 && text.includes(` ${r} `));
+}
+
+/** Small words of the statement itself: "Duif het die klank ui." is about duif. */
+const SMALL = new Set(
+  "'n die dit is het sal en in met op van ons hoor ek jy sy hy ja nee al een twee drie vier vyf".split(
+    " ",
+  ),
+);
+/** "Duif het die klank ui.": a card with duif on it would tell the child that it is so. */
+export function ownWordOnCard(l: WordLesson, q: Ask): boolean {
+  const own = new Set(
+    flat(q.prompt)
+      .split(" ")
+      .filter((w) => w.length > 2 && !SMALL.has(w)),
+  );
+  return cardsOf(l).some((c) =>
+    flat(c.text)
+      .split(" ")
+      .some((w) => own.has(w)),
+  );
 }
 
 /** The second way of the seasons lesson is the experiment that this question asks about. */

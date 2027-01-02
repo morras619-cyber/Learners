@@ -879,6 +879,24 @@
       "answer": ["a", "d", "b", "c"]
     },
     {
+      "id": "ENGHL-G4-T1-02-03-Q9",
+      "objective": "ENGHL-G4-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-kite",
+      "en": {
+        "prompt": "Why did Zanele hold the string tightly?",
+        "options": {
+          "a": "The kite was stuck in a tree.",
+          "b": "Ayanda wanted to take it from her.",
+          "c": "The strong wind could pull the kite away.",
+          "d": "The string was too short for the kite."
+        },
+        "hint": "Find the sentence about the weather on that Saturday.",
+        "why": "The wind was strong and lifted the kite high above the roofs. If she let go, the kite would be gone."
+      },
+      "answer": "c"
+    },
+    {
       "id": "ENGHL-G4-T1-02-04-Q1",
       "objective": "ENGHL-G4-T1-02-04",
       "format": "order",
@@ -1039,6 +1057,27 @@
       }
     },
     {
+      "id": "ENGHL-G4-T1-02-04-Q9",
+      "objective": "ENGHL-G4-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-icetea",
+      "en": {
+        "prompt": "How long must the jug stay in the fridge?",
+        "options": {
+          "a": "5 minutes",
+          "b": "one hour",
+          "c": "ten minutes",
+          "d": "one day"
+        },
+        "hint": "Let your eyes run down the steps until you see the word 'fridge'.",
+        "why": "Step 4 says: put the jug in the fridge for one hour. Five minutes is for the tea bags."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DETAIL_MISREAD"
+      }
+    },
+    {
       "id": "ENGHL-G4-T1-02-05-Q1",
       "objective": "ENGHL-G4-T1-02-05",
       "format": "choose_one",
@@ -1190,6 +1229,27 @@
       "answer": "false",
       "mixUps": {
         "true": "DETAIL_MISREAD"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T1-02-05-Q9",
+      "objective": "ENGHL-G4-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-funrun",
+      "en": {
+        "prompt": "Where must people enter for the fun run?",
+        "options": {
+          "a": "at the school gate",
+          "b": "at the sports field",
+          "c": "at the town hall",
+          "d": "at the school office"
+        },
+        "hint": "To enter is to put your name down. Look near the end of the poster.",
+        "why": "The last line says: Enter at the school office before 18 March. The gate is where the run starts."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "DETAIL_MISREAD"
       }
     },
     {
@@ -2296,6 +2356,24 @@
       }
     },
     {
+      "id": "ENGHL-G4-T2-02-02-Q9",
+      "objective": "ENGHL-G4-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-forecast",
+      "en": {
+        "prompt": "Where will the wind blow from on Tuesday?",
+        "options": {
+          "a": "from the west",
+          "b": "from the east",
+          "c": "from the north",
+          "d": "from the south"
+        },
+        "hint": "Today is Monday in this report. Which word in the report means Tuesday?",
+        "why": "The report is written on Monday, so 'tomorrow' is Tuesday: 'Tomorrow strong winds will blow from the west.'"
+      },
+      "answer": "a"
+    },
+    {
       "id": "ENGHL-G4-T2-02-03-Q1",
       "objective": "ENGHL-G4-T2-02-03",
       "format": "choose_one",
@@ -2453,6 +2531,24 @@
       "mixUps": {
         "false": "DETAIL_MISREAD"
       }
+    },
+    {
+      "id": "ENGHL-G4-T2-02-03-Q9",
+      "objective": "ENGHL-G4-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-dialogue",
+      "en": {
+        "prompt": "Where are the animal books in the library?",
+        "options": {
+          "a": "behind the librarian's desk",
+          "b": "on the table by the door",
+          "c": "on the shelf by the window",
+          "d": "in a box under the stairs"
+        },
+        "hint": "Look at the first thing the librarian says to Thandi.",
+        "why": "The librarian says: The animal books are on the shelf by the window."
+      },
+      "answer": "c"
     },
     {
       "id": "ENGHL-G4-T2-02-04-Q1",
@@ -4214,6 +4310,26 @@
       }
     },
     {
+      "id": "ENGHL-G4-T3-04-02-Q9",
+      "objective": "ENGHL-G4-T3-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Nomsa put on gloves ___ her hands were cold.",
+        "options": {
+          "a": "unless",
+          "b": "because",
+          "c": "or"
+        },
+        "hint": "Does the second part tell you why she did it, or what else she could do?",
+        "why": "Cold hands are the reason for the gloves. 'Because' brings a reason."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "c": "CONJUNCTION_MEANING"
+      }
+    },
+    {
       "id": "ENGHL-G4-T3-04-03-Q1",
       "objective": "ENGHL-G4-T3-04-03",
       "format": "choose_one",
@@ -4529,6 +4645,46 @@
       }
     },
     {
+      "id": "ENGHL-G4-T3-04-04-Q9",
+      "objective": "ENGHL-G4-T3-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "You may choose an apple ___ a banana, but not both.",
+        "options": {
+          "a": "because",
+          "b": "or",
+          "c": "so"
+        },
+        "hint": "How many fruits may you take?",
+        "why": "You may take only one of the two, so there is a choice. 'Or' gives a choice."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "c": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-04-Q10",
+      "objective": "ENGHL-G4-T3-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I looked everywhere, ___ I could not find my ruler.",
+        "options": {
+          "a": "or",
+          "b": "so",
+          "c": "but"
+        },
+        "hint": "If you look everywhere, what do you hope for? Is that what happened?",
+        "why": "After looking everywhere you expect to find it. The second part is different from that, so 'but' fits."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "b": "CONJUNCTION_MEANING"
+      }
+    },
+    {
       "id": "ENGHL-G4-T3-04-05-Q1",
       "objective": "ENGHL-G4-T3-04-05",
       "format": "word_bank",
@@ -4683,6 +4839,46 @@
         "why": "A question ends with a question mark, an exclamation ends with an exclamation mark, and commas separate a list. 'Where is the hall.' needs a question mark, and 'we' needs a capital W."
       },
       "answer": ["b", "d", "e"]
+    },
+    {
+      "id": "ENGHL-G4-T3-04-05-Q9",
+      "objective": "ENGHL-G4-T3-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The shop was closed, ___ we went home without bread.",
+        "options": {
+          "a": "so",
+          "b": "or",
+          "c": "because"
+        },
+        "hint": "Which came first: the closed shop, or going home?",
+        "why": "The closed shop came first, and going home without bread was the result. 'So' brings a result."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CONJUNCTION_MEANING",
+        "c": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-05-Q10",
+      "objective": "ENGHL-G4-T3-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Wait at the gate ___ the bell rings.",
+        "options": {
+          "a": "but",
+          "b": "so",
+          "c": "until"
+        },
+        "hint": "The second part tells you how long to wait.",
+        "why": "The waiting stops when the bell rings. 'Until' shows how long something goes on."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "b": "CONJUNCTION_MEANING"
+      }
     },
     {
       "id": "ENGHL-G4-T4-02-01-Q1",
@@ -5025,6 +5221,24 @@
       }
     },
     {
+      "id": "ENGHL-G4-T4-02-02-Q9",
+      "objective": "ENGHL-G4-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-play",
+      "en": {
+        "prompt": "Why does Arjun's mother joke that Rex wants to go to school?",
+        "options": {
+          "a": "He is waiting at the school gate.",
+          "b": "He is chewing Arjun's school shoe.",
+          "c": "He carries a school bag.",
+          "d": "He can find lost things."
+        },
+        "hint": "What do they both see on the dog's bed?",
+        "why": "Arjun needs the black shoe for school, and Rex has it in his bed. So Mother jokes that the dog wants to go too."
+      },
+      "answer": "b"
+    },
+    {
       "id": "ENGHL-G4-T4-02-03-Q1",
       "objective": "ENGHL-G4-T4-02-03",
       "format": "choose_one",
@@ -5206,6 +5420,24 @@
         "b": "DETAIL_MISREAD",
         "d": "WORD_MEANING_MIXED"
       }
+    },
+    {
+      "id": "ENGHL-G4-T4-02-03-Q9",
+      "objective": "ENGHL-G4-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-bottles",
+      "en": {
+        "prompt": "Why did the learners cut the bottles open?",
+        "options": {
+          "a": "to fill them with soil for the plants",
+          "b": "to make them small enough for the dump",
+          "c": "to sell the pieces at the market",
+          "d": "to use them as bowls for soup"
+        },
+        "hint": "Read on. What did they do with the bottles straight after that?",
+        "why": "They filled the open bottles with soil and planted vegetables in them. A closed bottle cannot hold a growing plant."
+      },
+      "answer": "a"
     },
     {
       "id": "ENGHL-G4-T4-04-01-Q1",
@@ -5520,6 +5752,64 @@
       }
     },
     {
+      "id": "ENGHL-G4-T4-04-02-Q9",
+      "objective": "ENGHL-G4-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The apples in the basket ___ ripe.",
+        "options": {
+          "a": "is",
+          "b": "am",
+          "c": "are"
+        },
+        "hint": "What is ripe: the basket, or what lies in it?",
+        "why": "The sentence is about the apples, and they are more than one. 'In the basket' only tells where they are."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SUBJECT_VERB_AGREEMENT"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T4-04-02-Q10",
+      "objective": "ENGHL-G4-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One of the goats ___ over the fence every night.",
+        "options": {
+          "a": "jump",
+          "b": "jumps",
+          "c": "jumping"
+        },
+        "hint": "How many goats get over the fence?",
+        "why": "Only one goat does it, so the verb takes an s: one jumps. 'Of the goats' tells from which group."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SUBJECT_VERB_AGREEMENT",
+        "c": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T4-04-02-Q11",
+      "objective": "ENGHL-G4-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The boy with the red gloves ___ our goalkeeper.",
+        "options": {
+          "a": "is",
+          "b": "are",
+          "c": "am"
+        },
+        "hint": "Leave out 'with the red gloves'. Who is left?",
+        "why": "The sentence is about one boy, so we say 'is'. The gloves only help you to see which boy."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBJECT_VERB_AGREEMENT"
+      }
+    },
+    {
       "id": "ENGHL-G4-T4-04-03-Q1",
       "objective": "ENGHL-G4-T4-04-03",
       "format": "word_bank",
@@ -5668,6 +5958,46 @@
         },
         "hint": "Gogo is one person, and this is something she does often.",
         "why": "In the present tense, one person takes a verb with -s: Gogo waters. 'Watering' needs a helping verb, like 'is'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBJECT_VERB_AGREEMENT",
+        "c": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T4-04-03-Q9",
+      "objective": "ENGHL-G4-T4-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "My uncle ___ the news at seven every evening.",
+        "options": {
+          "a": "watch",
+          "b": "watching",
+          "c": "watches"
+        },
+        "hint": "Put 'he' in the place of 'my uncle'.",
+        "why": "My uncle is one person: he watches. After 'ch' the verb takes -es."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SUBJECT_VERB_AGREEMENT",
+        "b": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T4-04-03-Q10",
+      "objective": "ENGHL-G4-T4-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The children ___ their lunch under the tree.",
+        "options": {
+          "a": "eat",
+          "b": "eats",
+          "c": "eating"
+        },
+        "hint": "'Children' has no s. Is it one, or more than one?",
+        "why": "'The children' means more than one: they eat. So the verb has no s."
       },
       "answer": "a",
       "mixUps": {

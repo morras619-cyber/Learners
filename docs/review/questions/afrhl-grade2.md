@@ -7376,19 +7376,19 @@ The gap is shown as `___`.
 
 The child sees the pictures without their words.
 
-### AFRHL-G2-T3-03-01-Q4: Choose one
+### AFRHL-G2-T3-03-01-Q4v2: Choose one
 
-|                         | Afrikaans                                                                                       |
-| ----------------------- | ----------------------------------------------------------------------------------------------- |
-| Question                | Wat is die beginklank van stroom?                                                               |
-| Option a ✔              | str                                                                                             |
-| Option b                | st                                                                                              |
-| Option c                | s                                                                                               |
-| Answer                  | str                                                                                             |
-| Hint                    | Sê die woord stadig. Watter klanke hoor jy eerste?                                              |
-| Why (after answering)   | Str-oom: die beginklank is str.                                                                 |
-| Mix-up if b: BLEND_PART | Hoor net een van die twee of drie medeklinkers aan die begin van die woord (soos bom vir blom). |
-| Mix-up if c: BLEND_PART | Hoor net een van die twee of drie medeklinkers aan die begin van die woord (soos bom vir blom). |
+|                          | Afrikaans                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| Question                 | Met watter drie klanke begin stroom?                                                              |
+| Option a                 | spr                                                                                               |
+| Option b ✔               | str                                                                                               |
+| Option c                 | skr                                                                                               |
+| Answer                   | str                                                                                               |
+| Hint                     | Sê die woord stadig. Watter klanke hoor jy eerste?                                                |
+| Why (after answering)    | Str-oom: dit begin met s, t en r.                                                                 |
+| Mix-up if a: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
+| Mix-up if c: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
 
 ### AFRHL-G2-T3-03-01-Q5: Choose one
 
@@ -7873,18 +7873,18 @@ The gap is shown as `___`.
 | Why (after answering)               | Pl-ooi: plooi eindig op -ooi.                                                                     |
 | Mix-up if false: TRIPLE_SOUND_MIXUP | Verwar die klanke aai, ooi, oei en eeu met mekaar, of hoor net 'n deel daarvan (soos aa vir aai). |
 
-### AFRHL-G2-T3-03-05-Q8: Choose one
+### AFRHL-G2-T3-03-05-Q8v2: Choose one
 
 |                          | Afrikaans                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------- |
-| Question                 | Wat is die beginklank van prys?                                                                   |
-| Option a                 | p                                                                                                 |
-| Option b ✔               | pr                                                                                                |
-| Option c                 | pl                                                                                                |
+| Question                 | Met watter twee klanke begin prys?                                                                |
+| Option a ✔               | pr                                                                                                |
+| Option b                 | pl                                                                                                |
+| Option c                 | br                                                                                                |
 | Answer                   | pr                                                                                                |
 | Hint                     | Sê die woord stadig. Watter klanke hoor jy eerste?                                                |
-| Why (after answering)    | Pr-ys: die beginklank is pr.                                                                      |
-| Mix-up if a: BLEND_PART  | Hoor net een van die twee of drie medeklinkers aan die begin van die woord (soos bom vir blom).   |
+| Why (after answering)    | Pr-ys: dit begin met p en r.                                                                      |
+| Mix-up if b: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
 | Mix-up if c: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
 
 ## AFRHL-G2-T3-03-06
@@ -8091,19 +8091,19 @@ The gap is shown as `___`.
 | Hint                  | Sê die woorde hardop. Luister na die begin.                 |
 | Why (after answering) | Snoek en snor begin met sn. Smal begin met sm en son met s. |
 
-### AFRHL-G2-T3-03-07-Q7: Choose one
+### AFRHL-G2-T3-03-07-Q7v2: Choose one
 
 |                          | Afrikaans                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------- |
-| Question                 | Wat is die beginklank van smelt?                                                                  |
-| Option a ✔               | sm                                                                                                |
-| Option b                 | s                                                                                                 |
-| Option c                 | sn                                                                                                |
+| Question                 | Met watter twee klanke begin smelt?                                                               |
+| Option a                 | sn                                                                                                |
+| Option b                 | sl                                                                                                |
+| Option c ✔               | sm                                                                                                |
 | Answer                   | sm                                                                                                |
 | Hint                     | Sê die woord stadig. Watter klanke hoor jy eerste?                                                |
-| Why (after answering)    | Sm-elt: die beginklank is sm.                                                                     |
-| Mix-up if b: BLEND_PART  | Hoor net een van die twee of drie medeklinkers aan die begin van die woord (soos bom vir blom).   |
-| Mix-up if c: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
+| Why (after answering)    | Sm-elt: dit begin met s en m.                                                                     |
+| Mix-up if a: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
+| Mix-up if b: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
 
 ### AFRHL-G2-T3-03-07-Q8: True or false
 
@@ -8205,18 +8205,18 @@ The gap is shown as `___`.
 | Hint                  | Sê die woorde hardop. Luister na die begin.                |
 | Why (after answering) | Spel en spot begin met sp. Stop begin met st en sop met s. |
 
-### AFRHL-G2-T3-03-08-Q7: Choose one
+### AFRHL-G2-T3-03-08-Q7v2: Choose one
 
 |                          | Afrikaans                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------- |
-| Question                 | Wat is die beginklank van stok?                                                                   |
+| Question                 | Met watter twee klanke begin stok?                                                                |
 | Option a ✔               | st                                                                                                |
-| Option b                 | s                                                                                                 |
+| Option b                 | sk                                                                                                |
 | Option c                 | sp                                                                                                |
 | Answer                   | st                                                                                                |
 | Hint                     | Sê die woord stadig. Watter klanke hoor jy eerste?                                                |
-| Why (after answering)    | St-ok: die beginklank is st.                                                                      |
-| Mix-up if b: BLEND_PART  | Hoor net een van die twee of drie medeklinkers aan die begin van die woord (soos bom vir blom).   |
+| Why (after answering)    | St-ok: dit begin met s en t.                                                                      |
+| Mix-up if b: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
 | Mix-up if c: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
 
 ### AFRHL-G2-T3-03-08-Q8: True or false
@@ -8319,18 +8319,18 @@ The gap is shown as `___`.
 | Hint                  | Sê die woorde hardop. Luister na die begin.                  |
 | Why (after answering) | Swart en sweet begin met sw. Stok begin met st en sop met s. |
 
-### AFRHL-G2-T3-03-09-Q7: Choose one
+### AFRHL-G2-T3-03-09-Q7v2: Choose one
 
 |                          | Afrikaans                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------- |
-| Question                 | Wat is die beginklank van steen?                                                                  |
-| Option a ✔               | st                                                                                                |
-| Option b                 | s                                                                                                 |
-| Option c                 | sw                                                                                                |
+| Question                 | Met watter twee klanke begin stert?                                                               |
+| Option a                 | sw                                                                                                |
+| Option b ✔               | st                                                                                                |
+| Option c                 | sm                                                                                                |
 | Answer                   | st                                                                                                |
 | Hint                     | Sê die woord stadig. Watter klanke hoor jy eerste?                                                |
-| Why (after answering)    | St-een: die beginklank is st.                                                                     |
-| Mix-up if b: BLEND_PART  | Hoor net een van die twee of drie medeklinkers aan die begin van die woord (soos bom vir blom).   |
+| Why (after answering)    | St-ert: dit begin met s en t.                                                                     |
+| Mix-up if a: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
 | Mix-up if c: BLEND_MIXUP | Verwar twee medeklinkerverbindings aan die begin wat naby klink of lyk (soos bl en br, sl en sk). |
 
 ### AFRHL-G2-T3-03-09-Q8: True or false
@@ -13255,18 +13255,17 @@ The gap is shown as `___`.
 
 ## AFRHL-G2-T4-05-03
 
-### AFRHL-G2-T4-05-03-Q1: Put in order
+### AFRHL-G2-T4-05-03-Q1v2: Put in order
 
-|                       | Afrikaans                                                           |
-| --------------------- | ------------------------------------------------------------------- |
-| Question              | Sit die woorde in volgorde.                                         |
-| Option a (place 1)    | Eers                                                                |
-| Option b (place 2)    | Toe                                                                 |
-| Option c (place 3)    | Daarna                                                              |
-| Option d (place 4)    | Uiteindelik                                                         |
-| Answer                | Eers → Toe → Daarna → Uiteindelik                                   |
-| Hint                  | Watter woord sê wat eerste gebeur? Watter een sê wat laaste gebeur? |
-| Why (after answering) | Eers, toe, daarna, uiteindelik.                                     |
+|                       | Afrikaans                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| Question              | Sit die sinne in volgorde.                                                             |
+| Option a (place 3)    | Uiteindelik blom die plant.                                                            |
+| Option b (place 1)    | Eendag plant Gogo 'n saad.                                                             |
+| Option c (place 2)    | Toe groei daar 'n plantjie.                                                            |
+| Answer                | Eendag plant Gogo 'n saad. → Toe groei daar 'n plantjie. → Uiteindelik blom die plant. |
+| Hint                  | Wat gebeur heel eerste? Wat kan eers heel aan die einde gebeur?                        |
+| Why (after answering) | Eers die saad, dan die plantjie, en heel laaste die blomme.                            |
 
 ### AFRHL-G2-T4-05-03-Q2: Choose one
 

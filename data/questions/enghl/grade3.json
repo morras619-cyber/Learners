@@ -3619,20 +3619,20 @@
       "answer": "a"
     },
     {
-      "id": "ENGHL-G3-T1-04-06-Q3",
+      "id": "ENGHL-G3-T1-04-06-Q3v2",
       "objective": "ENGHL-G3-T1-04-06",
       "format": "word_bank",
       "en": {
-        "prompt": "Every day she ___ her teeth.",
+        "prompt": "Thabo walks to school ___.",
         "options": {
-          "a": "brushes",
-          "b": "brushed",
-          "c": "will brush"
+          "a": "yesterday",
+          "b": "every day",
+          "c": "last week"
         },
-        "hint": "Is it happening now, did it happen before, or will it happen later?",
-        "why": "Every day: brushes."
+        "hint": "Look at the verb. Is it about the past or the present?",
+        "why": "'Walks' is the present tense, for what happens again and again: every day. Yesterday and last week need 'walked'."
       },
-      "answer": "a"
+      "answer": "b"
     },
     {
       "id": "ENGHL-G3-T1-04-06-Q4",
@@ -8087,22 +8087,22 @@
       }
     },
     {
-      "id": "ENGHL-G3-T3-04-04-Q6",
+      "id": "ENGHL-G3-T3-04-04-Q6v2",
       "objective": "ENGHL-G3-T3-04-04",
       "format": "word_bank",
       "en": {
-        "prompt": "Lerato is hungry, so ___ eats.",
+        "prompt": "The boy is hungry, so ___ eats.",
         "options": {
-          "a": "she",
+          "a": "it",
           "b": "he",
-          "c": "it"
+          "c": "she"
         },
-        "hint": "Lerato is a girl.",
-        "why": "she stands for Lerato."
+        "hint": "Which word can stand in the place of 'the boy'?",
+        "why": "He stands for the boy."
       },
-      "answer": "a",
+      "answer": "b",
       "mixUps": {
-        "b": "PRONOUN_MATCH",
+        "a": "PRONOUN_MATCH",
         "c": "PRONOUN_MATCH"
       }
     },
@@ -11605,5 +11605,17 @@
     "CORRECT_WORD_PICKED": {
       "en": "Chose a word that is already spelt correctly and missed the one that is not."
     }
-  }
+  },
+  "superseded": [
+    {
+      "id": "ENGHL-G3-T1-04-06-Q3",
+      "by": "ENGHL-G3-T1-04-06-Q3v2",
+      "why": "Two right answers: a habit can also be in the past. 'Every day she brushed her teeth' was marked wrong but is right English; the verb now fixes the time word."
+    },
+    {
+      "id": "ENGHL-G3-T3-04-04-Q6",
+      "by": "ENGHL-G3-T3-04-04-Q6v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
+    }
+  ]
 }

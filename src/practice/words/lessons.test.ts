@@ -91,26 +91,43 @@ describe("each lesson", () => {
     const [en, af] = [has(LESSONS_EN), has(LESSONS_AF)];
     // English verbs and plurals change with who and how many; Afrikaans verbs do not.
     expect([...en].filter((k) => !af.has(k)).sort()).toEqual([
+      "a-an 1-3",
       "a-an 4-7",
+      "agree 1-3",
       "agree 4-7",
       "apostrophe 4-7",
+      "belong-s 1-3",
+      "blend 1-3",
+      "capitals 1-3",
       "count-noun 4-7",
       "finite-verb 4-7",
       "gap-many 1-3",
+      "gap-read 1-3",
       "gap-who 1-3",
       // "Stadig" is the same word for how it is done and for what a thing is like.
       "how-word 4-7",
       "ing-noun 4-7",
+      "letter-team 1-3",
+      "magic-e 1-3",
       "make-question 4-7",
+      "many-ending 1-3",
+      "past-own 1-3",
       "plural-y 1-3",
       "plural-y 4-7",
       "self-word 4-7",
+      "short-not 1-3",
       "silent-letter 1-3",
       "sound-parts 1-3",
+      "sound-true 1-3",
+      "sounds-alike 1-3",
+      "spell-look 1-3",
       "strong-word 4-7",
       "swap-word 4-7",
+      "time-now 1-3",
       "time-verb 4-7",
       "verb-object 4-7",
+      "when-sentence 1-3",
+      "who-word 1-3",
     ]);
     expect([...af].filter((k) => !en.has(k))).toEqual([
       "sound-in 1-3",
@@ -122,6 +139,23 @@ describe("each lesson", () => {
       "number-word 4-7",
       "join-parts 1-3",
       "small-form 1-3",
+      // Only the Afrikaans questions have rules for these (kinds-afr.ts).
+      "letter-find 1-3",
+      "sound-box 1-3",
+      "sound-swap 1-3",
+      "word-inside 1-3",
+      "spell-end 1-3",
+      "spell-length 1-3",
+      "split-word 1-3",
+      "two-dots 1-3",
+      "two-dots 4-7",
+      "tense 1-3",
+      "before-noun 1-3",
+      "stand-in 1-3",
+      "compare 1-3",
+      "more-less 1-3",
+      "sentence-job 1-3",
+      "built-word 4-7",
     ]);
   });
 });
@@ -161,7 +195,9 @@ describe("next to every question in the question files", () => {
         const same = q.options.filter((o) => cardsOf(l).some((c) => plain(c.text) === plain(o)));
         // One of a few small words or names: there the answer itself was checked above.
         const few = ["gap-who", "gap-when", "syllables", "joining", "figure", "point-word"];
-        if (!few.includes(l.kind))
+        // Only 'n and die can be chosen in some questions: every lesson about them has both.
+        const twoWords = l.kind === "before-noun" && q.options.every((o) => /^('n|die)$/i.test(o));
+        if (!few.includes(l.kind) && !twoWords)
           expect(same.length, `${where}: the same choices`).toBeLessThan(
             Math.max(2, q.options.length),
           );
@@ -194,7 +230,16 @@ describe("next to every question in the question files", () => {
       // Rhymes, plurals and spelling are not "which ones can fly?" or "where does it live?".
       if (/^(ENG|AFR)/.test(q.subject) && (q.format === "match" || q.format === "choose_all"))
         expect(
-          ["", "rhyme", "same-letters", "word-class", "plural-af", ...LANGUAGE_KINDS],
+          [
+            "",
+            "rhyme",
+            "same-letters",
+            "word-class",
+            "plural-af",
+            // Only the Afrikaans questions have rules for these (kinds-afr.ts).
+            ...(q.subject.startsWith("AFR") ? ["tense", "syllables", "gap-word"] : []),
+            ...LANGUAGE_KINDS,
+          ],
           where,
         ).toContain(kinds[0] ?? "");
       if (/oldest|oudste/i.test(q.prompt) && q.format === "order")
@@ -232,7 +277,10 @@ describe("next to every question in the question files", () => {
     for (const q of all("true-parts")) expect(q.prompt).not.toMatch(/^(Om|Wanneer|When|If) /);
     for (const q of all("read-why")) expect(q.prompt).not.toMatch(/do we call|noem ons/);
     for (const q of all("gap-word")) expect(q.options).not.toContain("happier");
-    for (const q of all("tense")) expect(q.right[0]).not.toMatch(/gaan swem|het .*vertrek/);
+    for (const q of all("tense"))
+      // Match and order have no right option: there every card counts.
+      for (const said of q.right.length > 0 ? q.right : q.options)
+        expect(said, q.prompt).not.toMatch(/gaan swem|het .*vertrek/);
     for (const q of all("speech-indirect")) {
       expect(q.right[0]).not.toMatch(/stel voor| if | of |klaar is met/);
       expect(q.prompt).not.toMatch(/Jy is laat/);

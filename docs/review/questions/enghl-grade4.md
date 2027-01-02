@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade4.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+281 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28b: English Home Language Grade 4, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -855,6 +855,20 @@ Written for this app, not copied from a book.
 | Hint                  | Skim the story from the beginning to the end.                                                                                                          |
 | Why (after answering) | First Zanele made the kite, then they climbed the hill, then the kite got stuck, and last Zanele made a plan for the next kite.                        |
 
+### ENGHL-G4-T1-02-03-Q9: Choose one
+
+|                       | English                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| Passage               | t1-kite                                                                                              |
+| Question              | Why did Zanele hold the string tightly?                                                              |
+| Option a              | The kite was stuck in a tree.                                                                        |
+| Option b              | Ayanda wanted to take it from her.                                                                   |
+| Option c ✔            | The strong wind could pull the kite away.                                                            |
+| Option d              | The string was too short for the kite.                                                               |
+| Answer                | The strong wind could pull the kite away.                                                            |
+| Hint                  | Find the sentence about the weather on that Saturday.                                                |
+| Why (after answering) | The wind was strong and lifted the kite high above the roofs. If she let go, the kite would be gone. |
+
 ## ENGHL-G4-T1-02-04
 
 ### ENGHL-G4-T1-02-04-Q1: Put in order
@@ -977,6 +991,21 @@ Written for this app, not copied from a book.
 | Why (after answering)          | False. Step 3 says to take out the tea bags first, and then stir in the honey. |
 | Mix-up if true: SEQUENCE_MIXED | Puts steps or events in a different order from the text.                       |
 
+### ENGHL-G4-T1-02-04-Q9: Choose one
+
+|                             | English                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------- |
+| Passage                     | t1-icetea                                                                                         |
+| Question                    | How long must the jug stay in the fridge?                                                         |
+| Option a                    | 5 minutes                                                                                         |
+| Option b ✔                  | one hour                                                                                          |
+| Option c                    | ten minutes                                                                                       |
+| Option d                    | one day                                                                                           |
+| Answer                      | one hour                                                                                          |
+| Hint                        | Let your eyes run down the steps until you see the word 'fridge'.                                 |
+| Why (after answering)       | Step 4 says: put the jug in the fridge for one hour. Five minutes is for the tea bags.            |
+| Mix-up if a: DETAIL_MISREAD | Picks a nearby detail from the text, table or picture instead of the one the question asks about. |
+
 ## ENGHL-G4-T1-02-05
 
 ### ENGHL-G4-T1-02-05-Q1: Choose one
@@ -1094,6 +1123,21 @@ Written for this app, not copied from a book.
 | Hint                           | Look at the times next to 'When'.                                                                 |
 | Why (after answering)          | False. The book fair is open from 08:00 to 13:00, so it is closed by 15:00.                       |
 | Mix-up if true: DETAIL_MISREAD | Picks a nearby detail from the text, table or picture instead of the one the question asks about. |
+
+### ENGHL-G4-T1-02-05-Q9: Choose one
+
+|                             | English                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------- |
+| Passage                     | t1-funrun                                                                                         |
+| Question                    | Where must people enter for the fun run?                                                          |
+| Option a                    | at the school gate                                                                                |
+| Option b                    | at the sports field                                                                               |
+| Option c                    | at the town hall                                                                                  |
+| Option d ✔                  | at the school office                                                                              |
+| Answer                      | at the school office                                                                              |
+| Hint                        | To enter is to put your name down. Look near the end of the poster.                               |
+| Why (after answering)       | The last line says: Enter at the school office before 18 March. The gate is where the run starts. |
+| Mix-up if a: DETAIL_MISREAD | Picks a nearby detail from the text, table or picture instead of the one the question asks about. |
 
 ## ENGHL-G4-T1-04-01
 
@@ -1927,6 +1971,20 @@ The gap is shown as `___`.
 | Why (after answering)          | False. Kimberley will be 30 °C and Polokwane 28 °C, so Kimberley will be warmer.                  |
 | Mix-up if true: DETAIL_MISREAD | Picks a nearby detail from the text, table or picture instead of the one the question asks about. |
 
+### ENGHL-G4-T2-02-02-Q9: Choose one
+
+|                       | English                                                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-forecast                                                                                                 |
+| Question              | Where will the wind blow from on Tuesday?                                                                   |
+| Option a ✔            | from the west                                                                                               |
+| Option b              | from the east                                                                                               |
+| Option c              | from the north                                                                                              |
+| Option d              | from the south                                                                                              |
+| Answer                | from the west                                                                                               |
+| Hint                  | Today is Monday in this report. Which word in the report means Tuesday?                                     |
+| Why (after answering) | The report is written on Monday, so 'tomorrow' is Tuesday: 'Tomorrow strong winds will blow from the west.' |
+
 ## ENGHL-G4-T2-02-03
 
 ### ENGHL-G4-T2-02-03-Q1: Choose one
@@ -2047,6 +2105,20 @@ The gap is shown as `___`.
 | Hint                            | Read the librarian's last line.                                                                   |
 | Why (after answering)           | True. The librarian says, 'And please keep them dry.'                                             |
 | Mix-up if false: DETAIL_MISREAD | Picks a nearby detail from the text, table or picture instead of the one the question asks about. |
+
+### ENGHL-G4-T2-02-03-Q9: Choose one
+
+|                       | English                                                              |
+| --------------------- | -------------------------------------------------------------------- |
+| Passage               | t2-dialogue                                                          |
+| Question              | Where are the animal books in the library?                           |
+| Option a              | behind the librarian's desk                                          |
+| Option b              | on the table by the door                                             |
+| Option c ✔            | on the shelf by the window                                           |
+| Option d              | in a box under the stairs                                            |
+| Answer                | on the shelf by the window                                           |
+| Hint                  | Look at the first thing the librarian says to Thandi.                |
+| Why (after answering) | The librarian says: The animal books are on the shelf by the window. |
 
 ## ENGHL-G4-T2-02-04
 
@@ -3370,6 +3442,22 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGHL-G4-T3-04-02-Q9: Word bank
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | Nomsa put on gloves ___ her hands were cold.                                                |
+| Option a                         | unless                                                                                      |
+| Option b ✔                       | because                                                                                     |
+| Option c                         | or                                                                                          |
+| Answer                           | because                                                                                     |
+| Hint                             | Does the second part tell you why she did it, or what else she could do?                    |
+| Why (after answering)            | Cold hands are the reason for the gloves. 'Because' brings a reason.                        |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+| Mix-up if c: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+
+The gap is shown as `___`.
+
 ## ENGHL-G4-T3-04-03
 
 ### ENGHL-G4-T3-04-03-Q1: Choose one
@@ -3604,6 +3692,38 @@ The gap is shown as `___`.
 | Mix-up if b: DICTIONARY_ORDER | Puts words in an order other than alphabetical, or stops looking after the first letter.                                      |
 | Mix-up if c: DICTIONARY_ORDER | Puts words in an order other than alphabetical, or stops looking after the first letter.                                      |
 
+### ENGHL-G4-T3-04-04-Q9: Word bank
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | You may choose an apple ___ a banana, but not both.                                         |
+| Option a                         | because                                                                                     |
+| Option b ✔                       | or                                                                                          |
+| Option c                         | so                                                                                          |
+| Answer                           | or                                                                                          |
+| Hint                             | How many fruits may you take?                                                               |
+| Why (after answering)            | You may take only one of the two, so there is a choice. 'Or' gives a choice.                |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+| Mix-up if c: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T3-04-04-Q10: Word bank
+
+|                                  | English                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question                         | I looked everywhere, ___ I could not find my ruler.                                                    |
+| Option a                         | or                                                                                                     |
+| Option b                         | so                                                                                                     |
+| Option c ✔                       | but                                                                                                    |
+| Answer                           | but                                                                                                    |
+| Hint                             | If you look everywhere, what do you hope for? Is that what happened?                                   |
+| Why (after answering)            | After looking everywhere you expect to find it. The second part is different from that, so 'but' fits. |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked.            |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked.            |
+
+The gap is shown as `___`.
+
 ## ENGHL-G4-T3-04-05
 
 ### ENGHL-G4-T3-04-05-Q1: Word bank
@@ -3727,6 +3847,38 @@ The gap is shown as `___`.
 | Answer                | I packed my hat, my towel and my book., Where is the hall?, What a lovely day!                                                                                                          |
 | Hint                  | Check the capital letter at the start and the mark at the end of each sentence.                                                                                                         |
 | Why (after answering) | A question ends with a question mark, an exclamation ends with an exclamation mark, and commas separate a list. 'Where is the hall.' needs a question mark, and 'we' needs a capital W. |
+
+### ENGHL-G4-T3-04-05-Q9: Word bank
+
+|                                  | English                                                                                        |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                         | The shop was closed, ___ we went home without bread.                                           |
+| Option a ✔                       | so                                                                                             |
+| Option b                         | or                                                                                             |
+| Option c                         | because                                                                                        |
+| Answer                           | so                                                                                             |
+| Hint                             | Which came first: the closed shop, or going home?                                              |
+| Why (after answering)            | The closed shop came first, and going home without bread was the result. 'So' brings a result. |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked.    |
+| Mix-up if c: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked.    |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T3-04-05-Q10: Word bank
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | Wait at the gate ___ the bell rings.                                                        |
+| Option a                         | but                                                                                         |
+| Option b                         | so                                                                                          |
+| Option c ✔                       | until                                                                                       |
+| Answer                           | until                                                                                       |
+| Hint                             | The second part tells you how long to wait.                                                 |
+| Why (after answering)            | The waiting stops when the bell rings. 'Until' shows how long something goes on.            |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+
+The gap is shown as `___`.
 
 ## ENGHL-G4-T4-02-01
 
@@ -3984,6 +4136,20 @@ The gap is shown as `___`.
 | Mix-up if b: DETAIL_MISREAD | Picks a nearby detail from the text, table or picture instead of the one the question asks about.                    |
 | Mix-up if c: NOT_IN_TEXT    | Chooses an answer that sounds likely but that the text does not say or show.                                         |
 
+### ENGHL-G4-T4-02-02-Q9: Choose one
+
+|                       | English                                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Passage               | t4-play                                                                                                         |
+| Question              | Why does Arjun's mother joke that Rex wants to go to school?                                                    |
+| Option a              | He is waiting at the school gate.                                                                               |
+| Option b ✔            | He is chewing Arjun's school shoe.                                                                              |
+| Option c              | He carries a school bag.                                                                                        |
+| Option d              | He can find lost things.                                                                                        |
+| Answer                | He is chewing Arjun's school shoe.                                                                              |
+| Hint                  | What do they both see on the dog's bed?                                                                         |
+| Why (after answering) | Arjun needs the black shoe for school, and Rex has it in his bed. So Mother jokes that the dog wants to go too. |
+
 ## ENGHL-G4-T4-02-03
 
 ### ENGHL-G4-T4-02-03-Q1: Choose one
@@ -4114,6 +4280,20 @@ The gap is shown as `___`.
 | Mix-up if a: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example an opposite or a word that only looks or sounds alike. |
 | Mix-up if b: DETAIL_MISREAD     | Picks a nearby detail from the text, table or picture instead of the one the question asks about.                               |
 | Mix-up if d: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example an opposite or a word that only looks or sounds alike. |
+
+### ENGHL-G4-T4-02-03-Q9: Choose one
+
+|                       | English                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t4-bottles                                                                                                          |
+| Question              | Why did the learners cut the bottles open?                                                                          |
+| Option a ✔            | to fill them with soil for the plants                                                                               |
+| Option b              | to make them small enough for the dump                                                                              |
+| Option c              | to sell the pieces at the market                                                                                    |
+| Option d              | to use them as bowls for soup                                                                                       |
+| Answer                | to fill them with soil for the plants                                                                               |
+| Hint                  | Read on. What did they do with the bottles straight after that?                                                     |
+| Why (after answering) | They filled the open bottles with soil and planted vegetables in them. A closed bottle cannot hold a growing plant. |
 
 ## ENGHL-G4-T4-04-01
 
@@ -4348,6 +4528,52 @@ The gap is shown as `___`.
 | Why (after answering)            | True. 'Teacher' is the stem 'teach' with the suffix -er, which means a person who does it. |
 | Mix-up if false: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).                                      |
 
+### ENGHL-G4-T4-04-02-Q9: Word bank
+
+|                                     | English                                                                                                  |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                            | The apples in the basket ___ ripe.                                                                       |
+| Option a                            | is                                                                                                       |
+| Option b                            | am                                                                                                       |
+| Option c ✔                          | are                                                                                                      |
+| Answer                              | are                                                                                                      |
+| Hint                                | What is ripe: the basket, or what lies in it?                                                            |
+| Why (after answering)               | The sentence is about the apples, and they are more than one. 'In the basket' only tells where they are. |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                    |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T4-04-02-Q10: Word bank
+
+|                                     | English                                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Question                            | One of the goats ___ over the fence every night.                                                                |
+| Option a                            | jump                                                                                                            |
+| Option b ✔                          | jumps                                                                                                           |
+| Option c                            | jumping                                                                                                         |
+| Answer                              | jumps                                                                                                           |
+| Hint                                | How many goats get over the fence?                                                                              |
+| Why (after answering)               | Only one goat does it, so the verb takes an s: one jumps. 'Of the goats' tells from which group.                |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                           |
+| Mix-up if c: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb or using -ing with no helping verb. |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T4-04-02-Q11: Word bank
+
+|                                     | English                                                                                   |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| Question                            | The boy with the red gloves ___ our goalkeeper.                                           |
+| Option a ✔                          | is                                                                                        |
+| Option b                            | are                                                                                       |
+| Option c                            | am                                                                                        |
+| Answer                              | is                                                                                        |
+| Hint                                | Leave out 'with the red gloves'. Who is left?                                             |
+| Why (after answering)               | The sentence is about one boy, so we say 'is'. The gloves only help you to see which boy. |
+| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.     |
+
+The gap is shown as `___`.
+
 ## ENGHL-G4-T4-04-03
 
 ### ENGHL-G4-T4-04-03-Q1: Word bank
@@ -4461,6 +4687,38 @@ The gap is shown as `___`.
 | Answer                              | waters                                                                                                          |
 | Hint                                | Gogo is one person, and this is something she does often.                                                       |
 | Why (after answering)               | In the present tense, one person takes a verb with -s: Gogo waters. 'Watering' needs a helping verb, like 'is'. |
+| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                           |
+| Mix-up if c: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb or using -ing with no helping verb. |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T4-04-03-Q9: Word bank
+
+|                                     | English                                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Question                            | My uncle ___ the news at seven every evening.                                                                   |
+| Option a                            | watch                                                                                                           |
+| Option b                            | watching                                                                                                        |
+| Option c ✔                          | watches                                                                                                         |
+| Answer                              | watches                                                                                                         |
+| Hint                                | Put 'he' in the place of 'my uncle'.                                                                            |
+| Why (after answering)               | My uncle is one person: he watches. After 'ch' the verb takes -es.                                              |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                           |
+| Mix-up if b: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb or using -ing with no helping verb. |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T4-04-03-Q10: Word bank
+
+|                                     | English                                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Question                            | The children ___ their lunch under the tree.                                                                    |
+| Option a ✔                          | eat                                                                                                             |
+| Option b                            | eats                                                                                                            |
+| Option c                            | eating                                                                                                          |
+| Answer                              | eat                                                                                                             |
+| Hint                                | 'Children' has no s. Is it one, or more than one?                                                               |
+| Why (after answering)               | 'The children' means more than one: they eat. So the verb has no s.                                             |
 | Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                           |
 | Mix-up if c: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb or using -ing with no helping verb. |
 

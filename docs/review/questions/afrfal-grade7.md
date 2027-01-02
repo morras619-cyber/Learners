@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade7.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-280 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+297 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33f: Afrikaans Eerste Addisionele Taal Grade 7, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -504,6 +504,26 @@ Written for this app, not copied from a book.
 >
 > Al die geld gaan na die Graad 7's se uitstappie na die dieretuin.\
 > Kom ondersteun ons, en bring jou maats saam!
+
+### Passage t4-tweedekans
+
+**Advertensie: Tweede Kans Fietse**
+
+> TWEEDE KANS FIETSE\
+> Moenie jou ou fiets weggooi nie. Bring dit na ons toe!
+>
+> Waar: Markstraat 12, agter die bakkery\
+> Oop: Dinsdag tot Saterdag, 09:00 tot 16:00
+>
+> Ons pryse:\
+>
+> - pap band regmaak: R40\
+> - remme stel: R60\
+> - hele fiets nasien: R180
+>
+> GRATIS: Op die eerste Saterdag van elke maand hou ons 'n klas vir kinders. Kom kyk hoe om 'n fiets reg te maak!
+>
+> Ruil jou ou fiets in en kry R100 af op 'n ander een.
 
 ## AFRFAL-G7-T1-02-01
 
@@ -1256,6 +1276,53 @@ The gap is shown as `___`.
 | Mix-up if b: IDIOM_MEANING_MIXED | Gee 'n idioom of spreekwoord die betekenis van 'n ander een, of kies een wat nie by die situasie pas nie.       |
 | Mix-up if c: IDIOM_MEANING_MIXED | Gee 'n idioom of spreekwoord die betekenis van 'n ander een, of kies een wat nie by die situasie pas nie.       |
 
+### AFRFAL-G7-T1-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die duiwe vlieg oor die dak.' Watter sin is in die verlede tyd?                                            |
+| Option a                 | Die duiwe sal oor die dak vlieg.                                                                            |
+| Option b                 | Die duiwe vlieg nou weer oor die dak.                                                                       |
+| Option c ✔               | Die duiwe het oor die dak gevlieg.                                                                          |
+| Option d                 | Die duiwe het oor die dak vlieg.                                                                            |
+| Answer                   | Die duiwe het oor die dak gevlieg.                                                                          |
+| Hint                     | Soek die sin met 'het' en ook 'n werkwoord met 'ge-'.                                                       |
+| Why (after answering)    | 'Het' en 'gevlieg' wys saam dat dit verby is.                                                               |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G7-T1-04-01-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die nuwe skoolsaal is in die toekomende tyd?                                                 |
+| Option a ✔               | Die werkers sal die deure verf.                                                                             |
+| Option b                 | Die werkers meng sement.                                                                                    |
+| Option c                 | Die werkers het die mure gebou.                                                                             |
+| Option d                 | Die werkers het 'n lang leer.                                                                               |
+| Answer                   | Die werkers sal die deure verf.                                                                             |
+| Hint                     | Watter werk moet nog gedoen word?                                                                           |
+| Why (after answering)    | 'Sal ... verf' wys dat die werk nog voorlê.                                                                 |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G7-T1-04-01-Q11: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Ayanda sal die kitaar stem.' Watter sin is in die verlede tyd?                                                                        |
+| Option a                 | Ayanda stem die kitaar.                                                                                                                |
+| Option b                 | Ayanda sal die kitaar gestem.                                                                                                          |
+| Option c                 | Ayanda het gestem die kitaar.                                                                                                          |
+| Option d ✔               | Ayanda het die kitaar gestem.                                                                                                          |
+| Answer                   | Ayanda het die kitaar gestem.                                                                                                          |
+| Hint                     | 'Sal' moet verander. Die werkwoord aan die einde ook.                                                                                  |
+| Why (after answering)    | 'Sal' word 'het', en 'stem' word 'gestem', aan die einde van die sin.                                                                  |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if c: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
 ## AFRFAL-G7-T1-04-02
 
 ### AFRFAL-G7-T1-04-02-Q1: Choose one
@@ -1495,6 +1562,54 @@ The gap is shown as `___`.
 | Why (after answering)            | Waar: Sipho is nie 'n dier nie. 'Haas' beteken hier iemand wat baie vinnig hardloop.                 |
 | Mix-up if false: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                         |
 
+### AFRFAL-G7-T1-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin is heeltemal in die verlede tyd?                                                                 |
+| Option a                 | Die baba huil, maar Pa het gesing.                                                                          |
+| Option b ✔               | Die baba het gehuil en Pa het gesing.                                                                       |
+| Option c                 | Die baba het gehuil en Pa sing nou.                                                                         |
+| Option d                 | Die baba sal huil en Pa sal sing.                                                                           |
+| Answer                   | Die baba het gehuil en Pa het gesing.                                                                       |
+| Hint                     | Daar is twee werkwoorde in elke sin. Toets albei.                                                           |
+| Why (after answering)    | 'Het gehuil' en 'het gesing' is albei verby.                                                                |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G7-T1-04-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die bibliotekaris pak die boeke uit.' Watter sin is in die toekomende tyd?                                                            |
+| Option a ✔               | Die bibliotekaris sal die boeke uitpak.                                                                                                |
+| Option b                 | Die bibliotekaris het die boeke uitgepak.                                                                                              |
+| Option c                 | Die bibliotekaris sal die boeke uitgepak.                                                                                              |
+| Option d                 | Die bibliotekaris sal uitpak die boeke.                                                                                                |
+| Answer                   | Die bibliotekaris sal die boeke uitpak.                                                                                                |
+| Hint                     | Soek 'sal'. 'Pak' en 'uit' word dan weer een woord.                                                                                    |
+| Why (after answering)    | 'Sal' wys vooruit. 'Uitpak' staan as een woord aan die einde, sonder '-ge-'.                                                           |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if d: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G7-T1-04-03-Q11: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die museum is in die verlede tyd?                                                            |
+| Option a                 | Die museum het ou treine.                                                                                   |
+| Option b                 | Die museum sal Sondag toe wees.                                                                             |
+| Option c ✔               | Die gids het stadig gepraat.                                                                                |
+| Option d                 | Die gids praat drie tale.                                                                                   |
+| Answer                   | Die gids het stadig gepraat.                                                                                |
+| Hint                     | 'Het' kan ook wys wat iemand besit. Soek 'het' saam met 'n ander werkwoord.                                 |
+| Why (after answering)    | 'Het' en 'gepraat' wys wat gebeur het. 'Het ou treine' sê wat nou daar is.                                  |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
 ## AFRFAL-G7-T1-04-04
 
 ### AFRFAL-G7-T1-04-04-Q1: Word bank
@@ -1616,6 +1731,36 @@ The gap is shown as `___`.
 | Mix-up if b: IDIOM_MEANING_MIXED | Gee 'n idioom of spreekwoord die betekenis van 'n ander een, of kies een wat nie by die situasie pas nie.            |
 | Mix-up if c: IDIOM_MEANING_MIXED | Gee 'n idioom of spreekwoord die betekenis van 'n ander een, of kies een wat nie by die situasie pas nie.            |
 | Mix-up if d: IDIOM_MEANING_MIXED | Gee 'n idioom of spreekwoord die betekenis van 'n ander een, of kies een wat nie by die situasie pas nie.            |
+
+### AFRFAL-G7-T1-04-04-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Nadine skryf oor gister: 'Ek help die buurvrou.' Hoe lyk haar sin in die verlede tyd?                       |
+| Option a                 | Ek sal die buurvrou môre help.                                                                              |
+| Option b ✔               | Ek het die buurvrou gehelp.                                                                                 |
+| Option c                 | Ek het die buurvrou help.                                                                                   |
+| Option d                 | Ek gehelp die buurvrou.                                                                                     |
+| Answer                   | Ek het die buurvrou gehelp.                                                                                 |
+| Hint                     | Het jy albei dele, en staan die deel met 'ge-' laaste?                                                      |
+| Why (after answering)    | 'Het' staan tweede en 'gehelp' staan laaste.                                                                |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G7-T1-04-04-Q10: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Hoekom lag jy?' Watter vraag is in die verlede tyd?                                                                                   |
+| Option a                 | Hoekom sal jy lag?                                                                                                                     |
+| Option b                 | Hoekom lag jy nou?                                                                                                                     |
+| Option c                 | Hoekom jy het gelag?                                                                                                                   |
+| Option d ✔               | Hoekom het jy gelag?                                                                                                                   |
+| Answer                   | Hoekom het jy gelag?                                                                                                                   |
+| Hint                     | Die vraagwoord staan eerste. Watter woord kom dan dadelik daarna?                                                                      |
+| Why (after answering)    | Ná 'hoekom' kom 'het', dan 'jy'. 'Gelag' staan aan die einde.                                                                          |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if c: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 
 ## AFRFAL-G7-T1-04-05
 
@@ -4332,6 +4477,53 @@ The gap is shown as `___`.
 | Why (after answering)         | Onwaar: die gedig sê 'Die deur staan oop'. Daar is altyd plek vir buurvrou, maat of vreemde gas. |
 | Mix-up if true: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.                        |
 
+### AFRFAL-G7-T4-02-04-Q9: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t4-tweedekans                                                             |
+| Question                 | Waar is die fietswinkel?                                                  |
+| Option a                 | voor die bakkery                                                          |
+| Option b ✔               | agter die bakkery                                                         |
+| Option c                 | in die mark                                                               |
+| Option d                 | langs die poskantoor                                                      |
+| Answer                   | agter die bakkery                                                         |
+| Hint                     | Soek die reël wat met 'Waar' begin.                                       |
+| Why (after answering)    | Die advertensie sê: 'Markstraat 12, agter die bakkery'.                   |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRFAL-G7-T4-02-04-Q10: Choose one
+
+|                           | Afrikaans                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t4-tweedekans                                                                                                       |
+| Question                  | Hoeveel kos dit om die remme te laat stel?                                                                          |
+| Option a ✔                | R60                                                                                                                 |
+| Option b                  | R40                                                                                                                 |
+| Option c                  | R100                                                                                                                |
+| Option d                  | R180                                                                                                                |
+| Answer                    | R60                                                                                                                 |
+| Hint                      | Soek die woord 'remme' onder 'Ons pryse'.                                                                           |
+| Why (after answering)     | Langs 'remme stel' staan R60.                                                                                       |
+| Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander getal, naam, plek of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander getal, naam, plek of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if d: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander getal, naam, plek of ding), nie die een waarna die vraag vra nie. |
+
+### AFRFAL-G7-T4-02-04-Q11: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t4-tweedekans                                                             |
+| Question                 | Wanneer is die gratis klas vir kinders?                                   |
+| Option a                 | elke Saterdag om 09:00                                                    |
+| Option b                 | elke Dinsdag ná skool                                                     |
+| Option c ✔               | op die eerste Saterdag van die maand                                      |
+| Option d                 | op die laaste Saterdag van die maand                                      |
+| Answer                   | op die eerste Saterdag van die maand                                      |
+| Hint                     | Soek die woord 'GRATIS' en lees die sin daarna.                           |
+| Why (after answering)    | Die klas is op die eerste Saterdag van elke maand.                        |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
 ## AFRFAL-G7-T4-04-01
 
 ### AFRFAL-G7-T4-04-01-Q1: Choose one
@@ -4453,6 +4645,54 @@ The gap is shown as `___`.
 | Hint                           | Lees die sin met elke voegwoord. Watter een pas by die betekenis én by die woordorde ná die gaping?                              |
 | Why (after answering)          | Sodat wys die doel: sy staan vroeg op sodat sy die bus kan haal. Ná sodat staan die werkwoord aan die einde.                     |
 | Mix-up if b: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T4-04-01-Q9: Word bank
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Ons gebruik kerse, ___ die krag is af.                                                                                                 |
+| Option a                       | of                                                                                                                                     |
+| Option b                       | omdat                                                                                                                                  |
+| Option c ✔                     | want                                                                                                                                   |
+| Answer                         | want                                                                                                                                   |
+| Hint                           | Die tweede deel gee die rede. Kyk waar 'is' staan.                                                                                     |
+| Why (after answering)          | 'Want' gee 'n rede, en 'is' bly op sy gewone plek. Met 'omdat' sou dit wees: omdat die krag af is.                                     |
+| Mix-up if a: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel).       |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T4-04-01-Q10: Word bank
+
+|                                | Afrikaans                                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Die brug is toe; ___ ry ons met 'n ander pad.                                                                                    |
+| Option a ✔                     | daarom                                                                                                                           |
+| Option b                       | omdat                                                                                                                            |
+| Option c                       | maar                                                                                                                             |
+| Answer                         | daarom                                                                                                                           |
+| Hint                           | Die brug is toe. Wat gebeur toe? Kyk ook na die woord ná die gaping.                                                             |
+| Why (after answering)          | Die ander pad is die gevolg. Ná 'daarom' kom die werkwoord, 'ry', dadelik.                                                       |
+| Mix-up if b: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T4-04-01-Q11: Word bank
+
+|                                | Afrikaans                                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Die skoene is mooi, ___ hulle is te klein.                                                                                       |
+| Option a                       | sodat                                                                                                                            |
+| Option b ✔                     | maar                                                                                                                             |
+| Option c                       | want                                                                                                                             |
+| Answer                         | maar                                                                                                                             |
+| Hint                           | Een deel is goeie nuus. Is die ander deel ook goeie nuus?                                                                        |
+| Why (after answering)          | 'Maar' wys die verskil: mooi, en tog te klein.                                                                                   |
+| Mix-up if a: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
 | Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
 
 The gap is shown as `___`.
@@ -4701,6 +4941,54 @@ The gap is shown as `___`.
 | Mix-up if a: ADVERB_KIND_MIXED   | Verwar die soorte bywoorde en bywoordelike bepalings: tyd (wanneer?), plek (waar?) en wyse (hoe?).                          |
 | Mix-up if b: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
 | Mix-up if c: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
+
+### AFRFAL-G7-T4-04-03-Q9: Word bank
+
+|                                | Afrikaans                                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Die battery is pap, ___ kan ons nie die radio aanskakel nie.                                                                     |
+| Option a ✔                     | dus                                                                                                                              |
+| Option b                       | want                                                                                                                             |
+| Option c                       | omdat                                                                                                                            |
+| Answer                         | dus                                                                                                                              |
+| Hint                           | Die battery is pap. Wat is die gevolg? Kyk ook waar 'kan' staan.                                                                 |
+| Why (after answering)          | Die stil radio is die gevolg, en 'dus' wys 'n gevolg. Ná 'want' sou hier staan: ons kan nie.                                     |
+| Mix-up if b: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T4-04-03-Q10: Word bank
+
+|                                | Afrikaans                                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Kies net een kleur vir die muur: blou ___ groen.                                                                                 |
+| Option a                       | want                                                                                                                             |
+| Option b                       | en                                                                                                                               |
+| Option c ✔                     | of                                                                                                                               |
+| Answer                         | of                                                                                                                               |
+| Hint                           | Hoeveel kleure mag jy kies?                                                                                                      |
+| Why (after answering)          | 'Of' gee 'n keuse tussen twee dinge. 'En' sou albei kleure beteken.                                                              |
+| Mix-up if a: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
+| Mix-up if b: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T4-04-03-Q11: Word bank
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Die kinders het gejuig ___ die reën eindelik gekom het.                                                                                |
+| Option a                       | want                                                                                                                                   |
+| Option b ✔                     | omdat                                                                                                                                  |
+| Option c                       | daarom                                                                                                                                 |
+| Answer                         | omdat                                                                                                                                  |
+| Hint                           | Die reën is die rede. Kyk waar 'het' in die tweede deel staan.                                                                         |
+| Why (after answering)          | 'Omdat' gee die rede en stuur 'het' na die einde van die sin.                                                                          |
+| Mix-up if a: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat nie die verband tussen die twee dele wys nie (maar = teenstelling, want = rede, of = keuse, sodat = doel).       |
+
+The gap is shown as `___`.
 
 ## AFRFAL-G7-T4-04-04
 

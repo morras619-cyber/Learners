@@ -93,7 +93,7 @@ Key:
 
 ```
 Child: Maths > Grade 6 fractions (kids/topics/[topicId])
-  -> startCheckup  (checkup.ts)            2 questions per skill; week-later re-check mixed in
+  -> startCheckup  (checkup.ts)            2 questions per skill (no story while a skill read apart is still being learnt or has just slipped: stories.ts); week-later re-check mixed in
   -> each answer: submitDx -> markDx      stored as an Attempt: right/wrong, "not sure", mix-up
                                           shown, kind, hint or example shown
   -> up to 4 follow-ups (followUpFor)

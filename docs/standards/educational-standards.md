@@ -9,6 +9,8 @@ These standards are for **developers and reviewers** (the Claude Code agents in 
 and the main session). They describe how we build and check Learners. They are not shown to
 parents or children.
 
+Writing or checking a lesson that serves many questions: also read [lesson-writing.md](lesson-writing.md).
+
 ---
 
 ## 0. Accuracy and trust come first (founder, 10 December 2026)
