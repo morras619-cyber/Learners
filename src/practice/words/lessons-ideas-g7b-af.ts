@@ -15,7 +15,7 @@ const idea = (kind: IdeaKind, prompt: string, ...steps: WordLesson["steps"]): Wo
 export const G7_LATER_IDEAS_AF: WordLesson[] = [
   idea(
     "idea-adapted",
-    "'n Pikkewyn swem in yskoue water. Hoekom verkluim dit nie?",
+    "'n Pikkewyn swem in yskoue water. Hoekom verkluim hy nie?",
     tell(
       "Kyk na die lyf, en vra waarvoor elke deel goed is.",
       "Digte, olierige vere: hou koue water uit",
@@ -25,10 +25,10 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
       card(
         "Dit bly 'n lyf vir koue water.",
         true,
-        "Ja. Dit kry nie 'n ander lyf omdat dit een nodig het nie. Sy lyf pas by koue water.",
+        "Ja. Hy kry nie 'n ander lyf omdat hy een nodig het nie. Sy lyf pas by koue water.",
       ),
       card(
-        "Dit verloor gou sy vet en vere.",
+        "Hy verloor gou sy vet en vere.",
         false,
         "'n Nuwe lyf kom nie omdat jy dit nodig het nie. 'n Soort verander net oor baie geslagte.",
       ),
@@ -77,7 +77,11 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
         true,
         "Dit is wat lewende dinge doen. Dit maak nie saak dat hulle piepklein is nie.",
       ),
-      card("Nee, dit is te klein.", false, "Grootte besluit nie. Kyk wat dit met die suiker doen."),
+      card(
+        "Nee, dit is te klein.",
+        false,
+        "Dit hang nie van grootte af nie. Kyk wat dit met die suiker doen.",
+      ),
       card("Nee, dit is nie 'n dier of 'n plant nie.", false, "Dit is waar. Kyk nou wat dit doen."),
     ]),
     tell("Nou jy. Leef en vermeerder dit? Het jy 'n mikroskoop nodig om dit te sien?"),
@@ -110,12 +114,12 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
     ),
     tryOut("'n Tuinslak het 'n skulp en die naakslak nie. Is hulle in een groep?", [
       card(
-        "Ja, albei se lywe is sag.",
+        "Ja, albei het 'n sagte lyf.",
         true,
         "Albei is weekdiere (molluske). Baie van hulle het 'n skulp, maar nie almal nie.",
       ),
       card(
-        "Nee, die skulp besluit.",
+        "Nee, die skulp bepaal dit.",
         false,
         "Kyk binne-in die skulp: dieselfde sagte lyf sonder pote met gewrigte.",
       ),
@@ -150,7 +154,7 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
     tell(
       "Die twee groepe het name.",
       "gimnosperm: naakte saad, geen vrug daarom nie",
-      "angiosperm: saad toe, binne-in 'n vrug",
+      "angiosperm: saad wat in 'n vrug toegemaak is",
     ),
     tell("Nou jy. Kry hierdie plant ooit blomme of vrugte? Of het dit keëls?"),
   ),
@@ -158,7 +162,7 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
     "idea-seed-leaves",
     "Gars of tamatie: watter een se saad het een saadlob?",
     tell(
-      "Jy hoef nie die saad oop te maak nie. Drie leidrade loop saam.",
+      "Jy hoef nie die saad oop te maak nie. Drie leidrade hoort bymekaar.",
       "Gars: lang, dun blare met lyne langs mekaar",
       "Gars: 'n bos dun wortels, almal ewe dik",
       "Gars: een saadlob, 'n eensaadlobbige",
@@ -210,7 +214,7 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
     tryOut("'n Alkali is 'n basis wat oplos. Watter een is dit?", [
       card("Die wassoda", true, "Dit is 'n basis, en dit los op. Albei moet waar wees."),
       card("Die fyn eierdop", false, "Dit is 'n basis, maar dit los nie op nie."),
-      card("Al twee", false, "Al twee is basisse. Maar net een los op."),
+      card("Albei", false, "Albei is basisse. Maar net een los op."),
     ]),
     tell("Nou jy. Is dit 'n basis? Vra dan: los dit op, en kan dit my vel seermaak?"),
   ),
@@ -250,14 +254,14 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
       "Gezoem",
       "Warm motor",
     ),
-    tryOut("Hoekom het iemand hierdie masjien gekoop? Tik waarvoor dit is.", [
+    tryOut("Hoekom het iemand hierdie masjien gekoop? Tik op die rede.", [
       card(
         "Die trommel wat draai",
         true,
         "Om die wasgoed te beweeg, is sy werk. Daardie uitset is dus nuttig.",
       ),
       card("Die gezoem", false, "Dit zoem, maar niemand koop dit vir die geraas nie."),
-      card("Die warm motor", false, "Die motor word warm, maar dit was niks skoon nie."),
+      card("Die warm motor", false, "Die motor word warm, maar dit maak nie die klere skoon nie."),
     ]),
     tell("Nou jy. Waarvoor is hierdie ding? Dit is sy nuttige uitset."),
   ),

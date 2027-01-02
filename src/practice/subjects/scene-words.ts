@@ -125,7 +125,7 @@ export const SAY_AF: typeof SAY_EN = {
   north: "Noord is bo.",
   rose: (list: S) => `'n Kompas met hierdie letters: ${list}. Noord is bo.`,
   scale: (one: S) => `1 cm op die kaart staan vir ${one} km.`,
-  real: (km: S) => `Die twee dorpe is regtig ${km} km uitmekaar.`,
+  real: (km: S) => `Die twee dorpe is in werklikheid ${km} km uitmekaar.`,
   line: (cm: S, n: S) => `Die lyn tussen die dorpe is ${cm} cm lank. Getel: ${n}.`,
   strip: (n: S) => `Merkies gemaak: ${n}.`,
   mark: (cm: S) => `Die tweede merkie is by ${cm} cm op die lynskaal.`,

@@ -122,7 +122,7 @@ const jonk: WordLesson[] = [
     prompt: "Ma vat 'n flits om die bok te soek. Waar is die son?",
     steps: [
       tell(
-        "Die son maak dit vir ons dag. Ons draai weg daarvan, en dit word donker.",
+        "Die son maak dit vir ons dag. Ons draai daarvan weg, en dit word donker.",
         "son kom op → dag → son gaan onder → donker",
       ),
       tryOut("Ma het buite 'n flits nodig. Waar is die son nou?", [
@@ -190,7 +190,7 @@ const jonk: WordLesson[] = [
       ]),
       tryOut("Jy het geen kloue en geen snawel nie. Dit is koud. Wat soek jy?", [
         card("'n snawel om te leen", false, "Niemand leen dit uit nie. Wat is klaar daar vir jou?"),
-        card("'n plek wat klaar daar is", true, "Ja. Jy kan nie een maak nie, so jy soek rond."),
+        card("'n plek wat klaar daar is", true, "Ja. Jy kan nie een maak nie, dus soek jy rond."),
       ]),
       tell("Nou is jy die dier in jou vraag. Wat kan jou lyf doen?"),
     ],
@@ -287,7 +287,7 @@ const jonk: WordLesson[] = [
         card("'n groot, ryp pampoen", false, "Dit neem maande. Wat kom eerste?"),
         card("'n klein groen plantjie", true, "Ja. Daardie plat ding was dus 'n saad."),
       ]),
-      tell("Nou jou vraag. Waar in die rondte is jy? Wat kom voor dit, en wat daarna?"),
+      tell("Nou jou vraag. Waar in die rondte is jy? Wat was daar eers, en wat daarna?"),
     ],
     another: [
       tell("Nog 'n manier: jy is 'n speurder. Is dit 'n saad, of lyk dit net so?"),
@@ -318,7 +318,7 @@ const jonk: WordLesson[] = [
       tell("Nog 'n manier: jy het twee flesse. Een is groot en een is klein."),
       tryOut("Die klein fles is vir nou en dan. Wat gaan daarin?", [
         card("spinasie", false, "Spinasie help jou om gesond te bly. Jy mag dit dikwels eet."),
-        card("fudge", true, "Ja. 'n Bietjie nou en dan is reg."),
+        card("fudge", true, "Ja. 'n Bietjie nou en dan is in orde."),
       ]),
       tell("Nou sit jy die kos in jou vraag in 'n fles. Hoekom daardie een?"),
     ],
@@ -329,7 +329,7 @@ const jonk: WordLesson[] = [
     prompt: "Gaar pasta en droë pasta staan in die kombuis. Watter een word eerste sleg?",
     steps: [
       tell(
-        "Kieme maak kos sleg. Kieme leef, en daarom het hulle goed nodig.",
+        "Kieme maak kos sleg. Kieme leef, en daarom het hulle sekere dinge nodig.",
         "warm en nat → baie meer kieme",
         "koud → kieme groei amper nie",
         "droog → kieme kan nie drink nie",

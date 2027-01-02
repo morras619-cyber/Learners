@@ -27,7 +27,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
       card(
         "Dit kan nooit groei nie.",
         false,
-        "Dit lê in die grond met water by. Dit is wat 'n saad nodig het.",
+        "Dit lê in die grond, en daar is water. Dit is wat 'n saad nodig het.",
       ),
     ]),
     tell(
@@ -117,7 +117,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
       "Drie name sê vir jou wat 'n dier eet.",
       "Net plante: [herbivoor]",
       "Net ander diere: dan is dit die derde naam",
-      "Albei soorte kos: [omnivoor]",
+      "Albei soorte voedsel: [omnivoor]",
     ),
     tryOut("Uile eet rotte, en rotte eet mielies. Wat as die mielies opraak?", [
       card(
@@ -128,7 +128,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
       card("Vir die uil verander niks.", false, "Wat eet die uil? En wat eet daardie dier?"),
       card("Die uil sal gras eet.", false, "'n Uil kan nie van plante leef nie. Wat eet hy?"),
     ]),
-    tell("Nou jy. Wat eet hierdie dier, en wat het sy kos voor dit geëet?"),
+    tell("Nou jy. Wat eet hierdie dier, en wat het daardie kos self geëet?"),
   ),
   idea(
     "idea-food-chain",
@@ -155,8 +155,8 @@ export const G5_IDEAS_AF: WordLesson[] = [
       ),
     ]),
     tell(
-      "Gaan terug na die begin en vra: wie het die eerste kos gemaak?",
-      "'n Akkerboom maak sy eie kos met lig van die Son.",
+      "Gaan terug na die begin en vra: wie het die eerste voedsel gemaak?",
+      "'n Akkerboom maak sy eie voedsel met lig van die Son.",
       "Kan 'n eekhoring dit doen? Kan 'n arend?",
     ),
     tell("Nou jy. Sê by elke pyltjie: word geëet deur. Watter kant toe gaan die kos?"),

@@ -165,7 +165,7 @@ export const NST_IDEAS_AF: WordLesson[] = [
     tell(
       "Dink aan die deeltjies as kinders by die skool.",
       "Vaste stof: almal in rye in hul banke, hulle wriemel net",
-      "Vloeistof: 'n vol klaskamer, almal skuur verby mekaar",
+      "Vloeistof: 'n vol klaskamer, almal skuur by mekaar verby",
       "Gas: 'n paar kinders wat oor 'n hele sportveld hardloop",
     ),
     tryOut("Watter prentjie is soos 'n glas melk?", [
@@ -193,7 +193,7 @@ export const NST_IDEAS_AF: WordLesson[] = [
         "Niks het weggeraak nie. Die sout is nog daar, in stukkies te klein om te sien.",
       ),
       card("200 g", false, "Dan sou die sout weg wees. Maar jy kan dit nog proe."),
-      card("190 g", false, "Niks is uitgehaal nie, so dit kan nie ligter word nie."),
+      card("190 g", false, "Niks is uitgehaal nie, dus kan dit nie ligter word nie."),
     ]),
     tell(
       "Proe die water bo, in die middel en onder. Dit is oral ewe sout.",
@@ -206,21 +206,21 @@ export const NST_IDEAS_AF: WordLesson[] = [
     "Badsout is in water opgelos, en blomblare dryf daarin. Hoe kry jy elkeen uit?",
     tell(
       "Vra eers hoe klein die stukkies is.",
-      "Blomblare: jy kan hulle sien, so 'n lap kan hulle vang",
+      "Blomblare: jy kan hulle sien, dus kan 'n lap hulle vang",
       "Opgeloste badsout: veels te klein om te vang",
     ),
     tryOut("Die blomblare is uit. Hoe kry jy die badsout terug?", [
       card(
         "Laat die bak in die son uitdroog.",
         true,
-        "Die water gaan die lug in. Die badsout kan nie, so dit bly in die bak.",
+        "Die water gaan die lug in. Die badsout kan nie, dus bly dit in die bak.",
       ),
       card(
         "Gebruik 'n lap met fyner gaatjies.",
         false,
         "Wat opgelos is, gaan saam met die water deur die fynste lap.",
       ),
-      card("Wag dat dit afsak.", false, "Dit is opgelos, so dit is deur al die water versprei."),
+      card("Wag dat dit afsak.", false, "Dit is opgelos, dus is dit deur al die water versprei."),
     ]),
     tell("Nou jy. Kan jy die stukkies sien, of is hulle opgelos? Kies dan die manier."),
   ),
@@ -241,7 +241,7 @@ export const NST_IDEAS_AF: WordLesson[] = [
       card(
         "Hierdie kind kan nooit in 'n bus ry nie.",
         false,
-        "Die eerste 60 kon. Hierdie een is net soos hulle.",
+        "Die eerste 60 kon. Hierdie kind is net soos hulle.",
       ),
       card(
         "Die bestuurder moet 'n bietjie langer wag.",
@@ -310,12 +310,12 @@ export const NST_IDEAS_AF: WordLesson[] = [
   idea(
     "idea-power-station",
     "'n Windplaas brand niks nie. Hoe wek dit tog elektrisiteit op?",
-    inOrder("Tik wat by die windplaas gebeur, in volgorde.", [
+    inOrder("Tik op wat by die windplaas gebeur, in die regte volgorde.", [
       card("Wind stoot die lemme.", true, "Ja. Iets moet eers stoot."),
       card(
         "Die draaiende lemme laat 'n generator draai.",
         true,
-        "Die draai gaan van een deel na die volgende.",
+        "Die draaibeweging gaan van een deel na die volgende.",
         "Wat laat die lemme draai? Dit kom eerste.",
       ),
       card(
@@ -371,7 +371,7 @@ export const NST_IDEAS_AF: WordLesson[] = [
     tryOut("'n Danser staan op een plek en draai in die rondte. Wat doen sy?", [
       card("Sy roteer.", true, "Sy draai om haarself, soos die tol."),
       card("Sy wentel.", false, "Dan moes sy om iets anders gegaan het, soos die atleet."),
-      card("Sy doen albei.", false, "Sy bly op een plek, so sy gaan om niks anders nie."),
+      card("Sy doen albei.", false, "Sy bly op een plek, dus gaan sy om niks anders nie."),
     ]),
     tell(
       "Die Aarde doen albei, maar die een duur baie langer as die ander.",

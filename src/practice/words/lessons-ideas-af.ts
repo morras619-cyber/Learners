@@ -47,7 +47,7 @@ const lessons = mixed([
   idea(
     "idea-pollen",
     "Hoe kom daar ertjies in die peul van 'n ertjieplant?",
-    inOrder("Tik die stappe in die volgorde waarin hulle gebeur.", [
+    inOrder("Tik op die stappe in die volgorde waarin hulle gebeur.", [
       card("Stuifmeel val op die stempel.", true, "Ja, eers moet die stuifmeel daar aankom."),
       card(
         "'n Manlike geslagsel smelt saam met die eiersel.",
@@ -252,7 +252,7 @@ const lessons = mixed([
   idea(
     "idea-fossil",
     "Hoe het sonlig in 'n stuk steenkool gekom?",
-    inOrder("Tik die storie van steenkool in volgorde.", [
+    inOrder("Tik op die dele van die steenkoolstorie in die regte volgorde.", [
       card("'n Plant neem sonlig in.", true, "Ja. Die energie begin hier, lank gelede."),
       card(
         "Die plant gaan dood en word begrawe.",
@@ -274,14 +274,14 @@ const lessons = mixed([
       ),
     ]),
     tryOut("Watter begrawe plante word steenkool?", [
-      card("dié onder baie swaar lae", true, "Dit moet diep begrawe wees, onder baie lae."),
+      card("dié onder baie swaar lae", true, "Hulle moet diep begrawe wees, onder baie lae."),
       card(
         "net die baie grotes",
         false,
         "Dit is nie die rede nie. Steenkool het ook uit baie klein blare gevorm.",
       ),
     ]),
-    tell("Nou jy. Oor watter deel van die storie van steenkool vra die vraag?"),
+    tell("Nou jy. Oor watter deel van die steenkoolstorie gaan die vraag?"),
   ),
   idea(
     "idea-energy-kind",
@@ -359,7 +359,7 @@ const lessons = mixed([
     "Jou voete is op 'n warmwatersak in die bed. Hoe kom die hitte by hulle?",
     tell(
       "Hitte beweeg op drie maniere. Vra wat tussen die warm ding en die ander een is.",
-      "Deur 'n vaste stof, of waar dinge raak: [geleiding]",
+      "Deur 'n vaste stof, of waar dinge mekaar raak: [geleiding]",
       "Warm vloeistof of gas beweeg saam: [konveksie]",
       "Reguit oor 'n gaping: [straling]",
     ),
@@ -445,7 +445,7 @@ const lessons = mixed([
       ),
     ]),
     tell("Alles wat ingaan, kom weer uit, in dele.", "energie in = nuttige deel + vermorste deel"),
-    tell("Nou jy. Waarvoor is die masjien? Al die ander energie wat uitkom, is vermors."),
+    tell("Nou jy. Waarvoor is die masjien? Al die ander energie wat uitkom, is vermorste energie."),
   ),
   idea(
     "idea-seasons",

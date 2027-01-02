@@ -75,8 +75,8 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         card("buite albei", false, "Dan sou dit glad nie 'n blom wees nie."),
       ]),
       tell(
-        "Doen dit nou met goed wat iemand bymekaargegooi het.",
-        "die groot sirkel: twee of meer goed in een pot",
+        "Doen dit nou met dinge wat iemand bymekaargegooi het.",
+        "die groot sirkel: twee of meer dinge in een pot",
         "die klein sirkel binne-in: een het in die ander opgelos",
       ),
       tell("Nou jy. Is dit in die groot sirkel? Is dit ook in die klein een?"),
@@ -84,11 +84,11 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     [
       tell(
         "Nog 'n manier: vra twee vrae, altyd in hierdie volgorde.",
-        "1. Is daar twee of meer goed in?",
+        "1. Is daar twee of meer dinge in?",
         "2. Het een daarvan in die ander opgelos?",
       ),
       tryOut("Neute en rosyne lê in een bak. Wat antwoord jy?", [
-        card("ja, en dan nee", true, "Ja. Twee goed, maar jy kan nog elke rosyntjie uitsoek."),
+        card("ja, en dan nee", true, "Ja. Twee dinge, maar jy kan nog elke rosyntjie uitsoek."),
         card(
           "ja, en dan ja",
           false,
@@ -223,7 +223,9 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
           "Daar is net lemoen in. Niemand het 'n stokkie daarin gesteek nie.",
         ),
       ]),
-      tell("Nou jy. Sit die Aarde in die lemoen se plek. Waar begin, gaan en eindig sy lyn?"),
+      tell(
+        "Nou jy. Die Aarde is nou die lemoen. Waar begin sy lyn, waardeur gaan dit en waar eindig dit?",
+      ),
     ],
     [
       tell(
@@ -253,7 +255,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     "'n Heiningpaal leun 'n bietjie. Van waar af meet jy hoeveel?",
     [
       tell(
-        "Dink aan 'n streep wat van die paal se voet af reguit op gaan. Begin daar.",
+        "Dink aan 'n streep wat van die paal se voet af reguit boontoe gaan. Begin daar.",
         "paal op daardie streep: 0°",
         "paal plat in die gras: 90°",
       ),
@@ -287,7 +289,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
       tell(
         "Spaar beteken nie dat jy sonder iets moet klaarkom nie. Vra twee dinge.",
         "Kry ek nog wat ek wil hê?",
-        "Vat dit minder elektrisiteit?",
+        "Gebruik dit minder elektrisiteit?",
       ),
       tryOut("Hoeveel water gooi jy in?", [
         card("een koppie", true, "Ja. Jy kry dieselfde tee, en die ketel is korter aan."),
@@ -298,7 +300,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         ),
       ]),
       tell("Daar is nog 'n manier: stop wat loop terwyl niemand iets daaraan het nie."),
-      tell("Nou jy. Word die werk nog gedoen? Vat dit minder, of meer? Of is dit verniet aan?"),
+      tell("Nou jy. Word die werk nog gedoen? Gebruik dit minder, of meer? Of is dit verniet aan?"),
     ],
     [
       tell("Nog 'n manier: staan voor die kragmeter en kyk hoe die syfers loop."),
@@ -499,7 +501,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
       tell(
         "Een ding alleen bewys dus niks nie. Iets wat lewe, doen al hierdie dinge, elk op sy eie manier.",
       ),
-      tryOut("Jy kom ná 'n maand terug. Wat kan jy sien het die regte muis gedoen?", [
+      tryOut("Jy kom ná 'n maand terug. Wat sien jy nou aan die regte muis?", [
         card("Hy is groter as tevore.", true, "Ja. Die speelding is nog net so klein."),
         card(
           "Hy is 'n ander kleur geverf.",

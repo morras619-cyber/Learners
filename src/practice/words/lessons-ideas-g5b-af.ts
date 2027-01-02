@@ -57,7 +57,7 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
     "idea-new-material",
     "Jy meng meel, melk en eiers en bak 'n pannekoek. Kan jy die meel terugkry?",
     tell(
-      "Beskryf dit voor en ná die tyd. Gebruik elke keer dieselfde soort woorde.",
+      "Beskryf dit vooraf en daarna. Gebruik elke keer dieselfde soort woorde.",
       "Voor: los wit poeier, dun melk en eier",
       "Ná: een plat, sagte stuk wat jy kan oprol",
     ),
@@ -74,7 +74,7 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
       ),
       card("Niks het verander nie.", false, "Kan jy 'n koppie meel en melk oprol?"),
     ]),
-    tell("Nou jy. Hoe het dit voor die tyd gevoel? Hoe voel dit daarna? Is dit dieselfde?"),
+    tell("Nou jy. Hoe het dit eers gevoel? Hoe voel dit daarna? Is dit dieselfde?"),
   ),
   idea(
     "idea-stored-energy",
@@ -126,7 +126,7 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
       card(
         "Dit kan nie verder nie.",
         true,
-        "Dit het 'n pad nodig wat heel rondom gaan, sonder 'n gaping.",
+        "Dit het 'n pad nodig wat reg rondom gaan, sonder 'n gaping.",
       ),
       card(
         "Dit spring oor die gaping.",
@@ -139,7 +139,7 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
       "Spoor sonder 'n gaping: die trein ry",
       "Spoor met 'n gaping: die trein staan stil",
     ),
-    tell("Nou jy. Volg die pad met jou vinger. Gaan dit heel rondom, of is daar 'n gaping?"),
+    tell("Nou jy. Volg die pad met jou vinger. Gaan dit reg rondom, of is daar 'n gaping?"),
   ),
   idea(
     "idea-power-source",
@@ -197,7 +197,7 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
       card("niks, net nog water", false, "Dan sou die water niks hê om op te lê nie."),
     ]),
     tell(
-      "Dink aan 'n lemoen se skil. Dit gaan heel rondom, sonder gate.",
+      "Dink aan 'n lemoen se skil. Dit gaan reg rondom, sonder gate.",
       "knoppe en holtes, maar een skil",
       "los stukkies en harde klip: albei is skil",
     ),
@@ -255,7 +255,7 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
       card(
         "Die sand en grond sink af.",
         true,
-        "Water wat beweeg, kan hulle dra. Wanneer die water stiller word, sak hulle na die bodem.",
+        "Water wat beweeg, kan hulle dra. Wanneer die water stiller word, sink hulle na die bodem.",
       ),
       card(
         "Hulle bly vir altyd dryf.",

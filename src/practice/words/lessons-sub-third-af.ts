@@ -32,7 +32,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
           card("Ja, net soos ons", false, "Kyk op die bord. Waarmee sou die yskas werk?"),
         ],
       ),
-      tryOut("Watter antwoord slaag vir albei vrae?", [
+      tryOut("Watter antwoord kry by albei vrae 'n ja?", [
         card("hang dit in die koel put", true, "Ja. Die put was daar, en diep onder is dit koel."),
         card("bestel ys met 'n app", false, "Wie het 'n app gehad toe Ouma klein was?"),
       ]),
@@ -52,14 +52,14 @@ export const SUB_THIRD_AF: WordLesson[] = [
         "Die fliek wys 'n mark 300 jaar gelede. Wat moet uit die prent?",
         [
           card("die winkeltrollie", true, "Ja. Niemand het toe al een gemaak nie."),
-          card("die kleipotte", false, "Mense het dit lank voor die tyd al gemaak. Kyk weer."),
+          card("die kleipotte", false, "Mense het dit lank voor daardie tyd al gemaak. Kyk weer."),
         ],
       ),
       tryOut("'n Vrou in die fliek koop 'n mandjie. Wat mag nie in haar hand wees nie?", [
         card("'n bankkaart", true, "Ja. Niemand het toe al een gehad nie."),
         card("'n munt", false, "Munte is ouer as dit. Soek iets wat later gekom het."),
       ]),
-      tell("Nou verfilm jou vraag. Wie is daar, wanneer is dit, en wat moet uit die prent?"),
+      tell("Nou verfilm jy jou vraag. Wie is daar, wanneer is dit, en wat moet uit die prent?"),
     ],
   },
   {
@@ -104,7 +104,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("aansteek en oppas", true, "Ja. Laer af doen mense meer van die werk."),
         card("niks nie", false, "Wie sorg dat die vlam nie uitgaan nie?"),
       ]),
-      tell("Nou teken die trap vir jou vraag. Stap af na die eerste een. Wat is daar weg?"),
+      tell("Nou teken jy die trap vir jou vraag. Stap af na die eerste een. Wat is daar weg?"),
     ],
   },
   {
@@ -132,7 +132,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         "brandstof: dit raak op, en die enjin gee dampe af",
         "lug: party dae staan dit stil",
       ),
-      tell("Nou soek die stoot in jou vraag. Waar kom dit vandaan, en wat het dit nodig?"),
+      tell("Nou soek jy die stoot in jou vraag. Waar kom dit vandaan, en wat het dit nodig?"),
     ],
     another: [
       tell("'n Ander manier: jy is 'n werktuigkundige. Almal bring vir jou iets wat nie loop nie."),
@@ -144,7 +144,9 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("iemand wat stoot", true, "Ja. Daar is geen motor in nie. 'n Mens is die motor."),
         card("'n nuwe battery", false, "Waar sou jy dit insit? Kyk na die handvatsels."),
       ]),
-      tell("Nou bring jou vraag na die werkswinkel. Soek 'n motor, 'n tenk of iemand se spiere."),
+      tell(
+        "Nou bring jy jou vraag na die werkswinkel. Soek 'n motor, 'n tenk of iemand se spiere.",
+      ),
     ],
   },
   {
@@ -167,7 +169,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("of dit geverf is", false, "Gee die bokke om? Dink weer aan die vrag."),
       ]),
       tell(
-        "Nou sit drie dinge langs mekaar: die vrag, die pad en hoe gou dit daar moet wees. Wat pas?",
+        "Nou sit jy drie dinge langs mekaar: die vrag, die pad en hoe gou dit daar moet wees. Wat pas?",
       ),
     ],
     another: [
@@ -183,7 +185,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("sand vir die volgende dorp", true, "Ja. Dit is veels te ver vir een mens."),
         card("sand vir die tuin", false, "Dit is 'n klein vrag en 'n kort pad: net reg."),
       ]),
-      tell("Nou wees elke voertuig in jou vraag. Wat sê dit van die vrag en die pad?"),
+      tell("Nou is jy elke voertuig in jou vraag. Wat sê dit van die vrag en die pad?"),
     ],
   },
   {
@@ -205,12 +207,12 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("die lug", true, "Ja. Daarom hoor almal wat naby is, dit dadelik."),
         card("'n vel papier", false, "Niemand bring vir jou iets nie. Wat is tussen julle?"),
       ]),
-      tell("Nou vra die drie dinge oor jou vraag. Wat kan hierdie boodskap doen, en wat nie?"),
+      tell("Nou vra jy die drie dinge oor jou vraag. Wat kan hierdie boodskap doen, en wat nie?"),
     ],
     another: [
       tell("'n Ander manier: wees self die boodskap, en gaan saam op reis."),
       tryOut("Jy is 'n briefie wat in die klas aangegee word. Hoe kom jy daar?", [
-        card("van hand tot hand", true, "Ja. Jy is papier, so iemand moet jou dra."),
+        card("van hand tot hand", true, "Ja. Jy is papier, dus moet iemand jou dra."),
         card("dadelik by almal", false, "Daar is net een van jou. Wie hou jou nou vas?"),
       ]),
       tryOut("Jy is 'n skree oor die speelgrond. Wie kry jou?", [
@@ -221,7 +223,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         ),
         card("een maat in 'n ander dorp", false, "Hoe ver kom 'n skree?"),
       ]),
-      tell("Nou wees die boodskap in jou vraag. Wie of wat dra jou, en hoe lank vat dit?"),
+      tell("Nou is jy die boodskap in jou vraag. Wie of wat dra jou, en hoe lank vat dit?"),
     ],
   },
   {
@@ -249,7 +251,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("vashou en mooi kyk", true, "Ja. Iemand het dit gemaak en iemand het dit gedra."),
         card("die woorde daarop lees", false, "Daar is nie woorde nie. Waarvan is dit gemaak?"),
       ]),
-      tell("Nou vra van elke ding in jou vraag: vashou, kyk, lees, luister, of mense dophou?"),
+      tell("Nou vra jy van elke ding in jou vraag: vashou, kyk, lees, luister, of mense dophou?"),
     ],
     another: [
       tell(
@@ -266,7 +268,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("op tafel 3", true, "Ja. Iemand het dit geskryf, en jy kan dit lees."),
         card("by die deur uit", false, "Die name kom uit 1920. Wat staan op die papier?"),
       ]),
-      tell("Nou dra alles in jou vraag die kamer in. Waar pas dit, en hoekom daar?"),
+      tell("Nou dra jy alles in jou vraag die kamer in. Waar pas dit, en hoekom daar?"),
     ],
   },
   {
@@ -284,14 +286,14 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("die 6de", false, "Die 6de hou by die jaar 600 op. Waar is 650?"),
       ]),
       tell(
-        "Hoeveel tyd lê tussen twee jare? Trek die klein een van die groot een af.",
+        "Hoeveel tyd lê tussen twee jare? Trek die kleiner een van die groter een af.",
         "van 650 tot 850: 850 − 650 = 200 jaar",
       ),
       tryOut("In geskiedenis sê ons dikwels 'omtrent'. Watter een is omtrent 200 jaar?", [
         card("190 jaar", true, "Ja. Dit is naby aan 200."),
         card("20 000 jaar", false, "Tel die nulle. Dit is honderd keer so lank."),
       ]),
-      tell("Nou skryf jou jare op 'n lyn. Tel die honderde, en kyk goed na die nulle."),
+      tell("Nou skryf jy jou jare op 'n lyn. Tel die honderde, en kyk goed na die nulle."),
     ],
     another: [
       tell(
@@ -307,13 +309,13 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("ure lank stap", true, "Ja. Tienduisend treë. Konings en dorpe lê baie nader."),
         card("so tien treë gee", false, "Tien treë is 1 000 jaar. Vergelyk die nulle."),
       ]),
-      tell("Nou stap na die tyd in jou vraag. Is dit 'n paar treë, dosyne, of baie duisende?"),
+      tell("Nou stap jy na die tyd in jou vraag. Is dit 'n paar treë, dosyne, of baie duisende?"),
     ],
   },
   {
     kind: "sub-change-same",
     band,
-    prompt: "'n Skool in 1960 en dieselfde skool nou: wat is nuut, en wat het aangehou?",
+    prompt: "'n Skool in 1960 en dieselfde skool nou: wat is nuut, en wat het dieselfde gebly?",
     steps: [
       tell(
         "Sit toe en nou langs mekaar. Vergelyk een ding op 'n slag.",
@@ -333,7 +335,9 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("almal het weggegaan", false, "Wie bou nou klaskamers vir niemand?"),
       ]),
       tell("Albei kan tegelyk waar wees. Nuwe kinders kom, en die klok lui steeds."),
-      tell("Nou maak twee reëls vir jou vraag: vroeër en later. Wat is nuut, en wat gaan aan?"),
+      tell(
+        "Nou maak jy twee reëls vir jou vraag: vroeër en later. Wat is nuut, en wat bly dieselfde?",
+      ),
     ],
     another: [
       tell(
@@ -344,10 +348,10 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("dieselfde kinders", false, "Hulle word groot en gaan weg. Wat sien jy weer?"),
       ]),
       tryOut("Een jaar is daar 'n hek, en een mens besluit wie inkom. Wat is nuut?", [
-        card("wie besluit", true, "Ja. Voor dit het almal net ingestap."),
+        card("wie besluit", true, "Ja. Vantevore het almal net ingestap."),
         card("dat kinders kom", false, "Hulle het altyd gekom. Wat was verlede jaar nie daar nie?"),
       ]),
-      tell("Nou wees die boom in jou vraag. Wat sien jy heeltyd, en wat is skielik nuut?"),
+      tell("Nou is jy die boom in jou vraag. Wat sien jy heeltyd, en wat is skielik nuut?"),
     ],
   },
   {
@@ -362,7 +366,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         "van lande: hulle bly naby hul gewasse",
       ),
       tryOut("Die gras is klaar waar die bokgesin bly. Wat doen hulle?", [
-        card("trek na nuwe gras", true, "Ja. Hul diere moet vreet, so hulle trek saam."),
+        card("trek na nuwe gras", true, "Ja. Hul diere moet vreet, dus trek hulle saam."),
         card("sit en wag vir pampoene", false, "Hulle leef van bokke. Wat het bokke nodig?"),
       ]),
       tryOut("Die pampoene is nog groen. Hoekom bly daardie gesin daar?", [
@@ -370,7 +374,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("hulle volg die bokke", false, "Dit is die ander gesin. Wat groei hier?"),
       ]),
       tell("Mense het ook gemeng en by mekaar geleer. Kyk wat vir hulle die belangrikste was."),
-      tell("Nou vra oor die mense in jou vraag: natuur, troppe of lande? Wat volg daaruit?"),
+      tell("Nou vra jy oor die mense in jou vraag: natuur, troppe of lande? Wat volg daaruit?"),
     ],
     another: [
       tell("'n Ander manier: help 'n gesin pak. Vat net wat pas by hoe hulle leef."),
@@ -382,7 +386,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("die diere", true, "Ja. Melk en wol kom albei van hulle."),
         card("die tuin", false, "Die grond bly agter. Wat stap saam met hulle?"),
       ]),
-      tell("Nou pak vir die mense in jou vraag. Wat gaan saam, en wat sou hulle nooit hê nie?"),
+      tell("Nou pak jy vir die mense in jou vraag. Wat gaan saam, en wat sou hulle nooit hê nie?"),
     ],
   },
   {
@@ -429,7 +433,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("'n slot aan die deur", false, "Agter slot leer niemand dit nie. Dan is dit weg."),
       ]),
       tell(
-        "Nou red wat in jou vraag is. Maak dit reg, gee dit aan, bewaar die grond, of vertel daarvan?",
+        "Nou red jy wat in jou vraag is. Maak dit reg, gee dit aan, bewaar die grond, of vertel daarvan?",
       ),
     ],
   },
@@ -452,7 +456,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("niks nie", false, "Sy het 5 gegee en 8 gekry. Wat bly in haar hand oor?"),
       ]),
       tell("Ander kan ook iets kry: wie die goedere dra, en wie oor die pad en die mark regeer."),
-      tell("Nou vra waarvan elke plek in jou vraag baie het. Watter kant toe gaan elke ding?"),
+      tell("Nou vra jy waarvan elke plek in jou vraag baie het. Watter kant toe gaan elke ding?"),
     ],
     another: [
       tell("'n Ander manier: laai 'n kar. Dit mag nie leeg ry nie, nie soontoe en nie terug nie."),
@@ -461,10 +465,10 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("skulpe", false, "Jy het nie skulpe tuis nie. Waar lê hulle?"),
       ]),
       tryOut("Die mandjies is verkoop. Wat laai jy vir die pad terug?", [
-        card("skulpe", true, "Ja. Tuis is dit skaars, so mense wil dit hê."),
+        card("skulpe", true, "Ja. Tuis is dit skaars, dus wil mense dit hê."),
         card("dieselfde mandjies", false, "Tuis het almal dit. Wie sal dit wil hê?"),
       ]),
-      tell("Nou laai die kar in jou vraag. Wat gaan soontoe, wat kom terug, en wie verdien?"),
+      tell("Nou laai jy die kar in jou vraag. Wat gaan soontoe, wat kom terug, en wie verdien?"),
     ],
   },
   {
@@ -492,7 +496,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("nee, vroeër is nie genoeg nie", true, "Ja. Die stasie sou ook daarsonder gekom het."),
         card("ja, dit was vroeër", false, "Het die stasie gekom omdat hy of sy getrek het?"),
       ]),
-      tell("Nou vra van elke antwoord: voor of ná, en het dit regtig gehelp dat dit gebeur?"),
+      tell("Nou vra jy van elke antwoord: voor of ná, en het dit regtig gehelp dat dit gebeur?"),
     ],
     another: [
       tell("'n Ander manier: vra oor en oor twee klein vragies.", "← hoekom?          en toe? →"),
@@ -551,11 +555,11 @@ export const SUB_THIRD_AF: WordLesson[] = [
           "Is dit regverdig? Dan geld dit nie vir almal dieselfde nie.",
         ),
       ]),
-      tell("Nou vra die drie dinge oor jou vraag. En watter een staan bo die ander?"),
+      tell("Nou vra jy die drie dinge oor jou vraag. En watter een staan bo die ander?"),
     ],
     another: [
       tell(
-        "'n Ander manier: volg 'n opgemaakte wet: 'Elke fiets moet 'n klokkie hê.'",
+        "'n Ander manier: volg 'n uitgedinkte wet: 'Elke fiets moet 'n klokkie hê.'",
         "kantoor 1: mense praat daaroor en stem",
         "kantoor 2: mense sorg dat dit gebeur",
         "kantoor 3: mense luister na albei kante en besluit",
@@ -568,7 +572,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("nee, dis vir ons huis", true, "Ja. Dit geld net in ons huis."),
         card("ja, dis vir almal", false, "Moet jou buurman ook daarby hou?"),
       ]),
-      tell("Nou bring jou vraag by die regte kantoor, of los dit tuis. Wie moet daarby hou?"),
+      tell("Nou bring jy jou vraag by die regte kantoor, of jy los dit tuis. Wie moet daarby hou?"),
     ],
   },
   {
@@ -592,19 +596,23 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("klonte uithaal", true, "Ja. Die fynes val deur, en die klonte bly agter."),
         card("water dra", false, "Kyk na die gaatjies. Wat sou die water doen?"),
       ]),
-      tell("Nou stel die twee vrae oor jou vraag. Hoe is die ding, en waarmee help dit?"),
+      tell("Nou stel jy die twee vrae oor jou vraag. Hoe is die ding, en waarmee help dit?"),
     ],
     another: [
       tell("'n Ander manier: vat die ding weg, en kyk wat verkeerd loop."),
       tryOut("Jy vat die tou en die emmer by 'n diep put weg. Wat loop verkeerd?", [
-        card("niemand kan water kry nie", true, "Ja. Dit was hul werk: om diep onder by te kom."),
+        card(
+          "niemand kan water kry nie",
+          true,
+          "Ja. Dit was hul werk: om die water diep onder te haal.",
+        ),
         card("die put droog op", false, "Die water is nog daar. Wat kan mense nou nie doen nie?"),
       ]),
       tryOut("Jy vat die deksel van 'n blik beskuit af. Wat loop verkeerd?", [
         card("dit word klam en pap", true, "Ja. Die deksel hou dus klam lug en miere uit."),
         card("dit rol weg", false, "Dit lê stil. Wat kan nou inkom?"),
       ]),
-      tell("Nou vat elke ding in jou vraag weg. Wat kan mense dan nie meer doen nie?"),
+      tell("Nou vat jy elke ding in jou vraag weg. Wat kan mense dan nie meer doen nie?"),
     ],
   },
   {
@@ -625,7 +633,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("nee, dit het een noot", true, "Ja. 'n Wysie het note van laag tot hoog nodig."),
         card("ja, enige wysie", false, "Sing 'n wysie wat jy ken. Bly dit op een noot?"),
       ]),
-      tell("Nou speel alles in jou vraag in die lug. Wat doen jou hande of jou mond?"),
+      tell("Nou speel jy alles in jou vraag in die lug. Wat doen jou hande of jou mond?"),
     ],
     another: [
       tell("'n Ander manier: maak jou oë toe terwyl iemand speel. Luister hoe die klank begin."),
@@ -637,7 +645,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("iets wat jy skud", true, "Ja. Klein goedjies binne-in stamp teen mekaar."),
         card("iets met snare", false, "'n Snaar neurie nog. Hierdie klikkies is kort."),
       ]),
-      tell("Nou luister in jou gedagtes na alles in jou vraag. Hoe begin elke klank?"),
+      tell("Nou luister jy in jou gedagtes na alles in jou vraag. Hoe begin elke klank?"),
     ],
   },
   {
@@ -657,7 +665,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("nog een slag", true, "Ja. 2 + 2 + 1 = 5. Nou is die maat vol."),
         card("niks meer nie", false, "'n Halfnoot duur twee slae. Tel op: is dit al vyf?"),
       ]),
-      tell("Nou tel jou vraag hardop. Laat jou stem swaarder val elke keer as jy by een begin."),
+      tell("Nou tel jy jou vraag hardop. Laat jou stem swaarder val elke keer as jy by een begin."),
     ],
     another: [
       tell(
@@ -672,7 +680,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("die eerste van elke boks", true, "Ja. So hoor almal waar die maat begin."),
         card("die laaste van elke boks", false, "Probeer dit: waar voel jy 'n nuwe begin?"),
       ]),
-      tell("Nou kry bokse met die regte getal gaatjies vir jou vraag. Vul hulle en tel."),
+      tell("Nou kry jy bokse met die regte getal gaatjies vir jou vraag. Vul hulle en tel."),
     ],
   },
   {
@@ -695,7 +703,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("jou klappe", false, "Een naam het meer klappe as die ander. En jou voete?"),
       ]),
       tell("'n Klank kan ook 'n prent skilder. Dan maak dit na wat die regte ding doen."),
-      tell("Nou vra dit oor die klanke in jou vraag. Wat doen hulle, of wat skilder hulle?"),
+      tell("Nou vra jy dit oor die klanke in jou vraag. Wat doen hulle, of wat skilder hulle?"),
     ],
     another: [
       tell(
@@ -710,7 +718,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("papier, saggies gefrommel", true, "Ja. Sag en kort, net soos die treë."),
         card("een lang trommelgeroffel", false, "Dit is hard en lank. Hoe klink sagte treë?"),
       ]),
-      tell("Nou teken die klanke in jou vraag in die lug. Wat doen jou hand?"),
+      tell("Nou teken jy die klanke in jou vraag in die lug. Wat doen jou hand?"),
     ],
   },
   {
@@ -732,7 +740,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("niks nie", false, "Een van hulle is met die ander gemeng. Kyk na die sirkel."),
       ]),
       tell("Kleure oorkant mekaar verskil die meeste. Langs mekaar staan hulle sterk uit."),
-      tell("Nou vul jou sirkel self in. Waar staan die kleure van jou vraag?"),
+      tell("Nou vul jy jou sirkel self in. Waar staan die kleure van jou vraag?"),
     ],
     another: [
       tell("'n Ander manier: vergeet die sirkel. Vat drie potte verf.", "rooi · geel · blou"),
@@ -748,7 +756,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         ),
         card("kyk watter een mooier is", false, "Mense verskil daaroor. Vra wat in elkeen is."),
       ]),
-      tell("Nou maak die potte vir jou vraag oop. Wat gaan in elke kleur, en wat bly toe?"),
+      tell("Nou maak jy die potte vir jou vraag oop. Wat gaan in elke kleur, en wat bly toe?"),
     ],
   },
   {
@@ -775,7 +783,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
           "Tik saam met jou voet. Hou jou voet op by die rus?",
         ),
       ]),
-      tell("Nou skryf die slae bo elke noot of rus in jou vraag. Begin by die kwartnoot."),
+      tell("Nou skryf jy die slae bo elke noot of rus in jou vraag. Begin by die kwartnoot."),
     ],
     another: [
       tell(
@@ -787,7 +795,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card(
           "vou die kwartnootrepie",
           true,
-          "Ja. 'n Vlaggie maak 'n noot korter, so die repie word korter.",
+          "Ja. 'n Vlaggie maak 'n noot korter, dus word die repie korter.",
         ),
         card("sit 'n repie langsaan", false, "Dit maak dit langer. Wat doen 'n vlaggie?"),
       ]),
@@ -795,7 +803,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("'n gaping, net so lank", true, "Ja. Jy hoor niks nie, maar die tyd loop aan."),
         card("niks, ek skuif toe", false, "Dan kom die volgende noot te gou."),
       ]),
-      tell("Nou pak die repies vir jou vraag in 'n ry. Hoeveel vingers lank is die ry?"),
+      tell("Nou pak jy die repies vir jou vraag in 'n ry. Hoeveel vingers lank is die ry?"),
     ],
   },
   {
@@ -827,7 +835,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("sê dit is klaar", false, "Dan was die toets verniet. Wat het dit gewys?"),
       ]),
       tell("Die maak self het ook 'n volgorde.", "steek die garing in → stik → knip die draad af"),
-      tell("Nou soek die stopplek in jou vraag. Wat is al gedoen, en wat moet volgende kom?"),
+      tell("Nou soek jy die stopplek in jou vraag. Wat is al gedoen, en wat moet volgende kom?"),
     ],
     another: [
       tell("'n Ander manier: luister wat iemand sê. Dit verklap hoe ver hulle is."),
@@ -840,7 +848,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("sy wys dit vir ander", false, "Daar is nog niks om te wys nie. Wat soek sy?"),
       ]),
       tell(
-        "Nou luister na jou vraag. Is iemand besig om te vra, te beplan, te werk of te oordeel?",
+        "Nou luister jy na jou vraag. Is iemand besig om te vra, te beplan, te werk of te oordeel?",
       ),
     ],
   },
@@ -879,7 +887,9 @@ export const SUB_THIRD_AF: WordLesson[] = [
           "Hier word niemand genoem nie. Wat mag jy nie doen nie?",
         ),
       ]),
-      tell("Nou vra wat elke sin in jou vraag doen: hele taak, iets om na te gaan, of 'n grens?"),
+      tell(
+        "Nou vra jy wat elke sin in jou vraag doen: hele taak, iets om na te gaan, of 'n grens?",
+      ),
     ],
     another: [
       tell("'n Ander manier: jy bel 'n skrynwerker. Speel die oproep in jou gedagtes."),
@@ -892,7 +902,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("dit moet baie mooi wees", false, "Wat is mooi? Gee haar iets om na te gaan."),
       ]),
       tell(
-        "Nou sit die sinne van jou vraag in die oproep. Watter een kom eerste? Watter kan sy nagaan?",
+        "Nou sit jy die sinne van jou vraag in die oproep. Watter een kom eerste? Watter kan sy nagaan?",
       ),
     ],
   },
@@ -923,7 +933,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("nee, gee 'n rede", true, "Ja. 'Dit gly op nat klip' help. Dit kan 'n mens regmaak."),
         card("ja, dit is genoeg", false, "Wat moet die maker verander? Niemand weet nie."),
       ]),
-      tell("Nou lys wat die ding in jou vraag moet doen. Hou elke antwoord teen daardie lys."),
+      tell("Nou lys jy wat die ding in jou vraag moet doen. Hou elke antwoord teen daardie lys."),
     ],
     another: [
       tell("'n Ander manier: stuur die ding 'n dag lank werk toe, en kyk wat daarmee gebeur."),
@@ -943,7 +953,9 @@ export const SUB_THIRD_AF: WordLesson[] = [
         ),
         card("vat die nuutste sak", false, "Dra nuut beter? Toets dit."),
       ]),
-      tell("Nou stuur die ding in jou vraag werk toe. Wat gaan daar goed, en wat loop verkeerd?"),
+      tell(
+        "Nou stuur jy die ding in jou vraag werk toe. Wat gaan daar goed, en wat loop verkeerd?",
+      ),
     ],
   },
   {
@@ -969,7 +981,9 @@ export const SUB_THIRD_AF: WordLesson[] = [
         ),
         card("net die voorkant", false, "Van voor af kan niemand sien hoe diep dit is nie."),
       ]),
-      tell("Nou vra wie die tekening in jou vraag nodig het, en waarvoor. Wat moet daarop wees?"),
+      tell(
+        "Nou vra jy wie die tekening in jou vraag nodig het, en waarvoor. Wat moet daarop wees?",
+      ),
     ],
     another: [
       tell("'n Ander manier: hou 'n klein boksie voor een oog."),
@@ -985,7 +999,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
           "Niemand kan dit sien nie. Iemand moet meet en dit opskryf.",
         ),
       ]),
-      tell("Nou hou die ding in jou vraag so. Een kant of diepte? Rof of gemeet?"),
+      tell("Nou hou jy die ding in jou vraag so. Een kant of diepte? Rof of gemeet?"),
     ],
   },
   {
@@ -1007,12 +1021,14 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card(
           "nee, die stawe dra dit",
           true,
-          "Ja. Hulle is aan mekaar vas, so hulle hou mekaar regop.",
+          "Ja. Hulle is aan mekaar vas, dus hou hulle mekaar regop.",
         ),
         card("ja, dit moet vol wees", false, "Dit dra nat wasgoed. Wat doen daardie werk?"),
       ]),
       tell("Die natuur bou ook so.", "'n slak se huis · 'n geraamte · 'n rots"),
-      tell("Nou sny elke ding in jou vraag in jou gedagtes oop. Dele, 'n dun buitekant, of vol?"),
+      tell(
+        "Nou sny jy elke ding in jou vraag in jou gedagtes oop. Dele, 'n dun buitekant, of vol?",
+      ),
     ],
     another: [
       tell("'n Ander manier: bou 'n huisie op drie maniere. Hoe voel elkeen?"),
@@ -1024,7 +1040,9 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("iets swaar en vol", true, "Ja. Dit is sterk omdat daar so baie van is."),
         card("iets dun en hol", false, "Jy het nie 'n kamer gelos nie. Wat is binne?"),
       ]),
-      tell("Nou vra hoe jy die dinge in jou vraag sou namaak: stokkies, 'n dun vel of 'n klont?"),
+      tell(
+        "Nou vra jy hoe jy die dinge in jou vraag sou namaak: stokkies, 'n dun vel of 'n klont?",
+      ),
     ],
   },
   {
@@ -1046,7 +1064,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("net so hoog", false, "Die bak is baie wyer. Waarheen gaan die water?"),
       ]),
       tell("Met vloeistof ruil jy: wat jy aan afstand verloor, wen jy aan krag. Nooit albei nie."),
-      tell("Nou vra die twee dinge oor jou vraag. Wat gebeur langs die pad met die stoot?"),
+      tell("Nou vra jy die twee dinge oor jou vraag. Wat gebeur langs die pad met die stoot?"),
     ],
     another: [
       tell("'n Ander manier: stoot 'n ry speelblokkies oor die tafel. Die laaste een moet beweeg."),
@@ -1054,7 +1072,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card(
           "dit beweeg dadelik",
           true,
-          "Ja. Daar is geen gaping nie, so die stoot gaan reguit deur.",
+          "Ja. Daar is geen gaping nie, dus gaan die stoot reguit deur.",
         ),
         card("dit wag 'n bietjie", false, "Daar is nêrens 'n gaping nie. Waarvoor sou dit wag?"),
       ]),
@@ -1109,7 +1127,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("iemand skakel my af", true, "Ja. Daarom is so 'n magneet so nuttig."),
         card("ek trek harder", false, "Dan sit dit nog stywer vas. Wat moet ophou?"),
       ]),
-      tell("Nou wees die magneet in jou vraag. Wat voel jy, wat nie, en wie skakel jou af?"),
+      tell("Nou is jy die magneet in jou vraag. Wat voel jy, wat nie, en wie skakel jou af?"),
     ],
   },
   {
@@ -1135,7 +1153,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("niks, dit was werk", true, "Ja. Jy het vir werk betaal. Jy dra niks huis toe nie."),
         card("die stappie", false, "Dit het gebeur, en toe is dit verby. Waarvoor het jy betaal?"),
       ]),
-      tell("Nou vra oor jou vraag: wie maak of doen, wie gebruik? Kan dit in 'n sak?"),
+      tell("Nou vra jy oor jou vraag: wie maak of doen, wie gebruik? Kan dit in 'n sak?"),
     ],
     another: [
       tell(
@@ -1155,7 +1173,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("nee, dit gebeur nou", true, "Ja. Jy kan 'n graaf bêre, maar nie die snyery nie."),
         card("ja, langs die graaf", false, "Die graaf is 'n ding. Hoe lyk die werk op 'n rak?"),
       ]),
-      tell("Nou teken die twee pyle vir jou vraag. Wie staan by elke punt, en wat gaan saam?"),
+      tell("Nou teken jy die twee pyle vir jou vraag. Wie staan by elke punt, en wat gaan saam?"),
     ],
   },
   {
@@ -1181,7 +1199,9 @@ export const SUB_THIRD_AF: WordLesson[] = [
         "Geld het drie werke. Vra in elke storie watter een dit doen.",
         "jy betaal · jy bêre dit · jy sien wat duurder is",
       ),
-      tell("Nou kyk na jou vraag. Ruil mense of betaal hulle, en wat maak dit maklik of moeilik?"),
+      tell(
+        "Nou kyk jy na jou vraag. Ruil mense of betaal hulle, en wat maak dit maklik of moeilik?",
+      ),
     ],
     another: [
       tell(
@@ -1192,10 +1212,10 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("vat net die brood", false, "Sy wil iets daarvoor hê. Wat soek sy?"),
       ]),
       tryOut("In ronde twee het almal ook speelgeld. Wat gebeur?", [
-        card("die spel gaan vinniger", true, "Ja. Almal vat dit, so een keer ruil is genoeg."),
+        card("die spel gaan vinniger", true, "Ja. Almal vat dit, dus is een keer ruil genoeg."),
         card("niemand kan speel nie", false, "Jy het nou meer om aan te bied. Probeer weer."),
       ]),
-      tell("Nou speel jou vraag. Is dit ronde een of ronde twee? Hoe kan jy sien?"),
+      tell("Nou speel jy jou vraag. Is dit ronde een of ronde twee? Hoe kan jy sien?"),
     ],
   },
   {
@@ -1235,7 +1255,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         ),
         card("dit het niks nodig nie", false, "Wat gaan in, en wie skakel dit aan?"),
       ]),
-      tell("Nou teken die twee pyle vir jou vraag. Wat gaan in, wat kom uit, wat verander?"),
+      tell("Nou teken jy die twee pyle vir jou vraag. Wat gaan in, wat kom uit, wat verander?"),
     ],
     another: [
       tell("'n Ander manier: staan by die hek van 'n truiwerkswinkel. Kyk wat in- en uitry."),
@@ -1247,7 +1267,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("meer truie gaan uit", true, "Ja. Tel wat voor en ná die tyd uitgaan."),
         card("geen wol gaan meer in nie", false, "'n Masjien kan nie sonder wol brei nie."),
       ]),
-      tell("Nou staan by die hek in jou vraag. Wat ry in, wat ry uit, en hoeveel?"),
+      tell("Nou staan jy by die hek in jou vraag. Wat ry in, wat ry uit, en hoeveel?"),
     ],
   },
   {
@@ -1276,7 +1296,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
         card("'n prys van R1 'n beker", false, "'n Beker kos haar meer as dit. Wat bly dan oor?"),
       ]),
       tell("Nog iets: 'n vol beker op die tafel bring niks in nie. 'n Kliënt wel."),
-      tell("Nou soek in jou vraag wat inkom en wat betaal moet word. Wat bly oor, en wanneer?"),
+      tell("Nou soek jy in jou vraag wat inkom en wat betaal moet word. Wat bly oor, en wanneer?"),
     ],
     another: [
       tell(
@@ -1284,7 +1304,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
       ),
       tryOut("Jy betaal elke rekening uit die eerste fles. Daar is nog munte in. Wie s'n is dit?", [
         card("myne, ek het dit verdien", true, "Ja. Die koste is gedek, en dit bly oor."),
-        card("die suurlemoenboer s'n", false, "Daardie rekening is klaar betaal. Almal is betaal."),
+        card("die suurlemoenboer s'n", false, "Daardie rekening is reeds betaal. Almal is betaal."),
       ]),
       tryOut(
         "Volgende week is die eerste fles leeg, en een rekening lê nog daar. Wat het gebeur?",
@@ -1297,7 +1317,7 @@ export const SUB_THIRD_AF: WordLesson[] = [
           ),
         ],
       ),
-      tell("Nou vul die twee flesse vir jou vraag. Wat hoort in watter een, en wat is meer?"),
+      tell("Nou vul jy die twee flesse vir jou vraag. Wat hoort in watter een, en wat is meer?"),
     ],
   },
 ];

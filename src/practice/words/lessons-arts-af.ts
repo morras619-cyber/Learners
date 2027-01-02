@@ -25,14 +25,16 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         card("die ruimte", false, "Die arm gaan waar hy tevore was. Wat voel jou spiere?"),
         card("die krag", true, "Ja. Jou spiere werk nou net 'n bietjie."),
       ]),
-      tell("Nou jou vraag. Waarheen, hoe lank of met hoeveel krag: wat verander, en wat bly?"),
+      tell(
+        "Nou jou vraag. Waarheen, hoe lank of met hoeveel krag: wat verander, en wat bly dieselfde?",
+      ),
     ],
     another: [
       tell(
         "Nog 'n manier: neem 'n video van 'n dans en kyk drie keer daarna.",
         "eers: teken die pad op papier",
         "dan: gebruik 'n stophorlosie",
-        "laaste: voel in jou eie spiere hoe swaar dit is",
+        "laastens: voel in jou eie spiere hoe swaar dit is",
       ),
       tryOut("'n Danser hardloop 'n reusesirkel, en toe 'n piepklein een. Wat wys dit?", [
         card(
@@ -60,7 +62,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         "nie-lokomotories → jy beweeg, maar jy bly daar",
       ),
       tryOut("Jy sluip soos 'n kat deur toe. Wat gebeur met jou en die hoepel?", [
-        card("ek gaan uit die hoepel", true, "Ja. Om te sluip, vat jou dus weg."),
+        card("ek gaan uit die hoepel", true, "Ja. Sluip vat jou dus weg."),
         card("ek bly in die hoepel", false, "Waar is die deur? Waar is jy aan die einde?"),
       ]),
       tryOut("Jy knik jou kop baie keer. En nou?", [
@@ -381,7 +383,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
     prompt: "'n Eetbord en 'n plas gemorste melk: watter een kan jy met 'n hulpmiddel teken?",
     steps: [
       tell(
-        "Daar is twee families van vorms.",
+        "Daar is twee families vorms.",
         "geometries → 'n liniaal of 'n passer kan dit teken",
         "organies → jou hand moet dit vry volg",
       ),
@@ -424,7 +426,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         "die stem → mense hoor dit (vokaal)",
       ),
       tryOut("Jy speel 'n soldaat en jy salueer. Kan jou maat dit oor die radio agterkom?", [
-        card("nee, 'n mens moet dit sien", true, "Ja. Om te salueer, is werk vir die lyf."),
+        card("nee, 'n mens moet dit sien", true, "Ja. Salueer is die lyf se werk."),
         card(
           "ja, 'n mens kan dit hoor",
           false,

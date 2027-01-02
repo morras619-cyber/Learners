@@ -29,9 +29,9 @@ const geld: WordLesson[] = [
       tryOut("Die dokter gee vir Ouma hartpille. Wat gebeur as sy dit nooit kry nie?", [
         card("Sy word baie siek", true, "Ja. Sy kan nie daarsonder nie. Dit is 'n behoefte."),
         card(
-          "Sy is 'n bietjie verveeld",
+          "Sy verveel haar 'n bietjie",
           false,
-          "Haar hart het die pille nodig. Probeer die ander.",
+          "Haar hart het die pille nodig. Probeer die ander een.",
         ),
       ]),
       tryOut("Themba sien 'n goue horlosie. Wat gebeur as hy dit nooit kry nie?", [
@@ -95,11 +95,11 @@ const geld: WordLesson[] = [
     ],
     another: [
       tell(
-        "Nog 'n manier: speel die film agteruit. Kyk of daar nog iets voor was.",
+        "Nog 'n manier: speel die film agteruit. Kyk of daar nog iets vantevore was.",
         "pot ← nat pot ← klei ← die aarde",
       ),
       tryOut("Watter een kan nog 'n stap terug?", [
-        card("'n vensterruit", true, "Ja. Voor dit was dit sand. Iemand het dit gesmelt."),
+        card("'n vensterruit", true, "Ja. Dit was eers sand. Iemand het dit gesmelt."),
         card("sand op die strand", false, "Niemand het die sand gemaak nie. Hier begin die film."),
       ]),
       see(
@@ -466,7 +466,7 @@ const plekke: WordLesson[] = [
           "Ja. Die stroompie loop daarin.",
           "Begin hoog.",
         ),
-        card("die see", true, "Ja. Laer as dit kan dit nie gaan nie.", "Wat kom voor dit?"),
+        card("die see", true, "Ja. Laer as dit kan dit nie gaan nie.", "Wat kom voor die see?"),
       ]),
       tell(
         "Klein riviere loop in groter riviere in. Wat in die kleintjie is, gaan saam.",
@@ -834,7 +834,7 @@ const ouer: WordLesson[] = [
           true,
           "Ja. Nou bring die vlieë geen kieme daarheen nie.",
         ),
-        card("wag tot hulle sit", false, "Dan is die kieme klaar daarop. Wat kom eerste?"),
+        card("wag tot hulle sit", false, "Dan is die kieme reeds daarop. Wat kom eerste?"),
       ]),
       tell("Nou jou vraag. Watter pad is dit, en wat maak daardie pad toe?"),
     ],
@@ -968,7 +968,7 @@ const jonk: WordLesson[] = [
       ]),
       tryOut("Jy wil nie verf op jou brood hê nie. Wat kom eerste?", [
         card("seep en water, dan brood", true, "Ja. Eers skoon, en dan vat jy dit."),
-        card("brood, dan seep en water", false, "Dan is die verf klaar op die brood."),
+        card("brood, dan seep en water", false, "Dan is die verf al op die brood."),
       ]),
       tell("Nou jou vraag. Waar sou jy die verf sien?"),
     ],

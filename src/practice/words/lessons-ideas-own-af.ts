@@ -118,9 +118,13 @@ export const OWN_IDEAS_AF: WordLesson[] = [
       ]),
       tryOut("'n By stop by 'n blom en kry niks. Waarheen gaan sy nou?", [
         card("na 'n ander soort blom", true, "Ja. Sy werk nie verniet nie."),
-        card("na nog tien net so", false, "Sy het hier niks gekry nie. Sou jy nog tien probeer?"),
+        card(
+          "na nog tien net soos hierdie een",
+          false,
+          "Sy het hier niks gekry nie. Sou jy nog tien probeer?",
+        ),
       ]),
-      tell("Nou jou vraag. Vat elke deel om die beurt weg. Wat mis die besoeker?"),
+      tell("Nou jou vraag. Vat elke deel om die beurt weg. Wat kom die besoeker dan kort?"),
     ],
   },
   {

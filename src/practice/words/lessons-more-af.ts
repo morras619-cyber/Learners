@@ -66,14 +66,14 @@ export const MORE_LESSONS_AF: WordLesson[] = [
         "sonder suiker maak hulle baie minder suur",
       ),
       tryOut(
-        "Jy eet vyf rosyntjies gelyk, of een elke uur. Wanneer kom daar die meeste keer suur in jou mond?",
+        "Jy eet vyf rosyntjies tegelyk, of een elke uur. Wanneer kom daar die meeste keer suur in jou mond?",
         [
           card(
             "met een elke uur",
             true,
             "Ja. Die kieme begin elke keer weer, en jou tande kry nie rus nie.",
           ),
-          card("met vyf gelyk", false, "Dit is een keer. Hoe dikwels kom die ander een?"),
+          card("met vyf tegelyk", false, "Dit is een keer. Hoe dikwels kom die ander een?"),
         ],
       ),
       tryOut("Wat sou jy ná die sap vir jou tande doen?", [
@@ -204,7 +204,7 @@ export const MORE_LESSONS_AF: WordLesson[] = [
       tryOut("Jy kleur ry 1, dan ry 2, dan ry 1, dan ry 2. Wat doen die groepe?", [
         card("hulle wag vir mekaar", true, "Ja. As een 'n klank maak, is die ander stil."),
         card(
-          "hulle maak almal gelyk klank",
+          "hulle maak almal tegelyk klank",
           false,
           "Kyk na ry 2 terwyl ry 1 kleur het. Is daar enige kleur?",
         ),
@@ -250,7 +250,7 @@ export const MORE_LESSONS_AF: WordLesson[] = [
       "Koeie staan in 'n trok in 'n lang verkeersknoop. Dit is bloedig warm. Wat kan hulle nie doen nie?",
     steps: [
       tell(
-        "'n Vry dier gaan soek wat hy nodig het. Een wat vas is, kan nie.",
+        "'n Vry dier gaan soek wat hy nodig het. Een wat toegemaak is, kan nie.",
         "Is hy dors, honger of warm?",
         "Is hy moeg of siek? Het hy pyn?",
         "Wie moet daarna kyk?",
@@ -283,7 +283,7 @@ export const MORE_LESSONS_AF: WordLesson[] = [
           card(
             "die wol oor sy oë",
             true,
-            "Ja. Hy kan nie sien nie, en hy kan nie self sy wol knip nie.",
+            "Ja. Hy kan nie sien nie, en hy kan nie self sy wol skeer nie.",
           ),
         ],
       ),
@@ -296,7 +296,7 @@ export const MORE_LESSONS_AF: WordLesson[] = [
     prompt: "Jy mag enige boek by die biblioteek leen. Wat moet jy vir die volgende kind doen?",
     steps: [
       tell(
-        "'n Reg en 'n plig (verantwoordelikheid) hoort saam. Maar jy verloor nooit die reg nie.",
+        "'n Reg en 'n plig (verantwoordelikheid) hoort bymekaar. Maar jy verloor nooit die reg nie.",
         "my reg → wat ek moet kry",
         "my plig → wat ek doen sodat dit werk, vir my en vir ander",
       ),

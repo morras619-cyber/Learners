@@ -72,7 +72,7 @@ export const MORE_IDEAS_AF: WordLesson[] = [
   ),
   idea(
     "idea-moon-sun",
-    "Jy hardloop heeltyd om jou ma terwyl sy winkel toe stap. Waar kom jy uit?",
+    "Jy hardloop heeltyd in kringe om jou ma terwyl sy winkel toe stap. Waar kom jy uit?",
     tell("Twee bewegings kan saam gebeur.", "Jy: al in die rondte om jou ma", "Jou ma: winkel toe"),
     tryOut("Sy is nou by die winkel. Waar is jy?", [
       card(
@@ -223,11 +223,15 @@ export const MORE_IDEAS_AF: WordLesson[] = [
       "Agter die tafel: noord",
     ),
     tryOut("Jy het beweeg. Wat het met die sambreel gebeur?", [
-      card("Net sy plek het verander.", true, "Dit leun nog ewe skuins, en nog na dieselfde kant."),
+      card(
+        "Net sy plek het verander.",
+        true,
+        "Dit leun nog net so skuins, en nog na dieselfde kant.",
+      ),
       card(
         "Dit leun altyd na die tafel toe.",
         false,
-        "Dan moes jy dit omswaai terwyl jy stap. Jy het nie.",
+        "Dan sou jy dit moes omdraai terwyl jy stap. Jy het dit nie gedoen nie.",
       ),
     ]),
     tell("Nou jy. Die Aarde beweeg om die Son. Verander sy kanteling, of net sy plek?"),

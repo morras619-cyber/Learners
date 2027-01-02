@@ -108,7 +108,7 @@ export const G4_IDEAS_AF: WordLesson[] = [
     "idea-plant-needs",
     "Drie tamatieplante lyk siek, elkeen om 'n ander rede. Hoe vind jy uit hoekom?",
     tell(
-      "'n Plant het verskeie dinge gelyk nodig. Kyk een vir een.",
+      "'n Plant het verskeie dinge tegelyk nodig. Kyk een vir een.",
       "Staan dit in die lig?",
       "Is die grond klam?",
       "Kan dit asemhaal, of is dit toegemaak?",
@@ -140,7 +140,7 @@ export const G4_IDEAS_AF: WordLesson[] = [
       ),
     ]),
     tell("Watter manier jy ook al kies, die nuwe plant is dieselfde soort as die oue."),
-    tell("Nou jy. Watter stuk van die plant het jy? Kan daar 'n nuwe plant uit kom?"),
+    tell("Nou jy. Watter stuk van die plant het jy? Kan 'n nuwe plant daaruit groei?"),
   ),
   idea(
     "idea-seed-wakes",
@@ -208,7 +208,7 @@ export const G4_IDEAS_AF: WordLesson[] = [
   ),
   idea(
     "idea-solid-liquid-gas",
-    "Sit 'n lepel, sap en jou asem elkeen in 'n ballon. Wat doen elkeen?",
+    "Sit 'n lepel, sap en jou asem in drie ballonne. Wat doen elkeen?",
     tell(
       "Die lepel bly 'n lepel. Die sap loop af en lê onder. Jou asem maak alles vol.",
       "vaste stof: hou sy vorm",
@@ -248,7 +248,7 @@ export const G4_IDEAS_AF: WordLesson[] = [
       "hitte: vaste stof → vloeistof → gas",
       "koue: gas → vloeistof → vaste stof",
     ),
-    tell("Nou jy. Word dit warmer of kouer? Wat was dit voor die tyd, en wat is dit daarna?"),
+    tell("Nou jy. Word dit warmer of kouer? Wat was dit eers, en wat is dit daarna?"),
   ),
   idea(
     "idea-right-material",

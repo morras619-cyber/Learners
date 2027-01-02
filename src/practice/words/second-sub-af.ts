@@ -9,7 +9,7 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
   "Jy roer sout in sop. Jy sien dit nie meer nie. Is dit weg?": [
     tell(
       "Nog 'n manier: speel dat jy kan krimp. Jy duik in die glas of die bak in.",
-      "Tel die soorte goed wat by jou verbyswem.",
+      "Tel die soorte dinge wat by jou verbyswem.",
     ),
     tryOut("Jy duik in lemoengaskoeldrank. Wat swem by jou verby?", [
       card("water, suiker, kleur en gas", true, "Ja. Verskillende soorte saam: gemeng."),
@@ -104,8 +104,8 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
   "Tamatie, tandepasta, petroleumjellie: drie groepe. Hoe sorteer jy hulle?": [
     tell(
       "Nog 'n manier: loop met drie bokse deur 'n huis.",
-      "kombuis: goed soos suurmelk → boks 1, sure",
-      "onder die wasbak: goed soos seep → boks 2, basisse",
+      "kombuis: dinge soos suurmelk → boks 1, sure",
+      "onder die wasbak: dinge soos seep → boks 2, basisse",
       "wat soos geen van die twee is nie → boks 3, neutraal",
     ),
     tryOut("Party mense skrop potte met houtas. Watter boks?", [

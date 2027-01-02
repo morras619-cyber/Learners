@@ -63,7 +63,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
       ),
       tryOut("Die petrol: wat gebeur daarmee by elke rit?", [
         card(
-          "meer ritte, meer petrol om te betaal",
+          "meer ritte, meer petrol om voor te betaal",
           true,
           "Ja. Petrol is dus 'n koste wat verander.",
         ),
@@ -126,7 +126,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
         card(
           "mense moet maar staan",
           false,
-          "Dan begin niks nie. Waarvoor sal hulle graag betaal?",
+          "Dan begin niemand iets nie. Waarvoor sal hulle graag betaal?",
         ),
       ]),
       tell("Nou stap jy deur jou vraag. Wat kom mense daar kort, en wie doen iets daaraan?"),
@@ -411,7 +411,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
     kind: "sub-same-start",
     band: "4-7",
     prompt:
-      "Twee kinders hardloop 'n wedloop. Een moet tien treë verder agtertoe begin. Is die wenner regtig vinniger?",
+      "Twee kinders hardloop 'n wedloop. Een moet tien treë agter die ander een begin. Is die wenner regtig vinniger?",
     steps: [
       tell(
         "Kyk na die begin voordat jy na die wenner kyk. Nie almal in 'n land begin by dieselfde streep nie.",
@@ -430,7 +430,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
           card(
             "kinders in die dorp met boeke",
             true,
-            "Ja. Die ander is net so slim, maar hulle kry dikwels minder boeke.",
+            "Ja. Die ander kinders is net so slim, maar hulle kry dikwels minder boeke.",
           ),
           card(
             "dit maak geen verskil nie",

@@ -22,7 +22,11 @@ export const SUB_MORE_AF: WordLesson[] = [
       tryOut(
         "Hier is dit elke maand warm, maar dit reën net van Oktober tot Maart. Wanneer is die gras groen?",
         [
-          card("in die nat maande", true, "Ja. Dit is heeltyd warm, dus besluit die reën hier."),
+          card(
+            "in die nat maande",
+            true,
+            "Ja. Dit is heeltyd warm, dus hang dit hier van die reën af.",
+          ),
           card("die hele jaar", false, "Kyk na Julie. Waar kry die gras dan water?"),
         ],
       ),

@@ -526,7 +526,7 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
       ),
     ]),
     tell(
-      "Die natuur drup wel bietjies in die groot bottel. Maar een druppel duur langer as die mens bestaan.",
+      "Die natuur drup wel bietjies in die groot bottel. Maar een druppel neem langer as wat die mens al bestaan.",
       "'n stroompie: [hernubaar]",
       "'n bottel: [nie-hernubaar]",
     ),
@@ -568,7 +568,7 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
           true,
           "Ja. Die see buig, en die buiging steek die onderste deel eerste weg.",
         ),
-        card("alles gelyk", false, "Kyk na die boonste deel. Jy sien dit nog as die res weg is."),
+        card("alles tegelyk", false, "Kyk na die boonste deel. Jy sien dit nog as die res weg is."),
       ],
     ),
     tryOut("Sny die buitekant van 'n aardbol in tien ewe groot stukke. Hoeveel is blou?", [
@@ -630,7 +630,7 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
       card("in die lig", true, "Ja. Die kleiner deel van die draai is in die donker."),
       card("in die donker", false, "Draai dit stadig. Wanneer skyn die lamp op die kol?"),
     ]),
-    tryOut("Laat die bokant nou van die lamp af weg leun. Draai weer een keer. Wat verander?", [
+    tryOut("Laat die bokant nou van die lamp af wegleun. Draai weer een keer. Wat verander?", [
       card("die bal draai vinniger", false, "Jy draai dit net soos voorheen. Kyk na die kol."),
       card(
         "meer van die draai is donker",

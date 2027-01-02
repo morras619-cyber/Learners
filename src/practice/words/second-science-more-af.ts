@@ -99,7 +99,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "Jy maak jou hande by 'n vuur warm. Waar staan jy?": [
     tell(
-      "Nog 'n manier: maak of die Son 'n knop het, soos 'n radio.",
+      "Nog 'n manier: maak asof die Son 'n knop het, soos 'n radio.",
       "na die een kant: meer",
       "na die ander kant: minder",
     ),
@@ -245,7 +245,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
           "Ja. En stukkende deeltjies in 'n oor groei nie terug soos gras nie.",
         ),
         card(
-          "Die gras word gewoond daaraan.",
+          "Die gras raak gewoond daaraan.",
           false,
           "Kyk na 'n paadjie na 'n kraan toe. Niks groei daar nie.",
         ),
@@ -335,7 +335,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
     ),
     tell("Nou jy. Dink aan die albasters. Waar is dit wat opgelos het, en is dit nog dieselfde?"),
   ],
-  "'n Pikkewyn swem in yskoue water. Hoekom verkluim dit nie?": [
+  "'n Pikkewyn swem in yskoue water. Hoekom verkluim hy nie?": [
     tell(
       "Nog 'n manier: vat 'n deel weg, en kyk wat die dier nie meer kan doen nie.",
       "'n mol sonder sy breë voorkloue",
@@ -420,7 +420,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
     ]),
     tell("Nou jy. Vul die sirkels vir jou twee in. Wat kom in die middel, en wat nie?"),
   ],
-  "Sit 'n lepel, sap en jou asem elkeen in 'n ballon. Wat doen elkeen?": [
+  "Sit 'n lepel, sap en jou asem in drie ballonne. Wat doen elkeen?": [
     tell(
       "Nog 'n manier: haal dit uit sy houer, sit dit op 'n bord en wag een minuut.",
       "Dit staan daar soos dit was: vaste stof",
@@ -548,7 +548,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
     ),
     tell("Nou jy. Sou jy korrels, plaatjies of stukkies skulp sien wat die natuur saamgepers het?"),
   ],
-  "Jy hardloop heeltyd om jou ma terwyl sy winkel toe stap. Waar kom jy uit?": [
+  "Jy hardloop heeltyd in kringe om jou ma terwyl sy winkel toe stap. Waar kom jy uit?": [
     tell(
       "Nog 'n manier: 'n vlieg zoem om die bestuurder se kop in 'n bus. Die bus ry om 'n dorp.",
       "die vlieg → om die bestuurder",
