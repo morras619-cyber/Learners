@@ -720,7 +720,7 @@
       }
     },
     {
-      "id": "AFRFAL-G7-T1-02-02-Q7",
+      "id": "AFRFAL-G7-T1-02-02-Q7v2",
       "objective": "AFRFAL-G7-T1-02-02",
       "format": "match",
       "af": {
@@ -3225,7 +3225,7 @@
       }
     },
     {
-      "id": "AFRFAL-G7-T2-04-02-Q8",
+      "id": "AFRFAL-G7-T2-04-02-Q8v2",
       "objective": "AFRFAL-G7-T2-04-02",
       "format": "choose_one",
       "af": {
@@ -3234,7 +3234,7 @@
           "a": "Die boer het die heining herstel.",
           "b": "Die boer herstel die heining.",
           "c": "Die heining word deur die boer herstel.",
-          "d": "Die heining het die boer herstel."
+          "d": "Die heining is die boer herstel."
         },
         "hint": "Wie doen die werk? En is die gegewe sin in die teenwoordige of die verlede tyd?",
         "why": "'Is … herstel' is lydend in die verlede tyd. Bedrywend kom die doener eerste: Die boer het die heining herstel."
@@ -3678,7 +3678,7 @@
       "answer": "true"
     },
     {
-      "id": "AFRFAL-G7-T3-02-01-Q6",
+      "id": "AFRFAL-G7-T3-02-01-Q6v2",
       "objective": "AFRFAL-G7-T3-02-01",
       "format": "choose_one",
       "af": {
@@ -5741,20 +5741,20 @@
       }
     },
     {
-      "id": "AFRFAL-G7-T4-02-04-Q3",
+      "id": "AFRFAL-G7-T4-02-04-Q3v2",
       "objective": "AFRFAL-G7-T4-02-04",
       "format": "choose_one",
       "passage": "t1-strokie",
       "af": {
         "prompt": "Eksamenhersiening: Hoekom het Bongi in die strokiesprent gesug?",
         "options": {
-          "a": "Hulle het die reënboog gemis.",
+          "a": "Die reënboog is weg, en Emma het dit gemis.",
           "b": "Sy was moeg.",
           "c": "Sy wou ook 'n selfie saam met Emma by die waterval hê.",
           "d": "Die waterval was te koud."
         },
         "hint": "Kyk na prent 4.",
-        "why": "Bongi het gesug omdat hulle die reënboog gemis het terwyl Emma selfies geneem het."
+        "why": "Bongi het die reënboog gesien, maar Emma het net foto's van haarself geneem. Nou is die reënboog weg."
       },
       "answer": "a",
       "mixUps": {
@@ -5799,7 +5799,7 @@
       }
     },
     {
-      "id": "AFRFAL-G7-T4-02-04-Q6",
+      "id": "AFRFAL-G7-T4-02-04-Q6v2",
       "objective": "AFRFAL-G7-T4-02-04",
       "format": "choose_one",
       "af": {
@@ -6986,6 +6986,33 @@
     {
       "objective": "AFRFAL-G7-T4-03-04",
       "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRFAL-G7-T1-02-02-Q7",
+      "by": "AFRFAL-G7-T1-02-02-Q7v2",
+      "why": "Wrong name: the question named Nadia, who is not in the text. The name now matches the text, so a child who reads well can answer."
+    },
+    {
+      "id": "AFRFAL-G7-T3-02-01-Q6",
+      "by": "AFRFAL-G7-T3-02-01-Q6v2",
+      "why": "Wrong name: the question named Ruan, who is not in the text. The name now matches the text, so a child who reads well can answer."
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-04-Q6",
+      "by": "AFRFAL-G7-T4-02-04-Q6v2",
+      "why": "Wrong name: the question named Kevin, who is not in the text. The name now matches the text, so a child who reads well can answer."
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-04-Q3",
+      "by": "AFRFAL-G7-T4-02-04-Q3v2",
+      "why": "The key said both girls missed the rainbow, but Bongi saw it and pointed at it; a wrong option also named Nadia, who is not in the text. Key, options and explanation now follow the text."
+    },
+    {
+      "id": "AFRFAL-G7-T2-04-02-Q8",
+      "by": "AFRFAL-G7-T2-04-02-Q8v2",
+      "why": "Two right answers: a sentence that opens with the object ('Die heining het die boer herstel.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
     }
   ]
 }

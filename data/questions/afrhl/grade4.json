@@ -1996,7 +1996,7 @@
       }
     },
     {
-      "id": "AFRHL-G4-T1-04-04-Q4",
+      "id": "AFRHL-G4-T1-04-04-Q4v2",
       "objective": "AFRHL-G4-T1-04-04",
       "format": "word_bank",
       "af": {
@@ -2004,7 +2004,7 @@
         "options": {
           "a": "nuwe",
           "b": "nuut",
-          "c": "nuwer"
+          "c": "nuutste"
         },
         "hint": "Voor 'n selfstandige naamwoord verander 'nuut'.",
         "why": "Voor 'n naamwoord word 'nuut' verbuig na 'nuwe': 'n nuwe fiets."
@@ -6402,14 +6402,14 @@
       }
     },
     {
-      "id": "AFRHL-G4-T4-04-02-Q2",
+      "id": "AFRHL-G4-T4-04-02-Q2v2",
       "objective": "AFRHL-G4-T4-04-02",
       "format": "choose_one",
       "af": {
         "prompt": "Verander na die bedrywende vorm: Die koek word deur Ma gebak.",
         "options": {
           "a": "Ma bak die koek.",
-          "b": "Die koek bak Ma.",
+          "b": "Die koek word Ma gebak.",
           "c": "Die koek is deur Ma gebak.",
           "d": "Ma word die koek gebak."
         },
@@ -6942,6 +6942,16 @@
       "id": "AFRHL-G4-T1-04-05-Q3",
       "by": "AFRHL-G4-T1-04-05-Q3v2",
       "why": "More than one right order: in Afrikaans time, manner and place can also stand in another order; the new sentence has one possible order only."
+    },
+    {
+      "id": "AFRHL-G4-T4-04-02-Q2",
+      "by": "AFRHL-G4-T4-04-02-Q2v2",
+      "why": "Two right answers: a sentence that opens with the object ('Die koek bak Ma.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
+    },
+    {
+      "id": "AFRHL-G4-T1-04-04-Q4",
+      "by": "AFRHL-G4-T1-04-04-Q4v2",
+      "why": "Two right answers: ''n nuwer fiets' is also correct Afrikaans. The option is now 'nuutste', which cannot stand after 'n."
     }
   ]
 }

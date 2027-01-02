@@ -5315,11 +5315,11 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G4-T3-04-04-Q3",
+      "id": "AFRFAL-G4-T3-04-04-Q3v2",
       "objective": "AFRFAL-G4-T3-04-04",
       "format": "choose_one",
       "af": {
-        "prompt": "'Die hond byt die man.' Watter sin is in die lydende vorm?",
+        "prompt": "'Die hond byt die man.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?",
         "options": {
           "a": "Die man word deur die hond gebyt.",
           "b": "Die man byt die hond.",
@@ -6999,6 +6999,11 @@
       "id": "AFRFAL-G4-T1-04-05-Q3",
       "by": "AFRFAL-G4-T1-04-05-Q3v2",
       "why": "More than one right order: in Afrikaans time, manner and place can also stand in another order; the new sentence has one possible order only."
+    },
+    {
+      "id": "AFRFAL-G4-T3-04-04-Q3",
+      "by": "AFRFAL-G4-T3-04-04-Q3v2",
+      "why": "Two options are in the passive voice, and the question asked only for the passive form. It now asks for the sentence that says exactly the same in the passive, in the same tense."
     }
   ]
 }

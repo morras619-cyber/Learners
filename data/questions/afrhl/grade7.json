@@ -1818,7 +1818,7 @@
       }
     },
     {
-      "id": "AFRHL-G7-T1-04-04-Q1",
+      "id": "AFRHL-G7-T1-04-04-Q1v2",
       "objective": "AFRHL-G7-T1-04-04",
       "format": "word_bank",
       "af": {
@@ -1826,7 +1826,7 @@
         "options": {
           "a": "goeie",
           "b": "goed",
-          "c": "beter"
+          "c": "beste"
         },
         "hint": "Die woord staan voor 'n naamwoord.",
         "why": "Voor 'n naamwoord word 'goed' 'goeie': 'n goeie wedstryd."
@@ -3035,7 +3035,7 @@
       }
     },
     {
-      "id": "AFRHL-G7-T2-04-02-Q1",
+      "id": "AFRHL-G7-T2-04-02-Q1v2",
       "objective": "AFRHL-G7-T2-04-02",
       "format": "choose_one",
       "af": {
@@ -3209,18 +3209,18 @@
       }
     },
     {
-      "id": "AFRHL-G7-T2-04-03-Q1",
+      "id": "AFRHL-G7-T2-04-03-Q1v2",
       "objective": "AFRHL-G7-T2-04-03",
       "format": "word_bank",
       "af": {
-        "prompt": "Die ___ man het stadig met sy kierie gestap.",
+        "prompt": "My oupa is 'n ___ man met 'n kierie.",
         "options": {
           "a": "ou",
           "b": "oud",
-          "c": "ouer"
+          "c": "oudste"
         },
         "hint": "Die woord staan voor 'n naamwoord.",
-        "why": "Voor 'n naamwoord word 'oud' 'ou': die ou man. Ná die werkwoord sê ons: die man is oud."
+        "why": "Voor 'n naamwoord word 'oud' 'ou': 'n ou man. Ná die werkwoord sê ons: die man is oud."
       },
       "answer": "a",
       "mixUps": {
@@ -4595,19 +4595,19 @@
       "answer": ["c", "e", "b", "a", "d", "f"]
     },
     {
-      "id": "AFRHL-G7-T3-04-02-Q2",
+      "id": "AFRHL-G7-T3-04-02-Q2v2",
       "objective": "AFRHL-G7-T3-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "'n Haarsalon se bord sê: 'Ons sny nooit hoeke af nie!' Wat is die grappie?",
+        "prompt": "'n Bakkery se bord sê: 'Ons verdien ons brood met brood!' Wat is die grappie?",
         "options": {
-          "a": "Dit speel met die letterlike en figuurlike betekenis van 'afsny'",
-          "b": "Die salon het geen skêre nie",
-          "c": "Die salon sny net reguit hare",
+          "a": "Dit speel met die letterlike en figuurlike betekenis van 'brood'",
+          "b": "Die bakkery het nie meer brood nie",
+          "c": "Die bakkery bak net een soort brood",
           "d": "Dit is 'n spelfout"
         },
-        "hint": "'Hoeke afsny' is 'n idioom, maar 'n haarsalon sny ook regtig.",
-        "why": "Dit is woordspeling: (new joke with a real Afrikaans idiom, for example iemand se vlerke knip), maar 'n haarsalon sny ook letterlik hare."
+        "hint": "'Jou brood verdien' is 'n idioom. Wat beteken dit, en wat verkoop 'n bakkery regtig?",
+        "why": "Dit is woordspeling: 'jou brood verdien' beteken om geld te verdien om van te leef, maar 'n bakkery verkoop ook regtig brood."
       },
       "answer": "a",
       "mixUps": {
@@ -6207,7 +6207,7 @@
       }
     },
     {
-      "id": "AFRHL-G7-T4-04-02-Q1",
+      "id": "AFRHL-G7-T4-04-02-Q1v2",
       "objective": "AFRHL-G7-T4-04-02",
       "format": "choose_one",
       "af": {
@@ -6215,7 +6215,7 @@
         "options": {
           "a": "Die omroeper lees die nuus.",
           "b": "Die omroeper het die nuus gelees.",
-          "c": "Die nuus lees die omroeper.",
+          "c": "Die nuus word die omroeper gelees.",
           "d": "Die omroeper word die nuus gelees."
         },
         "hint": "Wie lees die nuus? Watter tyd gebruik die oorspronklike sin?",
@@ -6350,19 +6350,19 @@
       }
     },
     {
-      "id": "AFRHL-G7-T4-04-02-Q8",
+      "id": "AFRHL-G7-T4-04-02-Q8v2",
       "objective": "AFRHL-G7-T4-04-02",
       "format": "choose_one",
       "af": {
         "prompt": "'Die brief is deur Zanele geskryf.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd?",
         "options": {
           "a": "Zanele skryf die brief.",
-          "b": "Die brief het Zanele geskryf.",
+          "b": "Die brief is Zanele geskryf.",
           "c": "Zanele het die brief geskryf.",
           "d": "Zanele is die brief geskryf."
         },
         "hint": "Wie doen die handeling? In watter tyd is die oorspronklike sin?",
-        "why": "Zanele is die doener, dus word sy die onderwerp. 'Is ... geskryf' is verlede tyd, so ons skryf: Zanele het die brief geskryf."
+        "why": "Zanele is die doener, dus word sy die onderwerp. 'Is ... geskryf' is verlede tyd. Daarom skryf ons: Zanele het die brief geskryf."
       },
       "answer": "c",
       "mixUps": {
@@ -7066,6 +7066,36 @@
       "id": "AFRHL-G7-T3-04-02-Q1",
       "by": "AFRHL-G7-T3-04-02-Q1v2",
       "why": "More than one right order: in Afrikaans time, manner and place can also stand in another order; the new sentence has one possible order only."
+    },
+    {
+      "id": "AFRHL-G7-T2-04-02-Q1",
+      "by": "AFRHL-G7-T2-04-02-Q1v2",
+      "why": "Two options are in the passive voice, and the question asked only for the passive form. It now asks for the sentence that says exactly the same in the passive, in the same tense."
+    },
+    {
+      "id": "AFRHL-G7-T4-04-02-Q1",
+      "by": "AFRHL-G7-T4-04-02-Q1v2",
+      "why": "Two right answers: a sentence that opens with the object ('Die nuus lees die omroeper.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
+    },
+    {
+      "id": "AFRHL-G7-T4-04-02-Q8",
+      "by": "AFRHL-G7-T4-04-02-Q8v2",
+      "why": "Two right answers: a sentence that opens with the object ('Die brief het Zanele geskryf.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
+    },
+    {
+      "id": "AFRHL-G7-T1-04-04-Q1",
+      "by": "AFRHL-G7-T1-04-04-Q1v2",
+      "why": "Two right answers: ''n beter wedstryd' is also correct Afrikaans. The option is now 'beste', which cannot stand after 'n."
+    },
+    {
+      "id": "AFRHL-G7-T2-04-03-Q1",
+      "by": "AFRHL-G7-T2-04-03-Q1v2",
+      "why": "Two right answers: 'die ouer man' is also correct Afrikaans. The sentence and the option changed, so only 'ou' fits."
+    },
+    {
+      "id": "AFRHL-G7-T3-04-02-Q2",
+      "by": "AFRHL-G7-T3-04-02-Q2v2",
+      "why": "'Hoeke afsny' is an English idiom (to cut corners), not an Afrikaans one: an Afrikaans child could not know the joke. The new sign uses a real Afrikaans idiom, 'jou brood verdien'."
     }
   ]
 }

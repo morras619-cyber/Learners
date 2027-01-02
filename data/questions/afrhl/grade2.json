@@ -3115,18 +3115,18 @@
       }
     },
     {
-      "id": "AFRHL-G2-T1-04-09-Q1",
+      "id": "AFRHL-G2-T1-04-09-Q1v2",
       "objective": "AFRHL-G2-T1-04-09",
       "format": "choose_one",
       "af": {
         "prompt": "Sê nou Zola luister nie. Wat gebeur dan?",
         "options": {
-          "a": "Zola sal hartseer bly",
-          "b": "Zola sal lag",
-          "c": "Amy sal val"
+          "a": "Amy sal hartseer bly",
+          "b": "Amy sal lag",
+          "c": "Zola sal val"
         },
         "hint": "Wat doen Zola as Amy hartseer is?",
-        "why": "As 'n maat nie luister nie, bly die ander een hartseer."
+        "why": "As Zola nie luister nie, bly Amy hartseer."
       },
       "answer": "a",
       "passage": "maats"
@@ -7379,7 +7379,7 @@
           "c": "Hoekom ontbyt belangrik is"
         },
         "hint": "Wat verander vir Joshua?",
-        "why": "Toe Joshua ontbyt eet, kon hy beter luister en speel. Die storie wys dat ontbyt belangrik is."
+        "why": "Ná ontbyt kon Joshua beter luister en speel. Die storie wys dat ontbyt belangrik is."
       },
       "answer": "c",
       "passage": "ontbyt",
@@ -16124,7 +16124,7 @@
           "a": "Want dit het mooi kleure.",
           "b": "Want dit is groot.",
           "c": "Want dit waai in die wind.",
-          "d": "Omdat dit wys dat ons saam een land is."
+          "d": "Want dit wys dat ons saam een land is."
         },
         "hint": "Wat wys die Y?",
         "why": "Die vlag wys dat verskillende mense saam een land is."
@@ -17239,11 +17239,11 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G2-T4-05-01-Q2",
+      "id": "AFRHL-G2-T4-05-01-Q2v2",
       "objective": "AFRHL-G2-T4-05-01",
       "format": "word_bank",
       "af": {
-        "prompt": "___ was die muis veilig by die huis.",
+        "prompt": "Die storie eindig: ___ was die muis veilig by die huis.",
         "options": {
           "a": "Uiteindelik",
           "b": "Eendag",
@@ -17447,11 +17447,11 @@
       "answer": ["a", "b", "c", "d"]
     },
     {
-      "id": "AFRHL-G2-T4-05-02-Q6",
+      "id": "AFRHL-G2-T4-05-02-Q6v2",
       "objective": "AFRHL-G2-T4-05-02",
       "format": "word_bank",
       "af": {
-        "prompt": "___ smeer ons botter op die brood.",
+        "prompt": "Die eerste stap: ___ smeer ons botter op die brood.",
         "options": {
           "a": "Eers",
           "b": "Uiteindelik",
@@ -17947,18 +17947,18 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G2-T4-05-06-Q2",
+      "id": "AFRHL-G2-T4-05-06-Q2v2",
       "objective": "AFRHL-G2-T4-05-06",
       "format": "word_bank",
       "af": {
-        "prompt": "___ het ons die huis versier.",
+        "prompt": "Dit het heel eerste gebeur: ___ het ons die huis versier.",
         "options": {
           "a": "Eers",
           "b": "Uiteindelik",
           "c": "Eendag"
         },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Eers versier ons die huis: dit gebeur eerste."
+        "why": "Eers het ons die huis versier: dit het eerste gebeur."
       },
       "answer": "a"
     },
@@ -18377,11 +18377,11 @@
       "answer": ["a", "b"]
     },
     {
-      "id": "AFRHL-G2-T4-05-09-Q2",
+      "id": "AFRHL-G2-T4-05-09-Q2v2",
       "objective": "AFRHL-G2-T4-05-09",
       "format": "word_bank",
       "af": {
-        "prompt": "___ sien ek 'n verskietende ster.",
+        "prompt": "Begin die storie: ___ sien ek 'n verskietende ster.",
         "options": {
           "a": "Eendag",
           "b": "Uiteindelik",
@@ -19493,6 +19493,31 @@
       "id": "AFRHL-G2-T4-05-03-Q1",
       "by": "AFRHL-G2-T4-05-03-Q1v2",
       "why": "Two right orders: 'toe' and 'daarna' can swap; the new sentences tell one story with one possible order."
+    },
+    {
+      "id": "AFRHL-G2-T4-05-01-Q2",
+      "by": "AFRHL-G2-T4-05-01-Q2v2",
+      "why": "More than one sequence word fitted the gap. The sentence now says where in the story it stands, so one word fits."
+    },
+    {
+      "id": "AFRHL-G2-T4-05-02-Q6",
+      "by": "AFRHL-G2-T4-05-02-Q6v2",
+      "why": "More than one sequence word fitted the gap. The sentence now says where in the story it stands, so one word fits."
+    },
+    {
+      "id": "AFRHL-G2-T4-05-06-Q2",
+      "by": "AFRHL-G2-T4-05-06-Q2v2",
+      "why": "More than one sequence word fitted the gap. The sentence now says where in the story it stands, so one word fits."
+    },
+    {
+      "id": "AFRHL-G2-T4-05-09-Q2",
+      "by": "AFRHL-G2-T4-05-09-Q2v2",
+      "why": "More than one sequence word fitted the gap. The sentence now says where in the story it stands, so one word fits."
+    },
+    {
+      "id": "AFRHL-G2-T1-04-09-Q1",
+      "by": "AFRHL-G2-T1-04-09-Q1v2",
+      "why": "The sad child in the text is Amy, but the right option said Zola stays sad. Key and options now follow the text."
     }
   ]
 }

@@ -1607,7 +1607,7 @@
       }
     },
     {
-      "id": "AFRHL-G5-T1-04-02-Q8",
+      "id": "AFRHL-G5-T1-04-02-Q8v2",
       "objective": "AFRHL-G5-T1-04-02",
       "format": "choose_one",
       "af": {
@@ -1619,7 +1619,7 @@
           "d": "skoolbus"
         },
         "hint": "Klap elke woord stadig uit.",
-        "why": "Wa-ter-me-loen het vier lettergrepe. O-li-fant en son-ne-blom het drie, en skool-bus het twee."
+        "why": "Te-le-vi-sie het vier lettergrepe. O-li-fant en son-ne-blom het drie, en skool-bus het twee."
       },
       "answer": "a",
       "mixUps": {
@@ -3268,13 +3268,13 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G5-T2-04-02-Q4",
+      "id": "AFRHL-G5-T2-04-02-Q4v2",
       "objective": "AFRHL-G5-T2-04-02",
       "format": "choose_one",
       "af": {
         "prompt": "Verander na die bedrywende vorm: Die venster is deur die bal gebreek.",
         "options": {
-          "a": "Die venster het die bal gebreek.",
+          "a": "Die venster is die bal gebreek.",
           "b": "Die bal het die venster gebreek.",
           "c": "Die bal is deur die venster gebreek.",
           "d": "Die bal sal die venster breek."
@@ -6780,6 +6780,16 @@
       "id": "AFRHL-G5-T3-04-03-Q1",
       "by": "AFRHL-G5-T3-04-03-Q1v2",
       "why": "More than one right order: in Afrikaans time, manner and place can also stand in another order; the new sentence has one possible order only."
+    },
+    {
+      "id": "AFRHL-G5-T2-04-02-Q4",
+      "by": "AFRHL-G5-T2-04-02-Q4v2",
+      "why": "Two right answers: a sentence that opens with the object ('Die venster het die bal gebreek.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
+    },
+    {
+      "id": "AFRHL-G5-T1-04-02-Q8",
+      "by": "AFRHL-G5-T1-04-02-Q8v2",
+      "why": "The right option 'watermeloen' is not an Afrikaans word (Afrikaans says waatlemoen). The option is now 'televisie', which has four syllables."
     }
   ]
 }

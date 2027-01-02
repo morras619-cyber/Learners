@@ -4375,7 +4375,7 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G1-T2-04-24-Q2",
+      "id": "AFRHL-G1-T2-04-24-Q2v2",
       "objective": "AFRHL-G1-T2-04-24",
       "format": "choose_one",
       "af": {
@@ -9486,11 +9486,11 @@
       }
     },
     {
-      "id": "AFRHL-G1-T3-04-10-Q3",
+      "id": "AFRHL-G1-T3-04-10-Q3v2",
       "objective": "AFRHL-G1-T3-04-10",
       "format": "true_false",
       "af": {
-        "prompt": "Ons eet elke dag lekkers.",
+        "prompt": "Dit is gesond om elke dag lekkers te eet.",
         "hint": "Is lekkers gesond?",
         "why": "Lekkers is net vir soms. Ons eet elke dag vrugte en groente."
       },
@@ -19352,6 +19352,16 @@
       "id": "AFRHL-G1-T3-05-07-Q6",
       "by": "AFRHL-G1-T3-05-07-Q6v2",
       "why": "Ambiguous: 'Dit is geel' is also said of flowers; the new sentence is about two bees and leaves 'dit' out."
+    },
+    {
+      "id": "AFRHL-G1-T2-04-24-Q2",
+      "by": "AFRHL-G1-T2-04-24-Q2v2",
+      "why": "The question asked which word comes first, but the options are places (left, right, below). It now asks where the first word stands."
+    },
+    {
+      "id": "AFRHL-G1-T3-04-10-Q3",
+      "by": "AFRHL-G1-T3-04-10-Q3v2",
+      "why": "'We eat sweets every day' can be true in a child's own home. It now asks whether that is healthy, which the lesson teaches."
     }
   ]
 }

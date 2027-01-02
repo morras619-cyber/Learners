@@ -4441,7 +4441,7 @@
       }
     },
     {
-      "id": "AFRFAL-G6-T3-04-01-Q2",
+      "id": "AFRFAL-G6-T3-04-01-Q2v2",
       "objective": "AFRFAL-G6-T3-04-01",
       "format": "choose_one",
       "af": {
@@ -4449,7 +4449,7 @@
         "options": {
           "a": "Ouma het die brief geskryf.",
           "b": "Ouma skryf die brief.",
-          "c": "Die brief het Ouma geskryf.",
+          "c": "Die brief is Ouma geskryf.",
           "d": "Ouma word deur die brief geskryf."
         },
         "hint": "Ouma (die doener) kom eerste. 'Is ... geskryf' is verlede tyd.",
@@ -5410,7 +5410,7 @@
       }
     },
     {
-      "id": "AFRFAL-G6-T3-04-05-Q9",
+      "id": "AFRFAL-G6-T3-04-05-Q9v2",
       "objective": "AFRFAL-G6-T3-04-05",
       "format": "choose_one",
       "af": {
@@ -5418,7 +5418,7 @@
         "options": {
           "a": "Themba skop die bal.",
           "b": "Themba het die bal geskop.",
-          "c": "Die bal het Themba geskop.",
+          "c": "Die bal is Themba geskop.",
           "d": "Themba is deur die bal geskop."
         },
         "hint": "Wie staan ná 'deur'? Begin met hom. Is dit verby?",
@@ -6558,6 +6558,18 @@
     {
       "objective": "AFRFAL-G6-T4-03-03",
       "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRFAL-G6-T3-04-01-Q2",
+      "by": "AFRFAL-G6-T3-04-01-Q2v2",
+      "why": "Two right answers: a sentence that opens with the object ('Die brief het Ouma geskryf.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-05-Q9",
+      "by": "AFRFAL-G6-T3-04-05-Q9v2",
+      "why": "Two right answers: a sentence that opens with the object ('Die bal het Themba geskop.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
     }
   ]
 }

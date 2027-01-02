@@ -3259,11 +3259,11 @@
       }
     },
     {
-      "id": "AFRFAL-G5-T2-04-02-Q1",
+      "id": "AFRFAL-G5-T2-04-02-Q1v2",
       "objective": "AFRFAL-G5-T2-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "'Die hond byt die man.' Watter sin is die lydende vorm?",
+        "prompt": "'Die hond byt die man.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?",
         "options": {
           "a": "Die man word deur die hond gebyt.",
           "b": "Die hond word deur die man gebyt.",
@@ -6738,6 +6738,13 @@
     {
       "objective": "AFRFAL-G5-T4-04-04",
       "why": "Revision and the formal assessment of the oral presentation, done in class."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRFAL-G5-T2-04-02-Q1",
+      "by": "AFRFAL-G5-T2-04-02-Q1v2",
+      "why": "Two options are in the passive voice, and the question asked only for the passive form. It now asks for the sentence that says exactly the same in the passive, in the same tense."
     }
   ]
 }
