@@ -332,7 +332,7 @@ export const SUB_MORE_EN: WordLesson[] = [
         card("no, she is full of paint", true, "Yes. Paint leaves marks on her."),
         card("yes, she is clean", false, "Look at her face. What did the paint do?"),
       ]),
-      tell("Now wash the doll with each thing in your question. Which one helps her?"),
+      tell("Now wash the doll with each thing in your question. Does it help her?"),
     ],
   },
   {
@@ -367,7 +367,7 @@ export const SUB_MORE_EN: WordLesson[] = [
         card("the maize meal", false, "Think of supper time. What will they eat?"),
       ]),
       tell("About what stays on the list, Ma says: 'These are our needs.'"),
-      tell("Now your question. Does it stay on Ma's list this month? What does she call it?"),
+      tell("Now your question. Does it stay on Ma's list this month? Is it one of her needs?"),
     ],
   },
   {
@@ -399,7 +399,7 @@ export const SUB_MORE_EN: WordLesson[] = [
         "page 2: R20 from a customer",
         "page 3: R35 for gas",
       ),
-      tryOut("She sells four more vetkoeke. On which page does she write it?", [
+      tryOut("She sells four more vetkoek. On which page does she write it?", [
         card("page 2", true, "Yes. Now there is more in her tin."),
         card("page 3", false, "Look in her tin. Is there more in it now, or less?"),
       ]),

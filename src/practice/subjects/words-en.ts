@@ -687,7 +687,7 @@ export const EN = {
         yes: "Yes. The weight of the suitcase is in the middle.",
       },
       count: {
-        crowbar: "Yes. Here the pivot is in the middle. People call that class 1.",
+        crowbar: "Yes. Here the pivot is in the middle. We call that class 1.",
         press: "Yes. The garlic is the load. Load in the middle: class 2.",
         tongs: "Yes. Fingers press in the middle. Is that class 1, class 2 or another one?",
         ask: "A suitcase tips on its wheels as you lift it. What is in the middle here?",

@@ -39,7 +39,9 @@ export const OWN_IDEAS_EN: WordLesson[] = [
         card("after rain", true, "Yes. In the dry heat it would lose its water."),
         card("at noon in the heat", false, "What would the sun do to a soft, wet body?"),
       ]),
-      tell("Now you. Who lives wet, who lives dry, who must stay warm? What outside helps?"),
+      tell(
+        "Now you. Who lives in the wet, who in the dry, and who must stay warm? What outside helps?",
+      ),
     ],
   },
   {
@@ -73,7 +75,7 @@ export const OWN_IDEAS_EN: WordLesson[] = [
         card("still in the cup", true, "Yes. The sugar covers the taste. It takes nothing out."),
         card("gone", false, "Nothing left the cup. What did you do: add, or take away?"),
       ]),
-      tryOut("How do you find out what is really in a drink?", [
+      tryOut("How do you find out which group a drink belongs to?", [
         card("test it with litmus paper", true, "Yes. Sugar cannot fool the paper."),
         card(
           "take a sip",
