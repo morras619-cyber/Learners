@@ -552,7 +552,6 @@ export const NOT_THESE = new Set([
   "NS-G7-T2-01-01-Q7",
   "NS-G7-T1-03-01-Q3",
   // Sweet but still an acid: that is the example of the lesson.
-  "NS-G7-T2-04-04-Q8",
 ]);
 
 /** About the length of the day itself, which the lesson on seasons does not teach. */

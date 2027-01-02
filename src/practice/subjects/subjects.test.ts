@@ -83,7 +83,7 @@ describe("the list of questions", () => {
       return [id, { en: print("en"), af: print("af") }, use.read] as const;
     });
     for (const [id, now, read] of seen) expect(now, id).toEqual(read);
-    expect(seen.length).toBe(123);
+    expect(seen.length).toBe(124);
   });
   it("gives every question on it a lesson, in the question's own language", () => {
     for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
@@ -1074,11 +1074,23 @@ describe("levers", () => {
         }
         if (s.do?.kind !== "pick") throw new Error("pick");
         const right = s.do.right;
-        const list = s.alone ? CLASS : PART;
+        const list = s.do.options.some((o) => /class|klas/i.test(o.text)) ? CLASS : PART;
         s.do.options.forEach((o, i) => expect(list[middle].test(o.text)).toBe(i === right));
         seen++;
       }
     expect(seen).toBeGreaterThan(5);
+  });
+  it("numbers two classes only, next to a question with the names of the classes as options", () => {
+    const own = made.filter(({ q }) => q.id === "TECH-G7-T1-02-02-Q5");
+    expect(own).toHaveLength(2);
+    for (const { lessons } of own) {
+      expect(lessons).toHaveLength(1);
+      const text = JSON.stringify(lessons);
+      expect(text).toMatch(/class 2|klas 2/);
+      expect(text).not.toMatch(
+        /(first|second|third)-class|(eerste|tweede|derde)klas|(class|klas) 3/i,
+      );
+    }
   });
   it("on the stick you build, one effort is the smallest that lifts", () => {
     for (const { l } of kinds()) {

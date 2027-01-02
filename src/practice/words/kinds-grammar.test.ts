@@ -169,15 +169,10 @@ describe("next to the questions children get", () => {
       ({ q, ask }) => ask && (GRAMMAR_KINDS as readonly string[]).includes(wordKind(q) ?? ""),
     );
 
-  it("knows many of them, and each but two has a lesson that does not give its answer away", () => {
+  it("knows many of them, and each has a lesson that does not give its answer away", () => {
     expect(found.length).toBeGreaterThan(150);
     const without = found.filter(({ q }) => lessonsFor(q).length === 0);
-    // These two lost theirs on 2 January 2027: the only linking-verb lesson names the term and puts in
-    // "is", their own answers. A question without a fitting lesson stays; the loss is shown here.
-    expect(without.map(({ q, ask }) => `${ask!.kind} ${ask!.ask}: ${q.prompt}`)).toEqual([
-      "helper-verb link: 'Lerato se suster is 'n dokter.' Watter woord is die koppelwerkwoord?",
-      "helper-verb link: 'Die sop lyk heerlik.' Watter soort werkwoord is 'lyk'?",
-    ]);
+    expect(without.map(({ q, ask }) => `${ask!.kind} ${ask!.ask}: ${q.prompt}`)).toEqual([]);
   });
 
   it("has a question for every lesson: none is written for nobody", () => {

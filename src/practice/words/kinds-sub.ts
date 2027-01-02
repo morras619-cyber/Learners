@@ -78,7 +78,7 @@ export type SubKind = (typeof SUB_KINDS)[number];
 type Named = Record<string, string>;
 
 const SKILLS: Record<SubKind, Named> = {
-  "sub-need-want": { "EMS-G7-T1-03-01": "1 3 4 6 7", "EMS-G7-T1-03-02": "1 3 4 5 7 8" },
+  "sub-need-want": { "EMS-G7-T1-03-01": "1 3 4 5 6 7", "EMS-G7-T1-03-02": "1 3 4 5 7 8" },
   "sub-made-stage": {
     "SSG-G6-T2-01-03": "1 4 6 7",
     "SSG-G6-T2-01-04": "2 3 4 6 8",
@@ -92,8 +92,8 @@ const SKILLS: Record<SubKind, Named> = {
     "EMS-G7-T2-02-02": "2 6",
     "EMS-G7-T2-03-01": "2 3 4 6 7",
     "EMS-G7-T2-03-02": "1 3 4 5 6 7",
-    "EMS-G7-T2-04-01": "6",
-    "EMS-G7-T2-04-02": "2 4",
+    "EMS-G7-T2-04-01": "4 6",
+    "EMS-G7-T2-04-02": "2 4 8",
   },
   "sub-farm-kind": { "SSG-G4-T3-01-03": "1 2 4 5", "SSG-G4-T3-01-04": "1 3 4 6 8" },
   "sub-before-after": {
@@ -159,7 +159,7 @@ const SKILLS: Record<SubKind, Named> = {
   },
   "sub-germ-road": {
     "LS-G1-T1-03-03": "3 6",
-    "LS-G1-T1-03-04": "1 2 5 6 8",
+    "LS-G1-T1-03-04": "1 2 3 5 6 8",
     "LS-G1-T2-04-04": "1 2 4 6 7 8",
     "LS-G2-T1-04-01": "1 6",
     "LS-G2-T1-04-04": "8",
@@ -225,7 +225,7 @@ const SKILLS: Record<SubKind, Named> = {
     "CAMUSIC-G7-T2-01-01": "2 3 4 5 6 7 8",
     "CAMUSIC-G7-T3-01-03": "4 6",
     "CAMUSIC-G7-T4-01-02": "1 2 3 8",
-    "CAMUSIC-G7-T4-01-03": "1 2 5",
+    "CAMUSIC-G7-T4-01-03": "1 2 5 7",
     "LS-G4-T1-04-03": "1 2 6 7",
     "LS-G4-T4-11-01": "2 3",
     "LS-G5-T1-04-03": "1 2 3 6 7",
@@ -484,7 +484,7 @@ const MORE_FORMATS: Named = {
   "NS-G7-T1-01-06": "1 2 7 8",
   "NS-G7-T1-02-01": "6 7",
   "NS-G7-T1-02-07": "1",
-  "NS-G7-T1-02-08": "1 8",
+  "NS-G7-T1-02-08": "1 4 8",
   "NS-G7-T1-02-09": "2 5",
   "NS-G7-T1-02-11": "4",
   "NS-G7-T1-02-13": "8",
@@ -492,7 +492,7 @@ const MORE_FORMATS: Named = {
   "NS-G7-T1-02-15": "6",
   "NS-G7-T1-03-03": "7",
   "NS-G7-T1-03-05": "4",
-  "NS-G7-T1-03-07": "7",
+  "NS-G7-T1-03-07": "7 8",
   "NS-G7-T1-03-09": "7",
   "NS-G7-T1-04-02": "4",
   "NS-G7-T1-04-04": "2 6 8",
@@ -692,7 +692,7 @@ const OTHER_GOALS: Partial<Record<IdeaKind, Named>> = {
   },
   "idea-fossil": { "NST-G6-T3-04-01": "3 5", "NST-G6-T3-04-04": "4 6 8" },
   "idea-renewable": {
-    "NST-G6-T3-04-06": "1 5 8",
+    "NST-G6-T3-04-06": "1 5 6 8",
     "NST-G6-T3-04-10": "5",
     "NST-G6-T3-04-02": "5",
     "SSG-G5-T4-01-01": "5 6",
@@ -728,7 +728,7 @@ export function subjectKind(q: Ask): WordKind | null {
  */
 export const SUB_SIDES: Partial<Record<SubKind, Record<string, Named>>> = {
   "sub-need-want": {
-    "need or want": { "EMS-G7-T1-03-01": "1 3 4 6 7", "EMS-G7-T1-03-02": "8" },
+    "need or want": { "EMS-G7-T1-03-01": "1 3 4 5 6 7", "EMS-G7-T1-03-02": "8" },
     "how wants behave": { "EMS-G7-T1-03-02": "3 5" },
     "first or second need": { "EMS-G7-T1-03-02": "1 4 7" },
   },
@@ -750,8 +750,8 @@ export const SUB_SIDES: Partial<Record<SubKind, Record<string, Named>>> = {
       "EMS-G7-T2-02-01": "7",
       "EMS-G7-T2-02-02": "2 6",
       "EMS-G7-T2-03-02": "3 4 5 6 7",
-      "EMS-G7-T2-04-01": "6",
-      "EMS-G7-T2-04-02": "2 4",
+      "EMS-G7-T2-04-01": "4 6",
+      "EMS-G7-T2-04-02": "2 4 8",
     },
     "own or owe": { "EMS-G7-T2-02-01": "5", "EMS-G7-T2-03-01": "2 3 4 6 7" },
   },
@@ -891,6 +891,7 @@ export const SUB_SIDES: Partial<Record<SubKind, Record<string, Named>>> = {
     "which is longer": {
       "CAMUSIC-G7-T1-01-01": "1 2",
       "CAMUSIC-G7-T4-01-02": "8",
+      "CAMUSIC-G7-T4-01-03": "7",
       "LS-G4-T4-11-01": "2",
     },
     "with a dot": { "CAMUSIC-G7-T2-01-01": "2 3 4 5 6 7 8", "CAMUSIC-G7-T4-01-02": "2" },
@@ -911,7 +912,7 @@ export const SUB_SIDES: Partial<Record<SubKind, Record<string, Named>>> = {
     },
     "how we keep it": { "LS-G1-T4-03-05": "1 2 3 5 6 7", "LS-G2-T1-04-02": "6" },
   },
-  "sub-germ-road": { "what washes": { "LS-G1-T1-03-04": "2" } },
+  "sub-germ-road": { "what washes": { "LS-G1-T1-03-04": "2 3" } },
   "sub-climate-place": {
     "summer or winter": { "SSG-G6-T3-01-02": "2 3", "SSG-G6-T3-01-08": "8" },
     "what grows there": {
@@ -938,10 +939,15 @@ export const subjectSide = (q: Ask): string | null => (q.id && SIDE_OF.get(q.id)
 
 /**
  * Sound questions that the usual lesson of their kind does not fit, mostly because it shows their
- * answer: they have a lesson of their own (lessons-sub-more-en.ts and -af.ts).
+ * answer: they have a lesson of their own (lessons-sub-more-en.ts and -af.ts, or the file named below).
  */
 const OWN_LESSON = {
-  "note names": ["CAMUSIC-G7-T1-01-01-Q1", "CAMUSIC-G7-T1-01-01-Q2", "CAMUSIC-G7-T4-01-02-Q8"],
+  "note names": [
+    "CAMUSIC-G7-T1-01-01-Q1",
+    "CAMUSIC-G7-T1-01-01-Q2",
+    "CAMUSIC-G7-T4-01-02-Q8",
+    "CAMUSIC-G7-T4-01-03-Q7",
+  ],
   "note values": [
     "LS-G4-T4-11-01-Q2",
     "LS-G4-T1-04-03-Q1",
@@ -957,7 +963,14 @@ const OWN_LESSON = {
   ],
   "stiff test": ["TECH-G7-T2-03-02-Q1"],
   "how wants behave": ["EMS-G7-T1-03-02-Q3", "EMS-G7-T1-03-02-Q5"],
-  "what washes": ["LS-G1-T1-03-04-Q2"],
+  "what washes": ["LS-G1-T1-03-04-Q2", "LS-G1-T1-03-04-Q3"],
+  "hard month": ["EMS-G7-T1-03-01-Q5"],
+  "in and out words": ["EMS-G7-T2-04-01-Q4", "EMS-G7-T2-04-02-Q8"],
+  // Ideas of Natural Sciences: lessons-ideas-own-en.ts and -af.ts.
+  "feature and group": ["NS-G7-T1-02-08-Q4"],
+  "one sign hides another": ["NS-G7-T2-04-04-Q8"],
+  "what it does for the visitor": ["NS-G7-T1-03-07-Q8"],
+  "made again in time": ["NST-G6-T3-04-06-Q6"],
 };
 /** For `when` of such a lesson. */
 export const ownLesson = (name: keyof typeof OWN_LESSON) => (q: Ask) =>
