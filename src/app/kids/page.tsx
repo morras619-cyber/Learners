@@ -9,6 +9,7 @@ import { getLearnerDb } from "@/db/learner-db";
 import { getChildToken, getDeviceToken } from "@/lib/child-session";
 import { childrenForDevice, findLearnerSession } from "@/lib/family-device";
 import { KidsPage } from "./KidsPage";
+import { KidsWaiting } from "./KidsWaiting";
 import { BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "@/components/kids/ui";
 import { Logo } from "@/components/kids/icons";
 import { BigLogo } from "@/components/sketch/BigLogo";
@@ -170,7 +171,7 @@ export default function KidsHome() {
   // The frame is chosen per request, inside the streamed part, so the prebuilt page shell
   // never depends on the switch.
   return (
-    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+    <Suspense fallback={<KidsWaiting />}>
       <Framed />
     </Suspense>
   );

@@ -13,6 +13,7 @@ import { ownPracticeToday } from "@/practice/todays-holds";
 import { topicContent } from "@/diagnosis/checkup";
 import { CheckupPanel } from "../../checkup/CheckupPanel";
 import { KidsPage } from "../../KidsPage";
+import { KidsWaiting } from "../../KidsWaiting";
 import { startPracticeAction, startWithLessonAction } from "../../practice/actions";
 import { markInClassAction, unmarkInClassAction } from "../actions";
 import { classTopicIds } from "@/lib/class-topics";
@@ -33,7 +34,7 @@ import {
 import { PinIcon, SubjectIcon } from "@/components/kids/icons";
 import { childTopicName } from "@/lib/topic-name";
 import { ActivityCard, ActivityNote } from "@/components/kids/ActivityCard";
-import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
+import { SketchHead, SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { lessonFirstMessagesFor } from "@/i18n/lesson-first";
 import { lessonFirstOffer } from "@/practice/lesson-first";
@@ -132,11 +133,18 @@ async function Topic({
       <SketchPage grades={gradeGroup(learner.gradeNumber)} draft={draft} after={grownUps}>
         <div lang={htmlLang(learner.language)} className="contents">
           <SketchTop href={subjectPage} label={t.back} draft={draft} />
-          <p className={sk.eyebrow}>
-            <SubjectIcon code={topic.subject.code} className="h-7 w-7" />
-            {topic.subject.name} · {t.term(topic.term.number)}
-          </p>
-          <h1 className={sk.title}>{topicName(topic.title)}</h1>
+          <SketchHead
+            eyebrow={
+              <p className={sk.eyebrow}>
+                <SubjectIcon code={topic.subject.code} className="h-7 w-7" />
+                <span>
+                  {topic.subject.name} · {t.term(topic.term.number)}
+                </span>
+              </p>
+            }
+            title={topicName(topic.title)}
+            avatar={learner.avatarKey}
+          />
           {offers.star && (
             <p data-testid="mastery-star" className={sk.eyebrow}>
               <span aria-hidden className="text-3xl text-[#e0a100]">
@@ -146,20 +154,20 @@ async function Topic({
             </p>
           )}
           {resting && (
-            <p role="status" data-testid="resting" className={sk.card}>
+            <p role="status" data-testid="resting" className={`${sk.card} text-lg font-bold`}>
               {resting}
             </p>
           )}
           {resting && <ReadToMe text={resting} language={learner.language} part="mascot" />}
           {canPractise ? (
-            <section className={sk.taped}>
+            <section className={`${sk.taped} ${sk.ways}`}>
               {grownUp && (
                 <p data-testid="with-grown-up" className={sk.tapedLine}>
                   {journeyMessagesFor(learner.language).finishedGrownUp}
                 </p>
               )}
               {help?.way && (
-                <form action={startWithLessonAction.bind(null, topic.id)} className="mb-4">
+                <form action={startWithLessonAction.bind(null, topic.id)}>
                   <p className={sk.tapedLine}>{help.words.title}</p>
                   <button type="submit" data-testid="help-offer" className={sk.go}>
                     {help.words.action} <span aria-hidden="true">→</span>
@@ -167,7 +175,7 @@ async function Topic({
                 </form>
               )}
               {fresh && (
-                <form action={openStudyTopicAction.bind(null, topic.id)} className="mb-4">
+                <form action={openStudyTopicAction.bind(null, topic.id)}>
                   <p className={sk.tapedLine}>{fresh.title}</p>
                   <button type="submit" data-testid="fresh-check" className={sk.go}>
                     {fresh.action} <span aria-hidden="true">→</span>
@@ -180,12 +188,12 @@ async function Topic({
                 </button>
               </form>
               {lesson && !help?.way && (
-                <form action={startWithLessonAction.bind(null, topic.id)} className="mt-4">
-                  {lesson.advised && <p className="mb-2 text-lg font-bold">{lf.seeHow}</p>}
+                <form action={startWithLessonAction.bind(null, topic.id)}>
+                  {lesson.advised && <p className={sk.about}>{lf.seeHow}</p>}
                   <button
                     type="submit"
                     data-testid="lesson-first"
-                    className={lesson.advised ? sk.other : "min-h-12 text-lg font-bold underline"}
+                    className={lesson.advised ? sk.other : sk.textButton}
                   >
                     {lf.showFirst}
                   </button>
@@ -242,16 +250,19 @@ async function Topic({
           )}
           {hasCheckup && <CheckupPanel learner={learner} topicId={topic.id} />}
           {inClass ? (
-            <form action={unmarkInClassAction.bind(null, topic.id)} className={sk.card}>
+            <form
+              action={unmarkInClassAction.bind(null, topic.id)}
+              className={`${sk.card} ${sk.ways}`}
+            >
               <p className={sk.eyebrow}>
                 <PinIcon className="h-7 w-7" /> {t.inClassNow}
               </p>
-              <button type="submit" className={`${sk.other} mt-3`}>
+              <button type="submit" className={sk.other}>
                 {t.unmarkInClass}
               </button>
             </form>
           ) : (
-            <form action={markInClassAction.bind(null, topic.id)}>
+            <form action={markInClassAction.bind(null, topic.id)} className={sk.ways}>
               <button type="submit" className={sk.other}>
                 <PinIcon className="h-7 w-7" /> {t.markInClass}
               </button>
@@ -363,7 +374,7 @@ export default function TopicPage({ params, searchParams }: PageProps<"/kids/top
   // The frame (the Sketchbook look or the old one) is chosen per request, inside the
   // streamed part, so the prebuilt page shell never depends on the switch.
   return (
-    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+    <Suspense fallback={<KidsWaiting />}>
       <Topic params={params} searchParams={searchParams} />
     </Suspense>
   );

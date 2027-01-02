@@ -133,7 +133,12 @@ export function HomeworkDesk({
   };
   const signs = signGroups(grade, h.of);
   const signKey = (s: string) => (
-    <button key={s} type="button" className={sk.key} onClick={() => sign(s)}>
+    <button
+      key={s}
+      type="button"
+      className={s.trim().length > 1 ? `${sk.key} ${sk.keyWord}` : sk.key}
+      onClick={() => sign(s)}
+    >
       {s.trim()}
     </button>
   );
@@ -233,7 +238,7 @@ export function HomeworkDesk({
             key={s}
             type="button"
             aria-pressed={chosen === s}
-            className={`${sk.key} ${chosen === s ? "outline-4 outline-offset-2 outline-teal-800" : ""}`}
+            className={sk.key}
             onClick={() => {
               setChosen(s);
               setMarked(null);
@@ -287,13 +292,13 @@ export function HomeworkDesk({
     return (
       <div className="flex flex-col gap-6">
         <form
-          className="flex flex-col gap-4"
+          className={`${sk.taped} flex flex-col gap-4`}
           onSubmit={(e) => {
             e.preventDefault();
             look(text);
           }}
         >
-          <label className="flex flex-col gap-2 text-xl font-bold">
+          <label className={`${sk.cardTitle} flex flex-col gap-3`}>
             {h.ask}
             <input
               ref={box}
@@ -326,7 +331,7 @@ export function HomeworkDesk({
           <p
             id="homework-sorry"
             role="status"
-            className={sorry ? `${sk.card} text-lg font-bold` : ""}
+            className={sorry ? sk.say : "sr-only"}
             data-testid="homework-message"
           >
             {sorry}
@@ -352,14 +357,11 @@ export function HomeworkDesk({
 
   if (!helping)
     return (
-      <section aria-labelledby="is-this" className="flex flex-col gap-4">
-        <h2 id="is-this" className="text-xl font-bold">
+      <section aria-labelledby="is-this" className={`${sk.taped} flex flex-col gap-4`}>
+        <h2 id="is-this" className={sk.cardTitle}>
           {picked ? k.isThis : h.isThis}
         </h2>
-        <p
-          className={`${sk.card} text-center ${sumSize(read.shown)} font-black`}
-          data-testid="homework-sum"
-        >
+        <p className={`${sk.sum} ${sumSize(read.shown)}`} data-testid="homework-sum">
           <FractionText text={read.shown} />
         </p>
         <div className={sk.choices}>
@@ -375,14 +377,11 @@ export function HomeworkDesk({
     );
 
   return (
-    <section aria-labelledby="your-turn" className="flex flex-col gap-4">
-      <h2 id="your-turn" className="text-xl font-bold">
+    <section aria-labelledby="your-turn" className={`${sk.taped} flex flex-col gap-4`}>
+      <h2 id="your-turn" className={sk.cardTitle}>
         {alone ? n.alone : h.yourTurn}
       </h2>
-      <p
-        className={`${sk.card} text-center ${sumSize(read.shown)} font-black`}
-        data-testid="homework-sum"
-      >
+      <p className={`${sk.sum} ${sumSize(read.shown)}`} data-testid="homework-sum">
         <FractionText text={read.shown} />
       </p>
       {!finished && (
@@ -457,7 +456,7 @@ export function HomeworkDesk({
       <AnswerWait pending={busy} lost={lost} language={language} />
       <div role="status" data-testid="homework-feedback">
         {marked && (
-          <div className={`${sk.card} flex flex-col gap-2 text-lg font-bold`}>
+          <div className={`${sk.say} flex flex-col gap-2`}>
             <p>
               <FractionText text={marked.say} />
             </p>
@@ -472,10 +471,7 @@ export function HomeworkDesk({
       </div>
       {/* The same kind went wrong more than once this visit; only this open screen knows (LE6.18). */}
       {repeat && (topic || lesson) && (
-        <div
-          className={`${sk.card} flex flex-col gap-3 text-lg font-bold`}
-          data-testid="homework-repeat"
-        >
+        <div className={`${sk.say} flex flex-col gap-3`} data-testid="homework-repeat">
           <p>{k.repeat}</p>
           {topic && !finished && (
             <Link className={sk.other} href={`/kids/topics/${topic.id}`}>

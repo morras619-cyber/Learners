@@ -13,7 +13,7 @@ import { BTN_PRIMARY, BTN_QUIET, KidsBackground, Mascot } from "./ui";
 export type ErrorLanguage = "en" | "af" | "both";
 
 /** One line of words, or the English line with the Afrikaans one under it. */
-function Words({
+export function Words({
   lang,
   pick,
   className,
@@ -42,31 +42,30 @@ function Words({
   );
 }
 
-const label = (lang: ErrorLanguage, pick: (w: (typeof errorWords)["en"]) => string) =>
+export const label = (lang: ErrorLanguage, pick: (w: (typeof errorWords)["en"]) => string) =>
   lang === "both" ? `${pick(errorWords.en)} / ${pick(errorWords.af)}` : pick(errorWords[lang]);
 
-export function KidsErrorScreen({
-  kind,
-  lang,
-  code,
-  onRetry,
-}: {
+export type ErrorScreenProps = {
   kind: "not-found" | "error";
   lang: ErrorLanguage;
   code?: string;
   onRetry?: () => void;
-}) {
-  const title = (w: (typeof errorWords)["en"]) =>
-    kind === "not-found" ? w.notFoundTitle : w.errorTitle;
-  const text = (w: (typeof errorWords)["en"]) =>
-    kind === "not-found" ? w.notFoundText : w.errorText;
+};
+
+export const wordsFor = (kind: ErrorScreenProps["kind"]) => ({
+  title: (w: (typeof errorWords)["en"]) => (kind === "not-found" ? w.notFoundTitle : w.errorTitle),
+  text: (w: (typeof errorWords)["en"]) => (kind === "not-found" ? w.notFoundText : w.errorText),
+});
+
+export function KidsErrorScreen({ kind, lang, code, onRetry }: ErrorScreenProps) {
+  const { title, text } = wordsFor(kind);
   return (
     <KidsBackground>
       <main
         data-testid="kids-error-screen"
         className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-5 p-6 pb-44 text-center"
       >
-        <Mascot className="h-32 w-32" crop="full" />
+        <Mascot className="h-32 w-32" crop="full" wait />
         <Words
           heading
           lang={lang}
