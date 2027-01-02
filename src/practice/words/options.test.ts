@@ -219,7 +219,7 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "af: distillasie": "NS-G7-T2-03-03-Q2",
     "af: eensaadlobbige": "NS-G7-T1-02-15-Q2",
     "af: elektrisiteit": "NST-G6-T3-04-05-Q2 NST-G6-T3-04-05-Q8",
-    "af: fluistering": "NST-G4-T3-04-03-Q2",
+    "af: fluistering": "NST-G4-T3-04-03-Q2v2",
     "af: geleiding":
       "NS-G7-T3-03-03-Q2 NS-G7-T3-03-03-Q4 NS-G7-T3-04-01-Q4 NS-G7-T3-04-02-Q4 NS-G7-T3-04-02-Q8",
     "af: generator": "NST-G6-T3-04-05-Q2",
@@ -230,7 +230,7 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "af: lewende": "NST-G4-T1-01-04-Q7",
     "af: metaal": "NS-G7-T2-01-03-Q7 NS-G7-T2-01-07-Q3",
     "af: mollusca": "NS-G7-T1-02-09-Q2",
-    "af: naakslak": "NST-G5-T1-01-05-Q8",
+    "af: naakslak": "NST-G5-T1-01-05-Q8v2",
     "af: neutraal": "NS-G7-T2-04-03-Q1 NS-G7-T2-04-03-Q4",
     "af: omnivoor": "NST-G5-T1-04-03-Q4",
     "af: soogdier": "NS-G7-T1-02-08-Q1",
@@ -270,7 +270,7 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "en: radiation":
       "NS-G7-T3-03-03-Q2 NS-G7-T3-03-03-Q4 NS-G7-T3-04-01-Q4 NS-G7-T3-04-02-Q4 NS-G7-T3-04-02-Q8",
     "en: vertebrate": "NS-G7-T1-02-07-Q1 NST-G5-T1-01-05-Q3",
-    "en: whisper": "NST-G4-T3-04-03-Q2",
+    "en: whisper": "NST-G4-T3-04-03-Q2v2",
   },
   // 193 found
   "Names in art, music, Technology, EMS and Life Skills: the child applies them to a new case.": {

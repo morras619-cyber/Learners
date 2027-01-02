@@ -917,7 +917,7 @@
         "accept": ["one day", "1 day", "a day", "24 hours", "24 hrs", "24 h", "24hours"]
       },
       "af": {
-        "prompt": "Hoe lank neem dit die Aarde om een keer om sy as te draai?",
+        "prompt": "Hoe lank neem die Aarde om een keer om sy as te draai?",
         "model": "een dag",
         "points": ["Een dag (24 uur)"],
         "accept": ["een dag", "1 dag", "'n dag", "24 uur", "24 h", "24uur", "24 ure", "dag"]

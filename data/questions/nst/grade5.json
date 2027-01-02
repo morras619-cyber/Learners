@@ -2805,7 +2805,7 @@
         "options": {
           "a": "Die krap s'n is 'n dop buite; die kat s'n is 'n raam van bene binne.",
           "b": "Albei is rame van bene binne.",
-          "c": "Die kat het 'n dop; die krap het bene."
+          "c": "Die kat het 'n dop; die krap het beendere."
         },
         "hint": "Binne of buite?",
         "why": "'n Krap het 'n dopstruktuur aan die buitekant; 'n kat het 'n raam van bene binne."
@@ -2856,9 +2856,9 @@
         "why": "False: a crab's skeleton is a shell structure on the outside of its body. It has no bones inside."
       },
       "af": {
-        "prompt": "'n Krap se dop is binne-in sy liggaam, soos bene.",
+        "prompt": "'n Krap se dop is binne-in sy liggaam, soos beendere.",
         "hint": "Kan jy 'n krap se dop sien?",
-        "why": "Onwaar: 'n krap se geraamte is 'n dopstruktuur aan die buitekant van sy liggaam. Dit het geen bene binne-in nie."
+        "why": "Onwaar: 'n krap se geraamte is 'n dopstruktuur aan die buitekant van sy liggaam. Dit het geen beendere binne-in nie."
       },
       "answer": "false",
       "mixUps": {

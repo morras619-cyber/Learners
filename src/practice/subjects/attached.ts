@@ -2,6 +2,7 @@
  * The questions with a subject lesson (DRAFT), each read by hand in English and Afrikaans on 26 December
  * 2026. The `read` prints come from `scripts/review/subject-lessons.ts --print`: change one only after
  * reading the changed question next to its lesson. See index.ts.
+ * 2 January 2027 (FD-0140): Afrikaans wording of some questions changed (mostly word order), read again.
  */
 import type { LeverAlone } from "./lever-lessons";
 import type { EnergyOptions, PathOptions } from "./circuit-lessons";
@@ -30,7 +31,7 @@ export const ATTACHED: Record<string, Attached> = {
   },
   "NST-G6-T3-01-03-Q3": {
     kind: "path",
-    read: { en: "0d2b41c2cff4794a", af: "8b02222018d5647e" },
+    read: { en: "0d2b41c2cff4794a", af: "a17ffe2f48579a93" },
   },
   "NST-G6-T3-01-03-Q7": {
     kind: "path",
@@ -41,26 +42,26 @@ export const ATTACHED: Record<string, Attached> = {
     noSameEnd: true,
     read: { en: "734bd4cce82942ae", af: "fd10b404767e467c" },
   },
-  "NST-G6-T3-01-04-Q4": { kind: "path", read: { en: "06be4d73f4c3885a", af: "60485fb605b6b39f" } },
+  "NST-G6-T3-01-04-Q4": { kind: "path", read: { en: "06be4d73f4c3885a", af: "3340b2d40f5e15a5" } },
   "NST-G6-T3-01-04-Q5": { kind: "path", read: { en: "877c41fa2c43347e", af: "eba719eafe465281" } },
   "NST-G6-T3-03-02-Q7": { kind: "path", read: { en: "2494070d07162d48", af: "74f17c375654e5d3" } },
   // What closes a gap: conductors and insulators. The things to test are chosen in index.ts.
-  "NST-G6-T3-02-01-Q3": { kind: "gap", read: { en: "eef41eddd5b245e8", af: "1b740685bc33c196" } },
+  "NST-G6-T3-02-01-Q3": { kind: "gap", read: { en: "eef41eddd5b245e8", af: "4a26db5f814d5f1a" } },
   "NST-G6-T3-02-01-Q4": { kind: "gap", read: { en: "b718670181dad8e6", af: "021362600ab962f2" } },
-  "NST-G6-T3-02-01-Q5": { kind: "gap", read: { en: "4ee2f4d9de934c46", af: "8e9d8e820826f3dc" } },
+  "NST-G6-T3-02-01-Q5": { kind: "gap", read: { en: "4ee2f4d9de934c46", af: "9da5e11d9509989f" } },
   "NST-G6-T3-02-01-Q6": { kind: "gap", read: { en: "07bfc31b03322b3c", af: "20977bc934750982" } },
   "NST-G6-T3-02-01-Q7": { kind: "gap", read: { en: "8b696eaa1643a796", af: "d1c1f6f1860433b5" } },
   "NST-G6-T3-02-01-Q8": { kind: "gap", read: { en: "edee9b7080fb9894", af: "c1d2ace571ea5589" } },
   "NST-G6-T3-02-02-Q2": { kind: "gap", read: { en: "4eb986e536df824c", af: "216f55858404d55a" } },
   "NST-G6-T3-02-02-Q3": { kind: "gap", read: { en: "e7cf0bf9efdf0c7c", af: "e52fa0c5095884ad" } },
-  "NST-G6-T3-02-02-Q4": { kind: "gap", read: { en: "d31761d5566ef5bf", af: "f4c2b51a588cccc3" } },
+  "NST-G6-T3-02-02-Q4": { kind: "gap", read: { en: "d31761d5566ef5bf", af: "f1f9dacd8ec4b108" } },
   "NST-G6-T3-02-02-Q5": { kind: "gap", read: { en: "118ba14c4624e635", af: "7cb75fef0dad52b9" } },
-  "NST-G6-T3-02-02-Q7": { kind: "gap", read: { en: "f91cc04ae78f2332", af: "1532a7b233accbf8" } },
+  "NST-G6-T3-02-02-Q7": { kind: "gap", read: { en: "f91cc04ae78f2332", af: "e59c6c6bd9d81677" } },
   "NST-G6-T3-02-03-Q1": { kind: "gap", read: { en: "7cf9ebdd2cdabe8d", af: "e96d24634b473ba7" } },
-  "NST-G6-T3-02-03-Q2": { kind: "gap", read: { en: "f4830af4e924ccc5", af: "5058d41cc29b2c60" } },
+  "NST-G6-T3-02-03-Q2": { kind: "gap", read: { en: "f4830af4e924ccc5", af: "d32c1113bd7f5d52" } },
   "NST-G6-T3-02-03-Q4": { kind: "gap", read: { en: "6b2454091d916287", af: "302600b8e18a5bd4" } },
-  "NST-G6-T3-02-03-Q6": { kind: "gap", read: { en: "ca910aa8b47d9239", af: "13a7d442fbd42f6a" } },
-  "NST-G6-T3-02-03-Q8": { kind: "gap", read: { en: "44d9f35cf97d1b2f", af: "55bb72ff093e338f" } },
+  "NST-G6-T3-02-03-Q6": { kind: "gap", read: { en: "ca910aa8b47d9239", af: "c034b6edfb9959fb" } },
+  "NST-G6-T3-02-03-Q8": { kind: "gap", read: { en: "44d9f35cf97d1b2f", af: "e300ede250569ce8" } },
   // Who gives, who passes on, who uses the energy.
   "NST-G6-T3-01-01-Q3": {
     kind: "energy",
@@ -84,7 +85,7 @@ export const ATTACHED: Record<string, Attached> = {
     kind: "energy",
     swap: "motor",
     last: "bulb",
-    read: { en: "bb85da678f165463", af: "5feec66daadcf6f1" },
+    read: { en: "bb85da678f165463", af: "b3c60db034c1f271" },
   },
   "NST-G6-T3-01-02-Q5": {
     kind: "energy",
@@ -290,7 +291,7 @@ export const ATTACHED: Record<string, Attached> = {
   },
   "EMS-G7-T2-04-01-Q6": {
     kind: "budget",
-    read: { en: "6cb12e1a8fa8b491", af: "31a9de0d21a57445" },
+    read: { en: "6cb12e1a8fa8b491", af: "f3edebf6e94798f1" },
   },
   "EMS-G7-T2-04-01-Q7": {
     kind: "budget",
@@ -298,7 +299,7 @@ export const ATTACHED: Record<string, Attached> = {
   },
   "EMS-G7-T2-04-02-Q7": {
     kind: "budget",
-    read: { en: "a3d0f31f04a965e4", af: "1a4f1d79152d8014" },
+    read: { en: "a3d0f31f04a965e4", af: "8e0872f0e9e3ef93" },
   },
   "EMS-G7-T2-02-02-Q6": {
     kind: "budget",
@@ -308,12 +309,12 @@ export const ATTACHED: Record<string, Attached> = {
   "EMS-G7-T2-03-02-Q2": {
     kind: "budget",
     stall: true,
-    read: { en: "d31ee97f69c7940a", af: "9fdb5d919918bf25" },
+    read: { en: "d31ee97f69c7940a", af: "94c33faaebb9311d" },
   },
   "EMS-G7-T2-03-02-Q4": {
     kind: "budget",
     stall: true,
-    read: { en: "7733639538017fda", af: "cb130e3295cad4c5" },
+    read: { en: "7733639538017fda", af: "fe6ebfe15057179b" },
   },
   "EMS-G7-T2-03-02-Q5": {
     kind: "budget",
@@ -328,24 +329,24 @@ export const ATTACHED: Record<string, Attached> = {
   "EMS-G7-T2-04-02-Q2": {
     kind: "budget",
     stall: true,
-    read: { en: "10bc17c3b7156ab7", af: "1c9976a85a5d4ba0" },
+    read: { en: "10bc17c3b7156ab7", af: "c0cedbbb36f91d1d" },
   },
   "EMS-G7-T2-04-02-Q4": {
     kind: "budget",
     stall: true,
-    read: { en: "698a90056eab20be", af: "648030b0b37eebe3" },
+    read: { en: "698a90056eab20be", af: "0d7678c063c04431" },
   },
   "EMS-G7-T3-02-06-Q8": {
     kind: "budget",
     stall: true,
-    read: { en: "4047220e618a46b0", af: "0c23a5118d259e44" },
+    read: { en: "4047220e618a46b0", af: "e89a2818f0586a38" },
   },
 
   // Technology: where the pivot of a lever must be, and what it gains. Not on Q3 of this objective:
   // that question asks for the place of the pivot itself, which the lesson lets the child find.
   "TECH-G7-T1-02-01-Q4": {
     kind: "lever",
-    read: { en: "718261de3b33b31f", af: "d73e47f26b0ee5a4" },
+    read: { en: "718261de3b33b31f", af: "de075d8a2c27d1ea" },
   },
   "TECH-G7-T1-02-01-Q5": {
     kind: "lever",
@@ -384,9 +385,9 @@ export const ATTACHED: Record<string, Attached> = {
   },
 
   // Life and living: who eats whom, and where the energy goes.
-  "NST-G5-T1-04-03-Q2": { kind: "food", read: { en: "d541f5a02e5c660c", af: "1a003cf8eb3610fd" } },
+  "NST-G5-T1-04-03-Q2": { kind: "food", read: { en: "d541f5a02e5c660c", af: "1a4158fe5e120d4a" } },
   "NST-G5-T1-04-03-Q3": { kind: "food", read: { en: "1d16e9f049da319f", af: "61cee5bb8144785c" } },
-  "NST-G5-T1-04-03-Q8": { kind: "food", read: { en: "0c43a06c9bcbd4a4", af: "9059cfdde1aa0d6f" } },
+  "NST-G5-T1-04-03-Q8": { kind: "food", read: { en: "0c43a06c9bcbd4a4", af: "0ab617290e676d88" } },
   "NST-G5-T1-04-04-Q4": { kind: "food", read: { en: "982428c423572f22", af: "a9b13bc14bc21c35" } },
   "NST-G5-T1-04-04-Q5": { kind: "food", read: { en: "572d40690b3edf82", af: "563fcccdfa9aad34" } },
   "NST-G5-T1-04-04-Q6": { kind: "food", read: { en: "9ffef9284e5b0377", af: "55c5a5a2b4af23a3" } },
@@ -399,15 +400,15 @@ export const ATTACHED: Record<string, Attached> = {
   "NST-G5-T1-04-05-Q6": { kind: "food", read: { en: "24d1905cb39839b8", af: "5664892385159efe" } },
   "NST-G5-T1-04-05-Q7": { kind: "food", read: { en: "5b361956d1e9e8e7", af: "a8f02b865d44c166" } },
   "NST-G5-T1-04-06-Q1": { kind: "food", read: { en: "d3a1a8b209f361df", af: "d9c787aa013471c7" } },
-  "NST-G5-T1-04-06-Q2": { kind: "food", read: { en: "529bfddb5aa64d2d", af: "f4b3a53d82815d4c" } },
+  "NST-G5-T1-04-06-Q2": { kind: "food", read: { en: "529bfddb5aa64d2d", af: "8f8ac3afac0e539e" } },
   "NST-G5-T1-04-06-Q3": { kind: "food", read: { en: "21c4f9031ad4776a", af: "40d02f9a8255fe50" } },
-  "NST-G5-T1-04-06-Q5": { kind: "food", read: { en: "7c8c9a0b75ea198f", af: "8fef5cd2e51cd515" } },
+  "NST-G5-T1-04-06-Q5": { kind: "food", read: { en: "7c8c9a0b75ea198f", af: "cba4d664f0610ef7" } },
   "NST-G5-T1-04-06-Q6": { kind: "food", read: { en: "6de5a623ecf6b629", af: "fa7cc6337a71ee6e" } },
   "NST-G5-T1-04-06-Q7": { kind: "food", read: { en: "53f92b81163d81a0", af: "35c53f00693a77c4" } },
   "NST-G5-T1-04-06-Q8": { kind: "food", read: { en: "47fee1b20bc66f89", af: "ec0da2126b66e58e" } },
   "NST-G6-T1-04-04-Q4": { kind: "food", read: { en: "e9fbf34d26841219", af: "1d04cab171360d2e" } },
   "NST-G6-T1-04-04-Q5": { kind: "food", read: { en: "0becd7582c67d412", af: "878a40f0df510fa8" } },
-  "NST-G6-T1-04-04-Q6": { kind: "food", read: { en: "706fe6f23263122b", af: "57233092a6449955" } },
+  "NST-G6-T1-04-04-Q6": { kind: "food", read: { en: "706fe6f23263122b", af: "20155bd194997907" } },
   "NST-G6-T1-04-04-Q8": { kind: "food", read: { en: "79a644ae61f535e9", af: "91d1706daac6666e" } },
   "NST-G6-T1-04-05-Q1": { kind: "food", read: { en: "82ba169ca559e625", af: "8f6e62e1549a76b9" } },
 };

@@ -2974,7 +2974,7 @@
         "why": "Too much sugary food and drink over many years can be related to diabetes (type 2). Some people get diabetes for other reasons that have nothing to do with what they ate. Scurvy and kwashiorkor are related to too little of a nutrient."
       },
       "af": {
-        "prompt": "Om baie jare lank baie soet kos te eet en soet drankies te drink, kan met ___ verband hou.",
+        "prompt": "Om baie jare lank baie soet voedsel te eet en soet drankies te drink, kan met ___ verband hou.",
         "options": {
           "a": "suikersiekte",
           "b": "skeurbuik",
