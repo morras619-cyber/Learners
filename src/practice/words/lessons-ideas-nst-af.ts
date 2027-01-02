@@ -18,7 +18,7 @@ export const NST_IDEAS_AF: WordLesson[] = [
     "idea-plant-food",
     "Party boere kweek slaai in water, sonder enige grond. Hoe kan dit groei?",
     tell(
-      "'n Plant eet nie. Dit bou sy eie voedsel, meestal in sy groen blare.",
+      "'n Plant bou sy eie voedsel, meestal in sy groen blare.",
       "Dit het nodig: water, 'n gas uit die lug, en lig",
       "Dit bou: 'n soort suiker",
     ),
@@ -196,11 +196,10 @@ export const NST_IDEAS_AF: WordLesson[] = [
       card("190 g", false, "Niks is uitgehaal nie, so dit kan nie ligter word nie."),
     ]),
     tell(
-      "Die soutkorrels het in deeltjies opgebreek. Die water wat beweeg, het hulle oral heen gedra.",
-      "Bo, in die middel en onder: dieselfde",
+      "Proe die water bo, in die middel en onder. Dit is oral ewe sout.",
       "Sout bly sout, en water bly water",
     ),
-    tell("Nou jy. Jy kan dit nie meer sien nie. Waar is dit, en hoe kan jy dit uitvind?"),
+    tell("Nou jy. Jy kan dit nie meer sien nie. Waar is die klein deeltjies daarvan nou?"),
   ),
   idea(
     "idea-get-back",
@@ -328,7 +327,7 @@ export const NST_IDEAS_AF: WordLesson[] = [
     ]),
     tell(
       "Elke kragstasie wat 'n generator draai, werk so.",
-      "Iets stoot. 'n Turbine draai. 'n Generator draai.",
+      "Iets stoot, en twee dele draai, een ná die ander.",
       "Net die ding wat stoot, is anders.",
       "Dink: wat lig die deksel van 'n pot wat kook?",
     ),

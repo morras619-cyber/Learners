@@ -169,6 +169,8 @@ export const CORRECTIONS: readonly Correction[] = [
   })),
   // An English word among Afrikaans options: the marks were right and still count.
   { key: "AFRHL-G3-T1-02-07-Q8", kind: "wording", source: "superseded", recorded: "2027-01-01" },
+  // It asked about a scenario that was not shown: a child could not know the whole answer.
+  { key: "TECH-G7-T4-05-01-Q1", kind: "marking", source: "superseded", recorded: "2027-01-01" },
 ];
 
 const BY_KEY = Map.groupBy(CORRECTIONS, (c) => c.key);

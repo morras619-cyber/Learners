@@ -126,7 +126,7 @@ export const SUB_MORE_AF: WordLesson[] = [
     band: "4-7",
     prompt: "Kea het pers verf. Sy soek lila vir 'n blom. Wat gebeur in die potjie?",
     steps: [
-      tryOut("Sy roer 'n bietjie wit by die pers in. Hoe lyk dit nou?", [
+      tryOut("Sy roer wit verf by die pers in. Hoe lyk dit nou?", [
         card("soos ligter pers", true, "Ja. Dit is lila: nog pers, net ligter."),
         card("soos 'n nuwe kleur", false, "Daar is net pers en wit in. Is dit nog pers?"),
       ]),
@@ -137,9 +137,9 @@ export const SUB_MORE_AF: WordLesson[] = [
         "rooi met geel by → oranje, 'n ander kleur",
         "een kleur, net ligter of donkerder → monochromaties",
       ),
-      tryOut("Nou soek sy donker pers vir 'n grot. Wat moet by?", [
-        card("die donkerste verf", true, "Ja. Dit word donkerder, en dit bly pers."),
-        card("nog wit", false, "Dan word dit nog ligter. Sy wil die ander kant toe."),
+      tryOut("Nou soek sy donker pers vir 'n grot. Waarvoor moet sy oppas?", [
+        card("dat dit pers bly", true, "Ja. Donkerder, maar steeds dieselfde kleur."),
+        card("dat dit ligter word", false, "Sy wil die ander kant toe. Wat moet dieselfde bly?"),
       ]),
       tell("Nou jou vraag. Word dit ligter of donkerder, of is dit 'n ander kleur?"),
     ],

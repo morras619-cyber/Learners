@@ -68,9 +68,8 @@ export const G4_IDEAS_EN: WordLesson[] = [
     "You eat a carrot, a piece of sugar cane and some spinach. Which part of the plant is each?",
     tell(
       "Ask where the part sits and what it does.",
-      "takes up water from the soil",
-      "holds the plant up",
-      "catches the sunlight",
+      "Where does it sit?",
+      "What would the plant miss without it?",
     ),
     tryOut("You pull a carrot out of the soil. What did it do there?", [
       card(
@@ -323,28 +322,24 @@ export const G4_IDEAS_EN: WordLesson[] = [
       "asleep: a little",
       "climbing a hill: a lot",
     ),
-    tell("That work uses up your supper. Water and sleep are good for you, but they are not fuel."),
+    tell("That work uses up your supper. What must go in again?"),
     tell("Now you. Is a body working here, even a little? What keeps it going?"),
   ),
   idea(
     "idea-energy-chain",
     "You drink a glass of milk. Where did the energy in the milk begin?",
-    tell("Go back one step at a time.", "milk ← cow ← leaves ← ?"),
-    tryOut("The leaves did not eat anything. So how did they get energy?", [
+    tell("Go back one step at a time.", "milk ← cow ← lucerne ← ?"),
+    tryOut("The lucerne did not eat anything. So how did it get energy?", [
       card(
-        "They caught light from the sky.",
+        "It caught light from the sky.",
         true,
-        "Leaves can make their own food with light. No animal can do that.",
+        "Lucerne can make its own food with light. No animal can do that.",
       ),
-      card(
-        "They ate the soil.",
-        false,
-        "Leaves have no mouth. Think of what falls on a leaf all day.",
-      ),
+      card("It ate the soil.", false, "Lucerne has no mouth. Think of what falls on it all day."),
     ]),
     tell(
       "In a chain the arrow points to the one that gets the energy.",
-      "leaves → caterpillar → robin",
+      "carrot → rabbit → jackal",
     ),
     tell("Now you. Go back to the very first step. Or follow the arrows: who gives, and who gets?"),
   ),
@@ -412,9 +407,7 @@ export const G4_IDEAS_EN: WordLesson[] = [
       ),
       card("It is just as bad as the drill.", false, "How long did the bang last?"),
     ]),
-    tell(
-      "Deep in your ear, tiny parts feel sound. Too much noise breaks them, and they never grow back.",
-    ),
+    tell("Deep in your ear, tiny parts feel sound. You get one set of them for your whole life."),
     tell("Now you. Is it loud, and does it go on for long? What could it do to an ear?"),
   ),
   idea(
@@ -442,15 +435,12 @@ export const G4_IDEAS_EN: WordLesson[] = [
   ),
   idea(
     "idea-land-sea",
-    "You sail around Robben Island and come back to where you began. What does that tell you?",
-    tryOut("What lies on every side of Robben Island?", [
+    "You sail round a piece of land and end where you began. What does that tell you?",
+    tryOut("What lies on every side of that land?", [
       card("the sea", true, "That is why you could sail all the way round it."),
       card("more land", false, "Then your boat would have run onto a beach."),
     ]),
-    tell(
-      "Then ask how big it is. You can walk across Robben Island in an hour or so.",
-      "The continent Africa: weeks by car from end to end",
-    ),
+    tell("Then ask how big it is. Can you walk across it in an hour, or does it take months?"),
     tell("Now you. Is it land or water? What lies around it? How big is it?"),
   ),
   idea(

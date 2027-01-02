@@ -48,8 +48,8 @@ export const MORE_IDEAS_AF: WordLesson[] = [
         "Dan sou sy neus heeltyd noord wys. Halfpad sou hy agteruit loop.",
       ),
     ]),
-    tell("Die Maan beweeg soos daardie perd. Sy reis om ons duur omtrent vier weke."),
-    tell("Nou jy. Dink aan die perd: hoe lank duur een volle draai van die Maan?"),
+    tell("Die Maan gaan om ons soos die perd om die baan. Een rondte duur omtrent vier weke."),
+    tell("Nou jy. Wat doen die perd se lyf in een rondte? Is dit by die Maan anders?"),
   ),
   idea(
     "idea-moon-orbit",
@@ -329,5 +329,23 @@ export const MORE_IDEAS_AF: WordLesson[] = [
       ),
     ]),
     tell("Nou jy. Hoe dit lyk, tel nie. Is daar 'n ruggraat binne-in?"),
+  ),
+  idea(
+    "idea-day-length",
+    "'n Winkel maak om 08:00 oop en om 17:00 toe. Hoe is 'n dag soos 'n winkel?",
+    tell(
+      "Sonop maak die dag oop en sononder maak dit toe. Tel dus die ure tussenin.",
+      "winkel: 08:00 → 17:00, 9 uur oop",
+    ),
+    tryOut("Nou maak die winkel later oop en vroeër toe. Wat gebeur met die ure?", [
+      card("Die winkel is minder ure oop.", true, "Ja. Aan albei kante gaan daar 'n stukkie af."),
+      card("Niks verander nie.", false, "Probeer dit: van 09:00 tot 16:00. Tel weer."),
+    ]),
+    tell(
+      "Dink nou aan jou eie dae, eers in 'n koue maand en dan in 'n warm een.",
+      "Wanneer sit julle tuis die ligte aan?",
+      "Is dit al lig as jy wakker word?",
+    ),
+    tell("Nou jy. Wanneer maak die Son die dag oop, en wanneer maak dit die dag toe?"),
   ),
 ];

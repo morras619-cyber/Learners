@@ -65,9 +65,8 @@ export const G4_IDEAS_AF: WordLesson[] = [
     "Jy eet 'n patat, 'n stuk suikerriet en spinasie. Watter deel van die plant is elkeen?",
     tell(
       "Vra waar die deel sit en wat dit doen.",
-      "neem water uit die grond op",
-      "hou die plant regop",
-      "vang die sonlig",
+      "Waar sit dit?",
+      "Wat sou die plant daarsonder kortkom?",
     ),
     tryOut("Jy grawe 'n patat uit die grond. Wat het dit daar gedoen?", [
       card(
@@ -336,31 +335,26 @@ export const G4_IDEAS_AF: WordLesson[] = [
       "slaap: 'n bietjie",
       "teen 'n bult uitklim: baie",
     ),
-    tell(
-      "Daardie werk gebruik jou aandete op. Water en slaap is goed vir jou, maar dit is nie brandstof nie.",
-    ),
+    tell("Daardie werk gebruik jou aandete op. Wat moet weer in?"),
     tell("Nou jy. Werk 'n liggaam hier, al is dit min? Wat hou dit aan die gang?"),
   ),
   idea(
     "idea-energy-chain",
     "Jy drink 'n glas melk. Waar het die energie in die melk begin?",
-    tell("Gaan een stap op 'n slag terug.", "melk ← koei ← blare ← ?"),
-    tryOut("Die blare het niks geëet nie. Hoe het hulle dus energie gekry?", [
+    tell("Gaan een stap op 'n slag terug.", "melk ← koei ← lusern ← ?"),
+    tryOut("Die lusern het niks geëet nie. Hoe het dit dus energie gekry?", [
       card(
-        "Hulle het lig van bo af gevang.",
+        "Dit het lig van bo af gevang.",
         true,
-        "Blare kan met lig hul eie voedsel maak. Geen dier kan dit doen nie.",
+        "Lusern kan met lig sy eie voedsel maak. Geen dier kan dit doen nie.",
       ),
       card(
-        "Hulle het die grond geëet.",
+        "Dit het die grond geëet.",
         false,
-        "Blare het nie 'n mond nie. Dink wat heeldag op 'n blaar val.",
+        "Lusern het nie 'n mond nie. Dink wat heeldag daarop val.",
       ),
     ]),
-    tell(
-      "In 'n ketting wys die pyl na die een wat die energie kry.",
-      "blare → ruspe → janfrederik",
-    ),
+    tell("In 'n ketting wys die pyl na die een wat die energie kry.", "wortel → haas → jakkals"),
     tell("Nou jy. Gaan terug na die heel eerste stap. Of volg die pyle: wie gee, en wie kry?"),
   ),
   idea(
@@ -436,7 +430,7 @@ export const G4_IDEAS_AF: WordLesson[] = [
       card("Dit is net so erg soos die boor.", false, "Hoe lank het die slag geduur?"),
     ]),
     tell(
-      "Diep in jou oor voel piepklein deeltjies klank. Te veel geraas breek hulle, en hulle groei nooit weer aan nie.",
+      "Diep in jou oor voel piepklein deeltjies klank. Jy kry net een stel daarvan vir jou hele lewe.",
     ),
     tell("Nou jy. Is dit hard, en hou dit lank aan? Wat kan dit aan 'n oor doen?"),
   ),
@@ -463,15 +457,12 @@ export const G4_IDEAS_AF: WordLesson[] = [
   ),
   idea(
     "idea-land-sea",
-    "Jy vaar met 'n boot om Robbeneiland en kom weer uit waar jy begin het. Wat sê dit vir jou?",
-    tryOut("Wat lê aan elke kant van Robbeneiland?", [
-      card("die see", true, "Daarom kon jy reg rondom die eiland vaar."),
+    "Jy vaar om 'n stuk land en kom weer uit waar jy begin het. Wat sê dit vir jou?",
+    tryOut("Wat lê aan elke kant van daardie stuk land?", [
+      card("die see", true, "Daarom kon jy reg rondom vaar."),
       card("nog land", false, "Dan sou jou boot op 'n strand vasgeloop het."),
     ]),
-    tell(
-      "Vra dan hoe groot dit is. Jy kan in omtrent 'n uur oor Robbeneiland stap.",
-      "Die vasteland Afrika: weke met die motor van punt tot punt",
-    ),
+    tell("Vra dan hoe groot dit is. Kan jy in 'n uur daaroor stap, of duur dit maande?"),
     tell("Nou jy. Is dit land of water? Wat lê daaromheen? Hoe groot is dit?"),
   ),
   idea(

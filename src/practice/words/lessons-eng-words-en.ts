@@ -633,7 +633,7 @@ const time: WordLesson[] = [
   young(
     "time-now",
     "time-word",
-    "We visit Gogo ___. (every week, last week)",
+    "We visit Gogo ___. (every month, last month)",
     [
       tell("The verb is there. The time is missing.", "We [visit] Gogo ..."),
       look(["visit, visits", "visit[ed]"], "Look at the verb: visit. What does it tell?", [
@@ -643,20 +643,20 @@ const time: WordLesson[] = [
       tryOut(
         "Which time goes with visit?",
         [
-          card("every week", true, "Again and again. That goes with visit."),
-          card("last week", false, "Last week is over. Then we say: we visited Gogo."),
+          card("every month", true, "Again and again. That goes with visit."),
+          card("last month", false, "Last month is over. Then we say: we visited Gogo."),
         ],
         "We visit Gogo ___.",
       ),
       tell("Now you. Look at the verb. Over, or does it still happen? Find that time."),
     ],
     [
-      tell("Another way: put a time in front. Then look at the verb.", "Last week we ... Gogo."),
-      tryOut("Which verb goes with last week?", [
-        card("visited", true, "Last week is over, so the verb must change."),
+      tell("Another way: put a time in front. Then look at the verb.", "Last month we ... Gogo."),
+      tryOut("Which verb goes with last month?", [
+        card("visited", true, "Last month is over, so the verb must change."),
         card("visit", false, "Visit is for what still happens."),
       ]),
-      tell("My sentence says visit. So last week does not fit.", "We [visit] Gogo ..."),
+      tell("My sentence says visit. So last month does not fit.", "We [visit] Gogo ..."),
       tell("Now you. Put each time in front. Must the verb change? Then cross out that time."),
     ],
   ),
@@ -1222,7 +1222,7 @@ const people: WordLesson[] = [
       tryOut("Put each word in the picture.", [
         card("under the mat", true, "The mat is on top. I cannot see the mouse."),
         card("on the mat", false, "Then it sits on top. I can see it."),
-        card("between the mat", false, "Between needs two things: between the mat and the door."),
+        card("beside the mat", false, "Then the mat does not cover it. I can see it."),
       ]),
       tell("Now you. See the picture. Where can it really be?"),
     ],

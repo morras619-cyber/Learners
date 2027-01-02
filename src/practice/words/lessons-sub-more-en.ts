@@ -121,7 +121,7 @@ export const SUB_MORE_EN: WordLesson[] = [
     band: "4-7",
     prompt: "Kea has purple paint. She wants lilac for a flower. What happens in the pot?",
     steps: [
-      tryOut("She stirs a little white into the purple. How does it look now?", [
+      tryOut("She stirs white paint into the purple. How does it look now?", [
         card("like a lighter purple", true, "Yes. That is lilac: still purple, only lighter."),
         card(
           "like a new colour",
@@ -136,9 +136,9 @@ export const SUB_MORE_EN: WordLesson[] = [
         "red with yellow in it → orange, another colour",
         "one colour, only lighter or darker → monochromatic",
       ),
-      tryOut("Now she wants dark purple for a cave. What must go in?", [
-        card("the darkest paint", true, "Yes. It gets darker, and it stays purple."),
-        card("more white", false, "Then it gets even lighter. She wants the other way."),
+      tryOut("Now she wants dark purple for a cave. What must she watch out for?", [
+        card("that it stays purple", true, "Yes. Darker, but still the same colour."),
+        card("that it gets lighter", false, "She wants the other way. What must stay the same?"),
       ]),
       tell("Now your question. Does it get lighter or darker, or is it another colour?"),
     ],

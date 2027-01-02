@@ -5,6 +5,7 @@
  */
 import { usualLesson } from "./kinds-sub";
 import { SUB_MORE_EN } from "./lessons-sub-more-en";
+import { SUB_THIRD_EN } from "./lessons-sub-third-en";
 import { card, inOrder, mixed, tell, tryOut, type Card, type WordLesson } from "./lesson";
 
 const see = (show: string[], say: string, cards: Card[]) => ({ ...tryOut(say, cards), show });
@@ -32,7 +33,7 @@ const money: WordLesson[] = [
       tell(
         "There are two sorts of needs. Ask which one comes first.",
         "without it you cannot stay alive → primary need",
-        "without it, work and home get hard → secondary need",
+        "without it, every day gets hard → secondary need",
       ),
       tell("Now your question. Say about each thing: what happens without it?"),
     ],
@@ -43,12 +44,16 @@ const money: WordLesson[] = [
         "stays behind → wants",
       ),
       tryOut("There is room for one more thing. What goes in?", [
-        card("a warm jersey", true, "Yes. The night is cold. You cannot do without it."),
+        card("your glasses", true, "Yes. Without them you cannot see the path well."),
         card("the music speaker", false, "Nobody is worse off without music for a while."),
       ]),
       tryOut("The bag is too heavy. What goes out first?", [
         card("the box with toys", true, "Yes. You would miss them, but you are fine without them."),
-        card("the food", false, "You will be hungry. What can you do without?"),
+        card(
+          "the soap",
+          false,
+          "You must wash your hands before you eat. What can you do without?",
+        ),
       ]),
       tell("Now pack the things in your question. What goes in first?"),
     ],
@@ -60,11 +65,11 @@ const money: WordLesson[] = [
     steps: [
       tell(
         "Follow a thing back to where it began. Did somebody change it on the way?",
-        "from the earth, a farm or the sea → raw material (primary)",
+        "nobody has changed it yet → primary",
         "worked into something new → manufactured (secondary)",
       ),
       tryOut("A potter digs clay out of the river bank. Is anything changed yet?", [
-        card("No, it is as it came", true, "Yes. It was only dug up. It is still a raw material."),
+        card("No, it is as it came", true, "Yes. It was only dug up. Nobody has worked on it yet."),
         card("Yes, it is a new thing", false, "Digging up does not make a new thing. Look again."),
       ]),
       inOrder("Put the journey of the pot in order.", [
@@ -599,7 +604,7 @@ const art: WordLesson[] = [
         card("the ducks are bigger", false, "Your hand changes no sizes. What did the hat do?"),
       ]),
       tryOut("Fold a drawing of a face down the middle. What do the halves do?", [
-        card("they match", true, "Yes. That is symmetry: the same on both sides."),
+        card("they match", true, "Yes. We call that symmetry."),
         card("they fight", false, "Look at the eyes: one on this side, one on that side."),
       ]),
       tell("Now change one thing in your question. What does the picture lose?"),
@@ -618,9 +623,9 @@ const art: WordLesson[] = [
         "What is its outside edge? → shape",
         "Which red, blue or green is it? → colour",
       ),
-      tryOut("The rope looks hairy. Which question did you answer?", [
+      tryOut("The rope looks prickly. Which question did you answer?", [
         card("What is it like to touch?", true, "Yes. That is the texture."),
-        card("How light is it?", false, "Hairy says nothing about light. Touch it in your mind."),
+        card("How light is it?", false, "Prickly says nothing about light. Touch it in your mind."),
       ]),
       tryOut("The rope goes round in a long curl. Which question is that?", [
         card("Where does it run?", true, "Yes. Your finger can follow the line."),
@@ -637,7 +642,7 @@ const art: WordLesson[] = [
       tell("Another way: close your eyes. A friend tells you about artworks."),
       tryOut("'It gets darker and darker to one side.' What is your friend telling you?", [
         card("light and dark: value", true, "Yes. You can see the shadow in your mind."),
-        card("rough or smooth: texture", false, "Your friend did not touch anything."),
+        card("what you can touch: texture", false, "Your friend did not touch anything."),
       ]),
       tryOut("'It has a front, a side and a top, like a box.' What is that?", [
         card("full, not flat: form", true, "Yes. A shape cut from paper is thin: it has no side."),
@@ -666,7 +671,7 @@ const art: WordLesson[] = [
       ]),
       tryOut("So a quaver is half a beat. How many beats are a minim and two quavers?", [
         card("three beats", true, "Yes. 2 + ½ + ½ = 3. Clap it."),
-        card("four beats", false, "Two quavers are one beat together. Add again."),
+        card("four beats", false, "Work out ½ + ½ first. Then add the minim."),
       ]),
       tell(
         "A dot adds half of the note itself.",
@@ -700,9 +705,9 @@ const shared = (band: WordLesson["band"]): WordLesson[] => [
     prompt: "Where does a straw hat come from?",
     steps: [
       tell("Go back one step at a time. What was it before?", "straw hat → dry grass → a plant"),
-      tryOut("Ice cream is made from cream. What gave the cream?", [
-        card("an animal", true, "Yes. The cream comes from a farm animal."),
-        card("a plant", false, "Cream does not grow on a stem. Who gives it?"),
+      tryOut("This comb is made of horn. What gave the horn?", [
+        card("an animal", true, "Yes. The horn grew on an animal's head."),
+        card("a plant", false, "Horn does not grow on a stem. What has horns?"),
       ]),
       tell(
         "So there are three places to begin.",
@@ -723,9 +728,9 @@ const shared = (band: WordLesson["band"]): WordLesson[] => [
         card("It came from something with eyes", true, "Yes. It was once a fish in the sea."),
         card("It grew on a plant", false, "Look past the crumbs. What is inside?"),
       ]),
-      tryOut("A wooden spoon. Which question gets a yes?", [
-        card("It grew", true, "Yes. The wood was once a tree."),
-        card("It was dug up", false, "Wood is not under the ground. Think of a tree."),
+      tryOut("Rooibos tea. Which question gets a yes?", [
+        card("It grew", true, "Yes. The tea was once part of a bush."),
+        card("It was dug up", false, "Tea is not under the ground. Look inside the bag."),
       ]),
       tell("Now ask the three questions about your answers. Where is the yes?"),
     ],
@@ -738,7 +743,7 @@ const shared = (band: WordLesson["band"]): WordLesson[] => [
       tell(
         "Ask: what is spoilt now?",
         "what we breathe → air",
-        "rivers and the sea → water",
+        "dams and the sea → water",
         "the ground → land",
         "peace and quiet → noise",
       ),
@@ -747,7 +752,7 @@ const shared = (band: WordLesson["band"]): WordLesson[] => [
         card("the ground", false, "Nothing lies on the ground. What do people hear?"),
       ]),
       tryOut("Somebody lets paraffin run into a dam. What is spoilt?", [
-        card("what fish swim in", true, "Yes. That is water pollution."),
+        card("what fish swim in", true, "Yes. So the water is dirty."),
         card("what we breathe", false, "Where does the paraffin go? Look in the dam."),
       ]),
       tell("Now your question. What is clean first, and dirty after that?"),
@@ -836,8 +841,8 @@ const older: WordLesson[] = [
       ]),
       tell(
         "Some things are not used up, but spoilt. That harms the next user as well.",
-        "dirty, bare or broken → abuse",
-        "little, clean and looked after → careful use",
+        "dirty, bare or broken → harm",
+        "little, clean and looked after → care",
       ),
       tell("Now your question. Will there be enough, and will it be clean, in years to come?"),
     ],
@@ -866,7 +871,7 @@ const older: WordLesson[] = [
         "Ask what happens to the thing itself.",
         "same thing, used once more → reuse",
         "same thing, made whole → repair",
-        "broken down into something new → recycle",
+        "the thing is gone, only its material is used → recycle",
         "take less of it from the start → reduce",
       ),
       tryOut("A flower grows in an old boot. What happened to the boot?", [
@@ -874,7 +879,7 @@ const older: WordLesson[] = [
         card("It was melted down", false, "You can still see the boot. Nothing melted."),
       ]),
       tryOut("A factory grinds old soles and makes a mat for a playground. And now?", [
-        card("The soles are gone", true, "Yes. They became a new product. That is recycling."),
+        card("The soles are gone", true, "Yes. No sole is left, only its rubber."),
         card("The soles are whole", false, "They were ground. Can you still wear them?"),
       ]),
       tell("Now your question. Is it still the same thing, made whole, or something new?"),
@@ -884,7 +889,7 @@ const older: WordLesson[] = [
         "Another way: ask who does the work.",
         "I use it again → reuse",
         "I, or somebody, mend it → repair",
-        "a factory makes something else of it → recycle",
+        "a factory breaks it down first → recycle",
       ),
       tryOut("Ntombi glues the heel back onto her shoe. Who works, and at what?", [
         card("she mends her own shoe", true, "Yes. That is repair."),
@@ -907,7 +912,7 @@ const young: WordLesson[] = [
     prompt: "Mia has a cold. How do the germs get to you?",
     steps: [
       tell(
-        "Germs are tiny. They ride along on hands and things.",
+        "Germs ride along on hands and things.",
         "hand → pencil → hand → mouth",
         "a cough or sneeze → the air → your nose",
         "So each one drinks from a cup of their own.",
@@ -925,7 +930,7 @@ const young: WordLesson[] = [
     another: [
       tell("Another way: play that germs are red paint. One finger is full of paint."),
       tryOut("You touch the door, your nose and your bread. Where is the paint?", [
-        card("on all three", true, "Yes. Germs do that too, but you cannot see it."),
+        card("on all three", true, "Yes. Germs do that too."),
         card("only on the door", false, "What else did your finger touch?"),
       ]),
       tryOut("You want no paint on your bread. What comes first?", [
@@ -1006,8 +1011,8 @@ const young: WordLesson[] = [
     steps: [
       tell("Be a plant doctor. Look at what each one gets, and what one does not get."),
       {
-        ...tryOut("One tin stands in a dark cupboard. What is missing there?", [
-          card("the Sun", true, "Yes. In the dark it grows weak and pale."),
+        ...tryOut("One tin stands in a cupboard. What is missing there?", [
+          card("the Sun", true, "Yes. No sun can get in there."),
           card("a friend", false, "A plant does not need company. What can it not get?"),
         ]),
         show: ["tin 1: at the window", "tin 2: in the cupboard"],
@@ -1024,9 +1029,9 @@ const young: WordLesson[] = [
         card("rain", true, "Yes. Then your skin gets soft and a root comes out."),
         card("a stone", false, "A stone is hard too. You are thirsty!"),
       ]),
-      tryOut("Your first leaf comes up. Where does it stretch to?", [
-        card("up to the Sun", true, "Yes. With that it makes its food."),
-        card("into a box", false, "It is dark in there. A leaf cannot work in the dark."),
+      tryOut("Your first leaf comes up. Where can it work?", [
+        card("out in the sun", true, "Yes. With that it makes its food."),
+        card("in a shut box", false, "Can the Sun get in there?"),
       ]),
       tell("Now be the plant in your question. What would you call for?"),
     ],
@@ -1072,8 +1077,8 @@ const young: WordLesson[] = [
       tell(
         "Ask two things. Is it a scrap that rots? Is it clean?",
         "kitchen and garden scraps that rot → compost heap",
-        "clean paper, glass, tin or plastic → recycle",
-        "used or dirty paper, and all the rest → normal bin",
+        "clean, and a factory can use it → recycle",
+        "used or dirty, and all the rest → normal bin",
       ),
       tryOut("A pumpkin skin. Is it a scrap that rots?", [
         card("yes", true, "Yes. So it can rot and feed the soil."),
@@ -1087,9 +1092,9 @@ const young: WordLesson[] = [
     ],
     another: [
       tell("Another way: leave it in the soil for a year. Then dig it up."),
-      tryOut("You dig up a cabbage leaf after a year. What do you find?", [
+      tryOut("You dig up a slice of bread after a year. What do you find?", [
         card("only dark soil", true, "Yes. It rotted. That is good for plants."),
-        card("a green leaf", false, "Worms and tiny creatures were at it for a year!"),
+        card("fresh bread", false, "Worms and tiny creatures were at it for a year!"),
       ]),
       tryOut("You dig up a marble after a year. What do you find?", [
         card("the same marble", true, "Yes. It does not rot."),
@@ -1152,4 +1157,5 @@ export const SUB_LESSONS_EN: WordLesson[] = mixed([
   ...older,
   ...young,
   ...SUB_MORE_EN,
+  ...SUB_THIRD_EN,
 ]);

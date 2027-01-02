@@ -25,7 +25,7 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
       card(
         "Dit bly 'n lyf vir koue water.",
         true,
-        "Een dier kan nie sy lyf verander omdat hy dit nodig het nie. Pikkewyne is aangepas by koue water.",
+        "Ja. Dit kry nie 'n ander lyf omdat dit een nodig het nie. Sy lyf pas by koue water.",
       ),
       card(
         "Dit verloor gou sy vet en vere.",
@@ -78,11 +78,7 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
         "Dit is wat lewende dinge doen. Dit maak nie saak dat hulle piepklein is nie.",
       ),
       card("Nee, dit is te klein.", false, "Grootte besluit nie. Kyk wat dit met die suiker doen."),
-      card(
-        "Nee, dit is nie 'n dier of 'n plant nie.",
-        false,
-        "Dit is waar. Maar daar is meer groepe lewende dinge as net daardie twee.",
-      ),
+      card("Nee, dit is nie 'n dier of 'n plant nie.", false, "Dit is waar. Kyk nou wat dit doen."),
     ]),
     tell("Nou jy. Leef en vermeerder dit? Het jy 'n mikroskoop nodig om dit te sien?"),
   ),
@@ -153,8 +149,8 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
     ]),
     tell(
       "Die twee groepe het name.",
-      "Sade in keëls: gimnosperme",
-      "Sade uit blomme: angiosperme, al is die blom klein",
+      "gimnosperm: naakte saad, geen vrug daarom nie",
+      "angiosperm: saad toe, binne-in 'n vrug",
     ),
     tell("Nou jy. Kry hierdie plant ooit blomme of vrugte? Of het dit keëls?"),
   ),
@@ -269,10 +265,8 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
     "idea-shore",
     "Teen 'n hawemuur leef klipmossels net in een strook. Hoekom daar?",
     tell(
-      "Twee keer per dag styg die see teen die muur op en sak weer.",
-      "Bo teen die muur: altyd droog",
-      "Middelste strook: onder water, dan droog",
-      "Onder: altyd onder water",
+      "Twee keer per dag styg die see teen die muur en sak weer. Watter deel is nat, en hoe dikwels?",
+      "bo · middelste strook · onder",
     ),
     tryOut("Wat gee die stygende see vir die klipmossels?", [
       card(

@@ -242,7 +242,8 @@ const helperVerb: WordLesson[] = [
     kind: "helper-verb",
     band: "4-7",
     prompt: "'Die blom ruik soet.' Watter woord is die koppelwerkwoord?",
-    when: asks("link"),
+    // Die les noem die term en sit "is" in: nie vir 'n vraag met een van dié twee as antwoord nie.
+    when: (q) => asks("link")(q) && !["is", "koppelwerkwoord"].includes(q.right[0]),
     steps: [
       tell(
         "Hier doen niemand iets nie. Een woord koppel net die blom aan hoe dit is.",

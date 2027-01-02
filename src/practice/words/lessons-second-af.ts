@@ -270,19 +270,19 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     ),
     tell("Nou jy. Word die hitte aangegee, deur iets saamgedra, of oorgegooi?"),
   ],
-  "Hoekom is dit in Januarie warm in Suid-Afrika, maar koud in Frankryk?": [
+  "Hoekom is dit in Februarie warm in Suid-Afrika, maar koel in Augustus?": [
     tell(
       "Nog 'n manier: sit papier plat neer. Skyn met 'n flits reguit af daarop, en dan skuins.",
       "Reguit af: 'n klein, helder kol",
       "Skuins: 'n lang, flou kol",
     ),
-    tryOut("In Januarie leun ons helfte na die Son toe. Watter kol is soos ons lig?", [
+    tryOut("In Februarie leun ons helfte na die Son toe. Watter kol is soos ons lig?", [
       card(
         "die klein, helder kol",
         true,
         "Ja. Dieselfde lig op minder grond, dus word dit warmer.",
       ),
-      card("die lang, flou kol", false, "So val die lig in Januarie op Frankryk."),
+      card("die lang, flou kol", false, "So val die lig in Augustus op ons."),
     ]),
     tell("Nou jy. Is die lig daar soos die klein kol, of soos die lang kol?"),
   ],
@@ -302,13 +302,15 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     tell("Nou jy. Watter een is warmer? Dit is jou vol fles. Wanneer sal dit ophou?"),
   ],
   "Trek 'n potlood aan jou?": [
-    tryOut("Nog 'n manier: gaan na Mars. Daar is amper geen lug nie, maar 'n klip val. Hoekom?", [
-      card("Die lug druk dit af.", false, "Daar is amper geen lug op Mars nie."),
-      card("Mars trek dit aan.", true, "Ja. Mars het massa, dus trek dit."),
-      card("Niks trek dit nie.", false, "Dan sou dit bly waar jy dit los."),
-    ]),
+    tryOut(
+      "Nog 'n manier: staan op Mars op 'n badkamerskaal. Dit wys minder as hier. Wat trek jou ondertoe?",
+      [
+        card("Mars self", true, "Ja. Mars het massa, dus trek dit."),
+        card("niks", false, "Dan sou die skaal 0 wys."),
+      ],
+    ),
     tell(
-      "Die klip val daar stadiger as hier.",
+      "Mars trek jou dus swakker as die Aarde. Kyk na die massa.",
       "Mars: minder massa, 'n swakker trekkrag",
       "Die Aarde: meer massa, 'n sterker trekkrag",
       "'n Potlood: baie min massa, jy voel die trekkrag nie",

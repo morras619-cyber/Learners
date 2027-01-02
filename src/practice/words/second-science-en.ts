@@ -190,11 +190,7 @@ export const SECOND_SCIENCE_EN: Record<string, WordStep[]> = {
     ]),
     tryOut("Antimony shines like tin and breaks like iodine. So what is it?", [
       card("half tin, half iodine", false, "There is no tin in it. It is an element of its own."),
-      card(
-        "something in between",
-        true,
-        "Yes. It has clues from both sides, and it stands between them.",
-      ),
+      card("something in between", true, "Yes. Look where it stands in the row as well."),
     ]),
     tell("Now you. Where in the row would it stand? Which neighbours is it like?"),
   ],
@@ -301,24 +297,23 @@ export const SECOND_SCIENCE_EN: Record<string, WordStep[]> = {
     tell("Now you. Think the Sun away. Who feels it first, and who feels it later?"),
   ],
   "Some farmers grow lettuce in water, with no soil at all. How can it grow?": [
-    tryOut("Another way: long ago a man grew a tree in a pot for five years. And the soil?", [
-      card("The tree ate most of it.", false, "He weighed it. The pot was still full of soil."),
-      card("Nearly all was still there.", true, "Yes. He weighed it: less than 100 g was gone."),
-    ]),
-    see(
-      ["the tree: 74 kg heavier", "the soil: less than 100 g lighter"],
-      "So what was most of the new tree made of?",
+    tryOut(
+      "Another way: a farmer carts 100 trucks of pumpkins off one field. What happens to the soil?",
       [
-        card(
-          "water and air",
-          true,
-          "Yes. The leaves build food from them, and light gives the energy.",
-        ),
-        card("soil", false, "Look at the numbers. 100 g of soil cannot become 74 kg of tree."),
+        card("There is a big hole.", false, "Look at a field after the harvest. Is there a hole?"),
+        card("It is still there.", true, "Yes. Only a tiny bit is gone."),
       ],
     ),
+    tryOut("So what was most of the pumpkins made of?", [
+      card(
+        "water and air",
+        true,
+        "Yes. The leaves build food from them, and light gives the energy.",
+      ),
+      card("soil", false, "Then there would be a big hole in the field."),
+    ]),
     tell(
-      "And those few grams? Those are minerals, like a pinch of salt in your food.",
+      "And that tiny bit? Those are minerals, like a pinch of salt in your food.",
       "a pinch is needed, but it is not the meal",
     ),
     tell("Now you. Is this about the meal, or about the pinch? Where is the meal made?"),
@@ -409,7 +404,7 @@ export const SECOND_SCIENCE_EN: Record<string, WordStep[]> = {
         card(
           "the one right at the bottom",
           true,
-          "Yes. So more mud on top squeezes the leaves harder.",
+          "Yes. It carries all the others. Leaves under mud are a bit like that.",
         ),
         card("the one on top", false, "Nothing lies on it. Which one carries all the others?"),
       ],
@@ -481,7 +476,7 @@ export const SECOND_SCIENCE_EN: Record<string, WordStep[]> = {
       card("No, it only lasts longer.", true, "Yes. 'A lot' is not the same as 'it keeps coming'."),
     ]),
     tell(
-      "Nature does drip a little into the big bottle. But one drop takes millions of years.",
+      "Nature does drip a little into the big bottle. But a drop takes longer than people have existed.",
       "a stream: [renewable]",
       "a bottle: [non-renewable]",
     ),
@@ -587,5 +582,27 @@ export const SECOND_SCIENCE_EN: Record<string, WordStep[]> = {
     tell(
       "Now you. Does it have to be so, or is it only usual? Not sure? Look for one that differs.",
     ),
+  ],
+  "A shop opens at 08:00 and shuts at 17:00. How can a day be like a shop?": [
+    tell(
+      "Another way: a lamp is the Sun and a ball is the Earth. Stick a dot on the ball.",
+      "the dot: between the middle and the top",
+    ),
+    tryOut(
+      "Turn the ball once, with the top leaning towards the lamp. Where is the dot most of the time?",
+      [
+        card("in the light", true, "Yes. The smaller part of its turn is in the dark."),
+        card("in the dark", false, "Turn it slowly. When does the lamp shine on the dot?"),
+      ],
+    ),
+    tryOut("Now let the top lean away from the lamp, and turn it once more. What changes?", [
+      card("the ball turns faster", false, "You turn it just as before. Look at the dot."),
+      card(
+        "more of the turn is dark",
+        true,
+        "Yes. The ball turns just as fast. Only the way it leans is different.",
+      ),
+    ]),
+    tell("Now you. Our half leans too. When does it lean towards the Sun, and when away?"),
   ],
 };

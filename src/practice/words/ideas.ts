@@ -121,6 +121,7 @@ export const IDEA_KINDS = [
   "idea-mixture",
   "idea-all-directions",
   "idea-backbone",
+  "idea-day-length",
 ] as const;
 export type IdeaKind = (typeof IDEA_KINDS)[number];
 
@@ -274,6 +275,8 @@ const GOALS: Record<IdeaKind, string[]> = {
   "idea-mixture": ["NS-G7-T2-03-01"],
   "idea-all-directions": ["NS-G7-T4-01-01"],
   "idea-backbone": ["NS-G7-T1-02-07"],
+  // Only the questions in DAY_LENGTH: the rest of that goal is about the cause, the tilt.
+  "idea-day-length": [],
 };
 const IDEA_OF = new Map(IDEA_KINDS.flatMap((k) => GOALS[k].map((goal) => [goal, k] as const)));
 
@@ -548,12 +551,18 @@ export const NOT_THESE = new Set([
   "NS-G7-T1-02-07-Q2",
   "NS-G7-T2-01-01-Q7",
   "NS-G7-T1-03-01-Q3",
+  // Sweet but still an acid: that is the example of the lesson.
+  "NS-G7-T2-04-04-Q8",
 ]);
+
+/** About the length of the day itself, which the lesson on seasons does not teach. */
+const DAY_LENGTH = new Set(["1", "3", "4", "5", "7"].map((n) => `NS-G7-T4-01-11-Q${n}`));
 
 /** The other formats have their own lesson: decide about each answer with the question's clue. */
 const FORMATS: Ask["format"][] = ["choose_one", "true_false", "word_bank"];
 
 export function ideaKind(q: Ask): IdeaKind | null {
   if (!q.id || !FORMATS.includes(q.format) || NOT_THESE.has(q.id)) return null;
+  if (DAY_LENGTH.has(q.id)) return "idea-day-length";
   return IDEA_OF.get(q.id.replace(/-Q\w+$/, "")) ?? null;
 }

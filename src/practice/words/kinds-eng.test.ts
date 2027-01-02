@@ -304,8 +304,8 @@ describe("the questions that replaced a wrong one keep a lesson", () => {
   );
   it.each([
     ["ENGFAL-G2-T1-02-33-Q2v2", "My shoes are wet. I ___ in the puddle."],
-    ["ENGHL-G1-T4-04-05-Q2v2", "We visit Gogo ___. (every week, last week)"],
-    ["ENGHL-G3-T1-04-06-Q3v2", "We visit Gogo ___. (every week, last week)"],
+    ["ENGHL-G1-T4-04-05-Q2v2", "We visit Gogo ___. (every month, last month)"],
+    ["ENGHL-G3-T1-04-06-Q3v2", "We visit Gogo ___. (every month, last month)"],
     ["ENGHL-G5-T3-04-02-Q1v2", "Next month Gogo ___ a new stove."],
     ["ENGHL-G5-T3-04-02-Q6v2", "These days our neighbour ___ two stray cats."],
     ["ENGHL-G7-T1-04-01-Q6v2", "These days our neighbour ___ two stray cats."],

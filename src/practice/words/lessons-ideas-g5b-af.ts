@@ -37,10 +37,14 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
   ),
   idea(
     "idea-trace-back",
-    "'n Trui is van wol gemaak. Waar het dit begin?",
-    tell("Gaan stap vir stap terug. Vra elke keer: en waar kom dit vandaan?", "trui ← wol ← skaap"),
-    tryOut("Gaan terug van 'n vel papier af. Waar het dit begin?", [
-      card("as 'n boom", true, "Papier word van hout gemaak, en hout kom van 'n boom."),
+    "Kaas word van melk gemaak. Waar het dit begin?",
+    tell("Gaan stap vir stap terug. Vra elke keer: en waar kom dit vandaan?", "kaas ← melk ← koei"),
+    tryOut("Gaan terug van 'n pakkie slaptjips af. Waar het dit begin?", [
+      card(
+        "as 'n plant",
+        true,
+        "Slaptjips word van aartappels gesny, en 'n aartappel groei aan 'n plant.",
+      ),
       card("in 'n winkel", false, "Die winkel verkoop dit net. Wie het dit gemaak, en waarvan?"),
       card("in 'n fabriek", false, "Die fabriek het dit van iets gemaak. Wat was dit?"),
     ]),
@@ -131,9 +135,9 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
       ),
     ]),
     tell(
-      "Elektrisiteit het ook 'n pad sonder 'n gaping nodig. Op pad bring dit energie na waar ons dit gebruik.",
-      "Pad sonder 'n gaping: dit werk",
-      "Een gaping in die pad: dit stop",
+      "Elektrisiteit het ook 'n pad nodig. Op pad bring dit energie na waar ons dit gebruik.",
+      "Spoor sonder 'n gaping: die trein ry",
+      "Spoor met 'n gaping: die trein staan stil",
     ),
     tell("Nou jy. Volg die pad met jou vinger. Gaan dit heel rondom, of is daar 'n gaping?"),
   ),
@@ -264,7 +268,7 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
       "Elke keer lê dit bo-op wat reeds daar was.",
     ),
     tell(
-      "Dink nou aan 'n meer se bodem, en die gewig van al daardie sand wat miljoene jare lank afdruk.",
+      "Dink aan 'n groot meer, met sand so hoog soos 'n huis op die bodem. Wat doen al daardie gewig?",
     ),
     tell("Nou jy. Wat het dit gedra, waar het dit gaan lê, en wat het die gewig en tyd gedoen?"),
   ),

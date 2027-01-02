@@ -26,7 +26,7 @@ export const G7_LATER_IDEAS_EN: WordLesson[] = [
       card(
         "It stays a body for cold water.",
         true,
-        "One animal cannot change its body because it needs to. Penguins are adapted to cold water.",
+        "Yes. Needing another body does not give it one. Its body fits cold water.",
       ),
       card(
         "It soon loses its fat and feathers.",
@@ -86,7 +86,7 @@ export const G7_LATER_IDEAS_EN: WordLesson[] = [
       card(
         "No, it is not an animal or a plant.",
         false,
-        "True, it is neither. But those are not the only groups of living things.",
+        "True, it is neither. Now look at what it does.",
       ),
     ]),
     tell("Now you. Does it feed and make more of itself? Do you need a microscope to see it?"),
@@ -158,8 +158,8 @@ export const G7_LATER_IDEAS_EN: WordLesson[] = [
     ]),
     tell(
       "The two groups have names.",
-      "Seeds in cones: gymnosperms",
-      "Seeds from flowers: angiosperms, also if the flower is tiny",
+      "gymnosperm: naked seed, no fruit round it",
+      "angiosperm: seed shut in, inside a fruit",
     ),
     tell("Now you. Does this plant ever have flowers or fruit? Or does it have cones?"),
   ),
@@ -264,10 +264,8 @@ export const G7_LATER_IDEAS_EN: WordLesson[] = [
     "idea-shore",
     "On a harbour wall, limpets live in one strip only. Why there?",
     tell(
-      "Twice a day the sea rises up the wall and sinks again.",
-      "Top of the wall: always dry",
-      "Middle strip: under water, then dry",
-      "Bottom: always under water",
+      "Twice a day the sea rises up the wall and sinks again. Which part is wet, and how often?",
+      "top · middle strip · bottom",
     ),
     tryOut("What does the rising sea give the limpets?", [
       card(

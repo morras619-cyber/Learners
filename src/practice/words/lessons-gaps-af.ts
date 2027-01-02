@@ -94,7 +94,7 @@ const who: WordLesson = {
     tryOut(
       "Kyk nou ná die gaping. Wat is weg?",
       [
-        card("iets van die kind", true, "Die skoen behoort aan die kind. Dan sê ons 'wie se'."),
+        card("iets van die kind", true, "Ja. Die skoen behoort aan die kind."),
         card("die kind self", false, "Die kind is hier en huil. Net die skoen is weg."),
       ],
       "Die kind ___ skoen weg is, huil.",
