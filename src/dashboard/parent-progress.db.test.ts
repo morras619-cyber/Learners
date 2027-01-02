@@ -956,7 +956,7 @@ describe("Nothing the records do not support (independent review, 25 December 20
       const o = { allowDraftContent: true, now: NOW, language };
       const { cards } = await upcomingReady(db, f.parentId, o);
       expect(cards[0].topics[0]).toMatchObject({ readiness: "too_early", tried: true });
-      expect(cards[0].sentence).toMatch(/cannot judge yet|nog nie kan oordeel/);
+      expect(cards[0].sentence).toMatch(/cannot judge yet|nog niks kan sê/);
     }
   });
 
