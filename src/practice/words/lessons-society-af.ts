@@ -112,7 +112,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
     prompt: "'n Maat moet jou tent by 'n groot kamp kry. Waarvoor moet sy uitkyk?",
     steps: [
       tell(
-        "'n Goeie ding om die pad mee te wys, slaag twee toetse.",
+        "'n Goeie baken slaag twee toetse.",
         "1  Sal dit môre nog daar wees?",
         "2  Kan 'n vreemdeling dit maklik sien?",
       ),
@@ -271,7 +271,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
       tell(
         "Haal 'n ding weg, en vra wat in die lyf of die huis verkeerd loop.",
         "niks om te eet of te drink nie → mense raak swak",
-        "geen dak nie → nat, koud of sonbrand",
+        "geen dak nie → nat, koud of deur die son verbrand",
         "niemand wat gesond maak of troos nie → dit bly sleg",
         "geen hitte of lig nie → rou kos, en donker",
       ),
@@ -308,8 +308,8 @@ export const SOC_LESSONS_AF: WordLesson[] = [
     steps: [
       tell(
         "Sit eers jou oog op die regte plek, en teken dan.",
-        "oog bo die ding = planaansig → die bokant, nie hoe hoog nie",
-        "oog daarlangs = syaansig → hoe hoog, nie die bokant nie",
+        "oog reg bo die ding = planaansig",
+        "oog langs die ding = syaansig",
       ),
       tryOut("Die vlieg kyk reguit af op die kers. Wat teken hy?", [
         card(
@@ -394,8 +394,8 @@ export const SOC_LESSONS_AF: WordLesson[] = [
       tell(
         "'Vee' is diere op 'n plaas, nie plante nie. Vra twee dinge.",
         "Het dit vere? → die woord vir plaasvoëls",
-        "Geen vere nie, en so groot soos 'n perd? → groot",
-        "Geen vere nie, en kleiner as dit? → klein",
+        "Geen vere nie, en so groot soos 'n donkie of groter? → groot",
+        "Geen vere nie, en kleiner as 'n donkie? → klein",
       ),
       tryOut("'n Gans lê eiers en het vere. Waar hoort dit?", [
         card("by die plaasvoëls", true, "Ja. Die vere besluit, nie die grootte nie."),
@@ -501,10 +501,10 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         "Dit het ingesink. Onder jou voete staan dit tussen die klippe en die sand.",
         "reën sink in → dit word stadig vol",
         "mense grawe of boor → hulle kom daarby uit",
-        "baie diep onder → 'n pomp of 'n emmer moet dit lig",
+        "baie diep onder → iets moet dit na bo bring",
       ),
       tryOut(
-        "'n Boer skep 'n vlak gat in 'n droë rivierbedding. Water staan daarin. Waarvandaan?",
+        "'n Boer skep 'n vlak gat in 'n droë rivierbedding. Water staan daarin. Waar kom dit vandaan?",
         [
           card(
             "uit die sand rondom en onder",
@@ -556,7 +556,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         card("die fles", true, "Ja. Dit maak toe, dit hou genoeg, en jy kan dit dra."),
         card("die bad", false, "Dit hou baie. Maar wie dra dit teen die bult op?"),
       ]),
-      tryOut("Iemand gee 'n rietmandjie vir jou water. Wat gebeur?", [
+      tryOut("Iemand gee jou 'n netsakkie om water in te dra. Wat gebeur?", [
         card("die water loop deur die gaatjies", true, "Ja. Kyk dus ook waarvan dit gemaak is."),
         card("dit hou die water heeldag binne", false, "Wat doen water by 'n gaatjie?"),
       ]),
@@ -739,10 +739,12 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         card("dit droog uit", false, "Waar gaan die water heen wat nie kan verbykom nie?"),
         card("dit kom onder water te staan", true, "Ja. Wat daar grond was, is nou onder water."),
       ]),
-      tell("Nou jou vraag. Bokant, onderkant, of wil iets verby?"),
+      tell(
+        "Nou jou vraag. Gaan dit oor bokant die muur, onderkant die muur, of iets wat wil verbykom?",
+      ),
     ],
     another: [
-      tell("Nog 'n manier: gooi water teen 'n skuins skinkbord af, en hou jou hand dwars daaroor."),
+      tell("Nog 'n manier: gooi water teen 'n skuins skinkbord af, en keer dit met jou hand."),
       tryOut("Waar staan die water hoër?", [
         card("bokant my hand", true, "Ja. Onderkant kom net 'n bietjie deur."),
         card("onderkant my hand", false, "Die water kom van bo af. Wat is in sy pad?"),
@@ -1272,7 +1274,11 @@ export const SOC_LESSONS_AF: WordLesson[] = [
       ),
       tryOut("Jy druk 'n bladsy half so groot. Hoe lank is 'n lyn van 6 cm nou daarop?", [
         card("3 cm", true, "Ja. Wat geteken is, verander saam met die bladsy."),
-        card("nog 6 cm", false, "Dit is ink op dieselfde bladsy. Wat doen die bladsy?"),
+        card(
+          "nog 6 cm",
+          false,
+          "Die hele bladsy het kleiner geword. Kan die lyn nog so lank wees soos eers?",
+        ),
       ]),
       tryOut("'n Nota sê: '1 cm is 10 m'. Watter lyn sê dieselfde?", [
         card(
@@ -1550,8 +1556,12 @@ export const SOC_LESSONS_AF: WordLesson[] = [
     ],
     another: [
       tell("Nog 'n manier: lê twee dun handdoeke teen mekaar op 'n tafel."),
-      tryOut("Jy stoot hulle stadig na mekaar toe. Waar kom hulle op?", [
-        card("waar hulle ontmoet", true, "Ja. Waar hulle ontmoet, vou hulle op."),
+      tryOut("Jy stoot hulle stadig na mekaar toe. Waar bult hulle op?", [
+        card(
+          "waar hulle ontmoet",
+          true,
+          "Ja. Daar druk hulle teen mekaar, en die lap het nêrens anders om heen te gaan nie.",
+        ),
         card("by die punte ver weg", false, "Kyk waar jou twee handdoeke aan mekaar raak."),
       ]),
       tell(
@@ -1616,7 +1626,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         card(
           "nee, party bly baie langer op",
           true,
-          "Reg. Ander kom gouer af, en so maak dit gelyk.",
+          "Reg. Ander kom gouer af, en so kom die gemiddelde op 10 uit.",
         ),
       ]),
       tryOut(
@@ -1634,14 +1644,16 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         card("5 blokkies", true, "Ja. 5 is die gemiddelde, maar daar was ook 'n 2 en 'n 8."),
         card("8 blokkies", false, "Het jy genoeg blokkies vir drie stapels van 8?"),
       ]),
-      tell("Nou sien jy stapels in jou vraag. Meer laes, of minder? En die gemiddelde?"),
+      tell(
+        "Nou sien jy stapels in jou vraag. Is daar meer lae stapels, of minder? Wat doen die gemiddelde?",
+      ),
     ],
   },
   {
     kind: "soc-fewer-die",
     band: "4-7",
     prompt:
-      "'n Dorp sit 'n lig op by 'n donker kruising. 'n Jaar later kry minder mense seer. Hoe het dit gewerk?",
+      "'n Dorp sit 'n lig op by 'n donker kruising. 'n Jaar later kry minder mense seer. Hoekom?",
     steps: [
       tell(
         "Maak 'n ketting, en sê 'dus' tussen die skakels.",
@@ -1677,7 +1689,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
           "Wat het die bestuurders gesien voor daar 'n lig was?",
         ),
       ]),
-      tell("Nou haal jy elke ding weg. Sou meer mense siek word?"),
+      tell("Nou haal jy elke ding in jou vraag weg. Sou meer mense siek word?"),
     ],
   },
   {
@@ -1847,7 +1859,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
       ]),
       tryOut("Almal weet vooraf hoe elke vangs verdeel word. Wat weet elkeen by aandete?", [
         card(
-          "dat daar 'n deel vir my is",
+          "daar is vir my ook 'n deel",
           true,
           "Ja. Niemand hoef daaroor te wonder nie, wie ook al die vis gevang het.",
         ),
@@ -1886,7 +1898,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         "Wie hoort bymekaar? → slaap naby mekaar",
         "Een tent, 'n kring tente, 'n paar kringe: dit groei.",
       ),
-      tryOut("Al julle fietse moet snags veilig wees. Waar kom hulle?", [
+      tryOut("Al julle fietse moet snags veilig wees. Waar sit julle hulle?", [
         card("in die middel van die kring", true, "Ja. Daar kan almal hulle uit elke tent dophou."),
         card("ver weg agter die bosse", false, "Wie sou dit hoor as iemand hulle vat?"),
       ]),
@@ -1939,7 +1951,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         card(
           "met die stroom, af na die see",
           true,
-          "Ja. Om weer op te kom, het jy wind, spane of 'n tou nodig.",
+          "Ja. 'n Boot wat weer moet opkom, het wind, spane of 'n tou nodig.",
         ),
         card("teen die stroom op", false, "Dra water jou op, of af?"),
       ]),
@@ -1988,9 +2000,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         ),
         card("teen die mas opklim", false, "Hoe sou klim met 'n lys van sakke help?"),
       ]),
-      tell(
-        "Nou jou vraag. Sit elke groep op sy trap. Wie regeer, wie help, wie skryf, wie werk met die hande?",
-      ),
+      tell("Nou jou vraag. Wie gee bevele, wie voer dit uit, en hoeveel mense is in elke groep?"),
     ],
     another: [
       tell("Nog 'n manier: volg een sak meel deur die skip."),
@@ -2137,7 +2147,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
           card("dat onkruid groen is", false, "Dit sien jy met jou eie oë. Wat sien jy nie?"),
         ],
       ),
-      tell("Nou jou vraag. Wat is so klein? Wat weet mense?"),
+      tell("Nou jou vraag. Wat is die piepklein ding? Wat het mense toe daarvan geweet?"),
     ],
     another: [
       tell("Nog 'n manier: wees 'n speurder, en verander net een ding."),
@@ -2179,7 +2189,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
           card("nee, want sy het niks gewen nie", false, "Wie het week ná week daarvoor gewerk?"),
         ],
       ),
-      tell("Nou jou vraag. Was dit moeite of 'n goeie eienskap? Of net gekry of gehad?"),
+      tell("Nou jou vraag. Doen of wys die mens dit, of het die mens dit net gekry?"),
     ],
     another: [
       tell("Nog 'n manier: trek na 'n eiland, met niks in jou hande nie."),
@@ -2221,7 +2231,9 @@ export const SOC_LESSONS_AF: WordLesson[] = [
           card("hy kan reeds 'n boot seil", false, "Kyk na die woord 'dalk'. Is dit vandag?"),
         ],
       ),
-      tell("Nou jou vraag. Is elke sin 'ek kan', 'ek stel belang' of 'eendag dalk'?"),
+      tell(
+        "Nou jou vraag. Wat is daar 'ek kan', 'ek stel belang' of 'eendag dalk'? Help hulle mekaar?",
+      ),
     ],
     another: [
       tell(
@@ -2242,7 +2254,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
           "Gaan hy dit nog leer, of doen hy dit vandag?",
         ),
       ]),
-      tell("Nou teken jy jou vraag se plant. Wat is daar, wat trek, en wat kan nog kom?"),
+      tell("Nou teken jy jou vraag se plant. Wat is daar, wat trek dit op, en wat kan nog kom?"),
     ],
   },
   {
@@ -2325,7 +2337,7 @@ export const SOC_LESSONS_AF: WordLesson[] = [
         card("die plant spring rond", false, "Het dit die krag daarvoor, met so min water?"),
       ]),
       tell(
-        "Nou jou vraag. Wat gaan uit, en wat moet in? As dit aanhou, vra 'n grootmens die kliniek.",
+        "Nou jou vraag. Wat gaan uit, en wat moet in? Hou dit aan? 'n Grootmens moet die kliniek vra.",
       ),
     ],
     another: [

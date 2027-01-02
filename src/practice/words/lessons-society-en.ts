@@ -119,7 +119,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     prompt: "A friend must find your tent at a big camp. What do you tell her to look for?",
     steps: [
       tell(
-        "A good thing to show the way by passes two tests.",
+        "A good landmark passes two tests.",
         "1  Will it still be there tomorrow?",
         "2  Can a stranger see it easily?",
       ),
@@ -315,8 +315,8 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "Put your eye in the right place first, and only then draw.",
-        "eye over the thing = plan view → its top, not how tall",
-        "eye next to it = side view → how tall, not its top",
+        "eye right above the thing = plan view",
+        "eye next to the thing = side view",
       ),
       tryOut("The fly looks straight down on the candle. What does it draw?", [
         card(
@@ -392,8 +392,8 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       tell(
         "'Stock' here means animals on a farm, not plants. Ask two things.",
         "Does it have feathers? → the word for farm birds",
-        "No feathers, and as big as a horse? → large",
-        "No feathers, and smaller than that? → small",
+        "No feathers, and as big as a donkey, or bigger? → large",
+        "No feathers, and smaller than a donkey? → small",
       ),
       tryOut("A goose lays eggs and has feathers. Where does it go?", [
         card("with the farm birds", true, "Yes. Feathers decide, and not the size."),
@@ -509,7 +509,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "It sank in. Under your feet it stands between the stones and the sand.",
         "rain sinks in → it fills up, slowly",
         "people dig or drill → they reach it",
-        "very deep down → a pump or a bucket must lift it",
+        "very deep down → something must bring it up",
       ),
       tryOut("A farmer scoops a shallow hole in a dry river bed. Water stands in it. Where from?", [
         card("from the sand all round and below", true, "Yes. The hole only opened a way to it."),
@@ -567,13 +567,13 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("the flask", true, "Yes. It closes, it holds enough, and you can carry it."),
         card("the bathtub", false, "It holds a lot. But who carries it up the hill?"),
       ]),
-      tryOut("Somebody gives you a reed basket for your water. What happens?", [
+      tryOut("Somebody gives you a net bag for your water. What happens?", [
         card(
-          "the water runs out through the gaps",
+          "the water runs out through the holes",
           true,
           "Yes. So look at what it is made of too.",
         ),
-        card("it keeps the water in all day", false, "What does water do when it finds a gap?"),
+        card("it keeps the water in all day", false, "What does water do when it finds a hole?"),
       ]),
       tell(
         "Now your question. Who needs the water, how much, and for how long? Then test each thing.",
@@ -1341,7 +1341,11 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       ),
       tryOut("You print a page at half its size. How long is a 6 cm line on it now?", [
         card("3 cm", true, "Yes. What is drawn changes along with the page."),
-        card("still 6 cm", false, "It is ink on the same page. What does the page do?"),
+        card(
+          "still 6 cm",
+          false,
+          "The whole page got smaller. Can the line still be as long as before?",
+        ),
       ]),
       tryOut("A note says: '1 cm is 10 m'. Which line tells you the same?", [
         card(
@@ -2035,7 +2039,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card(
           "with the stream, down to the sea",
           true,
-          "Yes. To get back up you need wind, oars or a rope.",
+          "Yes. A boat that must go back up needs wind, oars or a rope.",
         ),
         card("against the stream", false, "Does water carry you up, or down?"),
       ]),
@@ -2086,7 +2090,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         ],
       ),
       tell(
-        "Now your question. Put each group on its step. Who rules, who helps, who writes, who works with their hands?",
+        "Now your question. Who gives orders, who carries them out, and how many are in each group?",
       ),
     ],
     another: [
@@ -2334,7 +2338,9 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           card("he can sail a boat already", false, "Look at the word 'perhaps'. Is that today?"),
         ],
       ),
-      tell("Now your question. Is each sentence 'able', 'interested' or 'possible'?"),
+      tell(
+        "Now your question. What is 'able', 'interested' or 'possible' there? Do they help each other?",
+      ),
     ],
     another: [
       tell(

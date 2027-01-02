@@ -241,7 +241,10 @@ function reading(q: Ask & { passage: string }): WordKind | null {
 
 /** By size, distance or the alphabet: there is no "what happened first?" in it. */
 const NOT_IN_TIME =
-  /\b(ABC|sol-?fa|going (up|down)|food (chain|web)|song|songs|poem|voedsel(ketting|web)|liedjie|lied|gedig|rympie|van (laag|hoog)|alphabet\w*|dictionary|from (?!earliest|first|start|the start|the beginning|oldest)\S+.* to|closest|nearest|furthest|farthest|fastest|slowest|most|least|biggest|smallest|largest|longest|shortest|tallest|widest|poorest|strongest|loudest|highest|lowest|north|south|planets?|categories|layers?|levels?|zones?|sizes?|alfabet\w*|woordeboek\w*|natste|droogste|sagste|hardste|softest|landinwaarts|inland|notebalk|stave|van (?!vroegste|eerste|die begin|oudste)\S+.* na|naaste|verste|vinnigste|stadigste|meeste|minste|grootste|kleinste|langste|kortste|hoogste|laagste|sterkste|parts?|points|dele|punte|swakste|noord|suid|planete?|kategorieë|lae|vlakke|sones|groottes?|trappe)\b/i;
+  /\b(ABC|sol-?fa|going (up|down)|food (chain|web)|song|songs|poem|voedsel(ketting|web)|liedjie|lied|gedig|rympie|van (laag|hoog)|alphabet\w*|dictionary|from (?!earliest|first|start|the start|the beginning|oldest)\S+.* to|closest|nearest|furthest|farthest|fastest|slowest|most|least|biggest|smallest|largest|longest|shortest|tallest|widest|poorest|strongest|loudest|highest|lowest|north|south|planets?|categories|layers?|levels?|zones?|sizes?|alfabet\w*|woordeboek\w*|natste|droogste|sagste|hardste|softest|landinwaarts|revolves|wentel|eats whom|wie wie eet|priority|belangrikheid|inland|notebalk|stave|van (?!vroegste|eerste|die begin|oudste)\S+.* na|naaste|verste|vinnigste|stadigste|meeste|minste|grootste|kleinste|langste|kortste|hoogste|laagste|sterkste|parts?|points|dele|punte|swakste|noord|suid|planete?|kategorieë|lae|vlakke|sones|groottes?|trappe)\b/i;
+/** People held as slaves: no lesson until a History teacher has helped to write one (OQ625). */
+const SLAVERY =
+  /\b(enslaved|slave|slaves|slavery|verslaafde|verslaafdes|slaaf|slawe\w*|slawerny)\b/i;
 const A_STORY =
   /\b(steps?|story|recipe|card|day|stappe|storie|resep|dag|gebeure|events|kaartjie|instructions|aanwysings)\b/i;
 
@@ -391,7 +394,7 @@ function taskKind(q: Ask): WordKind | null {
     case "match":
       return own ? null : "clue";
     case "order":
-      if (NOT_IN_TIME.test(p)) return null;
+      if (NOT_IN_TIME.test(p) || [p, ...q.options].some((x) => SLAVERY.test(x))) return null;
       if (own && WORD_ORDER.test(p) && !q.passage)
         // The lesson looks for a capital letter and a full stop.
         return q.options.some((o) => /\.$/.test(o)) ? "sentence-order" : null;

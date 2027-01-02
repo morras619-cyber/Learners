@@ -80,9 +80,17 @@ describe("Geography, History and Life Skills questions that share a way of think
       "LS-G5-T2-08-01-Q1",
       "SSG-G5-T2-01-02-Q1",
       "NST-G4-T3-04-02-Q5",
+      "NS-G7-T4-02-01-Q5",
+      "NST-G6-T1-04-05-Q1",
+      "LS-G6-T2-01-02-Q2",
     ])
       expect(at(id).map(wordKind), id).toEqual([null, null]);
     expect(at("SSG-G5-T4-01-02-Q8").map(wordKind)).toEqual(["order-events", "order-events"]);
+  });
+
+  it("gives no everyday lesson to an order about people held as slaves", () => {
+    for (const id of ["SSH-G7-T2-01-02-Q3", "SSH-G7-T2-01-03-Q2", "SSH-G7-T2-01-07-Q2"])
+      expect(at(id).map(wordKind), id).toEqual([null, null]);
   });
 
   // Read next to the lessons, and left out on purpose.

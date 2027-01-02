@@ -53,13 +53,24 @@
       "ids": [
         "LS-G5-T1-01-02-Q6",
         "LS-G5-T2-08-01-Q1",
+        "LS-G6-T2-01-02-Q2",
+        "NS-G7-T4-02-01-Q5",
         "NST-G4-T3-04-02-Q5",
+        "NST-G6-T1-04-05-Q1",
         "SSG-G5-T2-01-02-Q1",
         "SSG-G6-T3-01-03-Q8"
       ],
       "lost": ["teaching", "second way"],
-      "why": "The questions are right and stay in the bank. They ask for an order that is not about time (the dictionary, the lines of a stave, soft to loud, the coast going inland, wet to dry), and a lesson about \"what happened first?\" was given with them. That lesson could only mislead.",
+      "why": "The questions are right and stay in the bank. They ask for an order that is not about time (the dictionary, the lines of a stave, soft to loud, the coast going inland, wet to dry, what revolves around what, who eats whom, what matters most), and a lesson about \"what happened first?\" was given with them. That lesson could only mislead.",
       "plan": "Each gets a lesson about its own kind of order when one is written. Until then the question's own hint and explanation help.",
+      "state": "open",
+      "recorded": "2027-01-02"
+    },
+    {
+      "ids": ["SSH-G7-T2-01-02-Q3", "SSH-G7-T2-01-03-Q2", "SSH-G7-T2-01-07-Q2"],
+      "lost": ["teaching", "second way"],
+      "why": "The questions stay in the bank. They are about the slave trade and people held as slaves, and the general lesson about order explained them with a small everyday mishap. That is not respectful.",
+      "plan": "A lesson of their own, written with a History teacher (open question 625). Until then the question's own hint and explanation help.",
       "state": "open",
       "recorded": "2027-01-02"
     }
