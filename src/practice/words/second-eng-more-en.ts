@@ -918,10 +918,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
     tell("Now you. Try your line with each answer. Which one fits what the play says?"),
   ],
   "Who is this advert for?": [
-    tell(
-      "Another way: ask who would throw it away at once.",
-      "Tired of carrying heavy bags of dog food?",
-    ),
+    tell("Another way: ask who would throw it away at once.", "Heavy bags of dog food?"),
     tryOut("Who does not need this advert at all?", [
       card("someone with two dogs", false, "That person reads on. The bags are heavy."),
       card("someone without a dog", true, "Yes. So it was not made for everybody."),

@@ -206,7 +206,7 @@ const busy: WordLesson = {
         card("are resting", false, "'Are' is for now. I looked up in the past."),
         card("will be resting", false, "'Will be' is for later. This is over."),
       ],
-      "When I looked up, two birds ___ on the roof.",
+      "Two birds ___ on the roof.",
     ),
     tell(
       "The ending -ing says: still busy. The helper says when.",

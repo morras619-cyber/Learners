@@ -21,7 +21,7 @@ const comma: WordLesson[] = [
         "Soek eers die dinge in die lys. Hoeveel is daar?",
         "Mia pak [sokkies] [hemde] en [skoene] in.",
       ),
-      keep("Mia pak sokkies hemde en skoene in.", "Waar doen 'n komma sy werk?", [
+      tryOut("Waar doen 'n komma sy werk?", [
         card(
           "Mia pak sokkies, hemde en skoene in.",
           true,
@@ -87,27 +87,23 @@ const colon: WordLesson = {
       "'n Dubbelpunt sê: hier kom dit! Wat voor dit staan, moet alleen sin maak.",
       "[Neem twee dinge saam]: ...",
     ),
-    keep(
-      "Neem twee dinge saam 'n jas en 'n pet.",
-      "Lees tot by die dubbelpunt en stop. Watter een werk?",
-      [
-        card(
-          "Neem twee dinge saam: 'n jas en 'n pet.",
-          true,
-          "'Neem twee dinge saam' maak sin. Dan wys die dubbelpunt watter dinge.",
-        ),
-        card(
-          "Neem: twee dinge saam 'n jas en 'n pet.",
-          false,
-          "Ná die dubbelpunt lees jy nou 'saam 'n jas'. Dit loop inmekaar.",
-        ),
-        card(
-          "Neem twee dinge saam 'n jas: en 'n pet.",
-          false,
-          "Die lys het al begin. Die dubbelpunt kom voor die eerste ding daarin.",
-        ),
-      ],
-    ),
+    tryOut("Lees tot by die dubbelpunt en stop. Watter een werk?", [
+      card(
+        "Neem twee dinge saam: 'n jas en 'n pet.",
+        true,
+        "'Neem twee dinge saam' maak sin. Dan wys die dubbelpunt watter dinge.",
+      ),
+      card(
+        "Neem: twee dinge saam 'n jas en 'n pet.",
+        false,
+        "Ná die dubbelpunt lees jy nou 'saam 'n jas'. Dit loop inmekaar.",
+      ),
+      card(
+        "Neem twee dinge saam 'n jas: en 'n pet.",
+        false,
+        "Die lys het al begin. Die dubbelpunt kom voor die eerste ding daarin.",
+      ),
+    ]),
     tell("Die dubbelpunt staan ook voor iemand se presiese woorde.", 'Lwazi roep[:] "Wag vir my!"'),
     tell("Nou jy. Stop by die dubbelpunt. Maak die eerste deel sin? Kom die lys nou?"),
   ],

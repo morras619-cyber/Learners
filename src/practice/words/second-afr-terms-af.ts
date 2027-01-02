@@ -250,11 +250,11 @@ const wordWork: Record<string, WordStep[]> = {
       card("drie", true, "Kom-ber-sie. Drie keer, dus drie lettergrepe."),
     ]),
     tell(
-      "Nou jy. Voel waar jou ken sak. Toets dan elke keuse teen die bord.",
+      "Nou jy. Voel waar jou ken sak. Toets dit teen die bord.",
       "Kan jy elke stukkie alleen sê?",
       "'n Nuwe stukkie begin graag met 'n medeklinker.",
       "bl, br, kl en tr bly dikwels bymekaar.",
-      "Twee dieselfde medeklinkers gaan uitmekaar: bal-lon",
+      "Dieselfde medeklinkers skei: bal-lon",
     ),
   ],
   "'Lwazi fluister saggies.' Watter soort bywoord is 'saggies'?": [
@@ -309,9 +309,9 @@ const wordWork: Record<string, WordStep[]> = {
     ),
     tell(
       "Nou jy. Watter woord eindig soos joune? Gee joune dieselfde stukkie.",
-      "arm → armpie   emmer → emmertjie",
-      "tand → tandjie   pot → potjie",
-      "bek → bekkie   lap → lappie",
+      "arm → armpie   pot → potjie",
+      "emmer → emmertjie",
+      "tand → tandjie   bek → bekkie",
       "tong → tongetjie",
     ),
   ],
@@ -635,18 +635,10 @@ const reading: Record<string, WordStep[]> = {
     tell("Nou jy. Hoeveel van die groter getal kry 'n maat? Hoeveel bly alleen?"),
   ],
   "Vir wie is hierdie advertensie?": [
-    see(
-      ["Moeg daarvan om swaar sakke hondekos te dra?"],
-      "'n Ander manier: gee dit vir twee mense. Wie sal dit bêre?",
-      [
-        card(
-          "Oom Ben, met drie honde",
-          true,
-          "Hy kan dit gebruik. Vir sulke mense is dit geskryf.",
-        ),
-        card("Tannie Mia, met 'n kat", false, "Sy het nie hondekos nodig nie."),
-      ],
-    ),
+    see(["Swaar sakke hondekos?"], "'n Ander manier: gee dit vir twee mense. Wie sal dit bêre?", [
+      card("Oom Ben, met drie honde", true, "Hy kan dit gebruik. Vir sulke mense is dit geskryf."),
+      card("Tannie Mia, met 'n kat", false, "Sy het nie hondekos nodig nie."),
+    ]),
     tell("Nou jy. Gee jou teks vir elke groep in die antwoorde. Wie sou dit wou bêre?"),
   ],
   "Hoekom skryf die skrywer 'Tik. Tak. Tik.' in die storie?": [
