@@ -462,7 +462,7 @@
         ]
       },
       "af": {
-        "prompt": "Noem een bron van inkomste en twee uitgawes van 'n klein besigheid soos 'n opgemaakte spazawinkel.",
+        "prompt": "Noem een bron van inkomste en twee uitgawes van 'n klein besigheid soos 'n uitgedinkte spazawinkel.",
         "model": "Inkomste: verkope van goedere. Uitgawes: aankoop van voorraad, huur, elektrisiteit, lone en vervoer.",
         "points": [
           "Inkomste: verkope (of dienste gelewer / huur ontvang)",
@@ -788,7 +788,7 @@
         ]
       },
       "af": {
-        "prompt": "Verduidelik insette en uitsette in die produksieproses, met 'n opgemaakte bakkery as voorbeeld.",
+        "prompt": "Verduidelik insette en uitsette in die produksieproses, met 'n uitgedinkte bakkery as voorbeeld.",
         "model": "Insette is die hulpbronne wat gebruik word om 'n produk te maak, soos meel, oonde en die bakkers se arbeid. Uitsette is die klaar goedere, soos brood.",
         "points": [
           "Insette: hulpbronne gebruik (grondstowwe, arbeid, toerusting, geld)",

@@ -20,14 +20,14 @@
         "why": "Without money, people traded goods directly. This is called bartering."
       },
       "af": {
-        "prompt": "Hoe het mense, voor geld, die dinge gekry wat hulle nodig gehad het?",
+        "prompt": "Hoe het mense, voordat daar geld was, die dinge gekry wat hulle nodig gehad het?",
         "options": {
           "a": "Deur bankkaarte te gebruik",
           "b": "Deur goedere met mekaar te ruil",
           "c": "Deur tjeks te skryf",
           "d": "Deur aanlyn te koop"
         },
-        "hint": "Dink aan 'n tyd lank voor winkels en banke.",
+        "hint": "Dink aan 'n tyd lank voordat daar winkels en banke was.",
         "why": "Sonder geld het mense goedere direk geruil. Dit word ruilhandel genoem."
       },
       "answer": "b"
@@ -64,7 +64,7 @@
         "why": "The economy is how people make, buy, sell and use goods and services."
       },
       "af": {
-        "prompt": "Watter is deel van die ekonomie?",
+        "prompt": "Watter van hierdie is deel van die ekonomie?",
         "options": {
           "a": "Dienste lewer",
           "b": "Koop en verkoop",
@@ -127,10 +127,10 @@
       "af": {
         "prompt": "'n Visser het vars vis, maar kan vandag niemand kry om mee te ruil nie. Hoekom is dit 'n probleem in 'n wêreld sonder geld?",
         "options": {
-          "a": "Vis is 'n begeerte, so niemand sal dit ooit nodig hê nie",
-          "b": "Die vis sal bederf, so sy waarde gaan verlore",
+          "a": "Vis is 'n begeerte, dus sal niemand dit ooit nodig hê nie",
+          "b": "Die vis sal bederf, dus gaan sy waarde verlore",
           "c": "Hy moet eers 'n bankrekening oopmaak om te ruil",
-          "d": "Vis is 'n diens, so dit kan nie geruil word nie"
+          "d": "Vis is 'n diens, dus kan dit nie geruil word nie"
         },
         "hint": "Dink aan watter goedere lank op 'n ruil kan wag en watter nie.",
         "why": "Baie goedere, soos vis en melk, bederf vinnig. Sonder geld gaan hulle waarde verlore as 'n ruil nie betyds gevind word nie. Geld behou sy waarde vir later."
@@ -154,7 +154,7 @@
       "af": {
         "prompt": "Wanneer mense ruilhandel dryf, is dit maklik om saam te stem hoeveel sakke mielies 'n bok werd is.",
         "hint": "Is daar 'n prys op 'n bok of 'n sak mielies?",
-        "why": "Onwaar. Sonder geld is daar geen pryse nie, so mense moet oor die waarde van elke ruil stry. Geld meet waarde, wat dit makliker maak."
+        "why": "Onwaar. Sonder geld is daar geen pryse nie, dus moet mense oor die waarde van elke ruil stry. Geld meet waarde, wat dit makliker maak."
       },
       "answer": "false",
       "mixUps": {
@@ -391,7 +391,7 @@
         "why": "In modern societies many people work for a wage, goods are made in factories, and people pay with money or cards. Making almost everything at home and swapping cattle for grain are traditional ways."
       },
       "af": {
-        "prompt": "Watter beskryf 'n moderne samelewing?",
+        "prompt": "Watter van hierdie beskryf 'n moderne samelewing?",
         "options": {
           "a": "Baie mense werk vir 'n loon",
           "b": "Die meeste goedere word in fabrieke gemaak",
@@ -423,7 +423,7 @@
         "prompt": "Hoekom was munte makliker om mee handel te dryf as goedere soos beeste of sout?",
         "options": {
           "a": "Munte hou lank, is maklik om te dra en kan getel word",
-          "b": "Munte was van papier gemaak, so hulle was baie lig om te dra",
+          "b": "Munte was van papier gemaak, dus was hulle baie lig om te dra",
           "c": "Munte is deur die koning en sy familie gebruik, nie deur handelaars nie",
           "d": "Munte kon geëet word wanneer daar geen ander voedsel oor was nie"
         },
@@ -483,7 +483,7 @@
         "why": "Cards, apps and ATMs use computers. Swapping goods is bartering."
       },
       "af": {
-        "prompt": "Watter is voorbeelde van elektroniese bankwese?",
+        "prompt": "Watter van hierdie is voorbeelde van elektroniese bankwese?",
         "options": {
           "a": "Kontant by 'n OTM trek",
           "b": "Met 'n bankkaart betaal",
@@ -547,7 +547,7 @@
       "af": {
         "prompt": "Geld maak handel makliker as ruilhandel.",
         "hint": "Almal aanvaar geld.",
-        "why": "Almal aanvaar geld, so mense hoef nie 'n passende ruil te soek nie."
+        "why": "Almal aanvaar geld, dus hoef mense nie 'n passende ruil te soek nie."
       },
       "answer": "true"
     },
@@ -641,7 +641,7 @@
         "why": "Electronic banking lets people send money far away quickly, pay at any time and carry less cash. It still needs a network and electricity, and a secret PIN or password."
       },
       "af": {
-        "prompt": "Watter is voordele van elektroniese bankwese?",
+        "prompt": "Watter van hierdie is voordele van elektroniese bankwese?",
         "options": {
           "a": "Geld kan vinnig na iemand ver weg gestuur word",
           "b": "Mense hoef minder kontant te dra",
@@ -666,7 +666,7 @@
       "af": {
         "prompt": "Om 'n rekening met elektroniese bankwese te betaal, moet 'n mens by 'n banktak in die ry staan.",
         "hint": "Waar kan 'n bankprogram of internetbankwese gebruik word?",
-        "why": "Onwaar. Elektroniese bankwese kan met 'n foon, 'n rekenaar of 'n OTM gedoen word, so dit is nie nodig om by 'n tak tou te staan nie."
+        "why": "Onwaar. Elektroniese bankwese kan met 'n foon, 'n rekenaar of 'n OTM gedoen word. Dit is dus nie nodig om by 'n tak tou te staan nie."
       },
       "answer": "false",
       "mixUps": {
@@ -690,8 +690,8 @@
       "af": {
         "prompt": "Hoekom is papiergeld makliker as munte om groot bedrae te betaal?",
         "options": {
-          "a": "Note staan vir groot waardes, so hulle is lig om te dra",
-          "b": "Papier is meer werd as metaal, so note het meer waarde",
+          "a": "Note staan vir groot waardes, dus is hulle lig om te dra",
+          "b": "Papier is meer werd as metaal, dus het note meer waarde",
           "c": "Winkels in Suid-Afrika het opgehou om munte te aanvaar"
         },
         "hint": "Vergelyk om R2 000 in munte te dra met om dit in note te dra.",
@@ -720,7 +720,7 @@
         "why": "Food, water and shelter are needs. A games console and designer sneakers are wants."
       },
       "af": {
-        "prompt": "Watter is behoeftes?",
+        "prompt": "Watter van hierdie is behoeftes?",
         "options": {
           "a": "Ontwerpertekkies",
           "b": "Skuiling",
@@ -805,7 +805,7 @@
         "why": "A police service protects everyone in the country, so it is a need of the country. School shoes belong to one person, and a family car or a phone game are not country needs."
       },
       "af": {
-        "prompt": "Watter is 'n basiese behoefte van 'n hele land, nie van een persoon nie?",
+        "prompt": "Watter van hierdie is 'n basiese behoefte van 'n hele land, nie van een persoon nie?",
         "options": {
           "a": "'n Nuwe paar skoolskoene",
           "b": "'n Gesinsmotor vir naweekuitstappies na die strand en die berge",
@@ -813,7 +813,7 @@
           "d": "'n Speletjie op 'n selfoon"
         },
         "hint": "Dink aan iets wat almal dien, nie net een persoon of een gesin nie.",
-        "why": "'n Polisiediens beskerm almal in die land, so dit is 'n behoefte van die land. Skoolskoene behoort aan een persoon, en 'n gesinsmotor of 'n foonspeletjie is nie behoeftes van 'n land nie."
+        "why": "'n Polisiediens beskerm almal in die land, dus is dit 'n behoefte van die land. Skoolskoene behoort aan een persoon, en 'n gesinsmotor of 'n foonspeletjie is nie behoeftes van 'n land nie."
       },
       "answer": "c",
       "mixUps": {
@@ -868,7 +868,7 @@
         "why": "A clinic and clean water keep people alive and healthy, so they are needs. A stadium and a mall would be nice, but they are wants."
       },
       "af": {
-        "prompt": "'n Dorpie het geen kliniek en geen kraan met skoon water nie. Die mense daar wil ook graag 'n nuwe sokkerstadion en 'n winkelsentrum hê. Watter is die dorpie se behoeftes?",
+        "prompt": "'n Dorpie het geen kliniek en geen kraan met skoon water nie. Die mense daar wil ook graag 'n nuwe sokkerstadion en 'n winkelsentrum hê. Wat is die dorpie se behoeftes?",
         "options": {
           "a": "'n Kliniek",
           "b": "Skoon water uit 'n kraan",
@@ -876,7 +876,7 @@
           "d": "'n Winkelsentrum met elke soort winkel"
         },
         "hint": "Waarsonder sal die mense nie gesond kan bly nie?",
-        "why": "'n Kliniek en skoon water hou mense aan die lewe en gesond, so dit is behoeftes. 'n Stadion en 'n winkelsentrum sal lekker wees, maar dit is begeertes."
+        "why": "'n Kliniek en skoon water hou mense aan die lewe en gesond, dus is dit behoeftes. 'n Stadion en 'n winkelsentrum sal lekker wees, maar dit is begeertes."
       },
       "answer": ["a", "b"]
     },
@@ -916,12 +916,12 @@
       "af": {
         "prompt": "Hoekom is skoon drinkwater 'n behoefte en nie 'n begeerte nie?",
         "options": {
-          "a": "Mense moet daarvoor betaal, so dit is 'n behoefte",
+          "a": "Mense moet daarvoor betaal, dus is dit 'n behoefte",
           "b": "Mense kan nie daarsonder oorleef nie",
           "c": "Die meeste mense hou meer van die smaak van water as van koeldrank"
         },
-        "hint": "Wat sou met mense sonder dit gebeur?",
-        "why": "Behoeftes is dinge waarsonder mense nie kan oorleef nie. Mense kan nie lank sonder skoon water lewe nie, so dit is 'n behoefte. Om vir iets te betaal, maak dit nie 'n behoefte nie."
+        "hint": "Wat sou met mense daarsonder gebeur?",
+        "why": "Behoeftes is dinge waarsonder mense nie kan oorleef nie. Mense kan nie lank sonder skoon water lewe nie, dus is dit 'n behoefte. Om vir iets te betaal, maak dit nie 'n behoefte nie."
       },
       "answer": "b",
       "mixUps": {
@@ -946,7 +946,7 @@
         "why": "Primary needs are for survival (food, water, shelter, clothing). Secondary needs improve life (education, transport)."
       },
       "af": {
-        "prompt": "Watter is primêre behoeftes?",
+        "prompt": "Watter van hierdie is primêre behoeftes?",
         "options": {
           "a": "Vervoer",
           "b": "Water",
@@ -997,7 +997,7 @@
         "why": "Wants are unlimited: when one is met, new wants appear."
       },
       "af": {
-        "prompt": "Wanneer 'n mens se begeertes bevredig is, het hulle gewoonlik geen nuwe begeertes nie.",
+        "prompt": "'n Mens wie se begeertes bevredig is, het gewoonlik geen nuwe begeertes nie.",
         "hint": "Begeertes is onbeperk.",
         "why": "Begeertes is onbeperk: wanneer een bevredig is, kom nuwes by."
       },
@@ -1019,7 +1019,7 @@
         "why": "Electricity makes life better and safer, but people can survive without it, so it is a secondary need. Water, warm clothes and shelter are primary needs."
       },
       "af": {
-        "prompt": "Watter is 'n sekondêre behoefte?",
+        "prompt": "Watter van hierdie is 'n sekondêre behoefte?",
         "options": {
           "a": "Skoon drinkwater",
           "b": "Klere vir koue weer",
@@ -1027,7 +1027,7 @@
           "d": "Elektrisiteit vir lig"
         },
         "hint": "Primêre behoeftes hou mense aan die lewe. Sekondêre behoeftes maak die lewe beter.",
-        "why": "Elektrisiteit maak die lewe beter en veiliger, maar mense kan daarsonder oorleef, so dit is 'n sekondêre behoefte. Water, warm klere en skuiling is primêre behoeftes."
+        "why": "Elektrisiteit maak die lewe beter en veiliger, maar mense kan daarsonder oorleef, dus is dit 'n sekondêre behoefte. Water, warm klere en skuiling is primêre behoeftes."
       },
       "answer": "d",
       "mixUps": {
@@ -1086,12 +1086,12 @@
       "af": {
         "prompt": "'n Dorp het vanjaar net geld vir een projek: 'n waterpyplyn of 'n nuwe sportstadion. Hoekom moet hy die pyplyn eerste bou?",
         "options": {
-          "a": "Die dorp het onbeperkte geld, so die volgorde maak nie saak nie",
-          "b": "'n Stadion gebruik min hulpbronne, so dit kan later maklik gebou word",
-          "c": "Water is 'n primêre behoefte, so dit kom voor 'n begeerte"
+          "a": "Die dorp het onbeperkte geld, dus maak die volgorde nie saak nie",
+          "b": "'n Stadion gebruik min hulpbronne, dus kan dit later maklik gebou word",
+          "c": "Water is 'n primêre behoefte, dus kom dit voor 'n begeerte"
         },
         "hint": "Watter projek voorsien in 'n behoefte, en watter een in 'n begeerte?",
-        "why": "Hulpbronne is beperk, so 'n keuse moet gemaak word. Water is 'n primêre behoefte, so dit kom voor 'n begeerte soos 'n stadion."
+        "why": "Hulpbronne is beperk, so 'n keuse moet gemaak word. Water is 'n primêre behoefte, dus kom dit voor 'n begeerte soos 'n stadion."
       },
       "answer": "c",
       "mixUps": {
@@ -1155,7 +1155,7 @@
         "why": "Needs are necessary to stay alive and healthy, and every person has them. Following fashion and being a luxury describe wants."
       },
       "af": {
-        "prompt": "Watter is eienskappe van behoeftes?",
+        "prompt": "Watter van hierdie is eienskappe van behoeftes?",
         "options": {
           "a": "Hulle is nodig om aan die lewe en gesond te bly",
           "b": "Elke mens het hulle",
@@ -1184,7 +1184,7 @@
         "why": "Haircuts, taxi rides and doctor's visits are services. Bread and shoes are goods."
       },
       "af": {
-        "prompt": "Watter is dienste?",
+        "prompt": "Watter van hierdie is dienste?",
         "options": {
           "a": "'n Haarsny",
           "b": "'n Taxirit",
@@ -1264,8 +1264,8 @@
           "c": "'n Busrit dorp toe elke oggend",
           "d": "'n Les wat 'n onderwyser gee"
         },
-        "hint": "Kan dit vasgehou en gehou word?",
-        "why": "'n Handboek is iets wat aangeraak en gehou kan word, so dit is goedere. 'n Pyp regmaak, 'n busrit en 'n les is werk wat vir mense gedoen word, so dit is dienste."
+        "hint": "Kan jy dit vashou en bewaar?",
+        "why": "'n Handboek is iets wat aangeraak en gehou kan word, dus is dit goedere. 'n Pyp regmaak, 'n busrit en 'n les is werk wat vir mense gedoen word, dus is dit dienste."
       },
       "answer": "b",
       "mixUps": {
@@ -1298,7 +1298,7 @@
           "d": "Die werktuigkundige; 'n diens"
         },
         "hint": "Wie doen die werk, en wie betaal daarvoor?",
-        "why": "Mnr. Naidoo betaal vir die herstelwerk en gebruik dit, so hy is die verbruiker. Herstelwerk is werk wat vir iemand gedoen word, so dit is 'n diens."
+        "why": "Mnr. Naidoo betaal vir die herstelwerk en gebruik dit, dus is hy die verbruiker. Herstelwerk is werk wat vir iemand gedoen word, dus is dit 'n diens."
       },
       "answer": "c",
       "mixUps": {
@@ -1333,7 +1333,7 @@
           "e": "'n Koper wat brood koop"
         },
         "hint": "'n Produsent van 'n diens doen werk vir ander mense.",
-        "why": "'n Verpleegster, 'n haarkapper en 'n taxibestuurder doen almal werk vir ander, so hulle produseer dienste. 'n Mielieboer produseer goedere. 'n Koper wat brood koop, is 'n verbruiker."
+        "why": "'n Verpleegster, 'n haarkapper en 'n taxibestuurder doen almal werk vir ander, dus produseer hulle dienste. 'n Mielieboer produseer goedere. 'n Koper wat brood koop, is 'n verbruiker."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1402,7 +1402,7 @@
         "why": "Reusing, recycling and repairing make goods last. Throwing away good food wastes it."
       },
       "af": {
-        "prompt": "Watter wys dat goedere doeltreffend gebruik word?",
+        "prompt": "Watter van hierdie wys dat goedere doeltreffend gebruik word?",
         "options": {
           "a": "Papier herwin",
           "b": "'n Geskeurde skooltas regmaak",
@@ -1512,7 +1512,7 @@
         "why": "Switching off lights in empty rooms uses electricity only where it is needed, so less is wasted."
       },
       "af": {
-        "prompt": "Watter is 'n voorbeeld van doeltreffende gebruik van elektrisiteit?",
+        "prompt": "Watter van hierdie is 'n voorbeeld van doeltreffende gebruik van elektrisiteit?",
         "options": {
           "a": "Die televisie die hele nag aan los terwyl niemand kyk nie",
           "b": "'n Vol ketel kook om een koppie tee te maak",
@@ -1520,7 +1520,7 @@
           "d": "Ligte afskakel in kamers wat niemand gebruik nie"
         },
         "hint": "Doeltreffend beteken om iets sonder vermorsing te gebruik.",
-        "why": "Om ligte in leë kamers af te skakel, gebruik elektrisiteit net waar dit nodig is, so minder word vermors."
+        "why": "Om ligte in leë kamers af te skakel, gebruik elektrisiteit net waar dit nodig is, dus word minder vermors."
       },
       "answer": "d",
       "mixUps": {
@@ -1553,7 +1553,7 @@
           "d": "'n Ou band op 'n vullishoop gooi"
         },
         "hint": "Hergebruik hou die item soos dit is. Herwinning verander dit in nuwe materiaal.",
-        "why": "Om 'n ou band as 'n plantbak te gebruik, gebruik dit weer net soos dit is, so dit is hergebruik. Om bottels te smelt en koerante te verpulp, maak nuwe materiaal, so dit is herwinning."
+        "why": "Om 'n ou band as 'n plantbak te gebruik, gebruik dit weer net soos dit is, dus is dit hergebruik. Om bottels te smelt en koerante te verpulp, maak nuwe materiaal, dus is dit herwinning."
       },
       "answer": "a",
       "mixUps": {
@@ -1625,7 +1625,7 @@
         "why": "Education, skills and fair pay give people more opportunities."
       },
       "af": {
-        "prompt": "Watter kan help om ongelykheid te beveg?",
+        "prompt": "Watter van hierdie kan help om ongelykheid te beveg?",
         "options": {
           "a": "Vaardigheidsopleiding",
           "b": "Regverdige betaling vir werk",
@@ -1705,7 +1705,7 @@
           "d": "Dit laat pryse in winkels daal"
         },
         "hint": "Wat het 'n mens nodig om werk te kry wat goed betaal?",
-        "why": "Onderwys gee mense kennis en vaardighede vir beter betaalde werk, so die gaping tussen mense wat baie het en mense wat min het, kan kleiner word."
+        "why": "Onderwys gee mense kennis en vaardighede vir beter betaalde werk, dus kan die gaping tussen mense wat baie het en mense wat min het, kleiner word."
       },
       "answer": "b",
       "mixUps": {
@@ -1731,7 +1731,7 @@
         "why": "Unequal access to good schools, high unemployment and areas with few services all widen the gap between rich and poor. Equal pay for equal work and skills training help to close it."
       },
       "af": {
-        "prompt": "Watter is oorsake van sosio-ekonomiese wanbalanse?",
+        "prompt": "Watter van hierdie is oorsake van sosio-ekonomiese wanbalanse?",
         "options": {
           "a": "Ongelyke toegang tot goeie skole",
           "b": "Hoë werkloosheid",
@@ -1756,7 +1756,7 @@
       "af": {
         "prompt": "In Suid-Afrika kan 'n mens se kanse in die lewe afhang van waar hulle grootgeword het en watter skool hulle kon bywoon.",
         "hint": "Het alle gebiede en skole dieselfde hulpbronne?",
-        "why": "Waar. Sommige gebiede het baie minder goeie skole, klinieke en werk as ander, so mense begin nie almal met dieselfde kanse nie."
+        "why": "Waar. Sommige gebiede het baie minder goeie skole, klinieke en werk as ander, dus begin mense nie almal met dieselfde kanse nie."
       },
       "answer": "true",
       "mixUps": {
@@ -1779,7 +1779,7 @@
         "why": "Paying someone less for the same work because of who they are is unfair, and it keeps that person poorer. The other examples are fair or help people."
       },
       "af": {
-        "prompt": "Watter is 'n voorbeeld van onreg wat tot ongelykheid bydra?",
+        "prompt": "Watter van hierdie is 'n voorbeeld van onreg wat tot ongelykheid bydra?",
         "options": {
           "a": "'n Werker ekstra geld betaal omdat sy gekies het om baie meer ure as ander te werk",
           "b": "'n Winkel wat sy kliënte dieselfde prys vir dieselfde item vra",
@@ -1887,7 +1887,7 @@
         "why": "A sustainable job keeps going and does not use up its resources."
       },
       "af": {
-        "prompt": "Watter is 'n volhoubare werkgeleentheid?",
+        "prompt": "Watter van hierdie is 'n volhoubare werkgeleentheid?",
         "options": {
           "a": "Sambrele net op een reënerige dag verkoop",
           "b": "Al die bome afkap om een keer te verkoop",
@@ -1932,7 +1932,7 @@
         "why": "Rural areas often have few jobs nearby, long distances to schools and clinics, and gravel roads. Traffic jams and air pollution from factories and cars are more common in cities."
       },
       "af": {
-        "prompt": "Watter is uitdagings wat dikwels in landelike gebiede voorkom?",
+        "prompt": "Watter van hierdie is uitdagings wat dikwels in landelike gebiede voorkom?",
         "options": {
           "a": "Min werk naby",
           "b": "Lang afstande na skole en klinieke",
@@ -2047,12 +2047,12 @@
       "af": {
         "prompt": "'n Dorp lei jongmense op om sonpanele te installeer en te herstel. Hoekom is dit 'n volhoubare werkgeleentheid?",
         "options": {
-          "a": "Sonpanele moet aanhou geïnstalleer en herstel word, so die werk kan jare hou",
+          "a": "Sonpanele moet aanhou geïnstalleer en herstel word, dus kan die werk jare hou",
           "b": "Die werk eindig sodra die opleidingskursus klaar is en die sertifikate uitgedeel is",
-          "c": "Die werk gebruik die dorp se water op, so dit moet gou stop"
+          "c": "Die werk gebruik die dorp se water op, dus moet dit gou stop"
         },
         "hint": "Dink aan wat 'volhoubaar' vir 'n werk beteken.",
-        "why": "Elke jaar word meer sonpanele geïnstalleer en hulle het herstelwerk nodig, so die vaardigheid kan baie jare 'n inkomste verdien sonder om hulpbronne op te gebruik."
+        "why": "Elke jaar word meer sonpanele geïnstalleer en hulle het herstelwerk nodig. Die vaardigheid kan dus baie jare 'n inkomste verdien sonder om hulpbronne op te gebruik."
       },
       "answer": "a",
       "mixUps": {
@@ -2149,7 +2149,7 @@
         "why": "A bicycle, money and stock are owned. A loan is owed, so it is a liability."
       },
       "af": {
-        "prompt": "Watter is bates van 'n klein besigheid?",
+        "prompt": "Watter van hierdie is bates van 'n klein besigheid?",
         "options": {
           "a": "Voorraad om te verkoop",
           "b": "Geld in die bank",
@@ -2157,7 +2157,7 @@
           "d": "'n Afleweringsfiets"
         },
         "hint": "Bates word besit. Laste word geskuld.",
-        "why": "'n Fiets, geld en voorraad word besit. 'n Lening word geskuld, so dit is 'n las."
+        "why": "'n Fiets, geld en voorraad word besit. 'n Lening word geskuld, dus is dit 'n las."
       },
       "answer": ["a", "b", "d"]
     },
@@ -2211,7 +2211,7 @@
         "why": "A bank loan and money owed to a supplier must still be paid, so they are liabilities. Cash, a machine the business owns and money from customers are not owed."
       },
       "af": {
-        "prompt": "Watter is laste van 'n klein besigheid?",
+        "prompt": "Watter van hierdie is laste van 'n klein besigheid?",
         "options": {
           "a": "'n Lening van die bank",
           "b": "Geld wat aan 'n verskaffer vir voorraad geskuld word",
@@ -2220,7 +2220,7 @@
           "e": "Geld wat kliënte vir karwasse betaal het"
         },
         "hint": "Laste is bedrae wat die besigheid nog moet terugbetaal.",
-        "why": "'n Banklening en geld wat aan 'n verskaffer geskuld word, moet nog betaal word, so dit is laste. Kontant, 'n masjien wat die besigheid besit en geld van kliënte word nie geskuld nie."
+        "why": "'n Banklening en geld wat aan 'n verskaffer geskuld word, moet nog betaal word, dus is dit laste. Kontant, 'n masjien wat die besigheid besit en geld van kliënte word nie geskuld nie."
       },
       "answer": ["a", "b"]
     },
@@ -2432,7 +2432,7 @@
           "e": "Die winkelvenster skoonmaak"
         },
         "hint": "'n Transaksie is 'n ruil waar geld, goedere of dienste van hand verwissel.",
-        "why": "Om voorraad te koop, lone te betaal en 'n pastei te verkoop, behels almal dat geld van hand verwissel, so dit is transaksies. Om 'n doelwit neer te skryf en 'n venster skoon te maak, is nie."
+        "why": "Om voorraad te koop, lone te betaal en 'n pastei te verkoop, behels almal dat geld van hand verwissel, dus is dit transaksies. Om 'n doelwit neer te skryf en 'n venster skoon te maak, is nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -2500,7 +2500,7 @@
           "2": "'n Geskrewe lys van transaksies wat gebeur het",
           "3": "'n Plan vir geld wat sal inkom en uitgaan"
         },
-        "hint": "Watter een is 'n plan, watter word vir later gehou, en watter teken aan wat reeds gebeur het?",
+        "hint": "Watter een is 'n plan, watter een word vir later gehou, en watter een teken aan wat reeds gebeur het?",
         "why": "'n Begroting beplan toekomstige inkomste en spandering. Spaargeld is geld wat vir later eenkant gesit word. 'n Finansiële rekord teken transaksies aan nadat hulle gebeur het."
       },
       "answer": {
@@ -2572,7 +2572,7 @@
         "why": "A bicycle, savings and a phone are assets. Money owed is a liability."
       },
       "af": {
-        "prompt": "Watter hoort as bates op 'n persoonlike staat van netto verdienste?",
+        "prompt": "Watter van hierdie hoort as bates op 'n persoonlike staat van netto verdienste?",
         "options": {
           "a": "'n Selfoon",
           "b": "Spaargeld",
@@ -2594,9 +2594,9 @@
         "why": "Net worth = assets − liabilities, so bigger liabilities mean smaller net worth."
       },
       "af": {
-        "prompt": "As 'n persoon se laste groei en bates dieselfde bly, gaan hulle netto verdienste af.",
+        "prompt": "As 'n persoon se laste groei en die bates dieselfde bly, daal die persoon se netto verdienste.",
         "hint": "Meer word afgetrek.",
-        "why": "Netto verdienste = bates − laste, so groter laste beteken kleiner netto verdienste."
+        "why": "Netto verdienste = bates − laste, dus beteken groter laste kleiner netto verdienste."
       },
       "answer": "true"
     },
@@ -2624,7 +2624,7 @@
           "d": "Kontant in 'n beursie"
         },
         "hint": "'n Las is iets wat 'n persoon nog moet betaal.",
-        "why": "'n Rekening by 'n klerewinkel wat nog betaal moet word, is geld wat geskuld word, so dit is 'n las. 'n Skootrekenaar, juwele en kontant word besit, so dit is bates."
+        "why": "'n Rekening by 'n klerewinkel wat nog betaal moet word, is geld wat geskuld word, dus is dit 'n las. 'n Skootrekenaar, juwele en kontant word besit, dus is dit bates."
       },
       "answer": "a",
       "mixUps": {
@@ -2678,7 +2678,7 @@
       "af": {
         "prompt": "As 'n persoon meer skuld as wat alles wat hulle besit werd is, is hulle netto verdienste minder as nul.",
         "hint": "Netto verdienste is bates min laste. Wat as die laste groter is?",
-        "why": "Waar. Wanneer laste groter as bates is, gee bates min laste 'n negatiewe getal, so die netto verdienste is minder as nul."
+        "why": "Waar. Wanneer laste groter as bates is, gee bates min laste 'n negatiewe getal, dus is die netto verdienste minder as nul."
       },
       "answer": "true",
       "mixUps": {
@@ -2709,7 +2709,7 @@
           "d": "'n Foon wat hulle besit, breek sodat dit sy waarde verloor"
         },
         "hint": "Netto verdienste styg wanneer bates groei of laste kleiner word.",
-        "why": "Om geskenkgeld in 'n spaarrekening te sit, vermeerder die bates, so netto verdienste styg. Om meer te leen, meer te skuld of 'n bate wat sy waarde verloor, laat netto verdienste daal."
+        "why": "Om geskenkgeld in 'n spaarrekening te sit, vermeerder die bates, dus styg netto verdienste. Om meer te leen, meer te skuld of 'n bate wat sy waarde verloor, laat netto verdienste daal."
       },
       "answer": "c",
       "mixUps": {
@@ -2736,7 +2736,7 @@
         "prompt": "Twee mense verdien elke maand dieselfde salaris, maar hulle netto verdienste is baie verskillend. Hoe is dit moontlik?",
         "options": {
           "a": "Netto verdienste is die geld wat die afgelope maand spandeer is",
-          "b": "Netto verdienste is dieselfde as salaris, so twee mense met dieselfde salaris het gelyke netto verdienste",
+          "b": "Netto verdienste is dieselfde as salaris, dus het twee mense met dieselfde salaris gelyke netto verdienste",
           "c": "Netto verdienste hang af van wat elkeen besit en skuld, nie net van hulle salaris nie"
         },
         "hint": "Word netto verdienste uit inkomste bereken, of uit iets anders?",
@@ -2809,7 +2809,7 @@
         "why": "Wages, stock and transport cost money. Sales are income."
       },
       "af": {
-        "prompt": "Watter is besigheidsuitgawes?",
+        "prompt": "Watter van hierdie is besigheidsuitgawes?",
         "options": {
           "a": "Lone vir werkers",
           "b": "Voorraad koop",
@@ -2854,7 +2854,7 @@
         "why": "Money from haircuts, braiding and selling hair products comes into the salon, so it is income. Paying for electricity and buying shampoo are expenses."
       },
       "af": {
-        "prompt": "Watter is inkomste vir 'n haarsalon?",
+        "prompt": "Watter van hierdie is inkomste vir 'n haarsalon?",
         "options": {
           "a": "Geld uit haarsny",
           "b": "Geld uit haarvlegwerk",
@@ -2863,7 +2863,7 @@
           "e": "Sjampoe koop om in die salon te gebruik"
         },
         "hint": "Inkomste is geld wat die besigheid inkom.",
-        "why": "Geld uit haarsny, vlegwerk en die verkoop van haarprodukte kom die salon in, so dit is inkomste. Om die elektrisiteit te betaal en sjampoe te koop, is uitgawes."
+        "why": "Geld uit haarsny, vlegwerk en die verkoop van haarprodukte kom die salon in, dus is dit inkomste. Om die elektrisiteit te betaal en sjampoe te koop, is uitgawes."
       },
       "answer": ["a", "b", "c"]
     },
@@ -2891,7 +2891,7 @@
           "d": "'n besigheidsuitgawe"
         },
         "hint": "Kom geld in of gaan dit uit?",
-        "why": "Diesel word betaal om die besigheid aan die gang te hou, so dit is 'n besigheidsuitgawe."
+        "why": "Diesel word betaal om die besigheid aan die gang te hou, dus is dit 'n besigheidsuitgawe."
       },
       "answer": "d",
       "mixUps": {
@@ -2922,7 +2922,7 @@
           "c": "'n las"
         },
         "hint": "Kom hierdie geld die besigheid in of gaan dit uit?",
-        "why": "Rente wat van die bank ontvang word, kom die besigheid in, so dit is inkomste."
+        "why": "Rente wat van die bank ontvang word, kom die besigheid in, dus is dit inkomste."
       },
       "answer": "b",
       "mixUps": {
@@ -2942,7 +2942,7 @@
       "af": {
         "prompt": "Wanneer 'n winkel voorraad koop wat dit later sal verkoop, is die geld wat dit betaal besigheidsinkomste.",
         "hint": "Ontvang die winkel geld of betaal dit geld wanneer dit voorraad koop?",
-        "why": "Onwaar. Om vir voorraad te betaal, is geld wat uitgaan, so dit is 'n uitgawe. Die winkel verdien eers later inkomste, wanneer dit die voorraad verkoop."
+        "why": "Onwaar. Om vir voorraad te betaal, is geld wat uitgaan, dus is dit 'n uitgawe. Die winkel verdien eers later inkomste, wanneer dit die voorraad verkoop."
       },
       "answer": "false",
       "mixUps": {
@@ -3019,7 +3019,7 @@
       "af": {
         "prompt": "Geld in 'n spaarrekening kan rente verdien.",
         "hint": "Die bank betaal 'n bietjie ekstra.",
-        "why": "Banke betaal rente op spaargeld, so die geld groei stadig."
+        "why": "Banke betaal rente op spaargeld, dus groei die geld stadig."
       },
       "answer": "true"
     },
@@ -3039,7 +3039,7 @@
         "why": "People save for emergencies, goals and interest. Spending it all is not saving."
       },
       "af": {
-        "prompt": "Watter is goeie redes om te spaar?",
+        "prompt": "Watter van hierdie is goeie redes om te spaar?",
         "options": {
           "a": "Om alles vandag te spandeer",
           "b": "Om rente te verdien",
@@ -3075,7 +3075,7 @@
           "d": "Die foonrekening betaal"
         },
         "hint": "'n Belegging gebruik geld nou om later meer geld te verdien.",
-        "why": "Om 'n huis te koop om aan ander te verhuur, gebruik geld nou sodat dit later huur kan verdien en in waarde kan groei, so dit is 'n belegging."
+        "why": "Om 'n huis te koop om aan ander te verhuur, gebruik geld nou sodat dit later huur kan verdien en in waarde kan groei, dus is dit 'n belegging."
       },
       "answer": "a",
       "mixUps": {
@@ -3368,7 +3368,7 @@
         "why": "Electricity, groceries and bus fares are money going out, so they are expenditure. A salary and a grant are money coming in, so they are income."
       },
       "af": {
-        "prompt": "Watter hoort onder uitgawes in die Mokoena-gesin se maandelikse begroting?",
+        "prompt": "Watter van hierdie hoort onder uitgawes in die Mokoena-gesin se maandelikse begroting?",
         "options": {
           "a": "Elektrisiteit",
           "b": "Kruideniersware",
@@ -3377,7 +3377,7 @@
           "e": "'n Kindertoelaag wat ontvang word"
         },
         "hint": "Uitgawes is geld wat uitgaan.",
-        "why": "Elektrisiteit, kruideniersware en busgeld is geld wat uitgaan, so dit is uitgawes. 'n Salaris en 'n toelaag is geld wat inkom, so dit is inkomste."
+        "why": "Elektrisiteit, kruideniersware en busgeld is geld wat uitgaan, dus is dit uitgawes. 'n Salaris en 'n toelaag is geld wat inkom, dus is dit inkomste."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3417,7 +3417,7 @@
       "af": {
         "prompt": "Hoekom is dit nuttig om aan die einde van die maand die begroting te vergelyk met wat werklik spandeer is?",
         "options": {
-          "a": "'n Begroting en 'n rekord van spandering is dieselfde ding, so hulle wys geen verskil nie",
+          "a": "'n Begroting en 'n rekord van spandering is dieselfde ding, dus wys hulle geen verskil nie",
           "b": "Om te sien waar spandering van die plan verskil het en die volgende begroting te verbeter",
           "c": "Om hulle te vergelyk, maak die inkomste volgende maand groter"
         },
@@ -3474,7 +3474,7 @@
         "why": "Rent, wages and stock are expenses. Sales are income."
       },
       "af": {
-        "prompt": "Watter hoort by 'n besigheidsbegroting se uitgawes?",
+        "prompt": "Watter van hierdie hoort by 'n besigheidsbegroting se uitgawes?",
         "options": {
           "a": "Verwagte verkope",
           "b": "Huur",
@@ -3518,7 +3518,7 @@
         "why": "Money the tuck shop expects from selling snacks is income. Stock, paper bags and rent are expenditure."
       },
       "af": {
-        "prompt": "Watter hoort onder inkomste in 'n besigheidsbegroting vir 'n skoolsnoepwinkel?",
+        "prompt": "Watter van hierdie hoort onder inkomste in 'n besigheidsbegroting vir 'n skoolsnoepwinkel?",
         "options": {
           "a": "Die koste om voorraad te koop",
           "b": "Huur vir die tafel",
@@ -3604,9 +3604,9 @@
       "af": {
         "prompt": "'n Snoepwinkel se begroting wys dat sy verwagte uitgawes groter is as sy verwagte inkomste. Waarteen waarsku dit die eienaar?",
         "options": {
-          "a": "Die begroting is klaar, so niks meer hoef gedoen te word nie",
+          "a": "Die begroting is klaar, dus hoef niks meer gedoen te word nie",
           "b": "Die besigheid sal volgende maand 'n groot wins maak",
-          "c": "Die besigheid kan 'n verlies maak, so die plan moet verander"
+          "c": "Die besigheid kan 'n verlies maak, dus moet die plan verander"
         },
         "hint": "Wat gebeur wanneer meer geld uitgaan as wat inkom?",
         "why": "Uitgawes wat groter as inkomste is, lei tot 'n verlies. Omdat die begroting 'n plan is, kan die eienaar dit betyds verander, byvoorbeeld deur koste te sny."
@@ -3877,7 +3877,7 @@
         "why": "Creativity, hard work and courage help. Giving up and laziness do not."
       },
       "af": {
-        "prompt": "Watter is eienskappe van 'n suksesvolle entrepreneur?",
+        "prompt": "Watter van hierdie is eienskappe van 'n suksesvolle entrepreneur?",
         "options": {
           "a": "Lui",
           "b": "Kreatief",
@@ -3970,7 +3970,7 @@
           "d": "Om buigsaam en bereid te wees om te verander"
         },
         "hint": "Dink aan hoe Kagiso gereageer het toe sy verkope in die winter gedaal het.",
-        "why": "Kagiso het sy besigheid aangepas by wat kliënte wou hê, so hy is buigsaam en bereid om te verander."
+        "why": "Kagiso het sy besigheid aangepas by wat kliënte wou hê, dus is hy buigsaam en bereid om te verander."
       },
       "answer": "d",
       "mixUps": {
@@ -4084,7 +4084,7 @@
         "why": "Giving people tasks and keeping a team working together is leadership."
       },
       "af": {
-        "prompt": "Naledi gee elke helper by haar stalletjie 'n taak en hou die span goed saamwerk. Watter vaardigheid gebruik sy?",
+        "prompt": "Naledi gee elke helper by haar stalletjie 'n taak en sorg dat die span goed saamwerk. Watter vaardigheid gebruik sy?",
         "options": {
           "a": "Leierskap",
           "b": "Reklame",
@@ -4205,11 +4205,11 @@
         "options": {
           "a": "'n Bakkery wat brood en rolletjies van meel en gis bak",
           "b": "'n Spazawinkel wat koeldrank koop en weer verkoop",
-          "c": "'n Kleremaker wat rokke naaldwerk",
+          "c": "'n Kleremaker wat rokke maak",
           "d": "'n Boer wat mielies kweek"
         },
         "hint": "Handel dryf beteken om goedere te koop en weer te verkoop sonder om dit te verander.",
-        "why": "Die spazawinkel koop koeldrank en verkoop dit net so, so dit dryf handel. Die bakkery en kleremaker maak nuwe produkte, en die boer kweek dit."
+        "why": "Die spazawinkel koop koeldrank en verkoop dit net so, dus dryf dit handel. Die bakkery en kleremaker maak nuwe produkte, en die boer kweek dit."
       },
       "answer": "b",
       "mixUps": {
@@ -4314,12 +4314,12 @@
       "af": {
         "prompt": "'n Handelaar koop koeldrank by 'n groothandelaar en verkoop dit by 'n sportveld vir meer as wat sy betaal het. Hoekom is mense bereid om haar prys te betaal?",
         "options": {
-          "a": "Kliënte kan nie die kosprys sien nie, so die handelaar mag vra wat sy wil",
+          "a": "Kliënte kan nie die kosprys sien nie, dus mag die handelaar vra wat hy of sy wil",
           "b": "Sy bring die koeldrank na waar kliënte is, wat hulle 'n rit spaar",
           "c": "Die wet sê 'n verkoopsprys moet dubbel die kosprys wees"
         },
         "hint": "Dink aan wat die kliënte sou moes doen as die handelaar nie daar was nie.",
-        "why": "Die handelaar bring die koeldrank na waar die kliënte is, koud en gereed. Dit spaar hulle 'n rit, so hulle is bereid om meer te betaal."
+        "why": "Die handelaar bring die koeldrank na waar die kliënte is, koud en gereed. Dit spaar hulle 'n rit, dus is hulle bereid om meer te betaal."
       },
       "answer": "b",
       "mixUps": {
@@ -4343,7 +4343,7 @@
         "why": "Manufacturers change raw materials into new products."
       },
       "af": {
-        "prompt": "Watter is 'n voorbeeld van vervaardiging?",
+        "prompt": "Watter van hierdie is 'n voorbeeld van vervaardiging?",
         "options": {
           "a": "Plakkers ruil",
           "b": "Meel, eiers en suiker in muffins verander om te verkoop",
@@ -4566,10 +4566,10 @@
         "why": "Formal businesses are registered. Informal businesses are usually small and not registered."
       },
       "af": {
-        "prompt": "Watter is informele besighede?",
+        "prompt": "Watter van hierdie is informele besighede?",
         "options": {
           "a": "'n Bank",
-          "b": "'n Straatvrugteverkoper",
+          "b": "'n Vrugteverkoper op straat",
           "c": "'n Geregistreerde supermarkketting",
           "d": "'n Karwas op 'n straathoek",
           "e": "'n Smous wat lekkers by 'n taxistaanplek verkoop"
@@ -4611,7 +4611,7 @@
         "why": "A business succeeds when it meets the needs and wants of its customers."
       },
       "af": {
-        "prompt": "Hoekom kyk 'n mens na die behoeftes en begeertes van kliënte voordat 'n besigheid begin word?",
+        "prompt": "Hoekom moet jy na kliënte se behoeftes en begeertes kyk voordat jy 'n besigheid begin?",
         "options": {
           "a": "Dit is nie belangrik nie",
           "b": "Om iets te verkoop wat mense sal koop",
@@ -4727,7 +4727,7 @@
           "d": "Plakkers"
         },
         "hint": "Watter een het mense nodig om gesond te bly?",
-        "why": "Op 'n warm dag het mense water nodig om gesond te bly, so dit voorsien in 'n behoefte. Glinsterfoonomslae, speelgoedmotors en plakkers is begeertes."
+        "why": "Op 'n warm dag het mense water nodig om gesond te bly, dus voorsien dit in 'n behoefte. Glinsterfoonomslae, speelgoedmotors en plakkers is begeertes."
       },
       "answer": "a",
       "mixUps": {
@@ -4851,7 +4851,7 @@
       "af": {
         "prompt": "Sterkpunte en swakpunte is binne die besigheid; geleenthede en bedreigings kom van buite.",
         "hint": "Watter dele kan die eienaar beheer, en watter gebeur rondom die besigheid?",
-        "why": "S en W beskryf die besigheid self. O en T beskryf dinge rondom dit."
+        "why": "S en W beskryf die besigheid self. O en T beskryf dinge daar rondom."
       },
       "answer": "true"
     },
@@ -4917,7 +4917,7 @@
         "why": "A drought and thieves come from outside and could harm the stall, so they are threats. Choosing fresh fruit well is a strength, no shelter is a weakness, and a new school nearby is an opportunity."
       },
       "af": {
-        "prompt": "Watter is bedreigings vir 'n klein vrugtestalletjie?",
+        "prompt": "Watter van hierdie is bedreigings vir 'n klein vrugtestalletjie?",
         "options": {
           "a": "'n Droogte maak vrugte skaars en duur",
           "b": "Diewe is aktief in die omgewing",
@@ -4926,7 +4926,7 @@
           "e": "'n Nuwe skool maak oorkant die pad oop"
         },
         "hint": "Bedreigings kom van buite die besigheid en kan dit skaad.",
-        "why": "'n Droogte en diewe kom van buite en kan die stalletjie skaad, so dit is bedreigings. Om vars vrugte goed te kies, is 'n sterkpunt, geen skuiling is 'n swakpunt, en 'n nuwe skool naby is 'n geleentheid."
+        "why": "'n Droogte en diewe kom van buite en kan die stalletjie skaad, dus is dit bedreigings. Om vars vrugte goed te kies, is 'n sterkpunt, geen skuiling is 'n swakpunt, en 'n nuwe skool naby is 'n geleentheid."
       },
       "answer": ["a", "b"]
     },
@@ -4945,7 +4945,7 @@
         "why": "A SWOT analysis helps the owner build on strengths, use opportunities, and plan for weaknesses and threats before money is spent."
       },
       "af": {
-        "prompt": "Hoekom moet 'n entrepreneur 'n SWOT-analise doen voordat 'n besigheid begin word?",
+        "prompt": "Hoekom moet 'n entrepreneur 'n SWOT-analise doen voordat hy of sy 'n besigheid begin?",
         "options": {
           "a": "Om op sterkpunte en geleenthede te bou en vir swakpunte en bedreigings te beplan",
           "b": "Om die wins uit te werk wat die besigheid in die maande van sy eerste jaar sal maak",
@@ -4984,7 +4984,7 @@
           "d": "'n Mededinger wat langsaan oopmaak"
         },
         "hint": "Intern beteken dit behoort aan die besigheid self.",
-        "why": "Die eienaar se kookvaardighede behoort aan die besigheid self, so dit is intern. Paaie, petrolpryse en mededingers is buite die besigheid."
+        "why": "Die eienaar se kookvaardighede behoort aan die besigheid self, dus is dit intern. Paaie, petrolpryse en mededingers is buite die besigheid."
       },
       "answer": "b",
       "mixUps": {
@@ -5017,7 +5017,7 @@
           "d": "Sê vir kliënte dit is 'n bedreiging"
         },
         "hint": "'n SWOT-analise is net nuttig as die eienaar daarop reageer.",
-        "why": "'n Swakpunt is binne die besigheid, so die eienaar kan daaraan werk, byvoorbeeld deur te leer om rekords te hou."
+        "why": "'n Swakpunt is binne die besigheid. Die eienaar kan dus daaraan werk, byvoorbeeld deur te leer om rekords te hou."
       },
       "answer": "c",
       "mixUps": {
@@ -5042,7 +5042,7 @@
         "why": "Good goals are specific, measurable and have a time limit."
       },
       "af": {
-        "prompt": "Watter is die duidelikste besigheidsdoelwit?",
+        "prompt": "Watter van hierdie is die duidelikste besigheidsdoelwit?",
         "options": {
           "a": "Wees die beste",
           "b": "Doen goed",
@@ -5236,7 +5236,7 @@
         "why": "Opening a second bakery in five years is a long-term goal. Baking tomorrow's bread, cleaning the oven tonight and buying flour this week are short-term goals."
       },
       "af": {
-        "prompt": "Watter is 'n langtermyndoelwit vir 'n klein bakkery?",
+        "prompt": "Watter van hierdie is 'n langtermyndoelwit vir 'n klein bakkery?",
         "options": {
           "a": "Maak binne vyf jaar 'n tweede bakkery oop",
           "b": "Maak die oond vanaand skoon voordat die werkers huis toe gaan",
@@ -5306,7 +5306,7 @@
           "d": "Radio",
           "e": "'n Kasregister"
         },
-        "hint": "Watter dra boodskappe na baie mense?",
+        "hint": "Watter van hierdie dra boodskappe na baie mense?",
         "why": "Radio, plakkate, sosiale media en TV bereik kliënte. 'n Kasregister adverteer nie."
       },
       "answer": ["a", "b", "c", "d"]
@@ -5421,7 +5421,7 @@
         "why": "Radio reaches many listeners, including people who are driving or cannot read. Listeners cannot see pictures, and the business, not the listener, pays for the advert."
       },
       "af": {
-        "prompt": "Watter is 'n voordeel van reklame op die radio?",
+        "prompt": "Watter van hierdie is 'n voordeel van reklame op die radio?",
         "options": {
           "a": "Luisteraars kan kleurprente en die prys van die produk sien",
           "b": "Radioadvertensies word deur die luisteraars betaal",
@@ -5450,7 +5450,7 @@
       "af": {
         "prompt": "Wanneer tevrede kliënte hulle vriende van 'n besigheid vertel, adverteer hierdie mond-tot-mond-reklame ook die besigheid.",
         "hint": "Dink aan wat reklame doen: dit vertel mense van 'n produk en oortuig hulle om te koop.",
-        "why": "Waar. Mond-tot-mond-reklame versprei inligting oor 'n produk en oortuig ander om te koop, so dit werk as reklame."
+        "why": "Waar. Mond-tot-mond-reklame versprei inligting oor 'n produk en oortuig ander om te koop, dus werk dit as reklame."
       },
       "answer": "true",
       "mixUps": {
@@ -5481,7 +5481,7 @@
           "d": "Sosiale media op selfone"
         },
         "hint": "Waar bring baie tieners elke dag tyd deur?",
-        "why": "Baie tieners gebruik elke dag sosiale media op hulle fone, so dit bereik hulle goed. Die ander media is op ander groepe gemik."
+        "why": "Baie tieners gebruik elke dag sosiale media op hulle fone, dus bereik dit hulle goed. Die ander media is op ander groepe gemik."
       },
       "answer": "d",
       "mixUps": {
@@ -5534,7 +5534,7 @@
         "why": "Adverts must be clear, honest and attractive. False promises mislead customers."
       },
       "af": {
-        "prompt": "Watter maak 'n goeie advertensie?",
+        "prompt": "Wat maak 'n advertensie goed?",
         "options": {
           "a": "Eerlike inligting",
           "b": "'n Duidelike, kort boodskap",
@@ -5677,7 +5677,7 @@
       "af": {
         "prompt": "'n Kort slagspreuk wat maklik is om te onthou, kan mense help om 'n produk te onthou.",
         "hint": "Dink aan advertensies waarvan die woorde in mense se koppe bly.",
-        "why": "Waar. 'n Kort, pakkende slagspreuk is maklik om te onthou, so mense dink aan die produk wanneer hulle wil koop."
+        "why": "Waar. 'n Kort, pakkende slagspreuk is maklik om te onthou, dus dink mense aan die produk wanneer hulle wil koop."
       },
       "answer": "true",
       "mixUps": {
@@ -5734,7 +5734,7 @@
         "why": "Variable costs grow with each item made. Rent and a banner are fixed costs."
       },
       "af": {
-        "prompt": "Watter is veranderlike koste vir 'n Entrepreneursdag-muffinstalletjie?",
+        "prompt": "Watter van hierdie is veranderlike koste vir 'n Entrepreneursdag-muffinstalletjie?",
         "options": {
           "a": "Bestanddele vir elke muffin",
           "b": "'n Banier vir die stalletjie",
@@ -5759,7 +5759,7 @@
       "af": {
         "prompt": "Om meer muffins te maak laat die veranderlike koste styg.",
         "hint": "Elke muffin het bestanddele nodig.",
-        "why": "Veranderlike koste = getal items × koste van elk, so meer items is duurder."
+        "why": "Veranderlike koste = getal items × koste van elk, dus is meer items duurder."
       },
       "answer": "true"
     },
@@ -5807,7 +5807,7 @@
         "why": "A cooler box is paid for once, whether 10 or 100 drinks are sold, so it is a fixed cost. Cups, juice and straws are needed for each drink, so they are variable costs."
       },
       "af": {
-        "prompt": "Watter is 'n vaste koste vir 'n koeldrankstalletjie op Entrepreneursdag?",
+        "prompt": "Watter van hierdie is 'n vaste koste vir 'n koeldrankstalletjie op Entrepreneursdag?",
         "options": {
           "a": "'n Beker vir elke drankie wat verkoop word",
           "b": "'n Koelhouer vir die stalletjie",
@@ -5815,7 +5815,7 @@
           "d": "'n Strooitjie vir elke drankie"
         },
         "hint": "'n Vaste koste bly dieselfde, hoeveel drankies ook al verkoop word.",
-        "why": "'n Koelhouer word een keer betaal, of 10 of 100 drankies verkoop word, so dit is 'n vaste koste. Bekers, sap en strooitjies is vir elke drankie nodig, so dit is veranderlike koste."
+        "why": "'n Koelhouer word een keer betaal, of 10 of 100 drankies verkoop word, dus is dit 'n vaste koste. Bekers, sap en strooitjies is vir elke drankie nodig, dus is dit veranderlike koste."
       },
       "answer": "b",
       "mixUps": {
@@ -5900,7 +5900,7 @@
       "af": {
         "prompt": "Hoekom moet 'n leerder die kosprys van een item ken voordat hy of sy die verkoopsprys kies?",
         "options": {
-          "a": "Die kosprys is wat die kliënte betaal, so dit is dieselfde as die verkoopsprys",
+          "a": "Die kosprys is wat die kliënte betaal, dus is dit dieselfde as die verkoopsprys",
           "b": "Omdat die verkoopsprys dieselfde as die kosprys moet wees",
           "c": "Sodat die verkoopsprys hoër as die kosprys is en 'n wins maak"
         },
@@ -5929,7 +5929,7 @@
         "why": "Beads and string, the table fee and a poster are all money paid out, so they are expenses. Money from selling the bracelets is income."
       },
       "af": {
-        "prompt": "Thandi gaan op Entrepreneursdag kraalarmbande verkoop. Watter hoort in haar begroting as verwagte uitgawes?",
+        "prompt": "Thandi gaan op Entrepreneursdag kraalarmbande verkoop. Watter van hierdie hoort in haar begroting as verwagte uitgawes?",
         "options": {
           "a": "Krale en tou",
           "b": "Die fooi vir 'n tafel by die mark",
@@ -5937,7 +5937,7 @@
           "d": "Geld uit die verkoop van die armbande"
         },
         "hint": "Uitgawes is geld wat sy gaan uitbetaal.",
-        "why": "Krale en tou, die tafelfooi en 'n plakkaat is almal geld wat uitbetaal word, so dit is uitgawes. Geld uit die verkoop van die armbande is inkomste."
+        "why": "Krale en tou, die tafelfooi en 'n plakkaat is almal geld wat uitbetaal word, dus is dit uitgawes. Geld uit die verkoop van die armbande is inkomste."
       },
       "answer": ["a", "b", "c"]
     },
@@ -5958,7 +5958,7 @@
         "why": "Inputs (materials, tools, labour) are used to make outputs (bread, cakes)."
       },
       "af": {
-        "prompt": "Vir 'n bakkery, watter is insette?",
+        "prompt": "Watter van hierdie is insette vir 'n bakkery?",
         "options": {
           "a": "Die bakker se werk",
           "b": "Brood",
@@ -6049,7 +6049,7 @@
           "d": "Al die sae en skuurmasjiene"
         },
         "hint": "Uitsette is wat die fabriek uitstuur om te verkoop.",
-        "why": "Tafels en stoele is die klaar produkte, so dit is uitsette. Hout, werkers en masjiene is insette wat gebruik word om hulle te maak."
+        "why": "Tafels en stoele is die klaar produkte, dus is dit uitsette. Hout, werkers en masjiene is insette wat gebruik word om hulle te maak."
       },
       "answer": "c",
       "mixUps": {
@@ -6141,7 +6141,7 @@
           "d": "Melk in kaas en jogurt verander"
         },
         "hint": "Verwerking verander die insette in iets nuuts.",
-        "why": "Om melk in kaas en jogurt te verander, verander die inset in nuwe produkte, so dit is verwerking. Koeie en voer is insette, en die kaas op die rak is 'n uitset."
+        "why": "Om melk in kaas en jogurt te verander, verander die inset in nuwe produkte, dus is dit verwerking. Koeie en voer is insette, en die kaas op die rak is 'n uitset."
       },
       "answer": "d",
       "mixUps": {
@@ -6172,7 +6172,7 @@
           "c": "winste"
         },
         "hint": "Gaan hulle in produksie in of kom hulle daaruit?",
-        "why": "Katoen, arbeid en masjiene gaan in produksie in, so dit is insette. Die T-hemde is die uitsette."
+        "why": "Katoen, arbeid en masjiene gaan in produksie in, dus is dit insette. Die T-hemde is die uitsette."
       },
       "answer": "b",
       "mixUps": {
@@ -6240,7 +6240,7 @@
         "why": "Replanting, solar power and fishing limits protect resources. Pumping all the water uses it up."
       },
       "af": {
-        "prompt": "Watter wys volhoubare gebruik van hulpbronne?",
+        "prompt": "Watter van hierdie wys volhoubare gebruik van hulpbronne?",
         "options": {
           "a": "Sonkrag gebruik",
           "b": "Al die grondwater uitpomp",
@@ -6248,7 +6248,7 @@
           "d": "Nuwe bome plant nadat sommige afgekap is"
         },
         "hint": "Volhoubaar beteken hulpbronne hou vir die toekoms.",
-        "why": "Herplant, sonkrag en visvangsbeperkings beskerm hulpbronne. Al die water uitpomp maak dit op."
+        "why": "Herplant, sonkrag en visvangsbeperkings beskerm hulpbronne. As al die water uitgepomp word, raak dit op."
       },
       "answer": ["a", "c", "d"]
     },
@@ -6276,7 +6276,7 @@
           "d": "Die fabriek verf sy mure 'n nuwe kleur"
         },
         "hint": "Produktiwiteit vergelyk wat gemaak word met die insette wat gebruik word.",
-        "why": "Om meer stoele met dieselfde vyf werkers in dieselfde tyd te maak, beteken meer uitset uit dieselfde insette, so produktiwiteit het gestyg."
+        "why": "Om meer stoele met dieselfde vyf werkers in dieselfde tyd te maak, beteken meer uitset uit dieselfde insette, dus het produktiwiteit gestyg."
       },
       "answer": "a",
       "mixUps": {
@@ -6302,7 +6302,7 @@
         "why": "When businesses produce more, more people work and workers gain skills, the country produces more. Factories closing and falling production make the economy shrink."
       },
       "af": {
-        "prompt": "Watter kan help om 'n land se ekonomie te laat groei?",
+        "prompt": "Watter van hierdie kan help om 'n land se ekonomie te laat groei?",
         "options": {
           "a": "Besighede produseer meer goedere en dienste",
           "b": "Meer mense kry werk",
@@ -6415,7 +6415,7 @@
       "af": {
         "prompt": "Hoe kan tegnologie 'n fabriek help?",
         "options": {
-          "a": "Masjiene kan meer, vinniger produseer",
+          "a": "Masjiene kan meer en vinniger produseer",
           "b": "Dit laat produkte langer neem",
           "c": "Dit stop alle produksie",
           "d": "Dit laat insette verdwyn"
@@ -6457,14 +6457,14 @@
         "why": "Robots, computers and tractors are technology. Hand work alone is not."
       },
       "af": {
-        "prompt": "Watter is voorbeelde van tegnologie in produksie?",
+        "prompt": "Watter van hierdie is voorbeelde van tegnologie in produksie?",
         "options": {
           "a": "Alles net met die hand doen",
           "b": "'n Trekker op 'n plaas",
           "c": "Robotte op 'n motormonteerlyn",
           "d": "Rekenaars om voorraad na te spoor"
         },
-        "hint": "Watter gebruik masjiene of rekenaars?",
+        "hint": "Watter van hierdie gebruik masjiene of rekenaars?",
         "why": "Robotte, rekenaars en trekkers is tegnologie. Net handwerk is nie."
       },
       "answer": ["b", "c", "d"]
@@ -6485,7 +6485,7 @@
         "why": "Machines can cost a lot to buy, run and repair. Faster production, the same quality each time and doing dangerous jobs are advantages."
       },
       "af": {
-        "prompt": "Watter is 'n nadeel van tegnologie in produksie?",
+        "prompt": "Watter van hierdie is 'n nadeel van tegnologie in produksie?",
         "options": {
           "a": "Produkte kan vinniger gemaak word",
           "b": "Elke produk kom elke keer met dieselfde gehalte uit",
@@ -6609,11 +6609,11 @@
         "prompt": "'n Klein bakkery koop 'n elektriese deegmenger, al is dit duur. Wat is die beste rede?",
         "options": {
           "a": "Dit beteken die bakkery het minder meel vir elke brood nodig",
-          "b": "Dit meng deeg vinniger, so elke dag kan meer brood gemaak word",
+          "b": "Dit meng deeg vinniger, dus kan elke dag meer brood gemaak word",
           "c": "Dit beteken die brood hoef nie meer in 'n oond gebak te word nie"
         },
         "hint": "Wat verander die menger aan die bakkery se werk?",
-        "why": "Die menger meng deeg vinniger as met die hand, so die bakkery kan elke dag meer brood maak. Dit het steeds dieselfde meel nodig, en die brood moet steeds gebak word."
+        "why": "Die menger meng deeg vinniger as met die hand, dus kan die bakkery elke dag meer brood maak. Dit het steeds dieselfde meel nodig, en die brood moet steeds gebak word."
       },
       "answer": "b",
       "mixUps": {
@@ -6686,7 +6686,7 @@
       },
       "af": {
         "prompt": "Om gereeld 'n bietjie te spaar, kan mettertyd tot 'n groot bedrag oploop.",
-        "hint": "Klein bedrae tel op.",
+        "hint": "Klein bedrae word saam groot.",
         "why": "Gereelde spaar groei mettertyd, veral met rente."
       },
       "answer": "true"
@@ -6707,7 +6707,7 @@
         "why": "Saving for studies after Grade 12 takes years, so it is a long-term goal. The others are short-term goals."
       },
       "af": {
-        "prompt": "Watter is 'n langtermyn-spaardoelwit?",
+        "prompt": "Watter van hierdie is 'n langtermyn-spaardoelwit?",
         "options": {
           "a": "Spaar vir 'n fliek hierdie naweek",
           "b": "Spaar vir 'n verjaarsdagkaartjie volgende week",
@@ -6715,7 +6715,7 @@
           "d": "Spaar vir studie ná Graad 12"
         },
         "hint": "Dink aan hoe lank elke doelwit neem om te bereik.",
-        "why": "Om vir studie ná Graad 12 te spaar, neem jare, so dit is 'n langtermyndoelwit. Die ander is korttermyndoelwitte."
+        "why": "Om vir studie ná Graad 12 te spaar, neem jare, dus is dit 'n langtermyndoelwit. Die ander is korttermyndoelwitte."
       },
       "answer": "d",
       "mixUps": {
@@ -6765,7 +6765,7 @@
           "c": "Om eers te spaar, vermy rente op 'n lening"
         },
         "hint": "Wat ekstra moet betaal word wanneer op krediet gekoop word?",
-        "why": "Om op krediet te koop, beteken om rente te betaal, so die fiets is op die ou end duurder. Om eers te spaar, vermy die rente en die skuld."
+        "why": "Om op krediet te koop, beteken om rente te betaal, dus is die fiets op die ou end duurder. Om eers te spaar, vermy die rente en die skuld."
       },
       "answer": "c",
       "mixUps": {
@@ -6822,7 +6822,7 @@
         "why": "A clear goal, a separate savings account and avoiding impulse buys all help a person keep saving. Carrying all the savings in a wallet makes it easy to spend them."
       },
       "af": {
-        "prompt": "Watter help 'n persoon om by 'n spaarplan te hou?",
+        "prompt": "Watter van hierdie help 'n persoon om by 'n spaarplan te hou?",
         "options": {
           "a": "Stel 'n duidelike spaardoelwit",
           "b": "Hou spaargeld in 'n aparte bankrekening",
@@ -6878,7 +6878,7 @@
         "why": "Interest is what borrowers pay for using the bank's money."
       },
       "af": {
-        "prompt": "Wanneer 'n bank geld leen, moet die lener die lening terugbetaal plus ...",
+        "prompt": "Wanneer 'n bank geld uitleen, moet die lener die lening terugbetaal plus ...",
         "options": {
           "a": "'n SWOT-analise",
           "b": "rente",
@@ -7134,7 +7134,7 @@
       "af": {
         "prompt": "Lede van 'n stokvel vertrou mekaar om aan te hou inbetaal.",
         "hint": "Almal kry 'n beurt om die geld te ontvang.",
-        "why": "'n Stokvel werk net as elke lid aanhou betaal, so vertroue is belangrik."
+        "why": "'n Stokvel werk net as elke lid aanhou betaal, dus is vertroue belangrik."
       },
       "answer": "true"
     },
@@ -7184,7 +7184,7 @@
         "why": "Stokvel members encourage each other to keep saving regularly. A stokvel is not a loan, it needs trust, and it is not run by a bank."
       },
       "af": {
-        "prompt": "Watter is 'n voordeel van spaar in 'n stokvel?",
+        "prompt": "Watter van hierdie is 'n voordeel van spaar in 'n stokvel?",
         "options": {
           "a": "Lede hoef mekaar nie te vertrou nie",
           "b": "Lede kry 'n bankkaart van die stokvel",
@@ -7217,7 +7217,7 @@
         "why": "A stokvel and a neighbourhood savings club are groups of community members who pay in regularly and save together. A supermarket and a bank loan are not savings schemes."
       },
       "af": {
-        "prompt": "Watter is gemeenskapspaarskemas?",
+        "prompt": "Watter van hierdie is gemeenskapspaarskemas?",
         "options": {
           "a": "'n Stokvel",
           "b": "'n Spaarklub waar bure elke maand inbetaal",

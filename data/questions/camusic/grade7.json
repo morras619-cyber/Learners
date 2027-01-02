@@ -103,7 +103,7 @@
           "d": "Sestiendenoot",
           "e": "Agstenoot"
         },
-        "hint": "Elke noot is half so lank as die een voor dit.",
+        "hint": "Elke noot is half so lank as die vorige een.",
         "why": "Heelnoot, halfnoot, kwartnoot, agstenoot, sestiendenoot: elkeen duur half so lank as die vorige een."
       },
       "answer": ["c", "a", "b", "e", "d"]
@@ -231,7 +231,7 @@
           "d": "F"
         },
         "hint": "Tel net die spasies, van onder af.",
-        "why": "Die diskantsleutel se spasies van onder af is F, A, C, E, so die tweede spasie is A."
+        "why": "Die diskantsleutel se spasies van onder af is F, A, C, E, dus is die tweede spasie A."
       },
       "answer": "b",
       "mixUps": {
@@ -264,7 +264,7 @@
           "d": "3"
         },
         "hint": "Gee elke noot sy eie getal slae, en tel dit dan bymekaar.",
-        "why": "Agstenoot = 'n halwe slag, so twee agstenote = 1 slag. Elke halfnoot = 2 slae. 1 + 2 + 2 = 5 slae."
+        "why": "Agstenoot = 'n halwe slag. Twee agstenote = 1 slag. Elke halfnoot = 2 slae. 1 + 2 + 2 = 5 slae."
       },
       "answer": "b",
       "mixUps": {
@@ -297,7 +297,7 @@
           "d": "D"
         },
         "hint": "Sê die lynnote van onder na bo en stop by die vyfde.",
-        "why": "Die diskantsleutel se lyne van onder af is E, G, B, D, F, so die boonste lyn is F."
+        "why": "Die diskantsleutel se lyne van onder af is E, G, B, D, F, dus is die boonste lyn F."
       },
       "answer": "c",
       "mixUps": {
@@ -437,7 +437,7 @@
       "af": {
         "prompt": "'n Mars is gewoonlik in tweeslag- of vierslagmaat, om by marsjerende voete te pas.",
         "hint": "Links, regs, links, regs.",
-        "why": "Marspassies kom in tweës, so marse gebruik twee- of vierslagmaat."
+        "why": "Marspassies kom in tweës, dus gebruik marse twee- of vierslagmaat."
       },
       "answer": "true"
     },
@@ -528,7 +528,7 @@
           "d": "Net na die laaste reël op die bladsy kyk"
         },
         "hint": "Musiek word in dieselfde rigting as woorde op 'n bladsy geskryf.",
-        "why": "'n Partituur word van links na regs gelees, so die oë beweeg met die musiek saam in tyd met wat gehoor word."
+        "why": "'n Partituur word van links na regs gelees, dus beweeg die oë met die musiek saam in tyd met wat gehoor word."
       },
       "answer": "a",
       "mixUps": {
@@ -729,7 +729,7 @@
       "af": {
         "prompt": "'n Gepunteerde halfnoot duur langer as 'n heelnoot.",
         "hint": "Werk eers die gepunteerde halfnoot uit, en vergelyk dit dan met 4 slae.",
-        "why": "Onwaar. 'n Gepunteerde halfnoot duur 2 + 1 = 3 slae, en 'n heelnoot duur 4 slae, so die heelnoot is langer."
+        "why": "Onwaar. 'n Gepunteerde halfnoot duur 2 + 1 = 3 slae, en 'n heelnoot duur 4 slae, dus is die heelnoot langer."
       },
       "answer": "false",
       "mixUps": {
@@ -1023,7 +1023,7 @@
           "e": "Hoër"
         },
         "hint": "Dinamiek gaan oor volume.",
-        "why": "Sag, harder en baie hard beskryf almal volume, so hulle beskryf dinamiek. Vinniger is tempo en hoër is toonhoogte."
+        "why": "Sag, harder en baie hard beskryf almal volume, dus beskryf hulle dinamiek. Vinniger is tempo en hoër is toonhoogte."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1170,7 +1170,7 @@
           "d": "F"
         },
         "hint": "Sê die bassleutel se spasies van onder na bo.",
-        "why": "Die bassleutel se spasies van onder af is A, C, E, G, so die boonste spasie is G."
+        "why": "Die bassleutel se spasies van onder af is A, C, E, G, dus is die boonste spasie G."
       },
       "answer": "b",
       "mixUps": {
@@ -1203,7 +1203,7 @@
           "d": "C"
         },
         "hint": "Tel net die lyne, van onder af, in die bassleutel.",
-        "why": "Die bassleutel se lyne van onder af is G, B, D, F, A, so die middelste lyn is D. (In die diskantsleutel is die middelste lyn B.)"
+        "why": "Die bassleutel se lyne van onder af is G, B, D, F, A, dus is die middelste lyn D. (In die diskantsleutel is die middelste lyn B.)"
       },
       "answer": "b",
       "mixUps": {
@@ -1324,7 +1324,7 @@
         "why": "Polyrhythms layer different patterns over a steady beat."
       },
       "af": {
-        "prompt": "Watter beskryf 'n poliritme?",
+        "prompt": "Watter van hierdie beskryf 'n poliritme?",
         "options": {
           "a": "Almal klap presies dieselfde",
           "b": "Gelaagde ritmes",
@@ -1360,7 +1360,7 @@
           "d": "2"
         },
         "hint": "'n Heelnoot duur 4 kwartnootslae. Hoeveel agstenote pas in een slag?",
-        "why": "'n Heelnoot = 4 slae, en elke slag hou 2 agstenote, so 4 × 2 = 8 agstenote."
+        "why": "'n Heelnoot = 4 slae, en elke slag hou 2 agstenote. Dit gee 4 × 2 = 8 agstenote."
       },
       "answer": "b",
       "mixUps": {
@@ -1459,7 +1459,7 @@
       "af": {
         "prompt": "Om 'n poliritme goed te speel, moet elke groep sy eie patroon vas hou en nie in die ander groep se patroon ingly nie.",
         "hint": "Wat gebeur met die lae as almal uiteindelik dieselfde ding klap?",
-        "why": "Waar. 'n Poliritme het verskillende ritmes gelyktydig nodig, so elke groep moet sy eie patroon hou."
+        "why": "Waar. 'n Poliritme het verskillende ritmes gelyktydig nodig, dus moet elke groep sy eie patroon hou."
       },
       "answer": "true",
       "mixUps": {
@@ -1637,7 +1637,7 @@
           "d": "Speel al hoe laer note tot heel aan die einde"
         },
         "hint": "Die partituur word van links na regs gelees, soos tyd wat verbygaan.",
-        "why": "Kort kolletjies is kort klanke, en kolletjies nader aan mekaar beteken die klanke kom gouer na mekaar, so hulle word vinniger."
+        "why": "Kort kolletjies is kort klanke, en kolletjies nader aan mekaar beteken die klanke kom gouer na mekaar, dus word hulle vinniger."
       },
       "answer": "a",
       "mixUps": {
@@ -1686,7 +1686,7 @@
       "af": {
         "prompt": "Twee groepe kan dieselfde grafiese partituur effens verskillend speel, omdat spelers die simbole vertolk.",
         "hint": "Is 'n getekende simbool so presies soos 'n noot op 'n notebalk?",
-        "why": "Waar. Grafiese partituursimbole kan verskillend vertolk word, so twee groepe kan dieselfde partituur effens anders speel."
+        "why": "Waar. Grafiese partituursimbole kan verskillend vertolk word, dus kan twee groepe dieselfde partituur effens anders speel."
       },
       "answer": "true",
       "mixUps": {
@@ -1717,7 +1717,7 @@
           "d": "Watter sleutel die musiek gebruik"
         },
         "hint": "Lees weer die verklaring bo die partituur.",
-        "why": "In hierdie partituur koppel die verklaring elke kleur aan 'n instrument, so die kleur wys watter instrument speel."
+        "why": "In hierdie partituur koppel die verklaring elke kleur aan 'n instrument, dus wys die kleur watter instrument speel."
       },
       "answer": "b",
       "mixUps": {
@@ -2396,7 +2396,7 @@
         "why": "Do (1), re (2), mi (3)."
       },
       "af": {
-        "prompt": "As 'do' die eerste noot is, watter is die derde noot van die solfa-toonleer?",
+        "prompt": "As 'do' die eerste noot is, wat is die derde noot van die solfa-toonleer?",
         "options": {
           "a": "re",
           "b": "mi",
@@ -2694,7 +2694,7 @@
         "why": "Graphic scores can use pictures, lines, shapes and colours. A score with only staff notes is conventional notation."
       },
       "af": {
-        "prompt": "Watter kan in 'n grafiese partituur gebruik word?",
+        "prompt": "Watter van hierdie kan in 'n grafiese partituur gebruik word?",
         "options": {
           "a": "Prente",
           "b": "Lyne en vorms",

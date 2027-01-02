@@ -380,7 +380,7 @@
         "why": "Levels, expressions and open bodies make a tableau easy to read."
       },
       "af": {
-        "prompt": "Watter maak 'n tableau duidelik vir die gehoor?",
+        "prompt": "Watter van hierdie maak 'n tableau duidelik vir die gehoor?",
         "options": {
           "a": "Duidelike gesigsuitdrukkings",
           "b": "Almal in een reguit lyn met hul rûe gedraai",
@@ -529,7 +529,7 @@
       "af": {
         "prompt": "Wanneer 'n groep van een tableau na die volgende verander, kan die verandering vir die gehoor wys dat tyd in die storie verbygegaan het.",
         "hint": "Dink aan twee gevriesde prente van verskillende oomblikke.",
-        "why": "Waar. Elke tableau is 'n ander oomblik, so om na 'n nuwe een te skuif, kan wys dat tyd verbygegaan het."
+        "why": "Waar. Elke tableau is 'n ander oomblik, dus kan dit wys dat tyd verbygegaan het wanneer julle na 'n nuwe een skuif."
       },
       "answer": "true",
       "mixUps": {
@@ -1016,7 +1016,7 @@
         "why": "True. Changing levels during a scene can show a change in the character, such as growing confidence or power."
       },
       "af": {
-        "prompt": "'n Karakter wat 'n toneel op die vloer sittend begin en dit op 'n kissie staande eindig, kan wys dat die karakter selfvertroue of mag kry.",
+        "prompt": "'n Karakter wat aan die begin van 'n toneel op die vloer sit en aan die einde op 'n kissie staan, kan wys dat die karakter selfvertroue of mag kry.",
         "hint": "Dink aan wat dit kan beteken om van laag na hoog te beweeg.",
         "why": "Waar. Om vlakke tydens 'n toneel te verander, kan 'n verandering in die karakter wys, soos groeiende selfvertroue of mag."
       },
@@ -1086,7 +1086,7 @@
         "why": "Dancers, actors and singers perform. An accountant works with money."
       },
       "af": {
-        "prompt": "Watter is uitvoerende beroepe?",
+        "prompt": "Watter van hierdie is uitvoerende beroepe?",
         "options": {
           "a": "Akteur",
           "b": "Sanger",
@@ -1619,7 +1619,7 @@
           "d": "teks"
         },
         "hint": "Elke drama-element beantwoord 'n ander vraag oor 'n opvoering.",
-        "why": "Die saal is waar die opvoering plaasvind, so dit is die ruimte."
+        "why": "Die saal is waar die opvoering plaasvind, dus is dit die ruimte."
       },
       "answer": "b",
       "mixUps": {
@@ -1703,7 +1703,7 @@
       "af": {
         "prompt": "In 'n geïmproviseerde drama maak die akteurs baie van wat hulle sê en doen self op, in plaas daarvan om 'n volledige teks te leer.",
         "hint": "Dink aan wat 'improviseer' beteken.",
-        "why": "Waar. Om te improviseer is om dit op te maak terwyl jy aangaan, so geïmproviseerde drama begin nie met 'n volledige geskrewe teks nie."
+        "why": "Waar. Om te improviseer is om dit op te maak terwyl jy aangaan, dus begin geïmproviseerde drama nie met 'n volledige geskrewe teks nie."
       },
       "answer": "true",
       "mixUps": {
@@ -1732,7 +1732,7 @@
           "c": "Omdat die gehoor by elke drama saam met die akteurs op die verhoog moet kom"
         },
         "hint": "Dink aan sien, hoor en reageer.",
-        "why": "Akteurs het nodig dat die gehoor hulle sien en hoor, en hulle pas aan by hoe die gehoor reageer, byvoorbeeld deur vir gelag te wag."
+        "why": "Die gehoor moet die akteurs kan sien en hoor, en die akteurs pas aan by hoe die gehoor reageer, byvoorbeeld deur vir gelag te wag."
       },
       "answer": "a",
       "mixUps": {
@@ -2027,7 +2027,7 @@
         "why": "Sound, light and smoke effects create atmosphere. A name is not an effect."
       },
       "af": {
-        "prompt": "Watter is spesiale effekte?",
+        "prompt": "Watter van hierdie is spesiale effekte?",
         "options": {
           "a": "Donderklank",
           "b": "Rook uit 'n rookmasjien",
@@ -2254,7 +2254,7 @@
         "why": "Music, movement and chants make a drama richer."
       },
       "af": {
-        "prompt": "Watter kan by 'n geïmproviseerde drama gevoeg word?",
+        "prompt": "Watter van hierdie kan by 'n geïmproviseerde drama gevoeg word?",
         "options": {
           "a": "Musiek of begeleiding",
           "b": "Beweging of choreografie",
@@ -2262,7 +2262,7 @@
           "d": "'n Wiskundetoets"
         },
         "hint": "Wat help om die storie op die verhoog te vertel?",
-        "why": "Musiek, beweging en spreekkore maak 'n drama ryker."
+        "why": "Musiek, beweging en dreunsange maak 'n drama ryker."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3434,7 +3434,7 @@
         "why": "Body language, faces and eye contact are physical characterisation."
       },
       "af": {
-        "prompt": "Watter is maniere waarop akteurs 'n karakter met die liggaam wys?",
+        "prompt": "Watter van hierdie is maniere waarop akteurs 'n karakter met die liggaam wys?",
         "options": {
           "a": "Gesigsuitdrukking",
           "b": "Lyftaal",
@@ -3619,7 +3619,7 @@
         "why": "Eye contact, gestures and facial expressions connect the storyteller with the audience. Turning away breaks that connection."
       },
       "af": {
-        "prompt": "Watter help 'n verteller om die gehoor betrokke te hou?",
+        "prompt": "Watter van hierdie help 'n verteller om die gehoor betrokke te hou?",
         "options": {
           "a": "Na verskillende dele van die gehoor kyk",
           "b": "Gebare gebruik wat by die woorde pas",

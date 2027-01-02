@@ -355,7 +355,7 @@
           "d": "Proporsie"
         },
         "hint": "'n Streep, 'n sigsag en 'n golf word almal op dieselfde manier gemaak.",
-        "why": "Strepe, sigsae en golwe is almal soorte lyn, so lyn is hier die hoofkunselement."
+        "why": "Strepe, sigsae en golwe is almal soorte lyn, dus is lyn hier die hoofkunselement."
       },
       "answer": "b",
       "mixUps": {
@@ -425,7 +425,7 @@
         "why": "Line, tone and colour are art elements. A frame goes around a picture."
       },
       "af": {
-        "prompt": "Watter is kunselemente?",
+        "prompt": "Watter van hierdie is kunselemente?",
         "options": {
           "a": "Lyn",
           "b": "Toonwaarde",
@@ -540,7 +540,7 @@
           "d": "Dieselfde toonwaarde oral op die bal"
         },
         "hint": "Dink aan watter kant die lig nie kan bereik nie.",
-        "why": "Die kant wat van die lig af wegdraai, kry die minste lig, so die donkerste toonwaarde is regs, weg van die lamp."
+        "why": "Die kant wat van die lig af wegdraai, kry die minste lig, dus is die donkerste toonwaarde regs, weg van die lamp."
       },
       "answer": "b",
       "mixUps": {
@@ -601,7 +601,7 @@
       "af": {
         "prompt": "By waarnemingstekening teken die kunstenaar hoofsaaklik uit die verbeelding in plaas daarvan om na die regte voorwerp te kyk.",
         "hint": "Dink aan wat 'waarneem' beteken.",
-        "why": "Onwaar. Om waar te neem, is om mooi te kyk, so by waarnemingstekening teken die kunstenaar wat regtig voor hom of haar is."
+        "why": "Onwaar. Om waar te neem, is om mooi te kyk, dus teken die kunstenaar by waarnemingstekening wat regtig voor hom of haar is."
       },
       "answer": "false",
       "mixUps": {
@@ -624,7 +624,7 @@
         "why": "Balance spreads visual weight so the picture feels even."
       },
       "af": {
-        "prompt": "'n Prent het 'n groot boom links en drie klein huisies regs, so dit voel eweredig. Dit is ...",
+        "prompt": "'n Prent het 'n groot boom links en drie klein huisies regs, dus voel dit eweredig. Dit is ...",
         "options": {
           "a": "tekstuur",
           "b": "kontras",
@@ -744,7 +744,7 @@
           "d": "Netjiese reguit lyne wat met 'n liniaal getrek is"
         },
         "hint": "Dink aan hoe die oppervlak van die dop sou voel.",
-        "why": "Baie kort, growwe hale in verskillende rigtings boots die harige vesels na, so dit wys die tekstuur die beste."
+        "why": "Baie kort, growwe hale in verskillende rigtings boots die harige vesels na, dus wys dit die tekstuur die beste."
       },
       "answer": "c",
       "mixUps": {
@@ -875,7 +875,7 @@
       "af": {
         "prompt": "Ligblou, blou en vlootblou saam maak 'n monochromatiese prent.",
         "hint": "Is hulle almal een kleur?",
-        "why": "Dit is almal tone van blou, so hulle is monochromaties."
+        "why": "Dit is almal tone van blou, dus is hulle monochromaties."
       },
       "answer": "true"
     },
@@ -895,7 +895,7 @@
         "why": "Light, dark and bright green are all green. Orange is a different colour."
       },
       "af": {
-        "prompt": "Watter kan in 'n monochromatiese groen kunswerk wees?",
+        "prompt": "Watter van hierdie kan in 'n monochromatiese groen kunswerk wees?",
         "options": {
           "a": "Oranje",
           "b": "Donkergroen",
@@ -1401,7 +1401,7 @@
           "d": "Groen"
         },
         "hint": "Kyk oorkant op die kleurwiel, nie langs oranje nie.",
-        "why": "Blou is oorkant oranje op die kleurwiel, so dit is oranje se komplementêre kleur en laat die vrugte uitstaan."
+        "why": "Blou is oorkant oranje op die kleurwiel, dus is dit oranje se komplementêre kleur en laat dit die vrugte uitstaan."
       },
       "answer": "a",
       "mixUps": {
@@ -1486,7 +1486,7 @@
           "d": "Hulle maak 'n tint van rooi"
         },
         "hint": "Teenoorgestelde kleure kanselleer mekaar se helderheid.",
-        "why": "Om komplementêre kleure te meng, maak hulle dof, so hulle maak gewoonlik 'n bruinerige of gryserige kleur."
+        "why": "Om komplementêre kleure te meng, maak hulle dof, dus maak hulle gewoonlik 'n bruinerige of gryserige kleur."
       },
       "answer": "b",
       "mixUps": {
@@ -1697,7 +1697,7 @@
           "d": "Bruin: rooi met groen bygevoeg"
         },
         "hint": "Dink aan wat by rooi gevoeg word om pienk te maak.",
-        "why": "'n Tint is 'n kleur met wit bygevoeg, so ligblou (blou + wit) is 'n tint."
+        "why": "'n Tint is 'n kleur met wit bygevoeg, dus is ligblou (blou + wit) 'n tint."
       },
       "answer": "b",
       "mixUps": {
@@ -1772,7 +1772,7 @@
         "why": "Squares, triangles and circles are geometric. Leaves and clouds are organic."
       },
       "af": {
-        "prompt": "Watter is geometriese vorms?",
+        "prompt": "Watter van hierdie is geometriese vorms?",
         "options": {
           "a": "Blaar",
           "b": "Vierkant",
@@ -1853,7 +1853,7 @@
           "d": "'n Organiese vorm"
         },
         "hint": "Wat gebeur met 'n vorm as dit omgedraai word?",
-        "why": "Om die vorm elke keer om te draai, maak elke tweede een 'n spieëlbeeld, so dit is 'n spieëlherhaling."
+        "why": "Om die vorm elke keer om te draai, maak elke tweede een 'n spieëlbeeld, dus is dit 'n spieëlherhaling."
       },
       "answer": "a",
       "mixUps": {
@@ -1874,7 +1874,7 @@
       "af": {
         "prompt": "'n Collage wat net van ligbruin, middelbruin en donkerbruin papier gemaak is, het 'n monochromatiese kleurskema.",
         "hint": "Hoeveel verskillende kleure word gebruik?",
-        "why": "Waar. Ligbruin, middelbruin en donkerbruin is tone van een kleur, so die collage is monochromaties."
+        "why": "Waar. Ligbruin, middelbruin en donkerbruin is tone van een kleur, dus is die collage monochromaties."
       },
       "answer": "true",
       "mixUps": {
@@ -1905,7 +1905,7 @@
           "d": "Die ronde horlosie bo die hoofingang"
         },
         "hint": "Organiese vorms is onreëlmatig, soos dinge wat groei.",
-        "why": "'n Boom het vrylopende, onreëlmatige rande, so dit is 'n organiese vorm. Reghoeke, driehoeke en sirkels is geometries."
+        "why": "'n Boom het vrylopende, onreëlmatige rande, dus is dit 'n organiese vorm. Reghoeke, driehoeke en sirkels is geometries."
       },
       "answer": "c",
       "mixUps": {
@@ -1938,7 +1938,7 @@
           "d": "Gewone wit drukkerpapier"
         },
         "hint": "Watter oppervlak lyk die meeste soos die bakstene?",
-        "why": "'n Vryfsel wat van 'n growwe baksteenmuur geneem is, dra die regte bulterige tekstuur, so dit wys die bakstene die beste."
+        "why": "'n Vryfsel wat van 'n growwe baksteenmuur geneem is, dra die regte bulterige tekstuur, dus wys dit die bakstene die beste."
       },
       "answer": "b",
       "mixUps": {
@@ -2004,7 +2004,7 @@
           "d": "Hulle keer dat mense kuns sien"
         },
         "hint": "Dink aan muurskilderings, kunsvlyt en geboue.",
-        "why": "Kunstenaars maak mooi, bewaar erfenis en deel idees."
+        "why": "Kunstenaars maak dinge mooi, bewaar erfenis en deel idees."
       },
       "answer": ["a", "b", "c"]
     },
@@ -2076,7 +2076,7 @@
           "d": "Dit sal 'n lekker plek wees om te woon."
         },
         "hint": "Kunselemente sluit lyn, vorm, kleur en tekstuur in.",
-        "why": "Lyne, kleur en gladde tekstuur is kunselemente, so hierdie sin beskryf. Die ander oordeel, raai of gee 'n wens."
+        "why": "Lyne, kleur en gladde tekstuur is kunselemente, dus beskryf hierdie sin. Die ander oordeel, raai of gee 'n wens."
       },
       "answer": "b",
       "mixUps": {
@@ -2200,7 +2200,7 @@
       "af": {
         "prompt": "Geboue, soos kunsvlyt, kan deel van 'n gemeenskap se erfenis wees.",
         "hint": "Erfenis is wat 'n gemeenskap waardeer en oordra.",
-        "why": "Waar. Ou geboue kan, soos kunsvlyt, 'n gemeenskap se geskiedenis en identiteit dra, so hulle kan deel van sy erfenis wees."
+        "why": "Waar. Ou geboue kan, soos kunsvlyt, 'n gemeenskap se geskiedenis en identiteit dra, dus kan hulle deel van sy erfenis wees."
       },
       "answer": "true",
       "mixUps": {
@@ -2420,7 +2420,7 @@
         "why": "Balance, emphasis and proportion are design principles. Texture and shape are art elements."
       },
       "af": {
-        "prompt": "Watter is ontwerpbeginsels?",
+        "prompt": "Watter van hierdie is ontwerpbeginsels?",
         "options": {
           "a": "Balans",
           "b": "Klem",
@@ -2777,7 +2777,7 @@
         "why": "Bottle caps, cardboard and newspaper can be reused and they last. Fresh fruit rots, so it is not a good building material."
       },
       "af": {
-        "prompt": "Watter is goeie herwinbare materiale vir 'n 3D-kunswerk?",
+        "prompt": "Watter van hierdie is goeie herwinbare materiale vir 'n 3D-kunswerk?",
         "options": {
           "a": "Plastiekbotteldoppies",
           "b": "Kartondose",

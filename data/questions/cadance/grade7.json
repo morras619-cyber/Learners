@@ -107,7 +107,7 @@
         "why": "Locomotor movements travel. Bending and twisting on the spot are non-locomotor."
       },
       "af": {
-        "prompt": "Watter is lokomotoriese bewegings (van een plek na 'n ander)?",
+        "prompt": "Watter van hierdie is lokomotoriese bewegings (van een plek na 'n ander)?",
         "options": {
           "a": "Op die plek draai",
           "b": "Loop",
@@ -411,7 +411,7 @@
         "why": "Tied-back hair, the right footwear and fitted clothes keep dancers safe and let the teacher check alignment. Tight jeans limit movement and a scarf can catch."
       },
       "af": {
-        "prompt": "Watter pas by 'n tipiese dansklas se kleredrag?",
+        "prompt": "Watter van hierdie pas by 'n tipiese dansklas se kleredrag?",
         "options": {
           "a": "Lang hare netjies vasgemaak",
           "b": "Stywe jeans wat beenbewegings beperk",
@@ -533,7 +533,7 @@
         "why": "The cool-down still focuses on posture and alignment, so the body stays lined up while it slows down and stretches."
       },
       "af": {
-        "prompt": "Tydens die afkoeling maak postuur nie meer saak nie, so dansers mag krom staan.",
+        "prompt": "Tydens die afkoeling maak postuur nie meer saak nie, dus mag dansers krom staan.",
         "hint": "Dink aan waarop die afkoeling aan die einde van die klas fokus.",
         "why": "Die afkoeling fokus steeds op postuur en liggaamsbelyning, sodat die liggaam in lyn bly terwyl dit stadiger word en rek."
       },
@@ -732,7 +732,7 @@
           "d": "Geen, want die beweging het dieselfde gebly"
         },
         "hint": "Vergelyk hoe die twee swaaie verskil, nie waar hulle gebeur nie.",
-        "why": "Stadig na vinnig is 'n verandering in tyd. Saggies na sterk is 'n verandering in krag (energie). Die arm het op dieselfde plek gebly, so ruimte het nie verander nie."
+        "why": "Stadig na vinnig is 'n verandering in tyd. Saggies na sterk is 'n verandering in krag (energie). Die arm het op dieselfde plek gebly, dus het ruimte nie verander nie."
       },
       "answer": "c",
       "mixUps": {
@@ -861,7 +861,7 @@
         "why": "Zigzag, curved and straight lines are pathways in space. High is a level, and a fast tempo belongs to time."
       },
       "af": {
-        "prompt": "Watter is bane waarlangs 'n danser kan beweeg?",
+        "prompt": "Watter van hierdie is bane waarlangs 'n danser kan beweeg?",
         "options": {
           "a": "'n Sigsag",
           "b": "'n Hoë vlak",
@@ -1048,7 +1048,7 @@
         "why": "Stretches, breathing and gentle movement cool the body. Fast jumps warm it up."
       },
       "af": {
-        "prompt": "Watter hoort by 'n afkoeling?",
+        "prompt": "Watter van hierdie hoort by 'n afkoeling?",
         "options": {
           "a": "Stadige strekke",
           "b": "Diep asemhaling",
@@ -1094,13 +1094,13 @@
       "af": {
         "prompt": "Hoekom word die lang, stadige strekke in die afkoeling gedoen eerder as heel aan die begin van die klas?",
         "options": {
-          "a": "Koue spiere rek die beste, so strek word gehou vir wanneer die liggaam koud is",
-          "b": "Ná die dans is die spiere warm, so hulle rek veiliger",
+          "a": "Koue spiere rek die beste, dus word strek gehou vir wanneer die liggaam koud is",
+          "b": "Ná die dans is die spiere warm, dus rek hulle veiliger",
           "c": "Strek laat die hart baie vinniger klop, wat die klas afsluit",
           "d": "Strek is net om te wys hoe soepel 'n danser is"
         },
         "hint": "Dink aan hoe spiere tydens 'n klas verander.",
-        "why": "Teen die einde van die klas is die spiere warm, so stadige strekke is veiliger en help die liggaam om te ontspan en te herstel."
+        "why": "Teen die einde van die klas is die spiere warm, dus is stadige strekke veiliger en help dit die liggaam om te ontspan en te herstel."
       },
       "answer": "b",
       "mixUps": {
@@ -1192,7 +1192,7 @@
           "d": "Tempo"
         },
         "hint": "Gewrigte soos enkels en heupe het dit nodig om vrylik te beweeg.",
-        "why": "Mobiliteit is hoe vrylik 'n gewrig beweeg. Gewrigsmobiliteitsoefeninge, soos enkelsirkels, hou gewrigte goed aan die beweeg."
+        "why": "Mobiliteit is hoe vrylik 'n gewrig beweeg. Gewrigsmobiliteitsoefeninge, soos enkelsirkels, hou gewrigte soepel."
       },
       "answer": "b",
       "mixUps": {
@@ -1256,9 +1256,9 @@
       "af": {
         "prompt": "Pas elke beweging by die energie wat dit wys.",
         "options": {
-          "a": "Die lug stamp",
+          "a": "Met die vuis in die lug slaan",
           "b": "Oral skud",
-          "c": "Dryf soos 'n veer"
+          "c": "Sweef soos 'n veer"
         },
         "targets": {
           "p": "Vibrerend",
@@ -1292,7 +1292,7 @@
       "af": {
         "prompt": "'n Danser stamp hard en vinnig. Dit wys ... energie.",
         "options": {
-          "a": "dryfende",
+          "a": "swewende",
           "b": "sterk",
           "c": "geen",
           "d": "ligte"
@@ -1456,13 +1456,13 @@
         "prompt": "Die onderwyser vra dansers om met sterk energie te improviseer. Watter bewegingsidees pas?",
         "options": {
           "a": "'n Swaar tou in toutrek trek",
-          "b": "Dryf soos 'n seepborrel",
+          "b": "Sweef soos 'n seepborrel",
           "c": "'n Paal in harde grond inslaan",
           "d": "'n Veer oor 'n tafel stryk",
           "e": "Stadig deur diep modder waad"
         },
         "hint": "Watter idees vra baie spierkrag?",
-        "why": "Trek, inslaan en deur modder stoot vra baie krag. Dryf en met 'n veer stryk gebruik ligte energie."
+        "why": "Trek, inslaan en deur modder stoot vra baie krag. Sweef en met 'n veer stryk gebruik ligte energie."
       },
       "answer": ["a", "c", "e"]
     },
@@ -1679,7 +1679,7 @@
       "af": {
         "prompt": "'n Draai wat oor die vloer beweeg, van die een kant van die vertrek na die ander, is 'n lokomotoriese beweging.",
         "hint": "Vergelyk waar die danser begin met waar die danser eindig.",
-        "why": "Dit neem die danser na 'n nuwe plek, so dit is lokomotories. 'n Draai op die plek is nie-lokomotories."
+        "why": "Dit neem die danser na 'n nuwe plek, dus is dit lokomotories. 'n Draai op die plek is nie-lokomotories."
       },
       "answer": "true",
       "mixUps": {
@@ -1887,7 +1887,7 @@
       "af": {
         "prompt": "Hoekom kan dieselfde beweging in verskillende danse verskillende dinge beteken?",
         "options": {
-          "a": "Bewegings dra glad nie betekenis nie, so mense in die gehoor raai net",
+          "a": "Bewegings dra glad nie betekenis nie, dus raai mense in die gehoor net",
           "b": "Net die kostuum gee 'n dans betekenis, nie die beweging nie",
           "c": "Die energie, spoed, gesigsuitdrukking en storie verander die betekenis",
           "d": "Die gehoor moet eers 'n geskrewe verduideliking van elke passie lees"
@@ -2005,7 +2005,7 @@
           "c": "Hulle beweeg dikwels op musiek of ritme",
           "d": "Hulle word altyd op spitsskoene gedans"
         },
-        "hint": "Watter is waar vir ballet, hiphop en Afrika-dans?",
+        "hint": "Watter van hierdie is waar vir ballet, hiphop en Afrika-dans?",
         "why": "Alle style gebruik die liggaam, die danselemente en ritme. Spitsskoene behoort net tot ballet."
       },
       "answer": ["a", "b", "c"]
@@ -2034,7 +2034,7 @@
           "d": "Spaans"
         },
         "hint": "Ballet het in koninklike howe in Europa ontwikkel.",
-        "why": "Ballet het in Italiaanse koninklike howe begin en is in die 1600's aan die Franse koninklike hof verder ontwikkel, so sy passies het Franse name."
+        "why": "Ballet het in Italiaanse koninklike howe begin en is in die 1600's aan die Franse koninklike hof verder ontwikkel, dus het sy passies Franse name."
       },
       "answer": "c",
       "mixUps": {
@@ -2159,7 +2159,7 @@
         "why": "Turn-out, a light and lifted style and classical music are typical of ballet; hip hop is low and grounded and uses hip hop music. Using the body, the elements and music are similarities."
       },
       "af": {
-        "prompt": "Watter is verskille tussen ballet en hiphop?",
+        "prompt": "Watter van hierdie is verskille tussen ballet en hiphop?",
         "options": {
           "a": "Ballet gebruik gewoonlik uitgedraaide bene; hiphop gewoonlik nie",
           "b": "Albei gebruik die liggaam en die danselemente",
@@ -2222,7 +2222,7 @@
         "why": "Conventions keep everyone safe and show respect: greeting, the right clothes, and no jewellery or gum."
       },
       "af": {
-        "prompt": "Watter hoort by die konvensies (afgespreekte reëls) van 'n dansklas?",
+        "prompt": "Watter van hierdie hoort by die konvensies (afgespreekte reëls) van 'n dansklas?",
         "options": {
           "a": "Die onderwyser en klas aan die begin groet",
           "b": "Klere dra waarin jy vrylik kan beweeg",
@@ -2598,8 +2598,8 @@
           "r": "'n Swaar motor stoot",
           "s": "Op die tone verbysluip by 'n slapende baba"
         },
-        "hint": "Vloeiend, stop-begin, swaar, of dryf?",
-        "why": "Gladde energie vloei aanhoudend, rukkerige energie stop en begin, sterk energie stoot hard, en ligte energie dryf saggies."
+        "hint": "Vloeiend, stop-begin, swaar, of swewend?",
+        "why": "Gladde energie vloei aanhoudend, rukkerige energie stop en begin, sterk energie stoot hard, en ligte energie sweef saggies."
       },
       "answer": {
         "a": "p",
@@ -2625,7 +2625,7 @@
         "why": "Space covers levels, pathways, directions, shape and dimension. Tempo and accent belong to time."
       },
       "af": {
-        "prompt": "Watter is dele van die danselement ruimte?",
+        "prompt": "Watter van hierdie is dele van die danselement ruimte?",
         "options": {
           "a": "Vlakke",
           "b": "Bane",
@@ -2850,7 +2850,7 @@
         "why": "Both are South African and both make strong rhythms with the feet. Pointe shoes belong to ballet, and couples to ballroom."
       },
       "af": {
-        "prompt": "Watter is ooreenkomste tussen gumboot-dans en pantsula?",
+        "prompt": "Watter van hierdie is ooreenkomste tussen gumboot-dans en pantsula?",
         "options": {
           "a": "Albei kom uit Suid-Afrika",
           "b": "Albei gebruik sterk ritmes wat met die voete gemaak word",
