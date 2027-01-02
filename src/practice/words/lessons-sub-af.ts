@@ -4,6 +4,8 @@
  * examples are our own. A teacher and a first-language reader must check each one.
  */
 import { usualLesson } from "./kinds-sub";
+import { ARTS_LESSONS_AF } from "./lessons-arts-af";
+import { LIFE_LESSONS_AF } from "./lessons-life-af";
 import { SUB_MORE_AF } from "./lessons-sub-more-af";
 import { SUB_THIRD_AF } from "./lessons-sub-third-af";
 import { card, inOrder, mixed, tell, tryOut, type Card, type WordLesson } from "./lesson";
@@ -1191,4 +1193,6 @@ export const SUB_LESSONS_AF: WordLesson[] = mixed([
   ...jonk,
   ...SUB_MORE_AF,
   ...SUB_THIRD_AF,
+  ...LIFE_LESSONS_AF,
+  ...ARTS_LESSONS_AF,
 ]);
