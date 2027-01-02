@@ -5,7 +5,7 @@
  */
 import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
-import { biggest, f, jumps, line, say, search, upTo } from "./kit";
+import { biggest, f, jumps, line, say, search, upTo, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import {
   bar,
@@ -63,7 +63,9 @@ function parts(s: Setting, own: Sentence): HowTo | null {
         : whole < 200
           ? [24, 99]
           : [110, 399];
-  const picked = search(() => {
+  const ownParts = () =>
+    known > 0 && whole > known ? { a: known, b: whole - known, c: whole } : null;
+  const picked = ownOr(s, ownParts, () => {
     const c = randomInt(s.rng, from, Math.min(max, to));
     const a = randomInt(s.rng, small ? 1 : Math.ceil(c / 5), c - 1);
     const b = c - a;
@@ -196,7 +198,8 @@ function groups(s: Setting, own: Sentence): HowTo | null {
   const bigCount = count > 12;
   const bigSize = !bigCount && size > 12;
   const max = biggest(s.params, 100);
-  const picked = search(() => {
+  const ownGroups = () => (size > 0 && count > 0 ? { u: size, k: count, c: size * count } : null);
+  const picked = ownOr(s, ownGroups, () => {
     const u = bigSize
       ? pick(s.rng, [15, 20, 25, 30, 40, 50])
       : randomInt(s.rng, bigCount ? 3 : 2, bigCount ? 9 : 10);
@@ -244,6 +247,8 @@ function groups(s: Setting, own: Sentence): HowTo | null {
   // Doubling: 1, 2, 4, 8 (and 16) groups; two of them make the number of groups.
   const hi = [...DOUBLES].reverse().find((d) => d <= k)!;
   const lo = k - hi;
+  /** 15 is not two of these numbers together: then there is no such second way. */
+  const twoOnly = DOUBLES.includes(lo);
   const table = (upToHere: number): Scene => ({
     kind: "visual",
     visual: {
@@ -287,7 +292,7 @@ function groups(s: Setting, own: Sentence): HowTo | null {
           check,
           yours(w.yoursShared),
         ],
-        [...doubling, check, yours(w.yoursDouble)],
+        twoOnly ? [...doubling, check, yours(w.yoursDouble)] : [],
       );
     return out(
       [
@@ -317,16 +322,18 @@ function groups(s: Setting, own: Sentence): HowTo | null {
         check,
         yours(w.yoursTen),
       ],
-      [
-        ...doubling,
-        point(say(w.addGroups(`${f(hi)} + ${f(lo)} = ${f(k)}`), table(hi)), {
-          on: "cols",
-          cols: [hi, lo].map((d) => DOUBLES.indexOf(d)),
-          text: `${f(hi)} + ${f(lo)} = ${f(k)}`,
-        }),
-        check,
-        yours(w.yoursDouble),
-      ],
+      twoOnly
+        ? [
+            ...doubling,
+            point(say(w.addGroups(`${f(hi)} + ${f(lo)} = ${f(k)}`), table(hi)), {
+              on: "cols",
+              cols: [hi, lo].map((d) => DOUBLES.indexOf(d)),
+              text: `${f(hi)} + ${f(lo)} = ${f(k)}`,
+            }),
+            check,
+            yours(w.yoursDouble),
+          ]
+        : [],
     );
   const counting = [
     say(start, openJumps(runTo, 0)),
@@ -335,7 +342,8 @@ function groups(s: Setting, own: Sentence): HowTo | null {
     check,
     yours(w.yoursCountIn),
   ];
-  if (bigSize) {
+  // One more or one less than half of ten groups.
+  if (bigSize && (k === 4 || k === 6)) {
     const near = openJumps([0, 5 * u]);
     const byHalf = [
       say(start, line(write(q, "□"))),

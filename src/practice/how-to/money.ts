@@ -6,7 +6,7 @@
 import { randomInt } from "../numbers";
 import type { Scene } from "../tutor";
 import { countUpJumps } from "../tutor";
-import { f, jumps, lines, numbersIn, say, search, tok, upTo } from "./kit";
+import { f, jumps, lines, numbersIn, say, search, tok, upTo, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import {
   bar,
@@ -37,8 +37,10 @@ export function howToMoney(s: Setting): HowTo | null {
   const cost = ownA + ownB;
   // As much money as in the child's story, at most R200.
   // R5 leaves no room for another story: two prices, and change. So R10.
-  const paid = change ? Math.min(200, Math.max(10, ownPaid)) : null;
-  const picked = search(() => {
+  const near = s.exact ? ownPaid : Math.min(200, Math.max(10, ownPaid));
+  const paid = change ? near : null;
+  const ownPrices = () => (change && ownPaid <= cost ? null : { a: ownA, b: ownB, t: cost });
+  const picked = ownOr(s, ownPrices, () => {
     const top = paid ? paid - 2 : cost <= 20 ? 18 : Math.min(99, cost + 10);
     const least = cost <= 20 ? 2 : 11;
     const a = randomInt(s.rng, least, top - least);

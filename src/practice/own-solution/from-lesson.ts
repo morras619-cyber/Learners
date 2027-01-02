@@ -196,6 +196,8 @@ export function fromLesson(kind: string, q: Finished, words: Words): Solution | 
         : (...said: [string, string]) => t.soCheck(filled, ...said);
       return [...steps, say(words(back, f(sum.a)), line(filled))];
     }
+    // A board line of more than 60 letters does not fit: the lesson has said that sum already.
+    if (filled.length > 60) return steps;
     if (!/□/.test(whole) || !/=/.test(whole) || last.includes(filled)) return steps;
     return [...steps, say(t.filled(filled), line(filled))];
   }

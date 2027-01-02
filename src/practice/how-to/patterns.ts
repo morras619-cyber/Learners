@@ -21,6 +21,7 @@ import {
   tok,
   track,
   upTo,
+  ownOr,
 } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { blocks, chart, fresh, openJumps, point, ruler, words2, yours } from "./kit-2";
@@ -96,13 +97,17 @@ export function howToPattern(s: Setting): HowTo | null {
     return Math.floor(a / unit) !== Math.floor(b / unit);
   };
   let tries = 0;
-  const row = search(() => {
-    const x = exampleRow(s, own, known[0], mine);
-    if (!x || x.includes(mine) || x[0] === known[0]) return null;
-    if (own.kind !== "difference" || ++tries > 200) return x;
-    const d = Math.abs(own.by);
-    return passes(x[3], x[4], Math.abs(x[1] - x[0])) === passes(known[3], mine, d) ? x : null;
-  });
+  const row = ownOr(
+    s,
+    () => (known.length === 4 ? [...known, mine] : null),
+    () => {
+      const x = exampleRow(s, own, known[0], mine);
+      if (!x || x.includes(mine) || x[0] === known[0]) return null;
+      if (own.kind !== "difference" || ++tries > 200) return x;
+      const d = Math.abs(own.by);
+      return passes(x[3], x[4], Math.abs(x[1] - x[0])) === passes(known[3], mine, d) ? x : null;
+    },
+  );
   if (!row) return null;
   const heading = s.own.prompt.split("\n")[0];
   const shown = row.slice(0, 4);
@@ -190,7 +195,7 @@ export function howToPattern(s: Setting): HowTo | null {
   if (size > 1 && size <= 5) {
     const every = upTo(a, next);
     const past = upTo(a, up ? next - 1 : next + 1);
-    if (every.length <= 21 && !every.includes(mine))
+    if (every.length <= 21 && (s.exact || !every.includes(mine)))
       return out(steps, [
         say(w.all(f(a), f(past[past.length - 1])), track(past, shown)),
         say(
@@ -248,13 +253,19 @@ export function howToChain(s: Setting): HowTo | null {
   const gap = given.indexOf(null);
   if (!own || own.kind === "growing" || gap < 1 || gap > 3) return null;
   const mine = Number(s.own.answer);
-  const row = search(() => {
-    const x = exampleRow(s, own, given[0]!, given[4]!);
-    // Not 3 + 3: then it is not clear which 3 is the jump.
-    const twin =
-      x && own.kind === "difference" && Math.abs(x[1] - x[0]) === Math.min(x[gap - 1], x[gap + 1]);
-    return !x || twin || x.includes(mine) || x[0] === given[0] ? null : x;
-  });
+  const row = ownOr(
+    s,
+    () => given.map((x) => x ?? mine),
+    () => {
+      const x = exampleRow(s, own, given[0]!, given[4]!);
+      // Not 3 + 3: then it is not clear which 3 is the jump.
+      const twin =
+        x &&
+        own.kind === "difference" &&
+        Math.abs(x[1] - x[0]) === Math.min(x[gap - 1], x[gap + 1]);
+      return !x || twin || x.includes(mine) || x[0] === given[0] ? null : x;
+    },
+  );
   if (!row) return null;
   const answer = row[gap];
   const [before, after] = [row[gap - 1], row[gap + 1]];
@@ -352,13 +363,17 @@ export function howToTable(s: Setting): HowTo | null {
   if (ownA * target + ownB !== mine) return null;
   const maxA = (s.params as { maxMultiplier?: number } | null)?.maxMultiplier ?? 5;
   const far = target > 5;
-  const picked = search(() => {
-    const a = randomInt(s.rng, 2, maxA);
-    const b = ownB ? randomInt(s.rng, 1, 9) : 0;
-    const x = far ? pick(s.rng, [10, 12, 15, 20]) : 5;
-    const all = [1, 2, 3, 4, x].map((n) => a * n + b);
-    return a === ownA || all.includes(mine) || x === mine ? null : { a, b, x };
-  });
+  const picked = ownOr(
+    s,
+    () => ({ a: ownA, b: ownB, x: target }),
+    () => {
+      const a = randomInt(s.rng, 2, maxA);
+      const b = ownB ? randomInt(s.rng, 1, 9) : 0;
+      const x = far ? pick(s.rng, [10, 12, 15, 20]) : 5;
+      const all = [1, 2, 3, 4, x].map((n) => a * n + b);
+      return a === ownA || all.includes(mine) || x === mine ? null : { a, b, x };
+    },
+  );
   if (!picked) return null;
   const { a, b, x } = picked;
   const at = (n: number) => a * n + b;

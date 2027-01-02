@@ -3,9 +3,10 @@
  * table, then the number line or number cards. CAPS Foundation Phase p. 21, 62, 79 (cards, tens and
  * ones), p. 62; Intermediate Phase p. 19 (place value, expanded notation).
  */
+import { ownSolutionFor } from "@/i18n/own-solution";
 import { randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
-import { biggest, f, jumps, lines, placeNames, say, search, sticks, tok, upTo } from "./kit";
+import { biggest, f, jumps, lines, placeNames, say, search, sticks, tok, upTo, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import {
   bundles,
@@ -50,7 +51,7 @@ export function howToExpand(s: Setting): HowTo | null {
     another,
   });
 
-  if (long === 2 && own.place === 1 && max < 30 && mine === 10) {
+  if (!s.exact && long === 2 && own.place === 1 && max < 30 && mine === 10) {
     // The ten is always 10 here, so the example says "1 ten" and lets the child count the bundle.
     const n = search(() => {
       const x = randomInt(s.rng, 12, Math.min(19, max));
@@ -78,31 +79,37 @@ export function howToExpand(s: Setting): HowTo | null {
   }
 
   // Same number of digits (at most four), the same place missing.
-  const digits = Math.min(4, long);
-  const place = own.place === long - 1 ? digits - 1 : Math.min(own.place, Math.max(1, digits - 2));
-  const n = search(() => {
-    const x = Number(
-      Array.from({ length: digits }, (_, i) =>
-        digits > 2
-          ? // Few bundles in a picture: they must fit on a small phone.
-            randomInt(
-              s.rng,
-              i === 0 && max < 300 ? 1 : 2,
-              i === 0 && max < 300 ? 1 : digits === 3 && i < 2 ? (i === 0 ? 4 : 5) : 9,
-            )
-          : randomInt(s.rng, i > 0 ? 3 : max < 30 ? 1 : 2, i === 0 ? 5 : 6),
-      ).join(""),
-    );
-    const parts = partsOf(x);
-    const same = parts.some((v) => partsOf(own.n).includes(v));
-    const distinct = new Set(String(x)).size === digits;
-    return x <= max &&
-      !parts.includes(mine) &&
-      distinct &&
-      (!same || max < 40 || (max < 300 && x > 99))
-      ? x
-      : null;
-  });
+  const digits = s.exact ? long : Math.min(4, long);
+  const nearPlace =
+    own.place === long - 1 ? digits - 1 : Math.min(own.place, Math.max(1, digits - 2));
+  const place = s.exact ? own.place : nearPlace;
+  const n = ownOr(
+    s,
+    () => own.n,
+    () => {
+      const x = Number(
+        Array.from({ length: digits }, (_, i) =>
+          digits > 2
+            ? // Few bundles in a picture: they must fit on a small phone.
+              randomInt(
+                s.rng,
+                i === 0 && max < 300 ? 1 : 2,
+                i === 0 && max < 300 ? 1 : digits === 3 && i < 2 ? (i === 0 ? 4 : 5) : 9,
+              )
+            : randomInt(s.rng, i > 0 ? 3 : max < 30 ? 1 : 2, i === 0 ? 5 : 6),
+        ).join(""),
+      );
+      const parts = partsOf(x);
+      const same = parts.some((v) => partsOf(own.n).includes(v));
+      const distinct = new Set(String(x)).size === digits;
+      return x <= max &&
+        !parts.includes(mine) &&
+        distinct &&
+        (!same || max < 40 || (max < 300 && x > 99))
+        ? x
+        : null;
+    },
+  );
   if (n === null) return null;
   const parts = partsOf(n);
   const missing = parts.find((v) => String(v).length - 1 === place)!;
@@ -115,6 +122,7 @@ export function howToExpand(s: Setting): HowTo | null {
   const whole = `${plus(parts)} = ${f(n)}`;
 
   if (digits === 2) {
+    const oneTen = s.exact ? ownSolutionFor(s.m).lesson.oneTen : w.oneTen;
     const [tens, ones] = parts;
     const missingTens = place === 1;
     const worth = say(
@@ -129,7 +137,7 @@ export function howToExpand(s: Setting): HowTo | null {
         say(w.make(f(n), words(n)), sticks(n)),
         fresh(
           missingTens
-            ? say(tens === 10 ? w.oneTen : w.tens(tens / 10, f(tens)), sticks(tens))
+            ? say(tens === 10 ? oneTen : w.tens(tens / 10, f(tens)), sticks(tens))
             : say(w.ones(f(ones)), sticks(ones)),
         ),
         say(w.both(whole), sticks(n)),
@@ -166,7 +174,8 @@ export function howToExpand(s: Setting): HowTo | null {
     [
       ...(digits === 3 ? [say(w.make(f(n), words(n)), bundles(n))] : []),
       say(w.table(f(n)), chart([n])),
-      ...(digits === 3
+      // 200 000 + 20 000 + ...: six names in one breath are too many.
+      ...(digits === 3 || digits > 4
         ? []
         : [
             point(

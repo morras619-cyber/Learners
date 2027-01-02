@@ -7,13 +7,14 @@
 import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import type { DoStep } from "./act";
-import { biggest, f, jumps, line, lines, numbersIn, say, search, tok } from "./kit";
+import { biggest, f, jumps, line, lines, numbersIn, say, search, tok, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { bothKnown, point } from "./kit-2";
 import { W, box, drawn, open, text, upToLit, type Drawn, type Part } from "./draw";
 import { ask, askEither, show } from "./kit-3";
 import { words6 } from "./kit-6";
 import { words11 } from "./kit-11";
+import { howToAddSubtract } from "./add-subtract";
 import { howToDivide } from "./divide";
 import { howToMultiply } from "./multiply";
 
@@ -201,6 +202,49 @@ function fromSharing(s: Setting, p: number, q: number, money: boolean, work: Ste
   return [{ ...first, say: `${before} ${first.say}` }, ...rest];
 }
 
+/** Who and what the story is about: another name and thing, or the child's own. */
+function toldIn(s: Setting): { who: string; thing: string } {
+  const { names, storyThings } = s.m.mq;
+  const inOwn = (list: readonly string[]) =>
+    s.exact ? list.find((x) => s.own.prompt.includes(x)) : undefined;
+  return {
+    who: inOwn(names) ?? pick(s.rng, names),
+    thing: inOwn(storyThings) ?? pick(s.rng, storyThings),
+  };
+}
+
+/**
+ * The child's own story with numbers past 20, once it is finished: what we know, a bar for it, and
+ * then the lesson for that sum. Nobody jumps from 203 to 7 088 in one go.
+ */
+function bigJoin(s: Setting, op: "+" | "−"): HowTo | null {
+  const h = s.h.story;
+  const c = words11(s).story;
+  const [a, b] = numbersIn(s.own.prompt);
+  const money = /R\d/.test(s.own.prompt);
+  const sum = `${f(a)} ${op} ${f(b)}`;
+  const x = howToAddSubtract({ ...s, own: { ...s.own, prompt: `${sum} = □` }, params: null });
+  if (!x) return null;
+  const amount = (n: number) => (money ? `R${f(n)}` : `${f(n)} ${toldIn(s).thing}`);
+  const second = money ? amount(b) : f(b);
+  const bar: Scene = { kind: "visual", visual: { kind: "barModel", part: b, total: a } };
+  const know =
+    op === "+"
+      ? [
+          say(h.addKnow(amount(a), second), two(a, b)),
+          show(h.addPicture(f(a), f(b)), {
+            kind: "joined",
+            parts: [a, b].map((n) => ({ n, label: f(n) })),
+          }),
+        ]
+      : [say(h.subKnow(amount(a), second), two(a, b)), say(c.left(f(a), f(b)), bar)];
+  return {
+    ...x,
+    prompt: s.own.prompt,
+    steps: [...know, say(c.soSum(sum), line(sum)), ...x.steps],
+  };
+}
+
 /** Beyond the times tables: which sum it is, and then the lesson for that sum. */
 function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
   const { m, rng } = s;
@@ -208,20 +252,23 @@ function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
   const [a, b] = numbersIn(s.own.prompt);
   const own = { ...s.own, prompt: `${f(a)} ${op} ${f(b)} = □` };
   const most = Math.max(biggest(s.params, 20), a, b, numbersIn(s.own.answer)[0]);
-  const x = search(() => {
-    const made = (op === "×" ? howToMultiply : howToDivide)({ ...s, own, params: null });
-    return made && made.steps.length < 7 && numbersIn(made.answer)[0] <= most ? made : null;
-    // Each try is a whole lesson: a few are enough, or the page would have to wait.
-  }, 6);
+  const make = () => (op === "×" ? howToMultiply : howToDivide)({ ...s, own, params: null });
+  const x = s.exact
+    ? make()
+    : search(() => {
+        const made = make();
+        return made && made.steps.length < 7 && numbersIn(made.answer)[0] <= most ? made : null;
+        // Each try is a whole lesson: a few are enough, or the page would have to wait.
+      }, 6);
   if (!x) return null;
   const [p, q] = numbersIn(x.prompt);
   const money = /R\d/.test(s.own.prompt);
   const sum = `${f(p)} ${op} ${f(q)}`;
-  const thing = pick(rng, m.mq.storyThings);
+  const { who, thing } = toldIn(s);
   const prompt =
     op === "×"
       ? money
-        ? m.mq.storyTimesMoney(pick(rng, m.mq.names), f(p), f(q))
+        ? m.mq.storyTimesMoney(who, f(p), f(q))
         : m.mq.storyTimes(f(p), f(q), thing)
       : money
         ? m.mq.storyShareMoney(f(p), f(q))
@@ -251,11 +298,13 @@ function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
   return {
     ...x,
     prompt,
-    another: [
-      ...(work.length > 4 ? again.slice(1) : again),
-      ...joined(s, op, p, q, money, work),
-      say(op === "×" ? c.yoursOne(money) : c.yoursPart),
-    ],
+    another: !work.length
+      ? []
+      : [
+          ...(work.length > 4 ? again.slice(1) : again),
+          ...joined(s, op, p, q, money, work),
+          say(op === "×" ? c.yoursOne(money) : c.yoursPart),
+        ],
     steps: [
       ...(x.steps.length < 6 ? [say(know, two(p, q))] : []),
       {
@@ -279,8 +328,7 @@ export function howToStory(s: Setting): HowTo | null {
   const max = biggest(s.params, 20);
   if ((op === "×" || op === "÷") && !fitsTables(s, op)) return bigStory(s, op);
   const money = /R\d/.test(s.own.prompt);
-  const who = pick(rng, m.mq.names);
-  const thing = pick(rng, m.mq.storyThings);
+  const { who, thing } = toldIn(s);
   const amount = (n: number) => (money ? `R${f(n)}` : `${f(n)} ${thing}`);
   const c = words11(s).story;
   /** From Grade 4 a second question, and a third choice: Grades 1 to 3 get one easy choice. */
@@ -290,8 +338,14 @@ export function howToStory(s: Setting): HowTo | null {
   const notOwn = (answer: number) => String(answer) !== s.own.answer;
 
   if (op === "+" || op === "−") {
+    if (s.exact && Math.max(...numbersIn(s.own.prompt), Number(s.own.answer)) > 20)
+      return bigJoin(s, op);
     const top = Math.min(18, max);
-    const got = search(() => {
+    const ownStory = () => {
+      const [x, y] = numbersIn(s.own.prompt);
+      return op === "+" ? { whole: x + y, part: x, other: y } : { whole: x, part: y, other: x - y };
+    };
+    const got = ownOr(s, ownStory, () => {
       const whole = randomInt(rng, Math.max(3, Math.min(11, top - 4)), top);
       const part = randomInt(rng, 2, Math.min(op === "+" ? 12 : 9, whole - 1));
       const other = whole - part;
@@ -415,7 +469,7 @@ export function howToStory(s: Setting): HowTo | null {
       return a * b <= cap && (equal || a !== b) && notOwn(a * b) ? { a, b } : null;
     };
     // "3 groups of 3" does not show which 3 is which: equal numbers only if there is no other way.
-    const got = search(make(false)) ?? search(make(true));
+    const got = s.exact ? { a: ownN, b: ownK } : (search(make(false)) ?? search(make(true)));
     if (!got) return null;
     const { a, b } = got;
     const again = `${Array.from({ length: a }, () => f(b)).join(" + ")} = ${f(a * b)}`;
@@ -482,7 +536,8 @@ export function howToStory(s: Setting): HowTo | null {
     if (left && k > 2 && !notOwn(left)) return null;
     return k * r + left <= cap && (equal || k !== r) && notOwn(r) ? { k, r, left } : null;
   };
-  const got = search(make(false)) ?? search(make(true));
+  const ownShare = { k: ownK, r: Math.floor(ownN / ownK), left: ownN % ownK };
+  const got = s.exact ? ownShare : (search(make(false)) ?? search(make(true)));
   if (!got) return null;
   const { k, r, left } = got;
   const dealt = k * r;
