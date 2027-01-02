@@ -23,11 +23,15 @@ import {
 } from "@/app/account/children/[childId]/progress/progress-words";
 import { displayTitle } from "@/components/kids/title";
 import { saDay } from "@/diagnosis/evidence";
-import { count } from "@/dashboard/day-work";
-import type { Group, ParentProgress, YouCan } from "@/dashboard/parent-progress";
+import { count, FINISHED_SHOWN } from "@/dashboard/day-work";
+import type { FinishedTest, Group, ParentProgress, YouCan } from "@/dashboard/parent-progress";
+import { WRITTEN_MIN_GRADE } from "@/questions/written";
 import type { ParentWeek } from "@/dashboard/parent-week";
-import { countedChange, leftOutLine } from "@/i18n/parent/evidence";
+import { dashboardWords } from "@/i18n/parent/dashboard-v1";
+import { countedChange, leftOutLine, markedByParent } from "@/i18n/parent/evidence";
 import { titleWithPart, topicSays, type TopicSays } from "@/i18n/parent/topic-says";
+import { youngCheckWords } from "@/i18n/parent/young-checks";
+import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 
 export type Child = { id: string; nickname: string; grade: number; avatarKey: string };
@@ -94,6 +98,13 @@ export type TestView = {
     byParent: number;
   } | null;
 };
+/** One row: `result` beside the subject, and what else the mark needs to be read fairly. */
+export type FinishedView = Pick<FinishedTest, "id" | "kind" | "subject" | "marks" | "of"> & {
+  day: string;
+  title: string;
+  result: string;
+  notes: string;
+};
 export type DashboardView = {
   version: 1;
   language: ParentLanguage;
@@ -119,6 +130,10 @@ export type DashboardView = {
   idea: string | null;
   /** Null: could not be read now. That is not "no tests". */
   tests: TestView[] | null;
+  /** What the child finished on the test pages, the latest first; the calendar plays no part. */
+  finished: FinishedView[];
+  /** Said where nothing was finished yet; Grades 1 to 3 get no practice tests (#105). */
+  finishedNone: string;
   /** The first and last month the calendar can show, "YYYY-MM". */
   months: { from: string; to: string };
 };
@@ -128,6 +143,50 @@ export type Day = { day: string; alone: number; helped: number; ahead: boolean }
 export type CalendarTest = Pick<TestView, "id" | "kind" | "day" | "title" | "subject"> & {
   topics: { id: string; title: string }[];
 };
+
+/** The short check finds out where to start: its row gives no mark (its own page does). */
+export function finishedView(
+  x: FinishedTest,
+  language: ParentLanguage,
+  today: string,
+): FinishedView {
+  const t = dashboardWords(language);
+  const exam = practiceExamMessagesFor(language);
+  const day = saDay(x.at);
+  const marked = x.kind !== "check";
+  return {
+    id: x.id,
+    kind: x.kind,
+    subject: x.subject,
+    marks: x.marks,
+    of: x.of,
+    day,
+    title: x.paper ? exam.name(x.paper) : t.finishedKind(x.kind, x.calendarTitle),
+    result: [
+      x.subjectName,
+      marked &&
+        (x.waiting === 0
+          ? t.finishedMarks(x.marks, x.of)
+          : x.of > 0
+            ? t.finishedSoFar(x.marks, x.of)
+            : t.finishedUnmarked),
+      day.slice(0, 4) !== today.slice(0, 4) && day.slice(0, 4),
+    ]
+      .filter(Boolean)
+      .join(" · "),
+    notes: [
+      x.terms.length > 0
+        ? `${exam.covers(x.terms)}.`
+        : x.topics.length > 0 &&
+          t.finishedAbout(x.topics.slice(0, 2).join("; "), x.topics.length - 2),
+      x.waiting > 0 && t.waiting(x.waiting),
+      marked && x.metBefore > 0 && t.metBefore(x.metBefore),
+      marked && x.byParent > 0 && markedByParent(x.byParent, x.of, language),
+    ]
+      .filter(Boolean)
+      .join(" "),
+  };
+}
 
 /** The planner's offer and the requests, in the sentences the parent's other pages use. */
 function sayings(p: ParentProgress) {
@@ -289,6 +348,13 @@ export function dashboardView(
             : null,
         };
       }),
+    finished: p.finished
+      .slice(0, FINISHED_SHOWN)
+      .map((x) => finishedView(x, p.language, saDay(o.now))),
+    finishedNone:
+      p.child.grade >= WRITTEN_MIN_GRADE
+        ? dashboardWords(p.language).finishedNone
+        : youngCheckWords(p.language).none(p.child.nickname),
     months: o.months,
   };
 }

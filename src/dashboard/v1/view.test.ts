@@ -1,11 +1,11 @@
 /** Parent Dashboard V1.0 (#67): the arranging rules, on made-up accounts and without a database. */
 import { describe, expect, it } from "vitest";
-import type { Answer, Group, ParentProgress } from "@/dashboard/parent-progress";
+import type { Answer, FinishedTest, Group, ParentProgress } from "@/dashboard/parent-progress";
 import type { ParentWeek } from "@/dashboard/parent-week";
 import { progressWords } from "@/app/account/children/[childId]/progress/progress-words";
 import { dashboardWords, dayText } from "@/i18n/parent/dashboard-v1";
 import { latestEvents } from "./latest-events";
-import { dashboardView, type CalendarTest } from "./view";
+import { dashboardView, finishedView, type CalendarTest } from "./view";
 
 const NOW = new Date("2027-03-03T10:00:00Z");
 const answer = (x: Partial<Answer> = {}) =>
@@ -28,6 +28,7 @@ function week(o: { language?: "en" | "af"; p?: object; w?: object } = {}): Paren
     lessons: [],
     journeys: [],
     tests: [],
+    finished: [],
     next: { kind: "nothing" },
     youCan: { kind: "nothing" },
     alsoAsked: [],
@@ -325,4 +326,68 @@ it("both languages have every word, and none of the words a parent must not be t
   for (const text of [...en, ...af])
     expect(text).not.toMatch(/%|master|proven|diagnos|struggl|because of|bemeester|bewys|sukkel/i);
   expect(dayText("2027-03-03", "en", "long")).not.toBe(dayText("2027-03-03", "af", "long"));
+});
+
+describe("the finished tests, as the parent reads them (#176)", () => {
+  const test: FinishedTest = {
+    id: "t",
+    kind: "test",
+    subject: "AFRFAL",
+    subjectName: "Afrikaans",
+    paper: null,
+    calendarTitle: null,
+    at: new Date("2027-03-02T13:00:00Z"),
+    marks: 17,
+    of: 20,
+    waiting: 0,
+    metBefore: 0,
+    byParent: 0,
+    topics: ["Reading"],
+    terms: [],
+  };
+  const says = (x: Partial<FinishedTest>, language: "en" | "af" = "en") => {
+    const v = finishedView({ ...test, ...x }, language, "2027-03-04");
+    return [v.title, v.result, v.notes];
+  };
+
+  it("a final mark, in both languages, with what it was about", () => {
+    expect(says({})).toEqual(["Practice test", "Afrikaans · 17 of 20 marks", "About: Reading."]);
+    expect(says({}, "af")).toEqual(["Oefentoets", "Afrikaans · 17 uit 20 punte", "Oor: Reading."]);
+  });
+  it("a mark is never final while an answer waits", () => {
+    expect(says({ marks: 3, of: 5, waiting: 2 })).toEqual([
+      "Practice test",
+      "Afrikaans · 3 of 5 marks so far",
+      "About: Reading. 2 answers still wait for you.",
+    ]);
+    expect(says({ marks: 0, of: 0, waiting: 1 })[1]).toBe("Afrikaans · No marks yet");
+  });
+  it("met before and marked by a parent are said beside the mark", () => {
+    expect(says({ metBefore: 2, byParent: 4, topics: [] })[2]).toBe(
+      "2 questions were not new. A parent marked answers worth 4 of these 20 marks.",
+    );
+  });
+  it("a short check gives no mark, and says what it is", () => {
+    const check = says({ kind: "check", metBefore: 1, byParent: 1 });
+    expect(check).toEqual([
+      "Where are we? check, to see where to start",
+      "Afrikaans",
+      "About: Reading.",
+    ]);
+  });
+  it("an exam tells its terms, many topics are counted, and another year is named", () => {
+    const paper = { term: 2, controlled: false };
+    expect(says({ kind: "exam", paper, terms: [1, 2] })[2]).toBe(
+      "Questions from the work of Terms 1 and 2.",
+    );
+    expect(says({ topics: ["A", "B", "C", "D"] })[2]).toBe("About: A; B and 2 more.");
+    expect(says({ at: new Date("2026-03-02T13:00:00Z") })[1]).toMatch(/ · 2026$/);
+  });
+  it("Grades 1 to 3 are not told that a practice test is still to come", () => {
+    const none = (grade: number) =>
+      view(week({ p: { child: { id: "c1", nickname: "Neo", grade, avatarKey: "lion" } } }))
+        .finishedNone;
+    expect(none(5)).toBe("No practice test finished yet.");
+    expect(none(2)).toMatch(/gets no practice tests/);
+  });
 });
