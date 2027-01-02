@@ -143,7 +143,7 @@ Rules: the later marks count only if the first point is right.
 | ---------------------- | ------------------------------ |
 | Question               | Skryf die meervoud van "skip". |
 | Model answer           | skepe                          |
-| Marking points         | 1. Writes “skepe”              |
+| Marking points         | 1. Skryf “skepe”               |
 | Accepted typed answers | skepe                          |
 
 Marking points in English for the parent: 1. Writes “skepe”
@@ -156,7 +156,7 @@ Rules: spelling counts; a different single word is marked wrong.
 | ---------------------- | ----------------------------------- |
 | Question               | Skryf die verkleinwoord van "boom". |
 | Model answer           | boompie                             |
-| Marking points         | 1. Writes “boompie”                 |
+| Marking points         | 1. Skryf “boompie”                  |
 | Accepted typed answers | boompie                             |
 
 Marking points in English for the parent: 1. Writes “boompie”
@@ -186,7 +186,7 @@ Rules: spelling counts.
 | ---------------------- | ----------------------------------------------- |
 | Question               | Skryf die antoniem (teenoorgestelde) van "oud". |
 | Model answer           | jonk                                            |
-| Marking points         | 1. Writes “jonk”                                |
+| Marking points         | 1. Skryf “jonk”                                 |
 | Accepted typed answers | jonk; nuut                                      |
 
 Marking points in English for the parent: 1. Writes “jonk”
@@ -301,7 +301,7 @@ Marking points in English for the parent: 1. Frost / very cold weather is expect
 | ---------------------- | --------------------------------------------------------------------- |
 | Question               | Voeg 'n voorvoegsel by om die teenoorgestelde van "gelukkig" te maak. |
 | Model answer           | ongelukkig                                                            |
-| Marking points         | 1. Writes “ongelukkig”                                                |
+| Marking points         | 1. Skryf “ongelukkig”                                                 |
 | Accepted typed answers | ongelukkig                                                            |
 
 Marking points in English for the parent: 1. Writes “ongelukkig”
@@ -330,7 +330,7 @@ Rules: spelling counts.
 | Question               | Skryf in die toekomende tyd: "Ek bak piesangbrood." |
 | Model answer           | Ek sal piesangbrood bak.                            |
 | Marking points         | 1. Ek sal piesangbrood bak.                         |
-| Accepted typed answers | Ek sal piesangbrood bak.                            |
+| Accepted typed answers | Ek sal piesangbrood bak.; Ek gaan piesangbrood bak. |
 
 Marking points in English for the parent: 1. Ek sal piesangbrood bak. (future tense: "sal", verb at the end)
 
@@ -342,11 +342,11 @@ Rules: spelling counts.
 
 Reading passage: t3-fabel (Die meerkat wat nie wou wag nie (fabel)).
 
-|                | Afrikaans                                                                                 |
-| -------------- | ----------------------------------------------------------------------------------------- |
-| Question       | Hoekom was dit gevaarlik toe Mosa van die rots afklim?                                    |
-| Model answer   | Niemand het wag gestaan nie, so niemand het die arend gesien en 'n waarskuwing gegee nie. |
-| Marking points | 1. Niemand het wag gestaan nie; 2. Niemand kon die ander waarsku toe die arend kom nie    |
+|                | Afrikaans                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------ |
+| Question       | Hoekom was dit gevaarlik toe Mosa van die rots afklim?                                     |
+| Model answer   | Niemand het wag gestaan nie, dus het niemand die arend gesien en 'n waarskuwing gegee nie. |
+| Marking points | 1. Niemand het wag gestaan nie; 2. Niemand kon die ander waarsku toe die arend kom nie     |
 
 Marking points in English for the parent: 1. Nobody was on guard; 2. Nobody could warn the others when the eagle came
 
@@ -387,7 +387,7 @@ Reading passage: t3-resensie (Resensie: 'Die Towerpot').
 
 |                | Afrikaans                                                                                                                                                                                          |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Het die resensent van die toneelstuk gehou? Noem een ding wat sy goed gevind het en een ding wat beter kan.                                                                                        |
+| Question       | Het die resensent van die toneelstuk gehou? Noem een ding waarvan Mpho gehou het en een ding wat beter kan.                                                                                        |
 | Model answer   | Ja (4 uit 5 sterre). Neo Khumalo het pragtig gesing (of: die beligting het die dekor soos 'n regte kombuis laat lyk). Die akteurs moet harder praat, want party karakters kon nie gehoor word nie. |
 | Marking points | 1. Ja (4 uit 5 sterre / sterk aanbeveel); 2. Goed: Neo se sang of die beligting; 3. Beter: die akteurs moet harder praat                                                                           |
 
@@ -411,12 +411,12 @@ Marking points in English for the parent: 1. She watched videos until late / is 
 
 ### AFRHL-G6-T3-04-01-W1: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
-|                        | Afrikaans                                                |
-| ---------------------- | -------------------------------------------------------- |
-| Question               | Skryf in die lydende vorm: "Die arend vang die meerkat." |
-| Model answer           | Die meerkat word deur die arend gevang.                  |
-| Marking points         | 1. Die meerkat word deur die arend gevang.               |
-| Accepted typed answers | Die meerkat word deur die arend gevang.                  |
+|                        | Afrikaans                                                                        |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| Question               | Skryf in die lydende vorm: "Die arend vang die meerkat."                         |
+| Model answer           | Die meerkat word deur die arend gevang.                                          |
+| Marking points         | 1. Die meerkat word deur die arend gevang.                                       |
+| Accepted typed answers | Die meerkat word deur die arend gevang.; Die meerkat word gevang deur die arend. |
 
 Marking points in English for the parent: 1. Die meerkat word deur die arend gevang. (passive voice: "word ... deur ... gevang")
 
@@ -443,7 +443,7 @@ Rules: spelling counts.
 | ---------------------- | -------------------------------------------- |
 | Question               | Skryf een woord vir: iemand wat boeke skryf. |
 | Model answer           | skrywer                                      |
-| Marking points         | 1. Writes “skrywer”                          |
+| Marking points         | 1. Skryf “skrywer”                           |
 | Accepted typed answers | skrywer; outeur; skryfster                   |
 
 Marking points in English for the parent: 1. Writes “skrywer”
@@ -530,7 +530,7 @@ Rules: the later marks count only if the first point is right.
 | ---------------------- | ------------------------------------------------------------------- |
 | Question               | Skryf een voorbeeld van onomatopee (klanknabootsing) uit die gedig. |
 | Model answer           | drup                                                                |
-| Marking points         | 1. Writes “drup”                                                    |
+| Marking points         | 1. Skryf “drup”                                                     |
 | Accepted typed answers | drup; klap; woe-oe                                                  |
 
 Marking points in English for the parent: 1. Writes “drup”
@@ -545,7 +545,7 @@ Rules: spelling slips go to the parent.
 | ---------------------- | --------------------------------------- |
 | Question               | Skryf die oortreffende trap van "goed". |
 | Model answer           | beste                                   |
-| Marking points         | 1. Writes “beste”                       |
+| Marking points         | 1. Skryf “beste”                        |
 | Accepted typed answers | beste                                   |
 
 Marking points in English for the parent: 1. Writes “beste”
@@ -560,7 +560,7 @@ Rules: spelling counts; a different single word is marked wrong.
 | ---------------------- | -------------------------------------------------------------- |
 | Question               | Watter woord is die voorsetsel? "Die kat slaap onder die bed." |
 | Model answer           | onder                                                          |
-| Marking points         | 1. Writes “onder”                                              |
+| Marking points         | 1. Skryf “onder”                                               |
 | Accepted typed answers | onder                                                          |
 
 Marking points in English for the parent: 1. Writes “onder”
@@ -576,7 +576,7 @@ Reading passage: opsom-wurmplaas (Bou jou eie wurmplaas).
 |                | Afrikaans                                                                                                                                                                                                                                                                                                                                                                                    |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Question       | Skryf op papier 'n puntsgewyse opsomming van die instruksies in “Bou jou eie wurmplaas” in 5 genommerde punte. Gee net die belangrikste stappe in die regte volgorde. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 60 tot 70 woorde in volsinne en in jou eie woorde.                                                                                                  |
-| Model answer   | 1. Kry twee bakke wat in mekaar pas, en laat 'n grootmens gaatjies in die boonste bak en deksel boor. 2. Maak 'n bed van klam koerantrepe en 'n bietjie grond. 3. Sit rooiwurms op die bed en maak toe. 4. Voer hulle weekliks met groente- en vrugteafval, maar nooit vleis, uie of lemoenskille nie. 5. Hou die wurmplaas koel en in die skadu, en oes die kompos na drie tot vier maande. |
+| Model answer   | 1. Kry twee bakke wat in mekaar pas, en laat 'n grootmens gaatjies in die boonste bak en deksel boor. 2. Maak 'n bed van klam koerantrepe en 'n bietjie grond. 3. Sit rooiwurms op die bed en maak toe. 4. Voer hulle weekliks met groente- en vrugteafval, maar nooit vleis, uie of lemoenskille nie. 5. Hou die wurmplaas koel en in die skadu, en oes die kompos ná drie tot vier maande. |
 | Marking points | 1. Twee bakke wat in mekaar pas; 'n grootmens boor gaatjies (bodem en deksel); 2. Bed van klam/nat koerantrepe met 'n bietjie grond; 3. Sit (rooi)wurms op die bed en maak toe; 4. Voer weekliks groente-/vrugteafval; geen vleis, uie of lemoenskille; 5. Koel plek in die skadu; kompos na 3 tot 4 maande uitskep                                                                          |
 
 Marking points in English for the parent: 1. Two containers that fit inside each other; an adult drills holes (bottom and lid); 2. Bed of damp/wet newspaper strips with a little soil; 3. Put the (red) worms on the bed and close it; 4. Feed vegetable/fruit scraps weekly; no meat, onions or orange peel; 5. Cool place in the shade; scoop out compost after 3 to 4 months

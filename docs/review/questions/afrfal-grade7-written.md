@@ -302,11 +302,11 @@ Marking points in English for the parent: 1. Onomatopoeia; 2. We hear the hooter
 
 Reading passage: t2-roman (Uit die roman 'Seun van die see').
 
-|                | Afrikaans                                                                                                   |
-| -------------- | ----------------------------------------------------------------------------------------------------------- |
-| Question       | “Die wind het sy oë laat traan, het hy vir homself gesê.” Wat was die eintlike rede vir Sipho se trane?     |
-| Model answer   | Hy het gehuil omdat hy bang en bekommerd was oor sy pa wie se boot laat was, maar hy wou dit nie erken nie. |
-| Marking points | 1. Hy was bang / bekommerd oor sy pa; 2. Hy wou nie erken dat hy huil nie                                   |
+|                | Afrikaans                                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question       | “Die wind het sy oë laat traan, het hy vir homself gesê.” Wat was die eintlike rede vir Sipho se trane?      |
+| Model answer   | Hy het gehuil omdat hy bang en bekommerd was oor sy pa, wie se boot laat was, maar hy wou dit nie erken nie. |
+| Marking points | 1. Hy was bang / bekommerd oor sy pa; 2. Hy wou nie erken dat hy huil nie                                    |
 
 Marking points in English for the parent: 1. He was scared / worried about his father; 2. He did not want to admit he was crying
 
@@ -469,7 +469,7 @@ Reading passage: t3-infografika (Infografika: Water in Suid-Afrika).
 
 |                | Afrikaans                                                                                            |
 | -------------- | ---------------------------------------------------------------------------------------------------- |
-| Question       | Volgens die infografika, wie gebruik die meeste water in Suid-Afrika, en watter wenk word gegee?     |
+| Question       | Wie gebruik volgens die infografika die meeste water in Suid-Afrika, en watter wenk word gegee?      |
 | Model answer   | Landbou gebruik die meeste (6 uit elke 10 liter). Wenk: draai die kraan toe as jy tande borsel.      |
 | Marking points | 1. Landbou (6 uit 10 liter); 2. Draai die kraan toe as jy tande borsel (of maak druppende krane reg) |
 
@@ -601,4 +601,4 @@ Rules: spelling slips go to the parent.
 
 Marking points in English for the parent: 1. Does Anele take the torch?
 
-Rules: spelling slips go to the parent.
+Rules: spelling slips go to the parent; punctuation counts.

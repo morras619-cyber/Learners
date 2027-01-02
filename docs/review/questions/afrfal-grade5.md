@@ -275,7 +275,7 @@ Written for this app, not copied from a book.
 
 ### Passage t4-grafiek
 
-**Graad 5B se gunsteling-vrugte**
+**Graad 5B se gunstelingvrugte**
 
 > Ons het elke leerder gevra: Watter vrug hou jy die meeste van? Elke leerder kon net een vrug kies.
 >
@@ -712,7 +712,7 @@ Written for this app, not copied from a book.
 | Partner 3             | Die vlieër haak in 'n boom vas.                                                                                                                                |
 | Answer                | Die wind waai baie hard. – Die tou breek.; Die tou breek. – Die vlieër haak in 'n boom vas.; Kagiso kan nie so hoog klim nie. – Oom Willem bring 'n lang leer. |
 | Hint                  | Wat gebeur daarna?                                                                                                                                             |
-| Why (after answering) | Die harde wind laat die tou breek; die tou breek, so die vlieër haak in die boom vas; Kagiso kan nie klim nie, so oom Willem bring 'n leer.                    |
+| Why (after answering) | Die harde wind laat die tou breek; die tou breek en dan haak die vlieër in die boom vas; Kagiso kan nie klim nie, dus bring oom Willem 'n leer.                |
 
 ### AFRFAL-G5-T1-02-03-Q2: Choose one
 
@@ -1591,14 +1591,14 @@ The gap is shown as `___`.
 
 ### AFRFAL-G5-T1-04-04-Q2: Word bank
 
-|                       | Afrikaans                                                                 |
-| --------------------- | ------------------------------------------------------------------------- |
-| Question              | Kyk, ___ son kom op!                                                      |
-| Option a ✔            | die                                                                       |
-| Option b              | 'n                                                                        |
-| Answer                | die                                                                       |
-| Hint                  | Daar is net een son.                                                      |
-| Why (after answering) | Ons praat van een bepaalde son, so ons gebruik die bepaalde lidwoord die. |
+|                       | Afrikaans                                                                     |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Question              | Kyk, ___ son kom op!                                                          |
+| Option a ✔            | die                                                                           |
+| Option b              | 'n                                                                            |
+| Answer                | die                                                                           |
+| Hint                  | Daar is net een son.                                                          |
+| Why (after answering) | Ons praat van een bepaalde son. Daarom gebruik ons die bepaalde lidwoord die. |
 
 The gap is shown as `___`.
 
@@ -1632,16 +1632,16 @@ The gap is shown as `___`.
 
 ### AFRFAL-G5-T1-04-04-Q5: Choose one
 
-|                       | Afrikaans                                              |
-| --------------------- | ------------------------------------------------------ |
-| Question              | Watter sin moet met 'n vraagteken eindig?              |
-| Option a ✔            | Hoe oud is Sipho                                       |
-| Option b              | Sipho is tien jaar oud                                 |
-| Option c              | Sit asseblief                                          |
-| Option d              | Wat 'n mooi dag                                        |
-| Answer                | Hoe oud is Sipho                                       |
-| Hint                  | Watter sin vra iets?                                   |
-| Why (after answering) | 'Hoe oud is Sipho' vra iets, so dit kry 'n vraagteken. |
+|                       | Afrikaans                                               |
+| --------------------- | ------------------------------------------------------- |
+| Question              | Watter sin moet met 'n vraagteken eindig?               |
+| Option a ✔            | Hoe oud is Sipho                                        |
+| Option b              | Sipho is tien jaar oud                                  |
+| Option c              | Sit asseblief                                           |
+| Option d              | Wat 'n mooi dag                                         |
+| Answer                | Hoe oud is Sipho                                        |
+| Hint                  | Watter sin vra iets?                                    |
+| Why (after answering) | 'Hoe oud is Sipho' vra iets. Dus kry dit 'n vraagteken. |
 
 ### AFRFAL-G5-T1-04-04-Q6: Word bank
 
@@ -1930,7 +1930,7 @@ The gap is shown as `___`.
 | Option d                         | donker en bewolk                                                                               |
 | Answer                           | sag en rustig                                                                                  |
 | Hint                             | Lees die reël voor dit. Wat het die wind net gedoen?                                           |
-| Why (after answering)            | Die wind lê stil, so die aand is stil en sag: fyn beteken hier sag en rustig.                  |
+| Why (after answering)            | Die wind lê stil. Daarom is die aand stil en sag: fyn beteken hier sag en rustig.              |
 | Mix-up if a: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik. |
 | Mix-up if c: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik. |
 | Mix-up if d: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik. |
@@ -2568,11 +2568,11 @@ The gap is shown as `___`.
 
 ## AFRFAL-G5-T2-04-02
 
-### AFRFAL-G5-T2-04-02-Q1: Choose one
+### AFRFAL-G5-T2-04-02-Q1v2: Choose one
 
 |                                   | Afrikaans                                                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Question                          | 'Die hond byt die man.' Watter sin is die lydende vorm?                                                     |
+| Question                          | 'Die hond byt die man.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?              |
 | Option a ✔                        | Die man word deur die hond gebyt.                                                                           |
 | Option b                          | Die hond word deur die man gebyt.                                                                           |
 | Option c                          | Die man byt die hond.                                                                                       |
@@ -2652,8 +2652,8 @@ The gap is shown as `___`.
 | Option c                          | Die tafel word gedek.                                                                                        |
 | Option d                          | Sipho word deur die tafel gedek.                                                                             |
 | Answer                            | Sipho dek die tafel.                                                                                         |
-| Hint                              | In die bedrywende vorm kom die doener eerste. Wie doen die bak?                                              |
-| Why (after answering)             | Sipho doen die werk, so hy kom eerste: Sipho dek die tafel. Die sin bly in die teenwoordige tyd.             |
+| Hint                              | In die bedrywende vorm kom die doener eerste. Wie doen die werk?                                             |
+| Why (after answering)             | Sipho doen die werk. Dus kom hy eerste: Sipho dek die tafel. Die sin bly in die teenwoordige tyd.            |
 | Mix-up if a: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).  |
 | Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').       |
 | Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').       |
@@ -3218,7 +3218,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                                                                                 |
 | --------------------- | ----------------------------------------------------------------------------------------- |
 | Passage               | t3-navorsing                                                                              |
-| Question              | Volgens die notas, watter soort volksverhaal is 'Hoekom die uil snags wakker is'?         |
+| Question              | Watter soort volksverhaal is 'Hoekom die uil snags wakker is' volgens die notas?          |
 | Option a ✔            | 'n mite                                                                                   |
 | Option b              | 'n fabel                                                                                  |
 | Option c              | 'n legende                                                                                |
@@ -3489,20 +3489,20 @@ The gap is shown as `___`.
 
 ### AFRFAL-G5-T3-02-05-Q6: Best explanation
 
-|                              | Afrikaans                                                                        |
-| ---------------------------- | -------------------------------------------------------------------------------- |
-| Passage                      | t3-gedig                                                                         |
-| Question                     | Hoekom lui daar geen wekker in die eerste reël nie?                              |
-| Option a                     | Omdat die wekker al lank stukkend is en nie meer werk nie                        |
-| Option b ✔                   | Omdat dit Saterdag is en daar nie skool is nie                                   |
-| Option c                     | Omdat Ma die wekker die vorige aand in die kas gesit het                         |
-| Option d                     | Omdat die son die wekker afgesit het                                             |
-| Answer                       | Omdat dit Saterdag is en daar nie skool is nie                                   |
-| Hint                         | Watter soort oggend is dit? Hoekom het 'n mens dan nie 'n wekker nodig nie?      |
-| Why (after answering)        | Dit is Saterdagoggend: daar is nie skool nie, so die wekker hoef nie te lui nie. |
-| Mix-up if a: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.        |
-| Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.        |
-| Mix-up if d: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.     |
+|                              | Afrikaans                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| Passage                      | t3-gedig                                                                             |
+| Question                     | Hoekom lui daar geen wekker in die eerste reël nie?                                  |
+| Option a                     | Omdat die wekker al lank stukkend is en nie meer werk nie                            |
+| Option b ✔                   | Omdat dit Saterdag is en daar nie skool is nie                                       |
+| Option c                     | Omdat Ma die wekker die vorige aand in die kas gesit het                             |
+| Option d                     | Omdat die son die wekker afgesit het                                                 |
+| Answer                       | Omdat dit Saterdag is en daar nie skool is nie                                       |
+| Hint                         | Watter soort oggend is dit? Hoekom het 'n mens dan nie 'n wekker nodig nie?          |
+| Why (after answering)        | Dit is Saterdagoggend: daar is nie skool nie. Daarom hoef die wekker nie te lui nie. |
+| Mix-up if a: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.            |
+| Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.            |
+| Mix-up if d: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.         |
 
 ### AFRFAL-G5-T3-02-05-Q7: Choose one
 
@@ -3606,7 +3606,7 @@ The gap is shown as `___`.
 | Option d              | Hoekom                                                                             |
 | Answer                | Wanneer                                                                            |
 | Hint                  | Die antwoord is 'n datum.                                                          |
-| Why (after answering) | Die antwoord is 'n datum, so ons vra Wanneer?                                      |
+| Why (after answering) | Die antwoord is 'n datum. Daarom vra ons: Wanneer?                                 |
 
 ### AFRFAL-G5-T3-04-01-Q6: Choose one
 
@@ -4135,7 +4135,7 @@ The gap is shown as `___`.
 | Option d                            | breeder                                                                                                                               |
 | Answer                              | breër                                                                                                                                 |
 | Hint                                | Die sin vergelyk twee dinge. Watter trap gebruik ons dan, en hoe word die woord gespel?                                               |
-| Why (after answering)               | Ons vergelyk twee dinge, so ons gebruik die vergrotende trap: breed - breër (die d val weg en ë kom in).                              |
+| Why (after answering)               | Ons vergelyk twee dinge. Daarom gebruik ons die vergrotende trap: breed - breër (die d val weg en ë kom in).                          |
 | Mix-up if a: DEGREE_INTENSIVE_MIXED | Verwar die trappe van vergelyking (groot, groter, grootste) met mekaar of met intensiewe vorme (yskoud, pikdonker).                   |
 | Mix-up if b: DEGREE_INTENSIVE_MIXED | Verwar die trappe van vergelyking (groot, groter, grootste) met mekaar of met intensiewe vorme (yskoud, pikdonker).                   |
 | Mix-up if d: COMPARATIVE_SPELLING   | Hou die basisvorm se spelling in die vergrotende of oortreffende trap waar 'n klank wegval of verander (breed - breër, goed - beter). |
@@ -4269,13 +4269,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G5-T3-04-05-Q8: True or false
 
-|                                | Afrikaans                                                                                                                       |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| Question                       | ''n Dapper held' is 'n oksimoron.                                                                                               |
-| Answer                         | Onwaar                                                                                                                          |
-| Hint                           | Pas die twee woorde by mekaar, of gaan hulle teen mekaar in?                                                                    |
-| Why (after answering)          | Onwaar. 'n Held is dapper, so die twee woorde pas goed saam. In 'n oksimoron gaan die woorde teen mekaar in, soos 'n bang held. |
-| Mix-up if true: OXYMORON_MIXED | Kies twee woorde wat goed saam pas, waar 'n oksimoron twee teenoorgestelde woorde saamsit.                                      |
+|                                | Afrikaans                                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | ''n Dapper held' is 'n oksimoron.                                                                                                |
+| Answer                         | Onwaar                                                                                                                           |
+| Hint                           | Pas die twee woorde by mekaar, of gaan hulle teen mekaar in?                                                                     |
+| Why (after answering)          | Onwaar. 'n Held is dapper. Die twee woorde pas dus goed saam. In 'n oksimoron gaan die woorde teen mekaar in, soos 'n bang held. |
+| Mix-up if true: OXYMORON_MIXED | Kies twee woorde wat goed saam pas, waar 'n oksimoron twee teenoorgestelde woorde saamsit.                                       |
 
 ## AFRFAL-G5-T4-02-01
 
@@ -4364,20 +4364,20 @@ The gap is shown as `___`.
 
 ### AFRFAL-G5-T4-02-01-Q6: Choose one
 
-|                                  | Afrikaans                                                                                         |
-| -------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Passage                          | t4-legende                                                                                        |
-| Question                         | 'Die mielies het verlep.' Wat beteken 'verlep'?                                                   |
-| Option a                         | Hulle het groot en groen gegroei.                                                                 |
-| Option b                         | Hulle is gepluk en verkoop.                                                                       |
-| Option c ✔                       | Hulle het droog en slap geword.                                                                   |
-| Option d                         | Hulle het mooi begin blom.                                                                        |
-| Answer                           | Hulle het droog en slap geword.                                                                   |
-| Hint                             | Wat het met die rivier gebeur net voor die mielies verlep het?                                    |
-| Why (after answering)            | Die rivier het opgedroog, so die mielies het nie water gekry nie. Hulle het droog en slap geword. |
-| Mix-up if a: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.    |
-| Mix-up if b: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.    |
-| Mix-up if d: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.    |
+|                                  | Afrikaans                                                                                             |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Passage                          | t4-legende                                                                                            |
+| Question                         | 'Die mielies het verlep.' Wat beteken 'verlep'?                                                       |
+| Option a                         | Hulle het groot en groen gegroei.                                                                     |
+| Option b                         | Hulle is gepluk en verkoop.                                                                           |
+| Option c ✔                       | Hulle het droog en slap geword.                                                                       |
+| Option d                         | Hulle het mooi begin blom.                                                                            |
+| Answer                           | Hulle het droog en slap geword.                                                                       |
+| Hint                             | Wat het met die rivier gebeur net voor die mielies verlep het?                                        |
+| Why (after answering)            | Die rivier het opgedroog. Daarom het die mielies nie water gekry nie. Hulle het droog en slap geword. |
+| Mix-up if a: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.        |
+| Mix-up if b: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.        |
+| Mix-up if d: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.        |
 
 ### AFRFAL-G5-T4-02-01-Q7: Put in order
 

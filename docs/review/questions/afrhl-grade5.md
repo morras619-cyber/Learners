@@ -194,7 +194,7 @@ Written for this app, not copied from a book.
 > My asem maak 'n wolkie\
 > wat die opkomende son groet.
 >
-> My vingers is soos yskasblokkies,\
+> My vingers is soos ysblokkies,\
 > my neus is rooi en nat,\
 > maar in my maag is Ma se pap\
 > 'n warm, tevrede kat.
@@ -562,10 +562,10 @@ Written for this app, not copied from a book.
 | Question              | Watter kenmerke van 'n sms kom in hierdie gesprek voor? Kies AL die regte antwoorde.                                          |
 | Option a ✔            | kort boodskappe                                                                                                               |
 | Option b ✔            | die tyd by elke boodskap                                                                                                      |
-| Option c ✔            | die naam van wie die boodskap stuur                                                                                           |
+| Option c ✔            | die naam van die persoon wat die boodskap stuur                                                                               |
 | Option d              | 'n onderwerpreël bo-aan                                                                                                       |
 | Option e              | 'n opskrif in groot hoofletters                                                                                               |
-| Answer                | kort boodskappe, die tyd by elke boodskap, die naam van wie die boodskap stuur                                                |
+| Answer                | kort boodskappe, die tyd by elke boodskap, die naam van die persoon wat die boodskap stuur                                    |
 | Hint                  | Vergelyk hierdie gesprek met 'n e-pos en 'n koerantberig. Wat is anders?                                                      |
 | Why (after answering) | Sms'e is kort, en elke boodskap wys wie dit stuur en hoe laat. 'n Onderwerpreël hoort by 'n e-pos, en 'n opskrif by 'n berig. |
 
@@ -1077,20 +1077,20 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G5-T1-02-05-Q5: Choose one
 
-|                              | Afrikaans                                                                              |
-| ---------------------------- | -------------------------------------------------------------------------------------- |
-| Passage                      | t1-reen                                                                                |
-| Question                     | Wat is die effek van die woorde 'Tik-tik-tik' aan die begin van die gedig?             |
-| Option a ✔                   | Die leser hoor amper die reën op die dak                                               |
-| Option b                     | Dit wys dat die reën reeds opgehou het                                                 |
-| Option c                     | Dit wys hoe laat dit volgens die horlosie is                                           |
-| Option d                     | Dit wys dat die dak van die huis stukkend is                                           |
-| Answer                       | Die leser hoor amper die reën op die dak                                               |
-| Hint                         | Lees die woorde hardop. Waaraan laat die klank 'n mens dink?                           |
-| Why (after answering)        | 'Tik-tik-tik' klink soos druppels op 'n sinkdak, so die leser kan die reën amper hoor. |
-| Mix-up if b: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.              |
-| Mix-up if c: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.           |
-| Mix-up if d: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.              |
+|                              | Afrikaans                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| Passage                      | t1-reen                                                                                 |
+| Question                     | Wat is die effek van die woorde 'Tik-tik-tik' aan die begin van die gedig?              |
+| Option a ✔                   | Die leser hoor amper die reën op die dak                                                |
+| Option b                     | Dit wys dat die reën reeds opgehou het                                                  |
+| Option c                     | Dit wys hoe laat dit volgens die horlosie is                                            |
+| Option d                     | Dit wys dat die dak van die huis stukkend is                                            |
+| Answer                       | Die leser hoor amper die reën op die dak                                                |
+| Hint                         | Lees die woorde hardop. Waaraan laat die klank 'n mens dink?                            |
+| Why (after answering)        | 'Tik-tik-tik' klink soos druppels op 'n sinkdak, dus kan die leser die reën amper hoor. |
+| Mix-up if b: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.               |
+| Mix-up if c: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.            |
+| Mix-up if d: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.               |
 
 ### AFRHL-G5-T1-02-05-Q6: Best explanation
 
@@ -1388,17 +1388,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G5-T1-04-02-Q6: Word bank
 
-|                                | Afrikaans                                                                                                                                         |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                       | Naledi wou buite speel, ___ dit het hard gereën.                                                                                                  |
-| Option a ✔                     | maar                                                                                                                                              |
-| Option b                       | omdat                                                                                                                                             |
-| Option c                       | of                                                                                                                                                |
-| Answer                         | maar                                                                                                                                              |
-| Hint                           | Pas die twee dele by mekaar, of werk hulle teen mekaar?                                                                                           |
-| Why (after answering)          | Die twee dele werk teen mekaar (sy wou speel, maar dit het gereën), so ons gebruik 'maar'. Ná 'omdat' sou die werkwoord aan die einde moes staan. |
-| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat').                     |
-| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis verbind nie (bv. 'maar' vir 'n teenstelling, 'want' vir 'n rede).                 |
+|                                | Afrikaans                                                                                                                                          |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Naledi wou buite speel, ___ dit het hard gereën.                                                                                                   |
+| Option a ✔                     | maar                                                                                                                                               |
+| Option b                       | omdat                                                                                                                                              |
+| Option c                       | of                                                                                                                                                 |
+| Answer                         | maar                                                                                                                                               |
+| Hint                           | Pas die twee dele by mekaar, of werk hulle teen mekaar?                                                                                            |
+| Why (after answering)          | Die twee dele werk teen mekaar (sy wou speel, maar dit het gereën), dus gebruik ons 'maar'. Ná 'omdat' sou die werkwoord aan die einde moes staan. |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat').                      |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis verbind nie (bv. 'maar' vir 'n teenstelling, 'want' vir 'n rede).                  |
 
 The gap is shown as `___`.
 
@@ -1418,18 +1418,18 @@ The gap is shown as `___`.
 | Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                 |
 | Mix-up if c: MEANING_RELATED | Kies 'n woord wat by die onderwerp pas, maar nie die betekenis het waarna die vraag vra nie. |
 
-### AFRHL-G5-T1-04-02-Q8: Choose one
+### AFRHL-G5-T1-04-02-Q8v2: Choose one
 
 |                             | Afrikaans                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------------ |
 | Question                    | Watter woord het vier lettergrepe?                                                               |
-| Option a ✔                  | watermeloen                                                                                      |
+| Option a ✔                  | televisie                                                                                        |
 | Option b                    | olifant                                                                                          |
 | Option c                    | sonneblom                                                                                        |
 | Option d                    | skoolbus                                                                                         |
-| Answer                      | watermeloen                                                                                      |
+| Answer                      | televisie                                                                                        |
 | Hint                        | Klap elke woord stadig uit.                                                                      |
-| Why (after answering)       | Wa-ter-me-loen het vier lettergrepe. O-li-fant en son-ne-blom het drie, en skool-bus het twee.   |
+| Why (after answering)       | Te-le-vi-sie het vier lettergrepe. O-li-fant en son-ne-blom het drie, en skool-bus het twee.     |
 | Mix-up if b: SYLLABLE_COUNT | Tel of breek die lettergrepe van 'n woord op 'n ander plek as waar ons dit uitspreek en verdeel. |
 | Mix-up if c: SYLLABLE_COUNT | Tel of breek die lettergrepe van 'n woord op 'n ander plek as waar ons dit uitspreek en verdeel. |
 | Mix-up if d: SYLLABLE_COUNT | Tel of breek die lettergrepe van 'n woord op 'n ander plek as waar ons dit uitspreek en verdeel. |
@@ -1508,7 +1508,7 @@ The gap is shown as `___`.
 | Option d                 | Hulle bak nou 'n koek.                                                                                                        |
 | Answer                   | Hulle sal 'n koek bak.                                                                                                        |
 | Hint                     | Die toekomende tyd praat van wat nog gaan gebeur.                                                                             |
-| Why (after answering)    | Hulle sal 'n koek bak: 'sal' kom na die onderwerp en 'bak' aan die einde.                                                     |
+| Why (after answering)    | Hulle sal 'n koek bak: 'sal' kom ná die onderwerp en 'bak' aan die einde.                                                     |
 | Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
 | Mix-up if c: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
@@ -1736,7 +1736,7 @@ The gap is shown as `___`.
 | Question                           | Die sin 'Wanneer begin die konsert' moet met 'n vraagteken eindig.                                                         |
 | Answer                             | Waar                                                                                                                       |
 | Hint                               | Vra die sin iets, of sê dit iets?                                                                                          |
-| Why (after answering)              | Waar: die sin begin met die vraagwoord 'Wanneer' en vra iets, so dit eindig met 'n vraagteken.                             |
+| Why (after answering)              | Waar: die sin begin met die vraagwoord 'Wanneer' en vra iets, dus eindig dit met 'n vraagteken.                            |
 | Mix-up if false: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, kommapunt, aanhalingstekens) en waar elkeen kom. |
 
 ### AFRHL-G5-T1-04-04-Q8: Put in order
@@ -2514,16 +2514,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G5-T2-04-01-Q2: Choose one
 
-|                       | Afrikaans                                                                 |
-| --------------------- | ------------------------------------------------------------------------- |
-| Question              | Wat is die voorletters van Johannes Petrus Botha?                         |
-| Option a ✔            | J.P.                                                                      |
-| Option b              | J.P.B.                                                                    |
-| Option c              | J.                                                                        |
-| Option d              | P.B.                                                                      |
-| Answer                | J.P.                                                                      |
-| Hint                  | Voorletters is die eerste letters van die voorname.                       |
-| Why (after answering) | Die voorname is Johannes Petrus, so die voorletters is J.P. (J.P. Botha). |
+|                       | Afrikaans                                                                  |
+| --------------------- | -------------------------------------------------------------------------- |
+| Question              | Wat is die voorletters van Johannes Petrus Botha?                          |
+| Option a ✔            | J.P.                                                                       |
+| Option b              | J.P.B.                                                                     |
+| Option c              | J.                                                                         |
+| Option d              | P.B.                                                                       |
+| Answer                | J.P.                                                                       |
+| Hint                  | Voorletters is die eerste letters van die voorname.                        |
+| Why (after answering) | Die voorname is Johannes Petrus, dus is die voorletters J.P. (J.P. Botha). |
 
 ### AFRHL-G5-T2-04-01-Q3: Choose one
 
@@ -2606,7 +2606,7 @@ The gap is shown as `___`.
 | Question                            | Die sin 'Die hond blaf hard.' is 'n saamgestelde sin.                                                                                                        |
 | Answer                              | Onwaar                                                                                                                                                       |
 | Hint                                | Tel hoeveel keer iemand of iets in die sin iets doen.                                                                                                        |
-| Why (after answering)               | Nie waar nie: die sin het net een gesegde (blaf), so dit is 'n enkelvoudige sin.                                                                             |
+| Why (after answering)               | Nie waar nie: die sin het net een gesegde (blaf), dus is dit 'n enkelvoudige sin.                                                                            |
 | Mix-up if true: SENTENCE_TYPE_MIXED | Verwar die soorte sinne: enkelvoudige sin (een gesegde), saamgestelde sin (twee hoofsinne met 'n voegwoord) en komplekse sin (met 'n bysin, bv. ná 'omdat'). |
 
 ## AFRHL-G5-T2-04-02
@@ -2656,12 +2656,12 @@ The gap is shown as `___`.
 | Hint                  | Lees die sin stadig hardop.                                                  |
 | Why (after answering) | Die ellips laat die leser wag: dit skep 'n pouse en spanning.                |
 
-### AFRHL-G5-T2-04-02-Q4: Choose one
+### AFRHL-G5-T2-04-02-Q4v2: Choose one
 
 |                                   | Afrikaans                                                                                                                  |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Question                          | Verander na die bedrywende vorm: Die venster is deur die bal gebreek.                                                      |
-| Option a                          | Die venster het die bal gebreek.                                                                                           |
+| Option a                          | Die venster is die bal gebreek.                                                                                            |
 | Option b ✔                        | Die bal het die venster gebreek.                                                                                           |
 | Option c                          | Die bal is deur die venster gebreek.                                                                                       |
 | Option d                          | Die bal sal die venster breek.                                                                                             |
@@ -2832,7 +2832,7 @@ The gap is shown as `___`.
 | Option d                            | Die hond blaf.                                                                                                                                     |
 | Answer                              | Saans staan die maan laag.                                                                                                                         |
 | Hint                                | Luister na die klinkers, nie die eerste letters nie.                                                                                               |
-| Why (after answering)               | Saans, staan, maan, laag: die aa-klank herhaal. 'Bennie bak bruin brood' is alliterasie.                                                           |
+| Why (after answering)               | Saans, staan, maan, laag: die aa-klank word herhaal. 'Bennie bak bruin brood' is alliterasie.                                                      |
 | Mix-up if b: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 | Mix-up if c: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 | Mix-up if d: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
@@ -2880,7 +2880,7 @@ The gap is shown as `___`.
 | Option d                            | Die herfsblare is geel soos botter.                                                                                                                |
 | Answer                              | Sewe sakke suiker staan in die stoor.                                                                                                              |
 | Hint                                | Luister na die eerste klank van die woorde in elke reël.                                                                                           |
-| Why (after answering)               | Sewe, sakke, suiker, staan, stoor: die s-klank herhaal aan die begin van woorde. Dit is alliterasie.                                               |
+| Why (after answering)               | Sewe, sakke, suiker, staan, stoor: die s-klank word herhaal aan die begin van woorde. Dit is alliterasie.                                          |
 | Mix-up if a: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 | Mix-up if c: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 | Mix-up if d: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
@@ -2979,7 +2979,7 @@ The gap is shown as `___`.
 | Option d                               | "Pa sê" hy sal laat wees.                                                                                                        |
 | Answer                                 | Pa sê: "Ek sal laat wees."                                                                                                       |
 | Hint                                   | In direkte rede staan Pa se presiese woorde tussen aanhalingstekens.                                                             |
-| Why (after answering)                  | Pa praat self, so 'hy' word 'ek', en sy woorde kom tussen aanhalingstekens.                                                      |
+| Why (after answering)                  | Pa praat self, dus word 'hy' 'ek', en sy woorde kom tussen aanhalingstekens.                                                     |
 | Mix-up if b: REPORTED_SPEECH_UNCHANGED | Hou die spreker se presiese woorde (ek, jy, aanhalingstekens) of woordorde wanneer direkte rede na indirekte rede verander word. |
 | Mix-up if c: REPORTED_SPEECH_UNCHANGED | Hou die spreker se presiese woorde (ek, jy, aanhalingstekens) of woordorde wanneer direkte rede na indirekte rede verander word. |
 | Mix-up if d: REPORTED_SPEECH_UNCHANGED | Hou die spreker se presiese woorde (ek, jy, aanhalingstekens) of woordorde wanneer direkte rede na indirekte rede verander word. |
@@ -3198,7 +3198,7 @@ The gap is shown as `___`.
 | Option d                         | hees en seer geword                                                                                                                |
 | Answer                           | hard en ver weerklink                                                                                                              |
 | Hint                             | Lees die volgende sin: wat kon almal vir die eerste keer doen?                                                                     |
-| Why (after answering)            | In die stil nag het Uil se stem oor die hele vallei geklink, so almal kon hom hoor: dit het weergalm.                              |
+| Why (after answering)            | In die stil nag het Uil se stem oor die hele vallei geklink, dus kon almal hom hoor: dit het weergalm.                             |
 | Mix-up if b: CONTEXT_CLUE_MISSED | Gee 'n woord 'n betekenis (soms 'n ander betekenis van dieselfde woord) sonder om die leidrade in die sinne rondom dit te gebruik. |
 | Mix-up if c: CONTEXT_CLUE_MISSED | Gee 'n woord 'n betekenis (soms 'n ander betekenis van dieselfde woord) sonder om die leidrade in die sinne rondom dit te gebruik. |
 | Mix-up if d: CONTEXT_CLUE_MISSED | Gee 'n woord 'n betekenis (soms 'n ander betekenis van dieselfde woord) sonder om die leidrade in die sinne rondom dit te gebruik. |
@@ -3254,7 +3254,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                     |
 | ------------------------ | ----------------------------------------------------------------------------- |
 | Passage                  | t3-navorsing                                                                  |
-| Question                 | In wat word 'n drama verdeel?                                                 |
+| Question                 | Waarin word 'n drama verdeel?                                                 |
 | Option a ✔               | tonele                                                                        |
 | Option b                 | strofes                                                                       |
 | Option c                 | hoofstukke                                                                    |
@@ -3276,7 +3276,7 @@ The gap is shown as `___`.
 | Option c              | 'n tabel met temperature                                                                                         |
 | Option d              | 'n landkaart                                                                                                     |
 | Answer                | 'n vloeidiagram                                                                                                  |
-| Hint                  | Watter een wys stappe of gebeure met pyltjies na mekaar?                                                         |
+| Hint                  | Watter een wys stappe of gebeure met pyltjies ná mekaar?                                                         |
 | Why (after answering) | 'n Vloeidiagram (volgordegrafiek) wys gebeure in volgorde, met pyltjies van een na die volgende.                 |
 
 ### AFRHL-G5-T3-02-02-Q4: Choose one
@@ -3506,13 +3506,13 @@ The gap is shown as `___`.
 |                              | Afrikaans                                                                       |
 | ---------------------------- | ------------------------------------------------------------------------------- |
 | Passage                      | t3-gedig                                                                        |
-| Question                     | 'My vingers is soos yskasblokkies.' Wat sê dit oor die spreker se vingers?      |
+| Question                     | 'My vingers is soos ysblokkies.' Wat sê dit oor die spreker se vingers?         |
 | Option a ✔                   | Hulle is baie koud                                                              |
 | Option b                     | Hulle is vierkantig                                                             |
 | Option c                     | Hulle is in die yskas                                                           |
 | Option d                     | Hulle is warm                                                                   |
 | Answer                       | Hulle is baie koud                                                              |
-| Hint                         | Hoe voel 'n yskasblokkie?                                                       |
+| Hint                         | Hoe voel 'n ysblokkie?                                                          |
 | Why (after answering)        | Die vergelyking wys die vingers is ysig koud. Dit is nie regtig ysblokkies nie. |
 | Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.    |
 | Mix-up if c: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.    |
@@ -3692,7 +3692,7 @@ The gap is shown as `___`.
 | Option d                             | ooge                                                                                              |
 | Answer                               | oë                                                                                                |
 | Hint                                 | Dink aan 'n woord soos 'hoog': ons sê 'hoë berge'.                                                |
-| Why (after answering)                | Oog word oë: die g val weg en die trema (ë) wys waar die nuwe lettergreep begin.                  |
+| Why (after answering)                | Oog word oë: die g val weg en die deelteken (ë) wys waar die nuwe lettergreep begin.              |
 | Mix-up if a: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 | Mix-up if b: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 | Mix-up if d: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
@@ -4037,7 +4037,7 @@ The gap is shown as `___`.
 | Question                               | 'Vol' en 'leeg' is antonieme.                                                                            |
 | Answer                                 | Waar                                                                                                     |
 | Hint                                   | Is die betekenisse dieselfde of teenoorgesteld?                                                          |
-| Why (after answering)                  | Waar: 'n vol bottel en 'n leë bottel is teenoorgesteldes, so 'vol' en 'leeg' is antonieme.               |
+| Why (after answering)                  | Waar: 'n vol bottel en 'n leë bottel is teenoorgesteldes, dus is 'vol' en 'leeg' antonieme.              |
 | Mix-up if false: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse). |
 
 ### AFRHL-G5-T3-04-03-Q7: Word bank
@@ -4066,7 +4066,7 @@ The gap is shown as `___`.
 | Option c                 | Die kinders sal vinnig huis toe loop.                                                                                         |
 | Option d                 | Die kinders het vinnig huis toe loop.                                                                                         |
 | Answer                   | Die kinders het vinnig huis toe geloop.                                                                                       |
-| Hint                     | In die verlede tyd kom 'het' na die onderwerp. Waar staan die ander werkwoord?                                                |
+| Hint                     | In die verlede tyd kom 'het' ná die onderwerp. Waar staan die ander werkwoord?                                                |
 | Why (after answering)    | Die kinders het vinnig huis toe geloop: 'het' kom ná die onderwerp, en 'geloop' (met ge-) staan aan die einde.                |
 | Mix-up if a: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
@@ -4231,7 +4231,7 @@ The gap is shown as `___`.
 | Question                             | In die sin "Die hoender lê 'n eier." is "die hoender" die onderwerp.                                                        |
 | Answer                               | Waar                                                                                                                        |
 | Hint                                 | Vra: wie doen die handeling in die sin?                                                                                     |
-| Why (after answering)                | Waar: die hoender doen die handeling (lê), so 'die hoender' is die onderwerp. Die voorwerp is 'n eier.                      |
+| Why (after answering)                | Waar: die hoender doen die handeling (lê), dus is 'die hoender' die onderwerp. Die voorwerp is 'n eier.                     |
 | Mix-up if false: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
 
 ### AFRHL-G5-T3-04-04-Q7: Choose one
@@ -4295,15 +4295,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G5-T3-04-05-Q3: Choose one
 
-|                       | Afrikaans                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------ |
-| Question              | In watter sin is die kommapunt (;) reg gebruik?                                      |
-| Option a ✔            | Dit het die hele nag gereën; die strate was vol water.                               |
-| Option b              | Dit het; die hele nag gereën.                                                        |
-| Option c              | Dit het die hele nag; gereën.                                                        |
-| Answer                | Dit het die hele nag gereën; die strate was vol water.                               |
-| Hint                  | 'n Kommapunt verbind twee volledige sinne wat bymekaar hoort.                        |
-| Why (after answering) | Albei dele is volledige sinne oor dieselfde idee, so 'n kommapunt kan hulle verbind. |
+|                       | Afrikaans                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------- |
+| Question              | In watter sin is die kommapunt (;) reg gebruik?                                       |
+| Option a ✔            | Dit het die hele nag gereën; die strate was vol water.                                |
+| Option b              | Dit het; die hele nag gereën.                                                         |
+| Option c              | Dit het die hele nag; gereën.                                                         |
+| Answer                | Dit het die hele nag gereën; die strate was vol water.                                |
+| Hint                  | 'n Kommapunt verbind twee volledige sinne wat bymekaar hoort.                         |
+| Why (after answering) | Albei dele is volledige sinne oor dieselfde idee, dus kan 'n kommapunt hulle verbind. |
 
 ### AFRHL-G5-T3-04-05-Q4: Choose one
 
@@ -4331,7 +4331,7 @@ The gap is shown as `___`.
 | Option c ✔                          | klein                                                                                                                                              |
 | Answer                              | klein                                                                                                                                              |
 | Hint                                | 'n Oksimoron sit twee woorde saam wat teen mekaar werk.                                                                                            |
-| Why (after answering)               | 'n Reus is baie groot, so 'klein reus' sit twee teenoorgestelde idees saam. 'Groot' en 'sterk' pas net by 'n reus.                                 |
+| Why (after answering)               | 'n Reus is baie groot, dus sit 'klein reus' twee teenoorgestelde idees saam. 'Groot' en 'sterk' pas net by 'n reus.                                |
 | Mix-up if a: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 | Mix-up if b: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 
@@ -4681,10 +4681,10 @@ The gap is shown as `___`.
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | t4-water                                                                     |
 | Question                 | Wat sal die gesin die meeste help om minder water te gebruik?                |
-| Option a ✔               | Korter storte neem, want stort gebruik die meeste water                      |
+| Option a ✔               | Korter stort, want stort gebruik die meeste water                            |
 | Option b                 | Minder water drink, want dit gebruik die meeste                              |
 | Option c                 | Ophou om skottelgoed te was, want dit gebruik die meeste                     |
-| Answer                   | Korter storte neem, want stort gebruik die meeste water                      |
+| Answer                   | Korter stort, want stort gebruik die meeste water                            |
 | Hint                     | Waar kan hulle die meeste spaar?                                             |
 | Why (after answering)    | Die grootste besparing kom waar die meeste water gebruik word: by die stort. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.    |
@@ -4863,7 +4863,7 @@ The gap is shown as `___`.
 | Option d                         | het gehou                                                                                                                   |
 | Answer                           | die bure                                                                                                                    |
 | Hint                             | Vra: wie het die handeling gedoen? Die onderwerp staan nie altyd eerste nie.                                                |
-| Why (after answering)            | Die bure het die partytjie gehou, so 'die bure' is die onderwerp. 'Gister' sê net wanneer.                                  |
+| Why (after answering)            | Die bure het die partytjie gehou, dus is 'die bure' die onderwerp. 'Gister' sê net wanneer.                                 |
 | Mix-up if b: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
 | Mix-up if c: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
 | Mix-up if d: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
@@ -4998,7 +4998,7 @@ The gap is shown as `___`.
 | Question                              | 'Begin' en 'eindig' is sinonieme.                                                                        |
 | Answer                                | Onwaar                                                                                                   |
 | Hint                                  | Beteken die twee woorde dieselfde, of die teenoorgestelde?                                               |
-| Why (after answering)                 | Nie waar nie: 'begin' en 'eindig' het teenoorgestelde betekenisse, so hulle is antonieme.                |
+| Why (after answering)                 | Nie waar nie: 'begin' en 'eindig' het teenoorgestelde betekenisse, dus is hulle antonieme.               |
 | Mix-up if true: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse). |
 
 ### AFRHL-G5-T4-04-02-Q8: Choose one

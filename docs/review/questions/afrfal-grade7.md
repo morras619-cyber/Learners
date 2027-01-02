@@ -746,21 +746,21 @@ Written for this app, not copied from a book.
 | Mix-up if b: STRUCTURE_MIXED        | Verwar die dele van 'n gedig se bou: reëls, strofes en refrein, of tel hulle anders.                                                               |
 | Mix-up if d: SOUND_DEVICE_MIXED     | Verwar klankstylfigure (alliterasie, assonansie, rym, onomatopee of klanknabootsing) met beeldspraak soos die vergelyking.                         |
 
-### AFRFAL-G7-T1-02-02-Q7: Match
+### AFRFAL-G7-T1-02-02-Q7v2: Match
 
-|                       | Afrikaans                                                                                                                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-strokie                                                                                                                                                                                   |
-| Question              | Pas elke deel van die strokiesprent by wat dit vir die leser wys.                                                                                                                            |
-| Option a              | die spraakborrel in prent 1                                                                                                                                                                  |
-| Option b              | Nadia se frons in prent 2                                                                                                                                                                    |
-| Option c              | Bongi se oop mond in prent 3                                                                                                                                                                 |
-| Partner 1             | dat sy verbaas is oor iets wat sy sien                                                                                                                                                       |
-| Partner 2             | wat Nadia hardop sê                                                                                                                                                                          |
-| Partner 3             | dat sy nie tevrede is met die foto nie                                                                                                                                                       |
-| Answer                | die spraakborrel in prent 1 – wat Nadia hardop sê; Nadia se frons in prent 2 – dat sy nie tevrede is met die foto nie; Bongi se oop mond in prent 3 – dat sy verbaas is oor iets wat sy sien |
-| Hint                  | Dink aan wat woorde, gesigsuitdrukkings en lyftaal in 'n strokiesprent elk wys.                                                                                                              |
-| Why (after answering) | 'n Spraakborrel wys wat iemand sê. 'n Frons wys iemand is ontevrede. 'n Oop mond en 'n wysende vinger wys verbasing.                                                                         |
+|                       | Afrikaans                                                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Passage               | t1-strokie                                                                                                                                                                                 |
+| Question              | Pas elke deel van die strokiesprent by wat dit vir die leser wys.                                                                                                                          |
+| Option a              | die spraakborrel in prent 1                                                                                                                                                                |
+| Option b              | Emma se frons in prent 2                                                                                                                                                                   |
+| Option c              | Bongi se oop mond in prent 3                                                                                                                                                               |
+| Partner 1             | dat sy verbaas is oor iets wat sy sien                                                                                                                                                     |
+| Partner 2             | wat Emma hardop sê                                                                                                                                                                         |
+| Partner 3             | dat sy nie tevrede is met die foto nie                                                                                                                                                     |
+| Answer                | die spraakborrel in prent 1 – wat Emma hardop sê; Emma se frons in prent 2 – dat sy nie tevrede is met die foto nie; Bongi se oop mond in prent 3 – dat sy verbaas is oor iets wat sy sien |
+| Hint                  | Dink aan wat woorde, gesigsuitdrukkings en lyftaal in 'n strokiesprent elk wys.                                                                                                            |
+| Why (after answering) | 'n Spraakborrel wys wat iemand sê. 'n Frons wys iemand is ontevrede. 'n Oop mond en 'n wysende vinger wys verbasing.                                                                       |
 
 ### AFRFAL-G7-T1-02-02-Q8: Choose one
 
@@ -862,13 +862,13 @@ Written for this app, not copied from a book.
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Passage                       | t1-roman                                                                                                                                                           |
 | Question                      | Wat sal waarskynlik Saterdag gebeur?                                                                                                                               |
-| Option a ✔                    | Die span sal saam hard teen Rivierkant probeer.                                                                                                                    |
+| Option a ✔                    | Die span sal saam hul bes doen teen Rivierkant.                                                                                                                    |
 | Option b                      | Die span sal opgee en nie Saterdag speel nie.                                                                                                                      |
 | Option c                      | Afrigter Mabaso sal vir elke speler nuwe skoene koop.                                                                                                              |
 | Option d                      | Jaco sal Saterdag vir Rivierkant gaan speel.                                                                                                                       |
-| Answer                        | Die span sal saam hard teen Rivierkant probeer.                                                                                                                    |
+| Answer                        | Die span sal saam hul bes doen teen Rivierkant.                                                                                                                    |
 | Hint                          | Wat doen die spelers in die laaste paragraaf? Wat sê dit oor hoe hulle Saterdag sal speel?                                                                         |
-| Why (after answering)         | Al die spelers sit hul hande op die afrigter s'n: hulle staan saam. Daarom sal hulle waarskynlik saam hard probeer. Die teks sê niks van opgee of nuwe skoene nie. |
+| Why (after answering)         | Al die spelers sit hul hande op die afrigter s'n: hulle staan saam. Daarom sal hulle waarskynlik saam hul bes doen. Die teks sê niks van opgee of nuwe skoene nie. |
 | Mix-up if b: PREDICTION_MIXED | Maak 'n voorspelling wat nie pas by wat die teks al gesê of gewys het nie.                                                                                         |
 | Mix-up if c: PREDICTION_MIXED | Maak 'n voorspelling wat nie pas by wat die teks al gesê of gewys het nie.                                                                                         |
 | Mix-up if d: PREDICTION_MIXED | Maak 'n voorspelling wat nie pas by wat die teks al gesê of gewys het nie.                                                                                         |
@@ -892,20 +892,20 @@ Written for this app, not copied from a book.
 
 ### AFRFAL-G7-T1-02-03-Q8: Best explanation
 
-|                            | Afrikaans                                                                                                                                        |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Passage                    | t1-roman                                                                                                                                         |
-| Question                   | Hoekom sê Afrigter Mabaso: 'Maar hulle het nog nooit teen hierdie span gespeel nie'?                                                             |
-| Option a                   | Omdat hy dink Rivierkant sal Saterdag nie opdaag nie                                                                                             |
-| Option b                   | Omdat hy wil hê die spelers moet eers nuwe toerusting koop                                                                                       |
-| Option c ✔                 | Omdat hy wil hê sy spelers moet glo dat hulle 'n kans het                                                                                        |
-| Option d                   | Omdat Rivierkant verlede jaar al hul wedstryde verloor het                                                                                       |
-| Answer                     | Omdat hy wil hê sy spelers moet glo dat hulle 'n kans het                                                                                        |
-| Hint                       | Jaco het pas gesê die span gaan pak kry. Wat wil die afrigter met sy antwoord bereik?                                                            |
-| Why (after answering)      | Die afrigter antwoord op Jaco se moedeloosheid. Hy wil die span moed gee: Rivierkant het nog nooit teen hulle gespeel nie, so alles is moontlik. |
-| Mix-up if a: NOT_IN_TEXT   | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                                        |
-| Mix-up if b: NOT_IN_TEXT   | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                                        |
-| Mix-up if d: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.                                                                        |
+|                            | Afrikaans                                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                    | t1-roman                                                                                                                                          |
+| Question                   | Hoekom sê Afrigter Mabaso: 'Maar hulle het nog nooit teen hierdie span gespeel nie'?                                                              |
+| Option a                   | Omdat hy dink Rivierkant sal Saterdag nie opdaag nie                                                                                              |
+| Option b                   | Omdat hy wil hê die spelers moet eers nuwe toerusting koop                                                                                        |
+| Option c ✔                 | Omdat hy wil hê sy spelers moet glo dat hulle 'n kans het                                                                                         |
+| Option d                   | Omdat Rivierkant verlede jaar al hul wedstryde verloor het                                                                                        |
+| Answer                     | Omdat hy wil hê sy spelers moet glo dat hulle 'n kans het                                                                                         |
+| Hint                       | Jaco het pas gesê die span gaan pak kry. Wat wil die afrigter met sy antwoord bereik?                                                             |
+| Why (after answering)      | Die afrigter antwoord op Jaco se moedeloosheid. Hy wil die span moed gee: Rivierkant het nog nooit teen hulle gespeel nie. Alles is dus moontlik. |
+| Mix-up if a: NOT_IN_TEXT   | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                                         |
+| Mix-up if b: NOT_IN_TEXT   | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                                         |
+| Mix-up if d: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.                                                                         |
 
 ## AFRFAL-G7-T1-02-04
 
@@ -1386,16 +1386,16 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T1-04-02-Q5: Choose one
 
-|                       | Afrikaans                                                             |
-| --------------------- | --------------------------------------------------------------------- |
-| Question              | In watter sin is die punktuasie reg?                                  |
-| Option a ✔            | Waar is Thabo se tas?                                                 |
-| Option b              | Waar is Thabo se tas.                                                 |
-| Option c              | Waar is Thabo se tas!                                                 |
-| Option d              | Waar, is Thabo se tas                                                 |
-| Answer                | Waar is Thabo se tas?                                                 |
-| Hint                  | Kyk na die leesteken aan die einde van die vraag.                     |
-| Why (after answering) | 'Waar is Thabo se tas?' is 'n vraag, so dit eindig met 'n vraagteken. |
+|                       | Afrikaans                                                                 |
+| --------------------- | ------------------------------------------------------------------------- |
+| Question              | In watter sin is die punktuasie reg?                                      |
+| Option a ✔            | Waar is Thabo se tas?                                                     |
+| Option b              | Waar is Thabo se tas.                                                     |
+| Option c              | Waar is Thabo se tas!                                                     |
+| Option d              | Waar, is Thabo se tas                                                     |
+| Answer                | Waar is Thabo se tas?                                                     |
+| Hint                  | Kyk na die leesteken aan die einde van die vraag.                         |
+| Why (after answering) | 'Waar is Thabo se tas?' is 'n vraag. Daarom eindig dit met 'n vraagteken. |
 
 ### AFRFAL-G7-T1-04-02-Q6: Choose one
 
@@ -1792,18 +1792,18 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T1-04-05-Q3: Choose one
 
-|                           | Afrikaans                                                                                    |
-| ------------------------- | -------------------------------------------------------------------------------------------- |
-| Question                  | Watter sin gebruik emotiewe (gevoels)taal om jou te oortuig?                                 |
-| Option a ✔                | Hierdie arme, eensame hondjies smeek vir 'n warm huis!                                       |
-| Option b                  | Die hondeskuiling het 20 honde.                                                              |
-| Option c                  | Die skuiling is oop van 08:00 tot 17:00.                                                     |
-| Option d                  | Honde het voedsel en water nodig.                                                            |
-| Answer                    | Hierdie arme, eensame hondjies smeek vir 'n warm huis!                                       |
-| Hint                      | Watter sin probeer jou laat iets voel?                                                       |
-| Why (after answering)     | Die woorde 'arme', 'eensame' en 'smeek' wil die leser jammer laat kry: dit is emotiewe taal. |
-| Mix-up if b: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).          |
-| Mix-up if c: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).          |
+|                           | Afrikaans                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                  | Watter sin gebruik emotiewe (gevoels)taal om jou te oortuig?                                                 |
+| Option a ✔                | Hierdie arme, eensame hondjies smeek vir 'n warm huis!                                                       |
+| Option b                  | Die hondeskuiling het 20 honde.                                                                              |
+| Option c                  | Die skuiling is oop van 08:00 tot 17:00.                                                                     |
+| Option d                  | Honde het voedsel en water nodig.                                                                            |
+| Answer                    | Hierdie arme, eensame hondjies smeek vir 'n warm huis!                                                       |
+| Hint                      | Watter sin probeer jou laat iets voel?                                                                       |
+| Why (after answering)     | Die woorde 'arme', 'eensame' en 'smeek' wil hê die leser moet die hondjies jammer kry: dit is emotiewe taal. |
+| Mix-up if b: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).                          |
+| Mix-up if c: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).                          |
 
 ### AFRFAL-G7-T1-04-05-Q4: Choose one
 
@@ -2211,20 +2211,20 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T2-02-03-Q6: Best explanation
 
-|                                 | Afrikaans                                                                                                                            |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Passage                         | t2-spotprent                                                                                                                         |
-| Question                        | Wat is die intensie (doel) van die spotprenttekenaar?                                                                                |
-| Option a ✔                      | Om te wys dat 'n fiets in spitsuur soms vinniger is as 'n motor                                                                      |
-| Option b                        | Om te wys dat seuns nie op besige paaie mag fietsry nie                                                                              |
-| Option c                        | Om te wys hoe 'n mens 'n motor in druk verkeer bestuur                                                                               |
-| Option d                        | Om te wys dat die man se horlosie stukkend is                                                                                        |
-| Answer                          | Om te wys dat 'n fiets in spitsuur soms vinniger is as 'n motor                                                                      |
-| Hint                            | Vergelyk die man in die motor met die seun op die fiets. Wat wil die tekenaar hê die leser moet raaksien?                            |
-| Why (after answering)           | Die motors staan stil, maar die seun ry vinnig verby. Die tekenaar wil laat dink: soms is 'n fiets in spitsuur vinniger as 'n motor. |
-| Mix-up if b: NOT_IN_TEXT        | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                            |
-| Mix-up if c: TEXT_PURPOSE_MIXED | Verwar die doel van 'n teks (inlig, oorreed, uitnooi, vermaak) met iets anders wat in die teks staan.                                |
-| Mix-up if d: LITERAL_READING    | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                         |
+|                                 | Afrikaans                                                                                                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t2-spotprent                                                                                                                                   |
+| Question                        | Wat is die intensie (doel) van die spotprenttekenaar?                                                                                          |
+| Option a ✔                      | Om te wys dat 'n fiets in spitsuur soms vinniger is as 'n motor                                                                                |
+| Option b                        | Om te wys dat seuns nie op besige paaie mag fietsry nie                                                                                        |
+| Option c                        | Om te wys hoe 'n mens 'n motor in druk verkeer bestuur                                                                                         |
+| Option d                        | Om te wys dat die man se horlosie stukkend is                                                                                                  |
+| Answer                          | Om te wys dat 'n fiets in spitsuur soms vinniger is as 'n motor                                                                                |
+| Hint                            | Vergelyk die man in die motor met die seun op die fiets. Wat wil die tekenaar hê die leser moet raaksien?                                      |
+| Why (after answering)           | Die motors staan stil, maar die seun ry vinnig verby. Die tekenaar wil die leser laat dink: soms is 'n fiets in spitsuur vinniger as 'n motor. |
+| Mix-up if b: NOT_IN_TEXT        | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                                      |
+| Mix-up if c: TEXT_PURPOSE_MIXED | Verwar die doel van 'n teks (inlig, oorreed, uitnooi, vermaak) met iets anders wat in die teks staan.                                          |
+| Mix-up if d: LITERAL_READING    | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                                   |
 
 ### AFRFAL-G7-T2-02-03-Q7: Choose one
 
@@ -2567,7 +2567,7 @@ The gap is shown as `___`.
 | Option d              | voet-pad                                                                              |
 | Answer                | na-aap                                                                                |
 | Hint                  | As twee klinkers bots en die woord moeilik leesbaar word, gebruik ons 'n koppelteken. |
-| Why (after answering) | Na-aap: die twee a's bots, so ons gebruik 'n koppelteken.                             |
+| Why (after answering) | Na-aap: die twee a's bots. Daarom gebruik ons 'n koppelteken.                         |
 
 ### AFRFAL-G7-T2-04-02-Q5: Word bank
 
@@ -2614,7 +2614,7 @@ The gap is shown as `___`.
 | Mix-up if b: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).                   |
 | Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).                   |
 
-### AFRFAL-G7-T2-04-02-Q8: Choose one
+### AFRFAL-G7-T2-04-02-Q8v2: Choose one
 
 |                                   | Afrikaans                                                                                                         |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -2622,7 +2622,7 @@ The gap is shown as `___`.
 | Option a ✔                        | Die boer het die heining herstel.                                                                                 |
 | Option b                          | Die boer herstel die heining.                                                                                     |
 | Option c                          | Die heining word deur die boer herstel.                                                                           |
-| Option d                          | Die heining het die boer herstel.                                                                                 |
+| Option d                          | Die heining is die boer herstel.                                                                                  |
 | Answer                            | Die boer het die heining herstel.                                                                                 |
 | Hint                              | Wie doen die werk? En is die gegewe sin in die teenwoordige of die verlede tyd?                                   |
 | Why (after answering)             | 'Is … herstel' is lydend in die verlede tyd. Bedrywend kom die doener eerste: Die boer het die heining herstel.   |
@@ -2691,7 +2691,7 @@ The gap is shown as `___`.
 
 |                          | Afrikaans                                                                                                   |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Question                 | 'Sy loop skool toe.' Watter sin is die verlede tyd?                                                         |
+| Question                 | 'Sy loop skool toe.' Watter sin is in die verlede tyd?                                                      |
 | Option a ✔               | Sy het skool toe geloop.                                                                                    |
 | Option b                 | Sy sal skool toe loop.                                                                                      |
 | Option c                 | Sy het skool toe loop.                                                                                      |
@@ -2874,20 +2874,20 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T3-02-01-Q1: Choose one
 
-|                          | Afrikaans                                                                                           |
-| ------------------------ | --------------------------------------------------------------------------------------------------- |
-| Passage                  | t3-radio                                                                                            |
-| Question                 | Hoekom het die radiodrama klankeffekte?                                                             |
-| Option a ✔               | Die luisteraars kan niks sien nie, net hoor.                                                        |
-| Option b                 | Die akteurs in 'n radiodrama mag nie hardop praat nie.                                              |
-| Option c                 | Dit maak die drama korter.                                                                          |
-| Option d                 | Die verteller is siek.                                                                              |
-| Answer                   | Die luisteraars kan niks sien nie, net hoor.                                                        |
-| Hint                     | Kan die luisteraars die verhoog sien?                                                               |
-| Why (after answering)    | In 'n radiodrama kan die luisteraars niks sien nie: die klanke help hulle om te verbeel wat gebeur. |
-| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                           |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                           |
-| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                           |
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Passage                  | t3-radio                                                                                                    |
+| Question                 | Hoekom het die radiodrama klankeffekte?                                                                     |
+| Option a ✔               | Die luisteraars kan niks sien nie, net hoor.                                                                |
+| Option b                 | Die akteurs in 'n radiodrama mag nie hardop praat nie.                                                      |
+| Option c                 | Dit maak die drama korter.                                                                                  |
+| Option d                 | Die verteller is siek.                                                                                      |
+| Answer                   | Die luisteraars kan niks sien nie, net hoor.                                                                |
+| Hint                     | Kan die luisteraars die verhoog sien?                                                                       |
+| Why (after answering)    | In 'n radiodrama kan die luisteraars niks sien nie: die klanke help hulle om hulle voor te stel wat gebeur. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                   |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                   |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                   |
 
 ### AFRFAL-G7-T3-02-01-Q2: Choose one
 
@@ -2949,22 +2949,22 @@ The gap is shown as `___`.
 | Hint                  | Wat was in die boks?                                                 |
 | Why (after answering) | Waar: in die boks was foto's van die eerste leerders in 1952.        |
 
-### AFRFAL-G7-T3-02-01-Q6: Choose one
+### AFRFAL-G7-T3-02-01-Q6v2: Choose one
 
-|                          | Afrikaans                                                                                                            |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| Passage                  | t3-radio                                                                                                             |
-| Question                 | Wat wys die toneelaanwysing '(lag van verligting)' oor Ruan?                                                         |
-| Option a                 | Hy is kwaad vir Kaptein, want die kat het hom wakker gemaak.                                                         |
-| Option b ✔               | Hy is nie meer bekommerd nie, want dit was net die kat.                                                              |
-| Option c                 | Hy dink Anele het 'n snaakse grap vertel.                                                                            |
-| Option d                 | Hy wil nou ook die ou boks met trofeë oopmaak.                                                                       |
-| Answer                   | Hy is nie meer bekommerd nie, want dit was net die kat.                                                              |
-| Hint                     | Wat beteken 'verligting'? Hoe voel 'n mens as iets waaroor jy bekommerd was, niks ernstigs is nie?                   |
-| Why (after answering)    | Verligting is die goeie gevoel as 'n bekommernis verdwyn. Ruan lag, want die geluid was net Kaptein, die koshuiskat. |
-| Mix-up if a: FEELING_MIX | Kies 'n gevoel wat nie pas by wat die karakter sê, doen of wys nie.                                                  |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                            |
-| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                            |
+|                          | Afrikaans                                                                                                             |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Passage                  | t3-radio                                                                                                              |
+| Question                 | Wat wys die toneelaanwysing '(lag van verligting)' oor Jamie?                                                         |
+| Option a                 | Hy is kwaad vir Kaptein, want die kat het hom wakker gemaak.                                                          |
+| Option b ✔               | Hy is nie meer bekommerd nie, want dit was net die kat.                                                               |
+| Option c                 | Hy dink Anele het 'n snaakse grap vertel.                                                                             |
+| Option d                 | Hy wil nou ook die ou boks met trofeë oopmaak.                                                                        |
+| Answer                   | Hy is nie meer bekommerd nie, want dit was net die kat.                                                               |
+| Hint                     | Wat beteken 'verligting'? Hoe voel 'n mens as iets waaroor jy bekommerd was, niks ernstigs is nie?                    |
+| Why (after answering)    | Verligting is die goeie gevoel as 'n bekommernis verdwyn. Jamie lag, want die geluid was net Kaptein, die koshuiskat. |
+| Mix-up if a: FEELING_MIX | Kies 'n gevoel wat nie pas by wat die karakter sê, doen of wys nie.                                                   |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                             |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                             |
 
 ### AFRFAL-G7-T3-02-01-Q7: Choose one
 
@@ -3267,20 +3267,20 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T3-02-04-Q1: Choose one
 
-|                          | Afrikaans                                                                                 |
-| ------------------------ | ----------------------------------------------------------------------------------------- |
-| Passage                  | t1-verhaal                                                                                |
-| Question                 | Hersiening: In 'Die fiets', watter soort karakter is Arjun aan die begin, volgens Themba? |
-| Option a ✔               | 'n dief                                                                                   |
-| Option b                 | 'n vriend                                                                                 |
-| Option c                 | 'n onderwyser                                                                             |
-| Option d                 | Themba se broer                                                                           |
-| Answer                   | 'n dief                                                                                   |
-| Hint                     | Wat dink Themba eers van Arjun?                                                           |
-| Why (after answering)    | Themba dink eers Arjun is 'n dief. Later besef hy Arjun is eerlik en eensaam.             |
-| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
-| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
+|                          | Afrikaans                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| Passage                  | t1-verhaal                                                                               |
+| Question                 | Hersiening: Watter soort karakter is Arjun volgens Themba aan die begin van 'Die fiets'? |
+| Option a ✔               | 'n dief                                                                                  |
+| Option b                 | 'n vriend                                                                                |
+| Option c                 | 'n onderwyser                                                                            |
+| Option d                 | Themba se broer                                                                          |
+| Answer                   | 'n dief                                                                                  |
+| Hint                     | Wat dink Themba eers van Arjun?                                                          |
+| Why (after answering)    | Themba dink eers Arjun is 'n dief. Later besef hy Arjun is eerlik en eensaam.            |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                |
 
 ### AFRFAL-G7-T3-02-04-Q2: Choose one
 
@@ -3397,17 +3397,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T3-02-05-Q1: Choose one
 
-|                       | Afrikaans                                                               |
-| --------------------- | ----------------------------------------------------------------------- |
-| Passage               | t3-infografika                                                          |
-| Question              | Volgens die infografika, waarheen gaan die meeste water in Suid-Afrika? |
-| Option a ✔            | landbou                                                                 |
-| Option b              | huise en stede                                                          |
-| Option c              | fabrieke en myne                                                        |
-| Option d              | swembaddens                                                             |
-| Answer                | landbou                                                                 |
-| Hint                  | Kyk na die kolomgrafiek.                                                |
-| Why (after answering) | 6 uit elke 10 liter gaan na landbou: die meeste.                        |
+|                       | Afrikaans                                                              |
+| --------------------- | ---------------------------------------------------------------------- |
+| Passage               | t3-infografika                                                         |
+| Question              | Waarheen gaan die meeste water in Suid-Afrika volgens die infografika? |
+| Option a ✔            | landbou                                                                |
+| Option b              | huise en stede                                                         |
+| Option c              | fabrieke en myne                                                       |
+| Option d              | swembaddens                                                            |
+| Answer                | landbou                                                                |
+| Hint                  | Kyk na die kolomgrafiek.                                               |
+| Why (after answering) | 6 uit elke 10 liter gaan na landbou: die meeste.                       |
 
 ### AFRFAL-G7-T3-02-05-Q2: Choose one
 
@@ -3421,7 +3421,7 @@ The gap is shown as `___`.
 | Option d                     | Water is gratis.                                                             |
 | Answer                       | Elke bietjie water wat ons spaar, is belangrik.                              |
 | Hint                         | Dit is 'n hutsmerk (hashtag) vir sosiale media.                              |
-| Why (after answering)        | Dit beteken dat elke klein bietjie water belangrik is om te spaar.           |
+| Why (after answering)        | Dit beteken dat dit belangrik is om elke klein bietjie water te spaar.       |
 | Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis. |
 | Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.    |
 | Mix-up if d: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.    |
@@ -3467,20 +3467,20 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T3-02-05-Q6: Choose one
 
-|                           | Afrikaans                                                                                              |
-| ------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Passage                   | t3-infografika                                                                                         |
-| Question                  | Volgens die kolomgrafiek, hoeveel liter uit elke 10 liter gaan meer na landbou as na fabrieke en myne? |
-| Option a ✔                | 5 liter                                                                                                |
-| Option b                  | 6 liter                                                                                                |
-| Option c                  | 7 liter                                                                                                |
-| Option d                  | 3 liter                                                                                                |
-| Answer                    | 5 liter                                                                                                |
-| Hint                      | Lees die twee getalle in die grafiek en vind die verskil.                                              |
-| Why (after answering)     | Landbou kry 6 uit elke 10 liter, en fabrieke en myne kry 1. Die verskil is 6 - 1 = 5 liter.            |
-| Mix-up if b: DATA_MISREAD | Lees 'n getal, datum, prys of punt uit die teks anders as wat dit staan, of reken dit anders uit.      |
-| Mix-up if c: DATA_MISREAD | Lees 'n getal, datum, prys of punt uit die teks anders as wat dit staan, of reken dit anders uit.      |
-| Mix-up if d: DATA_MISREAD | Lees 'n getal, datum, prys of punt uit die teks anders as wat dit staan, of reken dit anders uit.      |
+|                           | Afrikaans                                                                                             |
+| ------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Passage                   | t3-infografika                                                                                        |
+| Question                  | Kyk na die kolomgrafiek. Hoeveel liter meer uit elke 10 liter gaan na landbou as na fabrieke en myne? |
+| Option a ✔                | 5 liter                                                                                               |
+| Option b                  | 6 liter                                                                                               |
+| Option c                  | 7 liter                                                                                               |
+| Option d                  | 3 liter                                                                                               |
+| Answer                    | 5 liter                                                                                               |
+| Hint                      | Lees die twee getalle in die grafiek en vind die verskil.                                             |
+| Why (after answering)     | Landbou kry 6 uit elke 10 liter, en fabrieke en myne kry 1. Die verskil is 6 - 1 = 5 liter.           |
+| Mix-up if b: DATA_MISREAD | Lees 'n getal, datum, prys of punt uit die teks anders as wat dit staan, of reken dit anders uit.     |
+| Mix-up if c: DATA_MISREAD | Lees 'n getal, datum, prys of punt uit die teks anders as wat dit staan, of reken dit anders uit.     |
+| Mix-up if d: DATA_MISREAD | Lees 'n getal, datum, prys of punt uit die teks anders as wat dit staan, of reken dit anders uit.     |
 
 ### AFRFAL-G7-T3-02-05-Q7: Choose one
 
@@ -3569,18 +3569,18 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T3-04-01-Q5: Match
 
-|                       | Afrikaans                                                             |
-| --------------------- | --------------------------------------------------------------------- |
-| Question              | Skryf elke woord in die meervoud: pas elke woord by sy meervoudsvorm. |
-| Option a              | seun                                                                  |
-| Option b              | hand                                                                  |
-| Option c              | oog                                                                   |
-| Partner 1             | oë                                                                    |
-| Partner 2             | seuns                                                                 |
-| Partner 3             | hande                                                                 |
-| Answer                | seun – seuns; hand – hande; oog – oë                                  |
-| Hint                  | Kyk na die uitgang.                                                   |
-| Why (after answering) | seun - seuns, hand - hande, oog - oë.                                 |
+|                       | Afrikaans                             |
+| --------------------- | ------------------------------------- |
+| Question              | Pas elke woord by sy meervoud.        |
+| Option a              | seun                                  |
+| Option b              | hand                                  |
+| Option c              | oog                                   |
+| Partner 1             | oë                                    |
+| Partner 2             | seuns                                 |
+| Partner 3             | hande                                 |
+| Answer                | seun – seuns; hand – hande; oog – oë  |
+| Hint                  | Kyk na die uitgang.                   |
+| Why (after answering) | seun - seuns, hand - hande, oog - oë. |
 
 ### AFRFAL-G7-T3-04-01-Q6: Choose one
 
@@ -3762,19 +3762,19 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T3-04-04-Q2: Choose one
 
-|                           | Afrikaans                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| Question                  | Watter sin wys vooroordeel?                                                          |
-| Option a ✔                | Linkshandige mense kan nie netjies skryf nie.                                        |
-| Option b                  | Hierdie linkshandige leerder het die skryfprys gewen.                                |
-| Option c                  | Die skryfkompetisie is op Vrydag.                                                    |
-| Option d                  | Die skool het spesiale skêre vir linkshandige leerders.                              |
-| Answer                    | Linkshandige mense kan nie netjies skryf nie.                                        |
-| Hint                      | Vooroordeel is 'n mening oor mense voordat jy hulle ken.                             |
-| Why (after answering)     | Sin a oordeel oor 'n hele groep sonder bewys: vooroordeel. Die ander sinne is feite. |
-| Mix-up if b: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).  |
-| Mix-up if c: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).  |
-| Mix-up if d: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).  |
+|                           | Afrikaans                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                  | Watter sin wys vooroordeel?                                                                                                                 |
+| Option a ✔                | Linkshandige mense kan nie netjies skryf nie.                                                                                               |
+| Option b                  | Hierdie linkshandige leerder het die skryfprys gewen.                                                                                       |
+| Option c                  | Die skryfkompetisie is op Vrydag.                                                                                                           |
+| Option d                  | Die skool het spesiale skêre vir linkshandige leerders.                                                                                     |
+| Answer                    | Linkshandige mense kan nie netjies skryf nie.                                                                                               |
+| Hint                      | Vooroordeel is 'n mening oor mense voordat jy hulle ken.                                                                                    |
+| Why (after answering)     | Die sin wat sê linkshandige mense kan nie netjies skryf nie, oordeel oor 'n hele groep sonder bewys: vooroordeel. Die ander sinne is feite. |
+| Mix-up if b: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).                                                         |
+| Mix-up if c: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).                                                         |
+| Mix-up if d: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).                                                         |
 
 ### AFRFAL-G7-T3-04-04-Q3: Put in order
 
@@ -4163,20 +4163,20 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T4-02-01-Q6: Choose one
 
-|                              | Afrikaans                                                                                                                  |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Passage                      | t4-kaart                                                                                                                   |
-| Question                     | Amahle is in die meisies se slaapsaal en wil gaan swem. In watter rigtings moet sy loop?                                   |
-| Option a                     | eers noord na die eetsaal, dan wes na die swembad                                                                          |
-| Option b                     | eers suid na die eetsaal, dan wes na die swembad                                                                           |
-| Option c                     | eers oos na die swembad, dan suid na die eetsaal                                                                           |
-| Option d ✔                   | eers suid na die eetsaal, dan oos na die swembad                                                                           |
-| Answer                       | eers suid na die eetsaal, dan oos na die swembad                                                                           |
-| Hint                         | Waar is die meisies se slaapsale teenoor die eetsaal? En waar is die swembad teenoor die eetsaal?                          |
-| Why (after answering)        | Die meisies se slaapsale is noord van die eetsaal, so Amahle loop suid na die eetsaal. Die swembad is oos van die eetsaal. |
-| Mix-up if a: DIRECTION_MIXED | Verwar die windrigtings (noord, suid, oos, wes) of die volgorde van die roete op die kaart.                                |
-| Mix-up if b: DIRECTION_MIXED | Verwar die windrigtings (noord, suid, oos, wes) of die volgorde van die roete op die kaart.                                |
-| Mix-up if c: DIRECTION_MIXED | Verwar die windrigtings (noord, suid, oos, wes) of die volgorde van die roete op die kaart.                                |
+|                              | Afrikaans                                                                                                                   |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | t4-kaart                                                                                                                    |
+| Question                     | Amahle is in die meisies se slaapsaal en wil gaan swem. In watter rigtings moet sy loop?                                    |
+| Option a                     | eers noord na die eetsaal, dan wes na die swembad                                                                           |
+| Option b                     | eers suid na die eetsaal, dan wes na die swembad                                                                            |
+| Option c                     | eers oos na die swembad, dan suid na die eetsaal                                                                            |
+| Option d ✔                   | eers suid na die eetsaal, dan oos na die swembad                                                                            |
+| Answer                       | eers suid na die eetsaal, dan oos na die swembad                                                                            |
+| Hint                         | Waar is die meisies se slaapsale teenoor die eetsaal? En waar is die swembad teenoor die eetsaal?                           |
+| Why (after answering)        | Die meisies se slaapsale is noord van die eetsaal. Dus loop Amahle suid na die eetsaal. Die swembad is oos van die eetsaal. |
+| Mix-up if a: DIRECTION_MIXED | Verwar die windrigtings (noord, suid, oos, wes) of die volgorde van die roete op die kaart.                                 |
+| Mix-up if b: DIRECTION_MIXED | Verwar die windrigtings (noord, suid, oos, wes) of die volgorde van die roete op die kaart.                                 |
+| Mix-up if c: DIRECTION_MIXED | Verwar die windrigtings (noord, suid, oos, wes) of die volgorde van die roete op die kaart.                                 |
 
 ### AFRFAL-G7-T4-02-01-Q7: Put in order
 
@@ -4469,52 +4469,52 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T4-02-04-Q1: Choose one
 
-|                                   | Afrikaans                                                                           |
-| --------------------------------- | ----------------------------------------------------------------------------------- |
-| Passage                           | t1-roman                                                                            |
-| Question                          | Eksamenhersiening: Wat is die tema van 'Die laaste span'?                           |
-| Option a ✔                        | spangees en selfvertroue                                                            |
-| Option b                          | duur sokkerskoene                                                                   |
-| Option c                          | hoe om 'n beker te wen                                                              |
-| Option d                          | die weer                                                                            |
-| Answer                            | spangees en selfvertroue                                                            |
-| Hint                              | Wat doen die span aan die einde saam?                                               |
-| Why (after answering)             | Die uittreksel gaan oor spangees en om in jouself te glo, al is die kanse teen jou. |
-| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                 |
-| Mix-up if c: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.           |
-| Mix-up if d: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.           |
+|                                   | Afrikaans                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| Passage                           | t1-roman                                                                                 |
+| Question                          | Eksamenhersiening: Wat is die tema van 'Die laaste span'?                                |
+| Option a ✔                        | spangees en selfvertroue                                                                 |
+| Option b                          | duur sokkerskoene                                                                        |
+| Option c                          | hoe om 'n beker te wen                                                                   |
+| Option d                          | die weer                                                                                 |
+| Answer                            | spangees en selfvertroue                                                                 |
+| Hint                              | Wat doen die span aan die einde saam?                                                    |
+| Why (after answering)             | Die uittreksel gaan oor spangees en om in jouself te glo, al lyk dit of jy gaan verloor. |
+| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                      |
+| Mix-up if c: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                |
+| Mix-up if d: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                |
 
 ### AFRFAL-G7-T4-02-04-Q2: Choose one
 
-|                              | Afrikaans                                                                              |
-| ---------------------------- | -------------------------------------------------------------------------------------- |
-| Passage                      | t1-gedig                                                                               |
-| Question                     | Eksamenhersiening: In 'Ma se kombuis', wat beteken 'die winter teen die venster klop'? |
-| Option a ✔                   | Die koue wind en reën slaan teen die venster.                                          |
-| Option b                     | Iemand klop aan die venster.                                                           |
-| Option c                     | Die venster is stukkend.                                                               |
-| Option d                     | Dit is somer.                                                                          |
-| Answer                       | Die koue wind en reën slaan teen die venster.                                          |
-| Hint                         | Kan die winter regtig klop?                                                            |
-| Why (after answering)        | Dit is personifikasie: die koue wind en reën slaan teen die venster.                   |
-| Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.           |
+|                              | Afrikaans                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------- |
+| Passage                      | t1-gedig                                                                              |
+| Question                     | Eksamenhersiening: Wat beteken 'die winter teen die venster klop' in 'Ma se kombuis'? |
+| Option a ✔                   | Die koue wind en reën slaan teen die venster.                                         |
+| Option b                     | Iemand klop aan die venster.                                                          |
+| Option c                     | Die venster is stukkend.                                                              |
+| Option d                     | Dit is somer.                                                                         |
+| Answer                       | Die koue wind en reën slaan teen die venster.                                         |
+| Hint                         | Kan die winter regtig klop?                                                           |
+| Why (after answering)        | Dit is personifikasie: die koue wind en reën slaan teen die venster.                  |
+| Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.          |
 
-### AFRFAL-G7-T4-02-04-Q3: Choose one
+### AFRFAL-G7-T4-02-04-Q3v2: Choose one
 
-|                          | Afrikaans                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| Passage                  | t1-strokie                                                                         |
-| Question                 | Eksamenhersiening: Hoekom het Bongi in die strokiesprent gesug?                    |
-| Option a ✔               | Hulle het die reënboog gemis.                                                      |
-| Option b                 | Sy was moeg.                                                                       |
-| Option c                 | Sy wou ook 'n selfie saam met Nadia by die waterval hê.                            |
-| Option d                 | Die waterval was te koud.                                                          |
-| Answer                   | Hulle het die reënboog gemis.                                                      |
-| Hint                     | Kyk na prent 4.                                                                    |
-| Why (after answering)    | Bongi het gesug omdat hulle die reënboog gemis het terwyl Emma selfies geneem het. |
-| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.          |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.          |
-| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.          |
+|                          | Afrikaans                                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Passage                  | t1-strokie                                                                                            |
+| Question                 | Eksamenhersiening: Hoekom het Bongi in die strokiesprent gesug?                                       |
+| Option a ✔               | Die reënboog is weg, en Emma het dit gemis.                                                           |
+| Option b                 | Sy was moeg.                                                                                          |
+| Option c                 | Sy wou ook 'n selfie saam met Emma by die waterval hê.                                                |
+| Option d                 | Die waterval was te koud.                                                                             |
+| Answer                   | Die reënboog is weg, en Emma het dit gemis.                                                           |
+| Hint                     | Kyk na prent 4.                                                                                       |
+| Why (after answering)    | Bongi het die reënboog gesien, maar Emma het net foto's van haarself geneem. Nou is die reënboog weg. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                             |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                             |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                             |
 
 ### AFRFAL-G7-T4-02-04-Q4: True or false
 
@@ -4543,19 +4543,19 @@ The gap is shown as `___`.
 | Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                              |
 | Mix-up if d: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                              |
 
-### AFRFAL-G7-T4-02-04-Q6: Choose one
+### AFRFAL-G7-T4-02-04-Q6v2: Choose one
 
 |                                   | Afrikaans                                                                                                                          |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Passage                           | t1-verhaal                                                                                                                         |
 | Question                          | Eksamenhersiening: Watter sin is die beste opsomming van 'Die fiets'?                                                              |
 | Option a                          | Oom Piet gooi ou onderdele by sy werkswinkel weg.                                                                                  |
-| Option b ✔                        | Themba dink eers Kevin het sy fiets gesteel, maar hulle word vriende en bou saam nog een.                                          |
+| Option b ✔                        | Themba dink eers Arjun het sy fiets gesteel, maar hulle word vriende en bou saam nog een.                                          |
 | Option c                          | Themba los sy fiets voor die winkel terwyl hy melk koop.                                                                           |
-| Option d                          | Kevin kry vir sy verjaarsdag 'n nuwe fiets by sy ouers.                                                                            |
-| Answer                            | Themba dink eers Kevin het sy fiets gesteel, maar hulle word vriende en bou saam nog een.                                          |
+| Option d                          | Arjun kry vir sy verjaarsdag 'n nuwe fiets by sy ouers.                                                                            |
+| Answer                            | Themba dink eers Arjun het sy fiets gesteel, maar hulle word vriende en bou saam nog een.                                          |
 | Hint                              | 'n Goeie opsomming gee die begin, die probleem en die einde van die storie kort weer.                                              |
-| Why (after answering)             | Die storie gaan oor Themba se verlore fiets, die rusie met Kevin en hoe hulle vriende word. Die ander sinne is klein besonderhede. |
+| Why (after answering)             | Die storie gaan oor Themba se verlore fiets, die rusie met Arjun en hoe hulle vriende word. Die ander sinne is klein besonderhede. |
 | Mix-up if a: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                                                |
 | Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                                                |
 | Mix-up if d: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                          |

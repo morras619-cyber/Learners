@@ -118,7 +118,7 @@ Written for this app, not copied from a book.
 > 2. Druk die piesangs met 'n vurk fyn in 'n groot bak.\
 > 3. Klits die eiers, suiker en olie by die piesangs in.\
 > 4. Sif die koekmeel, bakpoeier en sout by en meng liggies.\
-> 5. Gooi die beslag in die pan en bak dit vir 50 minute.\
+> 5. Gooi die beslag in die pan en bak dit 50 minute lank.\
 > 6. Laat die brood 10 minute in die pan afkoel voordat jy dit uithaal.
 >
 > Wenk: Vra 'n grootmens om te help wanneer jy die warm oond gebruik.
@@ -602,20 +602,20 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G6-T1-02-02-Q6: Choose one
 
-|                                    | Afrikaans                                                                                                                      |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Passage                            | t1-novelle                                                                                                                     |
-| Question                           | 'Ruan se gesig het betrek.' Wat beteken 'betrek' hier?                                                                         |
-| Option a                           | Hy het sy gesig met sy hande toegemaak                                                                                         |
-| Option b                           | Hy het breed en vrolik geglimlag                                                                                               |
-| Option c ✔                         | Hy het teleurgesteld begin lyk                                                                                                 |
-| Option d                           | Hy het weer na die kaart gekyk                                                                                                 |
-| Answer                             | Hy het teleurgesteld begin lyk                                                                                                 |
-| Hint                               | Lees die volgende sin. Wat het Ruan verwag, en wat het hy gekry?                                                               |
-| Why (after answering)              | Ruan het goud verwag en net prente gekry, so sy gesig het betrek: hy het teleurgesteld gelyk. Eers later het hy begin glimlag. |
-| Mix-up if a: LITERAL_READING       | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                   |
-| Mix-up if b: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).                       |
-| Mix-up if d: WORD_MEANING_CONTEXT  | Raai 'n woord se betekenis sonder om die leidrade in die sin en die teks te gebruik.                                           |
+|                                    | Afrikaans                                                                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                            | t1-novelle                                                                                                                      |
+| Question                           | 'Ruan se gesig het betrek.' Wat beteken 'betrek' hier?                                                                          |
+| Option a                           | Hy het sy gesig met sy hande toegemaak                                                                                          |
+| Option b                           | Hy het breed en vrolik geglimlag                                                                                                |
+| Option c ✔                         | Hy het teleurgesteld begin lyk                                                                                                  |
+| Option d                           | Hy het weer na die kaart gekyk                                                                                                  |
+| Answer                             | Hy het teleurgesteld begin lyk                                                                                                  |
+| Hint                               | Lees die volgende sin. Wat het Ruan verwag, en wat het hy gekry?                                                                |
+| Why (after answering)              | Ruan het goud verwag en net prente gekry, dus het sy gesig betrek: hy het teleurgesteld gelyk. Eers later het hy begin glimlag. |
+| Mix-up if a: LITERAL_READING       | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                    |
+| Mix-up if b: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).                        |
+| Mix-up if d: WORD_MEANING_CONTEXT  | Raai 'n woord se betekenis sonder om die leidrade in die sin en die teks te gebruik.                                            |
 
 ### AFRHL-G6-T1-02-02-Q7: Match
 
@@ -673,18 +673,18 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G6-T1-02-03-Q2: Choose all that apply
 
-|                       | Afrikaans                                                                                                                                          |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-advertensie                                                                                                                                     |
-| Question              | Kies AL die maniere waarop die advertensie jou probeer oortuig.                                                                                    |
-| Option a ✔            | 'n vraag wat jy nie hoef te antwoord nie ('Moeg vir 'n seer rug?')                                                                                 |
-| Option b ✔            | 'n laer prys wat net vir 'n kort tyd geld                                                                                                          |
-| Option c ✔            | wat 'n kind wat die sak gebruik, sê                                                                                                                |
-| Option d              | 'n resep                                                                                                                                           |
-| Option e              | 'n kaart van die winkel                                                                                                                            |
-| Answer                | 'n vraag wat jy nie hoef te antwoord nie ('Moeg vir 'n seer rug?'), 'n laer prys wat net vir 'n kort tyd geld, wat 'n kind wat die sak gebruik, sê |
-| Hint                  | Gaan die advertensie van bo tot onder deur. Watter dele probeer die leser oorhaal om te koop?                                                      |
-| Why (after answering) | Die advertensie vra 'n retoriese vraag, wys 'n laer prys vir 'n kort tyd, en haal 'n tevrede kind aan. Daar is geen resep of kaart nie.            |
+|                       | Afrikaans                                                                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-advertensie                                                                                                                                            |
+| Question              | Kies AL die maniere waarop die advertensie jou probeer oortuig.                                                                                           |
+| Option a ✔            | 'n vraag wat jy nie hoef te antwoord nie ('Moeg vir 'n seer rug?')                                                                                        |
+| Option b ✔            | 'n laer prys wat net vir 'n kort tyd geld                                                                                                                 |
+| Option c ✔            | die woorde van 'n kind wat die sak gebruik                                                                                                                |
+| Option d              | 'n resep                                                                                                                                                  |
+| Option e              | 'n kaart van die winkel                                                                                                                                   |
+| Answer                | 'n vraag wat jy nie hoef te antwoord nie ('Moeg vir 'n seer rug?'), 'n laer prys wat net vir 'n kort tyd geld, die woorde van 'n kind wat die sak gebruik |
+| Hint                  | Gaan die advertensie van bo tot onder deur. Watter dele probeer die leser oorhaal om te koop?                                                             |
+| Why (after answering) | Die advertensie vra 'n retoriese vraag, wys 'n laer prys vir 'n kort tyd, en haal 'n tevrede kind aan. Daar is geen resep of kaart nie.                   |
 
 ### AFRHL-G6-T1-02-03-Q3: Choose one
 
@@ -1340,17 +1340,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T1-04-03-Q6: Word bank
 
-|                          | Afrikaans                                                                                                                    |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| Question                 | Volgende Vrydag ___ die Graad 6's die toneelstuk in die saal opvoer.                                                         |
-| Option a ✔               | sal                                                                                                                          |
-| Option b                 | het                                                                                                                          |
-| Option c                 | is                                                                                                                           |
-| Answer                   | sal                                                                                                                          |
-| Hint                     | Gaan die opvoering nog gebeur, of het dit al gebeur?                                                                         |
-| Why (after answering)    | Volgende Vrydag is nog in die toekoms, so ons gebruik die toekomende tyd met 'sal': die Graad 6's sal die toneelstuk opvoer. |
-| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                  |
-| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                  |
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | Volgende Vrydag ___ die Graad 6's die toneelstuk in die saal opvoer.                                                          |
+| Option a ✔               | sal                                                                                                                           |
+| Option b                 | het                                                                                                                           |
+| Option c                 | is                                                                                                                            |
+| Answer                   | sal                                                                                                                           |
+| Hint                     | Gaan die opvoering nog gebeur, of het dit al gebeur?                                                                          |
+| Why (after answering)    | Volgende Vrydag is nog in die toekoms, dus gebruik ons die toekomende tyd met 'sal': die Graad 6's sal die toneelstuk opvoer. |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
 
 The gap is shown as `___`.
 
@@ -1527,7 +1527,7 @@ The gap is shown as `___`.
 | Option c                            | 'n woord wat 'n geluid naboots                                                                                                                     |
 | Option d                            | 'n vergelyking met 'soos'                                                                                                                          |
 | Answer                              | die herhaling van dieselfde klinkerklank in woorde naby mekaar                                                                                     |
-| Hint                                | Dink aan 'n reël soos 'die maan staan kaal en vaal'. Watter klank herhaal daar, en waar in die woorde?                                             |
+| Hint                                | Dink aan 'n reël soos 'die maan staan kaal en vaal'. Watter klank word daar herhaal, en waar in die woorde?                                        |
 | Why (after answering)               | Assonansie is die herhaling van dieselfde klinkerklank, bv. 'die maan kaal en vaal'. Alliterasie herhaal die beginkonsonant.                       |
 | Mix-up if b: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 | Mix-up if c: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
@@ -1548,17 +1548,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T1-04-05-Q4: Word bank
 
-|                          | Afrikaans                                                                 |
-| ------------------------ | ------------------------------------------------------------------------- |
-| Question                 | Die kat kruip ___ die bed weg, waar niemand hom kan sien nie.             |
-| Option a ✔               | onder                                                                     |
-| Option b                 | op                                                                        |
-| Option c                 | bo                                                                        |
-| Answer                   | onder                                                                     |
-| Hint                     | Waar kan niemand die kat sien nie?                                        |
-| Why (after answering)    | Onder is die voorsetsel wat wys die kat is onder die bed, uit sig.        |
-| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+|                          | Afrikaans                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| Question                 | Die kat kruip ___ die bed weg, waar niemand hom kan sien nie.                            |
+| Option a ✔               | onder                                                                                    |
+| Option b                 | op                                                                                       |
+| Option c                 | bo                                                                                       |
+| Answer                   | onder                                                                                    |
+| Hint                     | Waar kan niemand die kat sien nie?                                                       |
+| Why (after answering)    | Onder is die voorsetsel wat wys dat die kat onder die bed is, waar niemand hom sien nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                |
 
 The gap is shown as `___`.
 
@@ -1596,13 +1596,13 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T1-04-05-Q7: True or false
 
-|                                  | Afrikaans                                                                                                                                      |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                         | In die reël 'Die rooi rugsak rol' is daar assonansie.                                                                                          |
-| Answer                           | Onwaar                                                                                                                                         |
-| Hint                             | Watter klank herhaal hier: 'n klinker of 'n medeklinker, en waar in die woorde staan dit?                                                      |
-| Why (after answering)            | Nie waar nie: die r aan die begin herhaal: alliterasie. Geen klinkerklank herhaal nie. Assonansie is die herhaling van dieselfde klinkerklank. |
-| Mix-up if true: POEM_SOUND_MIXED | Verwar die klankeffekte: alliterasie (dieselfde beginkonsonant), assonansie (dieselfde klinkerklank), rym en onomatopee.                       |
+|                                  | Afrikaans                                                                                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | In die reël 'Die rooi rugsak rol' is daar assonansie.                                                                                                    |
+| Answer                           | Onwaar                                                                                                                                                   |
+| Hint                             | Watter klank word hier herhaal: 'n klinker of 'n medeklinker, en waar in die woorde staan dit?                                                           |
+| Why (after answering)            | Nie waar nie: die r aan die begin word herhaal: alliterasie. Geen klinkerklank word herhaal nie. Assonansie is die herhaling van dieselfde klinkerklank. |
+| Mix-up if true: POEM_SOUND_MIXED | Verwar die klankeffekte: alliterasie (dieselfde beginkonsonant), assonansie (dieselfde klinkerklank), rym en onomatopee.                                 |
 
 ### AFRHL-G6-T1-04-05-Q8: Word bank
 
@@ -1624,18 +1624,18 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T2-02-01-Q1: Put in order
 
-|                       | Afrikaans                                                                                                                         |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t2-resep                                                                                                                          |
-| Question              | Rangskik die stappe in die volgorde van die resep.                                                                                |
-| Option a (place 1)    | Verhit die oond                                                                                                                   |
-| Option b (place 2)    | Druk die piesangs fyn                                                                                                             |
-| Option c (place 3)    | Klits die eiers, suiker en olie in                                                                                                |
-| Option d (place 4)    | Sif die koekmeel by                                                                                                               |
-| Option e (place 5)    | Bak die beslag vir 50 minute                                                                                                      |
-| Answer                | Verhit die oond → Druk die piesangs fyn → Klits die eiers, suiker en olie in → Sif die koekmeel by → Bak die beslag vir 50 minute |
-| Hint                  | Wat moet eerste warm word? Wat gebeur heel laaste?                                                                                |
-| Why (after answering) | Verhit die oond, druk die piesangs fyn, klits die eiers in, sif die meel by en bak dan.                                           |
+|                       | Afrikaans                                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-resep                                                                                                                           |
+| Question              | Rangskik die stappe in die volgorde van die resep.                                                                                 |
+| Option a (place 1)    | Verhit die oond                                                                                                                    |
+| Option b (place 2)    | Druk die piesangs fyn                                                                                                              |
+| Option c (place 3)    | Klits die eiers, suiker en olie in                                                                                                 |
+| Option d (place 4)    | Sif die koekmeel by                                                                                                                |
+| Option e (place 5)    | Bak die beslag 50 minute lank                                                                                                      |
+| Answer                | Verhit die oond → Druk die piesangs fyn → Klits die eiers, suiker en olie in → Sif die koekmeel by → Bak die beslag 50 minute lank |
+| Hint                  | Wat moet eerste warm word? Wat gebeur heel laaste?                                                                                 |
+| Why (after answering) | Verhit die oond, druk die piesangs fyn, klits die eiers in, sif die meel by en bak dan.                                            |
 
 ### AFRHL-G6-T2-02-01-Q2: Choose one
 
@@ -2224,7 +2224,7 @@ The gap is shown as `___`.
 | Option c                               | boumateriaal                                                                                                                                               |
 | Option d ✔                             | herbouing                                                                                                                                                  |
 | Answer                                 | herbouing                                                                                                                                                  |
-| Hint                                   | Soek eers die stamwoord in elke woord. Wat staan voor dit, en wat staan agter dit?                                                                         |
+| Hint                                   | Soek eers die stamwoord in elke woord. Wat staan daarvoor, en wat staan daaragter?                                                                         |
 | Why (after answering)                  | Her-bou-ing: her- is 'n voorvoegsel en -ing 'n agtervoegsel. Herbou het net 'n voorvoegsel, bouer net 'n agtervoegsel, en boumateriaal is 'n samestelling. |
 | Mix-up if a: AFFIX_MIXED               | Verwar 'n voorvoegsel (voor die stamwoord), 'n agtervoegsel (ná die stamwoord) en die stamwoord self.                                                      |
 | Mix-up if b: AFFIX_MIXED               | Verwar 'n voorvoegsel (voor die stamwoord), 'n agtervoegsel (ná die stamwoord) en die stamwoord self.                                                      |
@@ -2358,7 +2358,7 @@ The gap is shown as `___`.
 | Option c                          | word                                                                                                        |
 | Answer                            | het                                                                                                         |
 | Hint                              | Wanneer was die wedstryd? Watter hulpwerkwoord pas by daardie tyd?                                          |
-| Why (after answering)             | Gister is verby, so ons gebruik die verlede tyd: het ... gewen. Sal is vir die toekoms.                     |
+| Why (after answering)             | Gister is verby, dus gebruik ons die verlede tyd: het ... gewen. Sal is vir die toekoms.                    |
 | Mix-up if b: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
 | Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
 
@@ -2452,7 +2452,7 @@ The gap is shown as `___`.
 | Option d                            | persoonlike voornaamwoord as onderwerp                                                                                                                                |
 | Answer                              | refleksiewe voornaamwoord                                                                                                                                             |
 | Hint                                | Wie het die ouma aangetrek? Staan daar 'n naamwoord ná 'haar'?                                                                                                        |
-| Why (after answering)               | Die ouma het haarself aangetrek: 'haar' verwys terug na die onderwerp. Dit is 'n refleksiewe voornaamwoord, nie besitlik nie, want daar is geen naamwoord ná dit nie. |
+| Why (after answering)               | Die ouma het haarself aangetrek: 'haar' verwys terug na die onderwerp. Dit is 'n refleksiewe voornaamwoord, nie besitlik nie, want daar is geen naamwoord daarna nie. |
 | Mix-up if b: PRONOUN_MIXED          | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom).                         |
 | Mix-up if c: QUESTION_PRONOUN_MIXED | Verwar die vraende voornaamwoorde (wie, wat, watter, wie se, waarmee).                                                                                                |
 | Mix-up if d: PRONOUN_MIXED          | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom).                         |
@@ -2483,7 +2483,7 @@ The gap is shown as `___`.
 | Option c                      | albei betekenisse                                                                                                                                                                              |
 | Answer                        | betekenis 2                                                                                                                                                                                    |
 | Hint                          | Wat moet die bouers met die balke doen? Watter betekenis kan dit doen?                                                                                                                         |
-| Why (after answering)         | Die bouers moet swaar balke optel, so die kraan is hier 'n masjien wat swaar dinge optel: betekenis 2.                                                                                         |
+| Why (after answering)         | Die bouers moet swaar balke optel, dus is die kraan hier 'n masjien wat swaar dinge optel: betekenis 2.                                                                                        |
 | Mix-up if a: DICTIONARY_SENSE | Kies 'n betekenis van 'n woord (uit die woordeboek) sonder om te kyk watter betekenis in die sin pas.                                                                                          |
 | Mix-up if c: DICTIONARY_SENSE | Kies 'n betekenis van 'n woord (uit die woordeboek) sonder om te kyk watter betekenis in die sin pas.                                                                                          |
 
@@ -2688,18 +2688,18 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T3-02-01-Q2: Best explanation
 
-|                          | Afrikaans                                                                           |
-| ------------------------ | ----------------------------------------------------------------------------------- |
-| Passage                  | t3-fabel                                                                            |
-| Question                 | Hoekom het niemand 'n waarskuwing gehoor toe die arend kom nie?                     |
-| Option a ✔               | Mosa het sy pos verlaat, so niemand het wag gestaan nie                             |
-| Option b                 | Die arend was te stil                                                               |
-| Option c                 | Die meerkatte het geslaap                                                           |
-| Answer                   | Mosa het sy pos verlaat, so niemand het wag gestaan nie                             |
-| Hint                     | Wie moes wag gestaan het?                                                           |
-| Why (after answering)    | Mosa het van die rots afgeklim om 'n kewer te vang, so niemand het wag gestaan nie. |
-| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.           |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.           |
+|                          | Afrikaans                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| Passage                  | t3-fabel                                                                             |
+| Question                 | Hoekom het niemand 'n waarskuwing gehoor toe die arend kom nie?                      |
+| Option a ✔               | Mosa het sy pos verlaat, dus het niemand wag gestaan nie                             |
+| Option b                 | Die arend was te stil                                                                |
+| Option c                 | Die meerkatte het geslaap                                                            |
+| Answer                   | Mosa het sy pos verlaat, dus het niemand wag gestaan nie                             |
+| Hint                     | Wie moes wag gestaan het?                                                            |
+| Why (after answering)    | Mosa het van die rots afgeklim om 'n kewer te vang, dus het niemand wag gestaan nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.            |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.            |
 
 ### AFRHL-G6-T3-02-01-Q3: Choose one
 
@@ -2835,7 +2835,7 @@ The gap is shown as `___`.
 | Option d              | 'n staafgrafiek                                                                                          |
 | Answer                | 'n vloeidiagram                                                                                          |
 | Hint                  | Watter voorstelling wys wat eerste, tweede en derde gebeur?                                              |
-| Why (after answering) | 'n Vloeidiagram wys stap vir stap wat na mekaar gebeur. 'n Breinkaart wys idees rondom een onderwerp.    |
+| Why (after answering) | 'n Vloeidiagram wys stap vir stap wat ná mekaar gebeur. 'n Breinkaart wys idees rondom een onderwerp.    |
 
 ### AFRHL-G6-T3-02-02-Q4: True or false
 
@@ -3299,7 +3299,7 @@ The gap is shown as `___`.
 | Option c ✔                        | Die tent is deur die wind omgewaai.                                                                         |
 | Option d                          | Die tent het die wind omgewaai.                                                                             |
 | Answer                            | Die tent is deur die wind omgewaai.                                                                         |
-| Hint                              | Wat is omgewaai? Begin daarmee, en hou die tyd verby.                                                       |
+| Hint                              | Wat is omgewaai? Begin daarmee, en hou die sin in die verlede tyd.                                          |
 | Why (after answering)             | Die tent is omgewaai, dus staan dit eerste. 'Het omgewaai' is verby, daarom kom 'is' en nie 'word' nie.     |
 | Mix-up if a: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
 | Mix-up if b: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
@@ -3407,7 +3407,7 @@ The gap is shown as `___`.
 | Option c ✔               | Gister                                                                                                      |
 | Answer                   | Gister                                                                                                      |
 | Hint                     | In watter tyd is die sin? Watter bywoord van tyd pas by daardie tyd?                                        |
-| Why (after answering)    | 'Het ... gesing' is die verlede tyd, so die bywoord moet na die verlede verwys: Gister.                     |
+| Why (after answering)    | 'Het ... gesing' is die verlede tyd, dus moet die bywoord na die verlede verwys: Gister.                    |
 | Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
 | Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
 
@@ -3417,14 +3417,14 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                                                                                                                          |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question              | Pas elke grafiese voorstelling by waarvoor dit die beste werk wanneer jy navorsing organiseer.                                                     |
+| Question              | Pas elke grafiese voorstelling by die werk waarvoor dit die beste is wanneer jy navorsing organiseer.                                              |
 | Option a              | breinkaart                                                                                                                                         |
 | Option b              | vloeidiagram                                                                                                                                       |
 | Option c              | tabel                                                                                                                                              |
-| Partner 1             | stappe of gebeure wat na mekaar volg                                                                                                               |
+| Partner 1             | stappe of gebeure wat ná mekaar volg                                                                                                               |
 | Partner 2             | twee of meer dinge naas mekaar vergelyk                                                                                                            |
 | Partner 3             | idees rondom een onderwerp                                                                                                                         |
-| Answer                | breinkaart – idees rondom een onderwerp; vloeidiagram – stappe of gebeure wat na mekaar volg; tabel – twee of meer dinge naas mekaar vergelyk      |
+| Answer                | breinkaart – idees rondom een onderwerp; vloeidiagram – stappe of gebeure wat ná mekaar volg; tabel – twee of meer dinge naas mekaar vergelyk      |
 | Hint                  | Stel jou elkeen voor: 'n middelpunt met lyne, pyle van blok na blok, of rye en kolomme.                                                            |
 | Why (after answering) | 'n Breinkaart sit een onderwerp in die middel met idees rondom, 'n vloeidiagram wys stappe met pyle, en 'n tabel vergelyk dinge in rye en kolomme. |
 
@@ -3673,14 +3673,14 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRHL-G6-T3-04-04-Q2: Choose one
+### AFRHL-G6-T3-04-04-Q2v2: Choose one
 
 |                                   | Afrikaans                                                                                                        |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Question                          | 'Die brief word deur Lindiwe geskryf.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd? |
 | Option a ✔                        | Lindiwe skryf die brief.                                                                                         |
 | Option b                          | Lindiwe het die brief geskryf.                                                                                   |
-| Option c                          | Die brief skryf Lindiwe.                                                                                         |
+| Option c                          | Die brief word Lindiwe geskryf.                                                                                  |
 | Option d                          | Lindiwe word die brief geskryf.                                                                                  |
 | Answer                            | Lindiwe skryf die brief.                                                                                         |
 | Hint                              | Wie doen die handeling? Let ook op wanneer dit gebeur.                                                           |
@@ -3735,17 +3735,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T3-04-04-Q6: Word bank
 
-|                                     | Afrikaans                                                                                                         |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Question                            | ___ sny die kok die brood? Met 'n skerp mes.                                                                      |
-| Option a                            | Wie                                                                                                               |
-| Option b ✔                          | Waarmee                                                                                                           |
-| Option c                            | Waar                                                                                                              |
-| Answer                              | Waarmee                                                                                                           |
-| Hint                                | Lees die antwoord ná die vraag. Waarna vra die vraag: 'n persoon, 'n plek of 'n ding wat gebruik word?            |
-| Why (after answering)               | Die antwoord is 'Met 'n skerp mes', so die vraag vra na die ding wat gebruik word: Waarmee sny die kok die brood? |
-| Mix-up if a: QUESTION_PRONOUN_MIXED | Verwar die vraende voornaamwoorde (wie, wat, watter, wie se, waarmee).                                            |
-| Mix-up if c: QUESTION_PRONOUN_MIXED | Verwar die vraende voornaamwoorde (wie, wat, watter, wie se, waarmee).                                            |
+|                                     | Afrikaans                                                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question                            | ___ sny die kok die brood? Met 'n skerp mes.                                                                       |
+| Option a                            | Wie                                                                                                                |
+| Option b ✔                          | Waarmee                                                                                                            |
+| Option c                            | Waar                                                                                                               |
+| Answer                              | Waarmee                                                                                                            |
+| Hint                                | Lees die antwoord ná die vraag. Waarna vra die vraag: 'n persoon, 'n plek of 'n ding wat gebruik word?             |
+| Why (after answering)               | Die antwoord is 'Met 'n skerp mes', dus vra die vraag na die ding wat gebruik word: Waarmee sny die kok die brood? |
+| Mix-up if a: QUESTION_PRONOUN_MIXED | Verwar die vraende voornaamwoorde (wie, wat, watter, wie se, waarmee).                                             |
+| Mix-up if c: QUESTION_PRONOUN_MIXED | Verwar die vraende voornaamwoorde (wie, wat, watter, wie se, waarmee).                                             |
 
 The gap is shown as `___`.
 
@@ -3775,14 +3775,14 @@ The gap is shown as `___`.
 | Why (after answering)                 | Waar: in albei sinne bak Ouma die koek. Die lydende vorm verander net die woordorde en die klem, nie die betekenis nie. |
 | Mix-up if false: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                  |
 
-### AFRHL-G6-T3-04-04-Q9: Choose one
+### AFRHL-G6-T3-04-04-Q9v2: Choose one
 
 |                                   | Afrikaans                                                                                                                            |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Question                          | 'Die bus word elke Vrydag deur meneer Jacobs skoongemaak.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd? |
 | Option a ✔                        | Meneer Jacobs maak die bus elke Vrydag skoon.                                                                                        |
 | Option b                          | Meneer Jacobs het die bus elke Vrydag skoongemaak.                                                                                   |
-| Option c                          | Die bus maak meneer Jacobs elke Vrydag skoon.                                                                                        |
+| Option c                          | Die bus word elke Vrydag meneer Jacobs skoongemaak.                                                                                  |
 | Option d                          | Meneer Jacobs word elke Vrydag deur die bus skoongemaak.                                                                             |
 | Answer                            | Meneer Jacobs maak die bus elke Vrydag skoon.                                                                                        |
 | Hint                              | Wie staan ná 'deur'? Begin met hom. Is dit nou of verby?                                                                             |
@@ -3889,21 +3889,21 @@ The gap is shown as `___`.
 | Mix-up if b: SYLLABLE_SPLIT | Verdeel 'n woord nie volgens sy lettergrepe nie (elke lettergreep het een klinkerklank; 'n dubbele medeklinker word tussen twee lettergrepe verdeel). |
 | Mix-up if c: SYLLABLE_SPLIT | Verdeel 'n woord nie volgens sy lettergrepe nie (elke lettergreep het een klinkerklank; 'n dubbele medeklinker word tussen twee lettergrepe verdeel). |
 
-### AFRHL-G6-T3-04-05-Q7: Choose one
+### AFRHL-G6-T3-04-05-Q7v2: Choose one
 
-|                                   | Afrikaans                                                                                                                                                       |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                          | 'Die prent is deur Ayanda geteken.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd?                                                   |
-| Option a                          | Ayanda teken die prent.                                                                                                                                         |
-| Option b                          | Die prent het Ayanda geteken.                                                                                                                                   |
-| Option c                          | Ayanda is die prent geteken.                                                                                                                                    |
-| Option d ✔                        | Ayanda het die prent geteken.                                                                                                                                   |
-| Answer                            | Ayanda het die prent geteken.                                                                                                                                   |
-| Hint                              | Wie het die handeling gedoen? Let ook op wanneer dit gebeur het.                                                                                                |
-| Why (after answering)             | In die bedrywende vorm kom die doener (Ayanda) eerste. 'Is ... geteken' is verlede tyd, so die bedrywende sin is ook verlede tyd: Ayanda het die prent geteken. |
-| Mix-up if a: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                                                     |
-| Mix-up if b: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                                                          |
-| Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                                                          |
+|                                   | Afrikaans                                                                                                                                                        |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                          | 'Die prent is deur Ayanda geteken.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd?                                                    |
+| Option a                          | Ayanda teken die prent.                                                                                                                                          |
+| Option b                          | Die prent is Ayanda geteken.                                                                                                                                     |
+| Option c                          | Ayanda is die prent geteken.                                                                                                                                     |
+| Option d ✔                        | Ayanda het die prent geteken.                                                                                                                                    |
+| Answer                            | Ayanda het die prent geteken.                                                                                                                                    |
+| Hint                              | Wie het die handeling gedoen? Let ook op wanneer dit gebeur het.                                                                                                 |
+| Why (after answering)             | In die bedrywende vorm kom die doener (Ayanda) eerste. 'Is ... geteken' is verlede tyd, dus is die bedrywende sin ook verlede tyd: Ayanda het die prent geteken. |
+| Mix-up if a: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                                                      |
+| Mix-up if b: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                                                           |
+| Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                                                           |
 
 ### AFRHL-G6-T3-04-05-Q8: Choose all that apply
 
@@ -3919,12 +3919,12 @@ The gap is shown as `___`.
 | Hint                  | Watter woorde sê wanneer en hoe die span geoefen het?                                                                       |
 | Why (after answering) | Gister (wanneer: tyd) en hard (hoe: wyse) is bywoorde. Span en veld is selfstandige naamwoorde, en geoefen is 'n werkwoord. |
 
-### AFRHL-G6-T3-04-05-Q9: Choose one
+### AFRHL-G6-T3-04-05-Q9v2: Choose one
 
 |                                   | Afrikaans                                                                                                          |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Question                          | 'Die bal is deur die doelwagter gekeer.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd? |
-| Option a                          | Die bal het die doelwagter gekeer.                                                                                 |
+| Option a                          | Die bal is die doelwagter gekeer.                                                                                  |
 | Option b                          | Die doelwagter keer die bal.                                                                                       |
 | Option c ✔                        | Die doelwagter het die bal gekeer.                                                                                 |
 | Option d                          | Die doelwagter is deur die bal gekeer.                                                                             |
@@ -4389,17 +4389,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T4-04-01-Q5: Word bank
 
-|                             | Afrikaans                                                                                                                                                 |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                    | Die ___ man met die lang baard sit op die stoep.                                                                                                          |
-| Option a                    | oud                                                                                                                                                       |
-| Option b                    | oue                                                                                                                                                       |
-| Option c ✔                  | ou                                                                                                                                                        |
-| Answer                      | ou                                                                                                                                                        |
-| Hint                        | Die woord staan voor 'n naamwoord. Hoe sê ons dit in 'n gewone sin oor 'n bejaarde man?                                                                   |
-| Why (after answering)       | Voor 'n naamwoord word oud verboë tot ou: die ou man. Ná die werkwoord sê ons: die man is oud. Oue gebruik ons net in vaste uitdrukkings, soos 'die oue'. |
-| Mix-up if a: ADJ_FORM_MIXED | Verwar die verboë vorm voor 'n naamwoord (die nuwe fiets, 'n goeie maat) en die onverboë vorm ná die werkwoord (die fiets is nuut).                       |
-| Mix-up if b: ADJ_FORM_MIXED | Verwar die verboë vorm voor 'n naamwoord (die nuwe fiets, 'n goeie maat) en die onverboë vorm ná die werkwoord (die fiets is nuut).                       |
+|                             | Afrikaans                                                                                                                                                      |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                    | Die ___ man met die lang baard sit op die stoep.                                                                                                               |
+| Option a                    | oud                                                                                                                                                            |
+| Option b                    | oue                                                                                                                                                            |
+| Option c ✔                  | ou                                                                                                                                                             |
+| Answer                      | ou                                                                                                                                                             |
+| Hint                        | Die woord staan voor 'n naamwoord. Hoe sê ons dit in 'n gewone sin oor 'n bejaarde man?                                                                        |
+| Why (after answering)       | Voor 'n naamwoord word 'oud' verbuig tot 'ou': die ou man. Ná die werkwoord sê ons: die man is oud. Oue gebruik ons net in vaste uitdrukkings, soos 'die oue'. |
+| Mix-up if a: ADJ_FORM_MIXED | Verwar die verboë vorm voor 'n naamwoord (die nuwe fiets, 'n goeie maat) en die onverboë vorm ná die werkwoord (die fiets is nuut).                            |
+| Mix-up if b: ADJ_FORM_MIXED | Verwar die verboë vorm voor 'n naamwoord (die nuwe fiets, 'n goeie maat) en die onverboë vorm ná die werkwoord (die fiets is nuut).                            |
 
 The gap is shown as `___`.
 
@@ -4540,19 +4540,19 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T4-04-02-Q7: Choose one
 
-|                                       | Afrikaans                                                                                                                                                     |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                              | In watter sin is daar personifikasie?                                                                                                                         |
-| Option a                              | Die son is so warm soos 'n oond.                                                                                                                              |
-| Option b                              | Die son is 'n goue munt.                                                                                                                                      |
-| Option c                              | Die son skyn helder oor die veld.                                                                                                                             |
-| Option d ✔                            | Die son glimlag oor die veld.                                                                                                                                 |
-| Answer                                | Die son glimlag oor die veld.                                                                                                                                 |
-| Hint                                  | Dink aan wat elke soort beeldspraak met die son doen, en watter sin glad nie figuurlik is nie.                                                                |
-| Why (after answering)                 | Net mense kan glimlag, so 'Die son glimlag' is personifikasie. 'So warm soos 'n oond' is 'n vergelyking, 'n goue munt is 'n metafoor, en die son skyn regtig. |
-| Mix-up if a: FIGURE_OF_SPEECH_MIXED   | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen).            |
-| Mix-up if b: FIGURE_OF_SPEECH_MIXED   | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen).            |
-| Mix-up if c: FIGURATIVE_LITERAL_MIXED | Verwar letterlike taal (die woorde beteken presies wat hulle sê) en figuurlike taal (die woorde beteken iets anders).                                         |
+|                                       | Afrikaans                                                                                                                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                              | In watter sin is daar personifikasie?                                                                                                                          |
+| Option a                              | Die son is so warm soos 'n oond.                                                                                                                               |
+| Option b                              | Die son is 'n goue munt.                                                                                                                                       |
+| Option c                              | Die son skyn helder oor die veld.                                                                                                                              |
+| Option d ✔                            | Die son glimlag oor die veld.                                                                                                                                  |
+| Answer                                | Die son glimlag oor die veld.                                                                                                                                  |
+| Hint                                  | Dink aan wat elke soort beeldspraak met die son doen, en watter sin glad nie figuurlik is nie.                                                                 |
+| Why (after answering)                 | Net mense kan glimlag, dus is 'Die son glimlag' personifikasie. 'So warm soos 'n oond' is 'n vergelyking, 'n goue munt is 'n metafoor, en die son skyn regtig. |
+| Mix-up if a: FIGURE_OF_SPEECH_MIXED   | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen).             |
+| Mix-up if b: FIGURE_OF_SPEECH_MIXED   | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen).             |
+| Mix-up if c: FIGURATIVE_LITERAL_MIXED | Verwar letterlike taal (die woorde beteken presies wat hulle sê) en figuurlike taal (die woorde beteken iets anders).                                          |
 
 ### AFRHL-G6-T4-04-02-Q8: Word bank
 

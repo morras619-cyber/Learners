@@ -216,12 +216,12 @@ Rules: spelling slips go to the parent.
 
 ### AFRHL-G7-T1-04-02-W1: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
-|                        | Afrikaans                                                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Question               | Wat beteken die idioom “iemand 'n rat voor die oë draai”?                                                                 |
-| Model answer           | iemand flous                                                                                                              |
-| Marking points         | 1. iemand flous / bedrieg                                                                                                 |
-| Accepted typed answers | iemand flous; iemand bedrieg; om iemand te flous; om iemand te bedrieg; flous; bedrieg; iemand kul; om iemand te kul; kul |
+|                        | Afrikaans                                                                                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question               | Wat beteken die idioom “iemand 'n rat voor die oë draai”?                                                                                                             |
+| Model answer           | iemand flous                                                                                                                                                          |
+| Marking points         | 1. iemand flous / bedrieg                                                                                                                                             |
+| Accepted typed answers | iemand flous; iemand bedrieg; om iemand te flous; om iemand te bedrieg; flous; bedrieg; iemand kul; om iemand te kul; kul; mislei; iemand mislei; om iemand te mislei |
 
 Marking points in English for the parent: 1. To fool / deceive someone
 
@@ -231,12 +231,12 @@ Rules: spelling slips go to the parent.
 
 ### AFRHL-G7-T1-04-03-W1: Typed word (marked by the app), 1 mark
 
-|                        | Afrikaans                                            |
-| ---------------------- | ---------------------------------------------------- |
-| Question               | Gee die teenoorgestelde (antoniem) van “vriendelik”. |
-| Model answer           | onvriendelik                                         |
-| Marking points         | 1. onvriendelik                                      |
-| Accepted typed answers | onvriendelik; ongeskik; nors; kwaai                  |
+|                        | Afrikaans                                             |
+| ---------------------- | ----------------------------------------------------- |
+| Question               | Gee die teenoorgestelde (antoniem) van “vriendelik”.  |
+| Model answer           | onvriendelik                                          |
+| Marking points         | 1. onvriendelik                                       |
+| Accepted typed answers | onvriendelik; ongeskik; nors; kwaai; stuurs; onbeskof |
 
 Marking points in English for the parent: 1. onvriendelik (unfriendly)
 
@@ -275,12 +275,12 @@ Marking points in English for the parent: 1. One technique (testimonial, urgency
 
 Reading passage: t2-plakkaat (Plakkaat).
 
-|                        | Afrikaans                                 |
-| ---------------------- | ----------------------------------------- |
-| Question               | Hoeveel is die lidmaatskapgeld per maand? |
-| Model answer           | R50                                       |
-| Marking points         | 1. R50                                    |
-| Accepted typed answers | R50; R50 per maand; 50; R 50; vyftig rand |
+|                        | Afrikaans                                                  |
+| ---------------------- | ---------------------------------------------------------- |
+| Question               | Hoeveel is die lidmaatskapgeld per maand?                  |
+| Model answer           | R50                                                        |
+| Marking points         | 1. R50                                                     |
+| Accepted typed answers | R50; R50 per maand; 50; R 50; vyftig rand; R50,00; 50 rand |
 
 Marking points in English for the parent: 1. R50
 
@@ -292,11 +292,11 @@ Rules: spelling slips go to the parent.
 
 Reading passage: t2-resep (Hoe om 'n eenvoudige waterfilter te maak).
 
-|                | Afrikaans                                                                                             |
-| -------------- | ----------------------------------------------------------------------------------------------------- |
-| Question       | Hoekom mag mens NOOIT die water uit hierdie filter drink nie?                                         |
-| Model answer   | Die filter maak die water net helderder. Dit maak nie kieme dood nie, so die water kan jou siek maak. |
-| Marking points | 1. Dit maak water net helderder; 2. Dit maak nie kieme dood nie (die water kan mens siek maak)        |
+|                | Afrikaans                                                                                              |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| Question       | Hoekom mag mens NOOIT die water uit hierdie filter drink nie?                                          |
+| Model answer   | Die filter maak die water net helderder. Dit maak nie kieme dood nie, dus kan die water jou siek maak. |
+| Marking points | 1. Dit maak water net helderder; 2. Dit maak nie kieme dood nie (die water kan mens siek maak)         |
 
 Marking points in English for the parent: 1. It only makes the water clearer; 2. It does not kill germs (the water can make you ill)
 
@@ -435,7 +435,7 @@ Reading passage: t3-radiodrama (Radiodrama: 'Stemme in die Storm').
 |                | Afrikaans                                                                                                                              |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Question       | Hoe help die klankeffekte die luisteraar om te weet waar en wanneer die drama afspeel? Gee een voorbeeld.                              |
-| Model answer   | Die luisteraar kan niks sien nie, so klanke skep die toneel. Die huilende wind en klappende deur wys dit is 'n stormnag.               |
+| Model answer   | Die luisteraar kan niks sien nie, dus skep klanke die toneel. Die huilende wind en klappende deur wys dit is 'n stormnag.              |
 | Marking points | 1. Die luisteraar kan nie sien nie; klanke skep die toneel; 2. 'n Korrekte voorbeeld (wind, deur, radio wat kraak, voetstappe, musiek) |
 
 Marking points in English for the parent: 1. The listener cannot see; sounds create the scene; 2. A correct example (wind, door, crackling radio, footsteps, music)

@@ -22,7 +22,7 @@ Written for this app, not copied from a book.
 
 **Die skooltuin**
 
-> Graad 3 plant groente in die skooltuin. Die seuns plant vyf rye wortels. Die meisies plant drie rye spinasie. Elke oggend gee Lindiwe die plante water. Na 'n paar weke is die groente groot. Die klas maak sop vir die ouers. Almal sê die sop is heerlik.
+> Graad 3 plant groente in die skooltuin. Die seuns plant vyf rye wortels. Die meisies plant drie rye spinasie. Elke oggend gee Lindiwe die plante water. Ná 'n paar weke is die groente groot. Die klas maak sop vir die ouers. Almal sê die sop is heerlik.
 
 ### Passage g3t1-geheim
 
@@ -46,7 +46,7 @@ Written for this app, not copied from a book.
 
 **Zinhle se doel**
 
-> Zinhle se doel is om elke week 'n boek te lees. Die eerste week kla sy: “Dit is te moeilik!” Toe besluit sy om elke aand tien bladsye te lees. Haar houding verander. Na 'n maand het sy vier boeke gelees. Die biblioteek gee vir haar 'n nuwe boek as geskenk. Zinhle is baie dankbaar.
+> Zinhle se doel is om elke week 'n boek te lees. Die eerste week kla sy: “Dit is te moeilik!” Toe besluit sy om elke aand tien bladsye te lees. Haar houding verander. Ná 'n maand het sy vier boeke gelees. Die biblioteek gee vir haar 'n nuwe boek as geskenk. Zinhle is baie dankbaar.
 
 ### Passage g3t2-broers
 
@@ -58,7 +58,7 @@ Written for this app, not copied from a book.
 
 **Aanhouer wen**
 
-> Leah kry 'n fiets vir haar verjaardag. Sy trap die pedaal, maar die fiets kantel en sy val om. Sy wil opgee. Haar oupa sê: “Probeer weer. Aanhouer wen!” Elke middag oefen sy en Oupa hou die fiets vas. Na twee weke het sy goeie balans. Nou ry sy alleen.
+> Leah kry 'n fiets vir haar verjaardag. Sy trap die pedaal, maar die fiets kantel en sy val om. Sy wil opgee. Haar oupa sê: “Probeer weer. Aanhouer wen!” Elke middag oefen sy en Oupa hou die fiets vas. Ná twee weke het sy goeie balans. Nou ry sy alleen.
 
 ### Passage g3t2-omgee
 
@@ -245,17 +245,17 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G3-T1-02-28-Q7: Word bank
 
-|                               | Afrikaans                                          |
-| ----------------------------- | -------------------------------------------------- |
-| Question                      | Thabo en Sipho dra ___ hemde: albei is blou.       |
-| Option a                      | anders                                             |
-| Option b ✔                    | dieselfde                                          |
-| Option c                      | groot                                              |
-| Answer                        | dieselfde                                          |
-| Hint                          | Lees die sin. Watter woord pas?                    |
-| Why (after answering)         | Albei hemde is blou, so hulle dra dieselfde hemde. |
-| Mix-up if a: DIESELFDE_ANDERS | Het dieselfde en anders omgeruil.                  |
-| Mix-up if c: SIN_PAS_NIE      | Het 'n woord gekies wat nie in die sin pas nie.    |
+|                               | Afrikaans                                           |
+| ----------------------------- | --------------------------------------------------- |
+| Question                      | Thabo en Sipho dra ___ hemde: albei is blou.        |
+| Option a                      | anders                                              |
+| Option b ✔                    | dieselfde                                           |
+| Option c                      | groot                                               |
+| Answer                        | dieselfde                                           |
+| Hint                          | Lees die sin. Watter woord pas?                     |
+| Why (after answering)         | Albei hemde is blou. Hulle dra dus dieselfde hemde. |
+| Mix-up if a: DIESELFDE_ANDERS | Het dieselfde en anders omgeruil.                   |
+| Mix-up if c: SIN_PAS_NIE      | Het 'n woord gekies wat nie in die sin pas nie.     |
 
 The gap is shown as `___`.
 
@@ -788,18 +788,18 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T1-02-33-Q8: Match
 
-|                       | Afrikaans                                                                                     |
-| --------------------- | --------------------------------------------------------------------------------------------- |
-| Question              | Pas die woord by sy betekenis.                                                                |
-| Option a              | fluister                                                                                      |
-| Option b              | verdedig                                                                                      |
-| Option c              | terg                                                                                          |
-| Partner 1             | staan by iemand                                                                               |
-| Partner 2             | spot met iemand                                                                               |
-| Partner 3             | praat baie sag                                                                                |
-| Answer                | fluister – praat baie sag; verdedig – staan by iemand; terg – spot met iemand                 |
-| Hint                  | Lees elke woord en dink aan wat dit beteken.                                                  |
-| Why (after answering) | Fluister is baie sag praat. Verdedig is om by iemand te staan. Terg is om met iemand te spot. |
+|                       | Afrikaans                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| Question              | Pas die woord by sy betekenis.                                                                      |
+| Option a              | fluister                                                                                            |
+| Option b              | verdedig                                                                                            |
+| Option c              | terg                                                                                                |
+| Partner 1             | staan by iemand                                                                                     |
+| Partner 2             | spot met iemand                                                                                     |
+| Partner 3             | praat baie sag                                                                                      |
+| Answer                | fluister – praat baie sag; verdedig – staan by iemand; terg – spot met iemand                       |
+| Hint                  | Lees elke woord en dink aan wat dit beteken.                                                        |
+| Why (after answering) | Fluister is om baie sag te praat. Verdedig is om by iemand te staan. Terg is om met iemand te spot. |
 
 ## AFRFAL-G3-T1-02-34
 
@@ -1011,18 +1011,18 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T1-02-35-Q8: Match
 
-|                       | Afrikaans                                                                           |
-| --------------------- | ----------------------------------------------------------------------------------- |
-| Question              | Pas die woord by sy betekenis.                                                      |
-| Option a              | prys                                                                                |
-| Option b              | belangrik                                                                           |
-| Option c              | kaal voete                                                                          |
-| Partner 1             | voete sonder skoene                                                                 |
-| Partner 2             | die wenner kry dit                                                                  |
-| Partner 3             | baie nodig                                                                          |
-| Answer                | prys – die wenner kry dit; belangrik – baie nodig; kaal voete – voete sonder skoene |
-| Hint                  | Lees elke woord en dink aan wat dit beteken.                                        |
-| Why (after answering) | 'n Prys kry die wenner. Belangrik is baie nodig. Kaal voete het nie skoene aan nie. |
+|                       | Afrikaans                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| Question              | Pas die woord by sy betekenis.                                                            |
+| Option a              | prys                                                                                      |
+| Option b              | belangrik                                                                                 |
+| Option c              | kaal voete                                                                                |
+| Partner 1             | voete sonder skoene                                                                       |
+| Partner 2             | die wenner kry dit                                                                        |
+| Partner 3             | baie nodig                                                                                |
+| Answer                | prys – die wenner kry dit; belangrik – baie nodig; kaal voete – voete sonder skoene       |
+| Hint                  | Lees elke woord en dink aan wat dit beteken.                                              |
+| Why (after answering) | Die wenner kry 'n prys. Belangrik beteken: baie nodig. Kaal voete het nie skoene aan nie. |
 
 ## AFRFAL-G3-T1-02-36
 
@@ -1522,13 +1522,13 @@ The gap is shown as `___`.
 
 |                              | Afrikaans                                                          |
 | ---------------------------- | ------------------------------------------------------------------ |
-| Question                     | Gister het Ouma by ons ___.                                        |
+| Question                     | Gister het Ouma na ons toe ___.                                    |
 | Option a                     | gekyk                                                              |
 | Option b ✔                   | gekom                                                              |
 | Option c                     | kinders                                                            |
 | Answer                       | gekom                                                              |
 | Hint                         | Lees die sin. Watter woord pas?                                    |
-| Why (after answering)        | Gister het Ouma by ons gekom: sy het gekuier.                      |
+| Why (after answering)        | Gister het Ouma na ons toe gekom: sy het kom kuier.                |
 | Mix-up if a: SIGWOORD_LETTER | Het 'n woord gekies wat amper so lyk; een of meer letters verskil. |
 | Mix-up if c: SIN_PAS_NIE     | Het 'n woord gekies wat nie in die sin pas nie.                    |
 
@@ -2169,15 +2169,15 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T1-05-07-Q3: Word bank
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Ek eet ___ van die appel.                       |
-| Option a ✔            | half                                            |
-| Option b              | hand                                            |
-| Option c              | harp                                            |
-| Answer                | half                                            |
-| Hint                  | Lees die sin. Watter woord pas?                 |
-| Why (after answering) | Ek eet half van die appel. Half eindig met -lf. |
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Die glas is ___ vol.                       |
+| Option a ✔            | half                                       |
+| Option b              | hand                                       |
+| Option c              | harp                                       |
+| Answer                | half                                       |
+| Hint                  | Lees die sin. Watter woord pas?            |
+| Why (after answering) | Die glas is half vol. Half eindig met -lf. |
 
 The gap is shown as `___`.
 
@@ -2228,7 +2228,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                             |
 | --------------------- | ------------------------------------- |
-| Question              | Na tien kom ___.                      |
+| Question              | Ná tien kom ___.                      |
 | Tile a                | lf                                    |
 | Tile b                | nt                                    |
 | Tile c                | rk                                    |
@@ -2771,7 +2771,7 @@ The gap is shown as `___`.
 | Option c                   | ons                                                                        |
 | Answer                     | jy                                                                         |
 | Hint                       | Lees die sin. Watter woord pas?                                            |
-| Why (after answering)      | Ons praat met Sipho, so ons sê jy.                                         |
+| Why (after answering)      | Ons praat met Sipho. Daarom sê ons jy.                                     |
 | Mix-up if a: VOORNAAMWOORD | Het 'n voornaamwoord vir 'n ander persoon gekies (bv. hy in plaas van sy). |
 | Mix-up if c: VOORNAAMWOORD | Het 'n voornaamwoord vir 'n ander persoon gekies (bv. hy in plaas van sy). |
 
@@ -2963,13 +2963,13 @@ The gap is shown as `___`.
 
 |                          | Afrikaans                                                               |
 | ------------------------ | ----------------------------------------------------------------------- |
-| Question                 | Na skool ___ Lina haar huiswerk doen.                                   |
+| Question                 | Ná skool ___ Lina haar huiswerk doen.                                   |
 | Option a                 | het                                                                     |
 | Option b                 | was                                                                     |
 | Option c ✔               | sal                                                                     |
 | Answer                   | sal                                                                     |
 | Hint                     | Lees die sin. Watter woord pas?                                         |
-| Why (after answering)    | Na skool sal Lina haar huiswerk doen: dit gaan nog gebeur.              |
+| Why (after answering)    | Ná skool sal Lina haar huiswerk doen: dit gaan nog gebeur.              |
 | Mix-up if a: TYD_VERLEDE | Het die verlede tyd (het ... ge-) gekies waar die sin 'n ander tyd vra. |
 | Mix-up if b: TYD_VERLEDE | Het die verlede tyd (het ... ge-) gekies waar die sin 'n ander tyd vra. |
 
@@ -3016,7 +3016,7 @@ The gap is shown as `___`.
 
 |                              | Afrikaans                                                      |
 | ---------------------------- | -------------------------------------------------------------- |
-| Question                     | Watter sin gebeur later?                                       |
+| Question                     | Wat gebeur later?                                              |
 | Option a                     | Die baba slaap.                                                |
 | Option b ✔                   | Die baba sal slaap.                                            |
 | Option c                     | Die baba speel.                                                |
@@ -3094,7 +3094,7 @@ The gap is shown as `___`.
 | Option c              | oudste                                        |
 | Answer                | jonger                                        |
 | Hint                  | Lees die sin. Watter woord pas?               |
-| Why (after answering) | Mia is later gebore, so sy is jonger.         |
+| Why (after answering) | Mia is later gebore. Sy is dus jonger.        |
 | Mix-up if b: OUD_JONK | Het ouer, jonger, oudste en jongste omgeruil. |
 | Mix-up if c: OUD_JONK | Het ouer, jonger, oudste en jongste omgeruil. |
 
@@ -3116,13 +3116,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T2-02-31-Q7: True or false
 
-|                           | Afrikaans                                                       |
-| ------------------------- | --------------------------------------------------------------- |
-| Question                  | Die oudste kind is eerste gebore.                               |
-| Answer                    | Waar                                                            |
-| Hint                      | Dink aan wie die meeste jare het.                               |
-| Why (after answering)     | Die oudste kind het die meeste jare: hy of sy is eerste gebore. |
-| Mix-up if false: OUD_JONK | Het ouer, jonger, oudste en jongste omgeruil.                   |
+|                           | Afrikaans                                                            |
+| ------------------------- | -------------------------------------------------------------------- |
+| Question                  | Die oudste kind is eerste gebore.                                    |
+| Answer                    | Waar                                                                 |
+| Hint                      | Dink aan wie eerste 'n baba was.                                     |
+| Why (after answering)     | Die oudste kind is eerste gebore. Die ander kinders is later gebore. |
+| Mix-up if false: OUD_JONK | Het ouer, jonger, oudste en jongste omgeruil.                        |
 
 ### AFRFAL-G3-T2-02-31-Q8: Put in order
 
@@ -3140,15 +3140,15 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T2-02-32-Q1: Word bank
 
-|                       | Afrikaans                                   |
-| --------------------- | ------------------------------------------- |
-| Question              | Hy is ___ want sy sussie het 'n nuwe fiets. |
-| Option a ✔            | jaloers                                     |
-| Option b              | bly                                         |
-| Option c              | moeg                                        |
-| Answer                | jaloers                                     |
-| Hint                  | Lees die sin. Watter woord pas?             |
-| Why (after answering) | Hy wil ook 'n fiets hê: hy is jaloers.      |
+|                       | Afrikaans                                    |
+| --------------------- | -------------------------------------------- |
+| Question              | Hy is ___, want sy sussie het 'n nuwe fiets. |
+| Option a ✔            | jaloers                                      |
+| Option b              | bly                                          |
+| Option c              | moeg                                         |
+| Answer                | jaloers                                      |
+| Hint                  | Lees die sin. Watter woord pas?              |
+| Why (after answering) | Hy wil ook 'n fiets hê: hy is jaloers.       |
 
 The gap is shown as `___`.
 
@@ -3593,13 +3593,13 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                        |
 | --------------------- | -------------------------------- |
-| Question              | Lina was die ___ na ete.         |
+| Question              | Lina was die ___ ná ete.         |
 | Option a ✔            | skottelgoed                      |
 | Option b              | skoene                           |
 | Option c              | skool                            |
 | Answer                | skottelgoed                      |
 | Hint                  | Lees die sin. Watter woord pas?  |
-| Why (after answering) | Na ete was Lina die skottelgoed. |
+| Why (after answering) | Ná ete was Lina die skottelgoed. |
 
 The gap is shown as `___`.
 
@@ -3908,17 +3908,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T2-02-38-Q8: Word bank
 
-|                          | Afrikaans                                                   |
-| ------------------------ | ----------------------------------------------------------- |
-| Question                 | Sara hou haar beloftes; haar maats het ___ in haar.         |
-| Option a ✔               | vertroue                                                    |
-| Option b                 | telling                                                     |
-| Option c                 | skare                                                       |
-| Answer                   | vertroue                                                    |
-| Hint                     | Lees die sin. Watter woord pas?                             |
-| Why (after answering)    | Sara hou haar beloftes, so haar maats het vertroue in haar. |
-| Mix-up if b: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie.             |
-| Mix-up if c: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie.             |
+|                          | Afrikaans                                                       |
+| ------------------------ | --------------------------------------------------------------- |
+| Question                 | Sara hou haar beloftes; haar maats het ___ in haar.             |
+| Option a ✔               | vertroue                                                        |
+| Option b                 | telling                                                         |
+| Option c                 | skare                                                           |
+| Answer                   | vertroue                                                        |
+| Hint                     | Lees die sin. Watter woord pas?                                 |
+| Why (after answering)    | Sara hou haar beloftes. Daarom het haar maats vertroue in haar. |
+| Mix-up if b: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie.                 |
+| Mix-up if c: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie.                 |
 
 The gap is shown as `___`.
 
@@ -4977,7 +4977,7 @@ The gap is shown as `___`.
 | Partner 2             | Mia het gewen; sy is baie ___.                                                        |
 | Answer                | trots – Mia het gewen; sy is baie ___.; ontsteld – Ben se bal is stukkend; hy is ___. |
 | Hint                  | Lees elke sin met die woord in.                                                       |
-| Why (after answering) | Mia is trots op haar wen. Ben is ontsteld oor sy bal.                                 |
+| Why (after answering) | Mia is trots omdat sy gewen het. Ben is ontsteld oor sy bal.                          |
 
 ### AFRFAL-G3-T2-02-48-Q8: Choose all that apply
 
@@ -5805,7 +5805,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                             |
 | --------------------- | ------------------------------------- |
-| Question              | Na elf kom ___.                       |
+| Question              | Ná elf kom ___.                       |
 | Tile a                | w                                     |
 | Tile b                | aa                                    |
 | Tile c                | lf                                    |
@@ -6379,7 +6379,7 @@ The gap is shown as `___`.
 
 |                              | Afrikaans                                                          |
 | ---------------------------- | ------------------------------------------------------------------ |
-| Question                     | Watter sin het gister gebeur?                                      |
+| Question                     | Wat het gister gebeur?                                             |
 | Option a                     | Sipho swem.                                                        |
 | Option b                     | Sipho sal swem.                                                    |
 | Option c ✔                   | Sipho het geswem.                                                  |
@@ -6751,7 +6751,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                               |
 | --------------------- | ------------------------------------------------------- |
-| Question              | Watter kan ons tel?                                     |
+| Question              | Watter dinge kan ons tel?                               |
 | Option a ✔            | appels                                                  |
 | Option b ✔            | boeke                                                   |
 | Option c              | water                                                   |
@@ -6761,15 +6761,15 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T2-06-06-Q3: Word bank
 
-|                       | Afrikaans                                                      |
-| --------------------- | -------------------------------------------------------------- |
-| Question              | Ek drink 'n koppie ___.                                        |
-| Option a ✔            | tee                                                            |
-| Option b              | eiers                                                          |
-| Option c              | tamaties                                                       |
-| Answer                | tee                                                            |
-| Hint                  | Lees die sin. Watter woord pas?                                |
-| Why (after answering) | 'n Koppie tee: tee is ontelbaar, so ons meet dit in 'n koppie. |
+|                       | Afrikaans                                                          |
+| --------------------- | ------------------------------------------------------------------ |
+| Question              | Ek drink 'n koppie ___.                                            |
+| Option a ✔            | tee                                                                |
+| Option b              | eiers                                                              |
+| Option c              | tamaties                                                           |
+| Answer                | tee                                                                |
+| Hint                  | Lees die sin. Watter woord pas?                                    |
+| Why (after answering) | 'n Koppie tee: tee is ontelbaar. Daarom meet ons dit in 'n koppie. |
 
 The gap is shown as `___`.
 
@@ -7436,17 +7436,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T3-02-32-Q4: Word bank
 
-|                              | Afrikaans                                       |
-| ---------------------------- | ----------------------------------------------- |
-| Question                     | Thabo het hard gewerk; hy ___ die prys.         |
-| Option a                     | benodig                                         |
-| Option b ✔                   | verdien                                         |
-| Option c                     | behandel                                        |
-| Answer                       | verdien                                         |
-| Hint                         | Lees die sin. Watter woord pas?                 |
-| Why (after answering)        | Thabo het hard gewerk, so hy verdien die prys.  |
-| Mix-up if a: ANDER_BETEKENIS | Het 'n woord gekies wat iets anders beteken.    |
-| Mix-up if c: SIN_PAS_NIE     | Het 'n woord gekies wat nie in die sin pas nie. |
+|                              | Afrikaans                                          |
+| ---------------------------- | -------------------------------------------------- |
+| Question                     | Thabo het hard gewerk; hy ___ die prys.            |
+| Option a                     | benodig                                            |
+| Option b ✔                   | verdien                                            |
+| Option c                     | behandel                                           |
+| Answer                       | verdien                                            |
+| Hint                         | Lees die sin. Watter woord pas?                    |
+| Why (after answering)        | Thabo het hard gewerk. Daarom verdien hy die prys. |
+| Mix-up if a: ANDER_BETEKENIS | Het 'n woord gekies wat iets anders beteken.       |
+| Mix-up if c: SIN_PAS_NIE     | Het 'n woord gekies wat nie in die sin pas nie.    |
 
 The gap is shown as `___`.
 
@@ -7719,7 +7719,7 @@ The gap is shown as `___`.
 | Option c                 | kniel                                           |
 | Answer                   | vertrou                                         |
 | Hint                     | Lees die sin. Watter woord pas?                 |
-| Why (after answering)    | Sara hou haar woord, so ons vertrou haar.       |
+| Why (after answering)    | Sara hou haar woord. Daarom vertrou ons haar.   |
 | Mix-up if a: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie. |
 | Mix-up if c: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie. |
 
@@ -9416,13 +9416,13 @@ The child sees the pictures without their words.
 
 |                          | Afrikaans                                                        |
 | ------------------------ | ---------------------------------------------------------------- |
-| Question                 | Na die lang stap is Oupa baie ___.                               |
+| Question                 | Ná die lang stap is Oupa baie ___.                               |
 | Option a ✔               | moeg                                                             |
 | Option b                 | maag                                                             |
 | Option c                 | moet                                                             |
 | Answer                   | moeg                                                             |
 | Hint                     | Lees die sin. Watter woord pas?                                  |
-| Why (after answering)    | Oupa is moeg na die stap. Moeg het die klank oe.                 |
+| Why (after answering)    | Oupa is moeg ná die stap. Moeg het die klank oe.                 |
 | Mix-up if b: ANDER_KLANK | Het 'n woord gekies met 'n ander klank (bv. ie in plaas van ei). |
 | Mix-up if c: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie.                  |
 
@@ -10309,7 +10309,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                       |
 | --------------------- | ----------------------------------------------- |
-| Question              | Watter sinne gebeur nou?                        |
+| Question              | Wat gebeur alles nou?                           |
 | Option a ✔            | Die blare val.                                  |
 | Option b              | Die wind het gewaai.                            |
 | Option c              | Die blare sal val.                              |
@@ -10338,7 +10338,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                |
 | --------------------- | ------------------------ |
-| Question              | Watter sin gebeur nou?   |
+| Question              | Wat gebeur nou?          |
 | Option a ✔            | Ons eet.                 |
 | Option b              | Ons het geëet.           |
 | Option c              | Ons sal eet.             |
@@ -10758,7 +10758,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                               |
 | --------------------- | ------------------------------------------------------- |
-| Question              | Watter kan ons tel?                                     |
+| Question              | Watter dinge kan ons tel?                               |
 | Option a ✔            | blomme                                                  |
 | Option b ✔            | ure                                                     |
 | Option c              | suiker                                                  |
@@ -10927,7 +10927,7 @@ The gap is shown as `___`.
 | --------------------------- | -------------------------------------------------------------------- |
 | Question                    | Ons kan sê: twee sakke meel.                                         |
 | Answer                      | Waar                                                                 |
-| Hint                        | Dink aan hoe ons melk tel.                                           |
+| Hint                        | Dink aan hoe ons iets in sakke koop.                                 |
 | Why (after answering)       | Twee sakke meel: die sak maak meel telbaar.                          |
 | Mix-up if false: MAAT_NODIG | Het 'n ontelbare woord getel sonder 'n maateenheid (bv. twee melke). |
 
@@ -11080,19 +11080,19 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                            |
 | --------------------- | ------------------------------------ |
-| Question              | Na laerskool kom ...                 |
+| Question              | Ná laerskool kom ...                 |
 | Option a ✔            | hoërskool                            |
 | Option b              | kleuterskool                         |
 | Option c              | Graad 1                              |
 | Answer                | hoërskool                            |
 | Hint                  | Lees elke antwoord.                  |
-| Why (after answering) | Na laerskool gaan ons hoërskool toe. |
+| Why (after answering) | Ná laerskool gaan ons hoërskool toe. |
 
 ### AFRFAL-G3-T4-02-31-Q2: Word bank
 
 |                       | Afrikaans                              |
 | --------------------- | -------------------------------------- |
-| Question              | Na hoërskool kan mense op ___ studeer. |
+| Question              | Ná hoërskool kan mense op ___ studeer. |
 | Option a ✔            | universiteit                           |
 | Option b              | uniform                                |
 | Option c              | uil                                    |
@@ -11426,7 +11426,7 @@ The gap is shown as `___`.
 | Option b              | kalm                   |
 | Option c              | kalmte                 |
 | Answer                | kalmste                |
-| Hint                  | Wat kom na kalmer?     |
+| Hint                  | Wat kom ná kalmer?     |
 | Why (after answering) | Kalm, kalmer, kalmste. |
 
 ### AFRFAL-G3-T4-02-34-Q2: Word bank
@@ -11472,7 +11472,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                                                     |
 | --------------------- | ----------------------------------------------------------------------------- |
-| Question              | Na die stap voel Mia ___ as voor die tyd.                                     |
+| Question              | Ná die stap voel Mia ___ as voor die tyd.                                     |
 | Option a              | kalmste                                                                       |
 | Option b ✔            | kalmer                                                                        |
 | Option c              | kalm                                                                          |
@@ -11827,17 +11827,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T4-02-38-Q6: Choose one
 
-|                              | Afrikaans                                      |
-| ---------------------------- | ---------------------------------------------- |
-| Question                     | Twee eeue is ...                               |
-| Option a                     | 20 jaar                                        |
-| Option b ✔                   | 200 jaar                                       |
-| Option c                     | 2 jaar                                         |
-| Answer                       | 200 jaar                                       |
-| Hint                         | Dink aan hoeveel jaar in een eeu is.           |
-| Why (after answering)        | Een eeu is 100 jaar, so twee eeue is 200 jaar. |
-| Mix-up if a: ANDER_BETEKENIS | Het 'n woord gekies wat iets anders beteken.   |
-| Mix-up if c: ANDER_BETEKENIS | Het 'n woord gekies wat iets anders beteken.   |
+|                              | Afrikaans                                       |
+| ---------------------------- | ----------------------------------------------- |
+| Question                     | Twee eeue is ...                                |
+| Option a                     | 20 jaar                                         |
+| Option b ✔                   | 200 jaar                                        |
+| Option c                     | 2 jaar                                          |
+| Answer                       | 200 jaar                                        |
+| Hint                         | Dink aan hoeveel jaar in een eeu is.            |
+| Why (after answering)        | Een eeu is 100 jaar. Twee eeue is dus 200 jaar. |
+| Mix-up if a: ANDER_BETEKENIS | Het 'n woord gekies wat iets anders beteken.    |
+| Mix-up if c: ANDER_BETEKENIS | Het 'n woord gekies wat iets anders beteken.    |
 
 ### AFRFAL-G3-T4-02-38-Q7: True or false
 
@@ -13487,17 +13487,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T4-06-01-Q4: Choose one
 
-|                        | Afrikaans                                                                         |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| Question               | Watter sin is reg?                                                                |
-| Option a               | Lina het gister gewen                                                             |
-| Option b ✔             | Lina het gister gewen.                                                            |
-| Option c               | Lina het gister wen.                                                              |
-| Answer                 | Lina het gister gewen.                                                            |
-| Hint                   | Kyk na die woorde en die einde van elke sin.                                      |
-| Why (after answering)  | Lina het gister gewen. Die sin het het ... ge- en 'n punt.                        |
-| Mix-up if a: LEESTEKEN | Het die punt of vraagteken aan die einde gemis of omgeruil.                       |
-| Mix-up if c: TYD_HALF  | Het net een deel van die verlede tyd gebruik (het sonder ge-, of ge- sonder het). |
+|                        | Afrikaans                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| Question               | Watter sin is reg?                                                                 |
+| Option a               | Lina het gister gewen                                                              |
+| Option b ✔             | Lina het gister gewen.                                                             |
+| Option c               | Lina het gister wen.                                                               |
+| Answer                 | Lina het gister gewen.                                                             |
+| Hint                   | Kyk na die woorde en die einde van elke sin.                                       |
+| Why (after answering)  | Lina het gister gewen. Die sin het die woorde 'het ... ge-' en eindig met 'n punt. |
+| Mix-up if a: LEESTEKEN | Het die punt of vraagteken aan die einde gemis of omgeruil.                        |
+| Mix-up if c: TYD_HALF  | Het net een deel van die verlede tyd gebruik (het sonder ge-, of ge- sonder het).  |
 
 ### AFRFAL-G3-T4-06-01-Q5: Word bank
 
@@ -13778,7 +13778,7 @@ The gap is shown as `___`.
 | Option b              | klein                     |
 | Option c              | kleinerste                |
 | Answer                | kleinste                  |
-| Hint                  | Wat kom na kleiner?       |
+| Hint                  | Wat kom ná kleiner?       |
 | Why (after answering) | Klein, kleiner, kleinste. |
 
 ### AFRFAL-G3-T4-06-04-Q2: Choose one
@@ -13790,7 +13790,7 @@ The gap is shown as `___`.
 | Option b              | belangrik                             |
 | Option c              | belangrikerste                        |
 | Answer                | belangrikste                          |
-| Hint                  | Wat kom na belangriker?               |
+| Hint                  | Wat kom ná belangriker?               |
 | Why (after answering) | Belangrik, belangriker, belangrikste. |
 
 ### AFRFAL-G3-T4-06-04-Q3: Choose one
@@ -13802,7 +13802,7 @@ The gap is shown as `___`.
 | Option b              | lankste                |
 | Option c              | lank                   |
 | Answer                | langste                |
-| Hint                  | Wat kom na langer?     |
+| Hint                  | Wat kom ná langer?     |
 | Why (after answering) | Lank, langer, langste. |
 
 ### AFRFAL-G3-T4-06-04-Q4: Word bank
@@ -14225,7 +14225,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                               |
 | --------------------- | ------------------------------------------------------- |
-| Question              | Watter kan ons tel?                                     |
+| Question              | Watter dinge kan ons tel?                               |
 | Option a ✔            | boeke                                                   |
 | Option b ✔            | glase                                                   |
 | Option c              | suiker                                                  |
@@ -14634,7 +14634,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-resies                                                        |
-| Question                 | In watter plek kom Ravi?                                           |
+| Question                 | Watter plek kry Ravi?                                              |
 | Option a                 | eerste                                                             |
 | Option b                 | laaste                                                             |
 | Option c ✔               | tweede                                                             |
@@ -14711,7 +14711,7 @@ The gap is shown as `___`.
 | Option c                  | een                                                                                                               |
 | Answer                    | vier                                                                                                              |
 | Hint                      | Soek die woord 'maand'.                                                                                           |
-| Why (after answering)     | Die teks sê: “Na 'n maand het sy vier boeke gelees.”                                                              |
+| Why (after answering)     | Die teks sê: “Ná 'n maand het sy vier boeke gelees.”                                                              |
 | Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
 | Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
 
@@ -14840,7 +14840,7 @@ The gap is shown as `___`.
 | Option c                 | Sy het goeie balans.                                                                                            |
 | Answer                   | Sy val om.                                                                                                      |
 | Hint                     | Lees die begin van die storie.                                                                                  |
-| Why (after answering)    | Eers val sy om. Na twee weke het sy goeie balans. Aan die einde ry sy alleen.                                   |
+| Why (after answering)    | Eers val sy om. Ná twee weke het sy goeie balans. Aan die einde ry sy alleen.                                   |
 | Mix-up if a: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
 | Mix-up if c: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
 
@@ -14870,7 +14870,7 @@ The gap is shown as `___`.
 | Option c                 | 'n hele jaar                                                       |
 | Answer                   | twee weke                                                          |
 | Hint                     | Soek die woord 'weke'.                                             |
-| Why (after answering)    | Die teks sê: “Na twee weke het sy goeie balans.”                   |
+| Why (after answering)    | Die teks sê: “Ná twee weke het sy goeie balans.”                   |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -15009,7 +15009,7 @@ The gap is shown as `___`.
 | Question                         | Die groep seuns is vriendelik.                                                              |
 | Answer                           | Onwaar                                                                                      |
 | Hint                             | Lees die tweede sin.                                                                        |
-| Why (after answering)            | Die seuns sê iets lelik. Die teks sê: “Dit is wreed.”                                       |
+| Why (after answering)            | Die seuns sê iets leliks. Die teks sê: “Dit is wreed.”                                      |
 | Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
 
 ### AFRFAL-G3-T2-03-01-Q20: Choose one
@@ -15194,7 +15194,7 @@ The gap is shown as `___`.
 | Question                 | Wanneer staan Musa alleen?                                         |
 | Option a ✔               | met pouse                                                          |
 | Option b                 | in die klas                                                        |
-| Option c                 | na skool                                                           |
+| Option c                 | ná skool                                                           |
 | Answer                   | met pouse                                                          |
 | Hint                     | Soek die woord 'alleen'.                                           |
 | Why (after answering)    | Die teks sê: “Met pouse staan hy altyd alleen.”                    |
@@ -15522,7 +15522,7 @@ The gap is shown as `___`.
 | Option c                  | Jy kan heuning koop.                                                                                              |
 | Answer                    | Jy kan boeke gratis leen.                                                                                         |
 | Hint                      | Lees die laaste sin.                                                                                              |
-| Why (after answering)     | Die teks sê: “in die biblioteek kan jy dit gratis leen.”                                                          |
+| Why (after answering)     | Die teks sê: “in die biblioteek kan jy hulle gratis leen.”                                                        |
 | Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
 | Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
 

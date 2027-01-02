@@ -145,7 +145,7 @@ Written for this app, not copied from a book.
 
 **Nomsa gaan swem**
 
-> Nomsa gaan swem. Sy trek haar swembroek aan. Sy spring in die water. Na die swem eet sy 'n toebroodjie.
+> Nomsa gaan swem. Sy trek haar swembroek aan. Sy spring in die water. Ná die swem eet sy 'n toebroodjie.
 
 ### Passage kat-boom
 
@@ -264,7 +264,7 @@ Written for this app, not copied from a book.
 | Option b              | ☀️ son                                  |
 | Option c              | 🌙 maan                                 |
 | Answer                | sneeuman                                |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | sneeu + man = sneeuman.                 |
 
 The child sees the pictures without their words.
@@ -334,7 +334,7 @@ The child sees the pictures without their words.
 | Option b                         | 🦛 seekoei                                                           |
 | Option c ✔                       | 🐙 seekat                                                            |
 | Answer                           | seekat                                                               |
-| Hint                             | Sê die twee woorddele vinnig na mekaar.                              |
+| Hint                             | Sê die twee woorddele vinnig ná mekaar.                              |
 | Why (after answering)            | see + kat = seekat.                                                  |
 | Mix-up if a: SINTESE_EEN_DEEL    | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
 | Mix-up if b: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie.    |
@@ -347,7 +347,7 @@ The child sees the pictures without their words.
 | ----------------------------------- | ----------------------------------------------------------------- |
 | Question                            | boek + rak = boektas                                              |
 | Answer                              | Onwaar                                                            |
-| Hint                                | Sê die twee woorddele vinnig na mekaar.                           |
+| Hint                                | Sê die twee woorddele vinnig ná mekaar.                           |
 | Why (after answering)               | boek + rak = boekrak. Boektas is boek + tas.                      |
 | Mix-up if true: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie. |
 
@@ -360,7 +360,7 @@ The child sees the pictures without their words.
 | Option b                         | skool                                                                |
 | Option c                         | boektas                                                              |
 | Answer                           | skooltas                                                             |
-| Hint                             | Sê die twee woorddele vinnig na mekaar.                              |
+| Hint                             | Sê die twee woorddele vinnig ná mekaar.                              |
 | Why (after answering)            | skool + tas = skooltas.                                              |
 | Mix-up if b: SINTESE_EEN_DEEL    | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
 | Mix-up if c: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie.    |
@@ -378,7 +378,7 @@ The gap is shown as `___`.
 | Option b              | 🌳 boom                                 |
 | Option c              | ⛵ boot                                 |
 | Answer                | reënboog                                |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | reën + boog = reënboog.                 |
 
 The child sees the pictures without their words.
@@ -453,7 +453,7 @@ The child sees the pictures without their words.
 | Option b                         | 🍊 lemoen                                                            |
 | Option c                         | 🍉 waatlemoen                                                        |
 | Answer                           | suurlemoen                                                           |
-| Hint                             | Sê die twee woorddele vinnig na mekaar.                              |
+| Hint                             | Sê die twee woorddele vinnig ná mekaar.                              |
 | Why (after answering)            | suur + lemoen = suurlemoen.                                          |
 | Mix-up if b: SINTESE_EEN_DEEL    | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
 | Mix-up if c: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie.    |
@@ -469,7 +469,7 @@ The child sees the pictures without their words.
 | Option b ✔                       | handdoek                                                             |
 | Option c                         | handskoene                                                           |
 | Answer                           | handdoek                                                             |
-| Hint                             | Sê die twee woorddele vinnig na mekaar.                              |
+| Hint                             | Sê die twee woorddele vinnig ná mekaar.                              |
 | Why (after answering)            | hand + doek = handdoek.                                              |
 | Mix-up if a: SINTESE_EEN_DEEL    | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
 | Mix-up if c: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie.    |
@@ -789,17 +789,17 @@ The child sees the pictures without their words.
 
 ### AFRHL-G1-T1-04-13-Q6: Choose one
 
-|                               | Afrikaans                                                   |
-| ----------------------------- | ----------------------------------------------------------- |
-| Question                      | Watter een is 'n sin?                                       |
-| Option a ✔                    | Die son skyn.                                               |
-| Option b                      | son                                                         |
-| Option c                      | s                                                           |
-| Answer                        | Die son skyn.                                               |
-| Hint                          | Watter een vertel vir ons iets?                             |
-| Why (after answering)         | Die son skyn. is 'n sin. Son is 'n woord en s is 'n letter. |
-| Mix-up if b: WOORD_LETTER_SIN | Is nog nie seker wat 'n letter, 'n woord en 'n sin is nie.  |
-| Mix-up if c: WOORD_LETTER_SIN | Is nog nie seker wat 'n letter, 'n woord en 'n sin is nie.  |
+|                               | Afrikaans                                                     |
+| ----------------------------- | ------------------------------------------------------------- |
+| Question                      | Watter een is 'n sin?                                         |
+| Option a ✔                    | Die son skyn.                                                 |
+| Option b                      | son                                                           |
+| Option c                      | s                                                             |
+| Answer                        | Die son skyn.                                                 |
+| Hint                          | Watter een vertel vir ons iets?                               |
+| Why (after answering)         | 'Die son skyn.' is 'n sin. Son is 'n woord en s is 'n letter. |
+| Mix-up if b: WOORD_LETTER_SIN | Is nog nie seker wat 'n letter, 'n woord en 'n sin is nie.    |
+| Mix-up if c: WOORD_LETTER_SIN | Is nog nie seker wat 'n letter, 'n woord en 'n sin is nie.    |
 
 ### AFRHL-G1-T1-04-13-Q7: Put in order
 
@@ -877,18 +877,18 @@ The child sees the pictures without their words.
 
 ### AFRHL-G1-T1-04-14-Q5: Match
 
-|                       | Afrikaans                                                  |
-| --------------------- | ---------------------------------------------------------- |
-| Question              | Pas die naam by die voorbeeld.                             |
-| Option a              | sin                                                        |
-| Option b              | woord                                                      |
-| Option c              | letter                                                     |
-| Partner x             | Die kat sit.                                               |
-| Partner y             | kat                                                        |
-| Partner z             | k                                                          |
-| Answer                | sin – Die kat sit.; woord – kat; letter – k                |
-| Hint                  | 'n Sin het 'n paar woorde. 'n Woord het 'n paar letters.   |
-| Why (after answering) | Die kat sit. is 'n sin, kat is 'n woord en k is 'n letter. |
+|                       | Afrikaans                                                    |
+| --------------------- | ------------------------------------------------------------ |
+| Question              | Pas die naam by die voorbeeld.                               |
+| Option a              | sin                                                          |
+| Option b              | woord                                                        |
+| Option c              | letter                                                       |
+| Partner x             | Die kat sit.                                                 |
+| Partner y             | kat                                                          |
+| Partner z             | k                                                            |
+| Answer                | sin – Die kat sit.; woord – kat; letter – k                  |
+| Hint                  | 'n Sin het 'n paar woorde. 'n Woord het 'n paar letters.     |
+| Why (after answering) | 'Die kat sit.' is 'n sin, kat is 'n woord en k is 'n letter. |
 
 ### AFRHL-G1-T1-04-14-Q6: Choose one
 
@@ -907,17 +907,17 @@ The child sees the pictures without their words.
 
 ### AFRHL-G1-T1-04-14-Q7: Choose one
 
-|                               | Afrikaans                                                     |
-| ----------------------------- | ------------------------------------------------------------- |
-| Question                      | Watter een is 'n woord?                                       |
-| Option a                      | h                                                             |
-| Option b                      | Die hond blaf.                                                |
-| Option c ✔                    | hond                                                          |
-| Answer                        | hond                                                          |
-| Hint                          | Dink aan wat op 'n flitskaart staan.                          |
-| Why (after answering)         | Hond is 'n woord. H is 'n letter en Die hond blaf. is 'n sin. |
-| Mix-up if a: WOORD_LETTER_SIN | Is nog nie seker wat 'n letter, 'n woord en 'n sin is nie.    |
-| Mix-up if b: WOORD_LETTER_SIN | Is nog nie seker wat 'n letter, 'n woord en 'n sin is nie.    |
+|                               | Afrikaans                                                       |
+| ----------------------------- | --------------------------------------------------------------- |
+| Question                      | Watter een is 'n woord?                                         |
+| Option a                      | h                                                               |
+| Option b                      | Die hond blaf.                                                  |
+| Option c ✔                    | hond                                                            |
+| Answer                        | hond                                                            |
+| Hint                          | Dink aan wat op 'n flitskaart staan.                            |
+| Why (after answering)         | Hond is 'n woord. H is 'n letter en 'Die hond blaf.' is 'n sin. |
+| Mix-up if a: WOORD_LETTER_SIN | Is nog nie seker wat 'n letter, 'n woord en 'n sin is nie.      |
+| Mix-up if b: WOORD_LETTER_SIN | Is nog nie seker wat 'n letter, 'n woord en 'n sin is nie.      |
 
 ### AFRHL-G1-T1-04-14-Q8: True or false
 
@@ -980,7 +980,7 @@ The child sees the pictures without their words.
 | Option c                 | Almal klim vinnig in.                                                          |
 | Answer                   | Die bus is laat.                                                               |
 | Hint                     | Ons begin bo, links.                                                           |
-| Why (after answering)    | Die bus is laat. is die eerste sin: dit staan bo en links.                     |
+| Why (after answering)    | 'Die bus is laat.' is die eerste sin: dit staan bo en links.                   |
 | Mix-up if b: LEESRIGTING | Is nog nie seker dat ons voor na agter, links na regs en bo na onder lees nie. |
 | Mix-up if c: LEESRIGTING | Is nog nie seker dat ons voor na agter, links na regs en bo na onder lees nie. |
 
@@ -1093,7 +1093,7 @@ The gap is shown as `___`.
 | Option c ✔              | Die maan skyn.                                        |
 | Answer                  | Die maan skyn.                                        |
 | Hint                    | Kyk na die einde van elke sin.                        |
-| Why (after answering)   | Net Die maan skyn. eindig met 'n punt.                |
+| Why (after answering)   | Net 'Die maan skyn.' eindig met 'n punt.              |
 | Mix-up if a: PUNT_GEMIS | Het nie raakgesien dat 'n sin met 'n punt eindig nie. |
 | Mix-up if b: PUNT_GEMIS | Het nie raakgesien dat 'n sin met 'n punt eindig nie. |
 
@@ -1340,7 +1340,7 @@ The child sees the pictures without their words.
 | Option b                    | mos                                                                                                     |
 | Option c                    | sem                                                                                                     |
 | Answer                      | mes                                                                                                     |
-| Hint                        | Sê elke klank. Sê dit dan vinnig na mekaar.                                                             |
+| Hint                        | Sê elke klank. Sê dit dan vinnig ná mekaar.                                                             |
 | Why (after answering)       | m-e-s maak mes.                                                                                         |
 | Mix-up if b: BLEND_KLANK    | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
 | Mix-up if c: KLANK_VOLGORDE | Het die regte klanke, maar in 'n ander volgorde.                                                        |
@@ -1397,7 +1397,7 @@ The child sees the pictures without their words.
 | Option b              | 🍎 appel                          |
 | Option c              | 🦁 leeu                           |
 | Answer                | olifant                           |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | o-li-fant is olifant.             |
 
 The child sees the pictures without their words.
@@ -1441,7 +1441,7 @@ The child sees the pictures without their words.
 | Option b                         | 🦒 kameelperd                                                     |
 | Option c                         | 🐊 krokodil                                                       |
 | Answer                           | kangaroe                                                          |
-| Hint                             | Sê die stukkies vinnig na mekaar.                                 |
+| Hint                             | Sê die stukkies vinnig ná mekaar.                                 |
 | Why (after answering)            | kan-ga-roe is kangaroe.                                           |
 | Mix-up if b: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie. |
 | Mix-up if c: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie. |
@@ -1473,7 +1473,7 @@ The child sees the pictures without their words.
 | Option b                    | das                                                                                                     |
 | Option c ✔                  | dam                                                                                                     |
 | Answer                      | dam                                                                                                     |
-| Hint                        | Sê elke klank. Sê dit dan vinnig na mekaar.                                                             |
+| Hint                        | Sê elke klank. Sê dit dan vinnig ná mekaar.                                                             |
 | Why (after answering)       | d-a-m maak dam.                                                                                         |
 | Mix-up if a: KLANK_VOLGORDE | Het die regte klanke, maar in 'n ander volgorde.                                                        |
 | Mix-up if b: BLEND_KLANK    | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
@@ -1520,7 +1520,7 @@ The child sees the pictures without their words.
 | Option b              | 🦒 kameelperd                     |
 | Option c              | 🐘 olifant                        |
 | Answer                | krokodil                          |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | kro-ko-dil is krokodil.           |
 
 The child sees the pictures without their words.
@@ -1578,7 +1578,7 @@ The child sees the pictures without their words.
 | Option b                         | 🕸️ spinnerak                                                      |
 | Option c                         | 🌻 sonneblom                                                      |
 | Answer                           | spinnekop                                                         |
-| Hint                             | Sê die stukkies vinnig na mekaar.                                 |
+| Hint                             | Sê die stukkies vinnig ná mekaar.                                 |
 | Why (after answering)            | spin-ne-kop is spinnekop.                                         |
 | Mix-up if b: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie. |
 | Mix-up if c: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie. |
@@ -1594,7 +1594,7 @@ The child sees the pictures without their words.
 | Option b ✔                       | 🐿️ eekhoring                                                         |
 | Option c                         | 🦏 renoster                                                          |
 | Answer                           | eekhoring                                                            |
-| Hint                             | Sê die stukkies vinnig na mekaar.                                    |
+| Hint                             | Sê die stukkies vinnig ná mekaar.                                    |
 | Why (after answering)            | eek-ho-ring is eekhoring.                                            |
 | Mix-up if a: SINTESE_EEN_DEEL    | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
 | Mix-up if c: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie.    |
@@ -2421,7 +2421,7 @@ The child sees the pictures without their words.
 | Option b                    | rem                                                                                                     |
 | Option c                    | mar                                                                                                     |
 | Answer                      | ram                                                                                                     |
-| Hint                        | Sê elke klank. Sê dit dan vinnig na mekaar.                                                             |
+| Hint                        | Sê elke klank. Sê dit dan vinnig ná mekaar.                                                             |
 | Why (after answering)       | r-a-m maak ram.                                                                                         |
 | Mix-up if b: BLEND_KLANK    | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
 | Mix-up if c: KLANK_VOLGORDE | Het die regte klanke, maar in 'n ander volgorde.                                                        |
@@ -2677,7 +2677,7 @@ The child sees the pictures without their words.
 | Option c                     | Hulle wag.                                         |
 | Answer                       | Almal eet 'n stuk koek.                            |
 | Hint                         | Lees die laaste sin.                               |
-| Why (after answering)        | Laaste eet almal 'n stuk koek.                     |
+| Why (after answering)        | Op die ou end eet almal 'n stuk koek.              |
 | Mix-up if a: VOLGORDE_VERWAR | Het die volgorde van gebeure in die storie verwar. |
 | Mix-up if c: VOLGORDE_VERWAR | Het die volgorde van gebeure in die storie verwar. |
 
@@ -2759,7 +2759,7 @@ The child sees the pictures without their words.
 | Option b ✔              | Lerato                                                                      |
 | Option c                | lepel                                                                       |
 | Answer                  | Lerato                                                                      |
-| Hint                    | Wie kan 'n kind wees?                                                       |
+| Hint                    | Watter woord kan 'n kind se naam wees?                                      |
 | Why (after answering)   | Lerato is 'n naam. Name begin met 'n hoofletter.                            |
 | Mix-up if a: NAAM_WOORD | Is nog nie seker watter woord die naam van 'n persoon, dier of plek is nie. |
 | Mix-up if c: NAAM_WOORD | Is nog nie seker watter woord die naam van 'n persoon, dier of plek is nie. |
@@ -3228,7 +3228,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                       |
 | --------------------- | ------------------------------- |
-| Question              | Hoe begin 'n sin?               |
+| Question              | Waarmee begin 'n sin?           |
 | Option a ✔            | 'n Hoofletter                   |
 | Option b              | 'n Punt                         |
 | Option c              | 'n Prent                        |
@@ -3236,11 +3236,11 @@ The child sees the pictures without their words.
 | Hint                  | Kyk na die eerste letter.       |
 | Why (after answering) | 'n Sin begin met 'n hoofletter. |
 
-### AFRHL-G1-T2-04-24-Q2: Choose one
+### AFRHL-G1-T2-04-24-Q2v2: Choose one
 
 |                       | Afrikaans                     |
 | --------------------- | ----------------------------- |
-| Question              | Watter woord kom eerste?      |
+| Question              | Waar staan die eerste woord?  |
 | Option a ✔            | Links                         |
 | Option b              | Regs                          |
 | Option c              | Onder                         |
@@ -3271,7 +3271,7 @@ The child sees the pictures without their words.
 | Option c                 | Sy slaap in sy bed.                                                            |
 | Answer                   | Gouelokkies hardloop weg.                                                      |
 | Hint                     | Ons lees van bo na onder. Waar eindig die storie?                              |
-| Why (after answering)    | Gouelokkies hardloop weg. is die laaste sin.                                   |
+| Why (after answering)    | 'Gouelokkies hardloop weg.' is die laaste sin.                                 |
 | Mix-up if a: LEESRIGTING | Is nog nie seker dat ons voor na agter, links na regs en bo na onder lees nie. |
 | Mix-up if c: LEESRIGTING | Is nog nie seker dat ons voor na agter, links na regs en bo na onder lees nie. |
 
@@ -3420,7 +3420,7 @@ The gap is shown as `___`.
 | Option c ✔             | Die hond blaf.                                                |
 | Answer                 | Die hond blaf.                                                |
 | Hint                   | Lees elkeen hardop. Watter een klink reg?                     |
-| Why (after answering)  | Die hond blaf. is in die regte volgorde.                      |
+| Why (after answering)  | 'Die hond blaf.' is in die regte volgorde.                    |
 | Mix-up if a: WOORDORDE | Het die woorde in 'n volgorde gekies wat nie 'n sin maak nie. |
 | Mix-up if b: WOORDORDE | Het die woorde in 'n volgorde gekies wat nie 'n sin maak nie. |
 
@@ -3498,7 +3498,7 @@ The gap is shown as `___`.
 | Option c ✔             | 5                                                        |
 | Answer                 | 5                                                        |
 | Hint                   | Tel die punte.                                           |
-| Why (after answering)  | Daar is vyf punte, so die storie het vyf sinne.          |
+| Why (after answering)  | Daar is vyf punte, dus het die storie vyf sinne.         |
 | Mix-up if a: SINNE_TEL | Het die sinne anders getel: elke sin eindig met 'n punt. |
 | Mix-up if b: SINNE_TEL | Het die sinne anders getel: elke sin eindig met 'n punt. |
 
@@ -3556,15 +3556,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T2-04-27-Q2: Choose one
 
-|                       | Afrikaans                                                |
-| --------------------- | -------------------------------------------------------- |
-| Question              | Waar eindig ons op 'n bladsy?                            |
-| Option a ✔            | Onder                                                    |
-| Option b              | Bo                                                       |
-| Option c              | Links                                                    |
-| Answer                | Onder                                                    |
-| Hint                  | Ons lees van bo na onder.                                |
-| Why (after answering) | Ons lees 'n bladsy van bo na onder, so ons eindig onder. |
+|                       | Afrikaans                                                 |
+| --------------------- | --------------------------------------------------------- |
+| Question              | Waar eindig ons op 'n bladsy?                             |
+| Option a ✔            | Onder                                                     |
+| Option b              | Bo                                                        |
+| Option c              | Links                                                     |
+| Answer                | Onder                                                     |
+| Hint                  | Ons lees van bo na onder.                                 |
+| Why (after answering) | Ons lees 'n bladsy van bo na onder, dus eindig ons onder. |
 
 ### AFRHL-G1-T2-04-27-Q3: Put in order
 
@@ -3611,15 +3611,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T2-04-27-Q6: Choose all that apply
 
-|                       | Afrikaans                                                                    |
-| --------------------- | ---------------------------------------------------------------------------- |
-| Question              | Watter twee sinne is reg?                                                    |
-| Option a ✔            | Sy kan skryf.                                                                |
-| Option b              | ons kan sing.                                                                |
-| Option c ✔            | Ek kan lees.                                                                 |
-| Answer                | Sy kan skryf., Ek kan lees.                                                  |
-| Hint                  | Kyk na die eerste letter en die punt.                                        |
-| Why (after answering) | Ek kan lees. en Sy kan skryf. begin met 'n hoofletter en eindig met 'n punt. |
+|                       | Afrikaans                                                                        |
+| --------------------- | -------------------------------------------------------------------------------- |
+| Question              | Watter twee sinne is reg?                                                        |
+| Option a ✔            | Sy kan skryf.                                                                    |
+| Option b              | ons kan sing.                                                                    |
+| Option c ✔            | Ek kan lees.                                                                     |
+| Answer                | Sy kan skryf., Ek kan lees.                                                      |
+| Hint                  | Kyk na die eerste letter en die punt.                                            |
+| Why (after answering) | 'Ek kan lees.' en 'Sy kan skryf.' begin met 'n hoofletter en eindig met 'n punt. |
 
 ### AFRHL-G1-T2-04-27-Q7: Put in order
 
@@ -3786,15 +3786,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T2-04-29-Q2: Choose one
 
-|                       | Afrikaans                                                   |
-| --------------------- | ----------------------------------------------------------- |
-| Question              | Watter een is 'n vraag?                                     |
-| Option a ✔            | Waar is die kat?                                            |
-| Option b              | Die kat is hier.                                            |
-| Option c              | Die kat slaap.                                              |
-| Answer                | Waar is die kat?                                            |
-| Hint                  | Soek die vraagteken.                                        |
-| Why (after answering) | Waar is die kat? is 'n vraag. Dit eindig met 'n vraagteken. |
+|                       | Afrikaans                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| Question              | Watter een is 'n vraag?                                       |
+| Option a ✔            | Waar is die kat?                                              |
+| Option b              | Die kat is hier.                                              |
+| Option c              | Die kat slaap.                                                |
+| Answer                | Waar is die kat?                                              |
+| Hint                  | Soek die vraagteken.                                          |
+| Why (after answering) | 'Waar is die kat?' is 'n vraag. Dit eindig met 'n vraagteken. |
 
 ### AFRHL-G1-T2-04-29-Q3: Put in order
 
@@ -3819,21 +3819,21 @@ The gap is shown as `___`.
 | Option c ✔                    | ?                                                                 |
 | Answer                        | ?                                                                 |
 | Hint                          | Vra die sin iets, of vertel dit iets?                             |
-| Why (after answering)         | Wie is dit? is 'n vraag, so dit eindig met 'n vraagteken.         |
+| Why (after answering)         | 'Wie is dit?' is 'n vraag, dus eindig dit met 'n vraagteken.      |
 | Mix-up if a: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 | Mix-up if b: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 
 ### AFRHL-G1-T2-04-29-Q5: Choose all that apply
 
-|                       | Afrikaans                                            |
-| --------------------- | ---------------------------------------------------- |
-| Question              | Watter twee is vrae?                                 |
-| Option a ✔            | Wie is jy?                                           |
-| Option b ✔            | Waar is Max?                                         |
-| Option c              | Max slaap.                                           |
-| Answer                | Wie is jy?, Waar is Max?                             |
-| Hint                  | Kyk na die teken aan die einde.                      |
-| Why (after answering) | Wie is jy? en Waar is Max? eindig met 'n vraagteken. |
+|                       | Afrikaans                                                |
+| --------------------- | -------------------------------------------------------- |
+| Question              | Watter twee is vrae?                                     |
+| Option a ✔            | Wie is jy?                                               |
+| Option b ✔            | Waar is Max?                                             |
+| Option c              | Max slaap.                                               |
+| Answer                | Wie is jy?, Waar is Max?                                 |
+| Hint                  | Kyk na die teken aan die einde.                          |
+| Why (after answering) | 'Wie is jy?' en 'Waar is Max?' eindig met 'n vraagteken. |
 
 ### AFRHL-G1-T2-04-29-Q6: Put in order
 
@@ -3855,7 +3855,7 @@ The gap is shown as `___`.
 | Question                          | Dit is 'n vraag: Wie lag?                                         |
 | Answer                            | Waar                                                              |
 | Hint                              | Kyk na die teken aan die einde.                                   |
-| Why (after answering)             | Wie lag? eindig met 'n vraagteken: dit is 'n vraag.               |
+| Why (after answering)             | 'Wie lag?' eindig met 'n vraagteken: dit is 'n vraag.             |
 | Mix-up if false: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 
 ### AFRHL-G1-T2-04-29-Q8: Word bank
@@ -3878,15 +3878,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T2-04-30-Q1: Choose one
 
-|                       | Afrikaans                                                        |
-| --------------------- | ---------------------------------------------------------------- |
-| Question              | Watter sin is reg?                                               |
-| Option a ✔            | Hoe oud is jy?                                                   |
-| Option b              | Hoe oud is jy.                                                   |
-| Option c              | hoe oud is jy?                                                   |
-| Answer                | Hoe oud is jy?                                                   |
-| Hint                  | Kyk na die eerste letter en die laaste teken.                    |
-| Why (after answering) | Hoe oud is jy? Dit is 'n vraag, so dit eindig met 'n vraagteken. |
+|                       | Afrikaans                                                         |
+| --------------------- | ----------------------------------------------------------------- |
+| Question              | Watter sin is reg?                                                |
+| Option a ✔            | Hoe oud is jy?                                                    |
+| Option b              | Hoe oud is jy.                                                    |
+| Option c              | hoe oud is jy?                                                    |
+| Answer                | Hoe oud is jy?                                                    |
+| Hint                  | Kyk na die eerste letter en die laaste teken.                     |
+| Why (after answering) | Hoe oud is jy? Dit is 'n vraag, dus eindig dit met 'n vraagteken. |
 
 ### AFRHL-G1-T2-04-30-Q2: Choose one
 
@@ -3937,7 +3937,7 @@ The gap is shown as `___`.
 | Option c                      | ,                                                                 |
 | Answer                        | .                                                                 |
 | Hint                          | Vra die sin iets, of vertel dit iets?                             |
-| Why (after answering)         | Sipho is ses. vertel iets, so dit eindig met 'n punt.             |
+| Why (after answering)         | 'Sipho is ses.' vertel iets, dus eindig dit met 'n punt.          |
 | Mix-up if a: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 | Mix-up if c: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 
@@ -3956,18 +3956,18 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T2-04-30-Q7: Choose one
 
-|                             | Afrikaans                                       |
-| --------------------------- | ----------------------------------------------- |
-| Passage                     | kat-boom                                        |
-| Question                    | Hoekom bring Pa 'n leer?                        |
-| Option a ✔                  | Die kat kan nie afkom nie                       |
-| Option b                    | Pa wil appels in die boom pluk                  |
-| Option c                    | Die kat is honger                               |
-| Answer                      | Die kat kan nie afkom nie                       |
-| Hint                        | Lees die tweede sin.                            |
-| Why (after answering)       | Die kat kan nie afkom nie, so Pa bring 'n leer. |
-| Mix-up if b: OORSAAK_GEVOLG | Het 'n rede gekies wat die storie nie gee nie.  |
-| Mix-up if c: OORSAAK_GEVOLG | Het 'n rede gekies wat die storie nie gee nie.  |
+|                             | Afrikaans                                        |
+| --------------------------- | ------------------------------------------------ |
+| Passage                     | kat-boom                                         |
+| Question                    | Hoekom bring Pa 'n leer?                         |
+| Option a ✔                  | Die kat kan nie afkom nie                        |
+| Option b                    | Pa wil appels in die boom pluk                   |
+| Option c                    | Die kat is honger                                |
+| Answer                      | Die kat kan nie afkom nie                        |
+| Hint                        | Lees die tweede sin.                             |
+| Why (after answering)       | Die kat kan nie afkom nie, dus bring Pa 'n leer. |
+| Mix-up if b: OORSAAK_GEVOLG | Het 'n rede gekies wat die storie nie gee nie.   |
+| Mix-up if c: OORSAAK_GEVOLG | Het 'n rede gekies wat die storie nie gee nie.   |
 
 ### AFRHL-G1-T2-04-30-Q8: Word bank
 
@@ -4031,7 +4031,7 @@ The gap is shown as `___`.
 | Option c ✔                    | Waar slaap die kat?                                               |
 | Answer                        | Waar slaap die kat?                                               |
 | Hint                          | Kyk na die teken aan die einde.                                   |
-| Why (after answering)         | Waar slaap die kat? eindig met 'n vraagteken.                     |
+| Why (after answering)         | 'Waar slaap die kat?' eindig met 'n vraagteken.                   |
 | Mix-up if a: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 | Mix-up if b: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 
@@ -4079,29 +4079,29 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T2-04-31-Q8: Choose all that apply
 
-|                       | Afrikaans                                                            |
-| --------------------- | -------------------------------------------------------------------- |
-| Question              | Watter twee eindig met 'n punt?                                      |
-| Option a              | Kom jy?                                                              |
-| Option b ✔            | Die son skyn.                                                        |
-| Option c ✔            | Ons speel.                                                           |
-| Answer                | Die son skyn., Ons speel.                                            |
-| Hint                  | Kyk na die teken aan die einde.                                      |
-| Why (after answering) | Die son skyn. en Ons speel. eindig met 'n punt. Kom jy? is 'n vraag. |
+|                       | Afrikaans                                                                  |
+| --------------------- | -------------------------------------------------------------------------- |
+| Question              | Watter twee eindig met 'n punt?                                            |
+| Option a              | Kom jy?                                                                    |
+| Option b ✔            | Die son skyn.                                                              |
+| Option c ✔            | Ons speel.                                                                 |
+| Answer                | Die son skyn., Ons speel.                                                  |
+| Hint                  | Kyk na die teken aan die einde.                                            |
+| Why (after answering) | 'Die son skyn.' en 'Ons speel.' eindig met 'n punt. 'Kom jy?' is 'n vraag. |
 
 ## AFRHL-G1-T2-04-32
 
 ### AFRHL-G1-T2-04-32-Q1: Choose one
 
-|                       | Afrikaans                 |
-| --------------------- | ------------------------- |
-| Question              | Watter een is 'n vraag?   |
-| Option a ✔            | Kan jy swem?              |
-| Option b              | Ek kan swem.              |
-| Option c              | Swem is lekker.           |
-| Answer                | Kan jy swem?              |
-| Hint                  | Soek die vraagteken.      |
-| Why (after answering) | Kan jy swem? is 'n vraag. |
+|                       | Afrikaans                   |
+| --------------------- | --------------------------- |
+| Question              | Watter een is 'n vraag?     |
+| Option a ✔            | Kan jy swem?                |
+| Option b              | Ek kan swem.                |
+| Option c              | Swem is lekker.             |
+| Answer                | Kan jy swem?                |
+| Hint                  | Soek die vraagteken.        |
+| Why (after answering) | 'Kan jy swem?' is 'n vraag. |
 
 ### AFRHL-G1-T2-04-32-Q2: Choose one
 
@@ -4138,7 +4138,7 @@ The gap is shown as `___`.
 | Option c                      | Kom saam, Lien.                                                   |
 | Answer                        | Kom jy saam?                                                      |
 | Hint                          | 'n Vraagteken lyk so: ?                                           |
-| Why (after answering)         | Kom jy saam? het 'n vraagteken.                                   |
+| Why (after answering)         | 'Kom jy saam?' het 'n vraagteken.                                 |
 | Mix-up if b: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 | Mix-up if c: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 
@@ -4218,29 +4218,29 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T2-04-33-Q3: Choose one
 
-|                       | Afrikaans                            |
-| --------------------- | ------------------------------------ |
-| Passage               | bus                                  |
-| Question              | Wat het laaste gebeur?               |
-| Option a ✔            | Almal klim vinnig in.                |
-| Option b              | Die bus is laat.                     |
-| Option c              | Die kinders wag.                     |
-| Answer                | Almal klim vinnig in.                |
-| Hint                  | Lees die laaste sin.                 |
-| Why (after answering) | Laaste klim almal vinnig in die bus. |
+|                       | Afrikaans                                   |
+| --------------------- | ------------------------------------------- |
+| Passage               | bus                                         |
+| Question              | Wat het laaste gebeur?                      |
+| Option a ✔            | Almal klim vinnig in.                       |
+| Option b              | Die bus is laat.                            |
+| Option c              | Die kinders wag.                            |
+| Answer                | Almal klim vinnig in.                       |
+| Hint                  | Lees die laaste sin.                        |
+| Why (after answering) | Op die ou end klim almal vinnig in die bus. |
 
 ### AFRHL-G1-T2-04-33-Q4: Choose one
 
 |                            | Afrikaans                                                |
 | -------------------------- | -------------------------------------------------------- |
 | Passage                    | swem                                                     |
-| Question                   | Wat eet Nomsa na die swem?                               |
+| Question                   | Wat eet Nomsa ná die swem?                               |
 | Option a                   | 🍦 roomys                                                |
 | Option b ✔                 | 🥪 toebroodjie                                           |
 | Option c                   | 🍉 waatlemoen                                            |
 | Answer                     | toebroodjie                                              |
 | Hint                       | Lees die laaste sin.                                     |
-| Why (after answering)      | Na die swem eet Nomsa 'n toebroodjie.                    |
+| Why (after answering)      | Ná die swem eet Nomsa 'n toebroodjie.                    |
 | Mix-up if a: STORIE_DETAIL | Het 'n besonderheid gekies wat die storie nie so sê nie. |
 | Mix-up if c: STORIE_DETAIL | Het 'n besonderheid gekies wat die storie nie so sê nie. |
 
@@ -4254,21 +4254,21 @@ The gap is shown as `___`.
 | Option c ✔                    | Kan ek speel?                                                         |
 | Answer                        | Kan ek speel?                                                         |
 | Hint                          | Kyk na die begin en die einde.                                        |
-| Why (after answering)         | Kan ek speel? is 'n vraag.                                            |
+| Why (after answering)         | 'Kan ek speel?' is 'n vraag.                                          |
 | Mix-up if a: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken.     |
 | Mix-up if b: HOOFLETTER_GEMIS | Het nie raakgesien dat 'n sin of 'n naam met 'n hoofletter begin nie. |
 
 ### AFRHL-G1-T2-04-33-Q6: Choose all that apply
 
-|                       | Afrikaans                                 |
-| --------------------- | ----------------------------------------- |
-| Question              | Watter twee het 'n komma?                 |
-| Option a ✔            | Ja, ek kom.                               |
-| Option b ✔            | Nee, dankie.                              |
-| Option c              | Ek kom nou.                               |
-| Answer                | Ja, ek kom., Nee, dankie.                 |
-| Hint                  | 'n Komma lyk so: ,                        |
-| Why (after answering) | Ja, ek kom. en Nee, dankie. het 'n komma. |
+|                       | Afrikaans                                     |
+| --------------------- | --------------------------------------------- |
+| Question              | Watter twee het 'n komma?                     |
+| Option a ✔            | Ja, ek kom.                                   |
+| Option b ✔            | Nee, dankie.                                  |
+| Option c              | Ek kom nou.                                   |
+| Answer                | Ja, ek kom., Nee, dankie.                     |
+| Hint                  | 'n Komma lyk so: ,                            |
+| Why (after answering) | 'Ja, ek kom.' en 'Nee, dankie.' het 'n komma. |
 
 ### AFRHL-G1-T2-04-33-Q7: Put in order
 
@@ -4396,7 +4396,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                                                     |
 | --------------------- | ------------------------------------------------------------- |
-| Question              | Watter een wys ons gee om?                                    |
+| Question              | Watter een wys dat ons omgee?                                 |
 | Option a              | Kyk net hoe Ouma die sak dra                                  |
 | Option b ✔            | Help Ouma met die sak                                         |
 | Option c              | Loop weg as Ouma die sak dra                                  |
@@ -4914,7 +4914,7 @@ The gap is shown as `___`.
 | Option c                   | Dit                                                                                     |
 | Answer                     | Sy                                                                                      |
 | Hint                       | Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding?                                    |
-| Why (after answering)      | Ouma is 'n vrou, so ons sê sy.                                                          |
+| Why (after answering)      | Ouma is 'n vrou, dus sê ons sy.                                                         |
 | Mix-up if a: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 | Mix-up if c: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 
@@ -6365,16 +6365,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T3-04-03-Q3: Choose one
 
-|                       | Afrikaans                                                   |
-| --------------------- | ----------------------------------------------------------- |
-| Passage               | klasie                                                      |
-| Question              | Hoe voel Lien aan die einde?                                |
-| Option a ✔            | Beter                                                       |
-| Option b              | Kwaaier                                                     |
-| Option c              | Banger                                                      |
-| Answer                | Beter                                                       |
-| Hint                  | Wat doen Klasie aan die einde?                              |
-| Why (after answering) | Klasie sê jammer en gee die kryt terug, so Lien voel beter. |
+|                       | Afrikaans                                                    |
+| --------------------- | ------------------------------------------------------------ |
+| Passage               | klasie                                                       |
+| Question              | Hoe voel Lien aan die einde?                                 |
+| Option a ✔            | Beter                                                        |
+| Option b              | Kwaaier                                                      |
+| Option c              | Banger                                                       |
+| Answer                | Beter                                                        |
+| Hint                  | Wat doen Klasie aan die einde?                               |
+| Why (after answering) | Klasie sê jammer en gee die kryt terug, dus voel Lien beter. |
 
 ### AFRHL-G1-T3-04-03-Q4: Choose one
 
@@ -6429,7 +6429,7 @@ The gap is shown as `___`.
 | Question                   | Riyaad wag lank vir die trein.                                             |
 | Answer                     | Waar                                                                       |
 | Hint                       | Is die trein betyds of laat?                                               |
-| Why (after answering)      | Die trein is laat, so Riyaad wag lank.                                     |
+| Why (after answering)      | Die trein is laat, dus wag Riyaad lank.                                    |
 | Mix-up if false: AFLEIDING | Het 'n afleiding gemaak wat die leidrade in die storie nie ondersteun nie. |
 
 ### AFRHL-G1-T3-04-03-Q8: Choose all that apply
@@ -6437,7 +6437,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                                                 |
 | --------------------- | --------------------------------------------------------- |
 | Passage               | sam-trein                                                 |
-| Question              | Wat wys Riyaad wag lank?                                  |
+| Question              | Wat wys dat Riyaad lank wag?                              |
 | Option a ✔            | Riyaad kyk op sy horlosie.                                |
 | Option b              | Riyaad glimlag.                                           |
 | Option c ✔            | Die trein is laat.                                        |
@@ -6560,7 +6560,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                   |
 | --------------------- | --------------------------- |
 | Passage               | kobus                       |
-| Question              | Hoe voel die hond eerste?   |
+| Question              | Hoe voel die hond eers?     |
 | Option a ✔            | Honger en dors              |
 | Option b              | Vol en bly                  |
 | Option c              | Moeg en koud                |
@@ -6573,7 +6573,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                     |
 | --------------------- | ----------------------------- |
 | Passage               | kobus                         |
-| Question              | Wat wys die hond is bly?      |
+| Question              | Wat doen die bly hond?        |
 | Option a ✔            | Hy kwispel                    |
 | Option b              | Hy huil                       |
 | Option c              | Hy slaap                      |
@@ -6867,7 +6867,7 @@ The gap is shown as `___`.
 | Option c ✔            | Mag ek verby, asseblief?                                      |
 | Answer                | Mag ek verby, asseblief?                                      |
 | Hint                  | Watter een is vriendelik?                                     |
-| Why (after answering) | Mag ek verby, asseblief? is beleefd.                          |
+| Why (after answering) | 'Mag ek verby, asseblief?' is beleefd.                        |
 | Mix-up if a: MANIERE  | Is nog nie seker watter woorde of dade goeie maniere wys nie. |
 | Mix-up if b: MANIERE  | Is nog nie seker watter woorde of dade goeie maniere wys nie. |
 
@@ -7112,11 +7112,11 @@ The gap is shown as `___`.
 | Hint                  | Watter een is 'n vrug?         |
 | Why (after answering) | 'n Piesang is 'n gesonde vrug. |
 
-### AFRHL-G1-T3-04-10-Q3: True or false
+### AFRHL-G1-T3-04-10-Q3v2: True or false
 
 |                       | Afrikaans                                                    |
 | --------------------- | ------------------------------------------------------------ |
-| Question              | Ons eet elke dag lekkers.                                    |
+| Question              | Baie lekkers is gesond vir ons.                              |
 | Answer                | Onwaar                                                       |
 | Hint                  | Is lekkers gesond?                                           |
 | Why (after answering) | Lekkers is net vir soms. Ons eet elke dag vrugte en groente. |
@@ -7217,16 +7217,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T3-04-11-Q3: Choose one
 
-|                       | Afrikaans                                                      |
-| --------------------- | -------------------------------------------------------------- |
-| Passage               | vis                                                            |
-| Question              | Hoekom is die vis gesond?                                      |
-| Option a ✔            | Ben gee hom voedsel                                            |
-| Option b              | Die bak is leeg                                                |
-| Option c              | Die kat kyk                                                    |
-| Answer                | Ben gee hom voedsel                                            |
-| Hint                  | Wat doen Ben elke oggend?                                      |
-| Why (after answering) | Ben gee elke oggend vir die vis voedsel, so die vis is gesond. |
+|                       | Afrikaans                                                       |
+| --------------------- | --------------------------------------------------------------- |
+| Passage               | vis                                                             |
+| Question              | Hoekom is die vis gesond?                                       |
+| Option a ✔            | Ben gee hom voedsel                                             |
+| Option b              | Die bak is leeg                                                 |
+| Option c              | Die kat kyk                                                     |
+| Answer                | Ben gee hom voedsel                                             |
+| Hint                  | Wat doen Ben elke oggend?                                       |
+| Why (after answering) | Ben gee elke oggend vir die vis voedsel, dus is die vis gesond. |
 
 ### AFRHL-G1-T3-04-11-Q4: Choose one
 
@@ -7362,7 +7362,7 @@ The gap is shown as `___`.
 | Option c ✔                    | ?                                                                 |
 | Answer                        | ?                                                                 |
 | Hint                          | Vra die sin iets, of vertel dit iets?                             |
-| Why (after answering)         | Waar is Zoë? is 'n vraag, so dit eindig met 'n vraagteken.        |
+| Why (after answering)         | 'Waar is Zoë?' is 'n vraag, dus eindig dit met 'n vraagteken.     |
 | Mix-up if a: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 | Mix-up if b: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 
@@ -7392,7 +7392,7 @@ The gap is shown as `___`.
 | Option c ✔            | Waar is Zoë?                                       |
 | Answer                | Zoë is buite., Waar is Zoë?                        |
 | Hint                  | Kyk na die hoofletters en die teken aan die einde. |
-| Why (after answering) | Waar is Zoë? en Zoë is buite. is reg geskryf.      |
+| Why (after answering) | 'Waar is Zoë?' en 'Zoë is buite.' is reg geskryf.  |
 
 ### AFRHL-G1-T3-04-12-Q8: True or false
 
@@ -7462,15 +7462,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T3-04-13-Q5: Choose all that apply
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Watter twee het 'n komma?                        |
-| Option a ✔            | Kom, ons speel.                                  |
-| Option b ✔            | Mama, kyk hier!                                  |
-| Option c              | Ons speel.                                       |
-| Answer                | Kom, ons speel., Mama, kyk hier!                 |
-| Hint                  | 'n Komma lyk so: ,                               |
-| Why (after answering) | Kom, ons speel. en Mama, kyk hier! het 'n komma. |
+|                       | Afrikaans                                            |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Watter twee het 'n komma?                            |
+| Option a ✔            | Kom, ons speel.                                      |
+| Option b ✔            | Mama, kyk hier!                                      |
+| Option c              | Ons speel.                                           |
+| Answer                | Kom, ons speel., Mama, kyk hier!                     |
+| Hint                  | 'n Komma lyk so: ,                                   |
+| Why (after answering) | 'Kom, ons speel.' en 'Mama, kyk hier!' het 'n komma. |
 
 ### AFRHL-G1-T3-04-13-Q6: Word bank
 
@@ -7515,25 +7515,25 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T3-04-14-Q1: Choose one
 
-|                       | Afrikaans                       |
-| --------------------- | ------------------------------- |
-| Passage               | reen                            |
-| Question              | Hoekom is Thabo se voete nat?   |
-| Option a ✔            | Dit reën                        |
-| Option b              | Hy swem                         |
-| Option c              | Hy was                          |
-| Answer                | Dit reën                        |
-| Hint                  | Lees die eerste sin.            |
-| Why (after answering) | Dit reën, so sy voete word nat. |
+|                       | Afrikaans                        |
+| --------------------- | -------------------------------- |
+| Passage               | reen                             |
+| Question              | Hoekom is Thabo se voete nat?    |
+| Option a ✔            | Dit reën                         |
+| Option b              | Hy swem                          |
+| Option c              | Hy was                           |
+| Answer                | Dit reën                         |
+| Hint                  | Lees die eerste sin.             |
+| Why (after answering) | Dit reën, dus word sy voete nat. |
 
 ### AFRHL-G1-T3-04-14-Q2: True or false
 
-|                       | Afrikaans                                                |
-| --------------------- | -------------------------------------------------------- |
-| Question              | 'Ek is moeg.' is 'n vraag.                               |
-| Answer                | Onwaar                                                   |
-| Hint                  | Kyk na die laaste teken.                                 |
-| Why (after answering) | Ek is moeg. eindig met 'n punt: dit is nie 'n vraag nie. |
+|                       | Afrikaans                                                  |
+| --------------------- | ---------------------------------------------------------- |
+| Question              | 'Ek is moeg.' is 'n vraag.                                 |
+| Answer                | Onwaar                                                     |
+| Hint                  | Kyk na die laaste teken.                                   |
+| Why (after answering) | 'Ek is moeg.' eindig met 'n punt: dit is nie 'n vraag nie. |
 
 ### AFRHL-G1-T3-04-14-Q3: Put in order
 
@@ -7615,7 +7615,7 @@ The gap is shown as `___`.
 | Option c                      | 'n Vraagteken                                                     |
 | Answer                        | 'n Punt                                                           |
 | Hint                          | Vertel die sin iets, of vra dit iets?                             |
-| Why (after answering)         | Die sin vertel iets, so dit eindig met 'n punt.                   |
+| Why (after answering)         | Die sin vertel iets, dus eindig dit met 'n punt.                  |
 | Mix-up if b: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 | Mix-up if c: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken. |
 
@@ -7642,7 +7642,7 @@ The gap is shown as `___`.
 | Option b              | 🌳 boom                                 |
 | Option c              | ⛵ boot                                 |
 | Answer                | palmboom                                |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | palm + boom = palmboom.                 |
 
 The child sees the pictures without their words.
@@ -7682,7 +7682,7 @@ The child sees the pictures without their words.
 | Option b                      | kaap                                                                                                    |
 | Option c ✔                    | skaap                                                                                                   |
 | Answer                        | skaap                                                                                                   |
-| Hint                          | Sê die stukkies vinnig na mekaar.                                                                       |
+| Hint                          | Sê die stukkies vinnig ná mekaar.                                                                       |
 | Why (after answering)         | sk + aap = skaap.                                                                                       |
 | Mix-up if a: BLEND_KLANK      | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
 | Mix-up if b: SINTESE_EEN_DEEL | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie.                                    |
@@ -7752,7 +7752,7 @@ The gap is shown as `___`.
 | Option b              | 🔥 vuur                                 |
 | Option c              | ✈️ vliegtuig                            |
 | Answer                | vuurpyl                                 |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | vuur + pyl = vuurpyl.                   |
 
 The child sees the pictures without their words.
@@ -7806,7 +7806,7 @@ The child sees the pictures without their words.
 | Option b                         | sak                                                                  |
 | Option c ✔                       | sakdoek                                                              |
 | Answer                           | sakdoek                                                              |
-| Hint                             | Sê die twee woorddele vinnig na mekaar.                              |
+| Hint                             | Sê die twee woorddele vinnig ná mekaar.                              |
 | Why (after answering)            | sak + doek = sakdoek.                                                |
 | Mix-up if a: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie.    |
 | Mix-up if b: SINTESE_EEN_DEEL    | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
@@ -7860,7 +7860,7 @@ The gap is shown as `___`.
 | Option b              | 🎂 koek                                 |
 | Option c              | 🥛 melk                                 |
 | Answer                | roomys                                  |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | room + ys = roomys.                     |
 
 The child sees the pictures without their words.
@@ -7917,14 +7917,14 @@ The child sees the pictures without their words.
 | Partner y             | weer                                   |
 | Partner z             | arts                                   |
 | Answer                | skool – hek; brand – weer; tand – arts |
-| Hint                  | Sê die twee dele vinnig na mekaar.     |
+| Hint                  | Sê die twee dele vinnig ná mekaar.     |
 | Why (after answering) | Skoolhek, brandweer en tandarts.       |
 
 ### AFRHL-G1-T3-04-17-Q7: Choose all that apply
 
 |                       | Afrikaans                                     |
 | --------------------- | --------------------------------------------- |
-| Question              | Watter twee het die woordjie son?             |
+| Question              | In watter twee woorde staan son?              |
 | Option a ✔            | sonneblom                                     |
 | Option b              | seun                                          |
 | Option c ✔            | sonhoed                                       |
@@ -7965,7 +7965,7 @@ The child sees the pictures without their words.
 | Option b              | 👗 rok                                  |
 | Option c              | 👕 hemp                                 |
 | Answer                | kortbroek                               |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | kort + broek = kortbroek.               |
 
 The child sees the pictures without their words.
@@ -8019,7 +8019,7 @@ The child sees the pictures without their words.
 | Option b ✔                       | melktert                                                             |
 | Option c                         | tert                                                                 |
 | Answer                           | melktert                                                             |
-| Hint                             | Sê die twee woorddele vinnig na mekaar.                              |
+| Hint                             | Sê die twee woorddele vinnig ná mekaar.                              |
 | Why (after answering)            | melk + tert = melktert.                                              |
 | Mix-up if a: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie.    |
 | Mix-up if c: SINTESE_EEN_DEEL    | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
@@ -8075,7 +8075,7 @@ The gap is shown as `___`.
 | Option b              | ✋ hand                                 |
 | Option c              | 🧦 sokkies                              |
 | Answer                | handskoene                              |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | hand + skoene = handskoene.             |
 
 The child sees the pictures without their words.
@@ -8129,7 +8129,7 @@ The child sees the pictures without their words.
 | Option b                      | bom                                                                                                     |
 | Option c                      | blok                                                                                                    |
 | Answer                        | blom                                                                                                    |
-| Hint                          | Sê die stukkies vinnig na mekaar.                                                                       |
+| Hint                          | Sê die stukkies vinnig ná mekaar.                                                                       |
 | Why (after answering)         | bl + om = blom.                                                                                         |
 | Mix-up if b: SINTESE_EEN_DEEL | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie.                                    |
 | Mix-up if c: BLEND_KLANK      | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
@@ -8183,7 +8183,7 @@ The gap is shown as `___`.
 | Option b              | 🥫 blikkie                              |
 | Option c              | ⚽ bal                                  |
 | Answer                | asblik                                  |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | as + blik = asblik.                     |
 
 The child sees the pictures without their words.
@@ -8289,7 +8289,7 @@ The gap is shown as `___`.
 | Option b              | 🚁 helikopter                           |
 | Option c              | 🚆 trein                                |
 | Answer                | vliegtuig                               |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | vlieg + tuig = vliegtuig.               |
 
 The child sees the pictures without their words.
@@ -8343,7 +8343,7 @@ The child sees the pictures without their words.
 | Option b                         | dop                                                                  |
 | Option c ✔                       | eierdop                                                              |
 | Answer                           | eierdop                                                              |
-| Hint                             | Sê die twee woorddele vinnig na mekaar.                              |
+| Hint                             | Sê die twee woorddele vinnig ná mekaar.                              |
 | Why (after answering)            | eier + dop = eierdop.                                                |
 | Mix-up if a: SINTESE_ANDER_WOORD | Het 'n woord gekies wat nie uit die gegewe woorddele bestaan nie.    |
 | Mix-up if b: SINTESE_EEN_DEEL    | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
@@ -8399,7 +8399,7 @@ The gap is shown as `___`.
 | Option b              | 🐎 perd                                 |
 | Option c              | 🐘 olifant                              |
 | Answer                | kameelperd                              |
-| Hint                  | Sê die twee woorddele vinnig na mekaar. |
+| Hint                  | Sê die twee woorddele vinnig ná mekaar. |
 | Why (after answering) | kameel + perd = kameelperd.             |
 
 The child sees the pictures without their words.
@@ -8479,7 +8479,7 @@ The gap is shown as `___`.
 | Option b                      | tent                                                                                                    |
 | Option c ✔                    | trein                                                                                                   |
 | Answer                        | trein                                                                                                   |
-| Hint                          | Sê die stukkies vinnig na mekaar.                                                                       |
+| Hint                          | Sê die stukkies vinnig ná mekaar.                                                                       |
 | Why (after answering)         | tr + ein = trein.                                                                                       |
 | Mix-up if a: SINTESE_EEN_DEEL | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie.                                    |
 | Mix-up if b: BLEND_KLANK      | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
@@ -8589,7 +8589,7 @@ The gap is shown as `___`.
 | Option c ✔                 | Hulle                                                                                   |
 | Answer                     | Hulle                                                                                   |
 | Hint                       | Oor hoeveel mense gaan die sin?                                                         |
-| Why (after answering)      | Pa en Ma is twee mense, so ons sê hulle.                                                |
+| Why (after answering)      | Pa en Ma is twee mense, dus sê ons hulle.                                               |
 | Mix-up if a: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 | Mix-up if b: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 
@@ -8779,7 +8779,7 @@ The child sees the pictures without their words.
 | Option b              | 😠 kwaad                        |
 | Option c              | 😨 bang                         |
 | Answer                | bly                             |
-| Hint                  | Hoe voel 'n kind na 'n drukkie? |
+| Hint                  | Hoe voel 'n kind ná 'n drukkie? |
 | Why (after answering) | 'n Drukkie maak ons bly.        |
 
 ### AFRHL-G1-T3-05-03-Q4: Make the word (letter tiles)
@@ -8826,7 +8826,7 @@ The child sees the pictures without their words.
 | Option c                   | 😨 bang                                                                           |
 | Answer                     | bly                                                                               |
 | Hint                       | Hoe voel ons as ons wen?                                                          |
-| Why (after answering)      | Sipho wen, so hy is bly.                                                          |
+| Why (after answering)      | Sipho wen, dus is hy bly.                                                         |
 | Mix-up if a: GEVOEL_VERWAR | Het twee gevoelswoorde verwar, of 'n gevoel gekies wat nie by die storie pas nie. |
 | Mix-up if c: GEVOEL_VERWAR | Het twee gevoelswoorde verwar, of 'n gevoel gekies wat nie by die storie pas nie. |
 
@@ -8901,7 +8901,7 @@ The gap is shown as `___`.
 
 |                         | Afrikaans                                                                   |
 | ----------------------- | --------------------------------------------------------------------------- |
-| Question                | Watter woord is 'n dorp?                                                    |
+| Question                | Watter woord is 'n dorpsnaam?                                               |
 | Option a                | pannekoek                                                                   |
 | Option b ✔              | Paarl                                                                       |
 | Option c                | pad                                                                         |
@@ -8952,7 +8952,7 @@ The gap is shown as `___`.
 | Option c                      | 'n Komma                                                              |
 | Answer                        | 'n Hoofletter                                                         |
 | Hint                          | Is Durban 'n plek se naam?                                            |
-| Why (after answering)         | Durban is 'n plek se naam, so dit kry 'n hoofletter.                  |
+| Why (after answering)         | Durban is 'n plek se naam, dus kry dit 'n hoofletter.                 |
 | Mix-up if a: HOOFLETTER_GEMIS | Het nie raakgesien dat 'n sin of 'n naam met 'n hoofletter begin nie. |
 | Mix-up if c: LEESTEKEN_VERWAR | Het die leestekens verwar: die punt, die komma en die vraagteken.     |
 
@@ -8993,20 +8993,20 @@ The gap is shown as `___`.
 | Option b              | 'n Kat                                    |
 | Option c              | 'n Boek                                   |
 | Answer                | Die polisie                               |
-| Hint                  | Wie kom met 'n blou motor?                |
+| Hint                  | Wie ry met 'n blou lig op die motor?      |
 | Why (after answering) | Die polisie help ons as ons in gevaar is. |
 
 ### AFRHL-G1-T3-05-05-Q3: Choose one
 
-|                       | Afrikaans                                   |
-| --------------------- | ------------------------------------------- |
-| Question              | Watter een sê dankie?                       |
-| Option a ✔            | Dankie vir jou hulp!                        |
-| Option b              | Gaan weg!                                   |
-| Option c              | Gee dit!                                    |
-| Answer                | Dankie vir jou hulp!                        |
-| Hint                  | Watter een is vriendelik?                   |
-| Why (after answering) | Dankie vir jou hulp! is 'n dankie-boodskap. |
+|                       | Afrikaans                                     |
+| --------------------- | --------------------------------------------- |
+| Question              | Watter een sê dankie?                         |
+| Option a ✔            | Dankie vir jou hulp!                          |
+| Option b              | Gaan weg!                                     |
+| Option c              | Gee dit!                                      |
+| Answer                | Dankie vir jou hulp!                          |
+| Hint                  | Watter een is vriendelik?                     |
+| Why (after answering) | 'Dankie vir jou hulp!' is 'n dankie-boodskap. |
 
 ### AFRHL-G1-T3-05-05-Q4: Put in order
 
@@ -9069,7 +9069,7 @@ The gap is shown as `___`.
 | Question                          | Kaapstad begin met 'n hoofletter.                                     |
 | Answer                            | Waar                                                                  |
 | Hint                              | Is Kaapstad 'n plek se naam?                                          |
-| Why (after answering)             | Kaapstad is 'n plek se naam, so dit kry 'n hoofletter.                |
+| Why (after answering)             | Kaapstad is 'n plek se naam, dus kry dit 'n hoofletter.               |
 | Mix-up if false: HOOFLETTER_GEMIS | Het nie raakgesien dat 'n sin of 'n naam met 'n hoofletter begin nie. |
 
 ## AFRHL-G1-T3-05-06
@@ -9110,7 +9110,7 @@ The gap is shown as `___`.
 | Option c              | Dit                                                  |
 | Answer                | Sy                                                   |
 | Hint                  | Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding? |
-| Why (after answering) | Lerato is 'n meisie, so ons sê sy.                   |
+| Why (after answering) | Lerato is 'n meisie, dus sê ons sy.                  |
 
 The gap is shown as `___`.
 
@@ -9124,7 +9124,7 @@ The gap is shown as `___`.
 | Option c                   | Dit                                                                                     |
 | Answer                     | Hulle                                                                                   |
 | Hint                       | Oor hoeveel mense gaan die sin?                                                         |
-| Why (after answering)      | Die kinders is baie mense, so ons sê hulle.                                             |
+| Why (after answering)      | Die kinders is baie mense, dus sê ons hulle.                                            |
 | Mix-up if a: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 | Mix-up if c: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 
@@ -9217,7 +9217,7 @@ The gap is shown as `___`.
 | Option c              | Dit                                                  |
 | Answer                | Sy                                                   |
 | Hint                  | Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding? |
-| Why (after answering) | 'n Suster is 'n meisie, so ons sê sy.                |
+| Why (after answering) | 'n Suster is 'n meisie, dus sê ons sy.               |
 
 The gap is shown as `___`.
 
@@ -9259,7 +9259,7 @@ The gap is shown as `___`.
 | Option c ✔                 | Hulle                                                                                   |
 | Answer                     | Hulle                                                                                   |
 | Hint                       | Is daar een by of meer as een?                                                          |
-| Why (after answering)      | Daar is twee bye, so ons sê hulle.                                                      |
+| Why (after answering)      | Daar is twee bye, dus sê ons hulle.                                                     |
 | Mix-up if a: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 | Mix-up if b: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 
@@ -9414,15 +9414,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T3-05-09-Q1: Word bank
 
-|                       | Afrikaans                                                              |
-| --------------------- | ---------------------------------------------------------------------- |
-| Question              | Gister ___ ek 'n saadjie geplant.                                      |
-| Option a ✔            | het                                                                    |
-| Option b              | sal                                                                    |
-| Option c              | is                                                                     |
-| Answer                | het                                                                    |
-| Hint                  | Lees die sin. Watter woord pas?                                        |
-| Why (after answering) | Gister het ek 'n saadjie geplant. Gister is verby, so ons gebruik het. |
+|                       | Afrikaans                                                               |
+| --------------------- | ----------------------------------------------------------------------- |
+| Question              | Gister ___ ek 'n saadjie geplant.                                       |
+| Option a ✔            | het                                                                     |
+| Option b              | sal                                                                     |
+| Option c              | is                                                                      |
+| Answer                | het                                                                     |
+| Hint                  | Lees die sin. Watter woord pas?                                         |
+| Why (after answering) | Gister het ek 'n saadjie geplant. Gister is verby, dus gebruik ons het. |
 
 The gap is shown as `___`.
 
@@ -9452,33 +9452,33 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T3-05-09-Q4: Word bank
 
-|                         | Afrikaans                                                           |
-| ----------------------- | ------------------------------------------------------------------- |
-| Question                | Gister ___ dit gereën.                                              |
-| Option a ✔              | het                                                                 |
-| Option b                | is                                                                  |
-| Option c                | sal                                                                 |
-| Answer                  | het                                                                 |
-| Hint                    | Gister is al verby.                                                 |
-| Why (after answering)   | Gister het dit gereën.                                              |
-| Mix-up if b: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
-| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
+|                         | Afrikaans                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| Question                | Gister ___ dit gereën.                                                                 |
+| Option a ✔              | het                                                                                    |
+| Option b                | is                                                                                     |
+| Option c                | sal                                                                                    |
+| Answer                  | het                                                                                    |
+| Hint                    | Gister is al verby.                                                                    |
+| Why (after answering)   | Gister het dit gereën.                                                                 |
+| Mix-up if b: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
+| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
 
 The gap is shown as `___`.
 
 ### AFRHL-G1-T3-05-09-Q5: Choose one
 
-|                         | Afrikaans                                                           |
-| ----------------------- | ------------------------------------------------------------------- |
-| Question                | Watter sin het al gebeur?                                           |
-| Option a                | Mia plant die saadjie.                                              |
-| Option b ✔              | Mia het die saadjie geplant.                                        |
-| Option c                | Mia sal môre die saadjie plant.                                     |
-| Answer                  | Mia het die saadjie geplant.                                        |
-| Hint                    | Watter sin vertel van iets wat verby is?                            |
-| Why (after answering)   | Mia het die saadjie geplant. vertel van iets wat al gebeur het.     |
-| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
-| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
+|                         | Afrikaans                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| Question                | Watter sin het al gebeur?                                                              |
+| Option a                | Mia plant die saadjie.                                                                 |
+| Option b ✔              | Mia het die saadjie geplant.                                                           |
+| Option c                | Mia sal môre die saadjie plant.                                                        |
+| Answer                  | Mia het die saadjie geplant.                                                           |
+| Hint                    | Watter sin vertel van iets wat verby is?                                               |
+| Why (after answering)   | 'Mia het die saadjie geplant.' vertel van iets wat al gebeur het.                      |
+| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
+| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
 
 ### AFRHL-G1-T3-05-09-Q6: Put in order
 
@@ -9510,17 +9510,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T3-05-09-Q8: Word bank
 
-|                         | Afrikaans                                                           |
-| ----------------------- | ------------------------------------------------------------------- |
-| Question                | Môre ___ ons die blomme water gee.                                  |
-| Option a                | het                                                                 |
-| Option b ✔              | sal                                                                 |
-| Option c                | is                                                                  |
-| Answer                  | sal                                                                 |
-| Hint                    | Môre het nog nie gekom nie.                                         |
-| Why (after answering)   | Môre sal ons die blomme water gee.                                  |
-| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
-| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
+|                         | Afrikaans                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| Question                | Môre ___ ons die blomme water gee.                                                     |
+| Option a                | het                                                                                    |
+| Option b ✔              | sal                                                                                    |
+| Option c                | is                                                                                     |
+| Answer                  | sal                                                                                    |
+| Hint                    | Môre het nog nie gekom nie.                                                            |
+| Why (after answering)   | Môre sal ons die blomme water gee.                                                     |
+| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
+| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
 
 The gap is shown as `___`.
 
@@ -9617,7 +9617,7 @@ The gap is shown as `___`.
 | Option c ✔                 | Hy                                                                                      |
 | Answer                     | Hy                                                                                      |
 | Hint                       | Oor wie gaan die sin? 'n Man of 'n vrou?                                                |
-| Why (after answering)      | Oupa is 'n man, so ons sê hy.                                                           |
+| Why (after answering)      | Oupa is 'n man, dus sê ons hy.                                                          |
 | Mix-up if a: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 | Mix-up if b: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 
@@ -9707,7 +9707,7 @@ The gap is shown as `___`.
 | Option c ✔                 | Sy                                                                                      |
 | Answer                     | Sy                                                                                      |
 | Hint                       | Oor wie gaan die sin? 'n Seun, 'n meisie of 'n ding?                                    |
-| Why (after answering)      | Ayesha is 'n meisie, so ons sê sy.                                                      |
+| Why (after answering)      | Ayesha is 'n meisie, dus sê ons sy.                                                     |
 | Mix-up if a: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 | Mix-up if b: VOORNAAMWOORD | Is nog nie seker watter woord (hy, sy, dit, ons, hulle) by die persoon of ding pas nie. |
 
@@ -10818,18 +10818,18 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T4-04-01-Q4: Match
 
-|                       | Afrikaans                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------- |
-| Question              | Pas die huis by die beskrywing.                                                              |
-| Option a              | rondawel                                                                                     |
-| Option b              | woonstel                                                                                     |
-| Option c              | plaashuis                                                                                    |
-| Partner x             | Baie huise in een gebou                                                                      |
-| Partner y             | Op 'n plaas                                                                                  |
-| Partner z             | Rond, met 'n grasdak                                                                         |
-| Answer                | rondawel – Rond, met 'n grasdak; woonstel – Baie huise in een gebou; plaashuis – Op 'n plaas |
-| Hint                  | Dink aan hoe elke huis lyk.                                                                  |
-| Why (after answering) | 'n Rondawel is rond, 'n woonstel is in 'n groot gebou en 'n plaashuis is op 'n plaas.        |
+|                       | Afrikaans                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| Question              | Pas die huis by die beskrywing.                                                                |
+| Option a              | rondawel                                                                                       |
+| Option b              | woonstel                                                                                       |
+| Option c              | plaashuis                                                                                      |
+| Partner x             | 'n Huis in 'n groot gebou                                                                      |
+| Partner y             | Op 'n plaas                                                                                    |
+| Partner z             | Rond, met 'n grasdak                                                                           |
+| Answer                | rondawel – Rond, met 'n grasdak; woonstel – 'n Huis in 'n groot gebou; plaashuis – Op 'n plaas |
+| Hint                  | Dink aan hoe elke huis lyk.                                                                    |
+| Why (after answering) | 'n Rondawel is rond, 'n woonstel is in 'n groot gebou en 'n plaashuis is op 'n plaas.          |
 
 ### AFRHL-G1-T4-04-01-Q5: Choose all that apply
 
@@ -11106,29 +11106,29 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T4-04-04-Q1: Choose one
 
-|                       | Afrikaans                      |
-| --------------------- | ------------------------------ |
-| Passage               | muis                           |
-| Question              | Wat het eerste gebeur?         |
-| Option a ✔            | Die muis sien kaas.            |
-| Option b              | Hy eet die kaas.               |
-| Option c              | Hy sien die kat.               |
-| Answer                | Die muis sien kaas.            |
-| Hint                  | Lees die eerste sin.           |
-| Why (after answering) | Eerste sien die muis die kaas. |
+|                       | Afrikaans                    |
+| --------------------- | ---------------------------- |
+| Passage               | muis                         |
+| Question              | Wat het eerste gebeur?       |
+| Option a ✔            | Die muis sien kaas.          |
+| Option b              | Hy eet die kaas.             |
+| Option c              | Hy sien die kat.             |
+| Answer                | Die muis sien kaas.          |
+| Hint                  | Lees die eerste sin.         |
+| Why (after answering) | Eers sien die muis die kaas. |
 
 ### AFRHL-G1-T4-04-04-Q2: Choose one
 
-|                       | Afrikaans                                                |
-| --------------------- | -------------------------------------------------------- |
-| Passage               | muis                                                     |
-| Question              | Hoekom klim die muis op?                                 |
-| Option a ✔            | Om by die kaas te kom                                    |
-| Option b              | Om te slaap                                              |
-| Option c              | Om weg te kruip                                          |
-| Answer                | Om by die kaas te kom                                    |
-| Hint                  | Waar is die kaas?                                        |
-| Why (after answering) | Die kaas is op die tafel, so die muis klim op die stoel. |
+|                       | Afrikaans                                                 |
+| --------------------- | --------------------------------------------------------- |
+| Passage               | muis                                                      |
+| Question              | Hoekom klim die muis op?                                  |
+| Option a ✔            | Om by die kaas te kom                                     |
+| Option b              | Om te slaap                                               |
+| Option c              | Om weg te kruip                                           |
+| Answer                | Om by die kaas te kom                                     |
+| Hint                  | Waar is die kaas?                                         |
+| Why (after answering) | Die kaas is op die tafel, dus klim die muis op die stoel. |
 
 ### AFRHL-G1-T4-04-04-Q3: Choose one
 
@@ -11154,7 +11154,7 @@ The gap is shown as `___`.
 | Option c ✔                  | Die pan is te warm                                       |
 | Answer                      | Die pan is te warm                                       |
 | Hint                        | Lees die tweede sin.                                     |
-| Why (after answering)       | Die pan word te warm, so die pannekoek brand.            |
+| Why (after answering)       | Die pan word te warm, dus brand die pannekoek.           |
 | Mix-up if a: OORSAAK_GEVOLG | Het 'n rede gekies wat die storie nie gee nie.           |
 | Mix-up if b: STORIE_DETAIL  | Het 'n besonderheid gekies wat die storie nie so sê nie. |
 
@@ -11242,16 +11242,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T4-04-05-Q3: Choose one
 
-|                       | Afrikaans                                  |
-| --------------------- | ------------------------------------------ |
-| Passage               | bus                                        |
-| Question              | Hoekom klim almal vinnig in?               |
-| Option a ✔            | Die bus was laat                           |
-| Option b              | Die bus is leeg                            |
-| Option c              | Hulle is bang                              |
-| Answer                | Die bus was laat                           |
-| Hint                  | Hoe lank het hulle gewag?                  |
-| Why (after answering) | Die bus was laat, so almal klim vinnig in. |
+|                       | Afrikaans                                   |
+| --------------------- | ------------------------------------------- |
+| Passage               | bus                                         |
+| Question              | Hoekom klim almal vinnig in?                |
+| Option a ✔            | Die bus was laat                            |
+| Option b              | Die bus is leeg                             |
+| Option c              | Hulle is bang                               |
+| Answer                | Die bus was laat                            |
+| Hint                  | Hoe lank het hulle gewag?                   |
+| Why (after answering) | Die bus was laat, dus klim almal vinnig in. |
 
 ### AFRHL-G1-T4-04-05-Q4: Choose one
 
@@ -11326,16 +11326,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T4-04-06-Q1: Choose one
 
-|                       | Afrikaans                     |
-| --------------------- | ----------------------------- |
-| Passage               | huis                          |
-| Question              | Wat het eerste gebeur?        |
-| Option a ✔            | Pa en Ma bou                  |
-| Option b              | Die dak kom op                |
-| Option c              | Die huis is klaar             |
-| Answer                | Pa en Ma bou                  |
-| Hint                  | Lees die eerste sin.          |
-| Why (after answering) | Eerste bou Pa en Ma die huis. |
+|                       | Afrikaans                   |
+| --------------------- | --------------------------- |
+| Passage               | huis                        |
+| Question              | Wat het eerste gebeur?      |
+| Option a ✔            | Pa en Ma bou                |
+| Option b              | Die dak kom op              |
+| Option c              | Die huis is klaar           |
+| Answer                | Pa en Ma bou                |
+| Hint                  | Lees die eerste sin.        |
+| Why (after answering) | Eers bou Pa en Ma die huis. |
 
 ### AFRHL-G1-T4-04-06-Q2: Put in order
 
@@ -11371,7 +11371,7 @@ The gap is shown as `___`.
 | Option c                     | 'n Boom                                            |
 | Answer                       | Spore in die modder                                |
 | Hint                         | Lees die tweede sin.                               |
-| Why (after answering)        | Eerste sien hulle spore in die modder.             |
+| Why (after answering)        | Eers sien hulle spore in die modder.               |
 | Mix-up if a: VOLGORDE_VERWAR | Het die volgorde van gebeure in die storie verwar. |
 | Mix-up if c: VOLGORDE_VERWAR | Het die volgorde van gebeure in die storie verwar. |
 
@@ -11532,7 +11532,7 @@ The gap is shown as `___`.
 | Option c ✔                     | Leo die leeu                                                                       |
 | Answer                         | Leo die leeu                                                                       |
 | Hint                           | Kyk na die prent op die voorblad.                                                  |
-| Why (after answering)          | Die voorblad wys 'n leeu, so Leo die leeu pas.                                     |
+| Why (after answering)          | Die voorblad wys 'n leeu, dus pas Leo die leeu.                                    |
 | Mix-up if a: VOORSPEL_LEIDRAAD | Het nie die titel of die prent gebruik om te voorspel waaroor die storie gaan nie. |
 | Mix-up if b: VOORSPEL_LEIDRAAD | Het nie die titel of die prent gebruik om te voorspel waaroor die storie gaan nie. |
 
@@ -11734,7 +11734,7 @@ The gap is shown as `___`.
 | Option c                       | Die huis verf                                                                      |
 | Answer                         | Vir Ma 'n nuwe ballon vra                                                          |
 | Hint                           | Waar is haar ballon nou?                                                           |
-| Why (after answering)          | Die ballon het weggevlieg, so Zoë sal dalk 'n nuwe een vra.                        |
+| Why (after answering)          | Die ballon het weggevlieg, dus sal Zoë dalk 'n nuwe een vra.                       |
 | Mix-up if b: VOORSPEL_LEIDRAAD | Het nie die titel of die prent gebruik om te voorspel waaroor die storie gaan nie. |
 | Mix-up if c: VOORSPEL_LEIDRAAD | Het nie die titel of die prent gebruik om te voorspel waaroor die storie gaan nie. |
 
@@ -11774,7 +11774,7 @@ The gap is shown as `___`.
 | Option b              | 🦜 papegaai                       |
 | Option c              | 🦉 uil                            |
 | Answer                | pikkewyn                          |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | pik-ke-wyn is pikkewyn.           |
 
 The child sees the pictures without their words.
@@ -11814,7 +11814,7 @@ The child sees the pictures without their words.
 | Option b                 | baar                                                                                                    |
 | Option c                 | laar                                                                                                    |
 | Answer                   | blaar                                                                                                   |
-| Hint                     | Sê die stukkies vinnig na mekaar.                                                                       |
+| Hint                     | Sê die stukkies vinnig ná mekaar.                                                                       |
 | Why (after answering)    | bl + aar = blaar.                                                                                       |
 | Mix-up if b: BLEND_KLANK | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
 | Mix-up if c: BLEND_KLANK | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
@@ -11880,7 +11880,7 @@ The gap is shown as `___`.
 | Option b              | 🐧 pikkewyn                       |
 | Option c              | 🦆 eend                           |
 | Answer                | papegaai                          |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | pa-pe-gaai is papegaai.           |
 
 The child sees the pictures without their words.
@@ -11950,7 +11950,7 @@ The gap is shown as `___`.
 | Option b                 | tap                                                                                                     |
 | Option c                 | rap                                                                                                     |
 | Answer                   | trap                                                                                                    |
-| Hint                     | Sê die stukkies vinnig na mekaar.                                                                       |
+| Hint                     | Sê die stukkies vinnig ná mekaar.                                                                       |
 | Why (after answering)    | tr + ap = trap.                                                                                         |
 | Mix-up if b: BLEND_KLANK | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
 | Mix-up if c: BLEND_KLANK | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
@@ -11959,7 +11959,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                      |
 | --------------------- | ---------------------------------------------- |
-| Question              | Watter twee het die woordjie boom?             |
+| Question              | In watter twee woorde staan boom?              |
 | Option a ✔            | palmboom                                       |
 | Option b              | boot                                           |
 | Option c ✔            | boomstam                                       |
@@ -11990,7 +11990,7 @@ The gap is shown as `___`.
 | Option b              | 🐎 perd                           |
 | Option c              | 🦓 sebra                          |
 | Answer                | kameelperd                        |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | ka-meel-perd is kameelperd.       |
 
 The child sees the pictures without their words.
@@ -12071,7 +12071,7 @@ The gap is shown as `___`.
 | --------------------------------- | -------------------------------------------------------------------- |
 | Question                          | Kl en ip maak klip.                                                  |
 | Answer                            | Waar                                                                 |
-| Hint                              | Sê die stukkies vinnig na mekaar.                                    |
+| Hint                              | Sê die stukkies vinnig ná mekaar.                                    |
 | Why (after answering)             | kl + ip = klip.                                                      |
 | Mix-up if false: SINTESE_EEN_DEEL | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
 
@@ -12098,7 +12098,7 @@ The gap is shown as `___`.
 | Option b              | 🦛 seekoei                        |
 | Option c              | 🐘 olifant                        |
 | Answer                | renoster                          |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | re-nos-ter is renoster.           |
 
 The child sees the pictures without their words.
@@ -12204,7 +12204,7 @@ The gap is shown as `___`.
 | Option b              | 🍬 lekkers                        |
 | Option c              | 🎂 koek                           |
 | Answer                | sjokolade                         |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | sjo-ko-la-de is sjokolade.        |
 
 The child sees the pictures without their words.
@@ -12258,7 +12258,7 @@ The child sees the pictures without their words.
 | Option b                      | peel                                                                              |
 | Option c                      | spel                                                                              |
 | Answer                        | speel                                                                             |
-| Hint                          | Sê die stukkies vinnig na mekaar.                                                 |
+| Hint                          | Sê die stukkies vinnig ná mekaar.                                                 |
 | Why (after answering)         | sp + eel = speel.                                                                 |
 | Mix-up if b: SINTESE_EEN_DEEL | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie.              |
 | Mix-up if c: KORT_LANG_KLANK  | Het die kort klank en die lang klank verwar (a en aa, e en ee, o en oo, u en uu). |
@@ -12314,7 +12314,7 @@ The gap is shown as `___`.
 | Option b              | 🍎 appel                          |
 | Option c              | 🍐 peer                           |
 | Answer                | piesang                           |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | pie-sang is piesang.              |
 
 The child sees the pictures without their words.
@@ -12395,7 +12395,7 @@ The gap is shown as `___`.
 | Option b                      | gas                                                                                                     |
 | Option c                      | ras                                                                                                     |
 | Answer                        | gras                                                                                                    |
-| Hint                          | Sê die stukkies vinnig na mekaar.                                                                       |
+| Hint                          | Sê die stukkies vinnig ná mekaar.                                                                       |
 | Why (after answering)         | gr + as = gras.                                                                                         |
 | Mix-up if b: BLEND_KLANK      | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
 | Mix-up if c: SINTESE_EEN_DEEL | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie.                                    |
@@ -12423,7 +12423,7 @@ The gap is shown as `___`.
 | Option b              | 🐝 by                                   |
 | Option c              | 🐜 mier                                 |
 | Answer                | lieweheersbesie                         |
-| Hint                  | Sê die stukkies vinnig na mekaar.       |
+| Hint                  | Sê die stukkies vinnig ná mekaar.       |
 | Why (after answering) | lie-we-heers-be-sie is lieweheersbesie. |
 
 The child sees the pictures without their words.
@@ -12530,7 +12530,7 @@ The gap is shown as `___`.
 | Option b              | ❄️ sneeu                          |
 | Option c              | 🌙 maan                           |
 | Answer                | sneeuman                          |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | sneeu-man is sneeuman.            |
 
 The child sees the pictures without their words.
@@ -12585,7 +12585,7 @@ The child sees the pictures without their words.
 | Option b ✔                    | snoek                                                                                                   |
 | Option c                      | noek                                                                                                    |
 | Answer                        | snoek                                                                                                   |
-| Hint                          | Sê die stukkies vinnig na mekaar.                                                                       |
+| Hint                          | Sê die stukkies vinnig ná mekaar.                                                                       |
 | Why (after answering)         | sn + oek = snoek.                                                                                       |
 | Mix-up if a: BLEND_KLANK      | Het nie al die klanke in volgorde saamgevoeg nie, en 'n woord gekies wat net party van die klanke deel. |
 | Mix-up if c: SINTESE_EEN_DEEL | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie.                                    |
@@ -12639,7 +12639,7 @@ The gap is shown as `___`.
 | Option b              | 🎩 hoed                           |
 | Option c              | 🌧️ reën                           |
 | Answer                | sambreel                          |
-| Hint                  | Sê die stukkies vinnig na mekaar. |
+| Hint                  | Sê die stukkies vinnig ná mekaar. |
 | Why (after answering) | sam-breel is sambreel.            |
 
 The child sees the pictures without their words.
@@ -12722,7 +12722,7 @@ The gap is shown as `___`.
 | Option b ✔                    | skool                                                                |
 | Option c                      | sool                                                                 |
 | Answer                        | skool                                                                |
-| Hint                          | Sê die stukkies vinnig na mekaar.                                    |
+| Hint                          | Sê die stukkies vinnig ná mekaar.                                    |
 | Why (after answering)         | sk + ool = skool.                                                    |
 | Mix-up if a: SINTESE_EEN_DEEL | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
 | Mix-up if c: SINTESE_EEN_DEEL | Het net een woorddeel gehoor, of nie albei woorddele saamgevoeg nie. |
@@ -13016,31 +13016,31 @@ The child sees the pictures without their words.
 
 ### AFRHL-G1-T4-05-03-Q4: Choose one
 
-|                         | Afrikaans                                                           |
-| ----------------------- | ------------------------------------------------------------------- |
-| Question                | Watter sin vertel van gister?                                       |
-| Option a ✔              | Ons het gespeel.                                                    |
-| Option b                | Ons speel nou buite.                                                |
-| Option c                | Ons sal môre speel.                                                 |
-| Answer                  | Ons het gespeel.                                                    |
-| Hint                    | Watter sin vertel van iets wat al verby is?                         |
-| Why (after answering)   | Ons het gespeel. vertel van iets wat al gebeur het.                 |
-| Mix-up if b: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
-| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
+|                         | Afrikaans                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| Question                | Watter sin vertel van gister?                                                          |
+| Option a ✔              | Ons het gespeel.                                                                       |
+| Option b                | Ons speel nou buite.                                                                   |
+| Option c                | Ons sal môre speel.                                                                    |
+| Answer                  | Ons het gespeel.                                                                       |
+| Hint                    | Watter sin vertel van iets wat al verby is?                                            |
+| Why (after answering)   | 'Ons het gespeel.' vertel van iets wat al gebeur het.                                  |
+| Mix-up if b: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
+| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
 
 ### AFRHL-G1-T4-05-03-Q5: Word bank
 
-|                         | Afrikaans                                                           |
-| ----------------------- | ------------------------------------------------------------------- |
-| Question                | Nou ___ die kinders sokker.                                         |
-| Option a                | gespeel                                                             |
-| Option b ✔              | speel                                                               |
-| Option c                | het                                                                 |
-| Answer                  | speel                                                               |
-| Hint                    | Gebeur dit nou of het dit al gebeur?                                |
-| Why (after answering)   | Nou speel die kinders sokker.                                       |
-| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
-| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
+|                         | Afrikaans                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| Question                | Nou ___ die kinders sokker.                                                            |
+| Option a                | gespeel                                                                                |
+| Option b ✔              | speel                                                                                  |
+| Option c                | het                                                                                    |
+| Answer                  | speel                                                                                  |
+| Hint                    | Gebeur dit nou of het dit al gebeur?                                                   |
+| Why (after answering)   | Nou speel die kinders sokker.                                                          |
+| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
+| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
 
 The gap is shown as `___`.
 
@@ -13380,17 +13380,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T4-05-06-Q7: Choose one
 
-|                          | Afrikaans                                             |
-| ------------------------ | ----------------------------------------------------- |
-| Question                 | Wanneer gee ons die tuin water?                       |
-| Option a ✔               | Saans as dit koel is                                  |
-| Option b                 | Middag in die son                                     |
-| Option c                 | Elke uur                                              |
-| Answer                   | Saans as dit koel is                                  |
-| Hint                     | Wanneer droog die water nie gou op nie?               |
-| Why (after answering)    | Saans is dit koel, so die water droog nie gou op nie. |
-| Mix-up if b: WATER_SPAAR | Is nog nie seker hoe ons water spaar nie.             |
-| Mix-up if c: WATER_SPAAR | Is nog nie seker hoe ons water spaar nie.             |
+|                          | Afrikaans                                              |
+| ------------------------ | ------------------------------------------------------ |
+| Question                 | Wanneer gee ons die tuin water?                        |
+| Option a ✔               | Saans as dit koel is                                   |
+| Option b                 | Smiddags in die son                                    |
+| Option c                 | Elke uur                                               |
+| Answer                   | Saans as dit koel is                                   |
+| Hint                     | Wanneer droog die water nie gou op nie?                |
+| Why (after answering)    | Saans is dit koel, dus droog die water nie gou op nie. |
+| Mix-up if b: WATER_SPAAR | Is nog nie seker hoe ons water spaar nie.              |
+| Mix-up if c: WATER_SPAAR | Is nog nie seker hoe ons water spaar nie.              |
 
 ### AFRHL-G1-T4-05-06-Q8: Word bank
 
@@ -13480,17 +13480,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T4-05-07-Q6: Word bank
 
-|                         | Afrikaans                                                           |
-| ----------------------- | ------------------------------------------------------------------- |
-| Question                | Gisteraand ___ Zoë die sterre getel.                                |
-| Option a                | sal                                                                 |
-| Option b ✔              | het                                                                 |
-| Option c                | is                                                                  |
-| Answer                  | het                                                                 |
-| Hint                    | Gisteraand is al verby.                                             |
-| Why (after answering)   | Gisteraand het Zoë die sterre getel.                                |
-| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
-| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
+|                         | Afrikaans                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| Question                | Gisteraand ___ Zoë die sterre getel.                                                   |
+| Option a                | sal                                                                                    |
+| Option b ✔              | het                                                                                    |
+| Option c                | is                                                                                     |
+| Answer                  | het                                                                                    |
+| Hint                    | Gisteraand is al verby.                                                                |
+| Why (after answering)   | Gisteraand het Zoë die sterre getel.                                                   |
+| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
+| Mix-up if c: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
 
 The gap is shown as `___`.
 
@@ -13609,17 +13609,17 @@ The child sees the pictures without their words.
 
 ### AFRHL-G1-T4-05-08-Q7: Word bank
 
-|                         | Afrikaans                                                           |
-| ----------------------- | ------------------------------------------------------------------- |
-| Question                | Môre ___ die vuurpyl na die maan vlieg.                             |
-| Option a                | het                                                                 |
-| Option b                | is                                                                  |
-| Option c ✔              | sal                                                                 |
-| Answer                  | sal                                                                 |
-| Hint                    | Môre het nog nie gekom nie.                                         |
-| Why (after answering)   | Môre sal die vuurpyl na die maan vlieg.                             |
-| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
-| Mix-up if b: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
+|                         | Afrikaans                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| Question                | Môre ___ die vuurpyl na die maan vlieg.                                                |
+| Option a                | het                                                                                    |
+| Option b                | is                                                                                     |
+| Option c ✔              | sal                                                                                    |
+| Answer                  | sal                                                                                    |
+| Hint                    | Môre het nog nie gekom nie.                                                            |
+| Why (after answering)   | Môre sal die vuurpyl na die maan vlieg.                                                |
+| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
+| Mix-up if b: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
 
 The gap is shown as `___`.
 
@@ -13697,23 +13697,23 @@ The gap is shown as `___`.
 | Option c                    | juffrouw                                                            |
 | Answer                      | juffrou                                                             |
 | Hint                        | Kyk na die middel en die einde van die woord.                       |
-| Why (after answering)       | Ons skryf juffrou met twee f-e.                                     |
+| Why (after answering)       | Ons skryf juffrou met twee f'e.                                     |
 | Mix-up if a: SPELLING_KLANK | Het 'n klank uitgelaat, bygesit of verruil toe die woord gespel is. |
 | Mix-up if c: SPELLING_KLANK | Het 'n klank uitgelaat, bygesit of verruil toe die woord gespel is. |
 
 ### AFRHL-G1-T4-05-09-Q6: Word bank
 
-|                         | Afrikaans                                                           |
-| ----------------------- | ------------------------------------------------------------------- |
-| Question                | Hierdie jaar ___ ek in Graad 1.                                     |
-| Option a                | sal                                                                 |
-| Option b                | het                                                                 |
-| Option c ✔              | is                                                                  |
-| Answer                  | is                                                                  |
-| Hint                    | Gebeur dit nou?                                                     |
-| Why (after answering)   | Hierdie jaar is ek in Graad 1.                                      |
-| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
-| Mix-up if b: TYD_VERWAR | Het die verlede tyd, die hede en die toekoms verwar (het, is, sal). |
+|                         | Afrikaans                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| Question                | Hierdie jaar ___ ek in Graad 1.                                                        |
+| Option a                | sal                                                                                    |
+| Option b                | het                                                                                    |
+| Option c ✔              | is                                                                                     |
+| Answer                  | is                                                                                     |
+| Hint                    | Gebeur dit nou?                                                                        |
+| Why (after answering)   | Hierdie jaar is ek in Graad 1.                                                         |
+| Mix-up if a: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
+| Mix-up if b: TYD_VERWAR | Het die verlede tyd, die teenwoordige tyd en die toekomende tyd verwar (het, is, sal). |
 
 The gap is shown as `___`.
 

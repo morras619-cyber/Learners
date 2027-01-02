@@ -36,7 +36,7 @@ Written for this app, not copied from a book.
 
 **Tannie Rina se kombuis**
 
-> Tannie Rina kook in die kombuis van die skool. Vandag is daar pap, eiers en groente. Eiers het proteïen. Dit maak die liggaam sterk. Vir 'n happie eet die kinders 'n appel. Tannie Rina sê: “Lekkers is ongesond. Eet dit net soms.” Na ete is die kinders nie meer honger nie.
+> Tannie Rina kook in die kombuis van die skool. Vandag is daar pap, eiers en groente. Eiers het proteïen. Dit maak die liggaam sterk. Vir 'n happie eet die kinders 'n appel. Tannie Rina sê: “Lekkers is ongesond. Eet dit net soms.” Ná ete is die kinders nie meer honger nie.
 
 ### Passage g2t3-spinnekop
 
@@ -69,7 +69,7 @@ Written for this app, not copied from a book.
 > Graad 2 maak 'n plakkaat oor energie. Hulle skryf drie reëls:
 >
 > 1. Skakel die lig af as jy uitgaan.\
-> 2. Skakel die rekenaar af na skool.\
+> 2. Skakel die rekenaar af ná skool.\
 > 3. Maak die yskas se deur vinnig toe.
 >
 > Die kinders sit die plakkaat by die deur. Nou spaar die hele skool energie.
@@ -282,7 +282,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                                                       |
 | --------------------- | --------------------------------------------------------------- |
-| Question              | Watter is anders as die prent?                                  |
+| Question              | Watter prente is anders?                                        |
 | Picture               | 🐈 kat                                                          |
 | Option a ✔            | 🐕 hond                                                         |
 | Option b ✔            | 🐁 muis                                                         |
@@ -676,17 +676,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T1-02-36-Q5: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Lebo weet nie van die partytjie nie. Dit is 'n ___.                                                                                                 |
-| Option a ✔                 | verrassing                                                                                                                                          |
-| Option b                   | ballon                                                                                                                                              |
-| Option c                   | uitnodiging                                                                                                                                         |
-| Answer                     | verrassing                                                                                                                                          |
-| Hint                       | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)      | Lebo weet nie daarvan nie, so die partytjie is 'n verrassing.                                                                                       |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Lebo weet nie van die partytjie nie. Dit is 'n ___.                                                                                                  |
+| Option a ✔                 | verrassing                                                                                                                                           |
+| Option b                   | ballon                                                                                                                                               |
+| Option c                   | uitnodiging                                                                                                                                          |
+| Answer                     | verrassing                                                                                                                                           |
+| Hint                       | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)      | Lebo weet nie daarvan nie. Dus is die partytjie 'n verrassing.                                                                                       |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -724,7 +724,7 @@ The gap is shown as `___`.
 | Option b ✔                 | onthou                                                           |
 | Answer                     | onthou                                                           |
 | Hint                       | Lees die sin. Watter woord pas?                                  |
-| Why (after answering)      | Thabo sing vir Lebo, so hy onthou haar verjaarsdag.              |
+| Why (after answering)      | Thabo het haar verjaarsdag onthou. Daarom sing hy vir haar.      |
 | Mix-up if a: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra. |
 
 The gap is shown as `___`.
@@ -791,29 +791,29 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T1-02-37-Q5: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Lerato kry 'n ___ vir die partytjie. Dit sê: Kom Saterdag!                                                                                          |
-| Option a                   | lepel                                                                                                                                               |
-| Option b                   | mes                                                                                                                                                 |
-| Option c ✔                 | uitnodiging                                                                                                                                         |
-| Answer                     | uitnodiging                                                                                                                                         |
-| Hint                       | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)      | 'n Uitnodiging vra ons om na die partytjie te kom.                                                                                                  |
-| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Lerato kry 'n ___ vir die partytjie. Dit sê: Kom Saterdag!                                                                                           |
+| Option a                   | lepel                                                                                                                                                |
+| Option b                   | mes                                                                                                                                                  |
+| Option c ✔                 | uitnodiging                                                                                                                                          |
+| Answer                     | uitnodiging                                                                                                                                          |
+| Hint                       | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)      | 'n Uitnodiging vra ons om na die partytjie te kom.                                                                                                   |
+| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
 ### AFRFAL-G2-T1-02-37-Q6: True or false
 
-|                                | Afrikaans                                                                                                                                           |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                       | Ons eet slaai met 'n vurk.                                                                                                                          |
-| Answer                         | Waar                                                                                                                                                |
-| Hint                           | Wat gebruik ons as ons slaai eet?                                                                                                                   |
-| Why (after answering)          | Ons eet slaai met 'n vurk.                                                                                                                          |
-| Mix-up if false: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                                | Afrikaans                                                                                                                                            |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Ons eet slaai met 'n vurk.                                                                                                                           |
+| Answer                         | Waar                                                                                                                                                 |
+| Hint                           | Wat gebruik ons as ons slaai eet?                                                                                                                    |
+| Why (after answering)          | Ons eet slaai met 'n vurk.                                                                                                                           |
+| Mix-up if false: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T1-02-37-Q7: Choose one
 
@@ -921,13 +921,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T1-02-38-Q6: True or false
 
-|                               | Afrikaans                                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | 'n Motorfiets het vier wiele.                                                                                                                       |
-| Answer                        | Onwaar                                                                                                                                              |
-| Hint                          | Dink aan 'n motorfiets.                                                                                                                             |
-| Why (after answering)         | 'n Motorfiets het twee wiele, nie vier nie.                                                                                                         |
-| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                               | Afrikaans                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'n Motorfiets het vier wiele.                                                                                                                        |
+| Answer                        | Onwaar                                                                                                                                               |
+| Hint                          | Dink aan 'n motorfiets.                                                                                                                              |
+| Why (after answering)         | 'n Motorfiets het twee wiele, nie vier nie.                                                                                                          |
+| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T1-02-38-Q7: Choose all that apply
 
@@ -946,17 +946,17 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G2-T1-02-38-Q8: Word bank
 
-|                             | Afrikaans                                                                                                                                           |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                    | Die lorrie is groot. Dit ___ op die pad.                                                                                                            |
-| Option a ✔                  | ry                                                                                                                                                  |
-| Option b                    | vlieg                                                                                                                                               |
-| Option c                    | swem                                                                                                                                                |
-| Answer                      | ry                                                                                                                                                  |
-| Hint                        | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)       | 'n Lorrie ry op die pad.                                                                                                                            |
-| Mix-up if b: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                      |
+|                             | Afrikaans                                                                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                    | Die lorrie is groot. Dit ___ op die pad.                                                                                                             |
+| Option a ✔                  | ry                                                                                                                                                   |
+| Option b                    | vlieg                                                                                                                                                |
+| Option c                    | swem                                                                                                                                                 |
+| Answer                      | ry                                                                                                                                                   |
+| Hint                        | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)       | 'n Lorrie ry op die pad.                                                                                                                             |
+| Mix-up if b: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                       |
 
 The gap is shown as `___`.
 
@@ -1275,7 +1275,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                                           |
 | --------------------- | --------------------------------------------------- |
-| Question              | Watter begin met b?                                 |
+| Question              | Watter prente begin met b?                          |
 | Option a ✔            | 🛏️ bed                                              |
 | Option b ✔            | 🐐 bok                                              |
 | Option c              | 🖊️ pen                                              |
@@ -1487,7 +1487,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                            |
 | --------------------- | ---------------------------------------------------- |
-| Question              | Watter is speelgoed?                                 |
+| Question              | Wat is speelgoed?                                    |
 | Option a              | 🥔 aartappel                                         |
 | Option b              | 🪑 stoel                                             |
 | Option c ✔            | 🪁 vlieër                                            |
@@ -1500,13 +1500,13 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G2-T2-02-21-Q6: True or false
 
-|                               | Afrikaans                                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | 'n Vriendelike maat skop ander.                                                                                                                     |
-| Answer                        | Onwaar                                                                                                                                              |
-| Hint                          | Wat doen 'n vriendelike maat?                                                                                                                       |
-| Why (after answering)         | 'n Vriendelike maat is gaaf met ander. Hy skop nie.                                                                                                 |
-| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                               | Afrikaans                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'n Vriendelike maat skop ander.                                                                                                                      |
+| Answer                        | Onwaar                                                                                                                                               |
+| Hint                          | Wat doen 'n vriendelike maat?                                                                                                                        |
+| Why (after answering)         | 'n Vriendelike maat is gaaf met ander. Hy skop nie.                                                                                                  |
+| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T2-02-21-Q7: Choose one
 
@@ -1617,17 +1617,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-22-Q7: Choose one
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Wat doen 'n boelie?                                                                                                                                 |
-| Option a                   | Lebo deel haar boek met Neo.                                                                                                                        |
-| Option b                   | Zola luister mooi.                                                                                                                                  |
-| Option c ✔                 | Thabo maak elke dag vir Neo bang.                                                                                                                   |
-| Answer                     | Thabo maak elke dag vir Neo bang.                                                                                                                   |
-| Hint                       | Dink aan wat 'n boelie aan ander doen.                                                                                                              |
-| Why (after answering)      | Dit is wat 'n boelie doen.                                                                                                                          |
-| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Wat doen 'n boelie?                                                                                                                                  |
+| Option a                   | Lebo deel haar boek met Neo.                                                                                                                         |
+| Option b                   | Zola luister mooi.                                                                                                                                   |
+| Option c ✔                 | Thabo maak elke dag vir Neo bang.                                                                                                                    |
+| Answer                     | Thabo maak elke dag vir Neo bang.                                                                                                                    |
+| Hint                       | Dink aan wat 'n boelie aan ander doen.                                                                                                               |
+| Why (after answering)      | Dit is wat 'n boelie doen.                                                                                                                           |
+| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T2-02-22-Q8: Match
 
@@ -1734,13 +1734,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-23-Q7: True or false
 
-|                               | Afrikaans                                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | Uitstekend beteken baie sleg.                                                                                                                       |
-| Answer                        | Onwaar                                                                                                                                              |
-| Hint                          | Wanneer sê juffrou: Uitstekend?                                                                                                                     |
-| Why (after answering)         | Uitstekend beteken baie, baie goed, nie sleg nie.                                                                                                   |
-| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                               | Afrikaans                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Uitstekend beteken baie sleg.                                                                                                                        |
+| Answer                        | Onwaar                                                                                                                                               |
+| Hint                          | Wanneer sê juffrou: Uitstekend?                                                                                                                      |
+| Why (after answering)         | Uitstekend beteken baie, baie goed, nie sleg nie.                                                                                                    |
+| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T2-02-23-Q8: Word bank
 
@@ -1751,7 +1751,7 @@ The gap is shown as `___`.
 | Option b ✔                 | skoner                                                           |
 | Answer                     | skoner                                                           |
 | Hint                       | Lees die sin. Watter woord pas?                                  |
-| Why (after answering)      | Neo het opgeruim, so die kamer is nou skoner.                    |
+| Why (after answering)      | Neo het opgeruim. Daarom is die kamer nou skoner.                |
 | Mix-up if a: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra. |
 
 The gap is shown as `___`.
@@ -1803,7 +1803,7 @@ The gap is shown as `___`.
 | Option c                    | koud                                                                                                           |
 | Answer                      | trots                                                                                                          |
 | Hint                        | Lees die sin. Watter woord pas?                                                                                |
-| Why (after answering)       | Zola het gewen, so haar ma is trots op haar.                                                                   |
+| Why (after answering)       | Zola het gewen. Daarom is haar ma trots op haar.                                                               |
 | Mix-up if b: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 | Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 
@@ -1811,17 +1811,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-24-Q5: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Neo oefen elke dag en gee nie op nie. Hy is ___.                                                                                                    |
-| Option a                   | lui                                                                                                                                                 |
-| Option b ✔                 | hardwerkend                                                                                                                                         |
-| Option c                   | teleurgestel                                                                                                                                        |
-| Answer                     | hardwerkend                                                                                                                                         |
-| Hint                       | Lees die sin weer. Watter woord beskryf Neo?                                                                                                        |
-| Why (after answering)      | Iemand wat elke dag hard werk, is hardwerkend.                                                                                                      |
-| Mix-up if a: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra.                                                                                    |
-| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Neo oefen elke dag en gee nie op nie. Hy is ___.                                                                                                     |
+| Option a                   | lui                                                                                                                                                  |
+| Option b ✔                 | hardwerkend                                                                                                                                          |
+| Option c                   | teleurgestel                                                                                                                                         |
+| Answer                     | hardwerkend                                                                                                                                          |
+| Hint                       | Lees die sin weer. Watter woord beskryf Neo?                                                                                                         |
+| Why (after answering)      | Iemand wat elke dag hard werk, is hardwerkend.                                                                                                       |
+| Mix-up if a: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra.                                                                                     |
+| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -1844,7 +1844,7 @@ The gap is shown as `___`.
 | Option b                   | maklik                                                           |
 | Answer                     | moeilik                                                          |
 | Hint                       | Lees die sin. Watter woord pas?                                  |
-| Why (after answering)      | Thabo kan dit nog nie doen nie, so die som is moeilik.           |
+| Why (after answering)      | Thabo kan dit nog nie doen nie. Dus is die som moeilik.          |
 | Mix-up if b: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra. |
 
 The gap is shown as `___`.
@@ -1915,7 +1915,7 @@ The child sees the pictures without their words.
 | Option c                   | bang                                                               |
 | Answer                     | moeg                                                               |
 | Hint                       | Lees die sin. Watter woord pas?                                    |
-| Why (after answering)      | Ons gaap as ons moeg is.                                           |
+| Why (after answering)      | Ons oë wil toegaan as ons moeg is.                                 |
 | Mix-up if b: FEELING_MIXED | Verwar twee gevoelswoorde, bv. bang en kwaad, of hartseer en moeg. |
 | Mix-up if c: FEELING_MIXED | Verwar twee gevoelswoorde, bv. bang en kwaad, of hartseer en moeg. |
 
@@ -1939,13 +1939,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-25-Q6: True or false
 
-|                               | Afrikaans                                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | Teleurgestel is 'n bly gevoel.                                                                                                                      |
-| Answer                        | Onwaar                                                                                                                                              |
-| Hint                          | Hoe voel ons as iets nie gebeur soos ons wou nie?                                                                                                   |
-| Why (after answering)         | Teleurgestel is nie 'n bly gevoel nie. Ons is teleurgestel as iets nie gebeur soos ons gehoop het nie.                                              |
-| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                               | Afrikaans                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Teleurgestel is 'n bly gevoel.                                                                                                                       |
+| Answer                        | Onwaar                                                                                                                                               |
+| Hint                          | Hoe voel ons as iets nie gebeur soos ons wou nie?                                                                                                    |
+| Why (after answering)         | Teleurgestel is nie 'n bly gevoel nie. Ons is teleurgestel as iets nie gebeur soos ons gehoop het nie.                                               |
+| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T2-02-25-Q7: Choose one
 
@@ -1963,17 +1963,17 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G2-T2-02-25-Q8: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Zola wil swem, maar dit reën. Sy is ___.                                                                                                            |
-| Option a                   | dors                                                                                                                                                |
-| Option b                   | verantwoordelik                                                                                                                                     |
-| Option c ✔                 | teleurgestel                                                                                                                                        |
-| Answer                     | teleurgestel                                                                                                                                        |
-| Hint                       | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)      | Zola kan nie swem nie, so sy is teleurgestel.                                                                                                       |
-| Mix-up if a: FEELING_MIXED | Verwar twee gevoelswoorde, bv. bang en kwaad, of hartseer en moeg.                                                                                  |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Zola wil swem, maar dit reën. Sy is ___.                                                                                                             |
+| Option a                   | dors                                                                                                                                                 |
+| Option b                   | verantwoordelik                                                                                                                                      |
+| Option c ✔                 | teleurgestel                                                                                                                                         |
+| Answer                     | teleurgestel                                                                                                                                         |
+| Hint                       | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)      | Zola kan nie swem nie. Daarom is sy teleurgestel.                                                                                                    |
+| Mix-up if a: FEELING_MIXED | Verwar twee gevoelswoorde, bv. bang en kwaad, of hartseer en moeg.                                                                                   |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -2009,15 +2009,15 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-26-Q3: Word bank
 
-|                       | Afrikaans                                            |
-| --------------------- | ---------------------------------------------------- |
-| Question              | Die son is nog nie op nie. Lerato staan ___ op.      |
-| Option a ✔            | vroeg                                                |
-| Option b              | laat                                                 |
-| Option c              | nat                                                  |
-| Answer                | vroeg                                                |
-| Hint                  | Lees die sin. Watter woord pas?                      |
-| Why (after answering) | Die son is nog nie op nie, so Lerato staan vroeg op. |
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Question              | Die son is nog nie op nie. Lerato staan ___ op.       |
+| Option a ✔            | vroeg                                                 |
+| Option b              | laat                                                  |
+| Option c              | nat                                                   |
+| Answer                | vroeg                                                 |
+| Hint                  | Lees die sin. Watter woord pas?                       |
+| Why (after answering) | Die son is nog nie op nie. Lerato staan dus vroeg op. |
 
 The gap is shown as `___`.
 
@@ -2055,13 +2055,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-26-Q6: True or false
 
-|                               | Afrikaans                                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | Ons frons as ons bly is.                                                                                                                            |
-| Answer                        | Onwaar                                                                                                                                              |
-| Hint                          | Hoe lyk 'n gesig as iemand frons?                                                                                                                   |
-| Why (after answering)         | As ons bly is, glimlag ons. Ons frons as ons kwaad of bekommerd is.                                                                                 |
-| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                               | Afrikaans                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Ons frons as ons bly is.                                                                                                                             |
+| Answer                        | Onwaar                                                                                                                                               |
+| Hint                          | Hoe lyk 'n gesig as iemand frons?                                                                                                                    |
+| Why (after answering)         | As ons bly is, glimlag ons. Ons frons as ons kwaad of bekommerd is.                                                                                  |
+| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T2-02-26-Q7: Word bank
 
@@ -2134,17 +2134,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-27-Q4: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Neo val van sy fiets af. Dit is 'n ___.                                                                                                             |
-| Option a ✔                 | ongeluk                                                                                                                                             |
-| Option b                   | partytjie                                                                                                                                           |
-| Option c                   | geskenk                                                                                                                                             |
-| Answer                     | ongeluk                                                                                                                                             |
-| Hint                       | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)      | Neo het nie met opset geval nie. Dit is 'n ongeluk.                                                                                                 |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Neo val van sy fiets af. Dit is 'n ___.                                                                                                              |
+| Option a ✔                 | ongeluk                                                                                                                                              |
+| Option b                   | partytjie                                                                                                                                            |
+| Option c                   | geskenk                                                                                                                                              |
+| Answer                     | ongeluk                                                                                                                                              |
+| Hint                       | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)      | Neo het nie met opset geval nie. Dit is 'n ongeluk.                                                                                                  |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -2176,17 +2176,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-27-Q7: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Thabo skryf 3 + 1 = 5. Dit is 'n ___.                                                                                                               |
-| Option a                   | grap                                                                                                                                                |
-| Option b                   | verskoning                                                                                                                                          |
-| Option c ✔                 | fout                                                                                                                                                |
-| Answer                     | fout                                                                                                                                                |
-| Hint                       | Is 3 + 1 = 5 reg?                                                                                                                                   |
-| Why (after answering)      | 3 + 1 = 4, nie 5 nie. Thabo het 'n fout gemaak. Hy kan dit regmaak.                                                                                 |
-| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Thabo skryf 3 + 1 = 5. Dit is 'n ___.                                                                                                                |
+| Option a                   | grap                                                                                                                                                 |
+| Option b                   | verskoning                                                                                                                                           |
+| Option c ✔                 | fout                                                                                                                                                 |
+| Answer                     | fout                                                                                                                                                 |
+| Hint                       | Is 3 + 1 = 5 reg?                                                                                                                                    |
+| Why (after answering)      | 3 + 1 = 4, nie 5 nie. Thabo het 'n fout gemaak. Hy kan dit regmaak.                                                                                  |
+| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -2277,13 +2277,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-28-Q6: True or false
 
-|                               | Afrikaans                                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | Bote vaar op die pad.                                                                                                                               |
-| Answer                        | Onwaar                                                                                                                                              |
-| Hint                          | Wat ry op 'n pad?                                                                                                                                   |
-| Why (after answering)         | Motors en busse ry op die pad. Bote is op die water.                                                                                                |
-| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                               | Afrikaans                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Bote vaar op die pad.                                                                                                                                |
+| Answer                        | Onwaar                                                                                                                                               |
+| Hint                          | Wat ry op 'n pad?                                                                                                                                    |
+| Why (after answering)         | Motors en busse ry op die pad. Bote is op die water.                                                                                                 |
+| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T2-02-28-Q7: Word bank
 
@@ -2406,7 +2406,7 @@ The gap is shown as `___`.
 | Option c ✔                  | dra                                                                                                            |
 | Answer                      | dra                                                                                                            |
 | Hint                        | Lees die sin. Watter woord pas?                                                                                |
-| Why (after answering)       | Dit is koud, so Sipho dra 'n serp.                                                                             |
+| Why (after answering)       | Dit is koud. Daarom dra Sipho 'n serp.                                                                         |
 | Mix-up if a: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 | Mix-up if b: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 
@@ -2414,17 +2414,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-29-Q8: Word bank
 
-|                             | Afrikaans                                                                                                                                           |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                    | Thabo maak elke dag sy bed op. Hy is ___.                                                                                                           |
-| Option a ✔                  | verantwoordelik                                                                                                                                     |
-| Option b                    | verdwaal                                                                                                                                            |
-| Option c                    | veiligheidsgordel                                                                                                                                   |
-| Answer                      | verantwoordelik                                                                                                                                     |
-| Hint                        | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)       | Thabo maak elke dag sy bed op. Hy is verantwoordelik.                                                                                               |
-| Mix-up if b: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                      |
+|                             | Afrikaans                                                                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                    | Thabo maak elke dag sy bed op. Hy is ___.                                                                                                            |
+| Option a ✔                  | verantwoordelik                                                                                                                                      |
+| Option b                    | verdwaal                                                                                                                                             |
+| Option c                    | veiligheidsgordel                                                                                                                                    |
+| Answer                      | verantwoordelik                                                                                                                                      |
+| Hint                        | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)       | Thabo maak elke dag sy bed op. Hy is verantwoordelik.                                                                                                |
+| Mix-up if b: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                       |
 
 The gap is shown as `___`.
 
@@ -2530,17 +2530,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T2-02-30-Q8: Choose one
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Watter een is 'n dier?                                                                                                                              |
-| Option a                   | 🌳 boom                                                                                                                                             |
-| Option b ✔                 | 🦓 sebra                                                                                                                                            |
-| Option c                   | 🚆 trein                                                                                                                                            |
-| Answer                     | sebra                                                                                                                                               |
-| Hint                       | Kyk na elke prent.                                                                                                                                  |
-| Why (after answering)      | 'n Sebra is 'n dier.                                                                                                                                |
-| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Watter een is 'n dier?                                                                                                                               |
+| Option a                   | 🌳 boom                                                                                                                                              |
+| Option b ✔                 | 🦓 sebra                                                                                                                                             |
+| Option c                   | 🚆 trein                                                                                                                                             |
+| Answer                     | sebra                                                                                                                                                |
+| Hint                       | Kyk na elke prent.                                                                                                                                   |
+| Why (after answering)      | 'n Sebra is 'n dier.                                                                                                                                 |
+| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The child sees the pictures without their words.
 
@@ -3690,7 +3690,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                                    |
 | --------------------- | -------------------------------------------- |
-| Question              | Watter het die a-klank?                      |
+| Question              | Watter prente het die a-klank?               |
 | Option a              | 🛏️ bed                                       |
 | Option b ✔            | 🐈 kat                                       |
 | Option c ✔            | 🦀 krap                                      |
@@ -4944,7 +4944,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                                      |
 | --------------------- | ---------------------------------------------- |
-| Question              | Watter is klere?                               |
+| Question              | Wat is klere?                                  |
 | Option a ✔            | 👕 hemp                                        |
 | Option b ✔            | 🩳 kortbroek                                   |
 | Option c              | 🍎 appel                                       |
@@ -4957,17 +4957,17 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G2-T3-02-22-Q5: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | 'n Ring en 'n halssnoer is ___.                                                                                                                     |
-| Option a ✔                 | juweliersware                                                                                                                                       |
-| Option b                   | voedsel                                                                                                                                             |
-| Option c                   | groente en vrugte                                                                                                                                   |
-| Answer                     | juweliersware                                                                                                                                       |
-| Hint                       | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)      | Ringe en halssnoere is juweliersware.                                                                                                               |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | 'n Ring en 'n halssnoer is ___.                                                                                                                      |
+| Option a ✔                 | juweliersware                                                                                                                                        |
+| Option b                   | voedsel                                                                                                                                              |
+| Option c                   | groente en vrugte                                                                                                                                    |
+| Answer                     | juweliersware                                                                                                                                        |
+| Hint                       | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)      | Ringe en halssnoere is juweliersware.                                                                                                                |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -5055,17 +5055,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T3-02-23-Q4: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Mense wat saam woon en mekaar help, is 'n ___.                                                                                                      |
-| Option a ✔                 | gemeenskap                                                                                                                                          |
-| Option b                   | winkel                                                                                                                                              |
-| Option c                   | vergadering                                                                                                                                         |
-| Answer                     | gemeenskap                                                                                                                                          |
-| Hint                       | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)      | Mense wat saam in 'n plek woon en mekaar help, is 'n gemeenskap.                                                                                    |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Mense wat saam woon en mekaar help, is 'n ___.                                                                                                       |
+| Option a ✔                 | gemeenskap                                                                                                                                           |
+| Option b                   | winkel                                                                                                                                               |
+| Option c                   | vergadering                                                                                                                                          |
+| Answer                     | gemeenskap                                                                                                                                           |
+| Hint                       | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)      | Mense wat saam in 'n plek woon en mekaar help, is 'n gemeenskap.                                                                                     |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -5280,17 +5280,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T3-02-25-Q4: Word bank
 
-|                             | Afrikaans                                                                                                                                           |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                    | Lebo ___ haar pen onder die tafel. Nou het sy dit.                                                                                                  |
-| Option a ✔                  | vind                                                                                                                                                |
-| Option b                    | soek                                                                                                                                                |
-| Option c                    | eet                                                                                                                                                 |
-| Answer                      | vind                                                                                                                                                |
-| Hint                        | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)       | Lebo vind haar pen. Nou het sy dit. Soek is as ons dit nog nie het nie.                                                                             |
-| Mix-up if b: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                      |
+|                             | Afrikaans                                                                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                    | Lebo ___ haar pen onder die tafel. Nou het sy dit.                                                                                                   |
+| Option a ✔                  | vind                                                                                                                                                 |
+| Option b                    | soek                                                                                                                                                 |
+| Option c                    | eet                                                                                                                                                  |
+| Answer                      | vind                                                                                                                                                 |
+| Hint                        | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)       | Lebo vind haar pen. Nou het sy dit. As ons soek, het ons dit nog nie.                                                                                |
+| Mix-up if b: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                       |
 
 The gap is shown as `___`.
 
@@ -5322,17 +5322,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T3-02-25-Q7: Word bank
 
-|                             | Afrikaans                                                                                                                                           |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                    | Die span ___ elke middag vir die wedstryd.                                                                                                          |
-| Option a                    | vind                                                                                                                                                |
-| Option b                    | eet                                                                                                                                                 |
-| Option c ✔                  | oefen                                                                                                                                               |
-| Answer                      | oefen                                                                                                                                               |
-| Hint                        | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)       | Die span oefen elke middag. So word hulle beter.                                                                                                    |
-| Mix-up if a: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if b: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                      |
+|                             | Afrikaans                                                                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                    | Die span ___ elke middag vir die wedstryd.                                                                                                           |
+| Option a                    | vind                                                                                                                                                 |
+| Option b                    | eet                                                                                                                                                  |
+| Option c ✔                  | oefen                                                                                                                                                |
+| Answer                      | oefen                                                                                                                                                |
+| Hint                        | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)       | Die span oefen elke middag. So word hulle beter.                                                                                                     |
+| Mix-up if a: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if b: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                       |
 
 The gap is shown as `___`.
 
@@ -5416,7 +5416,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                             |
 | --------------------- | ------------------------------------- |
-| Question              | Watter is instrumente?                |
+| Question              | Watter prente wys instrumente?        |
 | Option a              | 🧦 sokkies                            |
 | Option b              | 🍅 tamatie                            |
 | Option c ✔            | 🎻 viool                              |
@@ -5455,17 +5455,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T3-02-26-Q8: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Neo gee nie op nie. Hy is ___.                                                                                                                      |
-| Option a ✔                 | vasbeslote                                                                                                                                          |
-| Option b                   | moeg                                                                                                                                                |
-| Option c                   | lui                                                                                                                                                 |
-| Answer                     | vasbeslote                                                                                                                                          |
-| Hint                       | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)      | Iemand wat nie opgee nie, is vasbeslote.                                                                                                            |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra.                                                                                    |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Neo gee nie op nie. Hy is ___.                                                                                                                       |
+| Option a ✔                 | vasbeslote                                                                                                                                           |
+| Option b                   | moeg                                                                                                                                                 |
+| Option c                   | lui                                                                                                                                                  |
+| Answer                     | vasbeslote                                                                                                                                           |
+| Hint                       | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)      | Iemand wat nie opgee nie, is vasbeslote.                                                                                                             |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra.                                                                                     |
 
 The gap is shown as `___`.
 
@@ -5510,17 +5510,17 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G2-T3-02-27-Q4: Choose one
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Wat is 'n gesonde happie?                                                                                                                           |
-| Option a                   | 🍬 lekkers                                                                                                                                          |
-| Option b ✔                 | 🍌 piesang                                                                                                                                          |
-| Option c                   | 🍦 roomys                                                                                                                                           |
-| Answer                     | piesang                                                                                                                                             |
-| Hint                       | Kyk na elke prent.                                                                                                                                  |
-| Why (after answering)      | 'n Piesang is 'n gesonde happie.                                                                                                                    |
-| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Wat is 'n gesonde happie?                                                                                                                            |
+| Option a                   | 🍬 lekkers                                                                                                                                           |
+| Option b ✔                 | 🍌 piesang                                                                                                                                           |
+| Option c                   | 🍦 roomys                                                                                                                                            |
+| Answer                     | piesang                                                                                                                                              |
+| Hint                       | Kyk na elke prent.                                                                                                                                   |
+| Why (after answering)      | 'n Piesang is 'n gesonde happie.                                                                                                                     |
+| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The child sees the pictures without their words.
 
@@ -5528,7 +5528,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                         |
 | --------------------- | --------------------------------- |
-| Question              | Watter het baie proteïen?         |
+| Question              | Watter kos het baie proteïen?     |
 | Option a              | 🥕 wortel                         |
 | Option b ✔            | 🐔 hoender                        |
 | Option c ✔            | 🐟 vis                            |
@@ -5607,7 +5607,7 @@ The gap is shown as `___`.
 | Option c              | dors                            |
 | Answer                | vol                             |
 | Hint                  | Lees die sin. Watter woord pas? |
-| Why (after answering) | Na ete is ons vol.              |
+| Why (after answering) | Ná ete is ons vol.              |
 
 The gap is shown as `___`.
 
@@ -5641,27 +5641,27 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T3-02-28-Q5: Choose one
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Lebo bloos. Sy is ...                                                                                                                               |
-| Option a                   | vol                                                                                                                                                 |
-| Option b                   | dors                                                                                                                                                |
-| Option c ✔                 | skaam                                                                                                                                               |
-| Answer                     | skaam                                                                                                                                               |
-| Hint                       | Wanneer word ons gesig rooi?                                                                                                                        |
-| Why (after answering)      | As ons skaam is, bloos ons: ons gesig word rooi.                                                                                                    |
-| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Lebo bloos. Sy is ...                                                                                                                                |
+| Option a                   | vol                                                                                                                                                  |
+| Option b                   | dors                                                                                                                                                 |
+| Option c ✔                 | skaam                                                                                                                                                |
+| Answer                     | skaam                                                                                                                                                |
+| Hint                       | Wanneer word ons gesig rooi?                                                                                                                         |
+| Why (after answering)      | As ons skaam is, bloos ons: ons gesig word rooi.                                                                                                     |
+| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T3-02-28-Q6: True or false
 
-|                               | Afrikaans                                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | Ons wys respek as ons skree.                                                                                                                        |
-| Answer                        | Onwaar                                                                                                                                              |
-| Hint                          | Hoe wys ons respek?                                                                                                                                 |
-| Why (after answering)         | Ons wys respek as ons mooi luister en praat, nie as ons skree nie.                                                                                  |
-| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                               | Afrikaans                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Ons wys respek as ons skree.                                                                                                                         |
+| Answer                        | Onwaar                                                                                                                                               |
+| Hint                          | Hoe wys ons respek?                                                                                                                                  |
+| Why (after answering)         | Ons wys respek as ons mooi luister en praat, nie as ons skree nie.                                                                                   |
+| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T3-02-28-Q7: Choose all that apply
 
@@ -5815,15 +5815,15 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T3-02-30-Q1: Word bank
 
-|                       | Afrikaans                        |
-| --------------------- | -------------------------------- |
-| Question              | Die baba ___ want hy is honger.  |
-| Option a ✔            | huil                             |
-| Option b              | lag                              |
-| Option c              | dans                             |
-| Answer                | huil                             |
-| Hint                  | Lees die sin. Watter woord pas?  |
-| Why (after answering) | Die baba huil want hy is honger. |
+|                       | Afrikaans                         |
+| --------------------- | --------------------------------- |
+| Question              | Die baba ___, want hy is honger.  |
+| Option a ✔            | huil                              |
+| Option b              | lag                               |
+| Option c              | dans                              |
+| Answer                | huil                              |
+| Hint                  | Lees die sin. Watter woord pas?   |
+| Why (after answering) | Die baba huil, want hy is honger. |
 
 The gap is shown as `___`.
 
@@ -5852,17 +5852,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T3-02-30-Q4: Word bank
 
-|                             | Afrikaans                                                                                                                                           |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                    | Sokker is 'n ___.                                                                                                                                   |
-| Option a                    | skouer                                                                                                                                              |
-| Option b ✔                  | sport                                                                                                                                               |
-| Option c                    | eksamen                                                                                                                                             |
-| Answer                      | sport                                                                                                                                               |
-| Hint                        | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)       | Sokker is 'n sport.                                                                                                                                 |
-| Mix-up if a: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                      |
-| Mix-up if c: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                             | Afrikaans                                                                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                    | Sokker is 'n ___.                                                                                                                                    |
+| Option a                    | skouer                                                                                                                                               |
+| Option b ✔                  | sport                                                                                                                                                |
+| Option c                    | eksamen                                                                                                                                              |
+| Answer                      | sport                                                                                                                                                |
+| Hint                        | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)       | Sokker is 'n sport.                                                                                                                                  |
+| Mix-up if a: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                       |
+| Mix-up if c: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -7117,7 +7117,7 @@ The gap is shown as `___`.
 | Option b              | gelukkig                           |
 | Option c              | gelukkiger                         |
 | Answer                | gelukkigste                        |
-| Hint                  | Wat kom na gelukkiger?             |
+| Hint                  | Wat kom ná gelukkiger?             |
 | Why (after answering) | Gelukkig, gelukkiger, gelukkigste. |
 
 ### AFRFAL-G2-T4-02-20-Q2: Choose one
@@ -7129,7 +7129,7 @@ The gap is shown as `___`.
 | Option b              | groot                    |
 | Option c              | groter                   |
 | Answer                | grootste                 |
-| Hint                  | Wat kom na groter?       |
+| Hint                  | Wat kom ná groter?       |
 | Why (after answering) | Groot, groter, grootste. |
 
 ### AFRFAL-G2-T4-02-20-Q3: Word bank
@@ -7155,7 +7155,7 @@ The gap is shown as `___`.
 | Option b ✔                 | agter                                                            |
 | Answer                     | agter                                                            |
 | Hint                       | Lees die sin. Watter woord pas?                                  |
-| Why (after answering)      | Lebo is eerste, so Sipho staan agter haar.                       |
+| Why (after answering)      | Lebo is eerste. Dus staan Sipho agter haar.                      |
 | Mix-up if a: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra. |
 
 The gap is shown as `___`.
@@ -7178,27 +7178,27 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T4-02-20-Q6: True or false
 
-|                               | Afrikaans                                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | 'n Goeie luisteraar praat heeltyd.                                                                                                                  |
-| Answer                        | Onwaar                                                                                                                                              |
-| Hint                          | Wat doen 'n luisteraar?                                                                                                                             |
-| Why (after answering)         | 'n Goeie luisteraar luister na ander. Hy praat nie heeltyd nie.                                                                                     |
-| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                               | Afrikaans                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'n Goeie luisteraar praat heeltyd.                                                                                                                   |
+| Answer                        | Onwaar                                                                                                                                               |
+| Hint                          | Wat doen 'n luisteraar?                                                                                                                              |
+| Why (after answering)         | 'n Goeie luisteraar luister na ander. Hy praat nie heeltyd nie.                                                                                      |
+| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T4-02-20-Q7: Word bank
 
-|                             | Afrikaans                                                                                                                                           |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                    | Neo stamp Zola per ongeluk. Hy sê: Ek is ___.                                                                                                       |
-| Option a ✔                  | jammer                                                                                                                                              |
-| Option b                    | honger                                                                                                                                              |
-| Option c                    | verskriklik                                                                                                                                         |
-| Answer                      | jammer                                                                                                                                              |
-| Hint                        | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)       | Neo sê vir Zola: Ek is jammer.                                                                                                                      |
-| Mix-up if b: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                      |
-| Mix-up if c: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                             | Afrikaans                                                                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                    | Neo stamp Zola per ongeluk. Hy sê: Ek is ___.                                                                                                        |
+| Option a ✔                  | jammer                                                                                                                                               |
+| Option b                    | honger                                                                                                                                               |
+| Option c                    | verskriklik                                                                                                                                          |
+| Answer                      | jammer                                                                                                                                               |
+| Hint                        | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)       | Neo sê vir Zola: Ek is jammer.                                                                                                                       |
+| Mix-up if b: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie.                                       |
+| Mix-up if c: VOCAB_MEANING  | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -7348,7 +7348,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                         |
 | --------------------- | --------------------------------- |
-| Question              | Wie sê wat die span doen?         |
+| Question              | Wie besluit vir die span?         |
 | Option a ✔            | Die leier                         |
 | Option b              | Die bal                           |
 | Option c              | Die gras                          |
@@ -7383,17 +7383,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T4-02-22-Q5: Word bank
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Die mense kom saam om te praat. Dit is 'n ___.                                                                                                      |
-| Option a                   | toets                                                                                                                                               |
-| Option b ✔                 | vergadering                                                                                                                                         |
-| Option c                   | reis                                                                                                                                                |
-| Answer                     | vergadering                                                                                                                                         |
-| Hint                       | Lees die sin. Watter woord pas?                                                                                                                     |
-| Why (after answering)      | As mense saamkom om te praat, is dit 'n vergadering.                                                                                                |
-| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Die mense kom saam om te praat. Dit is 'n ___.                                                                                                       |
+| Option a                   | toets                                                                                                                                                |
+| Option b ✔                 | vergadering                                                                                                                                          |
+| Option c                   | reis                                                                                                                                                 |
+| Answer                     | vergadering                                                                                                                                          |
+| Hint                       | Lees die sin. Watter woord pas?                                                                                                                      |
+| Why (after answering)      | As mense saamkom om te praat, is dit 'n vergadering.                                                                                                 |
+| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 The gap is shown as `___`.
 
@@ -7482,17 +7482,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T4-02-23-Q4: Choose one
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Pragtig beteken baie ...                                                                                                                            |
-| Option a ✔                 | mooi                                                                                                                                                |
-| Option b                   | lelik                                                                                                                                               |
-| Option c                   | vuil                                                                                                                                                |
-| Answer                     | mooi                                                                                                                                                |
-| Hint                       | Lees elke woord. Dink aan wat dit beteken.                                                                                                          |
-| Why (after answering)      | Pragtig beteken baie mooi.                                                                                                                          |
-| Mix-up if b: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra.                                                                                    |
-| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Pragtig beteken baie ...                                                                                                                             |
+| Option a ✔                 | mooi                                                                                                                                                 |
+| Option b                   | lelik                                                                                                                                                |
+| Option c                   | vuil                                                                                                                                                 |
+| Answer                     | mooi                                                                                                                                                 |
+| Hint                       | Lees elke woord. Dink aan wat dit beteken.                                                                                                           |
+| Why (after answering)      | Pragtig beteken baie mooi.                                                                                                                           |
+| Mix-up if b: OPPOSITE_WORD | Kies die teenoorgestelde van die woord wat die sin of vraag vra.                                                                                     |
+| Mix-up if c: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T4-02-23-Q5: Word bank
 
@@ -7546,7 +7546,7 @@ The gap is shown as `___`.
 | Option c                    | sterre                                                                                                         |
 | Answer                      | vullis                                                                                                         |
 | Hint                        | Lees die sin. Watter woord pas?                                                                                |
-| Why (after answering)       | Die park is vol vullis, so ons maak dit skoon.                                                                 |
+| Why (after answering)       | Die park is vol vullis. Daarom maak ons dit skoon.                                                             |
 | Mix-up if b: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 | Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 
@@ -7597,7 +7597,7 @@ The gap is shown as `___`.
 | Option c                    | terg                                                                                                           |
 | Answer                      | pas                                                                                                            |
 | Hint                        | Lees die sin. Watter woord maak sin?                                                                           |
-| Why (after answering)       | Die skoene is te klein, so hulle pas nie.                                                                      |
+| Why (after answering)       | Die skoene is te klein. Daarom pas hulle nie.                                                                  |
 | Mix-up if a: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 | Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 
@@ -7700,17 +7700,17 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G2-T4-02-25-Q4: Choose one
 
-|                            | Afrikaans                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Wie neem foto's?                                                                                                                                    |
-| Option a                   | 'n Onderwyser                                                                                                                                       |
-| Option b                   | 'n Boer                                                                                                                                             |
-| Option c ✔                 | 'n Fotograaf                                                                                                                                        |
-| Answer                     | 'n Fotograaf                                                                                                                                        |
-| Hint                       | Dink aan iemand se werk.                                                                                                                            |
-| Why (after answering)      | 'n Fotograaf neem foto's.                                                                                                                           |
-| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
-| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                            | Afrikaans                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Wie neem foto's?                                                                                                                                     |
+| Option a                   | 'n Onderwyser                                                                                                                                        |
+| Option b                   | 'n Boer                                                                                                                                              |
+| Option c ✔                 | 'n Fotograaf                                                                                                                                         |
+| Answer                     | 'n Fotograaf                                                                                                                                         |
+| Hint                       | Dink aan iemand se werk.                                                                                                                             |
+| Why (after answering)      | 'n Fotograaf neem foto's.                                                                                                                            |
+| Mix-up if a: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+| Mix-up if b: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T4-02-25-Q5: Word bank
 
@@ -7840,13 +7840,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T4-02-26-Q6: True or false
 
-|                               | Afrikaans                                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | 'n Pamflet is 'n dik boek.                                                                                                                          |
-| Answer                        | Onwaar                                                                                                                                              |
-| Hint                          | Wat is 'n pamflet?                                                                                                                                  |
-| Why (after answering)         | 'n Pamflet is net een blaadjie met nuus, nie 'n dik boek nie.                                                                                       |
-| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, so die woord pas nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
+|                               | Afrikaans                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'n Pamflet is 'n dik boek.                                                                                                                           |
+| Answer                        | Onwaar                                                                                                                                               |
+| Hint                          | Wat is 'n pamflet?                                                                                                                                   |
+| Why (after answering)         | 'n Pamflet is net een blaadjie met nuus, nie 'n dik boek nie.                                                                                        |
+| Mix-up if true: VOCAB_MEANING | Ken dalk nog nie die betekenis van die temawoord nie, dus pas die woord nie by die sin of vraag nie. Dit is 'n taalgaping eerder as 'n leesprobleem. |
 
 ### AFRFAL-G2-T4-02-26-Q7: Word bank
 
@@ -8914,7 +8914,7 @@ The gap is shown as `___`.
 | Answer                   | lok                                                                                   |
 | Hint                     | Woorde wat rym, klink aan die einde dieselfde.                                        |
 | Why (after answering)    | Stok en lok eindig albei op -ok. Hulle rym.                                           |
-| Mix-up if a: RHYME_VOWEL | Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, so dit rym nie.     |
+| Mix-up if a: RHYME_VOWEL | Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, dus rym dit nie.    |
 | Mix-up if c: RHYME_START | Kies 'n woord wat net dieselfde begin. Woorde wat rym, klink aan die einde dieselfde. |
 
 ### AFRFAL-G2-T4-05-02-Q6: Word bank
@@ -8935,13 +8935,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T4-05-02-Q7: True or false
 
-|                             | Afrikaans                                                                         |
-| --------------------------- | --------------------------------------------------------------------------------- |
-| Question                    | Mik en bok rym.                                                                   |
-| Answer                      | Onwaar                                                                            |
-| Hint                        | Woorde wat rym, klink aan die einde dieselfde.                                    |
-| Why (after answering)       | Mik eindig op -ik en bok op -ok. Hulle rym nie.                                   |
-| Mix-up if true: RHYME_VOWEL | Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, so dit rym nie. |
+|                             | Afrikaans                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------- |
+| Question                    | Mik en bok rym.                                                                    |
+| Answer                      | Onwaar                                                                             |
+| Hint                        | Woorde wat rym, klink aan die einde dieselfde.                                     |
+| Why (after answering)       | Mik eindig op -ik en bok op -ok. Hulle rym nie.                                    |
+| Mix-up if true: RHYME_VOWEL | Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, dus rym dit nie. |
 
 ### AFRFAL-G2-T4-05-02-Q8: Choose all that apply
 
@@ -8998,17 +8998,17 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G2-T4-05-03-Q4: Choose one
 
-|                          | Afrikaans                                                                         |
-| ------------------------ | --------------------------------------------------------------------------------- |
-| Question                 | Watter woord rym met mus?                                                         |
-| Option a ✔               | kus                                                                               |
-| Option b                 | mis                                                                               |
-| Option c                 | mes                                                                               |
-| Answer                   | kus                                                                               |
-| Hint                     | Woorde wat rym, klink aan die einde dieselfde.                                    |
-| Why (after answering)    | Mus en kus eindig albei op -us. Hulle rym.                                        |
-| Mix-up if b: RHYME_VOWEL | Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, so dit rym nie. |
-| Mix-up if c: RHYME_VOWEL | Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, so dit rym nie. |
+|                          | Afrikaans                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| Question                 | Watter woord rym met mus?                                                          |
+| Option a ✔               | kus                                                                                |
+| Option b                 | mis                                                                                |
+| Option c                 | mes                                                                                |
+| Answer                   | kus                                                                                |
+| Hint                     | Woorde wat rym, klink aan die einde dieselfde.                                     |
+| Why (after answering)    | Mus en kus eindig albei op -us. Hulle rym.                                         |
+| Mix-up if b: RHYME_VOWEL | Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, dus rym dit nie. |
+| Mix-up if c: RHYME_VOWEL | Kies 'n woord met dieselfde laaste letter, maar 'n ander klinker, dus rym dit nie. |
 
 ### AFRFAL-G2-T4-05-03-Q5: Word bank
 
@@ -9372,13 +9372,13 @@ The child sees the pictures without their words.
 
 |                             | Afrikaans                                                                                                      |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Question                    | Neo is ___ na die lang dag.                                                                                    |
+| Question                    | Neo is ___ ná die lang dag.                                                                                    |
 | Option a ✔                  | moeg                                                                                                           |
 | Option b                    | koek                                                                                                           |
 | Option c                    | soek                                                                                                           |
 | Answer                      | moeg                                                                                                           |
 | Hint                        | Lees die sin. Watter woord pas?                                                                                |
-| Why (after answering)       | Na 'n lang dag is Neo moeg.                                                                                    |
+| Why (after answering)       | Ná 'n lang dag is Neo moeg.                                                                                    |
 | Mix-up if b: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 | Mix-up if c: SENTENCE_SENSE | Kies 'n woord wat nie sin maak in die sin nie: het dalk net een of twee woorde gelees en nie die hele sin nie. |
 
@@ -10144,7 +10144,7 @@ The gap is shown as `___`.
 | Question                         | Die kinders is nog honger.                                                                  |
 | Answer                           | Onwaar                                                                                      |
 | Hint                             | Lees die laaste sin.                                                                        |
-| Why (after answering)            | Die teks sê: “Na ete is die kinders nie meer honger nie.”                                   |
+| Why (after answering)            | Die teks sê: “Ná ete is die kinders nie meer honger nie.”                                   |
 | Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
 
 ### AFRFAL-G2-T3-03-08-Q6: Choose all that apply
@@ -10533,7 +10533,7 @@ The gap is shown as `___`.
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g2t4-pouse                                                         |
 | Question                 | Wanneer terg Riaan vir Zanele?                                     |
-| Option a                 | na skool                                                           |
+| Option a                 | ná skool                                                           |
 | Option b ✔               | met pouse                                                          |
 | Option c                 | in die klas                                                        |
 | Answer                   | met pouse                                                          |
@@ -10678,11 +10678,11 @@ The gap is shown as `___`.
 | Passage                       | g2t4-energie                                                                                |
 | Question                      | Wanneer skakel jy die rekenaar af?                                                          |
 | Option a                      | voor skool                                                                                  |
-| Option b ✔                    | na skool                                                                                    |
+| Option b ✔                    | ná skool                                                                                    |
 | Option c                      | met pouse                                                                                   |
-| Answer                        | na skool                                                                                    |
+| Answer                        | ná skool                                                                                    |
 | Hint                          | Lees reël 2.                                                                                |
-| Why (after answering)         | Reël 2: “Skakel die rekenaar af na skool.”                                                  |
+| Why (after answering)         | Reël 2: “Skakel die rekenaar af ná skool.”                                                  |
 | Mix-up if a: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
 | Mix-up if c: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                          |
 
@@ -10702,7 +10702,7 @@ The gap is shown as `___`.
 |                                  | Afrikaans                                                                                   |
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
 | Passage                          | g2t4-energie                                                                                |
-| Question                         | Lig bly aan as jy uitgaan.                                                                  |
+| Question                         | Die lig bly altyd aan.                                                                      |
 | Answer                           | Onwaar                                                                                      |
 | Hint                             | Lees reël 1.                                                                                |
 | Why (after answering)            | Reël 1: “Skakel die lig af as jy uitgaan.”                                                  |

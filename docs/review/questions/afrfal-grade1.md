@@ -87,7 +87,7 @@ The child sees the pictures without their words.
 | Option c                  | bang                                             |
 | Answer                    | bly                                              |
 | Hint                      | Lees die sin. Watter woord pas?                  |
-| Why (after answering)     | Sipho kry 'n koek, so hy voel bly.               |
+| Why (after answering)     | Sipho kry 'n koek. Daarom voel hy bly.           |
 | Mix-up if a: ANDER_GEVOEL | Het 'n gevoel gekies wat nie by die sin pas nie. |
 | Mix-up if c: ANDER_GEVOEL | Het 'n gevoel gekies wat nie by die sin pas nie. |
 
@@ -102,7 +102,7 @@ The gap is shown as `___`.
 | Option b ✔                | hartseer                                         |
 | Answer                    | hartseer                                         |
 | Hint                      | Lees die sin. Watter woord pas?                  |
-| Why (after answering)     | Lina se ballon is weg, so sy voel hartseer.      |
+| Why (after answering)     | Lina se ballon is weg. Daarom voel sy hartseer.  |
 | Mix-up if a: ANDER_GEVOEL | Het 'n gevoel gekies wat nie by die sin pas nie. |
 
 The gap is shown as `___`.
@@ -978,7 +978,7 @@ The child sees the pictures without their words.
 | Option c                 | tafel                                           |
 | Answer                   | bus                                             |
 | Hint                     | Lees die sin. Watter woord pas?                 |
-| Why (after answering)    | Ben is laat, so die bus ry sonder hom.          |
+| Why (after answering)    | Ben is laat. Die bus ry sonder hom.             |
 | Mix-up if b: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie. |
 | Mix-up if c: SIN_PAS_NIE | Het 'n woord gekies wat nie in die sin pas nie. |
 
@@ -1904,7 +1904,7 @@ The gap is shown as `___`.
 | Question                     | Mia lag. Sy is hartseer.                         |
 | Answer                       | Onwaar                                           |
 | Hint                         | Wat doen ons as ons bly is?                      |
-| Why (after answering)        | Mia lag, so sy is bly, nie hartseer nie.         |
+| Why (after answering)        | Mia lag. Sy is bly, nie hartseer nie.            |
 | Mix-up if true: ANDER_GEVOEL | Het 'n gevoel gekies wat nie by die sin pas nie. |
 
 ### AFRFAL-G1-T1-02-37-Q8: Put in order
@@ -2003,11 +2003,11 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G1-T1-02-38-Q7: True or false
+### AFRFAL-G1-T1-02-38-Q7v2: True or false
 
 |                                 | Afrikaans                                             |
 | ------------------------------- | ----------------------------------------------------- |
-| Question                        | Die muis is so groot.                                 |
+| Question                        | Die muis is baie groot.                               |
 | Picture                         | 🐁 muis                                               |
 | Answer                          | Onwaar                                                |
 | Hint                            | Dink aan hoe groot 'n muis is.                        |
@@ -3712,7 +3712,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                          |
 | --------------------- | ---------------------------------- |
-| Question              | Sit dit in die regte orde.         |
+| Question              | Sit dit in die regte volgorde.     |
 | Option a (place 2)    | tweede                             |
 | Option b (place 1)    | eerste                             |
 | Option c (place 3)    | derde                              |
@@ -6025,7 +6025,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                                              |
 | --------------------- | ------------------------------------------------------ |
-| Question              | Vreemdeling roep Sipho. Wat doen hy?                   |
+| Question              | 'n Vreemdeling roep Sipho. Wat nou?                    |
 | Option a ✔            | Hy gaan nie saam nie.                                  |
 | Option b              | Hy gaan saam.                                          |
 | Option c              | Hy vat sy hand.                                        |
@@ -6107,7 +6107,7 @@ The gap is shown as `___`.
 | Option c                     | lekker                                                |
 | Answer                       | gevaarlik                                             |
 | Hint                         | Lees die sin. Watter woord pas?                       |
-| Why (after answering)        | Op 'n besige straat speel is gevaarlik.               |
+| Why (after answering)        | Dit is gevaarlik om in 'n besige straat te speel.     |
 | Mix-up if a: TEENOORGESTELDE | Het die woord gekies wat die teenoorgestelde beteken. |
 | Mix-up if c: ONVEILIG        | Het 'n keuse gekies wat nie veilig is nie.            |
 
@@ -6283,15 +6283,15 @@ The gap is shown as `___`.
 
 ### AFRFAL-G1-T3-02-34-Q4: Put in order
 
-|                       | Afrikaans                        |
-| --------------------- | -------------------------------- |
-| Question              | Sit in orde, minste vuil eerste. |
-| Option a (place 3)    | vuilste                          |
-| Option b (place 1)    | vuil                             |
-| Option c (place 2)    | vuiler                           |
-| Answer                | vuil → vuiler → vuilste          |
-| Hint                  | Dink: watter een is die vuilste? |
-| Why (after answering) | Vuil, vuiler, vuilste.           |
+|                       | Afrikaans                            |
+| --------------------- | ------------------------------------ |
+| Question              | Sit in volgorde: minste vuil eerste. |
+| Option a (place 3)    | vuilste                              |
+| Option b (place 1)    | vuil                                 |
+| Option c (place 2)    | vuiler                               |
+| Answer                | vuil → vuiler → vuilste              |
+| Hint                  | Dink: watter een is die vuilste?     |
+| Why (after answering) | Vuil, vuiler, vuilste.               |
 
 ### AFRFAL-G1-T3-02-34-Q5: Word bank
 
@@ -6545,13 +6545,13 @@ The gap is shown as `___`.
 
 ### AFRFAL-G1-T3-02-36-Q6: True or false
 
-|                               | Afrikaans                                                 |
-| ----------------------------- | --------------------------------------------------------- |
-| Question                      | Die kassier gee 'n kwitansie.                             |
-| Answer                        | Waar                                                      |
-| Hint                          | Wat kry ons na ons betaal?                                |
-| Why (after answering)         | Na ons betaal, gee die kassier vir ons 'n kwitansie.      |
-| Mix-up if false: BETEKENIS_TF | Het die betekenis van 'n woord in die sin nie herken nie. |
+|                               | Afrikaans                                                   |
+| ----------------------------- | ----------------------------------------------------------- |
+| Question                      | Die kassier gee 'n kwitansie.                               |
+| Answer                        | Waar                                                        |
+| Hint                          | Wat kry ons nadat ons betaal het?                           |
+| Why (after answering)         | Nadat ons betaal het, gee die kassier vir ons 'n kwitansie. |
+| Mix-up if false: BETEKENIS_TF | Het die betekenis van 'n woord in die sin nie herken nie.   |
 
 ### AFRFAL-G1-T3-02-36-Q7: Choose all that apply
 
@@ -6661,7 +6661,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                    |
 | --------------------- | ---------------------------- |
-| Question              | Sit die storie in orde.      |
+| Question              | Sit die storie in volgorde.  |
 | Option a (place 2)    | middel                       |
 | Option b (place 3)    | einde                        |
 | Option c (place 1)    | begin                        |
@@ -7857,7 +7857,7 @@ The gap is shown as `___`.
 | Option c                     | kyk                                                   |
 | Answer                       | oop                                                   |
 | Hint                         | Lees die sin. Watter woord pas?                       |
-| Why (after answering)        | Die deur is oop, so ons kan inkom.                    |
+| Why (after answering)        | Die deur is oop. Nou kan ons inkom.                   |
 | Mix-up if a: TEENOORGESTELDE | Het die woord gekies wat die teenoorgestelde beteken. |
 | Mix-up if c: SIN_PAS_NIE     | Het 'n woord gekies wat nie in die sin pas nie.       |
 

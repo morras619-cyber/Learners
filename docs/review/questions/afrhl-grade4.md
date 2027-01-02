@@ -374,7 +374,7 @@ Written for this app, not copied from a book.
 > 2. Smeer seep aan jou hande.\
 > 3. Vryf jou handpalms teen mekaar.\
 > 4. Skrop die rugkant van jou hande, tussen jou vingers en onder jou naels.\
-> 5. Hou aan vryf vir ten minste 20 sekondes. Sing twee keer 'Veels geluk' in jou kop!\
+> 5. Hou ten minste 20 sekondes lank aan met vryf. Sing twee keer 'Veels geluk' in jou kop!\
 > 6. Spoel die seep goed af.\
 > 7. Droog jou hande met 'n skoon handdoek af.
 >
@@ -1480,17 +1480,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G4-T1-04-02-Q5: Choose one
 
-|                                     | Afrikaans                                                                                  |
-| ----------------------------------- | ------------------------------------------------------------------------------------------ |
-| Question                            | Kies die woord wat die sin voltooi: Die ___ ry by die stasie in.                           |
-| Option a ✔                          | trein                                                                                      |
-| Option b                            | tryn                                                                                       |
-| Option c                            | treyn                                                                                      |
-| Answer                              | trein                                                                                      |
-| Hint                                | Ei en y klink dieselfde. Watter spelling het hierdie woord?                                |
-| Why (after answering)               | 'Trein' word met ei gespel. Ei en y klink dieselfde, so jy moet die woord se spelling ken. |
-| Mix-up if b: SPELLING_PATTERN_MIXED | Verwar spelpatrone wat dieselfde klink, soos ei / y, d / t en f / v.                       |
-| Mix-up if c: SPELLING_PATTERN_MIXED | Verwar spelpatrone wat dieselfde klink, soos ei / y, d / t en f / v.                       |
+|                                     | Afrikaans                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                            | Kies die woord wat die sin voltooi: Die ___ ry by die stasie in.                            |
+| Option a ✔                          | trein                                                                                       |
+| Option b                            | tryn                                                                                        |
+| Option c                            | treyn                                                                                       |
+| Answer                              | trein                                                                                       |
+| Hint                                | Ei en y klink dieselfde. Watter spelling het hierdie woord?                                 |
+| Why (after answering)               | 'Trein' word met ei gespel. Ei en y klink dieselfde, dus moet jy die woord se spelling ken. |
+| Mix-up if b: SPELLING_PATTERN_MIXED | Verwar spelpatrone wat dieselfde klink, soos ei / y, d / t en f / v.                        |
+| Mix-up if c: SPELLING_PATTERN_MIXED | Verwar spelpatrone wat dieselfde klink, soos ei / y, d / t en f / v.                        |
 
 ### AFRHL-G4-T1-04-02-Q6: Word bank
 
@@ -1738,14 +1738,14 @@ The gap is shown as `___`.
 | Mix-up if c: DEGREE_INTENSIVE_MIXED | Verwar die trappe van vergelyking (groot, groter, grootste) met mekaar of met intensiewe vorme (yskoud, pikdonker). |
 | Mix-up if d: SYNONYM_ANTONYM_MIXED  | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).            |
 
-### AFRHL-G4-T1-04-04-Q4: Word bank
+### AFRHL-G4-T1-04-04-Q4v2: Word bank
 
 |                                     | Afrikaans                                                                                                           |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Question                            | Ek het 'n ___ fiets vir my verjaarsdag gekry.                                                                       |
 | Option a ✔                          | nuwe                                                                                                                |
 | Option b                            | nuut                                                                                                                |
-| Option c                            | nuwer                                                                                                               |
+| Option c                            | nuutste                                                                                                             |
 | Answer                              | nuwe                                                                                                                |
 | Hint                                | Voor 'n selfstandige naamwoord verander 'nuut'.                                                                     |
 | Why (after answering)               | Voor 'n naamwoord word 'nuut' verbuig na 'nuwe': 'n nuwe fiets.                                                     |
@@ -1919,7 +1919,7 @@ The gap is shown as `___`.
 | Question                          | In die sin 'Ons gaan vanaand fliek' is 'vanaand' 'n bywoord van plek.    |
 | Answer                            | Onwaar                                                                   |
 | Hint                              | Vra: sê die woord wanneer, waar of hoe?                                  |
-| Why (after answering)             | Onwaar: 'vanaand' sê wanneer, so dit is 'n bywoord van tyd.              |
+| Why (after answering)             | Onwaar: 'vanaand' sê wanneer, dus is dit 'n bywoord van tyd.             |
 | Mix-up if true: ADVERB_KIND_MIXED | Verwar die soorte bywoorde: tyd (wanneer?), plek (waar?) en wyse (hoe?). |
 
 ### AFRHL-G4-T1-04-05-Q6: Choose one
@@ -2250,7 +2250,7 @@ The gap is shown as `___`.
 |                         | Afrikaans                                                                    |
 | ----------------------- | ---------------------------------------------------------------------------- |
 | Passage                 | t2-weer2                                                                     |
-| Question                | Wat het Maandag en Vrydag in gemeen?                                         |
+| Question                | Wat het Maandag en Vrydag gemeen?                                            |
 | Option a                | Albei dae se hoogste temperatuur is 27 °C                                    |
 | Option b                | Albei dae het geen kans vir reën nie                                         |
 | Option c                | Albei dae het donderstorms                                                   |
@@ -2479,18 +2479,18 @@ The gap is shown as `___`.
 
 ### AFRHL-G4-T2-02-04-Q4: Put in order
 
-|                       | Afrikaans                                                                                                                                                   |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t2-handewas                                                                                                                                                 |
-| Question              | Rangskik die instruksies in die regte volgorde.                                                                                                             |
-| Option a (place 3)    | Vryf en skrop vir 20 sekondes.                                                                                                                              |
-| Option b (place 5)    | Droog die hande met 'n skoon handdoek af.                                                                                                                   |
-| Option c (place 1)    | Maak die hande nat onder lopende water.                                                                                                                     |
-| Option d (place 4)    | Spoel die seep af.                                                                                                                                          |
-| Option e (place 2)    | Smeer seep aan.                                                                                                                                             |
-| Answer                | Maak die hande nat onder lopende water. → Smeer seep aan. → Vryf en skrop vir 20 sekondes. → Spoel die seep af. → Droog die hande met 'n skoon handdoek af. |
-| Hint                  | Kyk na die nommers by die stappe.                                                                                                                           |
-| Why (after answering) | Eers maak jy jou hande nat, dan seep, dan vryf en skrop, dan spoel en laastens droog jy af.                                                                 |
+|                       | Afrikaans                                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Passage               | t2-handewas                                                                                                                                                  |
+| Question              | Rangskik die instruksies in die regte volgorde.                                                                                                              |
+| Option a (place 3)    | Vryf en skrop 20 sekondes lank.                                                                                                                              |
+| Option b (place 5)    | Droog die hande met 'n skoon handdoek af.                                                                                                                    |
+| Option c (place 1)    | Maak die hande nat onder lopende water.                                                                                                                      |
+| Option d (place 4)    | Spoel die seep af.                                                                                                                                           |
+| Option e (place 2)    | Smeer seep aan.                                                                                                                                              |
+| Answer                | Maak die hande nat onder lopende water. → Smeer seep aan. → Vryf en skrop 20 sekondes lank. → Spoel die seep af. → Droog die hande met 'n skoon handdoek af. |
+| Hint                  | Kyk na die nommers by die stappe.                                                                                                                            |
+| Why (after answering) | Eers maak jy jou hande nat, dan seep, dan vryf en skrop, dan spoel en laastens droog jy af.                                                                  |
 
 ### AFRHL-G4-T2-02-04-Q5: Choose one
 
@@ -2504,7 +2504,7 @@ The gap is shown as `___`.
 | Option d                   | 2 minute                                                                                                      |
 | Answer                     | 20 sekondes                                                                                                   |
 | Hint                       | Soek die stap met die woorde 'ten minste'.                                                                    |
-| Why (after answering)      | Stap 5 sê: Hou aan vryf vir ten minste 20 sekondes. Daar is 7 stappe, en jy sing 2 keer.                      |
+| Why (after answering)      | Stap 5 sê: Hou ten minste 20 sekondes lank aan met vryf. Daar is 7 stappe, en jy sing 2 keer.                 |
 | Mix-up if a: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.                                     |
 | Mix-up if b: OTHER_DETAIL  | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
 | Mix-up if d: OTHER_DETAIL  | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
@@ -2713,12 +2713,12 @@ The gap is shown as `___`.
 
 ### AFRHL-G4-T2-04-02-Q3: True or false
 
-|                       | Afrikaans                                                  |
-| --------------------- | ---------------------------------------------------------- |
-| Question              | Die sin 'Waar is my skoene' moet met 'n vraagteken eindig. |
-| Answer                | Waar                                                       |
-| Hint                  | Vra die sin iets?                                          |
-| Why (after answering) | Waar: dit is 'n vraagsin, so dit eindig met 'n vraagteken. |
+|                       | Afrikaans                                                   |
+| --------------------- | ----------------------------------------------------------- |
+| Question              | Die sin 'Waar is my skoene' moet met 'n vraagteken eindig.  |
+| Answer                | Waar                                                        |
+| Hint                  | Vra die sin iets?                                           |
+| Why (after answering) | Waar: dit is 'n vraagsin, dus eindig dit met 'n vraagteken. |
 
 ### AFRHL-G4-T2-04-02-Q4: Word bank
 
@@ -3419,7 +3419,7 @@ The gap is shown as `___`.
 | Option d                 | babas                                                                     |
 | Answer                   | skoolkinders en hul ouers                                                 |
 | Hint                     | Watter soort skoene word geadverteer?                                     |
-| Why (after answering)    | Dit adverteer skoolskoene, so dit praat met skoolkinders en hul ouers.    |
+| Why (after answering)    | Dit adverteer skoolskoene, dus praat dit met skoolkinders en hul ouers.   |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
@@ -5019,18 +5019,18 @@ The gap is shown as `___`.
 | Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
 | Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
 
-### AFRHL-G4-T4-04-02-Q2: Choose one
+### AFRHL-G4-T4-04-02-Q2v2: Choose one
 
 |                                   | Afrikaans                                                                                              |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Question                          | Verander na die bedrywende vorm: Die koek word deur Ma gebak.                                          |
 | Option a ✔                        | Ma bak die koek.                                                                                       |
-| Option b                          | Die koek bak Ma.                                                                                       |
+| Option b                          | Die koek word Ma gebak.                                                                                |
 | Option c                          | Die koek is deur Ma gebak.                                                                             |
 | Option d                          | Ma word die koek gebak.                                                                                |
 | Answer                            | Ma bak die koek.                                                                                       |
 | Hint                              | In die bedrywende vorm kom die doener eerste.                                                          |
-| Why (after answering)             | Ma doen die bak, so sy kom eerste: Ma bak die koek.                                                    |
+| Why (after answering)             | Ma doen die bak, dus kom sy eerste: Ma bak die koek.                                                   |
 | Mix-up if b: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur'). |
 | Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur'). |
 | Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur'). |

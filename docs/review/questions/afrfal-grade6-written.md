@@ -71,7 +71,7 @@ Reading passage: t1-novelle (Uit 'Die geheim van die ou myn' - Hoofstuk 5).
 
 |                        | Afrikaans                                                                                                                                                                         |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question               | Hoekom ken Oupa Daniel elke tonnel?                                                                                                                                               |
+| Question               | Hoekom ken oupa Daniel elke tonnel?                                                                                                                                               |
 | Model answer           | hy het vroeër in die myn gewerk                                                                                                                                                   |
 | Marking points         | 1. Hy het vroeër in die myn gewerk                                                                                                                                                |
 | Accepted typed answers | hy het vroeër in die myn gewerk; hy het in die myn gewerk; omdat hy in die myn gewerk het; want hy het vroeër in die myn gewerk; hy het daar gewerk; hy het in hierdie myn gewerk |
@@ -100,7 +100,7 @@ Reading passage: t1-oortuig (Twee tekste oor water).
 
 |                | Afrikaans                                                                                                           |
 | -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Question       | Noem twee maniere hoe jy volgens Teks A water kan spaar.                                                            |
+| Question       | Noem twee maniere waarop jy volgens Teks A water kan spaar.                                                         |
 | Model answer   | Draai die kraan toe terwyl jy tande borsel, en stort net vyf minute lank. (Ook reg: gebruik badwater vir die tuin.) |
 | Marking points | 1. Een manier uit die plakkaat; 2. 'n Tweede, ander manier                                                          |
 
@@ -144,7 +144,7 @@ Rules: the later marks count only if the first point is right.
 | ---------------------- | ------------------------------ |
 | Question               | Skryf die meervoud van "kind". |
 | Model answer           | kinders                        |
-| Marking points         | 1. Writes “kinders”            |
+| Marking points         | 1. Skryf “kinders”             |
 | Accepted typed answers | kinders                        |
 
 Marking points in English for the parent: 1. Writes “kinders”
@@ -157,7 +157,7 @@ Rules: spelling counts; a different single word is marked wrong.
 | ---------------------- | ----------------------------------- |
 | Question               | Skryf die verkleinwoord van "hond". |
 | Model answer           | hondjie                             |
-| Marking points         | 1. Writes “hondjie”                 |
+| Marking points         | 1. Skryf “hondjie”                  |
 | Accepted typed answers | hondjie                             |
 
 Marking points in English for the parent: 1. Writes “hondjie”
@@ -172,8 +172,8 @@ Rules: spelling counts; a different single word is marked wrong.
 | ---------------------- | ------------------------------------------------ |
 | Question               | Skryf die antoniem (teenoorgestelde) van "warm". |
 | Model answer           | koud                                             |
-| Marking points         | 1. Writes “koud”                                 |
-| Accepted typed answers | koud; koel                                       |
+| Marking points         | 1. Skryf “koud”                                  |
+| Accepted typed answers | koud; koel; yskoud                               |
 
 Marking points in English for the parent: 1. Writes “koud”
 
@@ -187,7 +187,7 @@ Rules: spelling counts; a different single word is marked wrong.
 | ---------------------- | ------------------------------------------------------------------------------------------ |
 | Question               | Skryf een voorbeeld van onomatopee (klanknabootsing) uit die gedig "Die stad word wakker". |
 | Model answer           | toet-toet                                                                                  |
-| Marking points         | 1. Writes “toet-toet”                                                                      |
+| Marking points         | 1. Skryf “toet-toet”                                                                       |
 | Accepted typed answers | toet-toet; toet                                                                            |
 
 Marking points in English for the parent: 1. Writes “toet-toet”
@@ -321,7 +321,7 @@ Rules: spelling slips go to the parent.
 | ---------------------- | ------------------------------------------------------------------- |
 | Question               | Voeg 'n voorvoegsel by om die teenoorgestelde van "eerlik" te maak. |
 | Model answer           | oneerlik                                                            |
-| Marking points         | 1. Writes “oneerlik”                                                |
+| Marking points         | 1. Skryf “oneerlik”                                                 |
 | Accepted typed answers | oneerlik                                                            |
 
 Marking points in English for the parent: 1. Writes “oneerlik”
@@ -351,7 +351,7 @@ Rules: spelling counts.
 | ---------------------- | --------------------------------------------------------------------------- |
 | Question               | Vul die vraende voornaamwoord in: "___ het die tekkies gekoop?" (Wie / Wat) |
 | Model answer           | Wie                                                                         |
-| Marking points         | 1. Writes “Wie”                                                             |
+| Marking points         | 1. Skryf “Wie”                                                              |
 | Accepted typed answers | Wie                                                                         |
 
 Marking points in English for the parent: 1. Writes “Wie”
@@ -392,7 +392,7 @@ Reading passage: t3-navorsing (Navorsingsnotas: Die drama).
 
 |                        | Afrikaans                                                                                                                                                                                                                                    |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question               | Volgens die notas, wat is verhoogaanwysings?                                                                                                                                                                                                 |
+| Question               | Wat is verhoogaanwysings volgens die notas?                                                                                                                                                                                                  |
 | Model answer           | woorde tussen hakies wat sê wat die akteurs doen                                                                                                                                                                                             |
 | Marking points         | 1. Woorde tussen hakies wat sê wat die akteurs doen / hoe hulle praat                                                                                                                                                                        |
 | Accepted typed answers | woorde tussen hakies wat sê wat die akteurs doen; woorde tussen hakies; die woorde tussen hakies; woorde wat sê wat die akteurs doen; woorde tussen hakies wat die akteurs nie hardop sê nie; dit sê wat die akteurs doen en hoe hulle praat |
@@ -433,12 +433,12 @@ Marking points in English for the parent: 1. Sad / disappointed; 2. Lerato did n
 
 ### AFRFAL-G6-T3-04-01-W1: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
-|                        | Afrikaans                                                  |
-| ---------------------- | ---------------------------------------------------------- |
-| Question               | Skryf in die lydende vorm: "Die jakkals vang die hoender." |
-| Model answer           | Die hoender word deur die jakkals gevang.                  |
-| Marking points         | 1. Die hoender word deur die jakkals gevang.               |
-| Accepted typed answers | Die hoender word deur die jakkals gevang.                  |
+|                        | Afrikaans                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| Question               | Skryf in die lydende vorm: "Die jakkals vang die hoender."                           |
+| Model answer           | Die hoender word deur die jakkals gevang.                                            |
+| Marking points         | 1. Die hoender word deur die jakkals gevang.                                         |
+| Accepted typed answers | Die hoender word deur die jakkals gevang.; Die hoender word gevang deur die jakkals. |
 
 Marking points in English for the parent: 1. Die hoender word deur die jakkals gevang. (passive voice)
 
@@ -465,8 +465,8 @@ Rules: spelling counts.
 | ---------------------- | ------------------------------------------------------- |
 | Question               | Skryf een woord vir: iemand wat in 'n toneelstuk speel. |
 | Model answer           | akteur                                                  |
-| Marking points         | 1. Writes “akteur”                                      |
-| Accepted typed answers | akteur; aktrise; speler                                 |
+| Marking points         | 1. Skryf “akteur”                                       |
+| Accepted typed answers | akteur; aktrise; speler; toneelspeler; toneelspeelster  |
 
 Marking points in English for the parent: 1. Writes “akteur”
 
@@ -553,7 +553,7 @@ Rules: the later marks count only if the first point is right.
 | ---------------------- | --------------------------------------- |
 | Question               | Skryf die vergrotende trap van "groot". |
 | Model answer           | groter                                  |
-| Marking points         | 1. Writes “groter”                      |
+| Marking points         | 1. Skryf “groter”                       |
 | Accepted typed answers | groter                                  |
 
 Marking points in English for the parent: 1. Writes “groter”
@@ -568,7 +568,7 @@ Rules: spelling counts; a different single word is marked wrong.
 | ---------------------- | ----------------------------------------------------------- |
 | Question               | Watter woord is die voorsetsel? "Die boek lê op die tafel." |
 | Model answer           | op                                                          |
-| Marking points         | 1. Writes “op”                                              |
+| Marking points         | 1. Skryf “op”                                               |
 | Accepted typed answers | op                                                          |
 
 Marking points in English for the parent: 1. Writes “op”

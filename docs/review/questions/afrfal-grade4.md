@@ -637,7 +637,7 @@ Written for this app, not copied from a book.
 | Option a ✔               | 'n prent van hul troeteldiere teken                                       |
 | Option b                 | 'n hond koop                                                              |
 | Option c                 | na die dieretuin gaan                                                     |
-| Option d                 | 'n nuwe opname oor gunsteling-sporte maak                                 |
+| Option d                 | 'n nuwe opname oor gunstelingsportsoorte maak                             |
 | Answer                   | 'n prent van hul troeteldiere teken                                       |
 | Hint                     | Lees die laaste sin.                                                      |
 | Why (after answering)    | Die klas gaan 'n prent van hul troeteldiere teken.                        |
@@ -1494,7 +1494,7 @@ The gap is shown as `___`.
 | Partner 2             | katjie                                        |
 | Partner 3             | boompie                                       |
 | Answer                | kat – katjie; boom – boompie; hond – hondjie  |
-| Hint                  | Klein dinge kry -ie, -tjie of -pie.           |
+| Hint                  | Klein dinge kry -jie, -tjie of -pie.          |
 | Why (after answering) | kat - katjie, boom - boompie, hond - hondjie. |
 
 ### AFRFAL-G4-T1-04-02-Q3: Word bank
@@ -1902,7 +1902,7 @@ The gap is shown as `___`.
 | Option c                     | Die kinders sal klas toe stap.                                                                                           |
 | Option d                     | Die kinders het klas toe stap.                                                                                           |
 | Answer                       | Die kinders het klas toe gestap.                                                                                         |
-| Hint                         | Die klok is klaar gelui. Soek nog 'n sin wat verby is.                                                                   |
+| Hint                         | Die klok het klaar gelui. Soek nog 'n sin wat verby is.                                                                  |
 | Why (after answering)        | 'Het' en 'gestap' pas by 'het gelui'. Albei is verby.                                                                    |
 | Mix-up if b: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).              |
 | Mix-up if c: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).              |
@@ -3044,8 +3044,8 @@ The gap is shown as `___`.
 | Option a                             | hard                                                                                                   |
 | Option b ✔                           | hart                                                                                                   |
 | Answer                               | hart                                                                                                   |
-| Hint                                 | Twee woorde klink amper dieselfde. Dink aan wat elkeen beteken.                                        |
-| Why (after answering)                | Die hart klop. 'Hard' beteken nie sag nie: dit klink amper dieselfde, maar beteken iets anders.        |
+| Hint                                 | Die twee woorde klink dieselfde. Dink aan wat elkeen beteken.                                          |
+| Why (after answering)                | Die hart klop. 'Hard' beteken nie sag nie: dit klink dieselfde, maar beteken iets anders.              |
 | Mix-up if a: HOMONYM_HOMOPHONE_MIXED | Verwar homonieme (dieselfde woord, ander betekenis) en homofone (klink dieselfde, word anders gespel). |
 
 The gap is shown as `___`.
@@ -3200,7 +3200,7 @@ The gap is shown as `___`.
 | Option d                               | Juffrou sê vir Sipho dat sy laat is.                                                                                                          |
 | Answer                                 | Juffrou sê vir Sipho dat hy laat is.                                                                                                          |
 | Hint                                   | Oor wie praat Juffrou? En waar staan die werkwoord ná 'dat'?                                                                                  |
-| Why (after answering)                  | Juffrou praat met Sipho, so 'jy' word 'hy'. Ná 'dat' staan die werkwoord aan die einde: dat hy laat is.                                       |
+| Why (after answering)                  | Juffrou praat met Sipho. Dus word 'jy' 'hy'. Ná 'dat' staan die werkwoord aan die einde: dat hy laat is.                                      |
 | Mix-up if a: REPORTED_SPEECH_UNCHANGED | Hou die spreker se presiese woorde (ek, jy, aanhalingstekens) of woordorde wanneer direkte rede na indirekte rede verander word.              |
 | Mix-up if b: WORD_ORDER                | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat').        |
 | Mix-up if d: PRONOUN_MIXED             | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
@@ -3393,7 +3393,7 @@ The gap is shown as `___`.
 |                                 | Afrikaans                                                                                                       |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Passage                         | t3-volksverhaal                                                                                                 |
-| Question                        | Volgens die notas, wat is 'n moraal?                                                                            |
+| Question                        | Wat is 'n moraal volgens die notas?                                                                             |
 | Option a                        | die eerste sin van 'n storie                                                                                    |
 | Option b                        | 'n dier wat soos 'n mens praat                                                                                  |
 | Option c ✔                      | 'n les vir die leser                                                                                            |
@@ -3991,7 +3991,7 @@ The gap is shown as `___`.
 | Option d                               | Lerato sê: Ek het die boek gelees.                                                                                               |
 | Answer                                 | Lerato sê: "Ek het die boek gelees."                                                                                             |
 | Hint                                   | In die direkte rede staan die spreker se eie woorde tussen aanhalingstekens. Hoe sou Lerato oor haarself praat?                  |
-| Why (after answering)                  | Lerato praat oor haarself, so 'sy' word 'ek'. Ná 'sê' kom 'n dubbelpunt, en haar woorde staan tussen aanhalingstekens.           |
+| Why (after answering)                  | Lerato praat oor haarself. Dus word 'sy' 'ek'. Ná 'sê' kom 'n dubbelpunt, en haar woorde staan tussen aanhalingstekens.          |
 | Mix-up if b: REPORTED_SPEECH_UNCHANGED | Hou die spreker se presiese woorde (ek, jy, aanhalingstekens) of woordorde wanneer direkte rede na indirekte rede verander word. |
 | Mix-up if c: PUNCTUATION_MIXED         | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.                  |
 | Mix-up if d: PUNCTUATION_MIXED         | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.                  |
@@ -4227,11 +4227,11 @@ The gap is shown as `___`.
 | Hint                  | Sê elke woord stadig. In watter woord gly die klank van een klinker na 'n ander? |
 | Why (after answering) | Huis het die diftong 'ui'.                                                       |
 
-### AFRFAL-G4-T3-04-04-Q3: Choose one
+### AFRFAL-G4-T3-04-04-Q3v2: Choose one
 
 |                                   | Afrikaans                                                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Question                          | 'Die hond byt die man.' Watter sin is in die lydende vorm?                                                  |
+| Question                          | 'Die hond byt die man.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?              |
 | Option a ✔                        | Die man word deur die hond gebyt.                                                                           |
 | Option b                          | Die man byt die hond.                                                                                       |
 | Option c                          | Die hond word deur die man gebyt.                                                                           |
@@ -4270,7 +4270,7 @@ The gap is shown as `___`.
 | Option d                          | Ma word deur die koek gebak.                                                                           |
 | Answer                            | Ma bak die koek.                                                                                       |
 | Hint                              | In die bedrywende vorm begin die sin met die een wat die werk doen.                                    |
-| Why (after answering)             | Ma doen die werk, so sy kom eerste: Ma bak die koek.                                                   |
+| Why (after answering)             | Ma doen die werk. Dus kom sy eerste: Ma bak die koek.                                                  |
 | Mix-up if a: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur'). |
 | Mix-up if b: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur'). |
 | Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur'). |
@@ -4880,12 +4880,13 @@ The gap is shown as `___`.
 
 ## AFRFAL-G4-T4-04-01
 
-### AFRFAL-G4-T4-04-01-Q1: Spell it
+### AFRFAL-G4-T4-04-01-Q1v2: Spell it
 
 |                       | Afrikaans                                                  |
 | --------------------- | ---------------------------------------------------------- |
 | Question              | Skryf een woord vir: iemand wat kinders in die skool leer. |
 | Answer                | onderwyser                                                 |
+| Also accepted         | onderwyseres, juffrou, opvoeder, leerkrag                  |
 | Hint                  | Dink aan die persoon voor die klas wat lesse gee.          |
 | Why (after answering) | 'n Onderwyser leer kinders in die skool.                   |
 
@@ -5249,14 +5250,14 @@ The gap is shown as `___`.
 
 ### AFRFAL-G4-T4-04-03-Q2: Word bank
 
-|                       | Afrikaans                                                             |
-| --------------------- | --------------------------------------------------------------------- |
-| Question              | Thabo het ___ appel en 'n piesang in sy skooltas.                     |
-| Option a ✔            | 'n                                                                    |
-| Option b              | die                                                                   |
-| Answer                | 'n                                                                    |
-| Hint                  | Is dit 'n bepaalde appel, of net een appel?                           |
-| Why (after answering) | Ons praat van enige appel, so ons gebruik die onbepaalde lidwoord 'n. |
+|                       | Afrikaans                                                                 |
+| --------------------- | ------------------------------------------------------------------------- |
+| Question              | Thabo het ___ appel en 'n piesang in sy skooltas.                         |
+| Option a ✔            | 'n                                                                        |
+| Option b              | die                                                                       |
+| Answer                | 'n                                                                        |
+| Hint                  | Is dit 'n bepaalde appel, of net een appel?                               |
+| Why (after answering) | Ons praat van enige appel. Daarom gebruik ons die onbepaalde lidwoord 'n. |
 
 The gap is shown as `___`.
 
@@ -5345,7 +5346,7 @@ The gap is shown as `___`.
 | Option d                     | Ons gespeel het sokker.                                                                                                  |
 | Answer                       | Ons het sokker gespeel.                                                                                                  |
 | Hint                         | In die verlede tyd het die sin twee werkwoorddele. Waar staan elkeen?                                                    |
-| Why (after answering)        | Verlede tyd: Ons het sokker gespeel. 'Het' kom na die onderwerp, en die werkwoord kry ge- en staan aan die einde.        |
+| Why (after answering)        | Verlede tyd: Ons het sokker gespeel. 'Het' kom ná die onderwerp, en die werkwoord kry ge- en staan aan die einde.        |
 | Mix-up if a: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).              |
 | Mix-up if b: PAST_FORM_MIXED | Vergeet die ge- by die werkwoord in die verlede tyd, of sit 'het' en die werkwoord op 'n ander plek as waar hulle hoort. |
 | Mix-up if d: PAST_FORM_MIXED | Vergeet die ge- by die werkwoord in die verlede tyd, of sit 'het' en die werkwoord op 'n ander plek as waar hulle hoort. |

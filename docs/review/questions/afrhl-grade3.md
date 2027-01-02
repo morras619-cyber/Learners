@@ -162,7 +162,7 @@ Written for this app, not copied from a book.
 
 ### Passage vrugte
 
-**Ons klas se gunsteling vrugte**
+**Ons klas se gunstelingvrugte**
 
 > Appels: ■■■■■■ (6)\
 > Piesangs: ■■■■■■■■■ (9)\
@@ -198,7 +198,7 @@ Written for this app, not copied from a book.
 > kraal: 'n Kampie waarin boere diere aanhou. Die koeie slaap in die kraal.\
 > krap (1): 'n Seedier met tien pote en twee knypers.\
 > krap (2): Om met jou naels oor iets te trek. Die hond krap sy oor.\
-> krul: 'n Stukkie hare wat rond draai.
+> krul: 'n Stukkie hare wat ronddraai.
 
 ### Passage toneel
 
@@ -786,49 +786,49 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T1-02-06-Q1: Word bank
 
-|                       | Afrikaans                                                           |
-| --------------------- | ------------------------------------------------------------------- |
-| Question              | Die ___ blaf vir die kat.                                           |
-| Option a ✔            | hond                                                                |
-| Option b              | hont                                                                |
-| Answer                | hond                                                                |
-| Hint                  | Sê die meervoud: een hond, twee honde. Hoor jy 'n d?                |
-| Why (after answering) | Een hond, twee honde. Ons hoor d in honde, so ons skryf hond met d. |
+|                       | Afrikaans                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| Question              | Die ___ blaf vir die kat.                                            |
+| Option a ✔            | hond                                                                 |
+| Option b              | hont                                                                 |
+| Answer                | hond                                                                 |
+| Hint                  | Sê die meervoud: een hond, twee honde. Hoor jy 'n d?                 |
+| Why (after answering) | Een hond, twee honde. Ons hoor d in honde, dus skryf ons hond met d. |
 
 The gap is shown as `___`.
 
 ### AFRHL-G3-T1-02-06-Q2: Choose one
 
-|                       | Afrikaans                                  |
-| --------------------- | ------------------------------------------ |
-| Question              | Watter woord is reg gespel?                |
-| Option a ✔            | hand                                       |
-| Option b              | hant                                       |
-| Answer                | hand                                       |
-| Hint                  | Sê die meervoud: twee hande.               |
-| Why (after answering) | Twee hande: ons hoor d, so ons skryf hand. |
+|                       | Afrikaans                                   |
+| --------------------- | ------------------------------------------- |
+| Question              | Watter woord is reg gespel?                 |
+| Option a ✔            | hand                                        |
+| Option b              | hant                                        |
+| Answer                | hand                                        |
+| Hint                  | Sê die meervoud: twee hande.                |
+| Why (after answering) | Twee hande: ons hoor d, dus skryf ons hand. |
 
 ### AFRHL-G3-T1-02-06-Q3: Choose one
 
-|                       | Afrikaans                                               |
-| --------------------- | ------------------------------------------------------- |
-| Question              | Een voet, twee ...                                      |
-| Option a ✔            | voete                                                   |
-| Option b              | voede                                                   |
-| Answer                | voete                                                   |
-| Hint                  | Sê dit hardop. Hoor jy t of d?                          |
-| Why (after answering) | Een voet, twee voete. Ons hoor t, so voet eindig met t. |
+|                       | Afrikaans                                                |
+| --------------------- | -------------------------------------------------------- |
+| Question              | Een voet, twee ...                                       |
+| Option a ✔            | voete                                                    |
+| Option b              | voede                                                    |
+| Answer                | voete                                                    |
+| Hint                  | Sê dit hardop. Hoor jy t of d?                           |
+| Why (after answering) | Een voet, twee voete. Ons hoor t, dus eindig voet met t. |
 
 ### AFRHL-G3-T1-02-06-Q4: Word bank
 
-|                       | Afrikaans                                              |
-| --------------------- | ------------------------------------------------------ |
-| Question              | Ma bak vars ___ vir ontbyt.                            |
-| Option a ✔            | brood                                                  |
-| Option b              | broot                                                  |
-| Answer                | brood                                                  |
-| Hint                  | Sê die meervoud: brode. Hoor jy t of d?                |
-| Why (after answering) | Een brood, twee brode. Ons hoor d, so ons skryf brood. |
+|                       | Afrikaans                                               |
+| --------------------- | ------------------------------------------------------- |
+| Question              | Ma bak vars ___ vir ontbyt.                             |
+| Option a ✔            | brood                                                   |
+| Option b              | broot                                                   |
+| Answer                | brood                                                   |
+| Hint                  | Sê die meervoud: brode. Hoor jy t of d?                 |
+| Why (after answering) | Een brood, twee brode. Ons hoor d, dus skryf ons brood. |
 
 The gap is shown as `___`.
 
@@ -868,12 +868,12 @@ The child sees the pictures without their words.
 
 ### AFRHL-G3-T1-02-06-Q7: True or false
 
-|                       | Afrikaans                                               |
-| --------------------- | ------------------------------------------------------- |
-| Question              | Ons skryf ruit met 'n t.                                |
-| Answer                | Waar                                                    |
-| Hint                  | Sê die meervoud: ruite.                                 |
-| Why (after answering) | Een ruit, twee ruite. Ons hoor t, so ruit eindig met t. |
+|                       | Afrikaans                                                |
+| --------------------- | -------------------------------------------------------- |
+| Question              | Ons skryf ruit met 'n t.                                 |
+| Answer                | Waar                                                     |
+| Hint                  | Sê die meervoud: ruite.                                  |
+| Why (after answering) | Een ruit, twee ruite. Ons hoor t, dus eindig ruit met t. |
 
 ### AFRHL-G3-T1-02-06-Q8: Word bank
 
@@ -1255,17 +1255,17 @@ The child sees the pictures without their words.
 
 ### AFRHL-G3-T1-02-10-Q4: Make the word (letter tiles)
 
-|                       | Afrikaans                                           |
-| --------------------- | --------------------------------------------------- |
-| Question              | Maak die woord.                                     |
-| Picture               | 🦆 eend                                             |
-| Tile a                | ee                                                  |
-| Tile b                | n                                                   |
-| Tile c                | d                                                   |
-| Tile d                | t                                                   |
-| Answer                | eend                                                |
-| Hint                  | Sê die prent se naam stadig. Soek elke klank.       |
-| Why (after answering) | Eend: ee-n-d. Meer as een is eende, so ons skryf d. |
+|                       | Afrikaans                                            |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Maak die woord.                                      |
+| Picture               | 🦆 eend                                              |
+| Tile a                | ee                                                   |
+| Tile b                | n                                                    |
+| Tile c                | d                                                    |
+| Tile d                | t                                                    |
+| Answer                | eend                                                 |
+| Hint                  | Sê die prent se naam stadig. Soek elke klank.        |
+| Why (after answering) | Eend: ee-n-d. Meer as een is eende, dus skryf ons d. |
 
 The child sees the pictures without their words.
 
@@ -1319,18 +1319,18 @@ The child sees the pictures without their words.
 
 ### AFRHL-G3-T1-02-10-Q8: Make the word (letter tiles)
 
-|                       | Afrikaans                                             |
-| --------------------- | ----------------------------------------------------- |
-| Question              | Maak die woord.                                       |
-| Picture               | 🍞 brood                                              |
-| Tile a                | br                                                    |
-| Tile b                | oo                                                    |
-| Tile c                | d                                                     |
-| Tile d                | t                                                     |
-| Tile e                | o                                                     |
-| Answer                | brood                                                 |
-| Hint                  | Sê die prent se naam stadig. Soek elke klank.         |
-| Why (after answering) | Brood: br-oo-d. Meer as een is brode, so ons skryf d. |
+|                       | Afrikaans                                              |
+| --------------------- | ------------------------------------------------------ |
+| Question              | Maak die woord.                                        |
+| Picture               | 🍞 brood                                               |
+| Tile a                | br                                                     |
+| Tile b                | oo                                                     |
+| Tile c                | d                                                      |
+| Tile d                | t                                                      |
+| Tile e                | o                                                      |
+| Answer                | brood                                                  |
+| Hint                  | Sê die prent se naam stadig. Soek elke klank.          |
+| Why (after answering) | Brood: br-oo-d. Meer as een is brode, dus skryf ons d. |
 
 The child sees the pictures without their words.
 
@@ -1338,15 +1338,15 @@ The child sees the pictures without their words.
 
 ### AFRHL-G3-T1-02-11-Q1: Choose one
 
-|                       | Afrikaans                                                   |
-| --------------------- | ----------------------------------------------------------- |
-| Question              | Watter woord is reg gespel?                                 |
-| Option a ✔            | vriend                                                      |
-| Option b              | freind                                                      |
-| Option c              | vrient                                                      |
-| Answer                | vriend                                                      |
-| Hint                  | Dink aan die meervoud: vriende.                             |
-| Why (after answering) | Vriend: v-r-ie-n-d. Meer as een is vriende, so ons skryf d. |
+|                       | Afrikaans                                                    |
+| --------------------- | ------------------------------------------------------------ |
+| Question              | Watter woord is reg gespel?                                  |
+| Option a ✔            | vriend                                                       |
+| Option b              | freind                                                       |
+| Option c              | vrient                                                       |
+| Answer                | vriend                                                       |
+| Hint                  | Dink aan die meervoud: vriende.                              |
+| Why (after answering) | Vriend: v-r-ie-n-d. Meer as een is vriende, dus skryf ons d. |
 
 ### AFRHL-G3-T1-02-11-Q2: Choose one
 
@@ -1362,15 +1362,15 @@ The child sees the pictures without their words.
 
 ### AFRHL-G3-T1-02-11-Q3: Word bank
 
-|                       | Afrikaans                                                                 |
-| --------------------- | ------------------------------------------------------------------------- |
-| Question              | Ons sit by die ___ en eet.                                                |
-| Option a ✔            | tafel                                                                     |
-| Option b              | tafil                                                                     |
-| Option c              | taafel                                                                    |
-| Answer                | tafel                                                                     |
-| Hint                  | Sê die woord stadig: ta-fel.                                              |
-| Why (after answering) | Tafel: ta-fel. Die a staan aan die einde van ta-, so ons skryf net een a. |
+|                       | Afrikaans                                                                  |
+| --------------------- | -------------------------------------------------------------------------- |
+| Question              | Ons sit by die ___ en eet.                                                 |
+| Option a ✔            | tafel                                                                      |
+| Option b              | tafil                                                                      |
+| Option c              | taafel                                                                     |
+| Answer                | tafel                                                                      |
+| Hint                  | Sê die woord stadig: ta-fel.                                               |
+| Why (after answering) | Tafel: ta-fel. Die a staan aan die einde van ta-, dus skryf ons net een a. |
 
 The gap is shown as `___`.
 
@@ -1510,7 +1510,7 @@ The gap is shown as `___`.
 | Option c              | tas                                      |
 | Answer                | pen                                      |
 | Hint                  | Kyk na die eerste letter van elke woord. |
-| Why (after answering) | p kom voor r en t, so pen kom eerste.    |
+| Why (after answering) | p kom voor r en t, dus kom pen eerste.   |
 
 ### AFRHL-G3-T1-02-12-Q6: Choose one
 
@@ -1522,7 +1522,7 @@ The gap is shown as `___`.
 | Option c              | nes                                       |
 | Answer                | wolk                                      |
 | Hint                  | Watter eerste letter is die naaste aan z? |
-| Why (after answering) | w kom ná a en n, so wolk kom laaste.      |
+| Why (after answering) | w kom ná a en n, dus kom wolk laaste.     |
 
 ### AFRHL-G3-T1-02-12-Q7: True or false
 
@@ -1744,7 +1744,7 @@ The gap is shown as `___`.
 | Option d (place 4)    | Naledi en Ouma stap verder.                                                                              |
 | Answer                | Naledi hoor 'n hondjie. → Ouma bel die nommer. → Daniël kom aangehardloop. → Naledi en Ouma stap verder. |
 | Hint                  | Wat gebeur eerste in die storie?                                                                         |
-| Why (after answering) | Eers hoor Naledi die hondjie, dan bel Ouma, dan kom Daniël, en laaste stap hulle verder.                 |
+| Why (after answering) | Eers hoor Naledi die hondjie, dan bel Ouma, dan kom Daniël, en laastens stap hulle verder.               |
 
 ### AFRHL-G3-T1-03-03-Q8: Choose one
 
@@ -1842,7 +1842,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                                        |
 | --------------------- | ------------------------------------------------ |
 | Passage               | pouse                                            |
-| Question              | Wat doen jy ná jy wegpak?                        |
+| Question              | Wat doen jy ná stap 1?                           |
 | Option a ✔            | Was jou hande                                    |
 | Option b              | Stap uit die klas                                |
 | Option c              | Eet jou kos                                      |
@@ -2182,15 +2182,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T1-04-09-Q2: Word bank
 
-|                       | Afrikaans                                         |
-| --------------------- | ------------------------------------------------- |
-| Question              | Waar is my skoen___                               |
-| Option a ✔            | ?                                                 |
-| Option b              | .                                                 |
-| Option c              | !                                                 |
-| Answer                | ?                                                 |
-| Hint                  | Is dit 'n vraag?                                  |
-| Why (after answering) | Dit is 'n vraag, so dit eindig met 'n vraagteken. |
+|                       | Afrikaans                                          |
+| --------------------- | -------------------------------------------------- |
+| Question              | Waar is my skoen___                                |
+| Option a ✔            | ?                                                  |
+| Option b              | .                                                  |
+| Option c              | !                                                  |
+| Answer                | ?                                                  |
+| Hint                  | Is dit 'n vraag?                                   |
+| Why (after answering) | Dit is 'n vraag, dus eindig dit met 'n vraagteken. |
 
 The gap is shown as `___`.
 
@@ -2222,15 +2222,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T1-04-09-Q5: Choose one
 
-|                       | Afrikaans                                                   |
-| --------------------- | ----------------------------------------------------------- |
-| Question              | Watter woord moet 'n hoofletter kry?                        |
-| Option a ✔            | kaapstad                                                    |
-| Option b              | stad                                                        |
-| Option c              | see                                                         |
-| Answer                | kaapstad                                                    |
-| Hint                  | Watter een is die naam van 'n plek?                         |
-| Why (after answering) | Kaapstad is die naam van 'n plek, so dit kry 'n hoofletter. |
+|                       | Afrikaans                                                    |
+| --------------------- | ------------------------------------------------------------ |
+| Question              | Watter woord moet 'n hoofletter kry?                         |
+| Option a ✔            | kaapstad                                                     |
+| Option b              | stad                                                         |
+| Option c              | see                                                          |
+| Answer                | kaapstad                                                     |
+| Hint                  | Watter een is die naam van 'n plek?                          |
+| Why (after answering) | Kaapstad is die naam van 'n plek, dus kry dit 'n hoofletter. |
 
 ### AFRHL-G3-T1-04-09-Q6: True or false
 
@@ -2256,15 +2256,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T1-04-09-Q8: Choose one
 
-|                       | Afrikaans                                                                                |
-| --------------------- | ---------------------------------------------------------------------------------------- |
-| Question              | Watter sin is reg geskryf?                                                               |
-| Option a ✔            | Ma vra: "Waar is die tas?"                                                               |
-| Option b              | Ma vra: "Waar is die tas."                                                               |
-| Option c              | Ma vra: Waar is die tas?"                                                                |
-| Answer                | Ma vra: "Waar is die tas?"                                                               |
-| Hint                  | Ma vra iets. Kyk na die aanhalingstekens en die teken aan die einde.                     |
-| Why (after answering) | Ma vra 'n vraag, so daar is 'n vraagteken, en haar woorde staan tussen aanhalingstekens. |
+|                       | Afrikaans                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| Question              | Watter sin is reg geskryf?                                                                |
+| Option a ✔            | Ma vra: "Waar is die tas?"                                                                |
+| Option b              | Ma vra: "Waar is die tas."                                                                |
+| Option c              | Ma vra: Waar is die tas?"                                                                 |
+| Answer                | Ma vra: "Waar is die tas?"                                                                |
+| Hint                  | Ma vra iets. Kyk na die aanhalingstekens en die teken aan die einde.                      |
+| Why (after answering) | Ma vra 'n vraag, dus is daar 'n vraagteken, en haar woorde staan tussen aanhalingstekens. |
 
 ## AFRHL-G3-T1-04-10
 
@@ -2333,29 +2333,29 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T1-04-10-Q6: Word bank
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Een tak, baie ___.                              |
-| Option a ✔            | takke                                           |
-| Option b              | take                                            |
-| Option c              | taks                                            |
-| Answer                | takke                                           |
-| Hint                  | Die a in tak is kort. Wat gebeur met die k?     |
-| Why (after answering) | Tak het 'n kort a, so die k word dubbel: takke. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Een tak, baie ___.                               |
+| Option a ✔            | takke                                            |
+| Option b              | take                                             |
+| Option c              | taks                                             |
+| Answer                | takke                                            |
+| Hint                  | Die a in tak is kort. Wat gebeur met die k?      |
+| Why (after answering) | Tak het 'n kort a, dus word die k dubbel: takke. |
 
 The gap is shown as `___`.
 
 ### AFRHL-G3-T1-04-10-Q7: Word bank
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Een bus, twee ___.                              |
-| Option a ✔            | busse                                           |
-| Option b              | buse                                            |
-| Option c              | busses                                          |
-| Answer                | busse                                           |
-| Hint                  | Die u in bus is kort. Wat gebeur met die s?     |
-| Why (after answering) | Bus het 'n kort u, so die s word dubbel: busse. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Een bus, twee ___.                               |
+| Option a ✔            | busse                                            |
+| Option b              | buse                                             |
+| Option c              | busses                                           |
+| Answer                | busse                                            |
+| Hint                  | Die u in bus is kort. Wat gebeur met die s?      |
+| Why (after answering) | Bus het 'n kort u, dus word die s dubbel: busse. |
 
 The gap is shown as `___`.
 
@@ -2405,7 +2405,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                          |
 | --------------------- | ---------------------------------- |
-| Question              | Watter sin het reeds gebeur?       |
+| Question              | Watter sin vertel van gister?      |
 | Option a ✔            | Ek het gesing.                     |
 | Option b              | Ek sing.                           |
 | Option c              | Ek sal sing.                       |
@@ -2417,7 +2417,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                           |
 | --------------------- | ----------------------------------- |
-| Question              | Watter sin gaan nog gebeur?         |
+| Question              | Watter sin vertel van môre?         |
 | Option a ✔            | Hy sal swem.                        |
 | Option b              | Hy swem.                            |
 | Option c              | Hy het geswem.                      |
@@ -2429,7 +2429,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                                 |
 | --------------------- | --------------------------------------------------------- |
-| Question              | Watter sin gebeur nou?                                    |
+| Question              | Watter sin sê wat nou gebeur?                             |
 | Option a ✔            | Sy lees 'n boek.                                          |
 | Option b              | Sy het 'n boek gelees.                                    |
 | Option c              | Sy sal 'n boek lees.                                      |
@@ -2453,12 +2453,12 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T1-04-11-Q7: True or false
 
-|                       | Afrikaans                                                     |
-| --------------------- | ------------------------------------------------------------- |
-| Question              | "Ons het gespeel" is verlede tyd.                             |
-| Answer                | Waar                                                          |
-| Hint                  | Soek het en ge-.                                              |
-| Why (after answering) | Ons het gespeel: dit het reeds gebeur, so dit is verlede tyd. |
+|                       | Afrikaans                                                      |
+| --------------------- | -------------------------------------------------------------- |
+| Question              | "Ons het gespeel" is verlede tyd.                              |
+| Answer                | Waar                                                           |
+| Hint                  | Soek het en ge-.                                               |
+| Why (after answering) | Ons het gespeel: dit het reeds gebeur, dus is dit verlede tyd. |
 
 ### AFRHL-G3-T1-04-11-Q8: Choose one
 
@@ -2563,7 +2563,7 @@ The gap is shown as `___`.
 | Question              | Seekoei hoort onder die letter k.               |
 | Answer                | Onwaar                                          |
 | Hint                  | Kyk na die eerste letter, nie na die einde nie. |
-| Why (after answering) | Seekoei begin met s, so dit hoort onder s.      |
+| Why (after answering) | Seekoei begin met s, dus hoort dit onder s.     |
 
 ## AFRHL-G3-T2-02-01
 
@@ -3592,16 +3592,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-03-03-Q3: Choose one
 
-|                       | Afrikaans                                                 |
-| --------------------- | --------------------------------------------------------- |
-| Passage               | koek                                                      |
-| Question              | Hoekom het die koek gebrand?                              |
-| Option a ✔            | Ma het lank op die telefoon gepraat                       |
-| Option b              | Die oond was koud                                         |
-| Option c              | Oupa het dit gebak                                        |
-| Answer                | Ma het lank op die telefoon gepraat                       |
-| Hint                  | Wat het gebeur terwyl die koek in die oond was?           |
-| Why (after answering) | Ma het lank gepraat, so die koek was te lank in die oond. |
+|                       | Afrikaans                                                  |
+| --------------------- | ---------------------------------------------------------- |
+| Passage               | koek                                                       |
+| Question              | Hoekom het die koek gebrand?                               |
+| Option a ✔            | Ma het lank op die telefoon gepraat                        |
+| Option b              | Die oond was koud                                          |
+| Option c              | Oupa het dit gebak                                         |
+| Answer                | Ma het lank op die telefoon gepraat                        |
+| Hint                  | Wat het gebeur terwyl die koek in die oond was?            |
+| Why (after answering) | Ma het lank gepraat, dus was die koek te lank in die oond. |
 
 ### AFRHL-G3-T2-03-03-Q4: Choose one
 
@@ -3613,7 +3613,7 @@ The gap is shown as `___`.
 | Option b              | Dit is pienk                               |
 | Option c              | Dit is nat                                 |
 | Answer                | Die bokant is swart                        |
-| Hint                  | Lees die sin ná Ma die koek uithaal.       |
+| Hint                  | Lees wat gebeur nadat Ma die koek uithaal. |
 | Why (after answering) | Die bokant is swart omdat dit gebrand het. |
 
 ### AFRHL-G3-T2-03-03-Q5: Choose one
@@ -4130,16 +4130,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-03-08-Q6: Choose one
 
-|                       | Afrikaans                                           |
-| --------------------- | --------------------------------------------------- |
-| Passage               | kameelperd                                          |
-| Question              | Wat as niemand gehelp het nie?                      |
-| Option a ✔            | Kameelperd sou vasgesit het                         |
-| Option b              | Kameelperd sou gevlieg het                          |
-| Option c              | Die boom sou geval het                              |
-| Answer                | Kameelperd sou vasgesit het                         |
-| Hint                  | Kon Kameelperd self loskom?                         |
-| Why (after answering) | Hy kon nie self loskom nie, so hy sou vasgesit het. |
+|                       | Afrikaans                                            |
+| --------------------- | ---------------------------------------------------- |
+| Passage               | kameelperd                                           |
+| Question              | Wat as niemand gehelp het nie?                       |
+| Option a ✔            | Kameelperd sou vasgesit het                          |
+| Option b              | Kameelperd sou gevlieg het                           |
+| Option c              | Die boom sou geval het                               |
+| Answer                | Kameelperd sou vasgesit het                          |
+| Hint                  | Kon Kameelperd self loskom?                          |
+| Why (after answering) | Hy kon nie self loskom nie, dus sou hy vasgesit het. |
 
 ### AFRHL-G3-T2-03-08-Q7: Choose one
 
@@ -4159,7 +4159,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                                         |
 | --------------------- | ------------------------------------------------- |
 | Passage               | kameelperd                                        |
-| Question              | Hoe weet ons Kameelperd het verander?             |
+| Question              | Wat wys dat Kameelperd verander het?              |
 | Option a ✔            | Hy sê dankie en dat hulle mekaar nodig het        |
 | Option b              | Hy word korter                                    |
 | Option c              | Hy eet nie meer blare nie                         |
@@ -4183,15 +4183,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-04-07-Q2: Word bank
 
-|                       | Afrikaans                                         |
-| --------------------- | ------------------------------------------------- |
-| Question              | Hoe oud is Karabo se boetie___                    |
-| Option a ✔            | ?                                                 |
-| Option b              | .                                                 |
-| Option c              | !                                                 |
-| Answer                | ?                                                 |
-| Hint                  | Is dit 'n vraag?                                  |
-| Why (after answering) | Dit is 'n vraag, so dit eindig met 'n vraagteken. |
+|                       | Afrikaans                                          |
+| --------------------- | -------------------------------------------------- |
+| Question              | Hoe oud is Karabo se boetie___                     |
+| Option a ✔            | ?                                                  |
+| Option b              | .                                                  |
+| Option c              | !                                                  |
+| Answer                | ?                                                  |
+| Hint                  | Is dit 'n vraag?                                   |
+| Why (after answering) | Dit is 'n vraag, dus eindig dit met 'n vraagteken. |
 
 The gap is shown as `___`.
 
@@ -4211,15 +4211,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-04-07-Q4: Choose one
 
-|                       | Afrikaans                                               |
-| --------------------- | ------------------------------------------------------- |
-| Question              | Watter sin het die hoofletters reg?                     |
-| Option a ✔            | Lerato woon in Pretoria.                                |
-| Option b              | lerato woon in Pretoria.                                |
-| Option c              | Lerato woon in pretoria.                                |
-| Answer                | Lerato woon in Pretoria.                                |
-| Hint                  | Name van mense en plekke kry hoofletters.               |
-| Why (after answering) | Lerato en Pretoria is name, so albei kry 'n hoofletter. |
+|                       | Afrikaans                                                |
+| --------------------- | -------------------------------------------------------- |
+| Question              | Watter sin het die hoofletters reg?                      |
+| Option a ✔            | Lerato woon in Pretoria.                                 |
+| Option b              | lerato woon in Pretoria.                                 |
+| Option c              | Lerato woon in pretoria.                                 |
+| Answer                | Lerato woon in Pretoria.                                 |
+| Hint                  | Name van mense en plekke kry hoofletters.                |
+| Why (after answering) | Lerato en Pretoria is name, dus kry albei 'n hoofletter. |
 
 ### AFRHL-G3-T2-04-07-Q5: Choose one
 
@@ -4364,15 +4364,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-04-08-Q8: Choose one
 
-|                       | Afrikaans                                    |
-| --------------------- | -------------------------------------------- |
-| Question              | Mpho sing hard. Wat is hard?                 |
-| Option a ✔            | 'n Bywoord                                   |
-| Option b              | 'n Werkwoord                                 |
-| Option c              | 'n Selfstandige naamwoord                    |
-| Answer                | 'n Bywoord                                   |
-| Hint                  | Hard sê hoe Mpho sing.                       |
-| Why (after answering) | Hard sê hoe Mpho sing, so dit is 'n bywoord. |
+|                       | Afrikaans                                     |
+| --------------------- | --------------------------------------------- |
+| Question              | Mpho sing hard. Wat is hard?                  |
+| Option a ✔            | 'n Bywoord                                    |
+| Option b              | 'n Werkwoord                                  |
+| Option c              | 'n Selfstandige naamwoord                     |
+| Answer                | 'n Bywoord                                    |
+| Hint                  | Hard sê hoe Mpho sing.                        |
+| Why (after answering) | Hard sê hoe Mpho sing, dus is dit 'n bywoord. |
 
 ## AFRHL-G3-T2-04-09
 
@@ -4391,14 +4391,14 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-04-09-Q2: Word bank
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Een kat, twee ___.                              |
-| Option a ✔            | katte                                           |
-| Option b              | kate                                            |
-| Answer                | katte                                           |
-| Hint                  | Die a in kat is kort.                           |
-| Why (after answering) | Kat het 'n kort a, so die t word dubbel: katte. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Een kat, twee ___.                               |
+| Option a ✔            | katte                                            |
+| Option b              | kate                                             |
+| Answer                | katte                                            |
+| Hint                  | Die a in kat is kort.                            |
+| Why (after answering) | Kat het 'n kort a, dus word die t dubbel: katte. |
 
 The gap is shown as `___`.
 
@@ -4604,16 +4604,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-04-11-Q3: Choose one
 
-|                       | Afrikaans                                                         |
-| --------------------- | ----------------------------------------------------------------- |
-| Passage               | tumi                                                              |
-| Question              | Watter woord kort 'n hoofletter?                                  |
-| Option a ✔            | gister                                                            |
-| Option b              | ouma                                                              |
-| Option c              | krap                                                              |
-| Answer                | gister                                                            |
-| Hint                  | Kyk na die eerste woord van die nuus.                             |
-| Why (after answering) | Gister is die eerste woord van die sin, so dit kry 'n hoofletter. |
+|                       | Afrikaans                                                          |
+| --------------------- | ------------------------------------------------------------------ |
+| Passage               | tumi                                                               |
+| Question              | Watter woord kort 'n hoofletter?                                   |
+| Option a ✔            | gister                                                             |
+| Option b              | ouma                                                               |
+| Option c              | krap                                                               |
+| Answer                | gister                                                             |
+| Hint                  | Kyk na die eerste woord van die nuus.                              |
+| Why (after answering) | Gister is die eerste woord van die sin, dus kry dit 'n hoofletter. |
 
 ### AFRHL-G3-T2-04-11-Q4: Choose one
 
@@ -4960,15 +4960,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-02-02-Q7: Choose one
 
-|                       | Afrikaans                                                                    |
-| --------------------- | ---------------------------------------------------------------------------- |
-| Question              | Skape het een a. Hoekom?                                                     |
-| Option a ✔            | Die a is aan die einde van ska-                                              |
-| Option b              | Die woord is kort                                                            |
-| Option c              | Skape is diere                                                               |
-| Answer                | Die a is aan die einde van ska-                                              |
-| Hint                  | Klap die woord: ska-pe.                                                      |
-| Why (after answering) | Die lang a staan aan die einde van die lettergreep ska-, so een a is genoeg. |
+|                       | Afrikaans                                                                     |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Question              | Skape het een a. Hoekom?                                                      |
+| Option a ✔            | Die a is aan die einde van ska-                                               |
+| Option b              | Die woord is kort                                                             |
+| Option c              | Skape is diere                                                                |
+| Answer                | Die a is aan die einde van ska-                                               |
+| Hint                  | Klap die woord: ska-pe.                                                       |
+| Why (after answering) | Die lang a staan aan die einde van die lettergreep ska-, dus is een a genoeg. |
 
 ### AFRHL-G3-T3-02-02-Q8: Choose all that apply
 
@@ -4987,55 +4987,55 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-02-03-Q1: Word bank
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Een pot, twee ___.                              |
-| Option a ✔            | potte                                           |
-| Option b              | pots                                            |
-| Option c              | pottes                                          |
-| Answer                | potte                                           |
-| Hint                  | Die o in pot is kort.                           |
-| Why (after answering) | Pot het 'n kort o, so die t word dubbel: potte. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Een pot, twee ___.                               |
+| Option a ✔            | potte                                            |
+| Option b              | pots                                             |
+| Option c              | pottes                                           |
+| Answer                | potte                                            |
+| Hint                  | Die o in pot is kort.                            |
+| Why (after answering) | Pot het 'n kort o, dus word die t dubbel: potte. |
 
 The gap is shown as `___`.
 
 ### AFRHL-G3-T3-02-03-Q2: Word bank
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Een kop, twee ___.                              |
-| Option a ✔            | koppe                                           |
-| Option b              | kops                                            |
-| Option c              | koppes                                          |
-| Answer                | koppe                                           |
-| Hint                  | Die o in kop is kort.                           |
-| Why (after answering) | Kop het 'n kort o, so die p word dubbel: koppe. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Een kop, twee ___.                               |
+| Option a ✔            | koppe                                            |
+| Option b              | kops                                             |
+| Option c              | koppes                                           |
+| Answer                | koppe                                            |
+| Hint                  | Die o in kop is kort.                            |
+| Why (after answering) | Kop het 'n kort o, dus word die p dubbel: koppe. |
 
 The gap is shown as `___`.
 
 ### AFRHL-G3-T3-02-03-Q3: Choose one
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Wat is die meervoud van vis?                    |
-| Option a ✔            | visse                                           |
-| Option b              | vise                                            |
-| Option c              | viss                                            |
-| Answer                | visse                                           |
-| Hint                  | Die i in vis is kort.                           |
-| Why (after answering) | Vis het 'n kort i, so die s word dubbel: visse. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Wat is die meervoud van vis?                     |
+| Option a ✔            | visse                                            |
+| Option b              | vise                                             |
+| Option c              | viss                                             |
+| Answer                | visse                                            |
+| Hint                  | Die i in vis is kort.                            |
+| Why (after answering) | Vis het 'n kort i, dus word die s dubbel: visse. |
 
 ### AFRHL-G3-T3-02-03-Q4: Choose one
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Een bal, baie ...                               |
-| Option a ✔            | balle                                           |
-| Option b              | bals                                            |
-| Option c              | balles                                          |
-| Answer                | balle                                           |
-| Hint                  | Die a in bal is kort.                           |
-| Why (after answering) | Bal het 'n kort a, so die l word dubbel: balle. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Een bal, baie ...                                |
+| Option a ✔            | balle                                            |
+| Option b              | bals                                             |
+| Option c              | balles                                           |
+| Answer                | balle                                            |
+| Hint                  | Die a in bal is kort.                            |
+| Why (after answering) | Bal het 'n kort a, dus word die l dubbel: balle. |
 
 ### AFRHL-G3-T3-02-03-Q5: Make the word (letter tiles)
 
@@ -5052,12 +5052,12 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-02-03-Q6: True or false
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Die meervoud van hut is hutte.                  |
-| Answer                | Waar                                            |
-| Hint                  | Die u in hut is kort.                           |
-| Why (after answering) | Hut het 'n kort u, so die t word dubbel: hutte. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Die meervoud van hut is hutte.                   |
+| Answer                | Waar                                             |
+| Hint                  | Die u in hut is kort.                            |
+| Why (after answering) | Hut het 'n kort u, dus word die t dubbel: hutte. |
 
 ### AFRHL-G3-T3-02-03-Q7: Choose one
 
@@ -5275,12 +5275,12 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-02-05-Q8: True or false
 
-|                       | Afrikaans                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------- |
-| Question              | Die verkleinwoord van ring is rinkie.                                                 |
-| Answer                | Onwaar                                                                                |
-| Hint                  | Ring het net een lettergreep.                                                         |
-| Why (after answering) | Ring het een lettergreep, so dit kry -etjie: ringetjie. Net langer woorde kry -inkie. |
+|                       | Afrikaans                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| Question              | Die verkleinwoord van ring is rinkie.                                                  |
+| Answer                | Onwaar                                                                                 |
+| Hint                  | Ring het net een lettergreep.                                                          |
+| Why (after answering) | Ring het een lettergreep, dus kry dit -etjie: ringetjie. Net langer woorde kry -inkie. |
 
 ## AFRHL-G3-T3-02-06
 
@@ -5371,105 +5371,105 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-02-06-Q8: Choose all that apply
 
-|                       | Afrikaans                                    |
-| --------------------- | -------------------------------------------- |
-| Question              | Watter verkleinwoorde eindig op -pie?        |
-| Option a ✔            | raampie                                      |
-| Option b ✔            | duimpie                                      |
-| Option c              | muisie                                       |
-| Option d              | katjie                                       |
-| Answer                | raampie, duimpie                             |
-| Hint                  | Twee is reg. Watter woorde eindig op m?      |
-| Why (after answering) | Raam en duim eindig op m, so hulle kry -pie. |
+|                       | Afrikaans                                     |
+| --------------------- | --------------------------------------------- |
+| Question              | Watter verkleinwoorde eindig op -pie?         |
+| Option a ✔            | raampie                                       |
+| Option b ✔            | duimpie                                       |
+| Option c              | muisie                                        |
+| Option d              | katjie                                        |
+| Answer                | raampie, duimpie                              |
+| Hint                  | Twee is reg. Watter woorde eindig op m?       |
+| Why (after answering) | Raam en duim eindig op m, dus kry hulle -pie. |
 
 ## AFRHL-G3-T3-02-07
 
 ### AFRHL-G3-T3-02-07-Q1: Choose one
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Verkleinwoord van bus?                           |
-| Option a ✔            | bussie                                           |
-| Option b              | busie                                            |
-| Option c              | bustjie                                          |
-| Answer                | bussie                                           |
-| Hint                  | Die u in bus is kort.                            |
-| Why (after answering) | Bus het 'n kort u, so die s word dubbel: bussie. |
+|                       | Afrikaans                                         |
+| --------------------- | ------------------------------------------------- |
+| Question              | Verkleinwoord van bus?                            |
+| Option a ✔            | bussie                                            |
+| Option b              | busie                                             |
+| Option c              | bustjie                                           |
+| Answer                | bussie                                            |
+| Hint                  | Die u in bus is kort.                             |
+| Why (after answering) | Bus het 'n kort u, dus word die s dubbel: bussie. |
 
 ### AFRHL-G3-T3-02-07-Q2: Choose one
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Verkleinwoord van kas?                           |
-| Option a ✔            | kassie                                           |
-| Option b              | kasie                                            |
-| Option c              | kastjie                                          |
-| Answer                | kassie                                           |
-| Hint                  | Die a in kas is kort.                            |
-| Why (after answering) | Kas het 'n kort a, so die s word dubbel: kassie. |
+|                       | Afrikaans                                         |
+| --------------------- | ------------------------------------------------- |
+| Question              | Verkleinwoord van kas?                            |
+| Option a ✔            | kassie                                            |
+| Option b              | kasie                                             |
+| Option c              | kastjie                                           |
+| Answer                | kassie                                            |
+| Hint                  | Die a in kas is kort.                             |
+| Why (after answering) | Kas het 'n kort a, dus word die s dubbel: kassie. |
 
 ### AFRHL-G3-T3-02-07-Q3: Choose one
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Verkleinwoord van tak?                           |
-| Option a ✔            | takkie                                           |
-| Option b              | takie                                            |
-| Option c              | taktjie                                          |
-| Answer                | takkie                                           |
-| Hint                  | Die a in tak is kort.                            |
-| Why (after answering) | Tak het 'n kort a, so die k word dubbel: takkie. |
+|                       | Afrikaans                                         |
+| --------------------- | ------------------------------------------------- |
+| Question              | Verkleinwoord van tak?                            |
+| Option a ✔            | takkie                                            |
+| Option b              | takie                                             |
+| Option c              | taktjie                                           |
+| Answer                | takkie                                            |
+| Hint                  | Die a in tak is kort.                             |
+| Why (after answering) | Tak het 'n kort a, dus word die k dubbel: takkie. |
 
 ### AFRHL-G3-T3-02-07-Q4: Word bank
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Thandi dra 'n mooi geel ___.                     |
-| Option a ✔            | rokkie                                           |
-| Option b              | rokie                                            |
-| Option c              | roktjie                                          |
-| Answer                | rokkie                                           |
-| Hint                  | Rok + ie. Die o is kort.                         |
-| Why (after answering) | Rok het 'n kort o, so die k word dubbel: rokkie. |
+|                       | Afrikaans                                         |
+| --------------------- | ------------------------------------------------- |
+| Question              | Thandi dra 'n mooi geel ___.                      |
+| Option a ✔            | rokkie                                            |
+| Option b              | rokie                                             |
+| Option c              | roktjie                                           |
+| Answer                | rokkie                                            |
+| Hint                  | Rok + ie. Die o is kort.                          |
+| Why (after answering) | Rok het 'n kort o, dus word die k dubbel: rokkie. |
 
 The gap is shown as `___`.
 
 ### AFRHL-G3-T3-02-07-Q5: Word bank
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Die kind speel met haar ___.                     |
-| Option a ✔            | poppie                                           |
-| Option b              | popie                                            |
-| Option c              | poptjie                                          |
-| Answer                | poppie                                           |
-| Hint                  | Pop + ie. Die o is kort.                         |
-| Why (after answering) | Pop het 'n kort o, so die p word dubbel: poppie. |
+|                       | Afrikaans                                         |
+| --------------------- | ------------------------------------------------- |
+| Question              | Die kind speel met haar ___.                      |
+| Option a ✔            | poppie                                            |
+| Option b              | popie                                             |
+| Option c              | poptjie                                           |
+| Answer                | poppie                                            |
+| Hint                  | Pop + ie. Die o is kort.                          |
+| Why (after answering) | Pop het 'n kort o, dus word die p dubbel: poppie. |
 
 The gap is shown as `___`.
 
 ### AFRHL-G3-T3-02-07-Q6: Make the word (letter tiles)
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Maak die verkleinwoord van vis.                  |
-| Tile a                | vi                                               |
-| Tile b                | s                                                |
-| Tile c                | s                                                |
-| Tile d                | ie                                               |
-| Tile e                | e                                                |
-| Answer                | vissie                                           |
-| Hint                  | Die i in vis is kort. Hoeveel s'e het jy nodig?  |
-| Why (after answering) | Vis het 'n kort i, so die s word dubbel: vissie. |
+|                       | Afrikaans                                         |
+| --------------------- | ------------------------------------------------- |
+| Question              | Maak die verkleinwoord van vis.                   |
+| Tile a                | vi                                                |
+| Tile b                | s                                                 |
+| Tile c                | s                                                 |
+| Tile d                | ie                                                |
+| Tile e                | e                                                 |
+| Answer                | vissie                                            |
+| Hint                  | Die i in vis is kort. Hoeveel s'e het jy nodig?   |
+| Why (after answering) | Vis het 'n kort i, dus word die s dubbel: vissie. |
 
 ### AFRHL-G3-T3-02-07-Q7: True or false
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Die verkleinwoord van sak is sakie.              |
-| Answer                | Onwaar                                           |
-| Hint                  | Die a in sak is kort.                            |
-| Why (after answering) | Sak het 'n kort a, so die k word dubbel: sakkie. |
+|                       | Afrikaans                                         |
+| --------------------- | ------------------------------------------------- |
+| Question              | Die verkleinwoord van sak is sakie.               |
+| Answer                | Onwaar                                            |
+| Hint                  | Die a in sak is kort.                             |
+| Why (after answering) | Sak het 'n kort a, dus word die k dubbel: sakkie. |
 
 ### AFRHL-G3-T3-02-07-Q8: Choose all that apply
 
@@ -6079,16 +6079,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-03-02-Q6: Choose one
 
-|                       | Afrikaans                      |
-| --------------------- | ------------------------------ |
-| Passage               | wind                           |
-| Question              | Wat wys die wind is ondeund?   |
-| Option a ✔            | stout                          |
-| Option b              | blare                          |
-| Option c              | grond                          |
-| Answer                | stout                          |
-| Hint                  | Watter woord beskryf die wind? |
-| Why (after answering) | Stout wys die wind is ondeund. |
+|                       | Afrikaans                            |
+| --------------------- | ------------------------------------ |
+| Passage               | wind                                 |
+| Question              | Watter woord beteken hier 'ondeund'? |
+| Option a ✔            | stout                                |
+| Option b              | blare                                |
+| Option c              | grond                                |
+| Answer                | stout                                |
+| Hint                  | Watter woord beskryf die wind?       |
+| Why (after answering) | Stout wys dat die wind ondeund is.   |
 
 ### AFRHL-G3-T3-03-02-Q7: Choose one
 
@@ -6259,7 +6259,7 @@ The gap is shown as `___`.
 | Option d (place 4)    | Die klas maak sop.                                                                                       |
 | Answer                | Hulle haal die klippe uit. → Hulle plant die groente. → Slakke kom op die spinasie. → Die klas maak sop. |
 | Hint                  | Wat gebeur eerste in die tuin?                                                                           |
-| Why (after answering) | Eers die klippe, dan plant hulle, dan kom die slakke, en laaste maak hulle sop.                          |
+| Why (after answering) | Eers die klippe, dan plant hulle, dan kom die slakke, en laastens maak hulle sop.                        |
 
 ### AFRHL-G3-T3-03-04-Q4: Choose one
 
@@ -6284,7 +6284,7 @@ The gap is shown as `___`.
 | Option b              | Sy vang die slakke                                            |
 | Option c              | Sy pluk die spinasie                                          |
 | Answer                | Sy strooi eierdoppe                                           |
-| Hint                  | Wat doen Elmarie ná sy 'n plan het?                           |
+| Hint                  | Wat doen Elmarie nadat sy 'n plan kry?                        |
 | Why (after answering) | Sy strooi fyn eierdoppe om die plante, en die slakke bly weg. |
 
 ### AFRHL-G3-T3-03-04-Q6: Choose one
@@ -6482,13 +6482,13 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-03-07-Q5: True or false
 
-|                       | Afrikaans                                  |
-| --------------------- | ------------------------------------------ |
-| Passage               | woordeboek-k                               |
-| Question              | Krul is 'n seedier.                        |
-| Answer                | Onwaar                                     |
-| Hint                  | Lees die laaste reël.                      |
-| Why (after answering) | 'n Krul is 'n stukkie hare wat rond draai. |
+|                       | Afrikaans                                 |
+| --------------------- | ----------------------------------------- |
+| Passage               | woordeboek-k                              |
+| Question              | Krul is 'n seedier.                       |
+| Answer                | Onwaar                                    |
+| Hint                  | Lees die laaste reël.                     |
+| Why (after answering) | 'n Krul is 'n stukkie hare wat ronddraai. |
 
 ### AFRHL-G3-T3-03-07-Q6: Choose one
 
@@ -6518,15 +6518,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-03-07-Q8: Choose one
 
-|                       | Afrikaans                                                               |
-| --------------------- | ----------------------------------------------------------------------- |
-| Question              | Hoe kry jy 'n woord vinnig?                                             |
-| Option a ✔            | Gebruik die eerste letter                                               |
-| Option b              | Lees die hele boek                                                      |
-| Option c              | Kyk na die prente                                                       |
-| Answer                | Gebruik die eerste letter                                               |
-| Hint                  | Hoe is die woorde in 'n woordeboek gerangskik?                          |
-| Why (after answering) | Woorde staan in alfabetiese volgorde, so jy begin by die eerste letter. |
+|                       | Afrikaans                                                                |
+| --------------------- | ------------------------------------------------------------------------ |
+| Question              | Hoe kry jy 'n woord vinnig?                                              |
+| Option a ✔            | Gebruik die eerste letter                                                |
+| Option b              | Lees die hele boek                                                       |
+| Option c              | Kyk na die prente                                                        |
+| Answer                | Gebruik die eerste letter                                                |
+| Hint                  | Hoe is die woorde in 'n woordeboek gerangskik?                           |
+| Why (after answering) | Woorde staan in alfabetiese volgorde, dus begin jy by die eerste letter. |
 
 ## AFRHL-G3-T3-03-09
 
@@ -6746,31 +6746,31 @@ The gap is shown as `___`.
 | Option c              | Gaan huis toe, Sipho!                             |
 | Answer                | Waar woon Sipho?                                  |
 | Hint                  | 'n Vraagsin vra iets en eindig met 'n vraagteken. |
-| Why (after answering) | Waar woon Sipho? vra iets. Dit is 'n vraagsin.    |
+| Why (after answering) | 'Waar woon Sipho?' vra iets. Dit is 'n vraagsin.  |
 
 ### AFRHL-G3-T3-04-05-Q2: Choose one
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Watter sin is 'n bevelsin?                       |
-| Option a ✔            | Maak die deur toe.                               |
-| Option b              | Die deur is toe.                                 |
-| Option c              | Is die deur toe?                                 |
-| Answer                | Maak die deur toe.                               |
-| Hint                  | 'n Bevelsin sê vir iemand wat om te doen.        |
-| Why (after answering) | Maak die deur toe. sê vir iemand wat om te doen. |
+|                       | Afrikaans                                          |
+| --------------------- | -------------------------------------------------- |
+| Question              | Watter sin is 'n bevelsin?                         |
+| Option a ✔            | Maak die deur toe.                                 |
+| Option b              | Die deur is toe.                                   |
+| Option c              | Is die deur toe?                                   |
+| Answer                | Maak die deur toe.                                 |
+| Hint                  | 'n Bevelsin sê vir iemand wat om te doen.          |
+| Why (after answering) | 'Maak die deur toe.' sê vir iemand wat om te doen. |
 
 ### AFRHL-G3-T3-04-05-Q3: Choose one
 
-|                       | Afrikaans                                           |
-| --------------------- | --------------------------------------------------- |
-| Question              | Watter sin is 'n stelsin?                           |
-| Option a ✔            | Die hond slaap.                                     |
-| Option b              | Slaap, hond!                                        |
-| Option c              | Slaap die hond?                                     |
-| Answer                | Die hond slaap.                                     |
-| Hint                  | 'n Stelsin vertel iets.                             |
-| Why (after answering) | Die hond slaap. vertel net iets. Dit is 'n stelsin. |
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Question              | Watter sin is 'n stelsin?                             |
+| Option a ✔            | Die hond slaap.                                       |
+| Option b              | Slaap, hond!                                          |
+| Option c              | Slaap die hond?                                       |
+| Answer                | Die hond slaap.                                       |
+| Hint                  | 'n Stelsin vertel iets.                               |
+| Why (after answering) | 'Die hond slaap.' vertel net iets. Dit is 'n stelsin. |
 
 ### AFRHL-G3-T3-04-05-Q4: Choose one
 
@@ -6782,31 +6782,31 @@ The gap is shown as `___`.
 | Option c              | Stelsin                               |
 | Answer                | Bevelsin                              |
 | Hint                  | Sê die sin vir iemand wat om te doen? |
-| Why (after answering) | Sit stil! is 'n bevel.                |
+| Why (after answering) | 'Sit stil!' is 'n bevel.              |
 
 ### AFRHL-G3-T3-04-05-Q5: Choose one
 
-|                       | Afrikaans                                  |
-| --------------------- | ------------------------------------------ |
-| Question              | Is jy klaar? Watter soort sin?             |
-| Option a ✔            | Vraagsin                                   |
-| Option b              | Bevelsin                                   |
-| Option c              | Stelsin                                    |
-| Answer                | Vraagsin                                   |
-| Hint                  | Kyk na die teken aan die einde.            |
-| Why (after answering) | Is jy klaar? vra iets. Dit is 'n vraagsin. |
+|                       | Afrikaans                                    |
+| --------------------- | -------------------------------------------- |
+| Question              | Is jy klaar? Watter soort sin?               |
+| Option a ✔            | Vraagsin                                     |
+| Option b              | Bevelsin                                     |
+| Option c              | Stelsin                                      |
+| Answer                | Vraagsin                                     |
+| Hint                  | Kyk na die teken aan die einde.              |
+| Why (after answering) | 'Is jy klaar?' vra iets. Dit is 'n vraagsin. |
 
 ### AFRHL-G3-T3-04-05-Q6: Choose one
 
-|                       | Afrikaans                                     |
-| --------------------- | --------------------------------------------- |
-| Question              | Die son skyn. Watter soort sin?               |
-| Option a ✔            | Stelsin                                       |
-| Option b              | Vraagsin                                      |
-| Option c              | Bevelsin                                      |
-| Answer                | Stelsin                                       |
-| Hint                  | Vertel die sin net iets?                      |
-| Why (after answering) | Die son skyn. vertel iets. Dit is 'n stelsin. |
+|                       | Afrikaans                                       |
+| --------------------- | ----------------------------------------------- |
+| Question              | Die son skyn. Watter soort sin?                 |
+| Option a ✔            | Stelsin                                         |
+| Option b              | Vraagsin                                        |
+| Option c              | Bevelsin                                        |
+| Answer                | Stelsin                                         |
+| Hint                  | Vertel die sin net iets?                        |
+| Why (after answering) | 'Die son skyn.' vertel iets. Dit is 'n stelsin. |
 
 ### AFRHL-G3-T3-04-05-Q7: Choose one
 
@@ -6873,15 +6873,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-04-06-Q4: Choose one
 
-|                       | Afrikaans                                                   |
-| --------------------- | ----------------------------------------------------------- |
-| Question              | Watter woord kry 'n hoofletter?                             |
-| Option a ✔            | donderdag                                                   |
-| Option b              | oggend                                                      |
-| Option c              | winter                                                      |
-| Answer                | donderdag                                                   |
-| Hint                  | Dae van die week kry 'n hoofletter.                         |
-| Why (after answering) | Donderdag is 'n dag van die week, so dit kry 'n hoofletter. |
+|                       | Afrikaans                                                    |
+| --------------------- | ------------------------------------------------------------ |
+| Question              | Watter woord kry 'n hoofletter?                              |
+| Option a ✔            | donderdag                                                    |
+| Option b              | oggend                                                       |
+| Option c              | winter                                                       |
+| Answer                | donderdag                                                    |
+| Hint                  | Dae van die week kry 'n hoofletter.                          |
+| Why (after answering) | Donderdag is 'n dag van die week, dus kry dit 'n hoofletter. |
 
 ### AFRHL-G3-T3-04-06-Q5: True or false
 
@@ -6894,15 +6894,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-04-06-Q6: Word bank
 
-|                       | Afrikaans                                         |
-| --------------------- | ------------------------------------------------- |
-| Question              | Kan ek saam met julle speel___                    |
-| Option a ✔            | ?                                                 |
-| Option b              | .                                                 |
-| Option c              | ,                                                 |
-| Answer                | ?                                                 |
-| Hint                  | Vra die kind iets?                                |
-| Why (after answering) | Dit is 'n vraag, so dit eindig met 'n vraagteken. |
+|                       | Afrikaans                                          |
+| --------------------- | -------------------------------------------------- |
+| Question              | Kan ek saam met julle speel___                     |
+| Option a ✔            | ?                                                  |
+| Option b              | .                                                  |
+| Option c              | ,                                                  |
+| Answer                | ?                                                  |
+| Hint                  | Vra die kind iets?                                 |
+| Why (after answering) | Dit is 'n vraag, dus eindig dit met 'n vraagteken. |
 
 The gap is shown as `___`.
 
@@ -6920,16 +6920,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-04-06-Q8: Choose all that apply
 
-|                       | Afrikaans                                    |
-| --------------------- | -------------------------------------------- |
-| Question              | Watter sinne het die leestekens reg?         |
-| Option a ✔            | Help my!                                     |
-| Option b ✔            | Hoe laat is dit?                             |
-| Option c              | waar is ma.                                  |
-| Option d              | Ek, eet brood.                               |
-| Answer                | Help my!, Hoe laat is dit?                   |
-| Hint                  | Twee is reg.                                 |
-| Why (after answering) | Help my! en Hoe laat is dit? is reg geskryf. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Watter sinne het die leestekens reg?             |
+| Option a ✔            | Help my!                                         |
+| Option b ✔            | Hoe laat is dit?                                 |
+| Option c              | waar is ma.                                      |
+| Option d              | Ek, eet brood.                                   |
+| Answer                | Help my!, Hoe laat is dit?                       |
+| Hint                  | Twee is reg.                                     |
+| Why (after answering) | 'Help my!' en 'Hoe laat is dit?' is reg geskryf. |
 
 ## AFRHL-G3-T3-04-07
 
@@ -7247,15 +7247,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-04-10-Q1: Word bank
 
-|                       | Afrikaans                                       |
-| --------------------- | ----------------------------------------------- |
-| Question              | Een bok, twee ___.                              |
-| Option a ✔            | bokke                                           |
-| Option b              | boke                                            |
-| Option c              | boks                                            |
-| Answer                | bokke                                           |
-| Hint                  | Die o in bok is kort.                           |
-| Why (after answering) | Bok het 'n kort o, so die k word dubbel: bokke. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Een bok, twee ___.                               |
+| Option a ✔            | bokke                                            |
+| Option b              | boke                                             |
+| Option c              | boks                                             |
+| Answer                | bokke                                            |
+| Hint                  | Die o in bok is kort.                            |
+| Why (after answering) | Bok het 'n kort o, dus word die k dubbel: bokke. |
 
 The gap is shown as `___`.
 
@@ -7327,24 +7327,24 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-04-10-Q7: True or false
 
-|                       | Afrikaans                              |
-| --------------------- | -------------------------------------- |
-| Question              | Ons skryf hande met 'n d.              |
-| Answer                | Waar                                   |
-| Hint                  | Een hand, twee ...                     |
-| Why (after answering) | Hand eindig met d, so hande het ook d. |
+|                       | Afrikaans                               |
+| --------------------- | --------------------------------------- |
+| Question              | Ons skryf hande met 'n d.               |
+| Answer                | Waar                                    |
+| Hint                  | Een hand, twee ...                      |
+| Why (after answering) | Hand eindig met d, dus het hande ook d. |
 
 ### AFRHL-G3-T3-04-10-Q8: Choose one
 
-|                       | Afrikaans                                                      |
-| --------------------- | -------------------------------------------------------------- |
-| Question              | Hoekom eindig hond met d?                                      |
-| Option a ✔            | Honde het 'n d                                                 |
-| Option b              | Hond is 'n dier                                                |
-| Option c              | Dit klink soos t                                               |
-| Answer                | Honde het 'n d                                                 |
-| Hint                  | Sê die meervoud.                                               |
-| Why (after answering) | In die meervoud honde hoor ons die d, so ons skryf hond met d. |
+|                       | Afrikaans                                                       |
+| --------------------- | --------------------------------------------------------------- |
+| Question              | Hoekom eindig hond met d?                                       |
+| Option a ✔            | Honde het 'n d                                                  |
+| Option b              | Hond is 'n dier                                                 |
+| Option c              | Dit klink soos t                                                |
+| Answer                | Honde het 'n d                                                  |
+| Hint                  | Sê die meervoud.                                                |
+| Why (after answering) | In die meervoud honde hoor ons die d, dus skryf ons hond met d. |
 
 ## AFRHL-G3-T3-04-12
 
@@ -7418,7 +7418,7 @@ The gap is shown as `___`.
 | Option c              | boom                                           |
 | Answer                | bal                                            |
 | Hint                  | Al drie begin met b. Kyk na die tweede letter. |
-| Why (after answering) | Ba- kom voor be- en bo-, so bal staan eerste.  |
+| Why (after answering) | Ba- kom voor be- en bo-, dus staan bal eerste. |
 
 ### AFRHL-G3-T3-04-12-Q7: Choose one
 
@@ -7522,15 +7522,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-01-01-Q7: Choose one
 
-|                       | Afrikaans                                           |
-| --------------------- | --------------------------------------------------- |
-| Question              | Watter een is 'n stelling?                          |
-| Option a ✔            | Die trein is laat.                                  |
-| Option b              | Is die trein laat?                                  |
-| Option c              | Kyk na die trein!                                   |
-| Answer                | Die trein is laat.                                  |
-| Hint                  | 'n Stelling vertel iets.                            |
-| Why (after answering) | Die trein is laat. vertel iets: dit is 'n stelling. |
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Question              | Watter een is 'n stelling?                            |
+| Option a ✔            | Die trein is laat.                                    |
+| Option b              | Is die trein laat?                                    |
+| Option c              | Kyk na die trein!                                     |
+| Answer                | Die trein is laat.                                    |
+| Hint                  | 'n Stelling vertel iets.                              |
+| Why (after answering) | 'Die trein is laat.' vertel iets: dit is 'n stelling. |
 
 ### AFRHL-G3-T4-01-01-Q8: True or false
 
@@ -7675,12 +7675,12 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-02-02-Q3: True or false
 
-|                       | Afrikaans                                                 |
-| --------------------- | --------------------------------------------------------- |
-| Question              | In ta-fel is ta oop.                                      |
-| Answer                | Waar                                                      |
-| Hint                  | Eindig ta met 'n vokaal?                                  |
-| Why (after answering) | Ta eindig met die vokaal a, so dit is 'n oop lettergreep. |
+|                       | Afrikaans                                                  |
+| --------------------- | ---------------------------------------------------------- |
+| Question              | In ta-fel is ta oop.                                       |
+| Answer                | Waar                                                       |
+| Hint                  | Eindig ta met 'n vokaal?                                   |
+| Why (after answering) | Ta eindig met die vokaal a, dus is dit 'n oop lettergreep. |
 
 ### AFRHL-G3-T4-02-02-Q4: True or false
 
@@ -7717,15 +7717,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-02-02-Q7: Choose one
 
-|                       | Afrikaans                                                     |
-| --------------------- | ------------------------------------------------------------- |
-| Question              | Hoekom het bome net een o?                                    |
-| Option a ✔            | Bo- is 'n oop lettergreep                                     |
-| Option b              | Die woord is kort                                             |
-| Option c              | Ons hoor 'n kort o                                            |
-| Answer                | Bo- is 'n oop lettergreep                                     |
-| Hint                  | Verdeel die woord: bo-me.                                     |
-| Why (after answering) | In 'n oop lettergreep is die vokaal lank, so een o is genoeg. |
+|                       | Afrikaans                                                      |
+| --------------------- | -------------------------------------------------------------- |
+| Question              | Hoekom het bome net een o?                                     |
+| Option a ✔            | Bo- is 'n oop lettergreep                                      |
+| Option b              | Die woord is kort                                              |
+| Option c              | Ons hoor 'n kort o                                             |
+| Answer                | Bo- is 'n oop lettergreep                                      |
+| Hint                  | Verdeel die woord: bo-me.                                      |
+| Why (after answering) | In 'n oop lettergreep is die vokaal lank, dus is een o genoeg. |
 
 ### AFRHL-G3-T4-02-02-Q8: Choose all that apply
 
@@ -7798,12 +7798,12 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-02-03-Q5: True or false
 
-|                       | Afrikaans                                                       |
-| --------------------- | --------------------------------------------------------------- |
-| Question              | Reën kry 'n deelteken.                                          |
-| Answer                | Waar                                                            |
-| Hint                  | Sê die woord: re-ën.                                            |
-| Why (after answering) | Reën: die ë begin 'n nuwe lettergreep, so dit kry 'n deelteken. |
+|                       | Afrikaans                                                        |
+| --------------------- | ---------------------------------------------------------------- |
+| Question              | Reën kry 'n deelteken.                                           |
+| Answer                | Waar                                                             |
+| Hint                  | Sê die woord: re-ën.                                             |
+| Why (after answering) | Reën: die ë begin 'n nuwe lettergreep, dus kry dit 'n deelteken. |
 
 ### AFRHL-G3-T4-02-03-Q6: Choose one
 
@@ -8196,17 +8196,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-03-02-Q4: Put in order
 
-|                       | Afrikaans                                                                                                         |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Passage               | beursie                                                                                                           |
-| Question              | Sit die gebeure in volgorde.                                                                                      |
-| Option a (place 1)    | Hulle kry 'n beursie.                                                                                             |
-| Option b (place 2)    | Ricardo wil lekkers koop.                                                                                         |
-| Option c (place 3)    | Hulle stap na Rosestraat.                                                                                         |
-| Option d (place 4)    | Mevrou Dlamini is bly.                                                                                            |
-| Answer                | Hulle kry 'n beursie. → Ricardo wil lekkers koop. → Hulle stap na Rosestraat. → Mevrou Dlamini is bly.            |
-| Hint                  | Wat gebeur eerste?                                                                                                |
-| Why (after answering) | Eers kry hulle die beursie, dan wil Ricardo lekkers koop, dan stap hulle soontoe en laaste is Mevrou Dlamini bly. |
+|                       | Afrikaans                                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage               | beursie                                                                                                             |
+| Question              | Sit die gebeure in volgorde.                                                                                        |
+| Option a (place 1)    | Hulle kry 'n beursie.                                                                                               |
+| Option b (place 2)    | Ricardo wil lekkers koop.                                                                                           |
+| Option c (place 3)    | Hulle stap na Rosestraat.                                                                                           |
+| Option d (place 4)    | Mevrou Dlamini is bly.                                                                                              |
+| Answer                | Hulle kry 'n beursie. → Ricardo wil lekkers koop. → Hulle stap na Rosestraat. → Mevrou Dlamini is bly.              |
+| Hint                  | Wat gebeur eerste?                                                                                                  |
+| Why (after answering) | Eers kry hulle die beursie, dan wil Ricardo lekkers koop, dan stap hulle soontoe en laastens is Mevrou Dlamini bly. |
 
 ### AFRHL-G3-T4-03-02-Q5: Choose one
 
@@ -8323,16 +8323,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-03-04-Q6: Choose one
 
-|                       | Afrikaans                                                          |
-| --------------------- | ------------------------------------------------------------------ |
-| Passage               | rusoord                                                            |
-| Question              | Wat wys dit is vir grootmense?                                     |
-| Option a ✔            | Kinders onder 12 nie toegelaat nie                                 |
-| Option b              | 'n Warm swembad                                                    |
-| Option c              | In die berge                                                       |
-| Answer                | Kinders onder 12 nie toegelaat nie                                 |
-| Hint                  | Wie mag nie kom nie?                                               |
-| Why (after answering) | Kinders onder 12 word nie toegelaat nie, so dit is vir grootmense. |
+|                       | Afrikaans                                                           |
+| --------------------- | ------------------------------------------------------------------- |
+| Passage               | rusoord                                                             |
+| Question              | Wat wys dis net vir grootmense?                                     |
+| Option a ✔            | Kinders onder 12 nie toegelaat nie                                  |
+| Option b              | 'n Warm swembad                                                     |
+| Option c              | In die berge                                                        |
+| Answer                | Kinders onder 12 nie toegelaat nie                                  |
+| Hint                  | Wie mag nie kom nie?                                                |
+| Why (after answering) | Kinders onder 12 word nie toegelaat nie, dus is dit vir grootmense. |
 
 ### AFRHL-G3-T4-03-04-Q7: Choose one
 
@@ -8416,16 +8416,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-03-05-Q5: Choose one
 
-|                       | Afrikaans                                  |
-| --------------------- | ------------------------------------------ |
-| Passage               | hek                                        |
-| Question              | Hoe voel Oom Karel die oggend?             |
-| Option a ✔            | Bekommerd                                  |
-| Option b              | Baie bly                                   |
-| Option c              | Lui                                        |
-| Answer                | Bekommerd                                  |
-| Hint                  | Hy sien die kraal is leeg.                 |
-| Why (after answering) | Sy skape is weg, so hy is seker bekommerd. |
+|                       | Afrikaans                                   |
+| --------------------- | ------------------------------------------- |
+| Passage               | hek                                         |
+| Question              | Hoe voel Oom Karel die oggend?              |
+| Option a ✔            | Bekommerd                                   |
+| Option b              | Baie bly                                    |
+| Option c              | Lui                                         |
+| Answer                | Bekommerd                                   |
+| Hint                  | Hy sien die kraal is leeg.                  |
+| Why (after answering) | Sy skape is weg, dus is hy seker bekommerd. |
 
 ### AFRHL-G3-T4-03-05-Q6: Choose one
 
@@ -8452,16 +8452,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-03-05-Q8: Choose one
 
-|                       | Afrikaans                                                                         |
-| --------------------- | --------------------------------------------------------------------------------- |
-| Passage               | hek                                                                               |
-| Question              | Wat leer ons uit die storie?                                                      |
-| Option a ✔            | Doen jou werk, al is jy moeg                                                      |
-| Option b              | Skape hou van modder                                                              |
-| Option c              | Riviere is lekker                                                                 |
-| Answer                | Doen jou werk, al is jy moeg                                                      |
-| Hint                  | Wat het gebeur omdat Oom Karel nie die hek toegemaak het nie?                     |
-| Why (after answering) | Een klein vergeet het groot moeite gegee. Ons moet ons werk doen, al is ons moeg. |
+|                       | Afrikaans                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| Passage               | hek                                                                                      |
+| Question              | Wat leer ons uit die storie?                                                             |
+| Option a ✔            | Doen jou werk, al is jy moeg                                                             |
+| Option b              | Skape hou van modder                                                                     |
+| Option c              | Riviere is lekker                                                                        |
+| Answer                | Doen jou werk, al is jy moeg                                                             |
+| Hint                  | Wat het gebeur omdat Oom Karel nie die hek toegemaak het nie?                            |
+| Why (after answering) | Een klein vergissing het baie moeite veroorsaak. Ons moet ons werk doen, al is ons moeg. |
 
 ## AFRHL-G3-T4-03-06
 
@@ -8577,7 +8577,7 @@ The gap is shown as `___`.
 | Option d (place 4)    | Sny dit in twee.                                                                        |
 | Answer                | Smeer botter op die brood. → Sit kaas op. → Sit die ander sny bo-op. → Sny dit in twee. |
 | Hint                  | Hoe maak jy 'n toebroodjie?                                                             |
-| Why (after answering) | Eers botter, dan kaas, dan die ander sny, en laaste sny jy dit.                         |
+| Why (after answering) | Eers botter, dan kaas, dan die ander sny, en laastens sny jy dit.                       |
 
 ### AFRHL-G3-T4-04-06-Q2: Choose one
 
@@ -8586,7 +8586,7 @@ The gap is shown as `___`.
 | Passage               | teks-boom                                       |
 | Question              | Watter opskrif pas die beste?                   |
 | Option a ✔            | Hoe om 'n boom te plant                         |
-| Option b              | Die gunsteling kos                              |
+| Option b              | My gunstelingkos                                |
 | Option c              | Die weer vandag                                 |
 | Answer                | Hoe om 'n boom te plant                         |
 | Hint                  | Waaroor gaan al die sinne?                      |
@@ -8709,7 +8709,7 @@ The gap is shown as `___`.
 | Option c              | ?                                                                  |
 | Answer                | !                                                                  |
 | Hint                  | Dit is 'n waarskuwing. Die volgende woord begin met 'n hoofletter. |
-| Why (after answering) | Pas op! is 'n waarskuwing, so ons gebruik 'n uitroepteken.         |
+| Why (after answering) | 'Pas op!' is 'n waarskuwing, dus gebruik ons 'n uitroepteken.      |
 
 The gap is shown as `___`.
 
@@ -8763,15 +8763,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-04-07-Q8: Word bank
 
-|                       | Afrikaans                                              |
-| --------------------- | ------------------------------------------------------ |
-| Question              | Wanneer begin die vakansie___                          |
-| Option a ✔            | ?                                                      |
-| Option b              | .                                                      |
-| Option c              | !                                                      |
-| Answer                | ?                                                      |
-| Hint                  | Begin die sin met 'n vraagwoord?                       |
-| Why (after answering) | Wanneer vra iets, so die sin eindig met 'n vraagteken. |
+|                       | Afrikaans                                               |
+| --------------------- | ------------------------------------------------------- |
+| Question              | Wanneer begin die vakansie___                           |
+| Option a ✔            | ?                                                       |
+| Option b              | .                                                       |
+| Option c              | !                                                       |
+| Answer                | ?                                                       |
+| Hint                  | Begin die sin met 'n vraagwoord?                        |
+| Why (after answering) | Wanneer vra iets, dus eindig die sin met 'n vraagteken. |
 
 The gap is shown as `___`.
 
@@ -9120,25 +9120,25 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-04-11-Q4: Choose one
 
-|                       | Afrikaans                         |
-| --------------------- | --------------------------------- |
-| Question              | Wat kom eerste: muis of maan?     |
-| Option a ✔            | maan                              |
-| Option b              | muis                              |
-| Answer                | maan                              |
-| Hint                  | Kyk na die tweede letter: a en u. |
-| Why (after answering) | a kom voor u, so maan kom eerste. |
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Wat kom eerste: muis of maan?      |
+| Option a ✔            | maan                               |
+| Option b              | muis                               |
+| Answer                | maan                               |
+| Hint                  | Kyk na die tweede letter: a en u.  |
+| Why (after answering) | a kom voor u, dus kom maan eerste. |
 
 ### AFRHL-G3-T4-04-11-Q5: Choose one
 
-|                       | Afrikaans                         |
-| --------------------- | --------------------------------- |
-| Question              | Wat kom eerste: bord of brood?    |
-| Option a ✔            | bord                              |
-| Option b              | brood                             |
-| Answer                | bord                              |
-| Hint                  | Kyk na die tweede letter: o en r. |
-| Why (after answering) | o kom voor r, so bord kom eerste. |
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Wat kom eerste: bord of brood?     |
+| Option a ✔            | bord                               |
+| Option b              | brood                              |
+| Answer                | bord                               |
+| Hint                  | Kyk na die tweede letter: o en r.  |
+| Why (after answering) | o kom voor r, dus kom bord eerste. |
 
 ### AFRHL-G3-T4-04-11-Q6: True or false
 

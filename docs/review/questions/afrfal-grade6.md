@@ -688,7 +688,7 @@ Written for this app, not copied from a book.
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | Passage                  | t1-tuinberig                                                                                                                    |
 | Question                 | Hoekom het die fotograaf waarskynlik juis leerders met modderige hande en 'n groot pampoen afgeneem?                            |
-| Option a                 | Omdat die leerders die pampoen na die foto by die skool wou verkoop                                                             |
+| Option a                 | Omdat die leerders die pampoen ná die foto by die skool wou verkoop                                                             |
 | Option b                 | Omdat die skool nie skoon klere vir die leerders gehad het nie                                                                  |
 | Option c ✔               | Omdat dit wys dat die leerders se harde werk iets goeds opgelewer het                                                           |
 | Option d                 | Omdat die berig oor 'n kompetisie vir die grootste pampoen gaan                                                                 |
@@ -1370,7 +1370,7 @@ The gap is shown as `___`.
 | Option d              | son-skyn                                                                      |
 | Answer                | see-eend                                                                      |
 | Hint                  | As twee dele van 'n woord met dieselfde klinker bots, sit ons 'n koppelteken. |
-| Why (after answering) | See + eend: twee e's bots, so ons skryf see-eend.                             |
+| Why (after answering) | See + eend: twee e's bots. Daarom skryf ons see-eend.                         |
 
 ### AFRFAL-G6-T1-04-02-Q4: Choose one
 
@@ -1816,7 +1816,7 @@ The gap is shown as `___`.
 | Question                            | Watter sin is 'n metafoor?                                                                                                                         |
 | Option a ✔                          | Ouma se tuin is 'n reënboog in die lente.                                                                                                          |
 | Option b                            | Ouma se tuin is so kleurryk soos 'n reënboog.                                                                                                      |
-| Option c                            | Die blomme in ouma se tuin knik vir die son.                                                                                                       |
+| Option c                            | Die blomme in Ouma se tuin knik vir die son.                                                                                                       |
 | Option d                            | Ouma se tuin het blomme in baie kleure.                                                                                                            |
 | Answer                              | Ouma se tuin is 'n reënboog in die lente.                                                                                                          |
 | Hint                                | 'n Metafoor sê een ding IS 'n ander ding, sonder 'soos'.                                                                                           |
@@ -2305,17 +2305,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G6-T2-02-04-Q2: Choose one
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Passage               | t2-weer                                          |
-| Question              | Hoe is Durban en Johannesburg se weer dieselfde? |
-| Option a ✔            | Albei is sonnig.                                 |
-| Option b              | Albei is reënerig.                               |
-| Option c              | Albei is bewolk.                                 |
-| Option d              | Albei het ryp.                                   |
-| Answer                | Albei is sonnig.                                 |
-| Hint                  | Kyk na die weer by albei stede.                  |
-| Why (after answering) | Albei stede is sonnig. Durban is egter warmer.   |
+|                       | Afrikaans                                                |
+| --------------------- | -------------------------------------------------------- |
+| Passage               | t2-weer                                                  |
+| Question              | Wat is dieselfde aan die weer in Durban en Johannesburg? |
+| Option a ✔            | Albei is sonnig.                                         |
+| Option b              | Albei is reënerig.                                       |
+| Option c              | Albei is bewolk.                                         |
+| Option d              | Albei het ryp.                                           |
+| Answer                | Albei is sonnig.                                         |
+| Hint                  | Kyk na die weer by albei stede.                          |
+| Why (after answering) | Albei stede is sonnig. Durban is egter warmer.           |
 
 ### AFRFAL-G6-T2-02-04-Q3: Choose one
 
@@ -2483,7 +2483,7 @@ The gap is shown as `___`.
 | Option c                   | jy                                                                                                                                            |
 | Answer                     | joune                                                                                                                                         |
 | Hint                       | Neo praat met Lebo. Watter vorm staan alleen aan die einde van die sin?                                                                       |
-| Why (after answering)      | Joune is 'n besitlike voornaamwoord: die boek is Lebo s'n, so Neo sê 'dit is joune'.                                                          |
+| Why (after answering)      | Joune is 'n besitlike voornaamwoord: die boek is Lebo s'n. Dus sê Neo 'dit is joune'.                                                         |
 | Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
 | Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
 
@@ -2661,14 +2661,14 @@ The gap is shown as `___`.
 
 ### AFRFAL-G6-T2-04-02-Q4: Word bank
 
-|                       | Afrikaans                                                                  |
-| --------------------- | -------------------------------------------------------------------------- |
-| Question              | Kyk, ___ maan is vol vanaand!                                              |
-| Option a ✔            | die                                                                        |
-| Option b              | 'n                                                                         |
-| Answer                | die                                                                        |
-| Hint                  | Daar is net een maan.                                                      |
-| Why (after answering) | Ons praat van een bepaalde maan, so ons gebruik die bepaalde lidwoord die. |
+|                       | Afrikaans                                                                      |
+| --------------------- | ------------------------------------------------------------------------------ |
+| Question              | Kyk, ___ maan is vol vanaand!                                                  |
+| Option a ✔            | die                                                                            |
+| Option b              | 'n                                                                             |
+| Answer                | die                                                                            |
+| Hint                  | Daar is net een maan.                                                          |
+| Why (after answering) | Ons praat van een bepaalde maan. Daarom gebruik ons die bepaalde lidwoord die. |
 
 The gap is shown as `___`.
 
@@ -2822,19 +2822,19 @@ The gap is shown as `___`.
 
 ### AFRFAL-G6-T2-04-03-Q7: Choose one
 
-|                          | Afrikaans                                                                                                                           |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Question                 | In 'n woordeboek staan woorde in alfabetiese volgorde. Watter woord staan tussen 'lamp' en 'lepel'?                                 |
-| Option a                 | laai                                                                                                                                |
-| Option b                 | lig                                                                                                                                 |
-| Option c                 | loop                                                                                                                                |
-| Option d ✔               | leer                                                                                                                                |
-| Answer                   | leer                                                                                                                                |
-| Hint                     | Al die woorde begin met l. Vergelyk die tweede en derde letters.                                                                    |
-| Why (after answering)    | La- kom voor le-, so leer kom ná lamp. Lee- kom voor lep-, so leer kom voor lepel. Laai kom voor lamp, en lig en loop kom ná lepel. |
-| Mix-up if a: ALPHA_ORDER | Kyk net na die eerste letter, en nie na die tweede of derde letter as woorde met dieselfde letters begin nie.                       |
-| Mix-up if b: ALPHA_ORDER | Kyk net na die eerste letter, en nie na die tweede of derde letter as woorde met dieselfde letters begin nie.                       |
-| Mix-up if c: ALPHA_ORDER | Kyk net na die eerste letter, en nie na die tweede of derde letter as woorde met dieselfde letters begin nie.                       |
+|                          | Afrikaans                                                                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | In 'n woordeboek staan woorde in alfabetiese volgorde. Watter woord staan tussen 'lamp' en 'lepel'?                                   |
+| Option a                 | laai                                                                                                                                  |
+| Option b                 | lig                                                                                                                                   |
+| Option c                 | loop                                                                                                                                  |
+| Option d ✔               | leer                                                                                                                                  |
+| Answer                   | leer                                                                                                                                  |
+| Hint                     | Al die woorde begin met l. Vergelyk die tweede en derde letters.                                                                      |
+| Why (after answering)    | La- kom voor le-. Dus kom leer ná lamp. Lee- kom voor lep-. Dus kom leer voor lepel. Laai kom voor lamp, en lig en loop kom ná lepel. |
+| Mix-up if a: ALPHA_ORDER | Kyk net na die eerste letter, en nie na die tweede of derde letter as woorde met dieselfde letters begin nie.                         |
+| Mix-up if b: ALPHA_ORDER | Kyk net na die eerste letter, en nie na die tweede of derde letter as woorde met dieselfde letters begin nie.                         |
+| Mix-up if c: ALPHA_ORDER | Kyk net na die eerste letter, en nie na die tweede of derde letter as woorde met dieselfde letters begin nie.                         |
 
 ### AFRFAL-G6-T2-04-03-Q8: True or false
 
@@ -2949,7 +2949,7 @@ The gap is shown as `___`.
 | Option d                           | Die slot van die kas is stukkend.                                                                             |
 | Answer                             | Aan die slot van die storie is almal bly.                                                                     |
 | Hint                               | Lees elke sin. Watter betekenis van 'slot' pas in elkeen?                                                     |
-| Why (after answering)              | In die tweede sin is die slot die einde van die storie. In die ander sinne hou 'n slot iets toe.              |
+| Why (after answering)              | In die sin oor die storie is die slot die einde daarvan. In die ander sinne hou 'n slot iets toe.             |
 | Mix-up if b: HOMONYM_OTHER_MEANING | Kies 'n ander betekenis van 'n woord wat meer as een betekenis het, nie die betekenis wat in die sin pas nie. |
 | Mix-up if c: HOMONYM_OTHER_MEANING | Kies 'n ander betekenis van 'n woord wat meer as een betekenis het, nie die betekenis wat in die sin pas nie. |
 | Mix-up if d: HOMONYM_OTHER_MEANING | Kies 'n ander betekenis van 'n woord wat meer as een betekenis het, nie die betekenis wat in die sin pas nie. |
@@ -3604,14 +3604,14 @@ The gap is shown as `___`.
 | Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
 | Mix-up if d: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
 
-### AFRFAL-G6-T3-04-01-Q2: Choose one
+### AFRFAL-G6-T3-04-01-Q2v2: Choose one
 
 |                                   | Afrikaans                                                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Question                          | 'Die brief is deur Ouma geskryf.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd? |
 | Option a ✔                        | Ouma het die brief geskryf.                                                                                 |
 | Option b                          | Ouma skryf die brief.                                                                                       |
-| Option c                          | Die brief het Ouma geskryf.                                                                                 |
+| Option c                          | Die brief is Ouma geskryf.                                                                                  |
 | Option d                          | Ouma word deur die brief geskryf.                                                                           |
 | Answer                            | Ouma het die brief geskryf.                                                                                 |
 | Hint                              | Ouma (die doener) kom eerste. 'Is ... geskryf' is verlede tyd.                                              |
@@ -3718,12 +3718,13 @@ The gap is shown as `___`.
 
 ## AFRFAL-G6-T3-04-02
 
-### AFRFAL-G6-T3-04-02-Q1: Spell it
+### AFRFAL-G6-T3-04-02-Q1v2: Spell it
 
 |                       | Afrikaans                                                      |
 | --------------------- | -------------------------------------------------------------- |
 | Question              | Skryf een woord vir: iemand wat boeke skryf.                   |
 | Answer                | skrywer                                                        |
+| Also accepted         | outeur, skryfster                                              |
 | Hint                  | Watter werker se naam pas hier? Dink aan wat die persoon doen. |
 | Why (after answering) | 'n Skrywer is iemand wat boeke skryf.                          |
 
@@ -3823,7 +3824,7 @@ The gap is shown as `___`.
 | Option c ✔                     | want                                                                                                                                                     |
 | Answer                         | want                                                                                                                                                     |
 | Hint                           | Lees die sin met elke woord. Hoe hang die twee dele saam?                                                                                                |
-| Why (after answering)          | Want gee 'n rede: hulle bly binne, want dit reën. Ná 'want' bly die woordorde gewoon, so dit is 'n saamgestelde sin.                                     |
+| Why (after answering)          | Want gee 'n rede: hulle bly binne, want dit reën. Ná 'want' bly die woordorde gewoon. Dus is dit 'n saamgestelde sin.                                    |
 | Mix-up if a: CONJUNCTION_MIXED | Kies 'n voegwoord of verbindingswoord wat nie die verband tussen die twee dele wys nie (en = byvoeg, maar = teenstelling, want = rede, daarom = gevolg). |
 | Mix-up if b: CONJUNCTION_MIXED | Kies 'n voegwoord of verbindingswoord wat nie die verband tussen die twee dele wys nie (en = byvoeg, maar = teenstelling, want = rede, daarom = gevolg). |
 
@@ -3946,7 +3947,7 @@ The gap is shown as `___`.
 | Option b                             | ly                                                                                                     |
 | Answer                               | lei                                                                                                    |
 | Hint                                 | Die twee woorde klink dieselfde, maar word anders gespel.                                              |
-| Why (after answering)                | Lei beteken om iemand te wys waarheen om te gaan. Ly (seer kry) klink dieselfde: hulle is homofone.    |
+| Why (after answering)                | Lei beteken om iemand te wys waarheen om te gaan. Ly (seerkry) klink dieselfde: hulle is homofone.     |
 | Mix-up if b: HOMONYM_HOMOPHONE_MIXED | Verwar homonieme (dieselfde woord, ander betekenis) en homofone (klink dieselfde, word anders gespel). |
 
 The gap is shown as `___`.
@@ -4333,14 +4334,14 @@ The gap is shown as `___`.
 | Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).                                                            |
 | Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).                                                            |
 
-### AFRFAL-G6-T3-04-05-Q9: Choose one
+### AFRFAL-G6-T3-04-05-Q9v2: Choose one
 
 |                                   | Afrikaans                                                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Question                          | 'Die bal is deur Themba geskop.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd?  |
 | Option a                          | Themba skop die bal.                                                                                        |
 | Option b ✔                        | Themba het die bal geskop.                                                                                  |
-| Option c                          | Die bal het Themba geskop.                                                                                  |
+| Option c                          | Die bal is Themba geskop.                                                                                   |
 | Option d                          | Themba is deur die bal geskop.                                                                              |
 | Answer                            | Themba het die bal geskop.                                                                                  |
 | Hint                              | Wie staan ná 'deur'? Begin met hom. Is dit verby?                                                           |
