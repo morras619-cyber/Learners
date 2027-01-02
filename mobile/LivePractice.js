@@ -318,7 +318,7 @@ export function Question({
       )}
       {multi || format === "match" ? (
         <Button
-          label={t("Clear", "Begin weer")}
+          label={t("Clear", "Vee uit")}
           disabled={busy}
           onPress={() => {
             setKeys([]);
@@ -832,7 +832,7 @@ export default function LivePractice({
               "Ons kon nie verder gaan nie. Jou rondte is gestoor. Maak dit weer oop.",
             )}
           </Text>
-          <Button label={t("Reload round", "Maak rondte weer oop")} onPress={refresh} disabled={busy} />
+          <Button label={t("Reload round", "Maak weer oop")} onPress={refresh} disabled={busy} />
         </View>
       )}
       {!ready && !error && <ActivityIndicator color={WRAGGIES.teal} />}

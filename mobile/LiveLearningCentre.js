@@ -577,7 +577,7 @@ export default function LiveLearningCentre({
                 {currentDiagnosticError && (
                   <View style={s.diagnostic}>
                     <Text accessibilityRole="alert" style={s.body}>
-                      {t("Could not load the check-up.", "Ons kon nie die toets-jouself laai nie.")}
+                      {t("Could not load the check-up.", "Ons kon nie die vrae laai nie.")}
                     </Text>
                     {button(t("Try again", "Probeer weer"), () => R((n) => n + 1))}
                   </View>

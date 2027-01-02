@@ -295,7 +295,7 @@ if (typeof module === "object") {
   shop = function() {
     const label = t(["Classic", "Lavender café", "Coral kitchen", "Winter lights", "Spring garden"], ["Klassiek", "Laventelkafee", "Koraalkombuis", "Winterliggies", "Lentetuin"]);
     show(t("Decorate", "Versier") + " " + icon(5) + starNumber(s.stars), "<p>" +
-      t("Your stars unlock new styles. Stars are never spent.", "Jou sterre sluit nuwe style oop. Jy gee nooit sterre weg nie.") + "</p>" +
+      t("Your stars unlock new styles. Stars are never spent.", "Jou sterre sluit nuwe style oop. Jou sterre raak nooit op nie.") + "</p>" +
       view.skins.map((k, i) => btn("buy", '<b class="sample ' + k.key + '"></b>' + label[i] + (s.skin === k.key ? svg("yes") : k.unlocked ? t("Use", "Kies") : icon(5) + k.needs), "skin", k.key)).join(""));
   };
   render = function() {
@@ -348,7 +348,7 @@ if (typeof module === "object") {
           sync(reply.body);
           const r = reply.body.result || {};
           if (r.correct) { sound(530, true); return showCard(); }
-          showCard(t("Not quite. Try again!", "Nie heeltemal nie. Probeer weer!"), r);
+          showCard(t("Not quite. Try again!", "Nog nie reg nie. Probeer weer!"), r);
         });
       }
       if (action === "pz-help" && current()) {

@@ -157,31 +157,32 @@ found in the documents searched, teacher to confirm. Further terms: `data/questi
 
 Counts are texts now. Use the chosen word in every line you edit; do not hunt through CONTENT files for these alone.
 
-| English                                | Choice                                                                               | Found now                                       |
-| -------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| lesson; to practise; round             | les; oefen; rondte                                                                   | consistent                                      |
-| Start practice                         | Begin oefen                                                                          | Begin oefen, Begin oefening                     |
-| practice test, practice paper          | **oefentoets**; oefenvraestel only for a whole exam paper                            | oefentoets 55, oefenvraestel 15, oefeneksamen 3 |
-| dress rehearsal                        | **laaste oefentoets** if it is the last one, else _oefentoets_ **(TC)**              | kleedrepetisie 12                               |
-| check-up (parent); quick check (child) | **kort toets**; **vinnige kyk**                                                      | toets-jouself 24, kontrole, vinnige kyk 6       |
-| later check                            | a verb: **"toe ons dit later weer gevra het"**; label: **later weer gevra** **(TC)** | latere kontrole 11, latere toets 11             |
-| hint; clue in a text                   | wenk; leidraad                                                                       | wenk 62, leidraad 84: two things, keep both     |
-| worked example                         | uitgewerkte voorbeeld                                                                | consistent                                      |
-| Show me how; Show me the answer        | Wys my hoe; Wys my die antwoord                                                      | consistent                                      |
-| Check (button)                         | Kontroleer                                                                           | also "Kontroleer my antwoord"                   |
-| right, wrong                           | reg, verkeerd; kind first: _nog nie reg nie_                                         | korrek 30, foutief 2                            |
-| try; Try again                         | probeerslag; Probeer weer                                                            | poging 3                                        |
-| next step; Continue; Close; Finished   | volgende stap; Gaan voort; Maak toe; Klaar                                           | Gaan aan, Sluit, Voltooi                        |
-| alone, without help                    | parent: sonder hulp, alleen; child: op jou eie                                       | all three, mixed                                |
-| mix-up                                 | verwarring, better: _wat {n} nog deurmekaar maak_                                    | verwarring 34, misverstand 3                    |
-| well done                              | Mooi so! Puik werk!                                                                  | Mooi gedoen, Puik gedoen, Uitstekend            |
-| buddy, star, badge                     | maatjie, ster, kenteken (_plakker_ for a sticker)                                    | badge: not in the app yet, ours                 |
-| report; progress                       | verslag; vordering                                                                   | consistent                                      |
-| so far                                 | tot nou toe                                                                          | tot dusver 25, tot nou 9                        |
-| coming up; soon                        | Wat kom; Binnekort                                                                   | Wat voorlê, Kom binnekort                       |
-| this week                              | hierdie week                                                                         | dié week (only to avoid repeating)              |
-| so, therefore                          | dus, daarom                                                                          | so 87, dus 623                                  |
-| nickname                               | noemnaam                                                                             | consistent                                      |
+| English                              | Choice                                                                               | Found now                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| lesson; to practise; round           | les; oefen; rondte                                                                   | consistent                                      |
+| Start practice                       | Begin oefen                                                                          | Begin oefen, Begin oefening                     |
+| practice test, practice paper        | **oefentoets**; oefenvraestel only for a whole exam paper                            | oefentoets 55, oefenvraestel 15, oefeneksamen 3 |
+| dress rehearsal                      | **laaste oefentoets** if it is the last one, else _oefentoets_ **(TC)**              | kleedrepetisie 12                               |
+| check-up, for child and parent       | **kort toets** (until the locked round the child's screens still say toets-jouself)  | toets-jouself 24, kontrole                      |
+| quick check in the study plan only   | **vinnige kyk**; never for the check-up: the plan tells the child it is not a test   | vinnige kyk 6                                   |
+| later check                          | a verb: **"toe ons dit later weer gevra het"**; label: **later weer gevra** **(TC)** | latere kontrole 11, latere toets 11             |
+| hint; clue in a text                 | wenk; leidraad                                                                       | wenk 62, leidraad 84: two things, keep both     |
+| worked example                       | uitgewerkte voorbeeld                                                                | consistent                                      |
+| Show me how; Show me the answer      | Wys my hoe; Wys my die antwoord                                                      | consistent                                      |
+| Check (button)                       | Kontroleer                                                                           | also "Kontroleer my antwoord"                   |
+| right, wrong                         | reg, verkeerd; kind first: _nog nie reg nie_                                         | korrek 30, foutief 2                            |
+| try; Try again                       | probeerslag; Probeer weer                                                            | poging 3                                        |
+| next step; Continue; Close; Finished | volgende stap; Gaan voort; Maak toe; Klaar                                           | Gaan aan, Sluit, Voltooi                        |
+| alone, without help                  | parent: sonder hulp, alleen; child: op jou eie                                       | all three, mixed                                |
+| mix-up                               | verwarring, better: _wat {n} nog deurmekaar maak_                                    | verwarring 34, misverstand 3                    |
+| well done                            | Mooi so! Puik werk!                                                                  | Mooi gedoen, Puik gedoen, Uitstekend            |
+| buddy, star, badge                   | maatjie, ster, kenteken (_plakker_ for a sticker)                                    | badge: not in the app yet, ours                 |
+| report; progress                     | verslag; vordering                                                                   | consistent                                      |
+| so far                               | tot nou toe                                                                          | tot dusver 25, tot nou 9                        |
+| coming up; soon                      | Wat kom; Binnekort                                                                   | Wat voorlê, Kom binnekort                       |
+| this week                            | hierdie week                                                                         | dié week (only to avoid repeating)              |
+| so, therefore                        | dus, daarom                                                                          | so 87, dus 623                                  |
+| nickname                             | noemnaam                                                                             | consistent                                      |
 
 Parent results use icon **and** words: ✓ **Reg** and ✗ **Verkeerd** or **Nog nie reg nie**, as the English beside it says. "Maths test" is _Wiskundetoets_.
 

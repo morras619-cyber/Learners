@@ -292,7 +292,7 @@ const WORDS = [
     notQuite: "Nie heeltemal nie. Kyk weer.",
     youSaid: (a) => `Jy het ${a} gesê.`,
     showAnswer: "Wys my die antwoord",
-    gotIt: "Jy het dit! Mooi so dat jy weer probeer het.",
+    gotIt: "Jy het dit reggekry! Mooi dat jy weer probeer het.",
     hereIsHow: "Só werk dit.",
     nowYou: "Probeer nou hierdie een self.",
     twinRight: "Mooi so! Jy het die tweede een reg.",

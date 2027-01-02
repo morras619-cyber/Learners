@@ -270,7 +270,7 @@ const af: HomeworkKindWords = {
   happensMore: "Ons wil die verskil weet, dus trek ons af.",
   happensPack: "Ons maak gelyke groepe, dus deel ons.",
   storyThink:
-    "Lees weer jou woordsom. Sit jy bymekaar, neem jy weg, maak jy gelyke groepe of deel jy uit?",
+    "Lees jou woordsom weer. Sit jy bymekaar, neem jy weg, maak jy gelyke groepe of deel jy uit?",
 
   thenDo: "Doen dan hierdie deel:",
   leftToRight: "Tekens wat ewe sterk is: werk van links na regs.",

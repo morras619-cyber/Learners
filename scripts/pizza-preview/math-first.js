@@ -94,7 +94,7 @@ if (typeof module === "object") {
     const g = s.mathsFirst;
     if (s.phase !== "oven" || !g?.acknowledged || g.key !== mathsFirstKey(s)) return;
     $("work").querySelector(".mf-baking")?.remove();
-    $("work").insertAdjacentHTML("beforeend", '<div class="mf-baking mf-baking-centre" aria-label="'+t("Your correct calculations","Jou regte somme")+'">'+
+    $("work").insertAdjacentHTML("beforeend", '<div class="mf-baking mf-baking-centre" aria-label="'+t("Your correct calculations","Die somme wat jy reg het")+'">'+
       '<div class="mf-baking-heading">'+t("Your correct answer","Jou regte antwoord")+'</div>'+
       rows().map((row,i)=>'<div class="mf-baking-result"><div class="mf-baking-row"><span class="mf-check">✓</span>'+equation(row,g.answers[i])+'</div>'+application(row,g.answers[i])+'</div>').join("")+'</div>');
     $("actions").innerHTML = "";
@@ -114,7 +114,7 @@ if (typeof module === "object") {
       const g = gate();
       if(action === "mf-answer" && !g.feedback) {
         const target = Pizza.target(rows()[g.answers.length],s.order.n);
-        if (value !== target) { showMathFirst(t("Not quite. Try again!", "Nie heeltemal nie. Probeer weer!")); return; }
+        if (value !== target) { showMathFirst(t("Not quite. Try again!", "Nog nie reg nie. Probeer weer!")); return; }
         g.answers.push(value); g.feedback = true; save(); sound(530,true); showMathFirst(); return;
       }
       if(action === "mf-hint" && !g.feedback) { showMathFirst("",true); return; }

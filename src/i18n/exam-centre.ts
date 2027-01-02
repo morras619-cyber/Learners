@@ -28,7 +28,7 @@ const af: ExamCentreMessages = {
   comingUp: "Toetse wat kom",
   carryOn: "Gaan voort",
   answered: (n, of) => `${n} van ${of} beantwoord`,
-  choose: "Maak gereed vir enige vak",
+  choose: "Maak jou gereed vir enige vak",
   yourChoice: "Jy kies die onderwerpe. Vra jou onderwyser waaroor jou regte toets gaan.",
   pickTopics: "Merk jou onderwerpe",
   pickOne: "Merk eers ten minste een onderwerp.",

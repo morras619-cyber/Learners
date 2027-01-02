@@ -203,7 +203,7 @@ const WORDS = [
       comingUp: "Toetse wat kom",
       carryOn: "Gaan voort",
       answered: (n, of) => `${n} van ${of} beantwoord`,
-      choose: "Maak gereed vir enige vak",
+      choose: "Maak jou gereed vir enige vak",
       yourChoice: "Jy kies die onderwerpe. Vra jou onderwyser waaroor jou regte toets gaan.",
       pickTopics: "Merk jou onderwerpe",
       practise: "Oefen",
@@ -224,11 +224,11 @@ const WORDS = [
       open: "Maak die oefenvraestel oop",
       startNew: "Of maak ’n nuwe een oop",
       notNow: "Nie nou nie",
-      none: "Hierdie oefenvraestel is nie nou hier nie. Jy kan steeds onderwerpe kies.",
+      none: "Hierdie oefenvraestel is nou nie hier nie. Jy kan nog onderwerpe kies.",
       chooseTopics: "Kies onderwerpe",
       another: "Nog ’n oefenvraestel",
       noneForSubject:
-        "Daar is nie nou ’n oefenvraestel vir hierdie vak nie. Jy kan steeds onderwerpe kies.",
+        "Daar is nou geen oefenvraestel vir hierdie vak nie. Jy kan nog onderwerpe kies.",
       noneForGrade:
         "Daar is geen oefenvraestelle vir jou graad nie. Jy kan jou vakke in die Oefensentrum oefen.",
     },

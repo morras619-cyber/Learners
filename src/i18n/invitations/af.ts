@@ -20,8 +20,8 @@ export const invitationsAf: InvitationLibrary = {
       young: [
         {
           hook: "Ek het ons plek gehou!",
-          purpose: (t) => `Ons gaan aan met ${t}.`,
-          action: "Gaan aan",
+          purpose: (t) => `Ons gaan voort met ${t}.`,
+          action: "Gaan voort",
         },
         {
           hook: "Ons bladsy is nog oop.",
@@ -37,7 +37,7 @@ export const invitationsAf: InvitationLibrary = {
         },
         {
           hook: "Jou werk is net soos jy dit gelos het.",
-          purpose: (t) => `Gaan aan met ${t}.`,
+          purpose: (t) => `Gaan voort met ${t}.`,
           action: "Gaan voort",
         },
       ],

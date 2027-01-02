@@ -243,7 +243,7 @@ export default function LiveCheckup({
       <View style={s.top}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t("Leave check-up", "Maak toets-jouself toe")}
+          accessibilityLabel={t("Leave check-up", "Maak toe")}
           disabled={busy}
           onPress={onClose}
           style={s.close}
@@ -270,7 +270,7 @@ export default function LiveCheckup({
           <Text accessibilityRole="alert" style={s.body}>
             {t(
               "Could not continue. Reload your saved check-up.",
-              "Ons kon nie verder gaan nie. Jou antwoorde is gestoor. Maak die toets-jouself weer oop.",
+              "Ons kon nie verder gaan nie. Maak dit weer oop. Jou gestoorde werk is nog hier.",
             )}
           </Text>
           <Action

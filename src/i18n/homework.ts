@@ -100,7 +100,7 @@ const af: HomeworkMessages = {
     too_many_steps: "Dis ’n lang som. Tik ’n deel met twee of drie stappe in.",
     part_missing: "Iets kort, of ek kan nie ’n getal lees nie. Kyk weer na elke deel.",
     find_mismatch:
-      "Daardie twee pas nie bymekaar nie. Lees weer jou woordsom, of vra ’n grootmens.",
+      "Daardie twee pas nie bymekaar nie. Lees jou woordsom weer, of vra ’n grootmens.",
     no_shape: "Daardie sye kan nie daardie vorm maak nie. Kyk weer na die getalle.",
   },
   laterGrade: "Dit lyk soos werk vir ’n later graad. Vra jou onderwyser of ’n grootmens.",

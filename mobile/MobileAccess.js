@@ -300,7 +300,7 @@ export default function MobileAccess({
               </Text>
             ) : stage === "restore" ? (
               <ActionButton
-                label={t("Retry connection", "Probeer weer om te koppel")}
+                label={t("Retry connection", "Probeer weer")}
                 onPress={restore}
                 disabled={busy}
               />

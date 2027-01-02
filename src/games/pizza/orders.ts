@@ -821,7 +821,7 @@ function compareBuild(a: Frac, b: Frac, bigger: Frac, mode: string, n: number): 
       mode === "related"
         ? W(
             `${fracText(a)} = ${a.n * 2}/${b.d}, and ${Math.max(a.n * 2, b.n)}/${b.d} is more, so ${fracText(bigger)} is more.`,
-            `${fracText(a)} = ${a.n * 2}/${b.d}, en ${Math.max(a.n * 2, b.n)}/${b.d} is meer, so ${fracText(bigger)} is meer.`,
+            `${fracText(a)} = ${a.n * 2}/${b.d}, en ${Math.max(a.n * 2, b.n)}/${b.d} is meer, dus is ${fracText(bigger)} meer.`,
           )
         : W(`${fracText(bigger)} is more pizza.`, `${fracText(bigger)} is meer pizza.`),
   };
@@ -1148,7 +1148,7 @@ function multiplyFraction(rng: Rng, p: P): Build {
     ],
     solution: W(
       `${a.n} × ${b.n} = ${a.n * b.n} and ${a.d} × ${b.d} = ${a.d * b.d}, so ${a.n * b.n}/${a.d * b.d} = ${fracText(r)}.`,
-      `${a.n} × ${b.n} = ${a.n * b.n} en ${a.d} × ${b.d} = ${a.d * b.d}, so ${a.n * b.n}/${a.d * b.d} = ${fracText(r)}.`,
+      `${a.n} × ${b.n} = ${a.n * b.n} en ${a.d} × ${b.d} = ${a.d * b.d}. Dus: ${a.n * b.n}/${a.d * b.d} = ${fracText(r)}.`,
     ),
   };
 }
@@ -1170,7 +1170,7 @@ function rate(rng: Rng, p: P, level: number): Build {
       kitchen: plainOrder(PEPPERONI, unit, { quantity: m }),
       prompt: W(
         `${k} pizzas cost R${given}. At the same price each, what do ${m} pizzas cost?`,
-        `${k} pizzas kos R${given}. Hoeveel kos ${m} pizzas teen dieselfde prys?`,
+        `${k} pizzas kos R${given}. Elke pizza kos ewe veel. Hoeveel kos ${m} pizzas?`,
       ),
       answer: rand(answer),
       wrong: [given + (m - k) * 10, answer + unit, answer - unit, given + m]
