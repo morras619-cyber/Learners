@@ -3446,22 +3446,16 @@
       }
     },
     {
-      "id": "AFRHL-G7-T2-04-04-Q4",
+      "id": "AFRHL-G7-T2-04-04-Q4v2",
       "objective": "AFRHL-G7-T2-04-04",
       "format": "choose_all",
       "af": {
-        "prompt": "Kies AL die woorde wat altyd met 'n hoofletter geskryf word.",
-        "options": {
-          "a": "Sipho",
-          "b": "Durban",
-          "c": "maandag",
-          "d": "desember",
-          "e": "rivier"
-        },
-        "hint": "Watter woorde is die naam van een bepaalde persoon of plek? Dink ook aan die reël vir dae en maande in Afrikaans.",
-        "why": "Sipho en Durban is eiename en kry hoofletters. In Afrikaans skryf ons dae en maande (maandag, desember) met 'n klein letter."
+        "prompt": "Kies AL die woorde wat altyd met 'n hoofletter geskryf moet word.",
+        "options": { "a": "sipho", "b": "durban", "c": "maandag", "d": "desember", "e": "rivier" },
+        "hint": "Watter woorde is die naam van 'n bepaalde persoon of plek? Dink ook aan die reël vir dae en maande.",
+        "why": "Sipho en Durban is eiename. Dae en maande (Maandag, Desember) kry in Afrikaans ook 'n hoofletter. 'Rivier' is 'n gewone woord."
       },
-      "answer": ["a", "b"]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "AFRHL-G7-T2-04-04-Q5",
@@ -4991,17 +4985,14 @@
       }
     },
     {
-      "id": "AFRHL-G7-T3-04-05-Q3",
+      "id": "AFRHL-G7-T3-04-05-Q3v2",
       "objective": "AFRHL-G7-T3-04-05",
       "format": "word_bank",
       "af": {
-        "prompt": "Lwazi hou van ___ appel wat sy ma gisteraand gekoop het.",
-        "options": {
-          "a": "die",
-          "b": "'n"
-        },
-        "hint": "Gaan dit oor 'n bepaalde appel, of enige appel?",
-        "why": "Die appel wat Lwazi se ma gekoop het, is 'n bepaalde appel: ons gebruik die bepaalde lidwoord 'die'."
+        "prompt": "Lwazi kies ___ grootste appel in die hele bak.",
+        "options": { "a": "die", "b": "'n" },
+        "hint": "Hoeveel appels kan die grootste wees?",
+        "why": "Net een appel is die grootste. Dit is 'n bepaalde appel, dus gebruik ons die bepaalde lidwoord 'die'."
       },
       "answer": "a"
     },
@@ -6717,14 +6708,14 @@
       }
     },
     {
-      "id": "AFRHL-G7-T4-04-04-Q3",
+      "id": "AFRHL-G7-T4-04-04-Q3v2",
       "objective": "AFRHL-G7-T4-04-04",
       "format": "choose_one",
       "af": {
         "prompt": "'Jy het jou huiswerk gedoen.' Watter sin is die vraagvorm?",
         "options": {
           "a": "Het jy jou huiswerk gedoen?",
-          "b": "Jy het jou huiswerk gedoen?",
+          "b": "Jy het jou huiswerk gedoen.",
           "c": "Jy jou huiswerk het gedoen?",
           "d": "Gedoen jy jou huiswerk het?"
         },
@@ -6732,11 +6723,7 @@
         "why": "Het jy jou huiswerk gedoen? Die werkwoord 'het' kom eerste, en die sin eindig met 'n vraagteken."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "WORD_ORDER",
-        "c": "WORD_ORDER",
-        "d": "WORD_ORDER"
-      }
+      "mixUps": { "c": "WORD_ORDER", "d": "WORD_ORDER" }
     },
     {
       "id": "AFRHL-G7-T4-04-04-Q4",
@@ -7101,6 +7088,21 @@
       "id": "AFRHL-G7-T1-02-03-Q3",
       "by": "AFRHL-G7-T1-02-03-Q3v2",
       "why": "Two right answers: that Ma held her back stiff is also something anyone could see, so also a fact. The option is now a thought of the storyteller."
+    },
+    {
+      "id": "AFRHL-G7-T2-04-04-Q4",
+      "by": "AFRHL-G7-T2-04-04-Q4v2",
+      "why": "False rule: the question said days and months take no capital letter in Afrikaans. They do (Maandag, Desember), as the other questions and the lesson say. Key, hint and explanation now teach the right rule."
+    },
+    {
+      "id": "AFRHL-G7-T4-04-04-Q3",
+      "by": "AFRHL-G7-T4-04-04-Q3v2",
+      "why": "Two right answers: in speech a statement with a question mark is also a question. That option is now a plain statement."
+    },
+    {
+      "id": "AFRHL-G7-T3-04-05-Q3",
+      "by": "AFRHL-G7-T3-04-05-Q3v2",
+      "why": "Two right answers: ''n appel wat sy ma gisteraand gekoop het' is also good Afrikaans. Before 'grootste' only 'die' fits."
     }
   ]
 }

@@ -1810,21 +1810,16 @@
       }
     },
     {
-      "id": "AFRHL-G4-T1-04-03-Q3",
+      "id": "AFRHL-G4-T1-04-03-Q3v2",
       "objective": "AFRHL-G4-T1-04-03",
       "format": "choose_all",
       "af": {
         "prompt": "Kies AL die woorde wat met 'n hoofletter moet begin.",
-        "options": {
-          "a": "thabo",
-          "b": "johannesburg",
-          "c": "maandag",
-          "d": "hond"
-        },
-        "hint": "Name van mense en plekke kry 'n hoofletter.",
-        "why": "Thabo en Johannesburg is eiename. In Afrikaans kry die dae van die week nie 'n hoofletter nie."
+        "options": { "a": "thabo", "b": "johannesburg", "c": "maandag", "d": "hond" },
+        "hint": "Hoe skryf jy jou eie naam, jou dorp se naam en vandag se dag?",
+        "why": "Thabo en Johannesburg is eiename. Maandag is 'n dag van die week, en dae kry ook 'n hoofletter. 'Hond' is 'n gewone woord."
       },
-      "answer": ["a", "b"]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "AFRHL-G4-T1-04-03-Q4",
@@ -2266,7 +2261,7 @@
       }
     },
     {
-      "id": "AFRHL-G4-T1-04-05-Q7",
+      "id": "AFRHL-G4-T1-04-05-Q7v2",
       "objective": "AFRHL-G4-T1-04-05",
       "format": "choose_one",
       "af": {
@@ -2275,17 +2270,13 @@
           "a": "Vanmiddag ons speel lekker in die park.",
           "b": "Ons vanmiddag speel lekker in die park.",
           "c": "Ons speel vanmiddag lekker in die park.",
-          "d": "Ons speel in die park lekker vanmiddag."
+          "d": "Lekker ons speel vanmiddag in die park."
         },
         "hint": "Die werkwoord staan tweede, en dan kom tyd, wyse en plek.",
         "why": "Ons (onderwerp) speel (werkwoord) vanmiddag (tyd) lekker (wyse) in die park (plek)."
       },
       "answer": "c",
-      "mixUps": {
-        "a": "WORD_ORDER",
-        "b": "WORD_ORDER",
-        "d": "WORD_ORDER"
-      }
+      "mixUps": { "a": "WORD_ORDER", "b": "WORD_ORDER", "d": "WORD_ORDER" }
     },
     {
       "id": "AFRHL-G4-T1-04-05-Q8",
@@ -3480,22 +3471,17 @@
       }
     },
     {
-      "id": "AFRHL-G4-T2-04-03-Q4",
+      "id": "AFRHL-G4-T2-04-03-Q4v2",
       "objective": "AFRHL-G4-T2-04-03",
       "format": "word_bank",
       "af": {
-        "prompt": "Ek ___ die antwoord op die vraag.",
-        "options": {
-          "a": "weet",
-          "b": "ken"
-        },
+        "prompt": "Ek ___ dat die winkel oop is.",
+        "options": { "a": "weet", "b": "ken" },
         "hint": "Jy 'ken' 'n persoon of plek; jy 'weet' 'n feit.",
-        "why": "'n Antwoord is iets wat jy weet. Jy ken 'n persoon, 'n plek of 'n gedig."
+        "why": "Dat die winkel oop is, is 'n feit: jy weet dit. Jy ken 'n persoon, 'n plek of 'n gedig."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "CONFUSED_WORDS"
-      }
+      "mixUps": { "b": "CONFUSED_WORDS" }
     },
     {
       "id": "AFRHL-G4-T2-04-03-Q5",
@@ -3672,14 +3658,14 @@
       "answer": ["a", "d", "e"]
     },
     {
-      "id": "AFRHL-G4-T2-04-04-Q6",
+      "id": "AFRHL-G4-T2-04-04-Q6v2",
       "objective": "AFRHL-G4-T2-04-04",
       "format": "choose_one",
       "af": {
         "prompt": "Voeg die sinne saam met 'omdat': Sizwe is moeg. Hy het tot laat gelees.",
         "options": {
           "a": "Sizwe is moeg omdat hy het tot laat gelees.",
-          "b": "Sizwe is moeg omdat hy gelees het tot laat.",
+          "b": "Sizwe is moeg omdat gelees hy tot laat het.",
           "c": "Sizwe is moeg omdat het hy tot laat gelees.",
           "d": "Sizwe is moeg omdat hy tot laat gelees het."
         },
@@ -3687,11 +3673,7 @@
         "why": "Ná 'omdat' staan die werkwoorde aan die einde: omdat hy tot laat gelees het."
       },
       "answer": "d",
-      "mixUps": {
-        "a": "WORD_ORDER",
-        "b": "WORD_ORDER",
-        "c": "WORD_ORDER"
-      }
+      "mixUps": { "a": "WORD_ORDER", "b": "WORD_ORDER", "c": "WORD_ORDER" }
     },
     {
       "id": "AFRHL-G4-T2-04-04-Q7",
@@ -4463,26 +4445,17 @@
       }
     },
     {
-      "id": "AFRHL-G4-T3-04-01-Q5",
+      "id": "AFRHL-G4-T3-04-01-Q5v2",
       "objective": "AFRHL-G4-T3-04-01",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die basisvorm van 'ongeduldig'?",
-        "options": {
-          "a": "ongeduld",
-          "b": "geduldig",
-          "c": "ig",
-          "d": "geduld"
-        },
-        "hint": "Haal die voorvoegsel en die agtervoegsel af.",
-        "why": "On- is die voorvoegsel, -ig is die agtervoegsel, en 'geduld' is die basisvorm."
+        "prompt": "Haal al die voor- en agtervoegsels van 'ongeduldig' af. Watter woord bly oor?",
+        "options": { "a": "ongeduld", "b": "geduldig", "c": "ig", "d": "geduld" },
+        "hint": "Watter deel staan voor, en watter deel staan agter?",
+        "why": "On- is die voorvoegsel en -ig is die agtervoegsel. 'Geduld' bly oor."
       },
       "answer": "d",
-      "mixUps": {
-        "a": "AFFIX_MIXED",
-        "b": "AFFIX_MIXED",
-        "c": "AFFIX_MIXED"
-      }
+      "mixUps": { "a": "AFFIX_MIXED", "b": "AFFIX_MIXED", "c": "AFFIX_MIXED" }
     },
     {
       "id": "AFRHL-G4-T3-04-01-Q6",
@@ -6723,17 +6696,12 @@
       }
     },
     {
-      "id": "AFRHL-G4-T4-04-03-Q6",
+      "id": "AFRHL-G4-T4-04-03-Q6v2",
       "objective": "AFRHL-G4-T4-04-03",
       "format": "choose_one",
       "af": {
         "prompt": "Wat is die meervoud van 'bed'?",
-        "options": {
-          "a": "bedde",
-          "b": "beds",
-          "c": "beddes",
-          "d": "beddens"
-        },
+        "options": { "a": "beddels", "b": "beds", "c": "beddes", "d": "beddens" },
         "hint": "Sê dit hardop in 'n sin: In die kamer staan twee ...",
         "why": "Bed kry -ens in die meervoud, en die d verdubbel: beddens."
       },
@@ -6952,6 +6920,36 @@
       "id": "AFRHL-G4-T1-04-04-Q4",
       "by": "AFRHL-G4-T1-04-04-Q4v2",
       "why": "Two right answers: ''n nuwer fiets' is also correct Afrikaans. The option is now 'nuutste', which cannot stand after 'n."
+    },
+    {
+      "id": "AFRHL-G4-T1-04-03-Q3",
+      "by": "AFRHL-G4-T1-04-03-Q3v2",
+      "why": "False rule: the question said days of the week take no capital letter in Afrikaans. They do (Maandag), as the other questions and the lesson say. Key, hint and explanation now teach the right rule."
+    },
+    {
+      "id": "AFRHL-G4-T1-04-05-Q7",
+      "by": "AFRHL-G4-T1-04-05-Q7v2",
+      "why": "More than one word order is good Afrikaans. The wrong options now have the verb in the wrong place, which is always wrong."
+    },
+    {
+      "id": "AFRHL-G4-T2-04-03-Q4",
+      "by": "AFRHL-G4-T2-04-03-Q4v2",
+      "why": "Two right answers: ''n antwoord ken' is also used in good Afrikaans. In the new sentence only 'weet' fits."
+    },
+    {
+      "id": "AFRHL-G4-T2-04-04-Q6",
+      "by": "AFRHL-G4-T2-04-04-Q6v2",
+      "why": "An option ('... omdat hy gelees het tot laat') is only less usual, not wrong. It is now a clear mistake."
+    },
+    {
+      "id": "AFRHL-G4-T3-04-01-Q5",
+      "by": "AFRHL-G4-T3-04-01-Q5v2",
+      "why": "More than one answer could be defended: taking off one affix leaves 'geduldig', which is also called a base form in some schoolbooks. The question now asks to take off all the affixes; the term itself is for a teacher."
+    },
+    {
+      "id": "AFRHL-G4-T4-04-03-Q6",
+      "by": "AFRHL-G4-T4-04-03-Q6v2",
+      "why": "Older books also give 'bedde'. That option is now 'beddels', which nobody uses."
     }
   ]
 }

@@ -3486,25 +3486,22 @@
       }
     },
     {
-      "id": "AFRFAL-G7-T2-04-04-Q5",
+      "id": "AFRFAL-G7-T2-04-04-Q5v2",
       "objective": "AFRFAL-G7-T2-04-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter sin is 'n saamgestelde sin?",
+        "prompt": "Watter sin bestaan uit twee hoofsinne?",
         "options": {
           "a": "Thabo is honger, want hy het nie ontbyt geëet nie.",
           "b": "Thabo is honger.",
           "c": "Thabo is honger, omdat hy nie ontbyt geëet het nie.",
           "d": "Eet jou ontbyt, Thabo!"
         },
-        "hint": "'n Saamgestelde sin het twee hoofsinne. Kan albei dele van die sin alleen staan?",
+        "hint": "Kan albei dele van die sin alleen staan?",
         "why": "Thabo is honger, want hy het nie ontbyt geëet nie: twee hoofsinne met want verbind. Ná omdat kom 'n bysin."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "SENTENCE_TYPE_MIXED",
-        "c": "SENTENCE_TYPE_MIXED"
-      }
+      "mixUps": { "b": "SENTENCE_TYPE_MIXED", "c": "SENTENCE_TYPE_MIXED" }
     },
     {
       "id": "AFRFAL-G7-T2-04-04-Q6",
@@ -4790,11 +4787,11 @@
       }
     },
     {
-      "id": "AFRFAL-G7-T3-04-04-Q3",
+      "id": "AFRFAL-G7-T3-04-04-Q3v2",
       "objective": "AFRFAL-G7-T3-04-04",
-      "format": "order",
+      "format": "choose_one",
       "af": {
-        "prompt": "Hoekom mag leerders nie oor die skool se heining klim nie? Rangskik die redes van die belangrikste na die minste belangrike.",
+        "prompt": "Hoekom mag leerders nie oor die skool se heining klim nie? Watter rede is die belangrikste?",
         "options": {
           "a": "Jy kan iemand se lewe in gevaar stel.",
           "b": "Iemand kan seerkry.",
@@ -4802,9 +4799,9 @@
           "d": "Dit lyk sleg."
         },
         "hint": "Wat is die gevaarlikste?",
-        "why": "Lewensgevaar is die belangrikste rede, dan seerkry, dan skade, en laastens net 'n slegte indruk."
+        "why": "Lewensgevaar is die ernstigste: 'n lewe kan nie vervang word nie."
       },
-      "answer": ["a", "b", "c", "d"]
+      "answer": "a"
     },
     {
       "id": "AFRFAL-G7-T3-04-04-Q4",
@@ -7013,6 +7010,16 @@
       "id": "AFRFAL-G7-T2-04-02-Q8",
       "by": "AFRFAL-G7-T2-04-02-Q8v2",
       "why": "Two right answers: a sentence that opens with the object ('Die heining het die boer herstel.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
+    },
+    {
+      "id": "AFRFAL-G7-T2-04-04-Q5",
+      "by": "AFRFAL-G7-T2-04-04-Q5v2",
+      "why": "Some schools also call a sentence with 'omdat' a 'saamgestelde sin'. The question now asks for two main clauses, which has one answer either way; the term itself is for a teacher."
+    },
+    {
+      "id": "AFRFAL-G7-T3-04-04-Q3",
+      "by": "AFRFAL-G7-T3-04-04-Q3v2",
+      "why": "The order of the middle reasons is an opinion. It now asks only for the most important one."
     }
   ]
 }

@@ -759,7 +759,13 @@
         "prompt": "Maak 'n vraag van die sin: “Anele neem die flitslig.”",
         "model": "Neem Anele die flitslig?",
         "points": ["Neem Anele die flitslig?"],
-        "accept": ["Neem Anele die flitslig?", "Wat neem Anele?", "Wie neem die flitslig?"]
+        "accept": [
+          "Neem Anele die flitslig?",
+          "Wat neem Anele?",
+          "Wie neem die flitslig?",
+          "Hoekom neem Anele die flitslig?",
+          "Waarom neem Anele die flitslig?"
+        ]
       },
       "pointsEn": ["Does Anele take the torch?"]
     }

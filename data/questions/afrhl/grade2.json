@@ -80,7 +80,7 @@
     "skuiling": {
       "af": {
         "title": "Waar woon die diere?",
-        "text": "Elke dier het 'n huis. Die voël bou 'n nes in die boom. Die by woon in 'n korf. Die konyn grawe 'n gat in die grond. Die spinnekop maak 'n web."
+        "text": "Elke dier het 'n huis. Die voël bou 'n nes in die boom. Die by woon in 'n korf. Die konyn grawe 'n gat in die grond. Die spinnekop maak 'n spinnerak."
       }
     },
     "grootvyf": {
@@ -3580,22 +3580,16 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G2-T1-05-02-Q2",
+      "id": "AFRHL-G2-T1-05-02-Q2v2",
       "objective": "AFRHL-G2-T1-05-02",
       "format": "order",
       "af": {
         "prompt": "Sit die woorde in volgorde.",
-        "options": {
-          "a": "Ons",
-          "b": "spaar",
-          "c": "elke",
-          "d": "dag",
-          "e": "water."
-        },
+        "options": { "a": "Ons", "b": "moet", "c": "water", "d": "spaar." },
         "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
-        "why": "Ons spaar elke dag water."
+        "why": "Ons moet water spaar."
       },
-      "answer": ["a", "b", "c", "d", "e"]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "AFRHL-G2-T1-05-02-Q3",
@@ -3796,24 +3790,17 @@
       }
     },
     {
-      "id": "AFRHL-G2-T1-05-03-Q6",
+      "id": "AFRHL-G2-T1-05-03-Q6v2",
       "objective": "AFRHL-G2-T1-05-03",
-      "format": "choose_one",
+      "format": "word_bank",
       "af": {
-        "prompt": "Watter woord is reg gespel?",
-        "options": {
-          "a": "slap",
-          "b": "slaap",
-          "c": "slaaap"
-        },
-        "hint": "Sê die woord stadig. Luister na elke klank.",
+        "prompt": "Die baba ___ in sy bed.",
+        "options": { "a": "slap", "b": "slaap", "c": "slaaap" },
+        "hint": "Watter woord pas? Sê dit stadig en luister na die klank in die middel.",
         "why": "Slaap: s-l-aa-p."
       },
       "answer": "b",
-      "mixUps": {
-        "a": "SHORT_LONG_VOWEL",
-        "c": "LETTER_EXTRA_MISSING"
-      }
+      "mixUps": { "a": "SHORT_LONG_VOWEL", "c": "LETTER_EXTRA_MISSING" }
     },
     {
       "id": "AFRHL-G2-T1-05-03-Q7",
@@ -3882,17 +3869,13 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G2-T1-05-04-Q3",
+      "id": "AFRHL-G2-T1-05-04-Q3v2",
       "objective": "AFRHL-G2-T1-05-04",
-      "format": "choose_one",
+      "format": "word_bank",
       "af": {
-        "prompt": "Watter woord is reg gespel?",
-        "options": {
-          "a": "maan",
-          "b": "man",
-          "c": "mahn"
-        },
-        "hint": "Sê die woord stadig. Luister na elke klank.",
+        "prompt": "Snags skyn die ___.",
+        "options": { "a": "maan", "b": "man", "c": "mahn" },
+        "hint": "Watter woord pas? Sê dit stadig en luister na die klank in die middel.",
         "why": "Maan het 'n lang aa."
       },
       "answer": "a"
@@ -5995,17 +5978,13 @@
       "showWords": false
     },
     {
-      "id": "AFRHL-G2-T2-03-08-Q2",
+      "id": "AFRHL-G2-T2-03-08-Q2v2",
       "objective": "AFRHL-G2-T2-03-08",
-      "format": "choose_one",
+      "format": "word_bank",
       "af": {
-        "prompt": "Watter woord is reg gespel?",
-        "options": {
-          "a": "droom",
-          "b": "drom",
-          "c": "doom"
-        },
-        "hint": "Sê die woord stadig. Luister na elke klank.",
+        "prompt": "Ek slaap en ___ van 'n draak.",
+        "options": { "a": "droom", "b": "drom", "c": "doom" },
+        "hint": "Watter woord pas? Sê dit stadig en luister na elke klank.",
         "why": "Droom: dr aan die begin en 'n lang oo."
       },
       "answer": "a"
@@ -6273,17 +6252,13 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G2-T2-03-10-Q2",
+      "id": "AFRHL-G2-T2-03-10-Q2v2",
       "objective": "AFRHL-G2-T2-03-10",
-      "format": "choose_one",
+      "format": "word_bank",
       "af": {
-        "prompt": "Watter woord is reg gespel?",
-        "options": {
-          "a": "sneeu",
-          "b": "sneu",
-          "c": "snee"
-        },
-        "hint": "Sê die woord stadig. Luister na elke klank.",
+        "prompt": "Ons bou 'n man van ___.",
+        "options": { "a": "sneeu", "b": "sneu", "c": "snee" },
+        "hint": "Dit is wit en koud. Luister na die laaste klank.",
         "why": "Sneeu eindig met eeu."
       },
       "answer": "a"
@@ -8139,25 +8114,17 @@
       "passage": "skuiling"
     },
     {
-      "id": "AFRHL-G2-T2-04-11-Q3",
+      "id": "AFRHL-G2-T2-04-11-Q3v2",
       "objective": "AFRHL-G2-T2-04-11",
       "format": "choose_one",
       "af": {
         "prompt": "Wat maak die spinnekop?",
-        "options": {
-          "a": "spinnerak",
-          "b": "huis",
-          "c": "boom"
-        },
+        "options": { "a": "spinnerak", "b": "bed", "c": "boom" },
         "hint": "Lees die laaste sin.",
-        "why": "Die spinnekop maak 'n web."
+        "why": "Die spinnekop maak 'n spinnerak."
       },
       "answer": "a",
-      "pictures": {
-        "a": "web",
-        "b": "house",
-        "c": "tree"
-      },
+      "pictures": { "a": "web", "b": "bed", "c": "tree" },
       "passage": "skuiling"
     },
     {
@@ -8278,17 +8245,13 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G2-T2-05-03-Q2",
+      "id": "AFRHL-G2-T2-05-03-Q2v2",
       "objective": "AFRHL-G2-T2-05-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter een pas op 'n plakkaat?",
-        "options": {
-          "a": "Spaar water!",
-          "b": "spaar water",
-          "c": "Spaar water."
-        },
-        "hint": "'n Plakkaat roep hard: watter teken wys dit?",
+        "prompt": "Watter een wys 'n sterk gevoel?",
+        "options": { "a": "Spaar water!", "b": "spaar water", "c": "Spaar water." },
+        "hint": "Watter teken wys dat ons iets hard sê?",
         "why": "'n Uitroepteken (!) wys dat ons dit hard en sterk sê."
       },
       "answer": "a"
@@ -8489,23 +8452,16 @@
       }
     },
     {
-      "id": "AFRHL-G2-T2-05-04-Q6",
+      "id": "AFRHL-G2-T2-05-04-Q6v2",
       "objective": "AFRHL-G2-T2-05-04",
       "format": "order",
       "af": {
         "prompt": "Sit die woorde in volgorde.",
-        "options": {
-          "a": "Lebo",
-          "b": "spaar",
-          "c": "water",
-          "d": "by",
-          "e": "die",
-          "f": "huis."
-        },
+        "options": { "a": "Lebo", "b": "draai", "c": "die", "d": "kraan", "e": "toe." },
         "hint": "Watter woord begin met 'n hoofletter?",
-        "why": "Lebo spaar water by die huis."
+        "why": "Lebo draai die kraan toe."
       },
-      "answer": ["a", "b", "c", "d", "e", "f"]
+      "answer": ["a", "b", "c", "d", "e"]
     },
     {
       "id": "AFRHL-G2-T2-05-04-Q7",
@@ -9454,23 +9410,16 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G2-T2-05-11-Q3",
+      "id": "AFRHL-G2-T2-05-11-Q3v2",
       "objective": "AFRHL-G2-T2-05-11",
       "format": "order",
       "af": {
         "prompt": "Sit die woorde in volgorde.",
-        "options": {
-          "a": "Die",
-          "b": "skaap",
-          "c": "gee",
-          "d": "vir",
-          "e": "ons",
-          "f": "wol."
-        },
+        "options": { "a": "Die", "b": "skaap", "c": "eet", "d": "groen", "e": "gras." },
         "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
-        "why": "Die skaap gee vir ons wol."
+        "why": "Die skaap eet groen gras."
       },
-      "answer": ["a", "b", "c", "d", "e", "f"]
+      "answer": ["a", "b", "c", "d", "e"]
     },
     {
       "id": "AFRHL-G2-T2-05-11-Q4",
@@ -17223,16 +17172,12 @@
       }
     },
     {
-      "id": "AFRHL-G2-T4-05-01-Q1",
+      "id": "AFRHL-G2-T4-05-01-Q1v2",
       "objective": "AFRHL-G2-T4-05-01",
       "format": "word_bank",
       "af": {
-        "prompt": "___ was daar 'n klein muis.",
-        "options": {
-          "a": "Eendag",
-          "b": "Uiteindelik",
-          "c": "Daarna"
-        },
+        "prompt": "Die storie begin: ___ was daar 'n klein muis.",
+        "options": { "a": "Eendag", "b": "Uiteindelik", "c": "Daarna" },
         "hint": "Hoe begin 'n storie?",
         "why": "'n Storie begin dikwels met Eendag."
       },
@@ -19518,6 +19463,56 @@
       "id": "AFRHL-G2-T1-04-09-Q1",
       "by": "AFRHL-G2-T1-04-09-Q1v2",
       "why": "In the text Zola is the one who listens and Amy the one who is sad; the question had them the other way round. Question, key and options now follow the text."
+    },
+    {
+      "id": "AFRHL-G2-T1-05-03-Q6",
+      "by": "AFRHL-G2-T1-05-03-Q6v2",
+      "why": "Two right answers: 'slap' is also a correctly spelt Afrikaans word, and nothing showed which word was meant. A sentence now shows it."
+    },
+    {
+      "id": "AFRHL-G2-T1-05-04-Q3",
+      "by": "AFRHL-G2-T1-05-04-Q3v2",
+      "why": "Two right answers: 'man' is also a correctly spelt Afrikaans word, and nothing showed which word was meant. A sentence now shows it."
+    },
+    {
+      "id": "AFRHL-G2-T2-03-10-Q2",
+      "by": "AFRHL-G2-T2-03-10-Q2v2",
+      "why": "Two right answers: 'snee' is also a correctly spelt Afrikaans word, and nothing showed which word was meant. A sentence now shows it."
+    },
+    {
+      "id": "AFRHL-G2-T2-03-08-Q2",
+      "by": "AFRHL-G2-T2-03-08-Q2v2",
+      "why": "Two right answers: 'drom' is also a correctly spelt Afrikaans word, and nothing showed which word was meant. A sentence now shows it."
+    },
+    {
+      "id": "AFRHL-G2-T1-05-02-Q2",
+      "by": "AFRHL-G2-T1-05-02-Q2v2",
+      "why": "Two right answers: 'Ons spaar water elke dag.' is also good word order. The new sentence has only one good order."
+    },
+    {
+      "id": "AFRHL-G2-T2-05-04-Q6",
+      "by": "AFRHL-G2-T2-05-04-Q6v2",
+      "why": "Two right answers: 'Lebo spaar by die huis water.' is also good word order. The new sentence has only one good order."
+    },
+    {
+      "id": "AFRHL-G2-T2-05-11-Q3",
+      "by": "AFRHL-G2-T2-05-11-Q3v2",
+      "why": "Two right answers: 'Die skaap gee wol vir ons.' is also good word order. The new sentence has only one good order."
+    },
+    {
+      "id": "AFRHL-G2-T2-04-11-Q3",
+      "by": "AFRHL-G2-T2-04-11-Q3v2",
+      "why": "Two right answers: the story begins 'Elke dier het 'n huis', so 'huis' could be right. The story and the explanation now also use the word of the right option ('spinnerak')."
+    },
+    {
+      "id": "AFRHL-G2-T2-05-03-Q2",
+      "by": "AFRHL-G2-T2-05-03-Q2v2",
+      "why": "'Spaar water.' also fits on a poster. The question now asks which one shows a strong feeling."
+    },
+    {
+      "id": "AFRHL-G2-T4-05-01-Q1",
+      "by": "AFRHL-G2-T4-05-01-Q1v2",
+      "why": "More than one sequence word fitted the gap. The sentence now says it is the beginning of the story."
     }
   ]
 }

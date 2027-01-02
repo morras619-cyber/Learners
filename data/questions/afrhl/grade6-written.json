@@ -204,7 +204,12 @@
         "prompt": "Skryf in die indirekte rede: \"Ek is moeg,\" sê Amahle.",
         "model": "Amahle sê dat sy moeg is.",
         "points": ["Amahle sê (dat) sy moeg is."],
-        "accept": ["Amahle sê dat sy moeg is.", "Amahle sê sy is moeg."]
+        "accept": [
+          "Amahle sê dat sy moeg is.",
+          "Amahle sê sy is moeg.",
+          "Amahle het gesê dat sy moeg is.",
+          "Amahle het gesê sy is moeg."
+        ]
       },
       "pointsEn": [
         "Amahle sê (dat) sy moeg is. (reported speech: \"sy\", verb at the end after \"dat\")"
@@ -221,7 +226,7 @@
         "prompt": "Skryf die antoniem (teenoorgestelde) van \"oud\".",
         "model": "jonk",
         "points": ["Skryf “jonk”"],
-        "accept": ["jonk", "nuut"]
+        "accept": ["jonk", "nuut", "modern", "jeugdig"]
       },
       "pointsEn": ["Writes “jonk”"]
     },
@@ -523,7 +528,7 @@
         "prompt": "Skryf een woord vir: iemand wat boeke skryf.",
         "model": "skrywer",
         "points": ["Skryf “skrywer”"],
-        "accept": ["skrywer", "outeur", "skryfster"]
+        "accept": ["skrywer", "outeur", "skryfster", "boekskrywer", "romanskrywer"]
       },
       "pointsEn": ["Writes “skrywer”"]
     },
@@ -626,7 +631,7 @@
         "prompt": "Skryf een voorbeeld van onomatopee (klanknabootsing) uit die gedig.",
         "model": "drup",
         "points": ["Skryf “drup”"],
-        "accept": ["drup", "klap", "woe-oe"]
+        "accept": ["drup", "klap", "woe-oe", "dreun"]
       },
       "pointsEn": ["Writes “drup”"]
     },

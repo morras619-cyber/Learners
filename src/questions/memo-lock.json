@@ -399,6 +399,62 @@
       "now": "aad1749b61615378",
       "why": "The question mark now matters, because the task is to make a question: without it the parent marks. Accepted answers unchanged.",
       "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T3-04-02-W1",
+      "was": "7b1ca504d3f4cb01",
+      "now": "413fe2800b4a40f3",
+      "why": "Two more right words for someone who writes books.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T1-04-04-W1",
+      "was": "873798a24934862e",
+      "now": "9d6d2e4979543475",
+      "why": "Two more right opposites of 'oud': modern for things, jeugdig for people.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T1-04-03-W1",
+      "was": "df23a35b641396c2",
+      "now": "5c41d15ba8ecbe3b",
+      "why": "Reported speech with 'het gesê' is just as good Afrikaans; it went to the parent.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-04-W2",
+      "was": "aad1749b61615378",
+      "now": "f0f0fef160aa40cd",
+      "why": "The task allows any question made from the sentence; why-questions went to the parent.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G7-T3-04-04-W1",
+      "was": "771c1502fed34ed8",
+      "now": "31705a2ef23e005f",
+      "why": "Two more right words for this person; they went to the parent.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G6-T4-02-03-W2",
+      "was": "8e073ada8c2131a9",
+      "now": "c1bcc83e7e2f6c97",
+      "why": "'dreun' is also a sound word in the poem; it went to the parent.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRHL-G7-T1-04-03-W1",
+      "was": "0072adc295af0edd",
+      "now": "44512a207a286282",
+      "why": "Three more right opposites; they went to the parent.",
+      "decision": "FD-0142"
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-05-W1",
+      "was": "b55968f0c32d118f",
+      "now": "be20cc73034a9c11",
+      "why": "The poem has more sound words (blaf, fluit). The question is no longer closed, so another word goes to the parent and is not marked wrong at once.",
+      "decision": "FD-0142"
     }
   ],
   "memos": {

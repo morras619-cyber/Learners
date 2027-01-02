@@ -2994,20 +2994,18 @@
       }
     },
     {
-      "id": "AFRFAL-G1-T1-04-07-Q5",
+      "id": "AFRFAL-G1-T1-04-07-Q5v2",
       "objective": "AFRFAL-G1-T1-04-07",
       "format": "true_false",
       "af": {
         "prompt": "Dit begin met s.",
         "hint": "Sê die prent se naam stadig. Wat is die eerste klank?",
-        "why": "Sokkies begin met s."
+        "why": "Son begin met s."
       },
       "answer": "true",
-      "picture": "socks",
+      "picture": "sun",
       "showWords": false,
-      "mixUps": {
-        "false": "ANDER_BEGINKLANK"
-      }
+      "mixUps": { "false": "ANDER_BEGINKLANK" }
     },
     {
       "id": "AFRFAL-G1-T1-04-07-Q6",
@@ -6646,16 +6644,16 @@
       "showWords": false
     },
     {
-      "id": "AFRFAL-G1-T2-04-02-Q3",
+      "id": "AFRFAL-G1-T2-04-02-Q3v2",
       "objective": "AFRFAL-G1-T2-04-02",
       "format": "true_false",
       "af": {
         "prompt": "Dit begin met p.",
         "hint": "Sê die prent se naam stadig. Wat is die eerste klank?",
-        "why": "Pan begin met p."
+        "why": "Potlood begin met p."
       },
       "answer": "true",
-      "picture": "pan",
+      "picture": "pencil",
       "showWords": false
     },
     {
@@ -12111,24 +12109,17 @@
       }
     },
     {
-      "id": "AFRFAL-G1-T3-04-08-Q5",
+      "id": "AFRFAL-G1-T3-04-08-Q5v2",
       "objective": "AFRFAL-G1-T3-04-08",
       "format": "choose_one",
       "af": {
-        "prompt": "Een piering, twee ...",
-        "options": {
-          "a": "pieringe",
-          "b": "pierings",
-          "c": "piering"
-        },
+        "prompt": "Een lepel, twee ...",
+        "options": { "a": "lepele", "b": "lepels", "c": "lepel" },
         "hint": "Hoe sê ons dit as daar meer as een is?",
-        "why": "Een piering, twee pierings."
+        "why": "Een lepel, twee lepels."
       },
       "answer": "b",
-      "mixUps": {
-        "a": "MEERVOUD_E",
-        "c": "MEERVOUD_EEN"
-      }
+      "mixUps": { "a": "MEERVOUD_E", "c": "MEERVOUD_EEN" }
     },
     {
       "id": "AFRFAL-G1-T3-04-08-Q6",
@@ -15044,6 +15035,21 @@
       "id": "AFRFAL-G1-T1-02-38-Q7",
       "by": "AFRFAL-G1-T1-02-38-Q7v2",
       "why": "'Die muis is so groot' compares with nothing, so the answer hung on a guess. It now says the mouse is very big."
+    },
+    {
+      "id": "AFRFAL-G1-T2-04-02-Q3",
+      "by": "AFRFAL-G1-T2-04-02-Q3v2",
+      "why": "The picture has more than one Afrikaans name (pan, eier), so 'false' could be right. The new picture has one."
+    },
+    {
+      "id": "AFRFAL-G1-T1-04-07-Q5",
+      "by": "AFRFAL-G1-T1-04-07-Q5v2",
+      "why": "The picture has more than one Afrikaans name (sokkies, kouse), so 'false' could be right. The new picture has one."
+    },
+    {
+      "id": "AFRFAL-G1-T3-04-08-Q5",
+      "by": "AFRFAL-G1-T3-04-08-Q5v2",
+      "why": "Dictionaries may also allow 'pieringe'. The new noun has one plural."
     }
   ]
 }

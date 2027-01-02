@@ -4271,7 +4271,7 @@
       }
     },
     {
-      "id": "AFRHL-G6-T3-04-02-Q3",
+      "id": "AFRHL-G6-T3-04-02-Q3v2",
       "objective": "AFRHL-G6-T3-04-02",
       "format": "spell",
       "af": {
@@ -4280,7 +4280,8 @@
         "why": "'n Woordeboek gee die betekenisse van woorde in alfabetiese volgorde."
       },
       "answer": "woordeboek",
-      "wordLanguage": "af"
+      "wordLanguage": "af",
+      "accept": ["leksikon"]
     },
     {
       "id": "AFRHL-G6-T3-04-02-Q4",
@@ -5806,11 +5807,11 @@
       }
     },
     {
-      "id": "AFRHL-G6-T4-04-02-Q4",
+      "id": "AFRHL-G6-T4-04-02-Q4v2",
       "objective": "AFRHL-G6-T4-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Zanele sê dat sy die pap gaan kook. Watter sin is die direkte rede?",
+        "prompt": "Zanele praat oor haarself: Zanele sê dat sy die pap gaan kook. Watter sin is die direkte rede?",
         "options": {
           "a": "Zanele sê: \"Ek gaan die pap kook.\"",
           "b": "Zanele sê: \"Sy gaan die pap kook.\"",
@@ -6097,6 +6098,16 @@
       "id": "AFRHL-G6-T3-04-05-Q9",
       "by": "AFRHL-G6-T3-04-05-Q9v2",
       "why": "Two right answers: a sentence that opens with the object ('Die bal het die doelwagter gekeer.') is also correct active Afrikaans with the same meaning. The wrong option is now a sentence no one can read as right."
+    },
+    {
+      "id": "AFRHL-G6-T4-04-02-Q4",
+      "by": "AFRHL-G6-T4-04-02-Q4v2",
+      "why": "Two right answers: without knowing who is meant, the sentence with 'Sy' is also correct direct speech. The question now says that the speaker talks about themselves."
+    },
+    {
+      "id": "AFRHL-G6-T3-04-02-Q3",
+      "by": "AFRHL-G6-T3-04-02-Q3v2",
+      "why": "'leksikon' is also one word for this book."
     }
   ]
 }

@@ -6359,13 +6359,13 @@
       "answer": "garinkie"
     },
     {
-      "id": "AFRHL-G3-T3-02-05-Q6",
+      "id": "AFRHL-G3-T3-02-05-Q6v2",
       "objective": "AFRHL-G3-T3-02-05",
       "format": "true_false",
       "af": {
-        "prompt": "Die verkleinwoord van leerling is leerlinkie.",
-        "hint": "Leer-ling het twee lettergrepe en eindig op -ng.",
-        "why": "Leerling word leerlinkie."
+        "prompt": "Die verkleinwoord van horing is horinkie.",
+        "hint": "Ho-ring het twee lettergrepe en eindig op -ng.",
+        "why": "Horing word horinkie."
       },
       "answer": "true"
     },
@@ -9509,16 +9509,12 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G3-T4-02-03-Q4",
+      "id": "AFRHL-G3-T4-02-03-Q4v2",
       "objective": "AFRHL-G3-T4-02-03",
       "format": "word_bank",
       "af": {
         "prompt": "Die ___ wapper in die wind.",
-        "options": {
-          "a": "vlae",
-          "b": "vlaë",
-          "c": "vlagge"
-        },
+        "options": { "a": "vlae", "b": "vlaë", "c": "vlags" },
         "hint": "Een vlag, baie ... Hierdie woord kry nie 'n deelteken nie.",
         "why": "Vlae kry nie 'n deelteken nie."
       },
@@ -10802,18 +10798,14 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G3-T4-04-08-Q5",
+      "id": "AFRHL-G3-T4-04-08-Q5v2",
       "objective": "AFRHL-G3-T4-04-08",
       "format": "word_bank",
       "af": {
-        "prompt": "Mpho vee die vloer ___ Kagiso was die skottelgoed.",
-        "options": {
-          "a": "en",
-          "b": "want",
-          "c": "omdat"
-        },
-        "hint": "Albei kinders werk.",
-        "why": "En voeg twee dinge saam wat albei gebeur."
+        "prompt": "Ek het 'n broer ___ ek het ook 'n suster.",
+        "options": { "a": "en", "b": "of", "c": "omdat" },
+        "hint": "Kyk na die woord 'ook'.",
+        "why": "En voeg twee dinge saam: 'n broer en ook 'n suster."
       },
       "answer": "a"
     },
@@ -11768,6 +11760,21 @@
       "id": "AFRHL-G3-T1-02-07-Q8",
       "by": "AFRHL-G3-T1-02-07-Q8v2",
       "why": "Wording: the option 'banana' was not an Afrikaans word. The old marks stay valid."
+    },
+    {
+      "id": "AFRHL-G3-T4-04-08-Q5",
+      "by": "AFRHL-G3-T4-04-08-Q5v2",
+      "why": "Two right answers: 'want' also made a good sentence. With the new sentence only 'en' fits."
+    },
+    {
+      "id": "AFRHL-G3-T3-02-05-Q6",
+      "by": "AFRHL-G3-T3-02-05-Q6v2",
+      "why": "'Leerlingetjie' may also be right. 'Horing' has one diminutive."
+    },
+    {
+      "id": "AFRHL-G3-T4-02-03-Q4",
+      "by": "AFRHL-G3-T4-02-03-Q4v2",
+      "why": "Some people also say 'vlagge'. That option is now 'vlags', which nobody uses."
     }
   ]
 }

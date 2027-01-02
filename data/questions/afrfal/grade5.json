@@ -2153,25 +2153,22 @@
       }
     },
     {
-      "id": "AFRFAL-G5-T1-04-05-Q2",
+      "id": "AFRFAL-G5-T1-04-05-Q2v2",
       "objective": "AFRFAL-G5-T1-04-05",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter sin is 'n saamgestelde sin?",
+        "prompt": "Watter sin bestaan uit twee hoofsinne?",
         "options": {
           "a": "Ek eet en my broer drink sap.",
           "b": "Ek eet 'n appel.",
           "c": "Ek eet, omdat ek honger is.",
           "d": "Eet jou brood, Sipho!"
         },
-        "hint": "'n Saamgestelde sin het twee hoofsinne. Kyk na die voegwoord en waar die werkwoord staan.",
+        "hint": "Kan albei dele van die sin alleen staan?",
         "why": "Ek eet en my broer drink sap: twee hoofsinne met en."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "SENTENCE_TYPE_MIXED",
-        "c": "SENTENCE_TYPE_MIXED"
-      }
+      "mixUps": { "b": "SENTENCE_TYPE_MIXED", "c": "SENTENCE_TYPE_MIXED" }
     },
     {
       "id": "AFRFAL-G5-T1-04-05-Q3",
@@ -3667,23 +3664,17 @@
       }
     },
     {
-      "id": "AFRFAL-G5-T2-04-04-Q2",
+      "id": "AFRFAL-G5-T2-04-04-Q2v2",
       "objective": "AFRFAL-G5-T2-04-04",
       "format": "word_bank",
       "af": {
-        "prompt": "Kyk na die klein ___ in die nes.",
-        "options": {
-          "a": "voëltjie",
-          "b": "voëls",
-          "c": "voël"
-        },
-        "hint": "Lees die hele sin. Watter woord sê hoe groot die voël is?",
+        "prompt": "Gebruik die verkleinwoord van voël: Kyk na die ___ in die nes.",
+        "options": { "a": "voëltjie", "b": "voëls", "c": "voël" },
+        "hint": "Watter uitgang wys dat iets klein is?",
         "why": "Die verkleinwoord van voël is voëltjie."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "PLURAL_DIMINUTIVE_MIXED"
-      }
+      "mixUps": { "b": "PLURAL_DIMINUTIVE_MIXED" }
     },
     {
       "id": "AFRFAL-G5-T2-04-04-Q3",
@@ -3768,11 +3759,11 @@
       }
     },
     {
-      "id": "AFRFAL-G5-T2-04-04-Q7",
+      "id": "AFRFAL-G5-T2-04-04-Q7v2",
       "objective": "AFRFAL-G5-T2-04-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Sipho sê dat hy honger is. Watter sin is die direkte rede?",
+        "prompt": "Sipho praat oor homself: Sipho sê dat hy honger is. Watter sin is die direkte rede?",
         "options": {
           "a": "Sipho sê: \"Hy is honger.\"",
           "b": "Sipho sê: \"Ek honger is.\"",
@@ -4655,17 +4646,12 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G5-T3-04-01-Q6",
+      "id": "AFRFAL-G5-T3-04-01-Q6v2",
       "objective": "AFRFAL-G5-T3-04-01",
       "format": "choose_one",
       "af": {
         "prompt": "Wat is die meervoud van 'bed'?",
-        "options": {
-          "a": "bedde",
-          "b": "beds",
-          "c": "bedte",
-          "d": "beddens"
-        },
+        "options": { "a": "beddels", "b": "beds", "c": "bedte", "d": "beddens" },
         "hint": "Sê die meervoud in 'n sin: 'In die kamer staan twee ...'. Watter vorm het jy al gehoor of gelees?",
         "why": "Bed kry -ens in die meervoud, en die d verdubbel: beddens."
       },
@@ -4875,19 +4861,14 @@
       "answer": ["c", "b", "d", "a"]
     },
     {
-      "id": "AFRFAL-G5-T3-04-02-Q1",
+      "id": "AFRFAL-G5-T3-04-02-Q1v2",
       "objective": "AFRFAL-G5-T3-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die basisvorm (stam) van die woord 'onvriendelik'?",
-        "options": {
-          "a": "vriend",
-          "b": "vriendelik",
-          "c": "on",
-          "d": "onvriend"
-        },
-        "hint": "Haal die voorvoegsel en die agtervoegsel af.",
-        "why": "On- is 'n voorvoegsel en -elik 'n agtervoegsel. Die basisvorm is vriend."
+        "prompt": "Haal al die voor- en agtervoegsels van 'onvriendelik' af. Watter woord bly oor?",
+        "options": { "a": "vriend", "b": "vriendelik", "c": "on", "d": "onvriend" },
+        "hint": "Watter deel staan voor, en watter deel staan agter?",
+        "why": "On- is 'n voorvoegsel en -elik 'n agtervoegsel. Vriend bly oor."
       },
       "answer": "a"
     },
@@ -6745,6 +6726,31 @@
       "id": "AFRFAL-G5-T2-04-02-Q1",
       "by": "AFRFAL-G5-T2-04-02-Q1v2",
       "why": "Two options are in the passive voice, and the question asked only for the passive form. It now asks for the sentence that says exactly the same in the passive, in the same tense."
+    },
+    {
+      "id": "AFRFAL-G5-T2-04-04-Q7",
+      "by": "AFRFAL-G5-T2-04-04-Q7v2",
+      "why": "Two right answers: without knowing who is meant, the sentence with 'Hy' is also correct direct speech. The question now says that the speaker talks about themselves."
+    },
+    {
+      "id": "AFRFAL-G5-T2-04-04-Q2",
+      "by": "AFRFAL-G5-T2-04-04-Q2v2",
+      "why": "Three right answers: 'die klein voël' and 'die klein voëls' are also good Afrikaans. The question now asks for the diminutive."
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-02-Q1",
+      "by": "AFRFAL-G5-T3-04-02-Q1v2",
+      "why": "More than one answer could be defended: taking off one affix leaves 'vriendelik', which is also called a base form in some schoolbooks. The question now asks to take off all the affixes; the term itself is for a teacher."
+    },
+    {
+      "id": "AFRFAL-G5-T1-04-05-Q2",
+      "by": "AFRFAL-G5-T1-04-05-Q2v2",
+      "why": "Some schools also call a sentence with 'omdat' a 'saamgestelde sin'. The question now asks for two main clauses, which has one answer either way; the term itself is for a teacher."
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-01-Q6",
+      "by": "AFRFAL-G5-T3-04-01-Q6v2",
+      "why": "Older books also give 'bedde'. That option is now 'beddels', which nobody uses."
     }
   ]
 }

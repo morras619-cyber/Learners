@@ -2036,7 +2036,7 @@
       }
     },
     {
-      "id": "AFRFAL-G6-T1-04-05-Q5",
+      "id": "AFRFAL-G6-T1-04-05-Q5v2",
       "objective": "AFRFAL-G6-T1-04-05",
       "format": "choose_one",
       "af": {
@@ -2044,17 +2044,14 @@
         "options": {
           "a": "Juffrou sê dat ons moet stilbly.",
           "b": "Juffrou sê dat julle moet stilbly.",
-          "c": "Juffrou sê dat ons stilbly moet.",
+          "c": "Juffrou sê dat moet ons stilbly.",
           "d": "Juffrou sê: ons moet stilbly."
         },
         "hint": "Dink aan wie nou praat, en wie moet stilbly.",
         "why": "Die leerder is self in die klas. Julle word ons, en die werkwoorde staan aan die einde: Juffrou sê dat ons moet stilbly."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "REPORTED_SPEECH_UNCHANGED",
-        "d": "REPORTED_SPEECH_UNCHANGED"
-      }
+      "mixUps": { "b": "REPORTED_SPEECH_UNCHANGED", "d": "REPORTED_SPEECH_UNCHANGED" }
     },
     {
       "id": "AFRFAL-G6-T1-04-05-Q6",
@@ -4593,7 +4590,7 @@
       }
     },
     {
-      "id": "AFRFAL-G6-T3-04-02-Q1v2",
+      "id": "AFRFAL-G6-T3-04-02-Q1v3",
       "objective": "AFRFAL-G6-T3-04-02",
       "format": "spell",
       "af": {
@@ -4602,7 +4599,7 @@
         "why": "'n Skrywer is iemand wat boeke skryf."
       },
       "answer": "skrywer",
-      "accept": ["outeur", "skryfster"],
+      "accept": ["outeur", "skryfster", "boekskrywer", "romanskrywer"],
       "wordLanguage": "af"
     },
     {
@@ -6397,11 +6394,11 @@
       }
     },
     {
-      "id": "AFRFAL-G6-T4-04-03-Q8",
+      "id": "AFRFAL-G6-T4-04-03-Q8v2",
       "objective": "AFRFAL-G6-T4-04-03",
       "format": "choose_one",
       "af": {
-        "prompt": "'Zanele sê dat sy die prent geteken het.' Wat het Zanele presies gesê?",
+        "prompt": "Zanele praat oor haarself: 'Zanele sê dat sy die prent geteken het.' Wat het Zanele presies gesê?",
         "options": {
           "a": "Zanele sê: \"Sy het die prent geteken.\"",
           "b": "Zanele sê: \"Ek het die prent geteken.\"",
@@ -6412,11 +6409,7 @@
         "why": "Zanele praat van haarself: 'Ek het die prent geteken.' Haar presiese woorde staan tussen aanhalingstekens, en in 'n gewone stelsin kom 'het' direk ná 'Ek'."
       },
       "answer": "b",
-      "mixUps": {
-        "a": "SPEECH_PRONOUN_MIXED",
-        "c": "PUNCTUATION_MIXED",
-        "d": "WORD_ORDER"
-      }
+      "mixUps": { "a": "SPEECH_PRONOUN_MIXED", "c": "PUNCTUATION_MIXED", "d": "WORD_ORDER" }
     }
   ],
   "classroomOnly": [
@@ -6574,8 +6567,23 @@
     },
     {
       "id": "AFRFAL-G6-T3-04-02-Q1",
-      "by": "AFRFAL-G6-T3-04-02-Q1v2",
+      "by": "AFRFAL-G6-T3-04-02-Q1v3",
       "why": "Only 'skrywer' was marked right; outeur and skryfster are also one word for this person, and the Home Language question already accepts them."
+    },
+    {
+      "id": "AFRFAL-G6-T4-04-03-Q8",
+      "by": "AFRFAL-G6-T4-04-03-Q8v2",
+      "why": "Two right answers: without knowing who is meant, the sentence with 'Sy' is also correct direct speech. The question now says that the speaker talks about themselves."
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-02-Q1v2",
+      "by": "AFRFAL-G6-T3-04-02-Q1v3",
+      "why": "'boekskrywer' and 'romanskrywer' are also one word for someone who writes books."
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-05-Q5",
+      "by": "AFRFAL-G6-T1-04-05-Q5v2",
+      "why": "'... dat ons stilbly moet' is also used in good Afrikaans. That option is now a clear mistake."
     }
   ]
 }

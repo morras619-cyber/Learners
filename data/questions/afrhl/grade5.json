@@ -3699,11 +3699,11 @@
       }
     },
     {
-      "id": "AFRHL-G5-T2-04-04-Q4",
+      "id": "AFRHL-G5-T2-04-04-Q4v2",
       "objective": "AFRHL-G5-T2-04-04",
       "format": "choose_one",
       "af": {
-        "prompt": "Verander na direkte rede: Pa sê dat hy laat sal wees.",
+        "prompt": "Pa praat oor homself: Pa sê dat hy laat sal wees. Watter sin is die direkte rede?",
         "options": {
           "a": "Pa sê: \"Ek sal laat wees.\"",
           "b": "Pa sê: \"Hy sal laat wees.\"",
@@ -4589,14 +4589,14 @@
       }
     },
     {
-      "id": "AFRHL-G5-T3-04-01-Q2",
+      "id": "AFRHL-G5-T3-04-01-Q2v2",
       "objective": "AFRHL-G5-T3-04-01",
       "format": "choose_one",
       "af": {
         "prompt": "Maak 'n vraagsin van: Lebo het haar huiswerk gedoen.",
         "options": {
           "a": "Het Lebo haar huiswerk gedoen?",
-          "b": "Lebo het haar huiswerk gedoen?",
+          "b": "Lebo het haar huiswerk gedoen.",
           "c": "Het Lebo haar huiswerk gedoen.",
           "d": "Lebo haar huiswerk gedoen het?"
         },
@@ -4604,10 +4604,7 @@
         "why": "Het Lebo haar huiswerk gedoen? Die werkwoord staan voor, met 'n vraagteken aan die einde."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "WORD_ORDER",
-        "d": "WORD_ORDER"
-      }
+      "mixUps": { "d": "WORD_ORDER" }
     },
     {
       "id": "AFRHL-G5-T3-04-01-Q3",
@@ -4941,26 +4938,17 @@
       }
     },
     {
-      "id": "AFRHL-G5-T3-04-02-Q5",
+      "id": "AFRHL-G5-T3-04-02-Q5v2",
       "objective": "AFRHL-G5-T3-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die basisvorm van die woord 'onveiligheid'?",
-        "options": {
-          "a": "onveilig",
-          "b": "veilig",
-          "c": "veiligheid",
-          "d": "heid"
-        },
-        "hint": "Haal die voorvoegsel en die agtervoegsel weg.",
-        "why": "On- + veilig + -heid: as die voorvoegsel on- en die agtervoegsel -heid weg is, bly die basisvorm 'veilig' oor."
+        "prompt": "Haal al die voor- en agtervoegsels van 'onveiligheid' af. Watter woord bly oor?",
+        "options": { "a": "onveilig", "b": "veilig", "c": "veiligheid", "d": "heid" },
+        "hint": "Watter deel staan voor, en watter deel staan agter?",
+        "why": "On- + veilig + -heid: sonder die voorvoegsel on- en die agtervoegsel -heid bly 'veilig' oor."
       },
       "answer": "b",
-      "mixUps": {
-        "a": "BASE_FORM_MIXED",
-        "c": "BASE_FORM_MIXED",
-        "d": "AFFIX_MIXED"
-      }
+      "mixUps": { "a": "BASE_FORM_MIXED", "c": "BASE_FORM_MIXED", "d": "AFFIX_MIXED" }
     },
     {
       "id": "AFRHL-G5-T3-04-02-Q6",
@@ -5099,26 +5087,22 @@
       "answer": ["b", "e", "a", "d", "c"]
     },
     {
-      "id": "AFRHL-G5-T3-04-03-Q5",
+      "id": "AFRHL-G5-T3-04-03-Q5v2",
       "objective": "AFRHL-G5-T3-04-03",
       "format": "choose_one",
       "af": {
         "prompt": "Watter sin het die korrekte woordorde?",
         "options": {
           "a": "Ons gaan môre met die bus skool toe.",
-          "b": "Ons gaan skool toe môre met die bus.",
-          "c": "Ons gaan met die bus môre skool toe.",
+          "b": "Ons môre gaan met die bus skool toe.",
+          "c": "Ons met die bus gaan môre skool toe.",
           "d": "Môre ons gaan met die bus skool toe."
         },
-        "hint": "Onthou die volgorde: tyd, wyse, plek.",
-        "why": "Ons gaan môre (tyd) met die bus (wyse) skool toe (plek). As 'môre' voor staan, moet 'gaan' direk daarna kom."
+        "hint": "Kyk eers waar die werkwoord 'gaan' staan: dit is die tweede deel van die sin.",
+        "why": "Die werkwoord 'gaan' staan tweede. Dan kom tyd (môre), wyse (met die bus) en plek (skool toe). As 'môre' voor staan, moet 'gaan' direk daarna kom."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "WORD_ORDER",
-        "c": "WORD_ORDER",
-        "d": "WORD_ORDER"
-      }
+      "mixUps": { "b": "WORD_ORDER", "c": "WORD_ORDER", "d": "WORD_ORDER" }
     },
     {
       "id": "AFRHL-G5-T3-04-03-Q6",
@@ -6543,13 +6527,13 @@
       }
     },
     {
-      "id": "AFRHL-G5-T4-04-03-Q6",
+      "id": "AFRHL-G5-T4-04-03-Q6v2",
       "objective": "AFRHL-G5-T4-04-03",
       "format": "choose_one",
       "af": {
         "prompt": "Verander na die vraagvorm: Die trein vertrek om agtuur.",
         "options": {
-          "a": "Die trein vertrek om agtuur?",
+          "a": "Die trein vertrek om agtuur.",
           "b": "Vertrek die trein om agtuur?",
           "c": "Vertrek die trein om agtuur.",
           "d": "Om agtuur die trein vertrek?"
@@ -6558,11 +6542,7 @@
         "why": "Die werkwoord 'vertrek' skuif na voor, en die vraag eindig met 'n vraagteken."
       },
       "answer": "b",
-      "mixUps": {
-        "a": "WORD_ORDER",
-        "c": "PUNCTUATION_MIXED",
-        "d": "WORD_ORDER"
-      }
+      "mixUps": { "c": "PUNCTUATION_MIXED", "d": "WORD_ORDER" }
     },
     {
       "id": "AFRHL-G5-T4-04-03-Q7",
@@ -6790,6 +6770,31 @@
       "id": "AFRHL-G5-T1-04-02-Q8",
       "by": "AFRHL-G5-T1-04-02-Q8v2",
       "why": "The right option 'watermeloen' is not an Afrikaans word (Afrikaans says waatlemoen). The option is now 'televisie', which has four syllables."
+    },
+    {
+      "id": "AFRHL-G5-T2-04-04-Q4",
+      "by": "AFRHL-G5-T2-04-04-Q4v2",
+      "why": "Two right answers: without knowing who is meant, the sentence with 'Hy' is also correct direct speech. The question now says that the speaker talks about themselves."
+    },
+    {
+      "id": "AFRHL-G5-T3-04-03-Q5",
+      "by": "AFRHL-G5-T3-04-03-Q5v2",
+      "why": "More than one word order is good Afrikaans. The wrong options now have the verb in the wrong place, which is always wrong."
+    },
+    {
+      "id": "AFRHL-G5-T3-04-02-Q5",
+      "by": "AFRHL-G5-T3-04-02-Q5v2",
+      "why": "More than one answer could be defended: taking off one affix leaves 'onveilig or veiligheid', which is also called a base form in some schoolbooks. The question now asks to take off all the affixes; the term itself is for a teacher."
+    },
+    {
+      "id": "AFRHL-G5-T3-04-01-Q2",
+      "by": "AFRHL-G5-T3-04-01-Q2v2",
+      "why": "Two right answers: in speech a statement with a question mark is also a question. That option is now a plain statement."
+    },
+    {
+      "id": "AFRHL-G5-T4-04-03-Q6",
+      "by": "AFRHL-G5-T4-04-03-Q6v2",
+      "why": "Two right answers: in speech a statement with a question mark is also a question. That option is now a plain statement."
     }
   ]
 }

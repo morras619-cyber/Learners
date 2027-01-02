@@ -2008,25 +2008,18 @@
       "showWords": false
     },
     {
-      "id": "AFRFAL-G2-T1-05-04-Q6",
+      "id": "AFRFAL-G2-T1-05-04-Q6v2",
       "objective": "AFRFAL-G2-T1-05-04",
       "format": "choose_one",
       "af": {
         "prompt": "Met watter klank eindig dit?",
-        "options": {
-          "a": "t",
-          "b": "r",
-          "c": "o"
-        },
+        "options": { "a": "t", "b": "k", "c": "a" },
         "hint": "Sê die prent se naam stadig.",
-        "why": "R-o-t: rot eindig met t."
+        "why": "K-a-t: kat eindig met t."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "START_END_MIXED",
-        "c": "START_END_MIXED"
-      },
-      "picture": "rat",
+      "mixUps": { "b": "START_END_MIXED", "c": "START_END_MIXED" },
+      "picture": "cat",
       "showWords": false
     },
     {
@@ -12946,23 +12939,16 @@
       "answer": ["a", "b", "c", "d", "e"]
     },
     {
-      "id": "AFRFAL-G2-T4-06-07-Q3",
+      "id": "AFRFAL-G2-T4-06-07-Q3v2",
       "objective": "AFRFAL-G2-T4-06-07",
       "format": "order",
       "af": {
         "prompt": "Sit die woorde in volgorde.",
-        "options": {
-          "a": "Sipho",
-          "b": "stuur",
-          "c": "vir",
-          "d": "haar",
-          "e": "'n",
-          "f": "boodskap."
-        },
+        "options": { "a": "Sipho", "b": "kry", "c": "'n", "d": "nuwe", "e": "foon." },
         "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
-        "why": "Sipho stuur vir haar 'n boodskap."
+        "why": "Sipho kry 'n nuwe foon."
       },
-      "answer": ["a", "b", "c", "d", "e", "f"]
+      "answer": ["a", "b", "c", "d", "e"]
     },
     {
       "id": "AFRFAL-G2-T4-06-07-Q4",
@@ -15469,6 +15455,18 @@
     {
       "objective": "AFRFAL-G2-T4-06-11",
       "why": "The teacher's resources (big books, flash cards, posters, readers): not a skill to practise."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRFAL-G2-T4-06-07-Q3",
+      "by": "AFRFAL-G2-T4-06-07-Q3v2",
+      "why": "Two right answers: 'Sipho stuur 'n boodskap vir haar.' is also good word order. The new sentence has only one good order."
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-04-Q6",
+      "by": "AFRFAL-G2-T1-05-04-Q6v2",
+      "why": "The picture has more than one Afrikaans name (rot, muis), so 'false' could be right. The new picture has one."
     }
   ]
 }

@@ -336,7 +336,17 @@
         "prompt": "Gee die teenoorgestelde (antoniem) van “vriendelik”.",
         "model": "onvriendelik",
         "points": ["onvriendelik"],
-        "accept": ["onvriendelik", "ongeskik", "nors", "kwaai", "stuurs", "onbeskof"]
+        "accept": [
+          "onvriendelik",
+          "ongeskik",
+          "nors",
+          "kwaai",
+          "stuurs",
+          "onbeskof",
+          "bitsig",
+          "nukkerig",
+          "suur"
+        ]
       },
       "pointsEn": ["onvriendelik (unfriendly)"]
     },
@@ -726,7 +736,13 @@
         "prompt": "Gee een woord vir: iemand wat 'n vuurtoring oppas.",
         "model": "vuurtoringwagter",
         "points": ["vuurtoringwagter"],
-        "accept": ["vuurtoringwagter", "vuurtoringwag", "ligwagter"]
+        "accept": [
+          "vuurtoringwagter",
+          "vuurtoringwag",
+          "ligwagter",
+          "vuurtoringopsigter",
+          "vuurtoringbewaarder"
+        ]
       },
       "pointsEn": ["vuurtoringwagter (lighthouse keeper)"]
     },

@@ -2326,26 +2326,22 @@
       }
     },
     {
-      "id": "AFRFAL-G4-T1-04-05-Q6",
+      "id": "AFRFAL-G4-T1-04-05-Q6v2",
       "objective": "AFRFAL-G4-T1-04-05",
       "format": "choose_one",
       "af": {
         "prompt": "Watter sin het die woorde in die regte volgorde?",
         "options": {
           "a": "Ons swem Saterdag lekker in die dam.",
-          "b": "Ons swem in die dam lekker Saterdag.",
-          "c": "Ons swem lekker Saterdag in die dam.",
-          "d": "Ons swem in die dam Saterdag lekker."
+          "b": "Saterdag ons swem lekker in die dam.",
+          "c": "Ons Saterdag swem lekker in die dam.",
+          "d": "Lekker ons swem Saterdag in die dam."
         },
-        "hint": "Ná die werkwoord volg die bywoorde in 'n vaste volgorde. Watter soort bywoord kom eerste?",
-        "why": "Ná die werkwoord kom tyd (Saterdag), dan wyse (lekker), dan plek (in die dam)."
+        "hint": "Die werkwoord is die tweede deel van die sin. Waar staan 'swem'?",
+        "why": "Die werkwoord 'swem' staan tweede. Daarna kom tyd (Saterdag), wyse (lekker) en plek (in die dam)."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "WORD_ORDER",
-        "c": "WORD_ORDER",
-        "d": "WORD_ORDER"
-      }
+      "mixUps": { "b": "WORD_ORDER", "c": "WORD_ORDER", "d": "WORD_ORDER" }
     },
     {
       "id": "AFRFAL-G4-T1-04-05-Q7",
@@ -4866,19 +4862,14 @@
       }
     },
     {
-      "id": "AFRFAL-G4-T3-04-02-Q1",
+      "id": "AFRFAL-G4-T3-04-02-Q1v2",
       "objective": "AFRFAL-G4-T3-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die basisvorm van 'onvriendelik'?",
-        "options": {
-          "a": "vriend",
-          "b": "on",
-          "c": "elik",
-          "d": "vriendelik"
-        },
-        "hint": "Haal die voorvoegsel en die agtervoegsel af. Wat bly oor?",
-        "why": "Vriend is die basisvorm. On- is 'n voorvoegsel en -elik 'n agtervoegsel."
+        "prompt": "Haal al die voor- en agtervoegsels van 'onvriendelik' af. Watter woord bly oor?",
+        "options": { "a": "vriend", "b": "on", "c": "elik", "d": "vriendelik" },
+        "hint": "Watter deel staan voor, en watter deel staan agter?",
+        "why": "Vriend bly oor. On- is 'n voorvoegsel en -elik 'n agtervoegsel."
       },
       "answer": "a"
     },
@@ -4974,11 +4965,11 @@
       }
     },
     {
-      "id": "AFRFAL-G4-T3-04-02-Q6",
+      "id": "AFRFAL-G4-T3-04-02-Q6v2",
       "objective": "AFRFAL-G4-T3-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "'Lerato sê dat sy die boek gelees het.' Watter sin is die direkte rede?",
+        "prompt": "Lerato praat oor haarself: 'Lerato sê dat sy die boek gelees het.' Watter sin is die direkte rede?",
         "options": {
           "a": "Lerato sê: \"Ek het die boek gelees.\"",
           "b": "Lerato sê: \"Sy het die boek gelees.\"",
@@ -5215,26 +5206,17 @@
       }
     },
     {
-      "id": "AFRFAL-G4-T3-04-03-Q6",
+      "id": "AFRFAL-G4-T3-04-03-Q6v2",
       "objective": "AFRFAL-G4-T3-04-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die basisvorm van 'onbeleefdheid'?",
-        "options": {
-          "a": "onbeleefd",
-          "b": "beleefdheid",
-          "c": "heid",
-          "d": "beleefd"
-        },
-        "hint": "Haal die voorvoegsel en die agtervoegsel af. Wat bly oor?",
-        "why": "On- is die voorvoegsel en -heid die agtervoegsel. Beleefd is die basisvorm."
+        "prompt": "Haal die voorvoegsel en die agtervoegsel van 'onbeleefdheid' af. Watter woord bly oor?",
+        "options": { "a": "onbeleefd", "b": "beleefdheid", "c": "heid", "d": "beleefd" },
+        "hint": "Watter deel staan voor, en watter deel staan agter?",
+        "why": "On- is die voorvoegsel en -heid is die agtervoegsel. 'Beleefd' bly oor."
       },
       "answer": "d",
-      "mixUps": {
-        "a": "AFFIX_MIXED",
-        "b": "AFFIX_MIXED",
-        "c": "AFFIX_MIXED"
-      }
+      "mixUps": { "a": "AFFIX_MIXED", "b": "AFFIX_MIXED", "c": "AFFIX_MIXED" }
     },
     {
       "id": "AFRFAL-G4-T3-04-03-Q7",
@@ -6198,7 +6180,7 @@
       }
     },
     {
-      "id": "AFRFAL-G4-T4-04-01-Q1v2",
+      "id": "AFRFAL-G4-T4-04-01-Q1v3",
       "objective": "AFRFAL-G4-T4-04-01",
       "format": "spell",
       "af": {
@@ -6207,7 +6189,7 @@
         "why": "'n Onderwyser leer kinders in die skool."
       },
       "answer": "onderwyser",
-      "accept": ["onderwyseres", "juffrou", "opvoeder", "leerkrag"],
+      "accept": ["onderwyseres", "juffrou", "meneer", "opvoeder", "leerkrag"],
       "wordLanguage": "af"
     },
     {
@@ -6697,16 +6679,13 @@
       }
     },
     {
-      "id": "AFRFAL-G4-T4-04-03-Q2",
+      "id": "AFRFAL-G4-T4-04-03-Q2v2",
       "objective": "AFRFAL-G4-T4-04-03",
       "format": "word_bank",
       "af": {
-        "prompt": "Thabo het ___ appel en 'n piesang in sy skooltas.",
-        "options": {
-          "a": "'n",
-          "b": "die"
-        },
-        "hint": "Is dit 'n bepaalde appel, of net een appel?",
+        "prompt": "Kies enige een: Neem ___ appel uit die bak.",
+        "options": { "a": "'n", "b": "die" },
+        "hint": "Is dit 'n bepaalde appel, of maak dit nie saak watter een nie?",
         "why": "Ons praat van enige appel. Daarom gebruik ons die onbepaalde lidwoord 'n."
       },
       "answer": "a"
@@ -7008,8 +6987,38 @@
     },
     {
       "id": "AFRFAL-G4-T4-04-01-Q1",
-      "by": "AFRFAL-G4-T4-04-01-Q1v2",
+      "by": "AFRFAL-G4-T4-04-01-Q1v3",
       "why": "Only 'onderwyser' was marked right; onderwyseres, juffrou, opvoeder and leerkrag are also one word for this person."
+    },
+    {
+      "id": "AFRFAL-G4-T3-04-02-Q6",
+      "by": "AFRFAL-G4-T3-04-02-Q6v2",
+      "why": "Two right answers: without knowing who is meant, the sentence with 'Sy' is also correct direct speech. The question now says that the speaker talks about themselves."
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-01-Q1v2",
+      "by": "AFRFAL-G4-T4-04-01-Q1v3",
+      "why": "A child may also write 'meneer', the word children use for a male teacher."
+    },
+    {
+      "id": "AFRFAL-G4-T1-04-05-Q6",
+      "by": "AFRFAL-G4-T1-04-05-Q6v2",
+      "why": "More than one word order is good Afrikaans. The wrong options now have the verb in the wrong place, which is always wrong."
+    },
+    {
+      "id": "AFRFAL-G4-T3-04-02-Q1",
+      "by": "AFRFAL-G4-T3-04-02-Q1v2",
+      "why": "More than one answer could be defended: taking off one affix leaves 'vriendelik', which is also called a base form in some schoolbooks. The question now asks to take off all the affixes; the term itself is for a teacher."
+    },
+    {
+      "id": "AFRFAL-G4-T3-04-03-Q6",
+      "by": "AFRFAL-G4-T3-04-03-Q6v2",
+      "why": "More than one answer could be defended: taking off one affix leaves 'onbeleefd or beleefdheid', which is also called a base form in some schoolbooks. The question now asks to take off all the affixes; the term itself is for a teacher."
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-03-Q2",
+      "by": "AFRFAL-G4-T4-04-03-Q2v2",
+      "why": "Two right answers: 'die appel' is also good Afrikaans here. The sentence now says any one."
     }
   ]
 }

@@ -745,7 +745,7 @@ const wordOrder: WordLesson[] = [
         card(
           "Pa kook kos?",
           false,
-          "Die woorde staan nog soos in 'n stelsin. Net die teken is nuut.",
+          "So kan jy in 'n gesprek vra. Maar in hierdie les begin die vraag met die werkwoord.",
         ),
         card("Kook Pa kos.", false, "Die volgorde is reg. Maar 'n vraag eindig met 'n vraagteken."),
       ]),

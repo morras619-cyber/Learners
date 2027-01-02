@@ -360,15 +360,15 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T1-02-28-Q3",
+      "id": "AFRFAL-G3-T1-02-28-Q3v2",
       "objective": "AFRFAL-G3-T1-02-28",
       "format": "true_false",
       "af": {
-        "prompt": "Vinnig en gou beteken dieselfde.",
-        "hint": "Dink aan 'n vinnige hardloper.",
-        "why": "Vinnig en gou beteken dieselfde."
+        "prompt": "Vinnig en stadig beteken dieselfde.",
+        "hint": "Dink aan 'n haas en 'n skilpad.",
+        "why": "Vinnig en stadig is teenoorgesteldes."
       },
-      "answer": "true"
+      "answer": "false"
     },
     {
       "id": "AFRFAL-G3-T1-02-28-Q4",
@@ -667,13 +667,13 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T1-02-30-Q3",
+      "id": "AFRFAL-G3-T1-02-30-Q3v2",
       "objective": "AFRFAL-G3-T1-02-30",
       "format": "true_false",
       "af": {
-        "prompt": "Twee potlode is dieselfde ding.",
-        "hint": "Is 'n potlood en 'n potlood dieselfde?",
-        "why": "'n Potlood en 'n potlood is dieselfde soort ding."
+        "prompt": "Twee potlode is dieselfde soort ding.",
+        "hint": "Wat doen ons met elke potlood?",
+        "why": "Ons skryf met albei potlode: hulle is dieselfde soort ding."
       },
       "answer": "true"
     },
@@ -3585,18 +3585,14 @@
       "answer": ["c", "d"]
     },
     {
-      "id": "AFRFAL-G3-T1-07-01-Q1",
+      "id": "AFRFAL-G3-T1-07-01-Q1v2",
       "objective": "AFRFAL-G3-T1-07-01",
       "format": "word_bank",
       "af": {
-        "prompt": "Dit is ___ boek. Ek het dit gekoop.",
-        "options": {
-          "a": "my",
-          "b": "jou",
-          "c": "hulle"
-        },
-        "hint": "Lees die sin. Watter woord pas?",
-        "why": "Ek het dit gekoop: dit is my boek."
+        "prompt": "Die boek behoort aan my. Dit is ___ boek.",
+        "options": { "a": "my", "b": "jou", "c": "hulle" },
+        "hint": "Wie se boek is dit?",
+        "why": "Die boek behoort aan my, dus sê ek: dit is my boek."
       },
       "answer": "a"
     },
@@ -8632,24 +8628,17 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T2-06-03-Q4",
+      "id": "AFRFAL-G3-T2-06-03-Q4v2",
       "objective": "AFRFAL-G3-T2-06-03",
       "format": "choose_one",
       "af": {
         "prompt": "Watter een is reg?",
-        "options": {
-          "a": "Thabo se bal",
-          "b": "Thabo sy bal",
-          "c": "Thabo's bal"
-        },
+        "options": { "a": "Thabo se bal", "b": "Thabo bal", "c": "Thabo's bal" },
         "hint": "Hoe wys ons in Afrikaans aan wie iets behoort?",
         "why": "In Afrikaans sê ons: Thabo se bal."
       },
       "answer": "a",
-      "mixUps": {
-        "b": "SE_SY",
-        "c": "SE_SY"
-      }
+      "mixUps": { "b": "GEEN_BESIT", "c": "SE_SY" }
     },
     {
       "id": "AFRFAL-G3-T2-06-03-Q5",
@@ -9444,18 +9433,14 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T2-06-09-Q2",
+      "id": "AFRFAL-G3-T2-06-09-Q2v2",
       "objective": "AFRFAL-G3-T2-06-09",
       "format": "word_bank",
       "af": {
-        "prompt": "Die voël sit ___ die dak.",
-        "options": {
-          "a": "op",
-          "b": "in",
-          "c": "deur"
-        },
+        "prompt": "Die boek lê ___ die tafel.",
+        "options": { "a": "op", "b": "in", "c": "deur" },
         "hint": "Lees die sin. Watter woord pas?",
-        "why": "Die voël sit op die dak."
+        "why": "Die boek lê op die tafel."
       },
       "answer": "a"
     },
@@ -14474,24 +14459,16 @@
       }
     },
     {
-      "id": "AFRFAL-G3-T3-06-07-Q5",
+      "id": "AFRFAL-G3-T3-06-07-Q5v2",
       "objective": "AFRFAL-G3-T3-06-07",
-      "format": "choose_one",
+      "format": "word_bank",
       "af": {
-        "prompt": "Watter een is reg?",
-        "options": {
-          "a": "drie koppies tee",
-          "b": "drie tees",
-          "c": "drie tee"
-        },
-        "hint": "Hoe tel ons iets wat ons nie kan tel nie?",
-        "why": "Tee is ontelbaar: ons sê drie koppies tee."
+        "prompt": "Ma drink drie ___ tee.",
+        "options": { "a": "koppies", "b": "snye", "c": "pare" },
+        "hint": "Waaruit drink ons tee?",
+        "why": "Tee is ontelbaar. Ons tel die koppies: drie koppies tee."
       },
-      "answer": "a",
-      "mixUps": {
-        "b": "MAAT_NODIG",
-        "c": "MAAT_NODIG"
-      }
+      "answer": "a"
     },
     {
       "id": "AFRFAL-G3-T3-06-07-Q6",
@@ -15138,18 +15115,14 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T4-02-34-Q2",
+      "id": "AFRFAL-G3-T4-02-34-Q2v2",
       "objective": "AFRFAL-G3-T4-02-34",
       "format": "word_bank",
       "af": {
-        "prompt": "Ons ___ in die natuur.",
-        "options": {
-          "a": "stap",
-          "b": "slaap",
-          "c": "skryf"
-        },
-        "hint": "Lees die sin. Watter woord pas?",
-        "why": "Ons stap in die natuur."
+        "prompt": "Ons trek stapskoene aan en ___ ver.",
+        "options": { "a": "stap", "b": "slaap", "c": "skryf" },
+        "hint": "Wat doen ons met stapskoene aan?",
+        "why": "Met stapskoene aan stap ons ver."
       },
       "answer": "a"
     },
@@ -18014,17 +17987,14 @@
       "answer": "a"
     },
     {
-      "id": "AFRFAL-G3-T4-06-02-Q3",
+      "id": "AFRFAL-G3-T4-06-02-Q3v2",
       "objective": "AFRFAL-G3-T4-06-02",
       "format": "word_bank",
       "af": {
-        "prompt": "___ hond van ons buurman blaf.",
-        "options": {
-          "a": "Die",
-          "b": "'n"
-        },
-        "hint": "Lees die sin. Watter woord pas?",
-        "why": "Ons praat van 'n bepaalde hond: die hond van ons buurman."
+        "prompt": "Ons buurman het een hond. ___ hond se naam is Wagter.",
+        "options": { "a": "Die", "b": "'n" },
+        "hint": "Weet ons van watter hond ons praat?",
+        "why": "Ons weet van watter hond ons praat: die hond van ons buurman."
       },
       "answer": "a"
     },
@@ -18927,24 +18897,16 @@
       "answer": ["a", "b"]
     },
     {
-      "id": "AFRFAL-G3-T4-06-08-Q7",
+      "id": "AFRFAL-G3-T4-06-08-Q7v2",
       "objective": "AFRFAL-G3-T4-06-08",
-      "format": "choose_one",
+      "format": "word_bank",
       "af": {
-        "prompt": "Hoe tel ons water?",
-        "options": {
-          "a": "twee waters",
-          "b": "twee bottels water",
-          "c": "twee water"
-        },
-        "hint": "Hoe tel ons iets wat ons nie kan tel nie?",
-        "why": "Ons tel water met bottels: twee bottels water."
+        "prompt": "Ben koop twee ___ water.",
+        "options": { "a": "snye", "b": "bottels", "c": "pare" },
+        "hint": "Waarin koop ons water?",
+        "why": "Water is ontelbaar. Ons tel die bottels: twee bottels water."
       },
-      "answer": "b",
-      "mixUps": {
-        "a": "MAAT_NODIG",
-        "c": "MAAT_NODIG"
-      }
+      "answer": "b"
     },
     {
       "id": "AFRFAL-G3-T4-06-08-Q8",
@@ -22288,6 +22250,51 @@
       "id": "AFRFAL-G3-T1-02-34-Q6",
       "by": "AFRFAL-G3-T1-02-34-Q6v2",
       "why": "More than one right answer: 'terg' and 'vergewe' also make good sentences; in the new sentence only 'ontmoet' fits."
+    },
+    {
+      "id": "AFRFAL-G3-T1-07-01-Q1",
+      "by": "AFRFAL-G3-T1-07-01-Q1v2",
+      "why": "Three right answers: 'Dit is jou boek. Ek het dit gekoop.' is also good Afrikaans. The sentence now says whose book it is."
+    },
+    {
+      "id": "AFRFAL-G3-T4-02-34-Q2",
+      "by": "AFRFAL-G3-T4-02-34-Q2v2",
+      "why": "Three right answers: we can also sleep or write in nature. The new sentence speaks of walking shoes."
+    },
+    {
+      "id": "AFRFAL-G3-T4-06-02-Q3",
+      "by": "AFRFAL-G3-T4-06-02-Q3v2",
+      "why": "Two right answers: ''n Hond van ons buurman blaf' is also good Afrikaans. The neighbour now has one dog, so only 'Die' fits."
+    },
+    {
+      "id": "AFRFAL-G3-T1-02-30-Q3",
+      "by": "AFRFAL-G3-T1-02-30-Q3v2",
+      "why": "Two pencils are two things, so 'false' could be right. It now says the same kind of thing."
+    },
+    {
+      "id": "AFRFAL-G3-T1-02-28-Q3",
+      "by": "AFRFAL-G3-T1-02-28-Q3v2",
+      "why": "'Vinnig' and 'gou' do not always mean the same, so 'false' could be right. The new pair is clearly opposite."
+    },
+    {
+      "id": "AFRFAL-G3-T2-06-03-Q4",
+      "by": "AFRFAL-G3-T2-06-03-Q4v2",
+      "why": "'Thabo sy bal' is heard in spoken Afrikaans, so a child could defend it. That option is now 'Thabo bal'."
+    },
+    {
+      "id": "AFRFAL-G3-T2-06-09-Q2",
+      "by": "AFRFAL-G3-T2-06-09-Q2v2",
+      "why": "A bird can also sit in the roof. In the new sentence only 'op' fits."
+    },
+    {
+      "id": "AFRFAL-G3-T3-06-07-Q5",
+      "by": "AFRFAL-G3-T3-06-07-Q5v2",
+      "why": "'Drie tees' is heard in spoken Afrikaans when people order. The question now asks for the measure word."
+    },
+    {
+      "id": "AFRFAL-G3-T4-06-08-Q7",
+      "by": "AFRFAL-G3-T4-06-08-Q7v2",
+      "why": "'Twee waters' is heard in spoken Afrikaans when people order. The question now asks for the measure word."
     }
   ]
 }
