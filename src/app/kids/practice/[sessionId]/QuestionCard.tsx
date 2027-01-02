@@ -813,7 +813,7 @@ export function QuestionCard(props: Props) {
             className={(look && `${look.check} ${part.act}`) ?? BTN_CHECK}
           >
             <span
-              className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}
+              className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "shrink-0 text-[#105b56]" : "text-[#21a03a]"}`}
             >
               <Check className="h-6 w-6" />
             </span>

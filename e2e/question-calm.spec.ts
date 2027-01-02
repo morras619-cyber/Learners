@@ -342,6 +342,85 @@ for (const motion of ["no-preference", "reduce"] as const)
     }
   });
 
+/** Every number on a paired or placed answer whose own box lies over words of any answer. */
+async function numbersOverWords(page: Page, area: string) {
+  return page.evaluate((area) => {
+    const box = [...document.querySelectorAll(`[data-testid="${area}"]`)].find((x) =>
+      x.checkVisibility(),
+    )!;
+    const numbers = [...box.querySelectorAll("span[aria-hidden]")].filter((x) =>
+      /^\d$/.test(x.textContent ?? ""),
+    );
+    const found: string[] = [];
+    let words = 0;
+    const texts = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    for (let n = texts.nextNode(); n; n = texts.nextNode()) {
+      if (!n.textContent?.trim() || n.parentElement!.closest(".sr-only, [aria-hidden]")) continue;
+      words++;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects())
+        for (const x of numbers) {
+          const b = x.getBoundingClientRect();
+          // Half a pixel of rounding is not a letter that is covered.
+          if (
+            Math.min(r.right, b.right) - Math.max(r.left, b.left) > 0.5 &&
+            Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 0.5
+          )
+            found.push(`${x.textContent} over "${n.textContent.slice(0, 40)}"`);
+        }
+    }
+    return { numbers: numbers.length, words, found: [...new Set(found)] };
+  }, area);
+}
+
+for (const [grade, afrikaans] of [
+  [2, false],
+  [6, true],
+] as const)
+  test(`Grade ${grade} ${afrikaans ? "Afrikaans" : "English"}: the number on a pair or a place never covers the words`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const id = await childOf(page, grade, afrikaans);
+    const all = rounds(id, "round", "match", "order");
+    expect(all.map((r) => r.kind).sort()).toEqual(["match", "order"]);
+    for (const round of all) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await openRound(page, round);
+      const area = round.kind === "match" ? "match" : "your-order";
+      if (round.kind === "match") {
+        const sides = seen(page, "match").locator("> div");
+        const pairs = await sides.first().getByRole("button").count();
+        for (let i = 0; i < pairs; i++) {
+          await sides.first().getByRole("button").nth(i).click();
+          await sides.last().getByRole("button").nth(i).click();
+        }
+      } else {
+        const left = seen(page, "choices").getByRole("button");
+        while (await left.count()) await left.first().click();
+      }
+      const look = async (what: string) => {
+        for (const [width, height] of SIZES) {
+          await page.setViewportSize({ width, height });
+          const { numbers, words, found } = await numbersOverWords(page, area);
+          expect(numbers, "a number on every paired or placed answer").toBeGreaterThan(1);
+          expect(words).toBeGreaterThan(1);
+          expect(found, `${round.kind}, ${what}, ${width}px`).toEqual([]);
+        }
+      };
+      await look("its own words");
+      // Longer than any answer of today: every card full from edge to edge.
+      await seen(page, area).evaluate((box) => {
+        for (const card of box.querySelectorAll("button")) {
+          const text = [...card.childNodes].filter((x) => x.nodeType === Node.TEXT_NODE).pop()!;
+          text.nodeValue = "verantwoordelikheidsbewustheid en waterbesparingsmaatreëls ".repeat(3);
+        }
+      });
+      await look("very long words");
+    }
+  });
+
 test("ordinary words stay whole; only the narrow columns of a match may split a long one", async ({
   page,
 }) => {

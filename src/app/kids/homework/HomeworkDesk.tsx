@@ -13,6 +13,7 @@ import type { TutorBuddy } from "@/components/kids/Tutor";
 import { TutorDo } from "@/components/kids/TutorDo";
 import { topicNameFor } from "@/i18n/young-topics";
 import { FractionText } from "@/components/kids/ui";
+import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import sk from "@/components/sketch/sketch.module.css";
 import type { LessonOffer, MarkResult, Refusal } from "@/homework/child";
 import { formsFor } from "@/homework/forms";
@@ -521,13 +522,15 @@ export function HomeworkDesk({
         </div>
       )}
       {example && (
-        <TutorDo
-          {...example}
-          heading={h.exampleTitle}
-          buddy={buddy}
-          language={language}
-          onClose={() => setExample(null)}
-        />
+        <CalmSketchLook grades={gradeGroup(grade)}>
+          <TutorDo
+            {...example}
+            heading={h.exampleTitle}
+            buddy={buddy}
+            language={language}
+            onClose={() => setExample(null)}
+          />
+        </CalmSketchLook>
       )}
     </section>
   );

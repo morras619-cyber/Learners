@@ -47,7 +47,7 @@ function CheckButton({ disabled, label }: { disabled: boolean; label: string }) 
       className={(look && `${look.check} ${part.act}`) ?? `${BTN_CHECK} disabled:opacity-50`}
     >
       <span
-        className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}
+        className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "shrink-0 text-[#105b56]" : "text-[#21a03a]"}`}
       >
         <Check className="h-6 w-6" />
       </span>
@@ -303,14 +303,17 @@ function Match({ tap, pending, onSend, t }: Props) {
     });
     setChosen(null);
   }
+  // Soft Mint: every card keeps room at the top for the number, so it never covers the words and
+  // the cards stay where they are when two are paired.
+  const room = part.mint ? "pt-4 pb-3" : "";
   const look = (n: number, chosenNow: boolean) =>
     n >= 0 ? part.pairs[n % part.pairs.length].card : chosenNow ? part.tapChosen : part.tapIdle;
   const badge = (n: number) =>
     n >= 0 && (
       <span
         aria-hidden
-        className={`absolute -left-2 flex h-8 w-8 items-center justify-center rounded-full text-lg font-extrabold text-white ${
-          part.mint ? "-top-4" : "-top-2"
+        className={`absolute -left-2 flex items-center justify-center rounded-full text-lg font-extrabold text-white ${
+          part.mint ? "-top-4 h-7 w-7" : "-top-2 h-8 w-8"
         } ${part.pairs[n % part.pairs.length].badge}`}
       >
         {n + 1}
@@ -340,7 +343,7 @@ function Match({ tap, pending, onSend, t }: Props) {
                 type="button"
                 aria-pressed={chosen === o.key || n >= 0}
                 onClick={() => tapLeft(o.key)}
-                className={`${TAP} ${part.tap} relative px-2 text-lg ${words} ${look(n, chosen === o.key)}`}
+                className={`${TAP} ${part.tap} relative px-2 text-lg ${room} ${words} ${look(n, chosen === o.key)}`}
               >
                 {badge(n)}
                 {n >= 0 && <span className="sr-only">{n + 1}: </span>}
@@ -359,7 +362,7 @@ function Match({ tap, pending, onSend, t }: Props) {
                 type="button"
                 aria-pressed={n >= 0}
                 onClick={() => tapRight(o.key)}
-                className={`${TAP} ${part.tap} relative px-2 text-lg ${words} ${look(n, false)}`}
+                className={`${TAP} ${part.tap} relative px-2 text-lg ${room} ${words} ${look(n, false)}`}
               >
                 {badge(n)}
                 {n >= 0 && <span className="sr-only">{n + 1}: </span>}

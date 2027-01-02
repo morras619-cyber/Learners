@@ -335,6 +335,11 @@
   color: var(--text);
 }
 
+/* Look again, as on the phone: the edge turns gold. The words say what to look at. */
+.strip[data-state="look-again"] {
+  border-left-color: var(--gold);
+}
+
 /* How far: one piece for each step. */
 .step {
   background: rgba(33, 92, 81, 0.2);
