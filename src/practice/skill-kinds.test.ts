@@ -209,7 +209,6 @@ describe("the stored names stay as they are", () => {
     expect([...new Set(names)].sort()).toMatchInlineSnapshot(`
       [
         "add-fractions",
-        "add-zero",
         "calendar#daysLater",
         "compare-collections#same",
         "convert-decimal-units#kg-g",
@@ -219,8 +218,6 @@ describe("the stored names stay as they are", () => {
         "decimal-calc#round",
         "decimal-calc#×10",
         "decimal-place-value",
-        "divide-remainder",
-        "factor-of",
         "fraction-decimal-percent#fp",
         "money#altogether",
         "multiple-of",
@@ -228,26 +225,19 @@ describe("the stored names stay as they are", () => {
         "name-lines#ends",
         "number-pattern#difference",
         "number-properties#distributive",
-        "number-properties#one",
-        "percent-of#part",
         "perimeter",
         "pie-chart",
-        "place-value",
         "prime-factors",
         "ratio-rate#rate",
         "read-pictograph#value",
         "shape-pattern",
         "share-equally",
-        "simple-interest",
         "simplify-fraction",
         "solid-properties#faces",
         "symmetry",
         "table-rule#next",
         "time-passed",
-        "time-units#week-day",
-        "times-table#times",
         "transformation",
-        "volume",
       ]
     `);
   });

@@ -215,6 +215,8 @@ Notes:
   With that switch on, a round also keeps `taughtSkill`: the same kind of name, for the lesson that was
   really shown with its first question before that was answered. Purpose: no questions follow about a
   lesson the child did not see (some sums have no written lesson, and a phone cannot draw a map).
+  After a check that did not go well, the round also keeps `lessonLevel`: the level (1 to 3) its first
+  sum is from. Purpose: no questions that are easier than what the child was helped with.
 - `attempts.answerGiven` is a number or the choice tapped. Children cannot type free text
   (a number box only accepts digits; anything else gets "Please type a number." and is not
   stored).

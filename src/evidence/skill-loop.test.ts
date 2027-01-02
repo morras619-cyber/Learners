@@ -81,6 +81,19 @@ describe("the shared skill step: where one taught kind stands", () => {
     expect(not.state(2)).toBe("taught");
   });
 
+  it("the level of the lesson goes with it, until another lesson", () => {
+    const w = work();
+    w.help(1);
+    Object.assign(w.rounds[0], { level: 3 });
+    expect(w.place(2)).toMatchObject({ state: "alone_due", level: 3 });
+    w.check(2, "alone", "10101");
+    expect(w.place(3)).toMatchObject({ more: true, level: 3 });
+    w.check(3, "alone", "11111");
+    expect(w.place(12)).toMatchObject({ state: "later_due", level: 3 });
+    w.help(13);
+    expect(w.place(14)).toMatchObject({ state: "alone_due", level: 1 });
+  });
+
   it("just after midnight is not another day yet", () => {
     const w = work();
     w.help(1);

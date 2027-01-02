@@ -140,3 +140,26 @@ export const askable = async (db: Db, f: Family, topicId: string) => [
       .map((q) => q.objectiveId),
   ),
 ];
+
+/**
+ * For one test database: multiplying in Grade 4 (G4-T1-05) without the sums that start no check. 1 × 7
+ * needs no work, and 10 × 4 and 40 × 6 have the lesson of a short cut.
+ */
+export async function onlyRealWork(db: Db) {
+  const rows = await db.question.findMany({
+    where: {
+      templateKey: { in: ["multiply", "times-table"] },
+      objective: { topic: { code: "G4-T1-05" } },
+    },
+    select: { id: true, templateKey: true, params: true },
+  });
+  for (const { id, templateKey, params } of rows) {
+    const p = params as { a?: { max: number }; b?: { max: number }; divide?: boolean };
+    if (templateKey === "times-table" && p.divide !== false) continue;
+    const from = (max = 0) => (max > 10 ? { min: 11, max: 19 } : { min: 2, max: 9 });
+    await db.question.update({
+      where: { id },
+      data: { templateKey: "multiply", params: { a: from(p.a?.max), b: from(p.b?.max) } },
+    });
+  }
+}

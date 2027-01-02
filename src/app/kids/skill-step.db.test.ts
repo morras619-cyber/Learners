@@ -52,7 +52,14 @@ import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { phoneNext } from "@/lib/mobile-tutor";
-import { home, inMaths, planOf, round, family } from "@/learning/planner/__fixtures__/skill-step";
+import {
+  family,
+  home,
+  inMaths,
+  onlyRealWork,
+  planOf,
+  round,
+} from "@/learning/planner/__fixtures__/skill-step";
 import { skillCheckEnd } from "@/learning/planner/skill-check";
 import { AT_END, explainedNow } from "@/practice/explained-at-end";
 import { formatNumber } from "@/practice/numbers";
@@ -66,6 +73,7 @@ state.db = db;
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
+  await onlyRealWork(db);
 }, 600_000);
 beforeEach(() => {
   for (const k of ["INTELLIGENT_HOME", "TEACHING_ENGINE", "ALLOW_DRAFT_CONTENT", "SKILL_STEP"])
@@ -142,8 +150,6 @@ const topicPage = (topicId: string) =>
 const roundOf = (to: string) => to.replace("/kids/practice/", "");
 const count = async (id: string) => (await planOf(db, id)).items.length;
 
-/** A kind that is named by the way of working too. */
-const SKILL: Record<string, string> = { "compare-symbol": "compare-symbol#count" };
 const SAY = {
   en: {
     own: (k: string) => `On your own: ${k}`,
@@ -162,7 +168,7 @@ const SAY = {
 describe("on the website", () => {
   it.each([
     ["en", 5, "G5-T1-01", "expand-number"],
-    ["af", 2, "G2-T1-02", "compare-symbol"],
+    ["af", 2, "G2-T1-02", "order-numbers"],
   ] as const)("the whole way (%s, Grade %i)", async (language, grade, code, templateKey) => {
     const kid = await child(grade, language);
     const topicId = await hard(kid, code, templateKey);
@@ -516,7 +522,7 @@ describe("on the phone, in a build that says it can keep an answer", () => {
 
   it.each([
     ["en", 5, "G5-T1-01", "expand-number"],
-    ["af", 2, "G2-T1-02", "compare-symbol"],
+    ["af", 2, "G2-T1-02", "order-numbers"],
   ] as const)(
     "the whole way, each check begun on one device and finished on the other (%s, Grade %i)",
     async (language, grade, code, key) => {
@@ -530,7 +536,7 @@ describe("on the phone, in a build that says it can keep an answer", () => {
       const taught = await ok(phoneStart(post({ topicId, lesson: true, size: 5 })));
       await ok(phoneExample(post({}), at({ sessionId: taught.sessionId })));
       // Kept where the lesson is really sent.
-      expect(await planOf(db, taught.sessionId)).toMatchObject({ taughtSkill: SKILL[key] ?? key });
+      expect(await planOf(db, taught.sessionId)).toMatchObject({ taughtSkill: key });
       for (let i = 0; i < (await count(taught.sessionId)); i++) {
         const answer = await scriptedAnswer(db, taught.sessionId, i, true);
         expect(await ok(phone.answer(taught.sessionId, { index: i, answer }))).toMatchObject({
@@ -673,7 +679,7 @@ describe("on the phone, as the app is now", () => {
 
   it.each([
     ["af", 5, "G5-T1-01", "expand-number"],
-    ["en", 2, "G2-T1-02", "compare-symbol"],
+    ["en", 2, "G2-T1-02", "order-numbers"],
   ] as const)("the step is not there (%s, Grade %i)", async (language, grade, code, key) => {
     const kid = await child(grade, language);
     const topicId = await hard(kid, code, key);

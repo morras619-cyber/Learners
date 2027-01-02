@@ -30,6 +30,7 @@ import { askedSkill, checkedSkill, kindOf, startWithLesson } from "@/practice/le
 import { seededRng, type Rng } from "@/practice/numbers";
 import { practiceView, questionsForTopics, submitHelp, type Variant } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
+import { noWork } from "@/practice/easy-answers";
 import { skillOfSum } from "@/practice/skill-asked";
 import { ALLOWED_KINDS, kindIn, skillName } from "@/practice/skill-kinds";
 import { startOwnPractice } from "@/practice/todays-holds";
@@ -43,6 +44,7 @@ import {
   home,
   inMaths,
   lesson,
+  onlyRealWork,
   planOf,
   play,
   round,
@@ -51,7 +53,13 @@ import {
 import { plannerFacts } from "./facts";
 import { freshCheckHere, linkOf, quietHere, topicHelp } from "./home";
 import { plan, skillOf } from "./plan";
-import { mayBeAsked, skillCheckEnd, startFreshQuestions, startSkillCheck } from "./skill-check";
+import {
+  mayBeAsked,
+  otherWayAbout,
+  skillCheckEnd,
+  startFreshQuestions,
+  startSkillCheck,
+} from "./skill-check";
 
 const db = testDb();
 const drafts = { allowDraftContent: true };
@@ -63,18 +71,24 @@ const switchTo = (on: boolean) => {
 /** Maths topics without a check-up, and the kind of question that is hard there. */
 type Place = { topicId: string; part: string };
 const KINDS: Record<number, [topic: string, kind: string]> = {
-  2: ["G2-T1-02", "compare-symbol"],
-  4: ["G4-T1-01", "place-value"],
+  2: ["G2-T1-02", "order-numbers"],
+  4: ["G4-T1-01", "expand-number"],
   5: ["G5-T1-01", "expand-number"],
   // A second one for the same child (Grade 4).
   14: ["G4-T1-05", "multiply"],
-  6: ["G6-T1-01", "compare-symbol"],
+  6: ["G6-T1-01", "expand-number"],
 };
 const PLACES: Record<number, Place> = {};
 
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
+  // "The 7 in 57" needs no work, so a lesson on it starts no check. Here the part asks another kind.
+  await db.question.updateMany({
+    where: { templateKey: "place-value", objective: { topic: { code: "G4-T1-01" } } },
+    data: { templateKey: "expand-number" },
+  });
+  await onlyRealWork(db);
   for (const [grade, [code, templateKey]] of Object.entries(KINDS)) {
     const rows = await db.question.findMany({
       where: { templateKey, objective: { topic: { code, diagnosticSkills: { none: {} } } } },
@@ -86,15 +100,6 @@ beforeAll(async () => {
       },
     });
     const own = rows.filter((r) => skillName("MATH", templateKey, r) === templateKey);
-    // 10 × 4 and 40 × 6 have the lesson of a short cut: here no sum has a whole ten.
-    if (templateKey === "multiply")
-      for (const r of own) {
-        const { a, b } = r.params as Record<"a" | "b", { max: number }>;
-        if (a.max <= 10) continue;
-        const teen = { min: 11, max: 19 };
-        const params = { a: teen, b: b.max > 10 ? teen : b };
-        await db.question.update({ where: { id: r.id }, data: { params } });
-      }
     const q = own[0];
     PLACES[Number(grade)] = { topicId: q.objective.topicId, part: q.objective.id };
   }
@@ -872,7 +877,7 @@ describe("only what a real lesson taught", () => {
   it("a lesson on the mixed setting of the same kind starts the real break again", async () => {
     const seenAlone = async () => {
       const t = await topicWith(3, "G3-T3-08");
-      await t.begin(t.of("times-table", "times-table#times").id, day(1));
+      await t.begin(t.of("times-table", "times-table#times").id, day(1), Infinity, seededRng(5));
       await play(db, t.f, (await t.start(day(2)))!, all, day(2));
       return t;
     };
@@ -890,7 +895,7 @@ describe("only what a real lesson taught", () => {
   it("a lesson opened after a mistake starts the real break again, tried once more or not", async () => {
     for (const tried of [true, false, null]) {
       const { f, topicId, of, begin, start } = await topicWith(3, "G3-T3-08");
-      await begin(of("times-table", "times-table#times").id, day(1));
+      await begin(of("times-table", "times-table#times").id, day(1), Infinity, seededRng(5));
       await play(db, f, (await start(day(2)))!, all, day(2));
       // Another part of the topic, the same kind: wrong, and then "Show me how" (or nothing).
       const other = of("times-table", null);
@@ -1011,6 +1016,49 @@ describe("only what a real lesson taught", () => {
     expect(plan).toMatchObject({ fixedLevel: 3, skillCheck: { kind: skill } });
   });
 
+  /** Multiplying is asked in two parts here; the child works at level 3 in the first one only. */
+  async function helpedAtThree() {
+    const t = await topicWith(6, "G6-T1-03");
+    const parts = [
+      ...new Set(t.qs.filter((q) => q.templateKey === "multiply").map((q) => q.objectiveId)),
+    ];
+    expect(parts).toHaveLength(2);
+    const on = { learnerProfileId: t.f.child.id, objectiveId: parts[0] };
+    await db.mastery.create({ data: { ...on, difficultyLevel: 3 } });
+    const like = t.qs.find((q) => q.objectiveId === parts[0])!.id;
+    const others = new Set(t.qs.map((q) => q.objectiveId).filter((id) => id !== parts[0]));
+    const opts = { ...drafts, now: day(1), like, heldObjectives: others, rng: seededRng(5) };
+    const id = (await startWithLesson(db, t.f.child, t.topicId, opts))!;
+    await showMeHow(db, t.f.child.id, id, { drafts: true });
+    await play(db, t.f, id, all, day(1));
+    const plan = await planOf(db, id);
+    expect(plan).toMatchObject({ taughtSkill: "multiply#break up" });
+    expect(plan.items[0]).toMatchObject({ level: 3 });
+    return { ...t, parts };
+  }
+
+  it("never easier than the question the child was helped with", async () => {
+    const { f, topicId, qs, parts, start } = await helpedAtThree();
+    const id = (await start(day(2)))!;
+    const plan = await planOf(db, id);
+    expect(plan).toMatchObject({ fixedLevel: 3, skillCheck: { kind: "multiply#break up" } });
+    for (const i of plan.items)
+      expect(qs.find((q) => q.id === i.questionId)!.objectiveId).toBe(parts[0]);
+    // Not well enough: the other way is about the same part, so it is no easier by accident.
+    await play(db, f, id, first(1), day(2));
+    const other = await otherWayAbout(db, f.child, topicId, { ...drafts, now: day(3) });
+    expect(other).toMatchObject({ skill: "multiply#break up" });
+    expect([...other!.objectives]).toEqual([parts[0]]);
+  });
+  it("too few new sums at that level: no check, and not an easier one", async () => {
+    const { f, parts, start } = await helpedAtThree();
+    await db.mastery.updateMany({
+      where: { learnerProfileId: f.child.id, objectiveId: parts[0] },
+      data: { difficultyLevel: 2 },
+    });
+    expect(await start(day(2))).toBeNull();
+  });
+
   it("an answer counts only for the way its own sum needs", async () => {
     for (const swap of [false, true]) {
       const { f, qs, begin, start } = await topicWith(5, "G5-T2-02");
@@ -1035,6 +1083,11 @@ describe("only what a real lesson taught", () => {
         const shown = { ...(a.shown as object), prompt: sum.prompt, correctAnswer: sum.answer };
         await db.attempt.update({ where: { id: a.id }, data: { shown } });
       }
+      // The end of the round and the step itself count the same.
+      expect(await skillCheckEnd(db, f.child, id)).toEqual({
+        step: "alone",
+        right: swap ? null : 5,
+      });
       expect((await start(day(10))) === null).toBe(swap);
     }
   });
@@ -1075,10 +1128,11 @@ describe("only what a real lesson taught", () => {
         await db.practiceSession.deleteMany({ where: { learnerProfileId: f.child.id } });
         const plan = await begin(q.id, day(1));
         const [{ variants, level }] = plan.items as {
-          variants: { answer: string }[];
+          variants: { prompt: string; answer: string }[];
           level: number;
         }[];
-        if ((variants[level - 1].answer === "1") === one) return plan;
+        const sum = variants[level - 1];
+        if (one ? sum.answer === "1" : !noWork("factor-of", sum)) return plan;
       }
     };
     expect(await withAnswer(false)).toMatchObject({ taughtSkill: "factor-of" });

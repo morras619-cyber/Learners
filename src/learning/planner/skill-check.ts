@@ -279,7 +279,6 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
   ]);
   const subjectOf = new Map(topics.map((t) => [t.id, t.subject.code]));
   const subject = (q: PracticeQuestion) => subjectOf.get(q.objective.topicId)!;
-  const byId = new Map(questions.map((q) => [q.id, q]));
   const asked = new Map(attempts.map((a) => [a.id, a]));
   const skillIn = await skillsHad(db, child, questions, subject);
   const firsts = new Map(
