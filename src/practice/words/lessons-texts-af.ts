@@ -101,7 +101,8 @@ export const TEXT_LESSONS_AF: WordLesson[] = mixed([
     kind: "text-kind",
     band,
     when: (q) => WHICH_KIND.test(q.prompt) && ABOUT_A_LIFE(q),
-    prompt: "'n Rivier wat raas, 'n vloed in die nuus, 'n brief aan Ouma: wat is die verskil?",
+    prompt:
+      "'n Rivier wat met 'n seun raas, 'n vloed in die nuus, 'n brief aan Ouma: wat is die verskil?",
     steps: [
       tell(
         "Twee vrae help jou om sulke tekste uitmekaar te ken.",
@@ -112,7 +113,7 @@ export const TEXT_LESSONS_AF: WordLesson[] = mixed([
         card(
           "Die rivier het met die seun geraas.",
           true,
-          "'n Rivier kan nie raas nie. Iemand het dit uitgedink.",
+          "'n Rivier kan nie vir iemand kwaad word nie. Iemand het dit uitgedink.",
         ),
         card("Die rivier het veertig huise oorstroom.", false, "Dit is nuus. Jy kan dit nagaan."),
         card(

@@ -448,7 +448,7 @@ const boxes: WordLesson[] = [
         card("heel voor", false, "Heel voor is die m."),
         card("in die tweede blokkie", false, "Daar is die e."),
       ]),
-      tell("Nou jy. Wys 'n blokkie vir elke klank. By watter blokkie stop jy?"),
+      tell("Nou jy. Wys 'n blokkie vir elke klank. In watter blokkie is jou klank?"),
     ],
     another: [
       tell("Nog 'n manier: gebruik jou lyf. Kop, maag, tone.", "m: kop", "e: maag", "s: tone"),

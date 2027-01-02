@@ -754,7 +754,7 @@ const reading: Record<string, WordStep[]> = {
     ),
     tell("Nou jy. Sit al die getalle in 'n ry. Watter kant van die ry soek jy? Wie staan daar?"),
   ],
-  "'n Rivier wat raas, 'n vloed in die nuus, 'n brief aan Ouma: wat is die verskil?": [
+  "'n Rivier wat met 'n seun raas, 'n vloed in die nuus, 'n brief aan Ouma: wat is die verskil?": [
     tryOut("'n Ander manier: sit boeke op rakke. Waar hoort 'Die skilpad wat klavier speel'?", [
       card("by ware verhale", false, "Het jy al 'n skilpad met 'n klavier gesien?"),
       card("by uitgedinkte verhale", true, "Iemand het dit uitgedink."),

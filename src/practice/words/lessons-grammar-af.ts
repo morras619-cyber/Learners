@@ -611,9 +611,9 @@ const smallForm: WordLesson[] = [
     [
       card("lepeltjie", true, "Le-pel eindig sag. Dan kom net 'tjie' by."),
       card("lepelletjie", false, "'Etjie' kom ná 'n kort klank wat jy hard sê, soos in 'kam'."),
-      card("lepelkie", false, "Dit klink dalk so, maar ná 'n sagte einde skryf ons 'tjie'."),
+      card("lepelkie", false, "Dit klink dalk so, maar ná -el, -en of -er skryf ons 'tjie'."),
     ],
-    "Nou jy. Eindig jou woord sag, of is die klank voor l, n, r lank? Dan kom 'tjie' by.",
+    "Nou jy. Eindig jou woord sag, of is die klank voor l, n of r lank? Dan kom 'tjie' by.",
   ),
   small(
     "long",

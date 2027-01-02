@@ -336,7 +336,11 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     tryOut(
       "Nog 'n manier: dink aan 'n fietsketting. Dit loop heel rondom. Een skakel breek. En nou?",
       [
-        card("Die wiel draai stadiger.", false, "Jou trap bereik nie meer die wiel nie."),
+        card(
+          "Die wiel draai stadiger.",
+          false,
+          "As die ketting breek, kan jou trap die wiel glad nie meer laat draai nie.",
+        ),
         card(
           "Jy trap, maar die wiel word nie gedryf nie.",
           true,

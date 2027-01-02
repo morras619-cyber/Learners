@@ -303,7 +303,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
       card("droog", true, "Ja. Albei toetse pas, dus is dit die teenoorgestelde."),
     ]),
     tell(
-      "Nou jy. Kan iets albei tegelyk wees? Dan pas dit nie. Twee oor? Kies die een wat die meeste verskil.",
+      "Nou jy. Kan iets albei tegelyk wees? Skrap dit. Twee oor? Kies die een wat die verste weg is.",
     ),
   ],
   "Hierdie tou is ___ as daardie een.": [

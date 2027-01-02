@@ -134,7 +134,7 @@ const times: WordLesson[] = [
   {
     ...young,
     kind: "tense",
-    prompt: "Laas week ___ ons gespeel.",
+    prompt: "Verlede week ___ ons gespeel.",
     when: asksAfr("tense", "helper"),
     steps: [
       tell(
@@ -143,12 +143,12 @@ const times: WordLesson[] = [
         "nog nie gebeur nie: [sal]",
       ),
       tryOut(
-        "Laas week is verby. Watter helper pas?",
+        "Verlede week is verby. Watter helper pas?",
         [
           card("het", true, "Verby, en ek sien ge-. Dus het."),
           card("is", false, "Is sê hoe iets nou is. Dit pas nie by gespeel nie."),
         ],
-        "Laas week ___ ons gespeel.",
+        "Verlede week ___ ons gespeel.",
       ),
       tell("Nou jy. Verby, of kom dit nog? Geen tydwoord nie? Kyk na die laaste woord."),
     ],
@@ -200,7 +200,7 @@ const times: WordLesson[] = [
         "[sal] ... teken → toekomende tyd",
         "teken, sonder hulpwerkwoord → teenwoordige tyd",
       ),
-      tryOut("Watter sin moet nog gebeur?", [
+      tryOut("Watter sin sê dat iets nog moet gebeur?", [
         card("Musa sal 'n kaart teken.", true, "Sal wys vooruit: toekomende tyd."),
         card("Musa het 'n kaart geteken.", false, "Het en ge- wys dat dit klaar is: verlede tyd."),
         card("Musa teken 'n kaart.", false, "Daar is geen hulpwerkwoord nie: teenwoordige tyd."),
