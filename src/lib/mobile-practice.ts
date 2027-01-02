@@ -468,7 +468,7 @@ const withReads = (lesson: PhoneLesson, learner: MobileLearner) => ({
 
 /**
  * A question that is finished, with its own steps as a lesson to play (as the website's "Show me
- * the steps"). `tutor` stays as it was, for an app that does not know lessons. While the answer is
+ * the steps"); `solved`: a worked solution, shown with the answer. `tutor` stays as it was, for an app that does not know lessons. While the answer is
  * still a secret there are no steps, and so no lesson.
  */
 async function withOwnLesson<T extends Explained>(
@@ -478,10 +478,10 @@ async function withOwnLesson<T extends Explained>(
 ): Promise<T & WithLesson> {
   const own = await ownQuestionSteps(getLearnerDb(), learner.id, at, shown, drafts());
   if (!own.tutor || !own.handsOn) return shown;
-  const { tutor: steps, another, wayFrom, onesHeading, handsOn } = own;
+  const { tutor: steps, another, wayFrom, onesHeading, handsOn, solved } = own;
   const lesson = withReads(
     phoneLesson(
-      { prompt: null, steps, another, finished: true, wayFrom, onesHeading, handsOn },
+      { prompt: null, steps, another, finished: true, wayFrom, onesHeading, handsOn, solved },
       learner.language,
     ),
     learner,

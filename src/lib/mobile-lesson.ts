@@ -96,6 +96,8 @@ export type PhoneLesson = {
   ways: PhoneStep[][];
   /** From this step of the first way the second one is offered too, not only at the end. */
   wayFrom?: number;
+  /** A worked solution: the app shows its first step at once, with the answer (no tap first). */
+  solved?: true;
   words: LessonWords & Record<"you" | "showMe" | "choose" | "open", string>;
 };
 export type PhoneWordLesson = {
@@ -138,6 +140,7 @@ export function phoneLesson(
     /** The finished question itself, worked out: there is no "Now you" after either way. */
     finished?: boolean;
     wayFrom?: number;
+    solved?: true;
   },
   language: string,
 ): PhoneLesson {
@@ -210,6 +213,7 @@ export function phoneLesson(
     headings,
     ways: [way(x.steps, false), ...(x.another?.length ? [way(x.another, true)] : [])],
     ...(x.another?.length && x.wayFrom !== undefined && { wayFrom: x.wayFrom }),
+    ...(x.solved && { solved: true as const }),
     words: {
       ...ui,
       you: words.you,

@@ -9,6 +9,8 @@ type QuestionCalmMessages = {
   tryNew: string;
   /** The next step of an explanation that has several. */
   nextStep: string;
+  /** Beside "Next step": out of the explanation, on with the round. */
+  nextQuestion: string;
   /** Opens the worked example of the child's own question. */
   showSteps: string;
   readAgain: string;
@@ -24,6 +26,7 @@ type QuestionCalmMessages = {
 const en: QuestionCalmMessages = {
   tryNew: "Try a new one",
   nextStep: "Next step",
+  nextQuestion: "Next question",
   showSteps: "Show me the steps",
   readAgain: "Read it again",
   question: (n) => `Question ${n}`,
@@ -36,6 +39,7 @@ const en: QuestionCalmMessages = {
 const af: QuestionCalmMessages = {
   tryNew: "Probeer ’n nuwe een",
   nextStep: "Volgende stap",
+  nextQuestion: "Volgende vraag",
   showSteps: "Wys my die stappe",
   readAgain: "Lees dit weer",
   question: (n) => `Vraag ${n}`,

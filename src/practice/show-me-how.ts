@@ -200,6 +200,14 @@ export async function firstMoveFor(
 }
 
 type HasTutor = { correctAnswer: string; workedStep: string; tutor: Step[] | null };
+/** `solved`: the steps are a worked solution (own-solution); the answer comes with its first step. */
+export type OwnSteps = {
+  onesHeading?: string;
+  handsOn?: HandsOn;
+  another?: Step[];
+  wayFrom?: number;
+  solved?: true;
+};
 
 /** The question that was just explained: the child's own, or the second one made after help. */
 async function finishedQuestion(
@@ -268,7 +276,7 @@ export async function ownQuestionSteps<T extends HasTutor>(
   at: { sessionId: string; index: number },
   shown: T,
   opts: { drafts: boolean },
-): Promise<T & { onesHeading?: string; handsOn?: HandsOn; another?: Step[]; wayFrom?: number }> {
+): Promise<T & OwnSteps> {
   if (!opts.drafts || !shown.workedStep) return shown;
   const s = await db.practiceSession.findFirst({
     where: { id: at.sessionId, learnerProfileId: learnerId },
@@ -308,7 +316,14 @@ export async function ownQuestionSteps<T extends HasTutor>(
       : null;
   if (solved) {
     const { steps, another, wayFrom } = solved;
-    return { ...told, tutor: steps, another, wayFrom, handsOn: { grade, ask: false } };
+    return {
+      ...told,
+      tutor: steps,
+      another,
+      wayFrom,
+      handsOn: { grade, ask: false },
+      solved: true,
+    };
   }
   if (!told.tutor) return told;
   const steps = why?.steps;

@@ -162,6 +162,7 @@ describe("where it may be", () => {
       "src/app/kids/practice/[sessionId]/QuestionCard.tsx",
       "src/app/kids/quick/page.tsx",
       "src/app/kids/topics/[topicId]/page.tsx",
+      "src/components/kids/OwnSolution.tsx",
       "src/components/kids/Tutor.tsx",
       "src/components/kids/TutorDo.tsx",
       "src/components/kids/WordTutor.tsx",

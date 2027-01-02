@@ -25,6 +25,10 @@ over"). Of these 97 kinds without own steps, 87 have a lesson, but it works **an
 
 - Two ways of thinking: a factor tree that tests every prime by what is left over, and rows of tiles
   that show what a prime number is. The child may ask for the other way from the first test on.
+- The answer and the first step come together, at once, after "Show me the answer" or a second
+  mistake: on the page itself, with no other tap and no window over the answer. "Next step" goes on;
+  the answer, and the way to a new question, stay in sight at every step. After a right answer the
+  steps wait behind their button, as before. Looking is not recorded.
 - After "Show me the answer" one new question of the same kind follows, to try alone, on website and
   phone. Before, only a second wrong answer brought one. It is stored as a try after help, so it never
   counts as the child's own work, and nothing follows it. Every other kind stays as it was.

@@ -1,9 +1,10 @@
 /**
- * "Show me the answer", and then every step of the worked solution of the child's own question
- * (src/practice/own-solution): a child gives up on 278, 858 and other numbers, opens the steps, and
- * walks through both ways to the end. Each step fits a small phone: no scrolling, nothing cut off,
- * every button at least 48 px. Nothing is shown before the child gives up. Afterwards one new question
- * of the same kind comes, to try alone; after that nothing more.
+ * "Show me the answer", and at once the answer with the first step of the worked solution of the
+ * child's own question (src/practice/own-solution), with no other tap in between: a child gives up on
+ * 278, 858 and other numbers and goes on step by step, through both ways. The answer, the step and the
+ * buttons are on a small phone together, every button at least 48 px. Nothing is shown before the
+ * child gives up. The child can leave at every step for one new question of the same kind, to try
+ * alone; after that nothing more.
  */
 import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
@@ -69,92 +70,112 @@ for (const { grade, af, asks } of CHILDREN)
     expect(rounds).toHaveLength(kinds.length);
 
     const wrong: string[] = [];
-    for (const { sessionId, kind } of rounds) {
+    for (const [k, { sessionId, kind }] of rounds.entries()) {
+      // One walked to the end, one opened again half-way, one after a second mistake.
+      const way = (["walk", "reload", "second mistake"] as const)[k];
       const n = kind.split("@")[1];
       const answer = asks[Number(n) as keyof typeof asks] as string;
       await page.goto(`/kids/practice/${sessionId}`);
       const choices = page.getByTestId("choices").filter({ visible: true }).getByRole("button");
       await expect(choices.first()).toBeVisible();
-      const steps = page.getByRole("button", { name: /^(Show me the steps|Wys my die stappe)$/ });
-      await expect(steps).toHaveCount(0);
+      const solution = page.getByTestId("own-solution");
+      await expect(solution).toHaveCount(0);
       const texts = (await choices.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
-      await choices.nth(texts.findIndex((t) => t !== answer)).click();
+      const miss = texts.findIndex((t) => t !== answer);
+      await choices.nth(miss).click();
       // The first mistake: help, but not the answer and not the steps.
       const giveUp = page.getByTestId("show-answer").filter({ visible: true });
       await expect(giveUp).toBeVisible();
-      await expect(steps).toHaveCount(0);
-      await giveUp.click();
-      await expect(page.getByTestId("right-answer")).toContainText(answer);
-      await steps.filter({ visible: true }).click();
+      await expect(solution).toHaveCount(0);
+      await expect(page.getByTestId("right-answer")).toHaveCount(0);
+      if (way === "second mistake")
+        await choices.nth(texts.findIndex((t, k) => t !== answer && k !== miss)).click();
+      else await giveUp.click();
 
-      const lesson = page.getByTestId("tutor-do");
-      const says = lesson.getByTestId("tutor-says");
-      const step = lesson.getByTestId("tutor-step");
-      const walk = async (way: number) => {
-        for (let i = 1; i < 25; i++) {
-          const showMe = lesson.getByTestId("act-show-me");
-          const measure = async () => {
-            const bad = await lesson.evaluate((d) => {
-              const faults: string[] = [];
-              if (d.scrollHeight > d.clientHeight) faults.push(`too tall`);
-              if (d.scrollWidth > d.clientWidth) faults.push(`too wide`);
-              for (const b of d.querySelectorAll("button")) {
-                const r = b.getBoundingClientRect();
-                if (r.width < 47.5 || r.height < 47.5) faults.push("small button");
-                if (r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)
-                  faults.push("button off the screen");
-              }
-              const box = d.querySelector("[data-testid=tutor-scene]")!.getBoundingClientRect();
-              for (const t of d.querySelectorAll("[data-testid=tutor-scene] text")) {
-                const r = t.getBoundingClientRect();
-                const past = [box.left - r.left, box.top - r.top, r.right - box.right];
-                if (Math.max(...past, r.bottom - box.bottom) > 5)
-                  faults.push(`outside the picture: ${t.textContent}`);
-                // Numbers a child can read: at least as big as small print.
-                if (r.height < 13) faults.push(`too small: ${t.textContent}`);
-              }
-              return faults;
-            });
-            for (const x of bad) wrong.push(`${n}, way ${way}, step ${i}: ${x}`);
-            if (process.env.SHOTS)
-              await page.screenshot({
-                path: `${process.env.SHOTS}/${grade}-${af ? "af" : "en"}-${n}-${way}-${i}.png`,
-              });
-          };
-          await expect(step).toHaveText(new RegExp(`\\D${i} (of|van) `));
-          if (await showMe.isVisible()) {
-            await measure();
-            await showMe.click();
-            await expect(showMe).toHaveCount(0);
+      // At once, with no other tap and no window over it: the answer and the first step.
+      const says = solution.getByTestId("solution-says");
+      const step = solution.getByTestId("solution-step");
+      const next = solution.getByTestId("solution-next");
+      const leave = solution.getByTestId("try-new");
+      await expect(solution.getByTestId("right-answer")).toContainText(answer);
+      await expect(says).toContainText(n);
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+
+      const measure = async (name: string) => {
+        const bad = await solution.evaluate((d) => {
+          const faults: string[] = [];
+          if (document.documentElement.scrollWidth > innerWidth) faults.push("too wide");
+          for (const b of d.querySelectorAll("button, [data-testid=right-answer]")) {
+            const r = b.getBoundingClientRect();
+            if (b.tagName === "BUTTON" && (r.width < 47.5 || r.height < 47.5))
+              faults.push(`small button: ${b.textContent}`);
+            // The answer, the step and every button together on the screen.
+            if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1)
+              faults.push(`off the screen: ${b.textContent} ${r.top} ${r.bottom}`);
           }
-          await measure();
+          const box = d.querySelector("[data-testid=solution-scene]")!.getBoundingClientRect();
+          for (const t of d.querySelectorAll("[data-testid=solution-scene] text")) {
+            const r = t.getBoundingClientRect();
+            const past = [box.left - r.left, box.top - r.top, r.right - box.right];
+            if (Math.max(...past, r.bottom - box.bottom) > 5)
+              faults.push(`outside the picture: ${t.textContent}`);
+            // Numbers a child can read: at least as big as small print.
+            if (r.height < 13) faults.push(`too small: ${t.textContent} ${r.height}`);
+          }
+          return faults;
+        });
+        for (const x of bad) wrong.push(`${n}, ${name}: ${x}`);
+        if (process.env.SHOTS)
+          await page.screenshot({
+            path: `${process.env.SHOTS}/${grade}-${af ? "af" : "en"}-${n}-${name}.png`,
+          });
+      };
+      const walk = async (second: boolean) => {
+        for (let i = 1; i < 25; i++) {
+          await expect(step).toHaveText(new RegExp(`\\D${i} (of|van) `));
+          await measure(`${second ? 2 : 1}-${i}`);
+          // The way out is there at every step.
+          await expect(leave).toBeVisible();
           // The other way can be asked for from the first test on, not only at the end.
-          await expect(lesson.getByRole("button", { name: OTHER })).toHaveCount(
-            way === 1 && i >= 3 ? 1 : 0,
+          await expect(solution.getByRole("button", { name: OTHER })).toHaveCount(
+            !second && i >= 3 ? 1 : 0,
           );
-          const next = lesson.getByRole("button", { name: /^(Next|Volgende)/ });
           if (!(await next.isVisible())) break;
           await next.click();
         }
-        if (way === 1) await expect(says).toContainText(`${answer} = ${n}`);
-        else await expect(says).toContainText(af ? "onderwyser" : "teacher");
       };
-      await walk(1);
-      await lesson.getByRole("button", { name: OTHER }).click();
-      await walk(2);
-      // Nothing is asked about a question that is over; then one new one, to try alone.
-      await lesson.getByRole("button", { name: /^(I'm ready!|Ek is reg!)$/ }).click();
-      await expect(lesson).toHaveCount(0);
-      // The short reason under the answer comes sentence by sentence first.
-      const more = page.getByTestId("next-step-shown");
-      while (await more.isVisible()) await more.click();
-      await page.getByTestId("try-new").click();
+      if (way === "walk") {
+        await walk(false);
+        await expect(says).toContainText(`${answer} = ${n}`);
+        await solution.getByRole("button", { name: OTHER }).click();
+        await walk(true);
+        await expect(says).toContainText(af ? "onderwyser" : "teacher");
+      } else if (way === "reload") {
+        await next.click();
+        await solution.getByRole("button", { name: /^(Back|Terug)$/ }).click();
+        await next.click();
+        await page.reload();
+        // Opened again half-way: the same answer with its first step, and the way on.
+        await expect(solution.getByTestId("right-answer")).toContainText(answer);
+        await expect(step).toHaveText(/\D1 (of|van) /);
+      }
+      // One new one, to try alone; skipping the steps is as good a way to it.
+      await leave.click();
+      await expect(solution).toHaveCount(0);
       await expect(page.getByTestId("prompt")).not.toContainText(n);
-      await expect(steps).toHaveCount(0);
-      await choices.first().click();
-      // Right or wrong: this question is over, and no third one follows.
-      await expect(page.locator("[data-outcome^=twin_]")).toBeVisible();
+      await expect(page.getByTestId("right-answer")).toHaveCount(0);
+      // Give up on this one too, or answer it: the question is over, and no third one follows.
+      if (way === "walk") await choices.first().click();
+      else await page.getByTestId("show-answer").filter({ visible: true }).click();
+      await expect(page.locator("[data-outcome]")).toBeVisible();
       await expect(page.getByTestId("try-new")).toHaveCount(0);
+      if (way !== "walk") {
+        await expect(solution.getByTestId("right-answer")).toBeVisible();
+        await expect(step).toHaveText(/\D1 (of|van) /);
+        await measure("new-1");
+        await solution.getByTestId("solution-leave").click();
+        await expect(solution).toHaveCount(0);
+      }
     }
     expect(wrong).toEqual([]);
   });

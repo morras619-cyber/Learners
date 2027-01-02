@@ -922,6 +922,16 @@ export function actsFor(
   return acts;
 }
 
+/** The picture of a step when nothing is left to do in it: the step, shown and not acted out. */
+export const endPicture = (step: DoStep, act: Act | null): Pic =>
+  !act
+    ? pictureOf(step)
+    : act.kind === "look"
+      ? act.pic
+      : act.kind === "tap"
+        ? act.frames[act.frames.length - 1]
+        : act.after;
+
 /** What the child's screen needs to let the child take part. */
 export type HandsOn = {
   grade: number;

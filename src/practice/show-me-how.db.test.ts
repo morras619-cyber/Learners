@@ -415,6 +415,7 @@ describe("the worked solution of the child's own question (src/practice/own-solu
       expect(said).toContain(`${answer} = ${n}`);
       expect(now.another!.length).toBeGreaterThan(3);
       expect(now.wayFrom).toBe(2);
+      expect(now.solved).toBe(true);
       expect(now.handsOn).toEqual({ grade, ask: false });
       expect(now.correctAnswer).toBe(up.explained.correctAnswer);
       // Looking at it changes nothing on record, and the question stays one the child gave up on.
@@ -452,6 +453,8 @@ describe("the worked solution of the child's own question (src/practice/own-solu
       const shown = { correctAnswer: "2 × 139", workedStep: "278 = 2 × 139.", tutor: [] };
       const now = await ownQuestionSteps(db, child.id, at, shown, { drafts: true });
       expect(now).not.toHaveProperty("another");
+      // So no step comes with the answer by itself.
+      expect(now).not.toHaveProperty("solved");
       expect(now.tutor!.length).toBe(2); // the short "why"
     }
   });
