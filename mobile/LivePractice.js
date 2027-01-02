@@ -188,12 +188,12 @@ export function Question({
     );
   if (!supported(question)) {
     return (
-      <Text style={s.body}>
+      <View style={!reading && s.sheet}><Text style={s.body}>
         {t(
           "This question needs a visual or interaction not yet available on this phone. Your progress is saved.",
           "Hierdie vraag benodig 'n prent of interaksie wat nog nie op hierdie foon beskikbaar is nie. Jou vordering is gestoor.",
         )}
-      </Text>
+      </Text></View>
     );
   }
   const choiceMark =

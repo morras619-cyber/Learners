@@ -161,7 +161,11 @@ export default function MobileAccess({
       try {
         r = await api.login(device.current, child.id, pin);
       } catch (e) {
-        if (e.message === "unauthorized") await resetDevice();
+        if (e.message === "unauthorized") {
+          // The linking page speaks the picker's language again, not this child's.
+          if (intelligentHome()) L(pickerLang);
+          await resetDevice();
+        }
         if (e.message === "wrong_pin" && Number.isInteger(e.triesLeft))
           throw Error("wrong_pin:" + e.triesLeft, { cause: e });
         if (e.message === "locked" && Number.isInteger(e.waitMinutes))
@@ -212,7 +216,7 @@ export default function MobileAccess({
   };
   if (stage === "profile" && profile && sessionToken) {
     return (
-      <LiveConnection 
+      <LiveConnection
         value={{
           api,
           token: sessionToken,
@@ -324,12 +328,7 @@ export default function MobileAccess({
               <>
                 <Text style={s.body}>{t("Who is learning?", "Wie leer?")}</Text>
                 {children.map((c) => (
-                  <Pressable
-                    key={c.id}
-                    disabled={busy}
-                    onPress={() => choose(c)}
-                    style={s.child}
-                  >
+                  <Pressable key={c.id} disabled={busy} onPress={() => choose(c)} style={s.child}>
                     <Image source={buddies[c.avatarKey] || buddies.lion} style={s.logo} />
                     <Text style={s.label}>{c.nickname}</Text>
                   </Pressable>

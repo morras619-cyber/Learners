@@ -784,3 +784,17 @@ test("a main button that cannot be used yet: one look everywhere, and a screen r
   };
   assert.ok(light(OFF.backgroundColor) / light(OFF_TEXT.color) >= 4.5);
 });
+
+test("a question this phone cannot show: its message stands on the white sheet, as the questions do", async () => {
+  const { SketchLook } = loadScreen("SketchParts.js");
+  const { Question } = loadScreen("LivePractice.js");
+  const h = React.createElement;
+  for (const look of ["middle", false]) {
+    const app = await render(h(SketchLook.Provider, { value: look },
+      h(Question, { question: { ...number, type: "hologram" }, lang: 0, busy: false, buddy: buddies.fox, onAnswer() {} })));
+    assert.match(app.text(), /Your progress is saved/);
+    const white = app.all().some((n) => n.type === "View" && flatten(n.props.style ?? {}).backgroundColor === "#fff");
+    assert.equal(white, !!look);
+    await app.close();
+  }
+});

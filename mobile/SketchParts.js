@@ -128,6 +128,7 @@ export function InkButton({
   arrow = false,
 }) {
   const big = useSketch() === "young";
+  const { fontScale } = useWindowDimensions();
   return (
     <Pressable
       accessibilityRole="button"
@@ -138,6 +139,8 @@ export function InkButton({
       style={({ pressed }) => [
         s.button,
         big && { minHeight: 64 },
+        // Very large text: two buttons go under each other, so no word leaves its button.
+        fontScale > 1.3 && { flexBasis: 116 * fontScale },
         other ? s.other : s.go,
         pressed && s.sunk,
         disabled && (other ? { opacity: 0.5 } : OFF),

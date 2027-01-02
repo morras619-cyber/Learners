@@ -697,6 +697,36 @@ test("two children, two buddies: each sees only their own, there and back, in bo
   stored.clear();
 });
 
+test("the phone is unlinked at the PIN page: the linking page speaks the picker's language, not the child's", async () => {
+  for (const pickerAf of [false, true]) {
+    // Made up: the child always has the other language than the picker.
+    const child = { id: "c1", nickname: "Anele", gradeNumber: 4, avatarKey: "rhino", language: pickerAf ? "en" : "af" };
+    const fetcher = async (url) => {
+      const path = new URL(url).pathname.replace("/api/mobile/v1", "");
+      const reply = {
+        "/device/link": { deviceToken: "d".repeat(43) },
+        "/device/children": { children: [child], studyInCalendar: true },
+      }[path];
+      return { ok: !!reply, status: reply ? 200 : 401, url, json: async () => reply ?? { error: "unauthorized" } };
+    };
+    stored.clear();
+    studyInCalendar(false);
+    const app = await render(h(MobileAccess, { base: "https://test.invalid", fetcher }));
+    await app.type("Linking code", "AAAA-BBBB");
+    await app.tap("Connect");
+    if (pickerAf) await app.tap("EN");
+    await app.tap("Anele");
+    assert.ok(app.text().includes(pickerAf ? "Hi Anele!" : "Hallo Anele!"), app.text());
+    await app.type("PIN", "1234");
+    await app.tap(pickerAf ? "Sign in" : "Meld aan");
+    assert.ok(names(app).includes(pickerAf ? "Koppel" : "Connect"), names(app).join());
+    assert.ok(!app.text().includes("Anele"));
+    await app.close();
+  }
+  studyInCalendar(false);
+  stored.clear();
+});
+
 test("the PIN page's greeting is the website's, in both languages", () => {
   const { PIN } = require("../pinWords.cjs");
   for (const [lang, file] of LANGS) {

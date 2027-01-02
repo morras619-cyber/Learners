@@ -3,7 +3,7 @@
 // intelligent home is off; with it on, these are laid over them, under the same names.
 import { StyleSheet } from "react-native";
 import { DISPLAY_SEMIBOLD } from "./displayTypography";
-import { INK, INK_SOFT, OFF, OFF_TEXT, TEXT, useSketch } from "./SketchParts";
+import { INK, INK_SOFT, OFF, OFF_TEXT, PAPER, TEXT, useSketch } from "./SketchParts";
 const { MINT } = require("./softMint.cjs");
 
 const BLACK = "NunitoSans_800ExtraBold";
@@ -113,6 +113,8 @@ const mint = StyleSheet.create({
 // its own page (ReadingComprehension.js).
 const column = { width: "100%", maxWidth: 860, alignSelf: "center" };
 const practice = StyleSheet.create({
+  // Behind a reading question: plain paper, so its words never lie on the curves.
+  readingRoot: { padding: 0, gap: 0, minHeight: 0, backgroundColor: PAPER },
   root: { flex: 1, gap: 14, padding: 16 },
   progressHeader: { ...column, flexDirection: "row", alignItems: "center", gap: 12 },
   // As high as the question itself (the page around it may scroll).
@@ -228,7 +230,12 @@ export function mintLook(old, more = {}) {
   return { young, middle: look, senior: look };
 }
 
-export const practiceLook = (old) => mintLook(old, practice);
+export const practiceLook = (old) =>
+  mintLook(old, {
+    ...practice,
+    // The bar of a reading page is as wide as the page, also on a very wide screen.
+    readingHeader: { ...old.readingHeader, maxWidth: "100%" },
+  });
 export const topicLook = (old) => mintLook(old, topic);
 
 /** The page's styles for this child: `old` with the intelligent home off. */
