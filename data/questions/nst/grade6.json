@@ -14962,7 +14962,7 @@
           "d": "Jupiter's moons"
         },
         "hint": "Which ones would still shine in a dark room with no other light?",
-        "why": "The Sun and a candle flame give out their own light. Our Moon and Jupiter's moons do not; they are lit by the Sun."
+        "why": "The Sun and a candle flame give out their own light. Our Moon and Jupiter's moons do not; they only reflect light from the Sun."
       },
       "af": {
         "prompt": "Watter van hierdie gee hul eie lig af? Tik almal.",
@@ -14973,7 +14973,7 @@
           "d": "Jupiter se mane"
         },
         "hint": "Watter van hulle sal steeds skyn in 'n donker kamer sonder ander lig?",
-        "why": "Die Son en 'n kersvlam gee hul eie lig af. Ons Maan en Jupiter se mane nie; die Son verlig hulle."
+        "why": "Die Son en 'n kersvlam gee hul eie lig af. Ons Maan en Jupiter se mane nie; hulle weerkaats net die Son se lig."
       },
       "answer": ["a", "b"]
     },
@@ -14984,12 +14984,12 @@
       "en": {
         "prompt": "Jupiter's moons, like our Moon, do not give out their own light.",
         "hint": "Do any moons give out their own light?",
-        "why": "No moon gives out its own heat and light. Jupiter's moons, like our Moon, are lit by the Sun."
+        "why": "No moon gives out its own heat and light. Jupiter's moons, like our Moon, reflect light from the Sun."
       },
       "af": {
         "prompt": "Jupiter se mane gee, net soos ons Maan, nie hul eie lig af nie.",
         "hint": "Gee enige maan sy eie lig af?",
-        "why": "Geen maan gee sy eie hitte en lig af nie. Jupiter se mane word, net soos ons Maan, deur die Son verlig."
+        "why": "Geen maan gee sy eie hitte en lig af nie. Jupiter se mane weerkaats, net soos ons Maan, die Son se lig."
       },
       "answer": "true",
       "mixUps": {
@@ -15038,7 +15038,7 @@
           "c": "It only gives out its own light at night."
         },
         "hint": "What does a star give out?",
-        "why": "A star, like the Sun, gives out its own heat and light. The Moon does not."
+        "why": "A star, like the Sun, gives out its own heat and light. The Moon does not; it reflects sunlight."
       },
       "af": {
         "prompt": "Hoekom is die Maan nie 'n ster nie?",
@@ -15048,7 +15048,7 @@
           "c": "Dit gee net in die nag sy eie lig af."
         },
         "hint": "Wat gee 'n ster af?",
-        "why": "'n Ster, soos die Son, gee sy eie hitte en lig af. Die Maan nie."
+        "why": "'n Ster, soos die Son, gee sy eie hitte en lig af. Die Maan doen dit nie; dit weerkaats sonlig."
       },
       "answer": "a",
       "mixUps": {
@@ -15098,7 +15098,7 @@
           "c": "The Moon is on fire."
         },
         "hint": "Where does the light come from?",
-        "why": "Light from the Sun shines onto the Moon's surface, and that light reaches our eyes."
+        "why": "Light from the Sun shines onto the Moon's surface. The Moon reflects that sunlight, and some of it reaches our eyes."
       },
       "af": {
         "prompt": "Hoekom kan ons die Maan van die Aarde af sien?",
@@ -15108,7 +15108,7 @@
           "c": "Die Maan is aan die brand."
         },
         "hint": "Waar kom die lig vandaan?",
-        "why": "Lig van die Son skyn op die Maan se oppervlak, en daardie lig bereik ons oë."
+        "why": "Lig van die Son skyn op die Maan se oppervlak. Die Maan weerkaats daardie sonlig, en 'n deel daarvan bereik ons oë."
       },
       "answer": "a",
       "mixUps": {
@@ -15128,7 +15128,7 @@
           "c": "our eyes on Earth"
         },
         "hint": "Start where the light is made.",
-        "why": "Light comes from the Sun, shines onto the Moon's surface, and then reaches our eyes on Earth."
+        "why": "Light comes from the Sun and shines onto the Moon's surface. The surface reflects it, and then it reaches our eyes on Earth."
       },
       "af": {
         "prompt": "Sit die pad van maanlig in volgorde.",
@@ -15138,7 +15138,7 @@
           "c": "ons oë op Aarde"
         },
         "hint": "Begin waar die lig gemaak word.",
-        "why": "Lig kom van die Son, skyn op die Maan se oppervlak, en bereik dan ons oë op Aarde."
+        "why": "Lig kom van die Son en skyn op die Maan se oppervlak. Die oppervlak weerkaats dit, en dan bereik dit ons oë op Aarde."
       },
       "answer": ["a", "b", "c"]
     },
@@ -15149,12 +15149,12 @@
       "en": {
         "prompt": "We can see the Moon because sunlight shines onto its surface.",
         "hint": "The Moon does not make light.",
-        "why": "True: our Moon can be seen from Earth because light from the Sun shines onto its surface."
+        "why": "True: light from the Sun shines onto the Moon's surface, and the Moon reflects it towards us."
       },
       "af": {
         "prompt": "Ons kan die Maan sien omdat sonlig op sy oppervlak skyn.",
         "hint": "Die Maan maak nie lig nie.",
-        "why": "Waar: ons Maan kan van die Aarde af gesien word omdat lig van die Son op sy oppervlak skyn."
+        "why": "Waar: lig van die Son skyn op die Maan se oppervlak, en die Maan weerkaats dit na ons toe."
       },
       "answer": "true",
       "mixUps": {
@@ -15173,7 +15173,7 @@
           "c": "We would not be able to see it."
         },
         "hint": "Where does the Moon's light come from?",
-        "why": "The Moon has no light of its own. Without sunlight shining on it, we would not be able to see it."
+        "why": "The Moon has no light of its own; it only reflects sunlight. Without sunlight to reflect, we would not be able to see it."
       },
       "af": {
         "prompt": "Stel jou voor die Son hou op skyn. Wat sal met die Maan in ons naghemel gebeur?",
@@ -15183,7 +15183,7 @@
           "c": "Ons sal dit nie kan sien nie."
         },
         "hint": "Waar kom die Maan se lig vandaan?",
-        "why": "Die Maan het nie sy eie lig nie. Sonder sonlig wat daarop skyn, sal ons dit nie kan sien nie."
+        "why": "Die Maan het nie sy eie lig nie; dit weerkaats net sonlig. Sonder sonlig om te weerkaats, sal ons dit nie kan sien nie."
       },
       "answer": "c",
       "mixUps": {
@@ -15198,12 +15198,12 @@
       "en": {
         "prompt": "The Moon stores sunlight during the day and lets it out at night.",
         "hint": "Is the Moon lit while sunlight falls on it, or later?",
-        "why": "The Moon does not store light. We see it while sunlight is shining onto its surface."
+        "why": "The Moon does not store light. It reflects sunlight while the Sun is shining onto its surface."
       },
       "af": {
         "prompt": "Die Maan stoor sonlig gedurende die dag en laat dit in die nag uit.",
         "hint": "Word die Maan verlig terwyl sonlig daarop val, of later?",
-        "why": "Die Maan stoor nie lig nie. Ons sien dit terwyl sonlig op sy oppervlak skyn."
+        "why": "Die Maan stoor nie lig nie. Dit weerkaats sonlig terwyl die Son op sy oppervlak skyn."
       },
       "answer": "false",
       "mixUps": {
@@ -15222,7 +15222,7 @@
           "c": "The Moon only glows when the Earth faces it."
         },
         "hint": "Is sunlight shining on the Moon in the daytime too?",
-        "why": "Sunlight shines onto the Moon's surface in the day as well, so the Moon is lit up and we can see it."
+        "why": "Sunlight shines onto the Moon's surface in the day as well. The Moon reflects that light, so we can see it."
       },
       "af": {
         "prompt": "Soms kan ons die Maan bedags sien. Hoekom kan ons dit sien?",
@@ -15232,7 +15232,7 @@
           "c": "Die Maan gloei net wanneer die Aarde na hom kyk."
         },
         "hint": "Skyn sonlig bedags ook op die Maan?",
-        "why": "Sonlig skyn bedags ook op die Maan se oppervlak, dus is die Maan verlig en kan ons dit sien."
+        "why": "Sonlig skyn bedags ook op die Maan se oppervlak. Die Maan weerkaats daardie lig, dus kan ons dit sien."
       },
       "answer": "b",
       "mixUps": {
@@ -15255,7 +15255,7 @@
           "2": "sunlight shines onto its surface"
         },
         "hint": "Which one makes light, and which one is lit up?",
-        "why": "We see the Sun because it gives out its own light. We see the Moon because sunlight shines onto its surface."
+        "why": "We see the Sun because it gives out its own light. We see the Moon because it reflects the sunlight that shines onto its surface."
       },
       "af": {
         "prompt": "Pas elke voorwerp by die rede waarom ons dit kan sien.",
@@ -15268,7 +15268,7 @@
           "2": "sonlig skyn op sy oppervlak"
         },
         "hint": "Watter een maak lig, en watter een word verlig?",
-        "why": "Ons sien die Son omdat dit sy eie lig afgee. Ons sien die Maan omdat sonlig op sy oppervlak skyn."
+        "why": "Ons sien die Son omdat dit sy eie lig afgee. Ons sien die Maan omdat dit die sonlig weerkaats wat op sy oppervlak skyn."
       },
       "answer": {
         "a": "1",
@@ -15288,7 +15288,7 @@
           "d": "The Moon is a star."
         },
         "hint": "Where was the light made, and where did it shine before it reached her eyes?",
-        "why": "The light started at the Sun. It shone onto the Moon's surface and then reached Naledi's eyes. The Moon does not make its own light, and it is not a star."
+        "why": "The light started at the Sun. The Moon's surface reflected it, and then it reached Naledi's eyes. The Moon does not make its own light, and it is not a star."
       },
       "af": {
         "prompt": "Naledi kyk na 'n helder volmaan. Watter sinne is waar? Tik almal.",
@@ -15299,7 +15299,7 @@
           "d": "Die Maan is 'n ster."
         },
         "hint": "Waar is die lig gemaak, en waarop het dit geskyn voordat dit haar oë bereik het?",
-        "why": "Die lig het by die Son begin. Dit het op die Maan se oppervlak geskyn en toe Naledi se oë bereik. Die Maan maak nie sy eie lig nie, en dit is nie 'n ster nie."
+        "why": "Die lig het by die Son begin. Die Maan se oppervlak het dit weerkaats, en toe het dit Naledi se oë bereik. Die Maan maak nie sy eie lig nie, en dit is nie 'n ster nie."
       },
       "answer": ["a", "b"]
     },
@@ -15485,7 +15485,7 @@
           "c": "The darker parts are forests and the lighter parts are deserts."
         },
         "hint": "What are the lighter and darker parts?",
-        "why": "The lighter parts are mountains and the darker parts are flat plains. The whole Moon is lit by the Sun."
+        "why": "The lighter parts are mountains and the darker parts are flat plains. Both are lit by the Sun."
       },
       "af": {
         "prompt": "Hoekom lyk sommige dele van die Maan ligter as ander?",
@@ -15495,7 +15495,7 @@
           "c": "Die donkerder dele is woude en die ligter dele is woestyne."
         },
         "hint": "Wat is die ligter en donkerder dele?",
-        "why": "Die ligter dele is berge en die donkerder dele is plat vlaktes. Die hele Maan word deur die Son verlig."
+        "why": "Die ligter dele is berge en die donkerder dele is plat vlaktes. Albei word deur die Son verlig."
       },
       "answer": "b",
       "mixUps": {
@@ -16176,7 +16176,7 @@
           "c": "365"
         },
         "hint": "Is the Moon's spin fast like the Earth's, or very slow?",
-        "why": "The Moon spins, and one complete rotation takes about 28 days."
+        "why": "The Moon spins on its own axis, and one complete rotation takes about 28 days."
       },
       "af": {
         "prompt": "Een volledige rotasie van die Maan neem omtrent ___ dae.",
@@ -16186,7 +16186,7 @@
           "c": "365"
         },
         "hint": "Draai die Maan so vinnig soos die Aarde, of baie stadig?",
-        "why": "Die Maan draai, en een volledige rotasie neem omtrent 28 dae."
+        "why": "Die Maan draai om sy eie as, en een volledige rotasie neem omtrent 28 dae."
       },
       "answer": "a",
       "mixUps": {
@@ -16201,12 +16201,12 @@
       "en": {
         "prompt": "The Moon does not spin.",
         "hint": "It turns slowly.",
-        "why": "False: the Moon is spinning, and one complete rotation takes about 28 days."
+        "why": "False: the Moon spins on its own axis, and one complete rotation takes about 28 days."
       },
       "af": {
         "prompt": "Die Maan draai nie.",
         "hint": "Dit draai stadig.",
-        "why": "Onwaar: die Maan draai, en een volledige rotasie neem omtrent 28 dae."
+        "why": "Onwaar: die Maan draai om sy eie as, en een volledige rotasie neem omtrent 28 dae."
       },
       "answer": "false"
     },
@@ -16221,7 +16221,7 @@
           "b": "the Earth's"
         },
         "hint": "Think about how long one day and night lasts on Earth.",
-        "why": "The Moon's rotation takes about 28 days; the Earth's takes about 24 hours."
+        "why": "Rotation is a spin on its own axis. The Moon's rotation takes about 28 days; the Earth's takes about 24 hours."
       },
       "af": {
         "prompt": "Wat neem langer: een rotasie van die Aarde of een rotasie van die Maan?",
@@ -16230,7 +16230,7 @@
           "b": "die Aarde s'n"
         },
         "hint": "Dink aan hoe lank een dag en nag op die Aarde duur.",
-        "why": "Die Maan se rotasie neem omtrent 28 dae; die Aarde s'n omtrent 24 uur."
+        "why": "Rotasie is om om jou eie as te draai. Die Maan se rotasie neem omtrent 28 dae; die Aarde s'n omtrent 24 uur."
       },
       "answer": "a"
     },
@@ -16241,12 +16241,12 @@
       "en": {
         "prompt": "The Moon spins once on its axis about every 24 hours, just like the Earth.",
         "hint": "Is the Moon's spin fast or slow?",
-        "why": "The Earth spins once in about 24 hours, but the Moon spins much more slowly: once in about 28 days."
+        "why": "The Earth spins once on its own axis in about 24 hours, but the Moon spins much more slowly: once in about 28 days."
       },
       "af": {
         "prompt": "Die Maan draai omtrent elke 24 uur een keer om sy as, net soos die Aarde.",
         "hint": "Draai die Maan vinnig of stadig?",
-        "why": "Die Aarde draai een keer in omtrent 24 uur, maar die Maan draai baie stadiger: een keer in omtrent 28 dae."
+        "why": "Die Aarde draai in omtrent 24 uur een keer om sy eie as, maar die Maan draai baie stadiger: een keer in omtrent 28 dae."
       },
       "answer": "false",
       "mixUps": {
@@ -16265,7 +16265,7 @@
           "c": "The Moon spins once in about 28 days, the same time as one trip around the Earth."
         },
         "hint": "Compare the Moon's spin with its trip around the Earth.",
-        "why": "The Moon spins once in about 28 days, the same time it takes to go once around the Earth, so the same side always faces us."
+        "why": "The Moon spins once on its own axis in about 28 days. Its trip around the Earth (its orbit) takes the same time, so the same side always faces us."
       },
       "af": {
         "prompt": "Van die Aarde af sien ons altyd dieselfde kant van die Maan. Watter feit help om dit te verduidelik?",
@@ -16275,7 +16275,7 @@
           "c": "Die Maan draai een keer in omtrent 28 dae, dieselfde tyd as een reis om die Aarde."
         },
         "hint": "Vergelyk die Maan se draai met sy reis om die Aarde.",
-        "why": "Die Maan draai een keer in omtrent 28 dae, dieselfde tyd wat dit neem om een keer om die Aarde te gaan, dus kyk dieselfde kant altyd na ons."
+        "why": "Die Maan draai in omtrent 28 dae een keer om sy eie as. Sy reis om die Aarde (sy omwenteling) neem net so lank, dus kyk dieselfde kant altyd na ons."
       },
       "answer": "c",
       "mixUps": {
@@ -16298,7 +16298,7 @@
           "2": "about 28 days"
         },
         "hint": "Which one spins slowly?",
-        "why": "The Earth spins once in about 24 hours. The Moon spins once in about 28 days."
+        "why": "The Earth spins once on its own axis in about 24 hours. The Moon spins once on its own axis in about 28 days."
       },
       "af": {
         "prompt": "Pas elke hemelliggaam by hoe lank een rotasie neem.",
@@ -16311,7 +16311,7 @@
           "2": "omtrent 28 dae"
         },
         "hint": "Watter een draai stadig?",
-        "why": "Die Aarde draai een keer in omtrent 24 uur. Die Maan draai een keer in omtrent 28 dae."
+        "why": "Die Aarde draai in omtrent 24 uur een keer om sy eie as. Die Maan draai in omtrent 28 dae een keer om sy eie as."
       },
       "answer": {
         "a": "1",
@@ -16330,7 +16330,7 @@
           "c": "1 March of the next year"
         },
         "hint": "Think about how slowly the Moon spins compared with the Earth.",
-        "why": "One complete rotation of the Moon takes about 28 days. 1 March plus 28 days is 29 March."
+        "why": "One complete rotation of the Moon on its own axis takes about 28 days. 1 March plus 28 days is 29 March."
       },
       "af": {
         "prompt": "Gestel die Maan begin een volledige rotasie op 1 Maart. Omtrent wanneer sal dit daardie rotasie voltooi?",
@@ -16340,7 +16340,7 @@
           "c": "1 Maart van die volgende jaar"
         },
         "hint": "Dink aan hoe stadig die Maan draai in vergelyking met die Aarde.",
-        "why": "Een volledige rotasie van die Maan neem omtrent 28 dae. 1 Maart plus 28 dae is 29 Maart."
+        "why": "Een volledige rotasie van die Maan om sy eie as neem omtrent 28 dae. 1 Maart plus 28 dae is 29 Maart."
       },
       "answer": "a",
       "mixUps": {
@@ -16360,7 +16360,7 @@
           "c": "28 times"
         },
         "hint": "Did he face every wall of the room during the walk?",
-        "why": "His body turned around once. The Moon is the same: it spins once on its axis in about 28 days, the same time it takes to go once around the Earth."
+        "why": "His body turned around once while he walked around the chair once. The Moon does the same: it spins once on its own axis in the time it takes to orbit the Earth once, about 28 days."
       },
       "af": {
         "prompt": "Om die Maan na te boots, loop Sipho een keer om 'n stoel (die Aarde) en hou sy gesig heeltyd na die stoel gedraai. Hoeveel keer het sy liggaam omgedraai?",
@@ -16370,7 +16370,7 @@
           "c": "28 keer"
         },
         "hint": "Het hy tydens die loop na elke muur van die kamer gekyk?",
-        "why": "Sy liggaam het een keer omgedraai. Die Maan is dieselfde: dit draai een keer om sy as in omtrent 28 dae, dieselfde tyd wat dit neem om een keer om die Aarde te gaan."
+        "why": "Sy liggaam het een keer omgedraai terwyl hy een keer om die stoel geloop het. Die Maan doen dieselfde: dit draai een keer om sy eie as in die tyd wat dit neem om een keer om die Aarde te wentel, omtrent 28 dae."
       },
       "answer": "a",
       "mixUps": {
@@ -16390,7 +16390,7 @@
           "c": "nothing: it stays still"
         },
         "hint": "It is our Moon.",
-        "why": "The Moon revolves around the Earth."
+        "why": "The Moon revolves around the Earth: it travels in an orbit around it."
       },
       "af": {
         "prompt": "Om wat wentel die Maan?",
@@ -16400,7 +16400,7 @@
           "c": "niks nie: dit staan stil"
         },
         "hint": "Dit is ons Maan.",
-        "why": "Die Maan wentel om die Aarde."
+        "why": "Die Maan wentel om die Aarde: dit beweeg in 'n wentelbaan om die Aarde."
       },
       "answer": "a"
     },
@@ -16457,12 +16457,12 @@
       "en": {
         "prompt": "The Moon goes around the Earth once a year.",
         "hint": "Is it about a month or a year?",
-        "why": "The Moon goes around the Earth once in about a month (about 28 days), not once a year."
+        "why": "The Moon revolves around the Earth once in about a month (about 28 days), not once a year."
       },
       "af": {
         "prompt": "Die Maan gaan een keer per jaar om die Aarde.",
         "hint": "Is dit omtrent 'n maand of 'n jaar?",
-        "why": "Die Maan gaan een keer in omtrent 'n maand (omtrent 28 dae) om die Aarde, nie een keer per jaar nie."
+        "why": "Die Maan wentel een keer in omtrent 'n maand (omtrent 28 dae) om die Aarde, nie een keer per jaar nie."
       },
       "answer": "false",
       "mixUps": {
@@ -16486,7 +16486,7 @@
           "3": "365 ¼ days"
         },
         "hint": "One is a day, one is about a month, one is a year.",
-        "why": "The Earth spins once in about 24 hours, the Moon goes around the Earth in about 28 days, and the Earth goes around the Sun in 365 ¼ days."
+        "why": "The Earth spins once on its own axis in about 24 hours. The Moon revolves around the Earth in about 28 days, and the Earth revolves around the Sun in 365 ¼ days."
       },
       "af": {
         "prompt": "Pas elke beweging by hoe lank dit neem.",
@@ -16501,7 +16501,7 @@
           "3": "365 ¼ dae"
         },
         "hint": "Een is 'n dag, een is omtrent 'n maand, een is 'n jaar.",
-        "why": "Die Aarde draai een keer in omtrent 24 uur, die Maan gaan in omtrent 28 dae om die Aarde, en die Aarde gaan in 365 ¼ dae om die Son."
+        "why": "Die Aarde draai in omtrent 24 uur een keer om sy eie as. Die Maan wentel in omtrent 28 dae om die Aarde, en die Aarde wentel in 365 ¼ dae om die Son."
       },
       "answer": {
         "a": "1",
@@ -16595,12 +16595,12 @@
       "en": {
         "prompt": "Together, the Earth and the Moon revolve around the Sun.",
         "hint": "The Moon goes with the Earth.",
-        "why": "True: the Moon goes around the Earth, and together they revolve around the Sun."
+        "why": "True: the Moon revolves around the Earth, and together they revolve around the Sun."
       },
       "af": {
         "prompt": "Saam wentel die Aarde en die Maan om die Son.",
         "hint": "Die Maan gaan saam met die Aarde.",
-        "why": "Waar: die Maan gaan om die Aarde, en saam wentel hulle om die Son."
+        "why": "Waar: die Maan wentel om die Aarde, en saam wentel hulle om die Son."
       },
       "answer": "true",
       "mixUps": {
@@ -16654,7 +16654,7 @@
           "c": "No, the Sun goes around the Earth and Moon."
         },
         "hint": "Where does the Earth go?",
-        "why": "Yes: the Moon goes around the Earth, and together the Earth and the Moon revolve around the Sun."
+        "why": "Yes: the Moon revolves around the Earth, and together the Earth and the Moon revolve around the Sun."
       },
       "af": {
         "prompt": "Die Maan gaan om die Aarde. Gaan die Maan ook om die Son?",
@@ -16664,7 +16664,7 @@
           "c": "Nee, die Son gaan om die Aarde en die Maan."
         },
         "hint": "Waarheen gaan die Aarde?",
-        "why": "Ja: die Maan gaan om die Aarde, en saam wentel die Aarde en die Maan om die Son."
+        "why": "Ja: die Maan wentel om die Aarde, en saam wentel die Aarde en die Maan om die Son."
       },
       "answer": "a",
       "mixUps": {

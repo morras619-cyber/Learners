@@ -12731,12 +12731,12 @@
       "en": {
         "prompt": "We can see the Moon because the Sun's light shines on it.",
         "hint": "The Moon does not make its own light.",
-        "why": "True: the Sun's light shines onto the Moon, and we see the part that is lit."
+        "why": "True: the Sun's light shines onto the Moon. The Moon reflects it, and we see the part that is lit."
       },
       "af": {
         "prompt": "Ons kan die Maan sien omdat die Son se lig daarop skyn.",
         "hint": "Die Maan maak nie sy eie lig nie.",
-        "why": "Waar: die Son se lig skyn op die Maan, en ons sien die deel wat verlig is."
+        "why": "Waar: die Son se lig skyn op die Maan. Die Maan weerkaats dit, en ons sien die deel wat verlig is."
       },
       "answer": "true",
       "mixUps": {
@@ -12806,12 +12806,12 @@
       "en": {
         "prompt": "The Moon makes its own light, like a torch.",
         "hint": "Where does moonlight really come from?",
-        "why": "False: the Moon does not make its own light. We see it because the Sun's light shines on it."
+        "why": "False: the Moon does not make its own light. We see it because it reflects the Sun's light."
       },
       "af": {
         "prompt": "Die Maan maak sy eie lig, soos 'n flits.",
         "hint": "Waar kom maanlig regtig vandaan?",
-        "why": "Onwaar: die Maan maak nie sy eie lig nie. Ons sien dit omdat die Son se lig daarop skyn."
+        "why": "Onwaar: die Maan maak nie sy eie lig nie. Ons sien dit omdat dit die Son se lig weerkaats."
       },
       "answer": "false",
       "mixUps": {

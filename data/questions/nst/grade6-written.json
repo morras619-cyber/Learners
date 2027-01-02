@@ -870,8 +870,8 @@
       },
       "af": {
         "prompt": "Die Maan gee nie sy eie lig af nie. Hoekom kan ons dit van die Aarde af sien?",
-        "model": "Lig van die Son skyn op die Maan se oppervlak, en daardie lig word na die Aarde teruggekaats.",
-        "points": ["Sonlig skyn op die Maan", "Die Maan kaats daardie lig na die Aarde"]
+        "model": "Lig van die Son skyn op die Maan se oppervlak, en die Maan weerkaats daardie lig na die Aarde.",
+        "points": ["Sonlig skyn op die Maan", "Die Maan weerkaats daardie lig na die Aarde"]
       }
     },
     {

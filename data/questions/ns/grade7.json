@@ -25855,7 +25855,7 @@
           "b": "revolve"
         },
         "hint": "Think about the Moon's path.",
-        "why": "To revolve is to move around another object in an orbit. Spinning is turning on an axis."
+        "why": "To revolve is to move around another object in an orbit. To spin (rotate) is to turn around your own axis."
       },
       "af": {
         "prompt": "Watter woord beteken om langs 'n pad om 'n ander voorwerp te beweeg?",
@@ -25864,7 +25864,7 @@
           "b": "wentel"
         },
         "hint": "Dink aan die Maan se pad.",
-        "why": "Om te wentel is om in 'n wentelbaan om 'n ander voorwerp te beweeg. Om te draai is om om 'n as te draai."
+        "why": "Om te wentel is om in 'n wentelbaan om 'n ander voorwerp te beweeg. Om te draai (roteer) is om om jou eie as te draai."
       },
       "answer": "b",
       "mixUps": {
@@ -25944,7 +25944,7 @@
           "c": "Spin on the spot next to Ayanda, without moving around her."
         },
         "hint": "Think about the path the Moon follows.",
-        "why": "The Moon revolves around the Earth in its orbit, so the learner playing the Moon walks around the learner playing the Earth. Spinning on the spot is not revolving."
+        "why": "The Moon revolves around the Earth in its orbit, so the learner playing the Moon walks around the learner playing the Earth. Spinning on the spot is rotation, not revolving."
       },
       "af": {
         "prompt": "In 'n klasmodel speel Ayanda die Aarde en staan stil in die middel. Bongani speel die Maan. Wat moet Bongani doen?",
@@ -25954,7 +25954,7 @@
           "c": "Op die plek langs Ayanda draai, sonder om om haar te beweeg."
         },
         "hint": "Dink aan die pad wat die Maan volg.",
-        "why": "Die Maan wentel in sy wentelbaan om die Aarde, dus loop die leerder wat die Maan speel, om die leerder wat die Aarde speel. Om op die plek te draai, is nie wentel nie."
+        "why": "Die Maan wentel in sy wentelbaan om die Aarde, dus loop die leerder wat die Maan speel, om die leerder wat die Aarde speel. Om op die plek te draai, is rotasie, nie wentel nie."
       },
       "answer": "a",
       "mixUps": {
