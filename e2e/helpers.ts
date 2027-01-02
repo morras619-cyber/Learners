@@ -1,5 +1,7 @@
+import { execFileSync } from "node:child_process";
 import { demoAdminCode } from "./totp";
 import { expect, type Page } from "@playwright/test";
+import type { Round } from "./seed-question-rounds";
 
 export const MAILPIT = process.env.MAILPIT_URL ?? "http://localhost:8025";
 export const PASSWORD = "a-good-long-password";
@@ -135,4 +137,54 @@ export async function seesStudyPlan(page: Page) {
   await expect(page.getByText("The plan changes by itself.").filter({ visible: true })).toHaveCount(
     1,
   );
+}
+
+/** A new child of this grade on the page of a round that starts with this question ("id" in the question files). */
+export async function childRound(page: Page, grade: string, language: string, key: string) {
+  await freshVisitor(page);
+  await signUpConfirmedParent(page, uniqueEmail("subject"));
+  await page.goto("/account/children/new");
+  await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
+  await page.getByLabel("Grade", { exact: true }).selectOption(grade);
+  await page.getByRole("radio", { name: language, exact: true }).check();
+  await page.getByRole("radio", { name: /^English Home Language/ }).check();
+  await page.locator("label", { hasText: "Elephant" }).click();
+  await page.getByLabel("PIN (4 numbers)").fill("2580");
+  await page.getByLabel("Type the PIN again").fill("2580");
+  await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.getByRole("button", { name: "Add child" }).click();
+  await expect(page).toHaveURL(/notice=child_added/);
+  await page.goto("/account/calendar");
+  const add = page.getByRole("link", { name: /^Add for/ });
+  const id = (await add.getAttribute("href"))!.split("/").pop()!;
+  await page.goto("/account");
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+  await page.getByRole("link", { name: /Lindi/ }).click();
+  for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
+  await expect(page).toHaveURL(/\/kids\/home/);
+  const out = execFileSync(
+    "npx",
+    ["tsx", "e2e/seed-question-rounds.ts", id, "quick", `id:${key}`],
+    { encoding: "utf8" },
+  );
+  const [round] = JSON.parse(out.trim().split("\n").pop()!) as Round[];
+  await page.goto(`/kids/practice/${round.sessionId}`);
+}
+
+/**
+ * For the words of a lesson step (`says.evaluate(coveredWords)`): null when they are on the screen
+ * from their first line, with nothing over them, as far as a screen can hold them.
+ */
+export function coveredWords(words: Element): string | null {
+  const r = words.getBoundingClientRect();
+  const x = r.left + r.width / 2;
+  const from = Math.max(0, r.top + 2);
+  let y = from;
+  while (y < Math.min(r.bottom, innerHeight) && words.contains(document.elementFromPoint(x, y)))
+    y += 2;
+  const share = (y - from) / Math.min(r.height, innerHeight * 0.6);
+  return r.top < -1 || share < 0.9
+    ? `top ${Math.round(r.top)}, ${Math.round(share * 100)}% in sight`
+    : null;
 }

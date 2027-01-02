@@ -27,6 +27,7 @@ import {
   type Pic,
 } from "@/practice/how-to/act";
 import type { Visual as VisualData } from "@/practice/visuals";
+import { BIG_BUTTON, BIG_FOOT, SCREEN, useWordsFirst } from "./big-letters";
 import { Buddy } from "./Buddy";
 import { Guide } from "./Guide";
 import { askWords, describePic, replyWords } from "./lesson-words";
@@ -42,17 +43,6 @@ import { useWindowFocus } from "./window-focus";
 
 /** A small phone (375 × 553): everything a little closer together, still 48 px to tap. */
 const SHORT_BUTTON = "[@media(max-height:600px)]:min-h-12! [@media(max-height:600px)]:text-xl!";
-
-/**
- * Very big letters on a small screen (200% on a phone): the buttons stand under each other at the
- * end of the step, so that they do not cover its words. Measured in letters, so no screen with
- * letters of the normal size gets here; SCREEN is the window that is measured.
- */
-const SCREEN = "[container-type:size]";
-const BIG_FOOT =
-  "[@container_((max-height:26rem)_and_(max-width:26rem))_or_(max-height:14rem)]:static";
-const BIG_BUTTON =
-  "[@container_((max-height:26rem)_and_(max-width:26rem))_or_(max-height:14rem)]:basis-full";
 
 /**
  * A phone on its side: while there is something to do, a long story scrolls in its own place (two
@@ -189,17 +179,9 @@ export function TutorDo(props: Props) {
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
   }, [i, doing, second]);
-  // Very big letters: the buttons are under the step (BIG_FOOT), so the next step starts at its words.
   const foot = useRef<HTMLDivElement>(null);
   const says = useRef<HTMLDivElement>(null);
-  const place = `${second}-${i}-${doing}-${tried.length}`;
-  const was = useRef(place);
-  useEffect(() => {
-    if (was.current === place) return;
-    was.current = place;
-    if (foot.current && getComputedStyle(foot.current).position === "static")
-      says.current?.scrollIntoView({ block: "start" });
-  }, [place]);
+  useWordsFirst(`${second}-${i}-${doing}-${tried.length}`, says, foot);
   // The keyboard goes where the work is: the place to tap, then "Next".
   useEffect(() => {
     if (!doing) nextRef.current?.focus({ preventScroll: true });
@@ -487,7 +469,7 @@ export function TutorDo(props: Props) {
                 <button
                   type="button"
                   onClick={() => restart(second)}
-                  className={`${look.quiet} ${SHORT_BUTTON} flex-1 ${props.finish ? BIG_BUTTON : ""}`}
+                  className={`${look.quiet} ${SHORT_BUTTON} flex-1 ${BIG_BUTTON}`}
                 >
                   {ui.again}
                 </button>
@@ -497,7 +479,7 @@ export function TutorDo(props: Props) {
                   onClick={() =>
                     props.finish ? props.finish.go() : onClose(mine ? step.say : undefined)
                   }
-                  className={`${look.done} ${SHORT_BUTTON} relative flex-1 px-2! ${props.finish ? BIG_BUTTON : "whitespace-nowrap"}`}
+                  className={`${look.done} ${SHORT_BUTTON} relative flex-1 px-2! ${BIG_BUTTON} ${props.finish ? "" : "whitespace-nowrap"}`}
                 >
                   {young && <Hand />}
                   {props.finish?.label ?? ui.done}

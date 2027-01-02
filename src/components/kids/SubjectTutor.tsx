@@ -24,6 +24,7 @@ import type { WordLessonView } from "@/practice/words/open";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { Sheet } from "./MoneyPics";
 import { ScenePic, sizeOf, spotOf } from "./SubjectPics";
+import { BIG_BUTTON, BIG_FOOT, SCREEN, useWordsFirst } from "./big-letters";
 import { Guide } from "./Guide";
 import { usePracticeLook } from "./practice-look";
 import { useWindowFocus } from "./window-focus";
@@ -105,6 +106,9 @@ export function SubjectTutor({
   const card = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   useWindowFocus(box);
+  const foot = useRef<HTMLDivElement>(null);
+  const says = useRef<HTMLDivElement>(null);
+  useWordsFirst(`${second}-${i}-${said}-${done}`, says, foot);
   // The keyboard goes where the work is: the first thing to tap, then the way on.
   useEffect(() => {
     if (!doing) nextRef.current?.focus({ preventScroll: true });
@@ -194,7 +198,7 @@ export function SubjectTutor({
       data-testid="subject-tutor"
       ref={box}
       data-kind={subject.kind}
-      className={`fixed inset-0 z-50 flex justify-center overflow-y-auto ${look.over}`}
+      className={`fixed inset-0 z-50 flex justify-center overflow-y-auto ${SCREEN} ${look.over}`}
     >
       <div
         ref={card}
@@ -246,7 +250,10 @@ export function SubjectTutor({
               </p>
             </div>
 
-            <div className={`flex items-center ${look.mint ? "gap-2" : "gap-1"} ${SIDE_WORDS}`}>
+            <div
+              ref={says}
+              className={`flex scroll-mt-1 items-center ${look.mint ? "gap-2" : "gap-1"} ${SIDE_WORDS}`}
+            >
               {!older && (
                 <Guide
                   avatarKey={avatarKey}
@@ -424,15 +431,18 @@ export function SubjectTutor({
             </button>
           )}
 
-          {/* Always in sight: a long step scrolls behind the buttons. */}
-          <div className={`sticky bottom-0 z-10 -mx-3 mt-auto max-[350px]:-mx-1.5 ${look.foot}`}>
-            <div className="flex gap-3 px-3 pt-1 pb-2.5">
+          {/* Always in sight, but for very big letters: a long step scrolls behind the buttons. */}
+          <div
+            ref={foot}
+            className={`sticky bottom-0 z-10 -mx-3 mt-auto max-[350px]:-mx-1.5 ${BIG_FOOT} ${look.foot}`}
+          >
+            <div className={`flex ${BIG_FOOT} gap-3 px-3 pt-1 pb-2.5`}>
               {last ? (
                 <>
                   <button
                     type="button"
                     onClick={() => go(0)}
-                    className={`${look.quiet} ${SHORT} flex-1`}
+                    className={`${look.quiet} ${SHORT} flex-1 ${BIG_BUTTON}`}
                   >
                     {ui.again}
                   </button>
@@ -440,7 +450,7 @@ export function SubjectTutor({
                     ref={nextRef}
                     type="button"
                     onClick={onClose}
-                    className={`${look.done} ${SHORT} flex-1 px-2! whitespace-nowrap`}
+                    className={`${look.done} ${SHORT} flex-1 px-2! ${BIG_BUTTON} whitespace-nowrap`}
                   >
                     {ui.done}
                   </button>

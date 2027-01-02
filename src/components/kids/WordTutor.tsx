@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
 import type { StepView, WordLessonView } from "@/practice/words/open";
+import { BIG_FOOT, SCREEN, useWordsFirst } from "./big-letters";
 import { ArrowRight, BulbIcon, Close } from "./icons";
 import { Guide } from "./Guide";
 import { usePracticeLook } from "./practice-look";
@@ -78,6 +79,9 @@ export function WordTutor({
   const nextRef = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLDivElement>(null);
   useWindowFocus(box);
+  const foot = useRef<HTMLDivElement>(null);
+  const says = useRef<HTMLDivElement>(null);
+  useWordsFirst(`${round}-${taps}`, says, foot);
   const tapped = (said: string, done: boolean) => {
     setReply(said);
     setTaps((n) => n + 1);
@@ -85,7 +89,7 @@ export function WordTutor({
     setFound(true);
     // Where the last thing to tap has gone, the way on gets the focus.
     if (step.act?.kind === "order" || (step.act?.kind === "judge" && step.act.buttons.length > 0))
-      nextRef.current?.focus();
+      nextRef.current?.focus({ preventScroll: true });
   };
   const step = steps[i];
   // The small text stays in sight while the child weighs the answers against it.
@@ -107,7 +111,7 @@ export function WordTutor({
   };
   useEffect(() => {
     // Something to try comes first; otherwise the way on.
-    if (!steps[i].act) nextRef.current?.focus();
+    if (!steps[i].act) nextRef.current?.focus({ preventScroll: true });
   }, [i, steps]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -122,7 +126,7 @@ export function WordTutor({
       aria-labelledby="word-tutor-title"
       data-testid="word-tutor"
       ref={box}
-      className={`fixed inset-0 z-50 flex items-start justify-center overflow-y-auto backdrop-blur-[2px] sm:p-2 ${look.over}`}
+      className={`fixed inset-0 z-50 flex items-start justify-center overflow-y-auto backdrop-blur-[2px] sm:p-2 ${SCREEN} ${look.over}`}
     >
       <div
         className={`flex h-fit min-h-full w-full max-w-md flex-col gap-2 overflow-clip shadow-2xl [@media(max-height:600px)]:gap-1 ${look.mint ? "sm:rounded-2xl" : "sm:rounded-[32px]"} ${look.window}`}
@@ -156,7 +160,10 @@ export function WordTutor({
         <div
           className={`flex flex-1 flex-col gap-2 px-4 [@media(max-height:600px)]:gap-1 ${look.body}`}
         >
-          <div className={`flex items-center ${look.mint ? "gap-2" : "gap-1"}`}>
+          <div
+            ref={says}
+            className={`flex scroll-mt-1 items-center ${look.mint ? "gap-2" : "gap-1"}`}
+          >
             <Guide avatarKey={avatarKey} happy={last} className="h-14 w-14 shrink-0 self-end" />
             {/* The live region stays; only its words change, so each reply is read out. */}
             <div aria-live="polite" aria-atomic lang={lesson.language} className="min-w-0 flex-1">
@@ -242,9 +249,10 @@ export function WordTutor({
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>
           )}
-          {/* Always in sight: a long step scrolls behind the buttons. */}
+          {/* Always in sight, but for very big letters: a long step scrolls behind the buttons. */}
           <div
-            className={`sticky bottom-0 z-10 -mx-4 grid grid-cols-2 gap-3 px-4 pt-1 pb-1 ${look.foot} ${steps.length > 1 || (ready && lesson.another) ? "" : "mt-auto"}`}
+            ref={foot}
+            className={`sticky bottom-0 z-10 -mx-4 grid ${BIG_FOOT} grid-cols-2 gap-3 px-4 pt-1 pb-1 ${look.foot} ${steps.length > 1 || (ready && lesson.another) ? "" : "mt-auto"}`}
           >
             <button
               type="button"
