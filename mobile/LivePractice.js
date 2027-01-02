@@ -691,6 +691,8 @@ export default function LivePractice({
   const ended = feedback && !feedback.help ? feedback.explained || feedback : null;
   const wentRight = feedback?.correct === true || ["got_it", "twin_right"].includes(feedback?.outcome);
   const solvedLast = ended && !wentRight ? solved(ended) : null;
+  /** "Which part is confusing?": that part as a lesson. Not `run`: a lost reply leaves the solution as it is. */
+  const onPart = (part, second) => api.partPractice(token, sessionId, { index: view.index, part, second });
   const reading = question
     ? readingLayout(question, {
         allowDrama: view.noHints === false && !view.help,
@@ -845,6 +847,7 @@ export default function LivePractice({
           {explaining && !ended && (
             <OwnSolution inside={!!solvingHeight} lesson={solvedFirst} title={t("The right answer:", "Die regte antwoord:")}
               own={view.current?.prompt} answer={view.help.first.correctAnswer} lang={lang} audio={api.audio}
+              onPart={onPart} buddy={buddy}
               leave={t("Try a new one", "Probeer ’n nuwe een")} onLeave={() => setTrying(true)} />
           )}
           {view.noHints === false && !example && view.help?.step === "twin" && !solvedFirst && (
@@ -893,6 +896,7 @@ export default function LivePractice({
           {solvedLast ? (
             <OwnSolution inside={!!solvingHeight} lesson={solvedLast} title={t("The right answer:", "Die regte antwoord:")}
               own={question?.prompt} answer={ended.correctAnswer} lang={lang} audio={api.audio}
+              onPart={onPart} buddy={buddy}
               leave={feedback.finished ? t("Continue", "Gaan voort") : t("Next question", "Volgende vraag")} onLeave={refresh} />
           ) : feedback && !feedback.help ? (
             <View style={s.card}>

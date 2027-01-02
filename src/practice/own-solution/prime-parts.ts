@@ -250,7 +250,15 @@ export function primeParts(
   function* divisions() {
     const build: Build = (x) => divideLesson(x, v);
     yield* tries(howToDivide, sum(alike), build);
-    yield* tries(howToDivide, sum([50, 3]), build);
+    // Other sizes, for a round where many numbers still come.
+    for (const size of [
+      [50, 3],
+      [85, 4],
+      [95, 7],
+      [130, 9],
+      [160, 9],
+    ])
+      yield* tries(howToDivide, sum(size), build);
   }
 
   const lessons = {

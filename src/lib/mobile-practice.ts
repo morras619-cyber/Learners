@@ -46,6 +46,7 @@ import {
   type Explained,
   type HelpView,
 } from "@/practice/session";
+import { partLesson } from "@/practice/own-parts";
 import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import type { Step } from "@/practice/tutor";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
@@ -150,6 +151,15 @@ const Board = z
     marks: z.array(z.string().min(1).max(20)).max(12),
     /** "Next step" taps for a step that needs nothing new marked. */
     next: z.number().int().min(0).max(5),
+  })
+  .strict();
+
+const Part = z
+  .object({
+    index: z.number().int().min(0).max(100),
+    part: z.enum(["prime", "factors", "divide", "stop"]),
+    /** The child came from the second way of the worked solution. */
+    second: z.boolean().default(false),
   })
   .strict();
 
@@ -478,10 +488,20 @@ async function withOwnLesson<T extends Explained>(
 ): Promise<T & WithLesson> {
   const own = await ownQuestionSteps(getLearnerDb(), learner.id, at, shown, drafts());
   if (!own.tutor || !own.handsOn) return shown;
-  const { tutor: steps, another, wayFrom, onesHeading, handsOn, solved } = own;
+  const { tutor: steps, another, wayFrom, onesHeading, handsOn, solved, parts } = own;
   const lesson = withReads(
     phoneLesson(
-      { prompt: null, steps, another, finished: true, wayFrom, onesHeading, handsOn, solved },
+      {
+        prompt: null,
+        steps,
+        another,
+        finished: true,
+        wayFrom,
+        onesHeading,
+        handsOn,
+        solved,
+        parts,
+      },
       learner.language,
     ),
     learner,
@@ -756,6 +776,30 @@ export async function mobileExample(request: Request, ctx: Ctx) {
       ...readsFor(wordLesson.language, wordLessonLines(wordLesson), "lesson"),
     },
   });
+}
+
+/**
+ * POST practice/{sessionId}/part: one part of the worked solution ("Which part is confusing?") as a
+ * lesson to play, and the step of the solution to go back to. It only reads: nothing about what a
+ * child asks for is kept. So not even `waitsToday`, which tidies the round; this question is over.
+ */
+export async function mobilePart(request: Request, ctx: Ctx) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const sessionId = await sessionIdOf(ctx);
+  if (!sessionId) return notFound();
+  const input = Part.safeParse(await mobileBody(request));
+  if (!input.success) return invalid();
+  const { learner } = auth.session;
+  const { index, ...ask } = input.data;
+  const found = await partLesson(getLearnerDb(), learner.id, { sessionId, index }, ask, drafts());
+  if (!found) return mobileJson({ error: "not_available" }, 404);
+  const { grade, at, backTo, ...part } = found;
+  const lesson = phoneLesson(
+    { ...part, finished: true, done: backTo, handsOn: { grade, ask: true } },
+    learner.language,
+  );
+  return mobileJson({ version: VERSION, lesson: withReads(lesson, learner), at });
 }
 
 /**

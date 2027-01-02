@@ -24,6 +24,7 @@ import {
   type DoStep,
   type Pic,
 } from "@/practice/how-to/act";
+import type { PartChoices } from "@/practice/own-solution";
 import { placeShortOf } from "@/practice/place-names";
 import type { StepView, WordLessonView } from "@/practice/words/open";
 
@@ -98,6 +99,8 @@ export type PhoneLesson = {
   wayFrom?: number;
   /** A worked solution: the app shows its first step at once, with the answer (no tap first). */
   solved?: true;
+  /** "Which part is confusing?": the choices beside "another way" (POST part gives the lesson). */
+  parts?: PartChoices;
   words: LessonWords & Record<"you" | "showMe" | "choose" | "open", string>;
 };
 export type PhoneWordLesson = {
@@ -141,6 +144,9 @@ export function phoneLesson(
     finished?: boolean;
     wayFrom?: number;
     solved?: true;
+    parts?: PartChoices;
+    /** What the last button says, instead of "I'm ready!". */
+    done?: string;
   },
   language: string,
 ): PhoneLesson {
@@ -214,8 +220,10 @@ export function phoneLesson(
     ways: [way(x.steps, false), ...(x.another?.length ? [way(x.another, true)] : [])],
     ...(x.another?.length && x.wayFrom !== undefined && { wayFrom: x.wayFrom }),
     ...(x.solved && { solved: true as const }),
+    ...(x.parts && { parts: x.parts }),
     words: {
       ...ui,
+      ...(x.done && { done: x.done }),
       you: words.you,
       showMe: words.showMe,
       choose: words.choose,

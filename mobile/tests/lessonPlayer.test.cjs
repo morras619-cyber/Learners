@@ -808,6 +808,124 @@ test("no new question to give: the answer and its first step, and on with the ro
   await app.close();
 });
 
+// ---------- "Which part is confusing?" ----------
+const PARTS = { title: "Which part is confusing?", backTo: "Back to 12", items: [
+  { key: "prime", label: "What a prime number is" }, { key: "factors", label: "Finding factors" },
+  { key: "divide", label: "Dividing" }, { key: "stop", label: "When to stop" }, { key: "unsure", label: "I'm not sure" },
+] };
+const pickStep = step(pic(PICTURES.dots), { say: "So there are two.", act: {
+  kind: "pick", ask: "number", say: "How many factors does 19 have?", before: pic(PICTURES.dots), right: 1, spots: false, goOn: false,
+  options: [{ text: "one", reply: "19 fits too." }, { text: "two" }, { text: "three", reply: "Only two fit." }],
+} });
+const PART = lessonOf([], { heading: "What a prime number is", prompt: "Which one is prime: 27 or 19?", yours: false, wayFrom: 0,
+  words: { ...EN.words, done: "On to your 12" }, ways: [
+    [pickStep, step(pic(PICTURES.bar), { say: "For 12, 3 is prime." })],
+    [step(pic(PICTURES.jumps), { say: "List the factors." }), step(pic(PICTURES.bar), { say: "For 12, 3 is prime." })],
+  ] });
+/** The child gave up on 12; `partPractice` is what the test gives. */
+const atSolution = (partPractice, parts = PARTS) => {
+  const first = { ...gaveUp, lesson: { ...SOLVED, ...(parts && { parts }) } };
+  const never = (name) => async () => assert.fail(`${name} was called`);
+  return openCalm({
+    practice: async () => view(hard, { help: { step: "twin", first, twin: fresh } }),
+    partPractice, answerPractice: never("answer"), helpPractice: never("help"), examplePractice: never("example"),
+  });
+};
+
+test("which part is confusing: offered with the other way, five choices, and one tap back", async () => {
+  const app = await atSolution(async () => assert.fail("nothing was chosen"));
+  assert.ok(!offered(app, PARTS.title)); // the first step: nothing to be confused by yet
+  await app.tap("Next step");
+  assert.ok(offered(app, PARTS.title));
+  await app.tap(PARTS.title);
+  for (const { label } of PARTS.items) assert.ok(offered(app, label), label);
+  assert.ok(app.text().includes("2 × 6") && !app.text().includes("Then halve it."));
+  noModal(app);
+  await app.tap(PARTS.backTo);
+  assert.ok(app.text().includes("Then halve it.") && offered(app, PARTS.title));
+  // "I'm not sure" is the other way, from its first step; and back again from there.
+  await app.tap(PARTS.title);
+  await app.tap("I'm not sure");
+  assert.ok(app.text().includes("Rows of tiles."));
+  await app.tap(PARTS.title);
+  await app.tap("I'm not sure");
+  assert.ok(app.text().includes("First my own 12."));
+  await app.close();
+});
+
+test("a part is played: one thing to try, and it ends at the right step of the solution", async () => {
+  const sent = [];
+  const app = await atSolution(async (...args) => {
+    sent.push(args);
+    return { version: 1, lesson: PART, at: 2 };
+  });
+  await app.tap("Next step");
+  await app.tap(PARTS.title);
+  await app.tap("What a prime number is");
+  assert.deepEqual(sent, [["child", "p1", { index: 0, part: "prime", second: false }]]);
+  assert.ok(app.text().includes("How many factors does 19 have?"));
+  await app.tap("three");
+  assert.ok(app.text().includes("Only two fit."));
+  await app.tap("two");
+  await app.tap("Next");
+  assert.ok(app.text().includes("For 12, 3 is prime."));
+  await app.tap("On to your 12");
+  noModal(app);
+  assert.ok(app.text().includes("Check: 2 × 6 = 12.") && !app.text().includes("Write 18"));
+  // Closed half-way: back where the child was in the solution, never out of the round.
+  await app.tap(PARTS.title);
+  await app.tap("What a prime number is");
+  await app.tap("Close");
+  noModal(app);
+  assert.ok(app.text().includes("Check: 2 × 6 = 12."));
+  // From the second way, the server is told so.
+  await app.tap(EN.wordLesson.anotherWay);
+  await app.tap(PARTS.title);
+  await app.tap("When to stop");
+  assert.deepEqual(sent.at(-1)[2], { index: 0, part: "stop", second: true });
+  await app.close();
+});
+
+test("poor mobile data: a part that does not come leaves the solution as it was, and can be tapped again", async () => {
+  const replies = [
+    () => Promise.reject(Error("network")),
+    () => ({ version: 1, lesson: { ways: [] }, at: 0 }),
+    () => ({ version: 1, lesson: PART, at: 9 }),
+    () => ({ version: 1, lesson: PART, at: 1 }),
+  ];
+  const app = await atSolution(async () => replies.shift()());
+  await app.tap("Next step");
+  await app.tap(PARTS.title);
+  for (let k = 0; k < 3; k++) {
+    await app.tap("What a prime number is");
+    assert.ok(app.text().includes("It did not open yet.") && offered(app, "When to stop"));
+    noModal(app);
+    assert.ok(!app.text().includes("Could not continue."));
+  }
+  await app.tap("What a prime number is");
+  assert.ok(app.text().includes("How many factors does 19 have?"));
+  await app.close();
+  // A reply that comes after the child went back to the steps opens nothing.
+  let late;
+  const slow = await atSolution(() => new Promise((done) => (late = done)));
+  await slow.tap("Next step");
+  await slow.tap(PARTS.title);
+  await slow.tap("When to stop");
+  await slow.tap(PARTS.backTo);
+  late({ version: 1, lesson: PART, at: 2 });
+  await wait(20);
+  noModal(slow);
+  assert.ok(slow.text().includes("Then halve it."));
+  await slow.close();
+});
+
+test("a server that does not send the choices: the solution as it was", async () => {
+  const app = await atSolution(async () => assert.fail("no choices"), null);
+  await app.tap("Next step");
+  assert.ok(offered(app, EN.wordLesson.anotherWay) && !offered(app, PARTS.title));
+  await app.close();
+});
+
 test("right answers, rounds without help, and the look before: no steps by themselves", async () => {
   for (const [opening, more, correct] of [[openCalm, {}, true], [openCalm, { noHints: true }, false], [open, {}, false]]) {
     const app = await opening({

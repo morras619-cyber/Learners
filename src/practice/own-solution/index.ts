@@ -32,6 +32,8 @@ export const SOLVED_KINDS = Object.keys(SOLVERS);
 export const ownSolution = (key: string, q: Finished, words: Words): Solution | null =>
   Object.hasOwn(SOLVERS, key) ? SOLVERS[key](q, words) : null;
 
+export type { PartKey, Parts };
+
 /** "Which part is confusing?": a short lesson for each part, where a kind has them. */
 const PARTS: Record<string, typeof primeParts> = { "prime-factors": primeParts };
 

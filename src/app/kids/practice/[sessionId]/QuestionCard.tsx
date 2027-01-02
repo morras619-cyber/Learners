@@ -25,12 +25,19 @@ import { questionCalmFor } from "@/i18n/question-calm";
 import { firstMove as firstMoveIn } from "@/practice/first-move";
 import type { AnswerResult, Explained, HelpResult, HelpView } from "@/practice/session";
 import type { HandsOn } from "@/practice/how-to/act";
+import type { PartKey } from "@/practice/own-solution";
 import type { OwnSteps } from "@/practice/show-me-how";
 import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
 import type { Way } from "@/practice/way-that-failed";
 import type { WordLessonView } from "@/practice/words/open";
-import { answerAction, helpAction, tutorExampleAction, wordLessonAction } from "../actions";
+import {
+  answerAction,
+  helpAction,
+  tutorExampleAction,
+  partAction,
+  wordLessonAction,
+} from "../actions";
 import { Visual } from "@/components/kids/Visual";
 import type { TapView } from "@/questions/formats";
 import { TapAnswer } from "./TapAnswer";
@@ -179,8 +186,8 @@ function Passage({
 /** The worked solution of the question, where the server sent one with the answer. */
 function solvedOf(e: Explained & OwnSteps): Solved | null {
   if (!e.solved || !e.tutor || !e.handsOn) return null;
-  const { tutor: steps, another, wayFrom, onesHeading, handsOn } = e;
-  return { steps, another, wayFrom, onesHeading, grade: handsOn.grade };
+  const { tutor: steps, another, wayFrom, onesHeading, handsOn, parts } = e;
+  return { steps, another, wayFrom, onesHeading, grade: handsOn.grade, parts };
 }
 
 export function QuestionCard(props: Props) {
@@ -487,6 +494,8 @@ export function QuestionCard(props: Props) {
         ? feedback
         : null;
   const solvedLast = ended && solvedOf(ended);
+  const fetchPart = (key: string, second: boolean) =>
+    partAction({ sessionId, index, part: key as PartKey, second });
   const ruledOut = help?.step === "again" ? help.ruledOut : [];
   const h = m.help;
 
@@ -739,6 +748,8 @@ export function QuestionCard(props: Props) {
           language={props.language}
           leave={calm.tryNew}
           onLeave={tryNew}
+          buddy={buddy}
+          onPart={fetchPart}
         />
       )}
       {ended && solvedLast && (
@@ -756,6 +767,8 @@ export function QuestionCard(props: Props) {
           leave={(done ?? feedback)?.finished ? t.seeResults : calm.nextQuestion}
           onLeave={refresh}
           ended={done?.outcome ?? "wrong"}
+          buddy={buddy}
+          onPart={fetchPart}
         />
       )}
 

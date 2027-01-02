@@ -17,7 +17,8 @@ import { numbersIn, type Setting } from "./how-to/kit";
 import { orderOwn } from "./how-to/order";
 import type { Level } from "./levels";
 import type { Rng } from "./numbers";
-import { ownSolution } from "./own-solution";
+import { partsNow } from "./own-parts";
+import { ownSolution, partChoices, type PartChoices } from "./own-solution";
 import { safeMove } from "./safe-move";
 import { tutorExample } from "./session";
 import type { Step } from "./tutor";
@@ -207,6 +208,8 @@ export type OwnSteps = {
   another?: Step[];
   wayFrom?: number;
   solved?: true;
+  /** "Which part is confusing?": what there is to choose from, never a lesson (own-parts.ts). */
+  parts?: PartChoices;
 };
 
 /** The question that was just explained: the child's own, or the second one made after help. */
@@ -316,6 +319,9 @@ export async function ownQuestionSteps<T extends HasTutor>(
       : null;
   if (solved) {
     const { steps, another, wayFrom } = solved;
+    // Only after a question that ended without the right answer, and only for the one on the screen.
+    const found = await partsNow(db, learnerId, at, opts);
+    const parts = found && found.q.prompt === prompt ? partChoices(found.parts) : null;
     return {
       ...told,
       tutor: steps,
@@ -323,6 +329,7 @@ export async function ownQuestionSteps<T extends HasTutor>(
       wayFrom,
       handsOn: { grade, ask: false },
       solved: true,
+      ...(parts && { parts }),
     };
   }
   if (!told.tutor) return told;

@@ -84,6 +84,8 @@ type Props = {
   onWay?: (second: boolean) => void;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
+  /** A lesson from inside a worked solution: what the last button says, and where it goes. */
+  finish?: { label: string; go: () => void };
 };
 
 export function TutorDo(props: Props) {
@@ -468,11 +470,13 @@ export function TutorDo(props: Props) {
                 <button
                   ref={nextRef}
                   type="button"
-                  onClick={() => onClose(mine ? step.say : undefined)}
+                  onClick={() =>
+                    props.finish ? props.finish.go() : onClose(mine ? step.say : undefined)
+                  }
                   className={`${look.done} ${SHORT_BUTTON} relative flex-1 px-2! whitespace-nowrap`}
                 >
                   {young && <Hand />}
-                  {ui.done}
+                  {props.finish?.label ?? ui.done}
                 </button>
               </>
             ) : (

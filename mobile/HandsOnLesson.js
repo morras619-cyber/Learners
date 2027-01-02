@@ -74,8 +74,9 @@ function AnswerKeys({ act, tried, over, onPick, room }) {
  * `lesson`: as the server sent it; `own`: the question the child is busy with, and `ownPicture` its
  * `visual`, `visualText` and `choices`, shown again at "Now you". `onClose` gets the
  * last line ("Start with the ones.") when the child went through the whole lesson, else nothing.
+ * `onDone`: where the last button goes instead, for a lesson from inside a worked solution.
  */
-export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, lang, audio, onWay, onClose }) {
+export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, lang, audio, onWay, onClose, onDone }) {
   const lesson = useMemo(() => playable(sent), [sent]);
   const [state, send] = useReducer((old, event) => after(lesson, old, event), START);
   const [top, setTop] = useState(110);
@@ -153,7 +154,7 @@ export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, la
             {last && !todo ? (
               <>
                 <LessonButton label={w.again} onPress={() => send({ type: "again" })} />
-                <LessonButton main label={w.done} onPress={() => onClose(mine ? step.say : undefined)} />
+                <LessonButton main label={w.done} onPress={() => (onDone ? onDone() : onClose(mine ? step.say : undefined))} />
               </>
             ) : (
               <>

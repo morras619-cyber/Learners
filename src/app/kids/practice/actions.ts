@@ -14,6 +14,7 @@ import {
   type HelpResult,
 } from "@/practice/session";
 import { answerFairly, helpFairly } from "@/practice/fair-twin";
+import { partLesson, type PartLesson } from "@/practice/own-parts";
 import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import { startLookAgain } from "@/practice/look-again";
@@ -207,6 +208,34 @@ export async function tutorExampleAction(sessionId: string) {
   return showMeHow(getLearnerDb(), learner.id, sessionId, {
     drafts: getConfig().allowDraftContent,
   });
+}
+
+const PartInput = z.object({
+  sessionId: z.uuid(),
+  index: z.number().int().min(0).max(100),
+  part: z.enum(["prime", "factors", "divide", "stop"]),
+  second: z.boolean(),
+});
+
+/**
+ * "Which part is confusing?": one part of the worked solution on the screen. It only reads, so not
+ * even `waitsToday`, which tidies the round: this question is over.
+ */
+export async function partAction(input: z.infer<typeof PartInput>): Promise<PartLesson | null> {
+  const { learner } = await requireChild();
+  const parsed = PartInput.safeParse(input);
+  if (!parsed.success) return null;
+  const { sessionId, index, part, second } = parsed.data;
+  // partLesson checks the session belongs to THIS child and that this answer may be seen.
+  return partLesson(
+    getLearnerDb(),
+    learner.id,
+    { sessionId, index },
+    { part, second },
+    {
+      drafts: getConfig().allowDraftContent,
+    },
+  );
 }
 
 const HelpInput = z.object({
