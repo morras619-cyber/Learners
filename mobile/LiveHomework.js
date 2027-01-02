@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
-import { Action, s } from "./LiveCheckup";
+import { Action, useStyles } from "./LiveCheckup";
 const {
   readView,
   exampleView,
@@ -15,13 +15,14 @@ const EMPTY = ["", "", ""];
 
 /** One like the child's sum, with other numbers: one step at a time, at the child's own pace. */
 function Example({ example, w, lang, onDone }) {
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const [at, setAt] = useState(0);
   const step = example.steps[at];
   const more = at + 1 < example.steps.length;
   return (
     <View style={s.stack}>
-      <Text accessibilityRole="header" style={s.heading}>
+      <Text accessibilityRole="header" style={s.title}>
         {w.exampleTitle}
       </Text>
       <Text style={s.label}>{example.prompt}</Text>
@@ -53,6 +54,7 @@ function Example({ example, w, lang, onDone }) {
  */
 export default function LiveHomework({ data, api, token, lang, busy, run, onPractise, onOpen, refused }) {
   const w = data.words;
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const [text, setText] = useState("");
   const [sorry, setSorry] = useState("");
@@ -152,7 +154,7 @@ export default function LiveHomework({ data, api, token, lang, busy, run, onPrac
               accessibilityRole="button"
               accessibilityLabel={sign === " " ? t("Space", "Spasie") : sign.trim()}
               disabled={busy}
-              style={[s.key, { minHeight: 48 }]}
+              style={s.key}
               onPress={() => {
                 const at = cursor.current;
                 type(insertSign(text, at, sign, data.maxLength));
@@ -160,7 +162,7 @@ export default function LiveHomework({ data, api, token, lang, busy, run, onPrac
                 cursor.current = { start: next, end: next };
               }}
             >
-              <Text style={s.label}>{sign === " " ? t("Space", "Spasie") : sign.trim()}</Text>
+              <Text style={s.buttonText}>{sign === " " ? t("Space", "Spasie") : sign.trim()}</Text>
             </Pressable>
           ))}
         </View>
@@ -211,7 +213,7 @@ export default function LiveHomework({ data, api, token, lang, busy, run, onPrac
       {!finished && (
         <>
           <Text style={s.body}>{w.exampleWhy}</Text>
-          <Action label={w.showAnother} disabled={busy} onPress={show} />
+          <Action help label={w.showAnother} disabled={busy} onPress={show} />
           {BOXES[read.answer].map((name, i) => (
             <View key={name} style={{ gap: 4 }}>
               <Text style={s.label}>{w[name]}</Text>

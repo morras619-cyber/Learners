@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { BackButton, HelperBubble, TopBar } from "@/components/kids/ui";
-import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
+import { SketchHead, SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { withoutStars } from "@/games/pizza/decor";
 import { pizzaGameHtml } from "@/games/pizza/payload";
@@ -18,6 +18,7 @@ import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { gradeGroup } from "@/lib/grade-group";
 import { KidsPage } from "../../KidsPage";
+import { KidsWaiting } from "../../KidsWaiting";
 import { PizzaFrame } from "./PizzaFrame";
 
 export const metadata: Metadata = { title: "Pizza Shop - Wraggies" };
@@ -50,8 +51,11 @@ async function Pizza({ searchParams }: { searchParams: Promise<{ topic?: string 
             label={messagesFor(learner.language).kids.back}
             draft={language}
           />
-          <h1 className={sk.title}>{name}</h1>
-          {game || (
+          {/* The game itself starts as high on the page as it can: no buddy above it. */}
+          <SketchHead title={name} avatar={game ? undefined : learner.avatarKey} />
+          {game ? (
+            <div className={sk.gameFrame}>{game}</div>
+          ) : (
             <section className={sk.taped}>
               <p className={sk.tapedLine}>{notReady}</p>
               <p className={sk.choices}>
@@ -91,7 +95,7 @@ async function Framed(props: { searchParams: Promise<{ topic?: string }> }) {
 
 export default function PizzaPage(props: { searchParams: Promise<{ topic?: string }> }) {
   return (
-    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+    <Suspense fallback={<KidsWaiting />}>
       <Framed {...props} />
     </Suspense>
   );

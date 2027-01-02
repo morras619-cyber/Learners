@@ -21,7 +21,7 @@ export function PinPad({
   language: string;
   /** Closed after wrong PINs: the minutes left, by the server's clock. Null: open. */
   closedMinutes?: number | null;
-  /** The Sketchbook look (intelligent homepage switch); behaviour is the same. */
+  /** The one learner look (intelligent homepage switch); behaviour is the same. */
   sketch?: boolean;
 }) {
   const t = messagesFor(language).kids;
@@ -59,7 +59,7 @@ export function PinPad({
   }
 
   return (
-    <div className={`flex w-full flex-col items-center ${sketch ? "gap-2" : "gap-4"}`}>
+    <div className={sketch ? sk.pinPad : "flex w-full flex-col items-center gap-4"}>
       <div className="flex gap-3" aria-label={t.pinTyped(digits.length)} role="status">
         {[0, 1, 2, 3].map((i) => (
           <span
@@ -80,7 +80,7 @@ export function PinPad({
         {say()}
       </p>
       {state?.previewError && <PreviewError text={state.previewError} />}
-      <div className="grid w-full max-w-xs grid-cols-3 gap-3">
+      <div className={sketch ? sk.pinKeys : "grid w-full max-w-xs grid-cols-3 gap-3"}>
         {KEYS.map((k) => (
           <button
             key={k}

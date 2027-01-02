@@ -342,6 +342,420 @@ for (const motion of ["no-preference", "reduce"] as const)
     }
   });
 
+/** Every number on a paired or placed answer whose own box lies over words of any answer. */
+async function numbersOverWords(page: Page, area: string) {
+  return page.evaluate((area) => {
+    const box = [...document.querySelectorAll(`[data-testid="${area}"]`)].find((x) =>
+      x.checkVisibility(),
+    )!;
+    const numbers = [...box.querySelectorAll("span[aria-hidden]")].filter((x) =>
+      /^\d$/.test(x.textContent ?? ""),
+    );
+    const found: string[] = [];
+    let words = 0;
+    const texts = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    for (let n = texts.nextNode(); n; n = texts.nextNode()) {
+      if (!n.textContent?.trim() || n.parentElement!.closest(".sr-only, [aria-hidden]")) continue;
+      words++;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects())
+        for (const x of numbers) {
+          const b = x.getBoundingClientRect();
+          // Half a pixel of rounding is not a letter that is covered.
+          if (
+            Math.min(r.right, b.right) - Math.max(r.left, b.left) > 0.5 &&
+            Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 0.5
+          )
+            found.push(`${x.textContent} over "${n.textContent.slice(0, 40)}"`);
+        }
+    }
+    return { numbers: numbers.length, words, found: [...new Set(found)] };
+  }, area);
+}
+
+for (const [grade, afrikaans] of [
+  [2, false],
+  [6, true],
+] as const)
+  test(`Grade ${grade} ${afrikaans ? "Afrikaans" : "English"}: the number on a pair or a place never covers the words`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const id = await childOf(page, grade, afrikaans);
+    const all = rounds(id, "round", "match", "order");
+    expect(all.map((r) => r.kind).sort()).toEqual(["match", "order"]);
+    for (const round of all) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await openRound(page, round);
+      const area = round.kind === "match" ? "match" : "your-order";
+      if (round.kind === "match") {
+        const sides = seen(page, "match").locator("> div");
+        const pairs = await sides.first().getByRole("button").count();
+        for (let i = 0; i < pairs; i++) {
+          await sides.first().getByRole("button").nth(i).click();
+          await sides.last().getByRole("button").nth(i).click();
+        }
+      } else {
+        const left = seen(page, "choices").getByRole("button");
+        while (await left.count()) await left.first().click();
+      }
+      const look = async (what: string) => {
+        for (const [width, height] of SIZES) {
+          await page.setViewportSize({ width, height });
+          const { numbers, words, found } = await numbersOverWords(page, area);
+          expect(numbers, "a number on every paired or placed answer").toBeGreaterThan(1);
+          expect(words).toBeGreaterThan(1);
+          expect(found, `${round.kind}, ${what}, ${width}px`).toEqual([]);
+        }
+      };
+      await look("its own words");
+      // Longer than any answer of today: every card full from edge to edge.
+      await seen(page, area).evaluate((box) => {
+        for (const card of box.querySelectorAll("button")) {
+          const text = [...card.childNodes].filter((x) => x.nodeType === Node.TEXT_NODE).pop()!;
+          text.nodeValue = "verantwoordelikheidsbewustheid en waterbesparingsmaatreëls ".repeat(3);
+        }
+      });
+      await look("very long words");
+    }
+  });
+
+test("pictures to tap with larger text: every picture and word stays inside its card", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const id = await childOf(page, 2);
+  const round = rounds(id, "round", "pictures").find((r) => r.kind === "choose_all")!;
+  await openRound(page, round);
+  const look = (percent: number) =>
+    seen(page, "choices").evaluate((box, percent) => {
+      document.documentElement.style.fontSize = `${percent}%`;
+      const found: string[] = [];
+      let under = 0;
+      for (const card of box.querySelectorAll("button")) {
+        const c = card.getBoundingClientRect();
+        const [tick, face] = [...card.children].map((x) => x.getBoundingClientRect());
+        if (face.top >= tick.bottom) under++;
+        for (const x of card.querySelectorAll("*")) {
+          const r = x.getBoundingClientRect();
+          const out = Math.max(
+            c.left - r.left,
+            r.right - c.right,
+            c.top - r.top,
+            r.bottom - c.bottom,
+          );
+          if (out > 0.5) found.push(`${Math.round(out)}px outside its card: ${x.textContent}`);
+        }
+      }
+      return { cards: box.querySelectorAll("button").length, under, found };
+    }, percent);
+  for (const [width, percent] of [
+    [390, 100],
+    [320, 100],
+    [390, 150],
+    [360, 130],
+    [360, 150],
+    [360, 200],
+  ]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { cards, under, found } = await look(percent);
+    expect(cards).toBeGreaterThan(1);
+    expect(found, `${width}px, ${percent}% text`).toEqual([]);
+    // At the usual text size the picture stands beside its tick box, as always.
+    if (percent === 100) expect(under, `${width}px`).toBe(0);
+  }
+});
+
+for (const [grade, afrikaans, kind] of [
+  [2, false, "typed"],
+  [7, true, "ems.total-cost"],
+  [7, false, "ems.total-cost"],
+] as const)
+  test(`Grade ${grade} ${afrikaans ? "Afrikaans" : "English"}: on a phone on its side no answer in a story lesson is covered, and the story can be read`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const id = await childOf(page, grade, afrikaans);
+    // The questions with the most words: their example has a long story too.
+    const [round] = rounds(id, "round", kind);
+    await openRound(page, round);
+    await page.setViewportSize({ width: 844, height: 390 });
+    const opens = button(page, /^(Show me how|Wys my hoe)$/);
+    await opens.click();
+    const lesson = page.getByTestId("tutor-do");
+    await expect(lesson).toBeVisible();
+    const story = (await lesson.getByTestId("tutor-prompt").innerText()).length;
+    expect(story).toBeGreaterThan(90);
+    let asked = 0;
+    for (let step = 0; step < 20; step++) {
+      const keys = lesson.locator('[data-act="key"]:enabled');
+      const showMe = lesson.getByTestId("act-show-me");
+      for (let tries = 0; tries < 2 && (await keys.count()); tries++) {
+        asked++;
+        const covered = await lesson.evaluate((d) =>
+          [...d.querySelectorAll<HTMLElement>('[data-act="key"]')]
+            .filter((b) => {
+              const r = b.getBoundingClientRect();
+              const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+              return !top || !b.contains(top);
+            })
+            .map(
+              (b) => `${b.innerText}: ${d.querySelector("[data-testid=tutor-says]")!.textContent}`,
+            ),
+        );
+        expect(covered).toEqual([]);
+        // The whole story: its last line comes into sight in its own place.
+        const end = await lesson.getByTestId("tutor-prompt").evaluate((x) => {
+          x.scrollTop = x.scrollHeight;
+          const range = document.createRange();
+          range.selectNodeContents(x);
+          const last = [...range.getClientRects()].pop()!.bottom - x.getBoundingClientRect().bottom;
+          const reachable = x.scrollHeight <= x.clientHeight + 1 || x.tabIndex === 0;
+          x.scrollTop = 0;
+          return { last, reachable };
+        });
+        expect(end.last).toBeLessThan(3);
+        expect(end.reachable).toBe(true);
+        await keys.last().click();
+      }
+      if (await showMe.count()) await showMe.click();
+      const next = lesson.getByRole("button", { name: /^(Next|Volgende)/ });
+      await expect(
+        next.or(lesson.getByRole("button", { name: /ready|reg!/ })).first(),
+      ).toBeVisible();
+      if (!(await next.count())) break;
+      await next.click();
+    }
+    expect(asked, "answers were looked at").toBeGreaterThan(0);
+  });
+
+test("the story of a lesson can be reached with the keyboard as soon as the phone is turned", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const id = await childOf(page, 2);
+  const [round] = rounds(id, "round", "typed");
+  await openRound(page, round);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await button(page, "Show me how").click();
+  const lesson = page.getByTestId("tutor-do");
+  const story = lesson.getByTestId("tutor-prompt");
+  const scrolls = () => story.evaluate((x) => x.scrollHeight > x.clientHeight + 1);
+  const next = lesson.getByRole("button", { name: /^Next/ });
+  const showMe = lesson.getByTestId("act-show-me");
+  // To a step where the child does something: then the story gives up room on a phone on its side.
+  while (!(await showMe.count())) await next.click();
+  await expect(story).not.toHaveAttribute("tabindex");
+  // Narrow enough that the story takes more than the two lines it gets.
+  await page.setViewportSize({ width: 568, height: 320 });
+  expect(await scrolls()).toBe(true);
+  await expect(story).toHaveAttribute("tabindex", "0");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(story).not.toHaveAttribute("tabindex");
+});
+
+/** The things to choose in a science, geography, history, technology or money lesson. */
+async function everyAnswerInSight(page: Page, grade: number, afrikaans: boolean, key: string) {
+  const id = await childOf(page, grade, afrikaans);
+  const [round] = rounds(id, "round", `id:${key}`);
+  await openRound(page, round);
+  const hint = button(page, /^(Hint|Wenk)$/);
+  if (await hint.count()) await hint.click();
+  await button(page, /^(Show me how|Wys my hoe)$/).click();
+  const lesson = page.getByTestId("subject-tutor");
+  await expect(lesson).toBeVisible();
+  // Answers and compass letters; a place in the picture is part of the picture.
+  const answers = lesson.locator("[data-act]:not([data-spot])");
+  const next = lesson.getByRole("button", { name: /^(Next|Volgende)/ });
+  let asked = 0;
+  const look = async (when: string) => {
+    for (const size of [
+      { width: 844, height: 390 },
+      { width: 667, height: 375 },
+    ]) {
+      await page.setViewportSize(size);
+      const found = await lesson.evaluate((d) => {
+        const foot = d.querySelector(".sticky")!.getBoundingClientRect().top;
+        const out: string[] = [];
+        for (const b of d.querySelectorAll<HTMLElement>("[data-act]:not([data-spot])")) {
+          // After the right answer a low screen leaves out the others.
+          if (!b.checkVisibility()) continue;
+          const r = b.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > foot + 1) out.push(`behind the buttons: ${b.innerText}`);
+          if (r.width < 47.5 || r.height < 47.5) out.push(`too small to tap: ${b.innerText}`);
+        }
+        const picture = d.querySelector("[data-testid=tutor-scene] svg")!.getBoundingClientRect();
+        if (picture.height < 75 || picture.bottom > foot + 1) out.push("the picture");
+        return out;
+      });
+      expect(found, `${size.width}px, ${when}`).toEqual([]);
+    }
+  };
+  for (let step = 1; step < 15; step++) {
+    const count = await answers.count();
+    if (count) {
+      asked++;
+      await look(`step ${step}`);
+      // After an answer: the reply may be longer than the question.
+      await answers.first().click();
+      if (await answers.count()) await look(`step ${step}, after an answer`);
+      const run = lesson.getByTestId("run");
+      if (await run.count()) await run.click();
+    }
+    const showMe = lesson.getByTestId("act-show-me");
+    if (await showMe.count()) await showMe.click();
+    if (!(await next.count())) break;
+    await next.click();
+  }
+  expect(asked, "steps with answers were looked at").toBeGreaterThan(0);
+}
+
+for (const [what, grade, afrikaans, key] of [
+  ["science, three long answers", 6, false, "NST-G6-T3-01-03-Q2"],
+  ["science in Afrikaans", 6, true, "NST-G6-T3-01-03-Q2"],
+  ["the letters of the compass in Afrikaans", 4, true, "SSG-G4-T2-01-04-Q5"],
+] as const)
+  test(`a phone on its side: every answer of a subject lesson is in sight (${what})`, async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    await everyAnswerInSight(page, grade, afrikaans, key);
+  });
+
+test.describe("with the new screens switched off", () => {
+  test.use({ baseURL: "http://localhost:3100" });
+  test("a phone on its side: every answer of a science lesson is in sight", async ({ page }) => {
+    test.setTimeout(150_000);
+    await everyAnswerInSight(page, 6, false, "NST-G6-T3-01-03-Q2");
+  });
+});
+
+test("large text: the child's own question stays on its board at the end of a lesson", async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  const id = await childOf(page, 2);
+  const [round] = rounds(id, "round", "typed");
+  await openRound(page, round);
+  await button(page, "Show me how").click();
+  const lesson = page.getByTestId("tutor-do");
+  const own = lesson.locator("[data-testid=tutor-scene] [data-fit]");
+  const ready = lesson.getByRole("button", { name: "I'm ready!" });
+  const next = lesson.getByRole("button", { name: /^Next/ });
+  const showMe = lesson.getByTestId("act-show-me");
+  for (let i = 0; i < 20 && !(await ready.count()); i++) {
+    if (await showMe.count()) await showMe.click();
+    await next.click();
+  }
+  expect((await own.innerText()).length).toBeGreaterThan(90);
+  for (const [width, height, percent] of [
+    [320, 568, 150],
+    [375, 553, 200],
+    [390, 844, 200],
+    [844, 390, 150],
+    [375, 553, 100],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate((p) => (document.documentElement.style.fontSize = `${p}%`), percent);
+    const over = () =>
+      lesson.evaluate((d) => {
+        const board = d.querySelector("[data-testid=tutor-scene]")!.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(d.querySelector("[data-testid=tutor-scene] [data-fit]")!);
+        return [...range.getClientRects()].filter(
+          (r) =>
+            r.top < board.top - 1 ||
+            r.bottom > board.bottom + 1 ||
+            r.left < board.left ||
+            r.right > board.right,
+        ).length;
+      });
+    await expect.poll(over, `${width}px, ${percent}% text`).toBe(0);
+  }
+});
+
+/** Presses Tab often enough to go round, and says what got the focus outside the window. */
+async function tabsOutside(page: Page, window: string) {
+  const found: string[] = [];
+  for (const key of ["Tab", "Shift+Tab"])
+    for (let i = 0; i < 14; i++) {
+      await page.keyboard.press(key);
+      const out = await page.evaluate((window) => {
+        const at = document.activeElement;
+        // The end of the page: the browser's own buttons come next, then the window again.
+        if (!at || at === document.body || at === document.documentElement) return "";
+        return at.closest(window) ? "" : (at.textContent || at.tagName).slice(0, 40);
+      }, window);
+      if (out) found.push(`${key}: ${out}`);
+    }
+  return found;
+}
+
+for (const [grade, kind, window] of [
+  [6, "order-numbers", "tutor-do"],
+  [6, "id:NST-G6-T3-01-03-Q2", "subject-tutor"],
+  [2, "choose_all", "word-tutor"],
+] as const)
+  test(`the keyboard stays in the lesson window and comes back after it (${window})`, async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const id = await childOf(page, grade);
+    const [round] = rounds(id, "round", kind);
+    await openRound(page, round);
+    const hint = button(page, "Hint");
+    if (await hint.count()) await hint.click();
+    const opens = button(page, "Show me how");
+    await opens.focus();
+    await page.keyboard.press("Enter");
+    const lesson = page.getByTestId(window);
+    await expect(lesson).toBeVisible();
+    await expect
+      .poll(() => lesson.evaluate((d) => d.contains(document.activeElement)), "focus goes in")
+      .toBe(true);
+    expect(await tabsOutside(page, `[data-testid="${window}"]`)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(lesson).toHaveCount(0);
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement?.closest("main") !== null), "and back")
+      .toBe(true);
+    await expect(page.locator("main [inert], [inert] main")).toHaveCount(0);
+  });
+
+test("Exam Centre: with the keyboard no topic hides behind the start button", async ({ page }) => {
+  test.setTimeout(90_000);
+  await childOf(page, 6);
+  await page.goto("/kids/exams/MATH");
+  const terms = page.locator("main details > summary").filter({ visible: true });
+  await expect(terms.first()).toBeVisible();
+  for (const term of await terms.all())
+    if (!(await term.evaluate((x) => (x.parentElement as HTMLDetailsElement).open)))
+      await term.click();
+  const start = page.locator("main form button[type=submit]").filter({ visible: true });
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(size);
+    await terms.first().focus();
+    let looked = 0;
+    for (let i = 0; i < 60; i++) {
+      await page.keyboard.press("Tab");
+      if (await start.evaluate((x) => x === document.activeElement)) break;
+      const hidden = await page.evaluate(() => {
+        const at = document.activeElement!;
+        const row = (at.closest("label") ?? at).getBoundingClientRect();
+        const stay = at.closest("form")!.querySelector("button[type=submit]")!;
+        return row.bottom > stay.getBoundingClientRect().top + 1 ? row.bottom : 0;
+      });
+      expect(hidden, `${size.width}px, stop ${i + 1}`).toBe(0);
+      looked++;
+    }
+    expect(looked).toBeGreaterThan(8);
+  }
+});
+
 test("ordinary words stay whole; only the narrow columns of a match may split a long one", async ({
   page,
 }) => {

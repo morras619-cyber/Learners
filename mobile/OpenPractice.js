@@ -5,10 +5,13 @@ import React, { useEffect, useEffectEvent, useState } from "react";
 import { Image, Text, View, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { premium } from "./PremiumUI";
+import { topicLook, useLook } from "./mintLook";
+import { useSketch } from "./SketchParts";
 import { track, fill, icons, isRealArtwork } from "./PracticePolishArt";
 const { resumeArtKey, progressFraction } = require("./practiceResume.cjs");
 
 function ResumeIcon({ round }) {
+  const s = styles;
   const source = icons[resumeArtKey(round)];
   const [failed, setFailed] = useState(false);
   return <View style={s.iconBox}>
@@ -18,10 +21,16 @@ function ResumeIcon({ round }) {
   </View>;
 }
 function ResumeProgress({ index, total }) {
+  const sketch = useSketch();
+  const s = useLook(styles, looks);
   const [width, setWidth] = useState(0);
   const [trackFailed, setTrackFailed] = useState(false);
   const [fillFailed, setFillFailed] = useState(false);
   const fraction = progressFraction(index, total);
+  if (sketch)
+    return <View accessible={false} style={s.track}>
+      <View style={[s.fill, { width: `${fraction * 100}%` }]} />
+    </View>;
   const innerWidth = Math.max(0, width - 4);
   const filled = innerWidth * fraction;
   return <View accessible={false} onLayout={e => setWidth(e.nativeEvent.layout.width)} style={s.track}>
@@ -35,6 +44,7 @@ function ResumeProgress({ index, total }) {
 }
 
 export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
+  const s = useLook(styles, looks);
   const [result, setResult] = useState(null);
   const expired = useEffectEvent(() => onExpired());
   const t = (en, af) => (lang ? af : en);
@@ -67,7 +77,7 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
         >
           <ResumeIcon round={round} />
           <View style={s.roundCopy}>
-            <Text style={s.title}>{round.topic.title}</Text>
+            <Text style={s.name}>{round.topic.title}</Text>
             <View style={s.progressRow}>
               <Text style={s.progress}>{round.index}/{round.total}</Text>
               <ResumeProgress index={round.index} total={round.total} />
@@ -80,12 +90,12 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
   );
 }
 
-const s = StyleSheet.create({
+const styles = StyleSheet.create({
   group: { ...premium.creamCard, marginTop: 6, gap: 9 },
   heading: { fontFamily: DISPLAY_BOLD, fontSize: 17, color: WRAGGIES.teal },
   round: { ...premium.creamCard, backgroundColor: WRAGGIES.softGold, flexDirection: "row", alignItems: "center", gap: 8, padding: 10 },
   roundCopy: { flex: 1, minWidth: 0, gap: 3 },
-  title: { fontFamily: DISPLAY_SEMIBOLD, fontSize: 14, color: WRAGGIES.ink },
+  name: { fontFamily: DISPLAY_SEMIBOLD, fontSize: 14, color: WRAGGIES.ink },
   progress: { fontFamily: "NunitoSans_400Regular", fontSize: 13, color: WRAGGIES.ink },
   iconBox: { width: 54, height: 42, alignItems: "center", justifyContent: "center" },
   subjectIcon: { width: 54, height: 42 },
@@ -94,3 +104,4 @@ const s = StyleSheet.create({
   trackArt: { position: "absolute", top: 0, left: 0, height: 14 },
   fill: { position: "absolute", left: 2, top: 2, height: 10, borderRadius: 5, backgroundColor: "#65AF24", overflow: "hidden" },
 });
+const looks = topicLook(styles);

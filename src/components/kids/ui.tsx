@@ -361,9 +361,12 @@ function Confetti() {
 export function Mascot({
   className = "h-14 w-14",
   crop = "head",
+  wait = false,
 }: {
   className?: string;
   crop?: "head" | "full";
+  /** On a screen that every page carries along unseen (not found): fetched only when it shows. */
+  wait?: boolean;
 }) {
   const file =
     crop === "full"
@@ -379,6 +382,7 @@ export function Mascot({
       height={file.h}
       aria-hidden
       draggable={false}
+      loading={wait ? "lazy" : undefined}
       className={`object-contain ${className}`}
       data-testid="mascot"
     />

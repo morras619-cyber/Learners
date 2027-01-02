@@ -1,13 +1,16 @@
 import { IconTile, SOFT_SHADOW } from "@/components/kids/ui";
 import { BookIcon, Chevron, PencilIcon } from "@/components/kids/icons";
+import mint from "@/components/kids/mint.module.css";
 import { journeyMessagesFor } from "@/i18n/journey";
 import type { Language } from "@/i18n/languages";
 import { formatStoredDay } from "@/lib/calendar";
+import { getConfig } from "@/lib/config";
 import type { JourneyCard } from "@/learning/engine/sitting";
 import { startExtraPracticeAction, startJourneyAction } from "./actions";
 import { PreviewDayButton } from "./PreviewDayButton";
 
-const BUTTON = `ring-brand-teal flex min-h-16 w-full items-center gap-3 rounded-[22px] bg-white pr-3 text-left text-xl font-extrabold text-[#1b2540] ring-2 transition active:scale-[0.99] ${SOFT_SHADOW}`;
+const BUTTON =
+  "flex min-h-16 w-full items-center gap-3 pr-3 text-left text-xl font-extrabold transition active:scale-[0.99]";
 
 /**
  * One teaching-journey card (I3): the skill, a short line, and what the child can do now. Used on
@@ -30,6 +33,10 @@ export function JourneyCardItem({
   returnTo?: string;
 }) {
   const j = journeyMessagesFor(language);
+  // Soft Mint with the intelligent homepage switch, as on the topic page around it.
+  const sketch = getConfig().intelligentHome;
+  const button = `${BUTTON} ${sketch ? mint.go : `ring-brand-teal rounded-[22px] bg-white text-[#1b2540] ring-2 ${SOFT_SHADOW}`}`;
+  const arrow = `flex h-10 w-10 items-center justify-center rounded-full ${sketch ? mint.goArrow : "bg-brand-teal text-white"}`;
   const line =
     card.state === "wait" && card.pause
       ? card.pause === "daily-limit"
@@ -51,25 +58,27 @@ export function JourneyCardItem({
   const go = card.state === "start" || card.state === "resume" || card.state === "ready";
   return (
     <div className="flex flex-col gap-2" data-state={card.state}>
-      <p className="text-lg font-bold text-zinc-600">
+      <p className={`text-lg font-bold ${sketch ? mint.soft : "text-zinc-600"}`}>
         {language === "af" ? card.childNameAf : card.childName}
         {topicName && <span className="block text-base font-semibold">{topicName}</span>}
       </p>
       {line && (
-        <p className="rounded-2xl bg-[#fff6df] px-3 py-2 text-lg font-semibold text-[#1b2540]">
+        <p
+          className={`px-3 py-2 text-lg font-semibold ${sketch ? mint.tip : "rounded-2xl bg-[#fff6df] text-[#1b2540]"}`}
+        >
           {line}
         </p>
       )}
       {go && (
         <form action={startJourneyAction.bind(null, topicId, card.skillId)}>
-          <button type="submit" className={BUTTON}>
+          <button type="submit" className={button}>
             <IconTile tone="sky">
               <BookIcon className="h-8 w-8" />
             </IconTile>
             <span className="flex-1">
               {card.state === "start" ? j.start : card.state === "resume" ? j.resume : j.ready}
             </span>
-            <span className="bg-brand-teal flex h-10 w-10 items-center justify-center rounded-full text-white">
+            <span className={arrow}>
               <Chevron className="h-6 w-6" />
             </span>
           </button>
@@ -77,12 +86,12 @@ export function JourneyCardItem({
       )}
       {card.state === "wait" && !card.pause && !card.stopped && !card.practiceStopped && (
         <form action={startExtraPracticeAction.bind(null, topicId, card.skillId)}>
-          <button type="submit" className={BUTTON}>
+          <button type="submit" className={button}>
             <IconTile tone="yellow">
               <PencilIcon className="h-8 w-8" />
             </IconTile>
             <span className="flex-1">{j.practiseMore}</span>
-            <span className="bg-brand-teal flex h-10 w-10 items-center justify-center rounded-full text-white">
+            <span className={arrow}>
               <Chevron className="h-6 w-6" />
             </span>
           </button>

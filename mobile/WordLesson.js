@@ -11,6 +11,7 @@ import ReadToMe from "./ReadToMe";
 import BuddyPortrait from "./BuddyPortrait";
 import { buddies } from "./mascotAssets";
 import LessonFrame, { LessonButton, Say, Steps, useRest } from "./sceneParts/LessonFrame";
+import { useSketch } from "./SketchParts";
 import { BOLD, INK, Pop, range, TEAL } from "./sceneParts/kit";
 const { readOf } = require("./readPlayer.cjs");
 const { WORDS_START, afterWords, cardSign, pairsOver, playableWords, spoken } = require("./sceneParts/lessonState.cjs");
@@ -206,11 +207,14 @@ export default function WordLesson({ lesson: sent, buddy, lang = 0, audio, onWay
   const { fontScale } = useWindowDimensions();
   const lesson = useMemo(() => playableWords(sent), [sent]);
   const [state, send] = useReducer((old, event) => afterWords(lesson, old, event), WORDS_START);
+  const ownShows = !!useSketch();
   if (!lesson) return null;
   const { way, i } = state;
   const steps = lesson.ways[way];
   const step = steps[i];
   const last = i === steps.length - 1;
+  // The child's own animal shows, all the way; with the intelligent home off the lion does.
+  const shows = ownShows || last ? buddy : buddies.lion;
   const w = lesson.words;
   // The small text stays in sight while the child weighs the answers against it.
   const read = step.act?.kind === "try" && steps.slice(0, i).find((x) => x.act?.kind === "text");
@@ -265,7 +269,7 @@ export default function WordLesson({ lesson: sent, buddy, lang = 0, audio, onWay
           {/* One screen only: nothing to count. */}
           {steps.length > 1 && <Steps i={i} n={steps.length} part="" count={step.count} />}
           <Say text={state.reply ?? step.say} band={lesson.band} language={speak}
-            turn={turn} buddy={last ? buddy : undefined} portrait={!alone} />
+            turn={turn} buddy={shows} portrait={!alone} />
           <ReadToMe text={state.reply ?? step.say} path={readOf(lesson.reads, state.reply ?? step.say)}
             audio={audio} lang={lesson.language === "af" ? 1 : 0} />
           {(!!step.show || !!step.emoji) && (
@@ -290,7 +294,7 @@ export default function WordLesson({ lesson: sent, buddy, lang = 0, audio, onWay
           ) : (
             alone && (
               <View style={s.work}>
-                <BuddyPortrait buddy={last ? buddy : buddies.lion} style={s.big} />
+                <BuddyPortrait buddy={shows} style={s.big} />
               </View>
             )
           )}

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
-import sk from "@/components/sketch/sketch.module.css";
+import { SketchHead, SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { messagesFor } from "@/i18n";
 import { homeworkMessagesFor } from "@/i18n/homework";
 import { htmlLang, toLanguage } from "@/i18n/languages";
@@ -11,6 +10,7 @@ import { buddyOf } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { gradeGroup } from "@/lib/grade-group";
 import { HomeworkDesk } from "./HomeworkDesk";
+import { KidsWaiting } from "../KidsWaiting";
 
 export const metadata: Metadata = { title: "Homework Helper - Wraggies" };
 
@@ -30,7 +30,7 @@ async function Homework() {
           label={messagesFor(learner.language).kids.back}
           draft={language}
         />
-        <h1 className={sk.title}>{h.title}</h1>
+        <SketchHead title={h.title} avatar={learner.avatarKey} />
         <HomeworkDesk
           language={learner.language}
           grade={learner.gradeNumber}
@@ -43,7 +43,7 @@ async function Homework() {
 
 export default function HomeworkPage() {
   return (
-    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+    <Suspense fallback={<KidsWaiting />}>
       <Homework />
     </Suspense>
   );

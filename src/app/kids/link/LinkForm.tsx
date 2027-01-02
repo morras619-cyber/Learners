@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { BTN_PRIMARY } from "@/components/kids/ui";
+import sk from "@/components/sketch/sketch.module.css";
 import { linkPhoneAction, type LinkState } from "./actions";
 
 /** Before a child is chosen we do not know their language: everything is in both. */
@@ -16,7 +17,14 @@ const MESSAGES = {
   ],
 } as const;
 
-export function LinkForm({ code }: { code: string }) {
+export function LinkForm({
+  code,
+  sketch = false,
+}: {
+  code: string;
+  /** The one learner look (intelligent homepage switch); behaviour is the same. */
+  sketch?: boolean;
+}) {
   const [state, action, pending] = useActionState<LinkState, FormData>(linkPhoneAction, undefined);
   return (
     <form action={action} className="flex w-full flex-col gap-4">
@@ -40,13 +48,20 @@ export function LinkForm({ code }: { code: string }) {
           spellCheck={false}
           maxLength={20}
           placeholder="ABCDE-FGHJK"
-          className="min-h-16 rounded-2xl border-2 border-zinc-400 bg-white px-4 text-center font-mono text-3xl tracking-wider uppercase"
+          className={
+            sketch
+              ? sk.codeInput
+              : "min-h-16 rounded-2xl border-2 border-zinc-400 bg-white px-4 text-center font-mono text-3xl tracking-wider uppercase"
+          }
         />
       </label>
-      <button type="submit" disabled={pending} className={BTN_PRIMARY}>
+      <button type="submit" disabled={pending} className={sketch ? sk.check : BTN_PRIMARY}>
         {pending ? "..." : "Link this phone"}
       </button>
-      <p lang="af" className="-mt-2 text-lg font-bold text-zinc-600">
+      <p
+        lang="af"
+        className={sketch ? `${sk.both} text-center` : "-mt-2 text-lg font-bold text-zinc-600"}
+      >
         Koppel hierdie foon
       </p>
     </form>

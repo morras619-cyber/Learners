@@ -1,13 +1,17 @@
+"use client";
+
 import { readToMeMessagesFor } from "@/i18n/read-to-me";
 import { askToRead } from "@/questions/ask-to-read";
+import { usePracticeLook } from "./practice-look";
 
 /** Two people and a book, and one short line: only where askToRead (ask-to-read.ts) says so. */
 export function AskToRead(props: Parameters<typeof askToRead>[0]) {
+  const look = usePracticeLook();
   if (!askToRead(props)) return null;
   return (
     <p
       data-testid="ask-to-read"
-      className="flex w-full items-center gap-3 rounded-[20px] bg-[#e8f6f4] px-3 py-1.5 text-left text-lg font-bold text-[#105b56]"
+      className={`flex w-full items-center gap-3 px-3 py-1.5 text-left text-lg font-bold ${look.askToRead}`}
     >
       <svg viewBox="0 0 48 40" className="h-10 w-12 shrink-0" aria-hidden focusable="false">
         <circle cx="16" cy="10" r="7" fill="#f3b27a" />

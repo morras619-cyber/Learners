@@ -11,9 +11,9 @@ import type { Judge } from "@/practice/words/lesson";
 import type { CardAct, CardView } from "@/practice/words/open";
 import { cardLook } from "./card-look";
 import { BulbIcon } from "./icons";
+import { usePracticeLook } from "./practice-look";
 
-const CARD =
-  "min-h-14 rounded-[18px] bg-white px-3 py-2 text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 ring-[#d9d4ec] transition active:translate-y-0.5";
+const CARD = "min-h-14 px-3 py-2";
 
 export function WordAct({
   act,
@@ -24,6 +24,7 @@ export function WordAct({
   onTap: (reply: string, done: boolean) => void;
 }) {
   const [tapped, setTapped] = useState<number[]>([]);
+  const part = usePracticeLook();
   const [now, setNow] = useState<number | null>(null);
   if (act.kind === "order") return <InOrder cards={act.cards} onTap={onTap} />;
 
@@ -36,14 +37,17 @@ export function WordAct({
 
   if (act.kind === "text")
     return (
-      <div className="flex flex-col gap-2 rounded-[24px] bg-white p-3" data-testid="word-act">
+      <div
+        className={`flex flex-col gap-2 p-3 ${part.mint ? part.paper : "rounded-[24px] bg-white"}`}
+        data-testid="word-act"
+      >
         {act.cards.map((c, i) => (
           <button
             key={c.text}
             type="button"
             aria-pressed={tapped.includes(i)}
             onClick={() => tap(i)}
-            className={`min-h-12 rounded-[14px] px-3 py-2 text-left text-xl leading-snug font-semibold text-[#1b2540] ring-1 ring-[#d9d4ec] active:bg-yellow-50 ${look(i).classes}`}
+            className={`min-h-12 px-3 py-2 text-left text-xl leading-snug font-semibold active:bg-yellow-50 ${part.line} ${look(i).classes}`}
           >
             {c.text}
           </button>
@@ -64,7 +68,7 @@ export function WordAct({
       {act.frame && (
         <p
           data-testid="word-frame"
-          className="rounded-[24px] bg-white px-4 py-2 text-center text-2xl leading-normal font-extrabold text-[#1b2540] ring-1 ring-black/5"
+          className={`px-4 py-2 text-center text-2xl leading-normal font-extrabold ${part.mint ? part.paper : "rounded-[24px] bg-white text-[#1b2540] ring-1 ring-black/5"}`}
         >
           {before}
           <span
@@ -86,13 +90,13 @@ export function WordAct({
             type="button"
             aria-pressed={tapped.includes(i)}
             onClick={() => tap(i)}
-            className={`${CARD} ${longest > 14 ? "text-xl leading-snug font-bold" : "text-2xl font-extrabold"} relative ${look(i).classes}`}
+            className={`${CARD} ${part.card} ${longest > 14 ? "text-xl leading-snug font-bold" : "text-2xl font-extrabold"} relative ${look(i).classes}`}
           >
             {look(i).sign && (
               <span
                 aria-hidden
                 data-testid="card-sign"
-                className="absolute -top-2 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#1b2540] text-xl leading-none font-black text-white"
+                className={`absolute -top-2 -right-1 flex h-8 w-8 items-center justify-center rounded-full text-xl leading-none font-black ${part.cardSign}`}
               >
                 {look(i).sign}
               </span>
@@ -119,6 +123,7 @@ function InOrder({
   onTap: (reply: string, done: boolean) => void;
 }) {
   const [placed, setPlaced] = useState<CardView[]>([]);
+  const look = usePracticeLook();
   // The tapped card goes away: the next one to choose from gets the focus, never the page.
   const rest = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -139,12 +144,12 @@ function InOrder({
     <div className="flex flex-col gap-2" data-testid="word-act">
       <ol
         data-testid="word-placed"
-        className={`flex gap-2 rounded-[22px] bg-white p-2 ring-1 ring-black/5 ${short ? "min-h-14 flex-wrap items-center justify-center" : placed.length ? "flex-col gap-1!" : "hidden"}`}
+        className={`flex gap-2 p-2 ${look.mint ? look.paper : "rounded-[22px] bg-white ring-1 ring-black/5"} ${short ? "min-h-14 flex-wrap items-center justify-center" : placed.length ? "flex-col gap-1!" : "hidden"}`}
       >
         {placed.map((c, i) => (
           <li
             key={i}
-            className={`tutor-pop rounded-[12px] bg-yellow-100 px-2 py-1 text-[#1b2540] ${short ? "text-2xl font-extrabold" : "text-left text-lg leading-snug font-bold"}`}
+            className={`tutor-pop rounded-[12px] bg-yellow-100 px-2 py-1 ${look.words} ${short ? "text-2xl font-extrabold" : "text-left text-lg leading-snug font-bold"}`}
           >
             {!short && <span aria-hidden>{i + 1}. </span>}
             {c.text}
@@ -160,7 +165,7 @@ function InOrder({
             key={`${c.text}-${i}`}
             type="button"
             onClick={() => tap(c)}
-            className={`${CARD} ${short ? "min-w-16 text-2xl font-extrabold" : "min-h-12! py-1.5! text-left text-lg leading-snug font-bold"}`}
+            className={`${CARD} ${look.card} ${short ? "min-w-16 text-2xl font-extrabold" : "min-h-12! py-1.5! text-left text-lg leading-snug font-bold"}`}
           >
             {c.text}
           </button>
@@ -170,12 +175,13 @@ function InOrder({
   );
 }
 
-const clueBox =
-  "flex items-center gap-2 rounded-[20px] bg-[#fff8e1] px-3 py-2 text-left text-lg leading-snug font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]";
-
 export function Clue({ text }: { text: string }) {
+  const look = usePracticeLook();
   return (
-    <p data-testid="clue" className={clueBox}>
+    <p
+      data-testid="clue"
+      className={`flex items-center gap-2 px-3 py-2 text-left text-lg leading-snug font-semibold ${look.clue}`}
+    >
       <BulbIcon className="h-6 w-6 shrink-0" /> <span>{text}</span>
     </p>
   );
@@ -193,13 +199,13 @@ export function JudgeAct({
   onTap: (reply: string, done: boolean) => void;
 }) {
   const [at, setAt] = useState(0);
+  const look = usePracticeLook();
   const [kept, setKept] = useState<number[]>([]);
   const [mine, setMine] = useState<number | null>(null);
   const [pairs, setPairs] = useState<[number, number][]>([]);
   const box = useRef<HTMLDivElement>(null);
   const item = act.items[at];
-  const wide =
-    "min-h-12 rounded-[16px] bg-white px-3 py-1.5 text-lg leading-snug font-bold text-[#1b2540] shadow-[0_3px_0_#d9d4ec] ring-2 ring-[#d9d4ec]";
+  const wide = `min-h-12 px-3 py-1.5 text-lg leading-snug font-bold ${look.cardFlat}`;
   useEffect(() => {
     // The list has changed under the finger: the first of the new one gets the focus.
     if (mine !== null || pairs.length > 0) box.current?.querySelector("button")?.focus();
@@ -227,14 +233,16 @@ export function JudgeAct({
       <div className="flex flex-col gap-2" data-testid="word-act" ref={box}>
         <Clue text={act.clue} />
         {mine !== null && (
-          <p className="rounded-[16px] bg-yellow-100 px-3 py-1.5 text-center text-xl font-extrabold text-[#1b2540]">
+          <p
+            className={`rounded-[16px] bg-yellow-100 px-3 py-1.5 text-center text-xl font-extrabold ${look.words}`}
+          >
             {act.items[mine].text}
           </p>
         )}
         {over ? (
           <div
             data-testid="judge-kept"
-            className="rounded-[20px] bg-white px-3 py-2 text-lg leading-snug font-bold text-[#1b2540] ring-1 ring-black/5"
+            className={`px-3 py-2 text-lg leading-snug font-bold ${look.paper}`}
           >
             <p>{act.kept}</p>
             <ul className="flex flex-col gap-1">
@@ -275,7 +283,7 @@ export function JudgeAct({
   return (
     <div className="flex flex-col gap-2" data-testid="word-act">
       {act.about && (item || kept.length < 2) && (
-        <p className="px-1 text-center text-lg leading-snug font-bold text-[#1b2540]">
+        <p className={`px-1 text-center text-lg leading-snug font-bold ${look.words}`}>
           <Gap text={act.about} />
         </p>
       )}
@@ -285,7 +293,7 @@ export function JudgeAct({
           <p
             key={at}
             data-testid="judge-item"
-            className="tutor-pop rounded-[20px] bg-white px-3 py-3 text-center text-xl leading-snug font-extrabold text-[#1b2540] ring-1 ring-black/5"
+            className={`tutor-pop px-3 py-3 text-center text-xl leading-snug font-extrabold ${look.paper}`}
           >
             {item.emoji && (
               <span aria-hidden className="block text-5xl leading-tight">
@@ -300,7 +308,7 @@ export function JudgeAct({
           kept.length > 0 && (
             <div
               data-testid="judge-kept"
-              className="rounded-[20px] bg-white px-3 py-3 text-lg leading-snug font-bold text-[#1b2540] ring-1 ring-black/5"
+              className={`px-3 py-3 text-lg leading-snug font-bold ${look.paper}`}
             >
               <p>{act.kept}</p>
               <ul className="flex flex-col gap-1">

@@ -36,6 +36,7 @@ import {
   SketchFinish,
   type StepTone,
 } from "@/components/sketch/Teaching";
+import mint from "@/components/kids/mint.module.css";
 import sk from "@/components/sketch/sketch.module.css";
 
 export const metadata: Metadata = { title: "Check-up - Wraggies" };
@@ -206,7 +207,11 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           grades={gradeGroup(learner.gradeNumber)}
         >
           <div lang={htmlLang(learner.language)} className="contents">
-            {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+            {view.showsDraft && (
+              <div className={mint.notice}>
+                <PrototypeBanner language={toLanguage(learner.language)} />
+              </div>
+            )}
             <SketchActivityTop
               closeHref={topicHref}
               closeLabel={m.kids.close}
@@ -233,14 +238,16 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
               )}
               {card}
               {end && (
-                <SketchFinish
-                  title={end.title}
-                  lines={end.lines}
-                  buddy={<Buddy {...buddy} mood={end.celebrate ? "happy" : "idle"} size="md" />}
-                >
-                  {stickerNote}
-                  {goOn({ main: sk.go, quiet: sk.other })}
-                </SketchFinish>
+                <div className={mint.finish}>
+                  <SketchFinish
+                    title={end.title}
+                    lines={end.lines}
+                    buddy={<Buddy {...buddy} mood={end.celebrate ? "happy" : "idle"} size="md" />}
+                  >
+                    {stickerNote}
+                    {goOn({ main: sk.go, quiet: sk.other })}
+                  </SketchFinish>
+                </div>
               )}
             </div>
           </div>

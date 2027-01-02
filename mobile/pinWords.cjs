@@ -5,12 +5,16 @@ const time = [
 ];
 const PIN = [
   {
+    hi: (name) => `Hi ${name}!`,
+    type: "Type your PIN",
     wrong: "Not quite. Try again.",
     lastTry: "Not quite. One more try, then a break.",
     closed: (m) => `Closed for now. Ask a grown-up, or try again in ${time[0](m)}.`,
     deviceBusy: "Lots of tries on this phone. Please wait 15 minutes, or ask a grown-up.",
   },
   {
+    hi: (name) => `Hallo ${name}!`,
+    type: "Tik jou PIN",
     wrong: "Nie heeltemal nie. Probeer weer.",
     lastTry: "Nie heeltemal nie. Nog een probeerslag, dan 'n ruskans.",
     closed: (m) => `Nou eers toe. Vra 'n grootmens, of probeer weer oor ${time[1](m)}.`,

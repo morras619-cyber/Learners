@@ -1,6 +1,6 @@
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Text, TextInput, View } from "react-native";
-import { Action, s } from "./LiveCheckup";
+import { Action, useStyles } from "./LiveCheckup";
 import { Question } from "./LivePractice";
 const { WORDS } = require("./planWords.cjs");
 const { testView, resultView, waitingMarks } = require("./planView.cjs");
@@ -9,10 +9,11 @@ const TYPED = ["empty", "too_long", "not_allowed", "long_number"];
 
 /** A typed or on-paper answer. The server checks and marks it; only its size is limited here. */
 function WrittenQuestion({ written, w, busy, problem, submitLabel, onAnswer }) {
+  const s = useStyles();
   const [text, setText] = useState("");
   const onPaper = written.format === "on_paper";
   return (
-    <View style={s.stack}>
+    <View style={[s.stack, s.sheet]}>
       <Text style={s.heading}>{written.prompt}</Text>
       <Text style={s.body}>{w.worth(written.marks)}</Text>
       {onPaper ? (
@@ -48,6 +49,7 @@ function WrittenQuestion({ written, w, busy, problem, submitLabel, onAnswer }) {
 
 /** One answer afterwards: what the child said and, where it helps, the right answer. */
 function AnswerCard({ a, w }) {
+  const s = useStyles();
   const typed = a.writtenFormat !== null;
   return (
     <View style={s.card}>
@@ -77,6 +79,7 @@ function AnswerCard({ a, w }) {
  * before and what the test could not ask. Without `after` (switched off) only the marks, as before.
  */
 function Marks({ result, w }) {
+  const s = useStyles();
   const { after } = result;
   if (after)
     return (
@@ -107,12 +110,13 @@ function Marks({ result, w }) {
 
 /** The planner's one next step after the test: an offer, below the answers as on the website. */
 function NextStep({ after, onNext }) {
+  const s = useStyles();
   const next = onNext ? offeredStep(after?.next) : null;
   if (!next) return null;
   return (
     <View style={s.card}>
       {!!after.notYet && <Text style={s.body}>{after.notYet}</Text>}
-      <Text accessibilityRole="header" style={s.heading}>
+      <Text accessibilityRole="header" style={s.title}>
         {next.title}
       </Text>
       <Text style={s.body}>{next.line}</Text>
@@ -138,6 +142,7 @@ export default function LiveTest({
   onNext,
   onExpired,
 }) {
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const w = WORDS[lang ? 1 : 0].test;
   const study = WORDS[lang ? 1 : 0].study;
@@ -205,7 +210,7 @@ export default function LiveTest({
   const check = view?.kind === "check";
   // A practice exam (LE4.02) goes by its own name, while it is asked and in its result.
   const exam = result?.exam ?? view?.exam;
-  const subject = exam && subjects?.find((s) => s.code === view.subjectCode)?.name;
+  const subject = exam && subjects?.find((x) => x.code === view.subjectCode)?.name;
   const last = view && view.index === view.total - 1;
   const submitLabel = last ? w.finish : w.next;
   return (
@@ -214,7 +219,7 @@ export default function LiveTest({
         <Action label={t("Back", "Terug")} onPress={onClose} disabled={busy} />
         <View style={{ flex: 1 }}>
           {!!subject && <Text style={s.label}>{subject}</Text>}
-          <Text accessibilityRole="header" style={s.heading}>
+          <Text accessibilityRole="header" style={s.title}>
             {check ? w.checkTitle : (exam?.title ?? w.title)}
           </Text>
         </View>
@@ -249,7 +254,7 @@ export default function LiveTest({
       ) : result ? (
         <>
           <View style={s.card}>
-            <Text style={s.heading}>{check ? w.checkDone : w.done}</Text>
+            <Text style={s.title}>{check ? w.checkDone : w.done}</Text>
             {check ? (
               <>
                 <Text style={s.body}>{w.checkNext}</Text>
@@ -284,7 +289,7 @@ export default function LiveTest({
                   ))}
                 </View>
               )}
-              <Text accessibilityRole="header" style={s.heading}>
+              <Text accessibilityRole="header" style={s.title}>
                 {w.yourAnswers}
               </Text>
               {result.answers.map((a) => (

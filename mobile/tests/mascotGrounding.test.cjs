@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const {
-  MASCOT_BASE, SINK, BREATH, DESK, boxBottom, deskBottomPercent, slimBottom,
+  WELCOME_BASE, welcomeSink, MASCOT_BASE, SINK, BREATH, DESK, boxBottom, deskBottomPercent, slimBottom,
 } = require("../mascotGrounding.cjs");
 
 const root = path.join(__dirname, "..");
@@ -25,6 +25,18 @@ test("STB1: grounding covers all ten mascots and was measured from the current p
       `${name}: portrait changed, measure its transparent margin again`,
     );
     assert.ok(base.gap >= 0 && base.gap < 0.2 && base.half > 0 && base.half < 0.5);
+  }
+});
+
+test("home: all ten welcoming buddies meet the card, measured from the current paintings", () => {
+  assert.deepEqual(Object.keys(WELCOME_BASE).sort(), Object.keys(MASCOT_BASE).sort());
+  for (const [name, base] of Object.entries(WELCOME_BASE)) {
+    assert.equal(blob(`assets/mascots/poses/${name}/welcoming.webp`), base.blob, `${name}: measure again`);
+    // The feet go 1 to 3 points behind the card at every size the home uses.
+    for (const size of [106, 116, 139, 180, 206]) {
+      const behind = welcomeSink(name, size) - base.gap * size;
+      assert.ok(behind >= 1 && behind <= 3, `${name} ${size}`);
+    }
   }
 });
 

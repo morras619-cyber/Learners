@@ -25,6 +25,7 @@ import type {
 } from "@/diagnosis/checkup";
 import { dxAnswerAction, dxHelpAction, dxReasonAction } from "../actions";
 import { padRoom } from "../pad-room";
+import { usePracticeLook } from "@/components/kids/practice-look";
 import { Visual } from "@/components/kids/Visual";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { ModeTag } from "@/components/sketch/Teaching";
@@ -90,22 +91,26 @@ function Box({
   active: boolean;
   onSelect: () => void;
 }) {
+  const part = usePracticeLook();
   return (
     <button
       type="button"
       onClick={onSelect}
       aria-label={`${label}: ${value || "-"}`}
       aria-pressed={active}
-      className={`flex min-h-12 w-24 items-center justify-center rounded-2xl bg-white text-4xl font-extrabold ${
-        active ? "ring-brand-teal shadow-md ring-4" : "ring-2 ring-[#d9d4ec]"
-      }`}
+      className={`flex min-h-12 w-24 items-center justify-center text-4xl font-extrabold ${part.box(active)}`}
     >
       {/* An empty box says what goes in it, so no line of instructions is needed. */}
       {value || (
-        <span className="px-1 text-base leading-tight font-semibold text-zinc-600">{label}</span>
+        <span className={`px-1 text-base leading-tight font-semibold ${part.boxWords}`}>
+          {label}
+        </span>
       )}
       {active && value && (
-        <span className="bg-brand-teal ml-0.5 h-9 w-1 animate-pulse" aria-hidden />
+        <span
+          className={`ml-0.5 h-9 w-1 animate-pulse motion-reduce:animate-none ${part.cursor}`}
+          aria-hidden
+        />
       )}
     </button>
   );
@@ -125,6 +130,7 @@ function NumberPad({
   // phones get five keys a row, so that every key stays big enough to tap (48px).
   const keys = ["1", "2", "3", "4", "5", "delete", "6", "7", "8", "9", "0"];
   const look = useQuestionLook();
+  const part = usePracticeLook();
   return (
     <div
       className="grid w-full grid-cols-5 gap-1.5 min-[360px]:grid-cols-6"
@@ -155,7 +161,7 @@ function NumberPad({
           onClick={next.onPress}
           disabled={next.disabled}
           aria-label={next.label}
-          className="bg-brand-teal flex min-h-14 items-center justify-center rounded-[18px] text-white shadow-[0_4px_0_#0b3f3b] transition active:translate-y-0.5 active:shadow-[0_1px_0_#0b3f3b] disabled:bg-zinc-200 disabled:text-zinc-400 disabled:shadow-none"
+          className={`flex min-h-14 items-center justify-center ${part.nextKey}`}
         >
           <ArrowDown className="h-7 w-7" />
         </button>
@@ -195,6 +201,7 @@ export function DxCard({
   const router = useRouter();
   // The calm Sketchbook look, inside <CalmSketchLook>; null keeps the old look.
   const look = useQuestionLook();
+  const part = usePracticeLook();
   const { pending, lost, send: sending, moveOn } = useSend();
   /** The next question, or this one as the server has it. */
   const refresh = () => moveOn(() => router.refresh());
@@ -349,10 +356,12 @@ export function DxCard({
     <button
       type="submit"
       disabled={pending || !canSend}
-      className={`${look?.check ?? BTN_CHECK} ${question.type === "fraction" ? "!px-2 !text-lg !leading-tight" : ""}`}
+      className={`${(look && `${look.check} ${part.act}`) ?? BTN_CHECK} ${question.type === "fraction" ? "!px-2 !text-lg !leading-tight" : ""}`}
     >
       {question.type !== "fraction" && (
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
+        <span
+          className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "shrink-0 text-[#105b56]" : "text-[#21a03a]"}`}
+        >
           <Check className="h-6 w-6" />
         </span>
       )}
@@ -419,7 +428,12 @@ export function DxCard({
       {look ? (
         // Calm: the question on a still taped note, the child's own buddy beside it.
         <div className={look.question}>
-          <p ref={start} tabIndex={-1} className={look.questionText} data-testid="prompt">
+          <p
+            ref={start}
+            tabIndex={-1}
+            className={`${look.questionText} ${part.words}`}
+            data-testid="prompt"
+          >
             <FractionText text={question.prompt} />
           </p>
           {look.teacher && <div className="shrink-0">{look.teacher}</div>}
@@ -456,7 +470,7 @@ export function DxCard({
           data-testid="help-again"
           ref={look ? startHere : undefined}
           tabIndex={-1}
-          className="w-full scroll-mt-32 rounded-[22px] bg-[#fff8e1] p-4 text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d]"
+          className={`w-full scroll-mt-32 p-4 text-center text-xl font-semibold ${part.again}`}
         >
           <p className="text-2xl font-extrabold">{h.notQuite}</p>
           {help.given && (
@@ -478,7 +492,7 @@ export function DxCard({
           {showHint ? (
             <p
               ref={look ? intoView : undefined}
-              className="flex scroll-my-4 items-start gap-2 rounded-[22px] bg-[#efedfd] p-3 text-left text-xl text-[#3d3480] ring-1 ring-[#8b80e8]/40"
+              className={`flex scroll-my-4 items-start gap-2 p-3 text-left text-xl ${part.hintOpen}`}
               data-testid="hint"
             >
               <BulbIcon className="h-8 w-8 shrink-0" />
@@ -520,7 +534,7 @@ export function DxCard({
                 disabled={pending || tried}
                 data-tried={tried || undefined}
                 onClick={() => send(c.key)}
-                className={`${look ? `${look.choice} text-2xl` : CHOICE} ${tried ? "line-through opacity-40" : ""}`}
+                className={`${look ? `${look.choice} ${part.words} text-2xl` : CHOICE} ${tried ? "line-through opacity-40" : ""}`}
               >
                 <FractionText text={c.label} />
                 {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
@@ -556,7 +570,7 @@ export function DxCard({
                     active={field === "top"}
                     onSelect={() => setField("top")}
                   />
-                  <div className="h-1.5 w-24 rounded-full bg-[#1b2540]" aria-hidden />
+                  <div className={`h-1.5 w-24 rounded-full ${part.fractionLine}`} aria-hidden />
                   <Box
                     label={dx.bottomBox}
                     value={values.bottom}
@@ -570,11 +584,11 @@ export function DxCard({
             </div>
           ) : (
             <p
-              className="ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl leading-[4rem] font-extrabold ring-4"
+              className={`min-h-16 w-full text-center text-4xl leading-[4rem] font-extrabold ${part.typed}`}
               data-testid="typed"
               aria-live="polite"
             >
-              {values.whole || <span className="text-zinc-300">?</span>}
+              {values.whole || <span className={part.wanted}>?</span>}
             </p>
           )}
           <NumberPad
@@ -623,7 +637,7 @@ export function DxCard({
           onClick={giveUp}
           disabled={pending}
           data-testid="show-answer"
-          className="min-h-12 rounded-full px-4 text-lg font-bold text-[#2d2670] underline underline-offset-4 disabled:opacity-60"
+          className={`min-h-12 px-4 text-lg font-bold disabled:opacity-60 ${part.link}`}
         >
           {h.showAnswer}
         </button>
@@ -640,15 +654,12 @@ export function DxCard({
           {practice && done.feedback ? (
             <div
               data-result={done.feedback.correct ? "right" : "wrong"}
-              className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
-                done.feedback.correct ? "ring-green-500" : "ring-brand-coral"
-              }`}
+              className={`p-4 text-left text-xl ${part.result(done.feedback.correct)}`}
             >
               <p className="flex items-center gap-2 text-2xl font-extrabold">
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${
-                    done.feedback.correct ? "bg-green-500" : "bg-brand-coral"
-                  }`}
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center ${part.sign(done.feedback.correct)}`}
+                  data-sign={done.feedback.correct ? "right" : "wrong"}
                   aria-hidden
                 >
                   {done.feedback.correct ? <Check className="h-6 w-6" /> : "!"}
@@ -661,7 +672,7 @@ export function DxCard({
               </p>
               {done.feedback.mixUp && (
                 <p
-                  className="mt-3 flex items-start gap-2 rounded-2xl bg-[#fff1d6] p-3 font-semibold"
+                  className={`mt-3 flex items-start gap-2 p-3 font-semibold ${part.mixUp}`}
                   data-testid="mix-up"
                 >
                   <BulbIcon className="h-7 w-7 shrink-0" />
@@ -677,10 +688,7 @@ export function DxCard({
               ))}
             </div>
           ) : done.reasonAsk && !reasonGiven ? null : (
-            <p
-              className={`rounded-[24px] bg-white p-4 text-2xl font-bold ring-1 ring-black/5 ${SOFT_SHADOW}`}
-              data-result="saved"
-            >
+            <p className={`p-4 text-2xl font-bold ${part.saved}`} data-result="saved">
               {done.notSure ? dx.savedNotSure : done.finished ? w.lastSaved : dx.saved}
             </p>
           )}
@@ -688,9 +696,11 @@ export function DxCard({
           {done.reasonAsk && !reasonGiven ? (
             <div
               data-testid="reason-ask"
-              className={`grid w-full grid-cols-2 gap-3 rounded-[24px] bg-[#efedfd] p-4 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
+              className={`grid w-full grid-cols-2 gap-3 p-4 ${part.reason}`}
             >
-              <p className="col-span-2 text-2xl font-extrabold text-[#2d2670]">{why.title}</p>
+              <p className={`col-span-2 text-2xl font-extrabold ${part.reasonWords}`}>
+                {why.title}
+              </p>
               {done.reasonAsk.choices.map((c) => (
                 <button
                   key={c.code}
@@ -698,7 +708,7 @@ export function DxCard({
                   disabled={pending}
                   data-reason={c.code}
                   onClick={() => chooseReason(c.code)}
-                  className={`${look?.choice ?? CHOICE} min-h-14 px-3 text-left text-lg leading-tight`}
+                  className={`${look?.choice ?? CHOICE} ${part.words} min-h-14 px-3 text-left text-lg leading-tight`}
                 >
                   {shortReason(language, c)}
                 </button>
@@ -708,7 +718,7 @@ export function DxCard({
                 disabled={pending}
                 data-testid="reason-skip"
                 onClick={() => chooseReason(null)}
-                className={`${BTN_QUIET} min-h-14`}
+                className={`${part.quiet} min-h-14`}
               >
                 {why.skip}
               </button>
@@ -717,7 +727,7 @@ export function DxCard({
             <>
               {reasonGiven === "chosen" && (
                 <p
-                  className="text-center text-xl font-bold text-[#2d2670]"
+                  className={`text-center text-xl font-bold ${part.reasonWords}`}
                   data-testid="reason-thanks"
                 >
                   {why.thanks}
@@ -727,7 +737,7 @@ export function DxCard({
                 type="button"
                 autoFocus
                 onClick={refresh}
-                className={look?.next ?? BTN_PRIMARY}
+                className={(look && `${look.next} ${part.act}`) ?? BTN_PRIMARY}
               >
                 {/* No results follow a check-up, so none are promised. */}
                 {done.finished ? (kind === "checkup" ? w.finish : t.seeResults) : t.next}
@@ -741,15 +751,12 @@ export function DxCard({
           <div
             data-result={helpRight ? "right" : "wrong"}
             data-outcome={helpDone.outcome}
-            className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
-              helpRight ? "ring-green-500" : "ring-brand-coral"
-            }`}
+            className={`p-4 text-left text-xl ${part.result(helpRight)}`}
           >
             <p className="flex items-center gap-2 text-2xl font-extrabold">
               <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${
-                  helpRight ? "bg-green-500" : "bg-brand-coral"
-                }`}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center ${part.sign(helpRight)}`}
+                data-sign={helpRight ? "right" : "wrong"}
                 aria-hidden
               >
                 {helpRight ? <Check className="h-6 w-6" /> : "!"}
@@ -771,7 +778,7 @@ export function DxCard({
             )}
             {helpDone.explained.mixUp && (
               <p
-                className="mt-3 flex items-start gap-2 rounded-2xl bg-[#fff1d6] p-3 font-semibold"
+                className={`mt-3 flex items-start gap-2 p-3 font-semibold ${part.mixUp}`}
                 data-testid="mix-up"
               >
                 <BulbIcon className="h-7 w-7 shrink-0" />
@@ -786,7 +793,12 @@ export function DxCard({
               </p>
             ))}
           </div>
-          <button type="button" autoFocus onClick={refresh} className={look?.next ?? BTN_PRIMARY}>
+          <button
+            type="button"
+            autoFocus
+            onClick={refresh}
+            className={(look && `${look.next} ${part.act}`) ?? BTN_PRIMARY}
+          >
             {helpDone.finished ? t.seeResults : t.next}
           </button>
         </div>
