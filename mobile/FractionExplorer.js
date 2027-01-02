@@ -1,10 +1,13 @@
 import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useState } from "react";
 import { AccessibilityInfo, Animated, View, Text, Pressable, StyleSheet } from "react-native";
+import { INK_SOFT, TEXT, useSketch } from "./SketchParts";
+const { MINT } = require("./softMint.cjs");
 const { subdivide, dotCounts } = require("./fractionExplore.cjs");
 // `free` (P0.1, the live lessons from the server): every step whose picture is a fraction strip or
 // a dot array gets the same hands-on controls, not only the offline lesson's chosen steps.
 export default function FractionExplorer({ visual, lang, method, index, free = false }) {
+  const s = useSketch() ? mint : styles;
   const [factor, F] = useState(1),
     [rows, R] = useState(
       !free && method === 2 && [1, 2].includes(index)
@@ -163,7 +166,7 @@ export default function FractionExplorer({ visual, lang, method, index, free = f
     </View>
   );
 }
-const s = StyleSheet.create({
+const styles = StyleSheet.create({
   root: { backgroundColor: "#FFF0CE", borderRadius: 16, padding: 14, gap: 12 },
   bold: { fontSize: 16, fontWeight: "700", color: "#193C38", textAlign: "center" },
   body: { fontSize: 15, color: "#193C38", lineHeight: 22 },
@@ -197,3 +200,21 @@ const s = StyleSheet.create({
   },
   dot: { width: 22, height: 22, borderRadius: 11 },
 });
+// The one look with the intelligent home on (Soft Mint). The strip and the dots stay the same.
+const mint = {
+  ...styles,
+  ...StyleSheet.create({
+    root: { borderRadius: 10, padding: 14, gap: 12, backgroundColor: MINT.mint1 },
+    bold: { ...styles.bold, fontFamily: "NunitoSans_800ExtraBold", fontWeight: undefined, color: TEXT },
+    body: { fontFamily: "NunitoSans_700Bold", fontSize: 16, lineHeight: 23, color: TEXT },
+    note: { fontFamily: "NunitoSans_700Bold", fontSize: 14, color: INK_SOFT },
+    button: {
+      ...styles.button,
+      minHeight: 52,
+      borderWidth: 1.5,
+      borderColor: MINT.edge,
+      borderRadius: 10,
+      backgroundColor: "#fff",
+    },
+  }),
+};

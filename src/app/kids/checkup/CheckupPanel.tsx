@@ -12,6 +12,7 @@ import type { StepKind } from "@/diagnosis/report";
 import { heldLessonMessagesFor } from "@/i18n/held-lesson";
 import { startCheckupAction, startStepAction } from "./actions";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
+import mint from "@/components/kids/mint.module.css";
 import sk from "@/components/sketch/sketch.module.css";
 import { BTN_PRIMARY, BTN_QUIET, IconTile, SOFT_SHADOW, type Tone } from "@/components/kids/ui";
 import {
@@ -62,6 +63,7 @@ export async function CheckupPanel({
   });
   const language = toLanguage(learner.language);
   const sketch = getConfig().intelligentHome;
+  const soft = sketch ? mint.soft : "text-zinc-600";
   const t = messagesFor(language).dx.ui;
   const j = journeyMessagesFor(language);
   const stepLabel = (kind: StepKind, status: string, explanation: 1 | 2) =>
@@ -110,29 +112,32 @@ export async function CheckupPanel({
         </IconTile>
         <h2
           id={`checkup-${topicId}`}
-          className={`font-black ${sketch ? "text-xl" : "text-2xl text-[#1b2540]"}`}
+          className={sketch ? `text-xl ${mint.name}` : "text-2xl font-black text-[#1b2540]"}
         >
           {t.checkupTitle}
           {showTitle && <span className="block text-lg font-semibold">{showTitle}</span>}
         </h2>
       </div>
       {d.checkups.dailyLimit && !d.checkups.unfinished ? (
-        <p className="text-lg font-semibold text-zinc-600" data-testid="daily-limit">
+        <p className={`text-lg font-semibold ${soft}`} data-testid="daily-limit">
           {j.dailyLimit}
         </p>
       ) : d.checkups.doneToday && !d.checkups.unfinished ? (
-        <p className="text-lg font-semibold text-zinc-600">{t.checkupDoneToday}</p>
+        <p className={`text-lg font-semibold ${soft}`}>{t.checkupDoneToday}</p>
       ) : !rests.left ? (
-        <p className="text-lg font-semibold text-zinc-600" data-testid="checkup-rests">
+        <p className={`text-lg font-semibold ${soft}`} data-testid="checkup-rests">
           {childProgressMessagesFor(language).resting}
         </p>
       ) : (
         <>
           {d.checkups.finished === 0 && !d.checkups.unfinished && (
-            <p className="text-lg text-zinc-700">{t.checkupIntro}</p>
+            <p className={`text-lg ${sketch ? mint.soft : "text-zinc-700"}`}>{t.checkupIntro}</p>
           )}
           {rests.resting && (
-            <p className="text-lg text-zinc-700" data-testid="checkup-skips">
+            <p
+              className={`text-lg ${sketch ? mint.soft : "text-zinc-700"}`}
+              data-testid="checkup-skips"
+            >
               {restingMessagesFor(language).skipped}
             </p>
           )}
@@ -160,23 +165,25 @@ export async function CheckupPanel({
           </h3>
           {/* A check-up is still open, so the line above did not say it. */}
           {stepsWait && d.checkups.unfinished && (
-            <p className="text-lg font-semibold text-zinc-600" data-testid="daily-limit">
+            <p className={`text-lg font-semibold ${soft}`} data-testid="daily-limit">
               {j.dailyLimit}
             </p>
           )}
           {plans.map((p) => (
             <div key={p.skillId} className="flex flex-col gap-2">
-              <p className="text-lg font-bold text-zinc-600">
+              <p className={`text-lg font-bold ${soft}`}>
                 {language === "af" ? p.childNameAf : p.childName}
               </p>
               {whyNote(p) && (
-                <p className="rounded-2xl bg-[#fff6df] px-3 py-2 text-lg font-semibold text-[#1b2540]">
+                <p
+                  className={`px-3 py-2 text-lg font-semibold ${sketch ? mint.tip : "rounded-2xl bg-[#fff6df] text-[#1b2540]"}`}
+                >
                   {whyNote(p)}
                 </p>
               )}
               <ol className="relative flex flex-col gap-2">
                 <span
-                  className="absolute top-7 bottom-7 left-7 w-1 -translate-x-1/2 rounded-full bg-[#ece6d8]"
+                  className={`absolute top-7 bottom-7 left-7 w-1 -translate-x-1/2 rounded-full ${sketch ? mint.joined : "bg-[#ece6d8]"}`}
                   aria-hidden
                 />
                 {/* At the daily limit nothing more is offered here, as on the phone (#99). */}
@@ -189,7 +196,9 @@ export async function CheckupPanel({
                         <Icon className="h-8 w-8" />
                       </IconTile>
                       {s.status === "done" && (
-                        <span className="absolute -right-1 -bottom-1 flex h-6 w-6 items-center justify-center rounded-full bg-green-500 text-white ring-2 ring-white">
+                        <span
+                          className={`absolute -right-1 -bottom-1 flex h-6 w-6 items-center justify-center rounded-full text-white ring-2 ring-white ${sketch ? mint.ink : "bg-green-500"}`}
+                        >
                           <Check className="h-4 w-4" />
                         </span>
                       )}
@@ -203,13 +212,15 @@ export async function CheckupPanel({
                             type="submit"
                             className={
                               sketch
-                                ? "flex min-h-16 w-full items-center gap-3 rounded-xl border-2 border-current bg-white pr-3 text-left text-xl font-extrabold active:scale-[0.99]"
+                                ? `flex min-h-16 w-full items-center gap-3 pr-3 text-left text-xl font-extrabold active:scale-[0.99] ${mint.go}`
                                 : `ring-brand-teal flex min-h-16 w-full items-center gap-3 rounded-[22px] bg-white pr-3 text-left text-xl font-extrabold text-[#1b2540] ring-2 transition active:scale-[0.99] ${SOFT_SHADOW}`
                             }
                           >
                             {tile}
                             <span className="flex-1">{label}</span>
-                            <span className="bg-brand-teal flex h-10 w-10 items-center justify-center rounded-full text-white">
+                            <span
+                              className={`flex h-10 w-10 items-center justify-center rounded-full ${sketch ? mint.goArrow : "bg-brand-teal text-white"}`}
+                            >
                               <Chevron className="h-6 w-6" />
                             </span>
                           </button>
@@ -217,7 +228,11 @@ export async function CheckupPanel({
                       ) : (
                         <p
                           className={`flex min-h-16 items-center gap-3 text-lg font-bold ${
-                            s.status === "done" ? "text-zinc-700" : "text-zinc-600"
+                            sketch
+                              ? mint.soft
+                              : s.status === "done"
+                                ? "text-zinc-700"
+                                : "text-zinc-600"
                           }`}
                         >
                           {tile}

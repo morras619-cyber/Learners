@@ -76,9 +76,7 @@ function TopicCard({
       <div className={`${sk.card} flex items-center gap-3 text-left`}>
         <BookIcon className="h-8 w-8 shrink-0" />
         <span>
-          <span className="block text-sm font-bold">
-            {(topic.work && words?.read) ?? bookLabel}
-          </span>
+          <span className={`${sk.kicker} block`}>{(topic.work && words?.read) ?? bookLabel}</span>
           <strong>{name(topic)}</strong>
         </span>
       </div>
@@ -171,14 +169,15 @@ export function StudySession({
   const panel = sketch
     ? `${sk.taped} flex w-full flex-col gap-1 text-left`
     : `flex w-full flex-col gap-1 rounded-[24px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`;
+  const about = sketch ? sk.tapedLine : "text-xl font-extrabold text-[#1b2540]";
   const paper = (d: PlanDay) => (
-    <span className="text-base font-semibold text-zinc-500">
+    <span className={sketch ? sk.kicker : "text-base font-semibold text-zinc-500"}>
       {t.forTest(d.test.title, whenWords(d.test.day, today, m.calendar))}
     </span>
   );
   const also = session?.also;
   const count = session && !session.bookOnly && (
-    <span className="text-lg font-bold text-zinc-600">
+    <span className={sketch ? sk.about : "text-lg font-bold text-zinc-600"}>
       {t.rounds(Math.min(session.roundsDone, rounds), rounds)}
     </span>
   );
@@ -193,7 +192,7 @@ export function StudySession({
           {also.kind === "next_paper" ? words.ifYouWant : words.andThis}
         </span>
         {paper(also)}
-        <span className="text-xl font-extrabold text-[#1b2540]">
+        <span className={about}>
           {also.test.subject.name} · {t.minutes(minutesOf(also, availability.minutes))}
         </span>
       </div>
@@ -237,7 +236,7 @@ export function StudySession({
               <span className="text-lg font-bold">{words.ifYouWant}</span>
             )}
             {paper(session)}
-            <span className="text-xl font-extrabold text-[#1b2540]">
+            <span className={about}>
               {session.test.subject.name} · {t.minutes(minutesOf(session, availability.minutes))}
             </span>
             {!also && session.kind !== "next_paper" && count}
@@ -251,7 +250,13 @@ export function StudySession({
             </>
           )}
           {session.done && (
-            <p className="text-brand-teal flex w-full items-center justify-center gap-2 rounded-[22px] bg-[#e3f6f3] p-4 text-xl font-extrabold">
+            <p
+              className={
+                sketch
+                  ? sk.doneLine
+                  : "text-brand-teal flex w-full items-center justify-center gap-2 rounded-[22px] bg-[#e3f6f3] p-4 text-xl font-extrabold"
+              }
+            >
               <Check className="h-7 w-7" /> {t.done}
             </p>
           )}

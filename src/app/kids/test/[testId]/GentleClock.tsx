@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import mint from "@/components/kids/mint.module.css";
 import { messagesFor } from "@/i18n";
 
 /**
@@ -37,7 +38,7 @@ export function GentleClock({
       data-testid="gentle-clock"
       className={
         quiet
-          ? "w-full text-center text-base font-semibold text-zinc-600"
+          ? `w-full text-center text-base font-semibold ${mint.soft}`
           : "w-full rounded-[18px] bg-[#f3f1fb] px-4 py-2 text-center text-lg font-bold text-[#2d2670]"
       }
     >

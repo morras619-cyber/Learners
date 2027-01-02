@@ -24,23 +24,49 @@ import type { WordLessonView } from "@/practice/words/open";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { Sheet } from "./MoneyPics";
 import { ScenePic, sizeOf, spotOf } from "./SubjectPics";
-import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "./ui";
+import { Guide } from "./Guide";
+import { usePracticeLook } from "./practice-look";
+import { useWindowFocus } from "./window-focus";
 
 /** A small phone: everything a little closer together, still 48 px to tap. */
 const SHORT = "[@media(max-height:700px)]:min-h-12! [@media(max-height:700px)]:text-xl!";
-const KEY =
-  "min-h-12 rounded-[16px] bg-white px-3 py-1.5 leading-snug font-bold text-[#1b2540] shadow-[0_3px_0_#d9d4ec] ring-2 ring-[#d9d4ec] active:translate-y-0.5 disabled:active:translate-y-0";
+const KEY = "min-h-12 px-3 py-1.5 leading-snug font-bold";
+const KEY_OLD = "active:translate-y-0.5 disabled:active:translate-y-0";
+
+/**
+ * A phone on its side (at most 430 px high): the window is wider, and what there is to choose stands
+ * beside the picture instead of under it, so every answer is in sight together with the picture.
+ * On every other screen nothing of this applies. The width is in text sizes (540 px at the usual size):
+ * with large text there is no room for two columns, and the answers stay under the picture.
+ */
+const SIDE_WINDOW = "[@media((max-height:430px)_and_(min-width:33.75rem))]:max-w-2xl";
+const SIDE_BY_SIDE =
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:grid [@media((max-height:430px)_and_(min-width:33.75rem))]:flex-1 [@media((max-height:430px)_and_(min-width:33.75rem))]:grid-cols-2 [@media((max-height:430px)_and_(min-width:33.75rem))]:grid-rows-[1fr_auto] [@media((max-height:430px)_and_(min-width:33.75rem))]:gap-x-2";
+const SIDE_ANSWERS =
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:col-start-2 [@media((max-height:430px)_and_(min-width:33.75rem))]:row-span-2 [@media((max-height:430px)_and_(min-width:33.75rem))]:row-start-1 [@media((max-height:430px)_and_(min-width:33.75rem))]:content-start";
+
+const SIDE_WORDS =
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:min-w-0 [@media((max-height:430px)_and_(min-width:33.75rem))]:flex-1";
+const SIDE_BAR = "[@media((max-height:430px)_and_(min-width:33.75rem))]:flex-none";
+/** Then the part of the lesson stands before the words, not above them. */
+const SIDE_LINE =
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:flex [@media((max-height:430px)_and_(min-width:33.75rem))]:items-center [@media((max-height:430px)_and_(min-width:33.75rem))]:gap-3";
+const SIDE_PART =
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:w-36 [@media((max-height:430px)_and_(min-width:33.75rem))]:shrink-0 [@media((max-height:430px)_and_(min-width:33.75rem))]:flex-col [@media((max-height:430px)_and_(min-width:33.75rem))]:items-stretch [@media((max-height:430px)_and_(min-width:33.75rem))]:gap-1";
 
 type Subject = NonNullable<WordLessonView["subject"]>;
 type Walked = { at: string; trail: string[] };
 
 export function SubjectTutor({
   lesson,
+  avatarKey,
   language,
   onWay,
   onClose,
 }: {
   lesson: WordLessonView & { subject: Subject };
+  /** The child's own buddy, who explains in the Soft Mint look. */
+  avatarKey: string;
   /** The child's own language, for the buttons. The lesson is in the language of the question. */
   language: string;
   /** The child changed to the other way of explaining (true), or back (false). */
@@ -49,6 +75,8 @@ export function SubjectTutor({
 }) {
   const { subject, language: lang } = lesson;
   const ui = messagesFor(language).tutorUi;
+  const look = usePracticeLook();
+  const key = `${KEY} ${look.cardFlat} ${look.mint ? "" : KEY_OLD}`;
   const words = doItMessagesFor(language);
   const howTo = howToMessagesFor(language);
   const own = lang === "af" ? AF : EN;
@@ -75,6 +103,8 @@ export function SubjectTutor({
 
   const nextRef = useRef<HTMLButtonElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useWindowFocus(box);
   // The keyboard goes where the work is: the first thing to tap, then the way on.
   useEffect(() => {
     if (!doing) nextRef.current?.focus({ preventScroll: true });
@@ -162,17 +192,18 @@ export function SubjectTutor({
       aria-modal="true"
       aria-labelledby="subject-tutor-title"
       data-testid="subject-tutor"
+      ref={box}
       data-kind={subject.kind}
-      className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-[#0b3f3b]/60"
+      className={`fixed inset-0 z-50 flex justify-center overflow-y-auto ${look.over}`}
     >
       <div
         ref={card}
-        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
+        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${SIDE_WINDOW} ${older ? look.windowOlder : look.window}`}
       >
-        <div className="bg-brand-teal flex items-center gap-2 px-4 py-1.5 text-white">
+        <div className={`flex items-center gap-2 px-4 py-1.5 ${look.head}`}>
           <h2 id="subject-tutor-title" className="min-w-0 flex-1 text-left leading-tight">
             <span
-              className={`block text-base font-bold text-white/85 ${act ? "[@media(max-height:600px)]:sr-only" : ""}`}
+              className={`block text-base font-bold ${look.headSoft} ${act ? "[@media(max-height:600px)]:sr-only" : ""}`}
             >
               <span className="sr-only">{ui.title} </span>
               {act ? ui.example : ui.yourQuestion}
@@ -188,210 +219,220 @@ export function SubjectTutor({
             type="button"
             onClick={onClose}
             aria-label={ui.close}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/30 active:bg-white/20"
+            className={`flex h-12 w-12 shrink-0 items-center justify-center ${look.close}`}
           >
             <Close className="h-6 w-6" />
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 bg-inherit px-3 pt-1.5 max-[350px]:px-1.5 [@media(max-height:600px)]:gap-1">
-          <div className="flex items-center gap-3">
-            <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
-              {part}
-            </p>
-            <div className="flex h-2 flex-1 gap-1" aria-hidden>
-              {steps.map((_, k) => (
-                <span
-                  key={k}
-                  className={`flex-1 rounded-full ${k <= i ? "bg-brand-teal" : "bg-[#e0dacb]"}`}
-                />
-              ))}
-            </div>
-            <p className="sr-only" data-testid="tutor-step">
-              {ui.stepOf(i + 1, steps.length)}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-1">
-            {!older && (
-              <Mascot className="h-14 w-14 shrink-0 [@media(max-height:700px)]:h-12 [@media(max-height:700px)]:w-12" />
-            )}
-            <div aria-live="polite" aria-atomic lang={lang} className="min-w-0 flex-1">
-              <p
-                key={`${second}-${i}-${said}-${done}`}
-                data-testid="tutor-says"
-                data-state={done ? "say" : tried.length > 0 ? "look-again" : "ask"}
-                className={`text-left text-lg leading-snug font-bold text-[#1b2540] [@media(max-height:600px)]:text-base ${
-                  older
-                    ? "border-brand-teal border-l-4 bg-white px-3 py-2"
-                    : `tutor-pop rounded-[20px] bg-white px-3 py-2 ring-1 ${SOFT_SHADOW} ${
-                        !done && tried.length > 0 ? "ring-[#ffc83d]" : "ring-black/5"
-                      }`
-                }`}
-              >
-                {bubble}
+        <div
+          className={`flex flex-1 flex-col gap-2 px-3 pt-1.5 max-[350px]:px-1.5 [@media(max-height:600px)]:gap-1 ${look.body}`}
+        >
+          <div className={`contents ${SIDE_LINE}`}>
+            <div className={`flex items-center gap-3 ${SIDE_PART}`}>
+              <p className={`text-base font-extrabold ${look.words}`} data-testid="tutor-part">
+                {part}
               </p>
-              {scene && (
-                <p className="sr-only" data-testid="tutor-picture-words">
-                  {sceneLines(scene, lang).join(" ")}
-                </p>
-              )}
-            </div>
-          </div>
-
-          {scene ? (
-            <Board scene={scene} lang={lang} older={older}>
-              {spots.map((s) => {
-                if (gone.some((f) => f.tap === s.id)) return null;
-                const box = spotOf(scene, s.id);
-                const { w, h } = sizeOf(scene);
-                const off = tried.includes(s.id);
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    data-act
-                    data-spot={s.id}
-                    aria-label={s.label}
-                    onClick={() => tapSpot(s)}
-                    className={`absolute rounded-xl focus-visible:outline-4 focus-visible:outline-[#5b4fcf] active:bg-yellow-200/50 ${
-                      off
-                        ? "border-[3px] border-[#c2410c]"
-                        : box.quiet
-                          ? ""
-                          : "border-2 border-dashed border-[#5b4fcf]/60"
-                    }`}
-                    style={{
-                      left: `${(box.x / w) * 100}%`,
-                      top: `${(box.y / h) * 100}%`,
-                      width: `${(box.w / w) * 100}%`,
-                      height: `${(box.h / h) * 100}%`,
-                    }}
+              <div className={`flex h-2 flex-1 gap-1 ${SIDE_BAR}`} aria-hidden>
+                {steps.map((_, k) => (
+                  <span
+                    key={k}
+                    className={`flex-1 rounded-full ${k <= i ? look.stepOn : look.stepOff}`}
                   />
-                );
-              })}
-            </Board>
-          ) : (
-            <div
-              lang={lang}
-              data-testid="own-question"
-              className={`flex flex-1 flex-col justify-center gap-2 bg-white p-4 text-[#1b2540] ring-1 ring-black/5 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`}
-            >
-              <p
-                className={`text-center leading-snug font-extrabold ${subject.question.length > 90 ? "text-lg" : "text-2xl"}`}
-              >
-                {subject.question}
+                ))}
+              </div>
+              <p className="sr-only" data-testid="tutor-step">
+                {ui.stepOf(i + 1, steps.length)}
               </p>
-              {subject.choices.length > 0 && (
-                <ul className="flex flex-col gap-1.5 [@media(max-height:600px)]:hidden">
-                  {subject.choices.map((c) => (
-                    <li
-                      key={c}
-                      className="rounded-xl bg-[#f3f4f8] px-3 py-1.5 text-center text-base leading-snug font-bold"
-                    >
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              )}
             </div>
-          )}
-          {note && (
-            <p
-              lang={lang}
-              data-testid="tutor-note"
-              className="px-1 text-center text-base leading-tight font-semibold text-[#4a5573] [@media(max-height:600px)]:text-sm [@media(max-height:600px)]:leading-tight"
-            >
-              {note}
-            </p>
-          )}
 
-          {options && (
-            <div
-              lang={lang}
-              role="group"
-              aria-label={words.choose}
-              className={`grid gap-2 [@media(max-height:600px)]:gap-1 ${short ? "grid-cols-2" : "grid-cols-1"}`}
-            >
-              {options.map((o, k) => {
-                const right = done && act?.kind === "pick" && k === act.right;
-                const off = tried.includes(String(k));
-                const mine = guess === k;
-                return (
+            <div className={`flex items-center ${look.mint ? "gap-2" : "gap-1"} ${SIDE_WORDS}`}>
+              {!older && (
+                <Guide
+                  avatarKey={avatarKey}
+                  happy={last}
+                  className="h-14 w-14 shrink-0 [@media(max-height:700px)]:h-12 [@media(max-height:700px)]:w-12"
+                />
+              )}
+              <div aria-live="polite" aria-atomic lang={lang} className="min-w-0 flex-1">
+                <p
+                  key={`${second}-${i}-${said}-${done}`}
+                  data-testid="tutor-says"
+                  data-state={done ? "say" : tried.length > 0 ? "look-again" : "ask"}
+                  className={`text-left text-lg leading-snug font-bold [@media(max-height:600px)]:text-base ${
+                    older
+                      ? `px-3 py-2 ${look.strip}`
+                      : `tutor-pop rounded-[20px] px-3 py-2 ${look.saying(!done && tried.length > 0)}`
+                  }`}
+                >
+                  {bubble}
+                </p>
+                {scene && (
+                  <p className="sr-only" data-testid="tutor-picture-words">
+                    {sceneLines(scene, lang).join(" ")}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={`contents ${options || (act?.kind === "walk" && doing) ? SIDE_BY_SIDE : ""}`}
+          >
+            {scene ? (
+              <Board scene={scene} lang={lang} older={older}>
+                {spots.map((s) => {
+                  if (gone.some((f) => f.tap === s.id)) return null;
+                  const box = spotOf(scene, s.id);
+                  const { w, h } = sizeOf(scene);
+                  const off = tried.includes(s.id);
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      data-act
+                      data-spot={s.id}
+                      aria-label={s.label}
+                      onClick={() => tapSpot(s)}
+                      className={`absolute rounded-xl focus-visible:outline-4 focus-visible:outline-[#5b4fcf] active:bg-yellow-200/50 ${
+                        off
+                          ? "border-[3px] border-[#c2410c]"
+                          : box.quiet
+                            ? ""
+                            : "border-2 border-dashed border-[#5b4fcf]/60"
+                      }`}
+                      style={{
+                        left: `${(box.x / w) * 100}%`,
+                        top: `${(box.y / h) * 100}%`,
+                        width: `${(box.w / w) * 100}%`,
+                        height: `${(box.h / h) * 100}%`,
+                      }}
+                    />
+                  );
+                })}
+              </Board>
+            ) : (
+              <div
+                lang={lang}
+                data-testid="own-question"
+                className={`flex flex-1 flex-col justify-center gap-2 p-4 ${look.words} ${look.scene(older)}`}
+              >
+                <p
+                  className={`text-center leading-snug font-extrabold ${subject.question.length > 90 ? "text-lg" : "text-2xl"}`}
+                >
+                  {subject.question}
+                </p>
+                {subject.choices.length > 0 && (
+                  <ul className="flex flex-col gap-1.5 [@media(max-height:600px)]:hidden">
+                    {subject.choices.map((c) => (
+                      <li
+                        key={c}
+                        className={`px-3 py-1.5 text-center text-base leading-snug font-bold ${look.shown}`}
+                      >
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+            {note && (
+              <p
+                lang={lang}
+                data-testid="tutor-note"
+                className={`px-1 text-center text-base leading-tight font-semibold [@media(max-height:600px)]:text-sm [@media(max-height:600px)]:leading-tight ${look.mint ? look.soft : "text-[#4a5573]"}`}
+              >
+                {note}
+              </p>
+            )}
+
+            {options && (
+              <div
+                lang={lang}
+                role="group"
+                aria-label={words.choose}
+                className={`grid gap-2 [@media(max-height:600px)]:gap-1 ${short ? "grid-cols-2" : "grid-cols-1"} ${SIDE_ANSWERS}`}
+              >
+                {options.map((o, k) => {
+                  const right = done && act?.kind === "pick" && k === act.right;
+                  const off = tried.includes(String(k));
+                  const mine = guess === k;
+                  return (
+                    <button
+                      key={o.text}
+                      type="button"
+                      data-act
+                      aria-pressed={act?.kind === "guess" ? mine : undefined}
+                      disabled={done || off}
+                      onClick={() => {
+                        if (act?.kind === "guess") setGuess(k);
+                        else if (act?.kind === "pick" && k === act.right) finish();
+                        else no(String(k), o.reply);
+                      }}
+                      className={`${key} text-lg max-[350px]:text-base [@media((max-height:430px)_and_(min-width:33.75rem))]:text-base ${
+                        short && options.length === 3 && k === 2 ? "col-span-2" : ""
+                      } ${
+                        right
+                          ? `ring-brand-teal! bg-yellow-100! ${short ? "[@media(max-height:600px)]:col-span-2" : ""}`
+                          : mine
+                            ? "bg-yellow-100! ring-[#5b4fcf]!"
+                            : off || done
+                              ? `opacity-55 ${done ? "[@media(max-height:600px)]:hidden" : ""}`
+                              : ""
+                      }`}
+                    >
+                      {right && <span aria-hidden>✓ </span>}
+                      {o.text}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {act?.kind === "walk" && doing && (
+              <div className={`grid grid-cols-3 gap-2 ${SIDE_ANSWERS}`} lang={lang}>
+                {act.buttons.map((b) => (
                   <button
-                    key={o.text}
+                    key={b.dir}
                     type="button"
                     data-act
-                    aria-pressed={act?.kind === "guess" ? mine : undefined}
-                    disabled={done || off}
-                    onClick={() => {
-                      if (act?.kind === "guess") setGuess(k);
-                      else if (act?.kind === "pick" && k === act.right) finish();
-                      else no(String(k), o.reply);
-                    }}
-                    className={`${KEY} text-lg max-[350px]:text-base ${
-                      short && options.length === 3 && k === 2 ? "col-span-2" : ""
-                    } ${
-                      right
-                        ? `ring-brand-teal! bg-yellow-100! ${short ? "[@media(max-height:600px)]:col-span-2" : ""}`
-                        : mine
-                          ? "bg-yellow-100! ring-[#5b4fcf]!"
-                          : off || done
-                            ? `opacity-55 ${done ? "[@media(max-height:600px)]:hidden" : ""}`
-                            : ""
-                    }`}
+                    data-walk={b.dir}
+                    aria-label={b.label}
+                    onClick={() => walk(b.dir)}
+                    className={`${key} text-2xl font-extrabold ${
+                      {
+                        N: "col-start-2",
+                        W: "col-start-1 row-start-2",
+                        S: "row-start-2",
+                        E: "row-start-2",
+                      }[b.dir]
+                    } ${{ N: "", W: "", S: "col-start-2", E: "col-start-3" }[b.dir]}`}
                   >
-                    {right && <span aria-hidden>✓ </span>}
-                    {o.text}
+                    {b.letter}
                   </button>
-                );
-              })}
-            </div>
-          )}
-          {act?.kind === "walk" && doing && (
-            <div className="grid grid-cols-3 gap-2" lang={lang}>
-              {act.buttons.map((b) => (
-                <button
-                  key={b.dir}
-                  type="button"
-                  data-act
-                  data-walk={b.dir}
-                  aria-label={b.label}
-                  onClick={() => walk(b.dir)}
-                  className={`${KEY} text-2xl font-extrabold ${
-                    {
-                      N: "col-start-2",
-                      W: "col-start-1 row-start-2",
-                      S: "row-start-2",
-                      E: "row-start-2",
-                    }[b.dir]
-                  } ${{ N: "", W: "", S: "col-start-2", E: "col-start-3" }[b.dir]}`}
-                >
-                  {b.letter}
-                </button>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </div>
 
           {last && subject.another && (
             <button
               type="button"
               onClick={() => go(0, !second)}
-              className={`${BTN_QUIET} ${SHORT}`}
+              className={`${look.quiet} ${SHORT}`}
             >
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>
           )}
 
           {/* Always in sight: a long step scrolls behind the buttons. */}
-          <div className="sticky bottom-0 z-10 -mx-3 mt-auto bg-inherit max-[350px]:-mx-1.5">
+          <div className={`sticky bottom-0 z-10 -mx-3 mt-auto max-[350px]:-mx-1.5 ${look.foot}`}>
             <div className="flex gap-3 px-3 pt-1 pb-2.5">
               {last ? (
                 <>
                   <button
                     type="button"
                     onClick={() => go(0)}
-                    className={`${BTN_QUIET} ${SHORT} flex-1`}
+                    className={`${look.quiet} ${SHORT} flex-1`}
                   >
                     {ui.again}
                   </button>
@@ -399,7 +440,7 @@ export function SubjectTutor({
                     ref={nextRef}
                     type="button"
                     onClick={onClose}
-                    className={`${BTN_DONE} ${SHORT} flex-1 px-2! whitespace-nowrap`}
+                    className={`${look.done} ${SHORT} flex-1 px-2! whitespace-nowrap`}
                   >
                     {ui.done}
                   </button>
@@ -411,7 +452,7 @@ export function SubjectTutor({
                       type="button"
                       onClick={() => go(i - 1)}
                       aria-label={ui.back}
-                      className={`${BTN_QUIET} ${SHORT} w-16! shrink-0 px-0!`}
+                      className={`${look.quiet} ${SHORT} w-16! shrink-0 px-0!`}
                     >
                       <ArrowLeft className="h-7 w-7" />
                     </button>
@@ -421,7 +462,7 @@ export function SubjectTutor({
                       ref={nextRef}
                       type="button"
                       onClick={() => go(i + 1)}
-                      className={`${BTN_PRIMARY} ${SHORT} whitespace-nowrap`}
+                      className={`${look.main} ${SHORT} whitespace-nowrap`}
                     >
                       {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
                     </button>
@@ -430,7 +471,7 @@ export function SubjectTutor({
                       type="button"
                       data-testid="run"
                       onClick={() => finish(act.options[guess].reply)}
-                      className={`${BTN_PRIMARY} ${SHORT}`}
+                      className={`${look.main} ${SHORT}`}
                     >
                       <span lang={lang}>{act.run}</span>
                     </button>
@@ -439,7 +480,7 @@ export function SubjectTutor({
                       type="button"
                       onClick={() => finish()}
                       data-testid="act-show-me"
-                      className={`${BTN_QUIET} ${SHORT}`}
+                      className={`${look.quiet} ${SHORT}`}
                     >
                       {words.showMe}
                     </button>
@@ -448,7 +489,9 @@ export function SubjectTutor({
               )}
             </div>
             {/* This window covers the page's own notice. */}
-            <PrototypeBanner language={toLanguage(language)} compact />
+            <div className={look.notice}>
+              <PrototypeBanner language={toLanguage(language)} compact />
+            </div>
           </div>
         </div>
       </div>
@@ -468,6 +511,7 @@ function Board({
   older: boolean;
   children: React.ReactNode;
 }) {
+  const look = usePracticeLook();
   // Words to read stay as large as the other words; a long letter scrolls.
   if (scene.kind === "pages")
     return (
@@ -491,7 +535,7 @@ function Board({
         ))}
       </div>
     );
-  const box = `flex min-h-40 w-full flex-1 bg-white p-1.5 ring-1 ring-black/5 [@media((min-height:601px)_and_(max-height:700px))]:min-h-32 [@media(max-height:600px)]:min-h-24 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`;
+  const box = `flex min-h-40 w-full flex-1 p-1.5 [@media((min-height:601px)_and_(max-height:700px))]:min-h-32 [@media(max-height:600px)]:min-h-24 ${look.scene(older)}`;
   if (scene.kind === "sheet")
     return (
       <div data-testid="tutor-scene" lang={lang} className={`${box} items-center`}>

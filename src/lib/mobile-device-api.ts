@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getLearnerDb } from "@/db/learner-db";
+import { getConfig } from "@/lib/config";
 import { childrenForDevice, childLogin, endLearnerSession } from "@/lib/family-device";
 import { redeemLinkCode } from "@/lib/phone-link";
 import { mobileBearer, mobileJson } from "@/lib/mobile-api";
@@ -50,7 +51,12 @@ export async function mobileDeviceChildren(request: Request) {
   const token = mobileBearer(request.headers.get("authorization"));
   if (!token) return unauthorized();
   const children = await childrenForDevice(getLearnerDb(), token);
-  return children ? mobileJson({ children }) : unauthorized();
+  if (!children) return unauthorized();
+  // The same switch as in the profile reply, so the picker and PIN already have the one look.
+  return mobileJson({
+    children,
+    ...(getConfig().intelligentHome && { studyInCalendar: true }),
+  });
 }
 
 export async function mobileChildLogin(request: Request) {

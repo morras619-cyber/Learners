@@ -28,6 +28,7 @@ import {
 } from "@/practice/how-to/act";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { Buddy } from "./Buddy";
+import { Guide } from "./Guide";
 import { askWords, describePic, replyWords } from "./lesson-words";
 import type { TutorBuddy } from "./Tutor";
 import { FitPicture } from "./FitPicture";
@@ -35,10 +36,19 @@ import { AnswerKeys, Hand, Picture } from "./TutorPics";
 import { OwnPicture } from "./OwnPicture";
 import { ReadToMe } from "./ReadToMe";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
-import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
+import { usePracticeLook } from "./practice-look";
+import { FractionText } from "./ui";
+import { useWindowFocus } from "./window-focus";
 
 /** A small phone (375 × 553): everything a little closer together, still 48 px to tap. */
 const SHORT_BUTTON = "[@media(max-height:600px)]:min-h-12! [@media(max-height:600px)]:text-xl!";
+
+/**
+ * A phone on its side: while there is something to do, a long story scrolls in its own place (two
+ * lines and the top of the next, so a child sees there is more), and the answers stay in sight.
+ */
+const STORY =
+  "[@media(max-height:430px)]:max-h-[3.4rem] [@media(max-height:430px)]:overflow-y-auto";
 
 /** The rest of a long count goes by itself, slowly enough to follow. */
 const NEXT_FRAME_MS = 420;
@@ -90,6 +100,7 @@ export function TutorDo(props: Props) {
   } = props;
   const m = messagesFor(language);
   const ui = m.tutorUi;
+  const look = usePracticeLook();
   const howTo = howToMessagesFor(language);
   const words = doItMessagesFor(language);
   const { grade } = handsOn;
@@ -144,8 +155,25 @@ export function TutorDo(props: Props) {
   const part = mine ? words.you : first >= 0 && i >= first ? words.together : words.watch;
 
   const card = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useWindowFocus(box);
   const nextRef = useRef<HTMLButtonElement>(null);
   const doing = todo !== null;
+  // A long story that scrolls in its own place can be reached with the keyboard too.
+  const story = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const check = () => {
+      const el = story.current;
+      if (!el) return;
+      if (el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY === "auto")
+        el.tabIndex = 0;
+      else el.removeAttribute("tabindex");
+    };
+    check();
+    // A phone that is turned, a window that is made smaller.
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [i, doing, second]);
   // The keyboard goes where the work is: the place to tap, then "Next".
   useEffect(() => {
     if (!doing) nextRef.current?.focus({ preventScroll: true });
@@ -226,22 +254,30 @@ export function TutorDo(props: Props) {
       aria-modal="true"
       aria-labelledby="tutor-title"
       data-testid="tutor-do"
+      ref={box}
       data-band={young ? "young" : older ? "older" : "middle"}
-      className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-[#0b3f3b]/60"
+      className={`fixed inset-0 z-50 flex justify-center overflow-y-auto ${look.over}`}
     >
       <div
         ref={card}
-        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
+        data-grades={young ? "young" : undefined}
+        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? look.windowOlder : look.window}`}
       >
-        <div className="bg-brand-teal flex items-start gap-2 px-4 py-2 text-white [@media(max-height:600px)]:py-1">
+        <div
+          className={`flex items-start gap-2 px-4 py-2 [@media(max-height:600px)]:py-1 ${look.head}`}
+        >
           <h2 id="tutor-title" className="min-w-0 flex-1 text-left">
-            <span className="block text-base font-bold text-white/85">
+            <span
+              className={`block text-base font-bold ${look.headSoft} ${doing && !mine ? "[@media(max-height:430px)]:sr-only" : ""}`}
+            >
               <span className="sr-only">{ui.title} </span>
               {mine ? ui.yourQuestion : heading}
               <span className="sr-only">: </span>
             </span>
             <span
-              className={`block leading-snug font-extrabold whitespace-pre-line ${
+              ref={story}
+              data-testid="tutor-prompt"
+              className={`block leading-snug font-extrabold whitespace-pre-line ${doing ? STORY : ""} ${
                 prompt.length > 60
                   ? "text-lg [@media(max-height:600px)]:text-base"
                   : "text-2xl [@media(max-height:600px)]:text-lg"
@@ -255,22 +291,24 @@ export function TutorDo(props: Props) {
             type="button"
             onClick={() => onClose()}
             aria-label={ui.close}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/30 active:bg-white/20"
+            className={`flex h-12 w-12 shrink-0 items-center justify-center ${look.close}`}
           >
             <Close className="h-6 w-6" />
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2.5 bg-inherit px-3 pt-2 [@media(max-height:600px)]:gap-1.5 [@media(max-height:600px)]:pt-1">
+        <div
+          className={`flex flex-1 flex-col gap-2.5 px-3 pt-2 [@media(max-height:600px)]:gap-1.5 [@media(max-height:600px)]:pt-1 ${look.body}`}
+        >
           <div className="flex items-center gap-3">
-            <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
+            <p className={`text-base font-extrabold ${look.words}`} data-testid="tutor-part">
               {part}
             </p>
             <div className="flex h-2 flex-1 gap-1" aria-hidden>
               {steps.map((_, k) => (
                 <span
                   key={k}
-                  className={`flex-1 rounded-full ${k <= i ? "bg-brand-teal" : "bg-[#e0dacb]"}`}
+                  className={`flex-1 rounded-full ${k <= i ? look.stepOn : look.stepOff}`}
                 />
               ))}
             </div>
@@ -279,25 +317,30 @@ export function TutorDo(props: Props) {
             </p>
           </div>
 
-          <div className="flex items-center gap-1 [@media(max-height:600px)]:[&_p]:py-1.5!">
-            {/* One character: the lion shows, and at "Now you" the child's own animal takes over. */}
+          <div
+            className={`flex items-center [@media(max-height:600px)]:[&_p]:py-1.5! ${look.mint ? "gap-2" : "gap-1"}`}
+          >
+            {/* One character: the lion shows, and at "Now you" the child's own animal takes over. In
+                Soft Mint it is the child's own animal all the way. */}
             {!older &&
-              (mine && buddy.avatarKey !== "lion" ? (
+              (!look.mint && mine && buddy.avatarKey !== "lion" ? (
                 <Buddy {...buddy} mood="happy" size="sm" />
               ) : (
-                <Mascot className="h-14 w-14 shrink-0 [@media(max-height:600px)]:h-12 [@media(max-height:600px)]:w-12" />
+                <Guide
+                  avatarKey={buddy.avatarKey}
+                  happy={mine}
+                  className="h-14 w-14 shrink-0 [@media(max-height:600px)]:h-12 [@media(max-height:600px)]:w-12"
+                />
               ))}
             <div aria-live="polite" aria-atomic className="min-w-0 flex-1">
               <p
                 key={`${second}-${i}-${doing}-${tried.length}`}
                 data-testid="tutor-says"
                 data-state={wrong ? "look-again" : doing ? "ask" : "say"}
-                className={`relative text-left font-bold text-[#1b2540] ${
+                className={`relative text-left font-bold ${
                   older
-                    ? "border-brand-teal border-l-4 bg-white px-3 py-2 text-xl"
-                    : `tutor-pop rounded-[22px] bg-white p-3 ${Math.max(longest, say.length) > 72 ? "text-lg" : young && longest <= 60 ? "text-2xl [@media(max-height:600px)]:text-xl" : "text-xl [@media(max-height:600px)]:text-lg"} leading-snug ring-1 ${SOFT_SHADOW} ${
-                        wrong ? "ring-[#ffc83d]" : "ring-black/5"
-                      }`
+                    ? `px-3 py-2 text-xl ${look.strip}`
+                    : `tutor-pop rounded-[22px] p-3 ${Math.max(longest, say.length) > 72 ? "text-lg" : young && longest <= 60 ? "text-2xl [@media(max-height:600px)]:text-xl" : "text-xl [@media(max-height:600px)]:text-lg"} leading-snug ${look.saying(!!wrong)}`
                 }`}
               >
                 <FractionText text={say} />
@@ -315,18 +358,16 @@ export function TutorDo(props: Props) {
             key={`${second}-${i}`}
             data-testid="tutor-scene"
             style={{ "--room": keys ? "27dvh" : "34dvh" } as CSSProperties}
-            className={`relative min-h-28 w-full flex-1 bg-white ring-1 ring-black/5 ${
-              older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
-            }`}
+            className={`relative min-h-28 w-full flex-1 ${look.scene(older)}`}
           >
-            <FitPicture>
+            <FitPicture words={mine && !!own}>
               {mine && own && ownVisual && (empty || isOwn) ? (
                 <div
                   data-testid="own-question"
                   className="flex w-full flex-col gap-1.5 self-stretch"
                 >
                   <p
-                    className={`text-center leading-tight font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-base" : own.length < 30 ? "text-2xl" : "text-lg"}`}
+                    className={`text-center leading-tight font-extrabold whitespace-pre-line ${look.words} ${own.length > 60 ? "text-base" : own.length < 30 ? "text-2xl" : "text-lg"}`}
                   >
                     <FractionText text={own} />
                   </p>
@@ -334,7 +375,9 @@ export function TutorDo(props: Props) {
                 </div>
               ) : empty ? (
                 mine && own ? (
-                  <div className="flex flex-col items-center gap-4 px-3 text-center font-extrabold text-[#1b2540]">
+                  <div
+                    className={`flex flex-col items-center gap-4 px-3 text-center font-extrabold ${look.words}`}
+                  >
                     <p
                       className={`whitespace-pre-line ${own.length > 60 || own.includes("\n") ? "text-2xl" : "text-4xl"}`}
                     >
@@ -357,7 +400,7 @@ export function TutorDo(props: Props) {
                 ) : (
                   <p
                     aria-hidden
-                    className="px-3 text-center text-3xl font-extrabold text-[#1b2540]"
+                    className={`px-3 text-center text-3xl font-extrabold ${look.words}`}
                   >
                     <FractionText text={prompt} />
                   </p>
@@ -398,20 +441,22 @@ export function TutorDo(props: Props) {
             <button
               type="button"
               onClick={() => restart(!second)}
-              className={`${BTN_QUIET} ${SHORT_BUTTON}`}
+              className={`${look.quiet} ${SHORT_BUTTON}`}
             >
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>
           )}
 
           {/* Always in sight: a long step scrolls behind the buttons. */}
-          <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 bg-inherit px-3 pt-1 pb-3 [@media(max-height:600px)]:pb-2">
+          <div
+            className={`sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 px-3 pt-1 pb-3 [@media(max-height:600px)]:pb-2 ${look.foot}`}
+          >
             {last && !doing ? (
               <>
                 <button
                   type="button"
                   onClick={() => restart(second)}
-                  className={`${BTN_QUIET} ${SHORT_BUTTON} flex-1`}
+                  className={`${look.quiet} ${SHORT_BUTTON} flex-1`}
                 >
                   {ui.again}
                 </button>
@@ -419,7 +464,7 @@ export function TutorDo(props: Props) {
                   ref={nextRef}
                   type="button"
                   onClick={() => onClose(mine ? step.say : undefined)}
-                  className={`${BTN_DONE} ${SHORT_BUTTON} relative flex-1 px-2! whitespace-nowrap`}
+                  className={`${look.done} ${SHORT_BUTTON} relative flex-1 px-2! whitespace-nowrap`}
                 >
                   {young && <Hand />}
                   {ui.done}
@@ -432,7 +477,7 @@ export function TutorDo(props: Props) {
                     type="button"
                     onClick={() => go(i - 1)}
                     aria-label={ui.back}
-                    className={`${BTN_QUIET} ${SHORT_BUTTON} w-16! shrink-0 px-0!`}
+                    className={`${look.quiet} ${SHORT_BUTTON} w-16! shrink-0 px-0!`}
                   >
                     <ArrowLeft className="h-7 w-7" />
                   </button>
@@ -443,7 +488,7 @@ export function TutorDo(props: Props) {
                     onClick={showMe}
                     disabled={running}
                     data-testid="act-show-me"
-                    className={`${BTN_QUIET} ${SHORT_BUTTON}`}
+                    className={`${look.quiet} ${SHORT_BUTTON}`}
                   >
                     {words.showMe}
                   </button>
@@ -452,7 +497,7 @@ export function TutorDo(props: Props) {
                     ref={nextRef}
                     type="button"
                     onClick={() => go(i + 1)}
-                    className={`${BTN_PRIMARY} ${SHORT_BUTTON} relative whitespace-nowrap`}
+                    className={`${look.main} ${SHORT_BUTTON} relative whitespace-nowrap`}
                   >
                     {/* Grades 1 to 3: the hand always shows where to tap, with nothing to read. */}
                     {young && <Hand />}
@@ -464,7 +509,9 @@ export function TutorDo(props: Props) {
           </div>
         </div>
         {/* This window covers the page's own notice. */}
-        <PrototypeBanner language={toLanguage(language)} compact />
+        <div className={look.notice}>
+          <PrototypeBanner language={toLanguage(language)} compact />
+        </div>
       </div>
     </div>
   );

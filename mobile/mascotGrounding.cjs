@@ -46,4 +46,22 @@ function slimBottom(name, size) {
   return Math.round(boxBottom(name) * size);
 }
 
-module.exports = { MASCOT_BASE, SINK, BREATH, DESK, boxBottom, deskBottomPercent, slimBottom };
+// The welcoming paintings on the home page, which stand behind the edge of the card below them
+// (SketchHome.js): the same empty space under the body, measured in the same way.
+const WELCOME_BASE = {
+  lion: { gap: 0.0094, blob: "d535d3996f17bdc75fccd10da497ce94e3b65d8c" },
+  rhino: { gap: 0.0187, blob: "51b977d9e4f5a34cc109dd2e97068470ce59c5ae" },
+  elephant: { gap: 0.0203, blob: "8c26df8dbd0a7a479c5ee5c4d8a130d71a79c42a" },
+  fox: { gap: 0.0078, blob: "3e0975516eaaf7867c752dccb1b3a5b340e4d6d9" },
+  giraffe: { gap: 0.0016, blob: "a385ec20870223ac4043c6c52ef27b6506836fc7" },
+  owl: { gap: 0.0359, blob: "42e3bbc40cd135ccf435532e45270500a7767a6e" },
+  panda: { gap: 0.0031, blob: "84aea31307cc2001c33d311f3888b7ef93263580" },
+  penguin: { gap: 0.0141, blob: "a766429bd9cbccfcef5d8bb9c29c68c1ae889ce4" },
+  rabbit: { gap: 0.0063, blob: "3401b450d3a623f7b2b6d9f7c1c97defefb11493" },
+  zebra: { gap: 0.0047, blob: "1cf606b4500a7c97e002603e79dee57cf9863c24" },
+};
+/** How far a box of `size` points goes behind the card, so that the body itself meets its edge. */
+const welcomeSink = (name, size) =>
+  Math.round(2 + (WELCOME_BASE[name] ?? WELCOME_BASE.lion).gap * size);
+
+module.exports = { WELCOME_BASE, welcomeSink, MASCOT_BASE, SINK, BREATH, DESK, boxBottom, deskBottomPercent, slimBottom };

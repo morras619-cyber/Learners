@@ -10,6 +10,7 @@ import { messagesFor } from "@/i18n";
 import { questionCalmFor } from "@/i18n/question-calm";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { BulbIcon } from "./icons";
+import { usePracticeLook } from "./practice-look";
 import { intoView, startHere } from "./into-view";
 import { FractionText } from "./ui";
 import { workedSteps } from "./worked-steps";
@@ -34,6 +35,7 @@ export function ExplainFirst({
   const m = messagesFor(language);
   const words = questionCalmFor(language);
   const look = useQuestionLook();
+  const part = usePracticeLook();
   const title = useId();
   const steps = [...(mixUp ? [mixUp] : []), ...workedSteps(workedStep, answer)];
   const [shown, setShown] = useState(1);
@@ -43,7 +45,7 @@ export function ExplainFirst({
       <section
         data-testid="help-explained"
         aria-labelledby={title}
-        className={`${look?.explain} scroll-mt-32`}
+        className={`${look?.explain} ${part.words} scroll-mt-32`}
       >
         <p id={title} ref={startHere} tabIndex={-1} className="text-2xl font-extrabold">
           {m.help.hereIsHow}
@@ -68,7 +70,7 @@ export function ExplainFirst({
         type="button"
         data-testid={more ? "next-step-shown" : "try-new"}
         onClick={more ? () => setShown(shown + 1) : onReady}
-        className={look?.next}
+        className={look ? `${look.next} ${part.act}` : undefined}
       >
         {more ? words.nextStep : words.tryNew}
       </button>

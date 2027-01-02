@@ -1,11 +1,10 @@
-// A subject in the Sketchbook look, as on the website (src/app/kids/subjects/[code]/page.tsx): the
+// A subject in the one learner look, as on the website (src/app/kids/subjects/[code]/page.tsx): the
 // planner's one step in this subject, the class topic, every topic as a direct choice (this
 // term's open), and other ways to practise. The page only shows what the server sent.
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import {
   Heading,
-  INK,
   INK_SOFT,
   InkButton,
   NoteGrid,
@@ -13,9 +12,12 @@ import {
   PrototypeNotice,
   StickyNote,
   SubjectPicture,
+  TEXT,
   Taped,
 } from "./SketchParts";
+import { DISPLAY_SEMIBOLD } from "./displayTypography";
 import WorkshopEntry from "./Workshop";
+const { MINT } = require("./softMint.cjs");
 const { CHALLENGES } = require("./challengeWords.cjs");
 const { resumeForSubject } = require("./subjectOverview.cjs");
 
@@ -61,10 +63,7 @@ export default function SketchSubject({
   const [others, setOthers] = useState(false);
   const words = CHALLENGES[lang];
   return (
-    <View
-      style={s.root}
-      onLayout={(e) => (topics.current.page = e.nativeEvent.layout.y)}
-    >
+    <View style={s.root} onLayout={(e) => (topics.current.page = e.nativeEvent.layout.y)}>
       <PageTitle picture={<SubjectPicture code={subjectCode} />}>{data.subject.name}</PageTitle>
       {changed && (
         <Text accessibilityRole="alert" style={s.about}>
@@ -114,11 +113,13 @@ export default function SketchSubject({
         </Taped>
       )}
       {resume && (
-        <InkButton
-          other
-          label={`${t("Carry on", "Gaan aan")}: ${resume.topic.title}`}
-          onPress={() => onOpen(resume.sessionId)}
-        />
+        <View style={s.carryOn}>
+          <InkButton
+            other
+            label={`${t("Carry on", "Gaan aan")}: ${resume.topic.title}`}
+            onPress={() => onOpen(resume.sessionId)}
+          />
+        </View>
       )}
       {startError && (
         <Text accessibilityRole="alert" style={s.about}>
@@ -225,35 +226,34 @@ const BLACK = "NunitoSans_800ExtraBold";
 const s = StyleSheet.create({
   root: { gap: 18 },
   line: {
-    marginTop: 8,
-    fontFamily: BLACK,
+    marginTop: 4,
+    fontFamily: DISPLAY_SEMIBOLD,
     fontSize: 24,
     lineHeight: 30,
-    color: INK,
+    color: TEXT,
   },
   kicker: {
     fontFamily: BLACK,
-    fontSize: 14,
-    letterSpacing: 1.1,
-    textTransform: "uppercase",
-    color: "#5b50c8",
+    fontSize: 15,
+    color: INK_SOFT,
   },
   about: {
     marginTop: 8,
     fontFamily: "NunitoSans_700Bold",
-    fontSize: 18,
+    fontSize: 17,
     lineHeight: 24,
     color: INK_SOFT,
   },
   choices: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginTop: 16 },
+  carryOn: { flexDirection: "row" },
   term: { gap: 4 },
   termRow: {
     minHeight: 52,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    borderBottomWidth: 2,
-    borderBottomColor: "rgba(16,91,86,0.25)",
+    borderBottomWidth: 1,
+    borderBottomColor: MINT.edge,
   },
-  termName: { fontFamily: BLACK, fontSize: 20, color: INK },
+  termName: { flexShrink: 1, fontFamily: DISPLAY_SEMIBOLD, fontSize: 20, color: TEXT },
 });

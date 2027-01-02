@@ -173,7 +173,7 @@ describe.each([
     if (group === "young") expect(html).not.toContain(h.sketch.notes.learn);
     else expect(html).toContain(h.sketch.notes.learn);
     expect(html).toContain(h.sketch.notes.soon);
-    expect(html).toContain('src="/sketch/owl-idle.webp"');
+    expect(html).toContain('src="/mascots/owl-welcoming.webp"');
     // The phone invites with the same words.
     const session = { deviceId: state.deviceId, learner: f.learner };
     const phone = (await phoneNext(db, session)).board!;
@@ -293,7 +293,7 @@ it.each([2, 5, 7])("switch off, Grade %i: no grade look, no library, no note", a
   const f = await child(grade);
   switchTo(false);
   for (const html of [await home(), await subject(), plain(await topicPage(f.topicId))]) {
-    expect(html).not.toMatch(/data-grades|subject-invitation|\/sketch\//);
+    expect(html).not.toMatch(/data-grades|subject-invitation|\/(sketch|mascots)\//);
     expect(shown(html, hooks(grade, "en"))).toEqual([]);
   }
 });

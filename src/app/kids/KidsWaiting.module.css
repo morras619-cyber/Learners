@@ -1,0 +1,25 @@
+/*
+ * Only where the page carries the Soft Mint mark (src/app/kids/layout.tsx); else this does nothing.
+ * The colours are those of src/components/sketch/sketch.module.css (soft-mint.test.ts there compares).
+ */
+:global(body:has([data-learner-look="soft-mint"])) .waiting {
+  min-height: 100dvh;
+  flex: 1;
+  background-color: #fafaf6;
+  background-image: linear-gradient(#def3ec, #def3ec);
+  background-repeat: no-repeat;
+  background-size: 100% 240px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: #124d48;
+}
+
+/* The old look's waiting screen takes no box of its own, and is not shown in the new look. */
+.oldLook {
+  display: contents;
+}
+
+:global(body:has([data-learner-look="soft-mint"])) .oldLook {
+  display: none;
+}

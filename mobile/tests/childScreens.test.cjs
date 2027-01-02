@@ -7,6 +7,8 @@ const { React, loadScreen, render, stored } = require("./fixtures/renderNative.c
 const { bigEnough } = require("./fixtures/bigEnough.cjs");
 const { centres, studyInCalendar } = require("../model.cjs");
 const { WORDS } = require("../planWords.cjs");
+const fs = require("node:fs");
+const path = require("node:path");
 const h = React.createElement;
 const { default: LiveLearner } = loadScreen("LiveLearner.js");
 const { default: MobileAccess } = loadScreen("MobileAccess.js");
@@ -610,6 +612,162 @@ test("the switch off: the Study plan tile and its 'not connected' page are as th
     assert.match(app.text(), [/Not connected yet\./, /Nog nie gekoppel nie\./][lang]);
     await app.close();
   }
+});
+
+test("two children, two buddies: each sees only their own, there and back, in both languages", async () => {
+  const session = { expiresAt: "2027-03-03T12:00:00.000Z" };
+  // Made-up children. Neither has the lion, which is only the stand-in for an unknown buddy.
+  const kids = [
+    { id: "c1", nickname: "Neo", gradeNumber: 6, avatarKey: "penguin", language: "en", buddyName: "Penguin" },
+    { id: "c2", nickname: "Anele", gradeNumber: 4, avatarKey: "rhino", language: "af", buddyName: "Renoster" },
+  ];
+  const fetcher = async (url, options) => {
+    const path = new URL(url).pathname.replace("/api/mobile/v1", "");
+    const child = kids.find((k) => options?.headers?.Authorization === "Bearer " + k.id[1].repeat(43));
+    const reply = {
+      "/device/link": () => ({ deviceToken: "d".repeat(43) }),
+      "/device/children": () => ({ children: kids, studyInCalendar: true }),
+      "/session/login": () => ({
+        ...session,
+        sessionToken: JSON.parse(options.body).childId[1].repeat(43),
+      }),
+      "/session/logout": () => ({ ok: true }),
+      "/profile": () => ({ version: 1, profile: child, studyInCalendar: true }),
+      "/welcome": () => ({ version: 1, needed: false }),
+      "/next": () => ({ version: 1, next: null, skillName: null, showsDraft: false }),
+      "/home": () => ({
+        ...homeReply(child.language === "af" ? 1 : 0),
+        avatar: child.avatarKey,
+        buddyName: child.buddyName,
+        greeting: child.nickname + "!",
+      }),
+    }[path]?.();
+    return { ok: !!reply, status: reply ? 200 : 404, url, json: async () => reply ?? { error: "not_available" } };
+  };
+  const pictures = (app) =>
+    app
+      .all()
+      .filter((n) => n.type === "Image")
+      .map((n) => n.props.source?.uri ?? "")
+      .join(" ");
+  stored.clear();
+  studyInCalendar(false);
+  let app = await render(h(MobileAccess, { base: "https://test.invalid", fetcher }));
+  await app.type("Linking code", "AAAA-BBBB");
+  await app.tap("Connect");
+  const visit = async (child, other, [home, logOut]) => {
+    await app.tap(child.nickname);
+    // The PIN page, already in the one look, has this child's buddy only.
+    assert.match(pictures(app), new RegExp(child.avatarKey));
+    assert.doesNotMatch(pictures(app), new RegExp(`${other.avatarKey}|lion`));
+    assert.ok(!app.text().includes(other.nickname));
+    // The page speaks this child's language, and the page before it keeps its own.
+    const af = child.language === "af";
+    assert.ok(app.text().includes(af ? `Hallo ${child.nickname}!` : `Hi ${child.nickname}!`), app.text());
+    assert.ok(app.text().includes(af ? "Tik jou PIN" : "Type your PIN"));
+    await app.tap(af ? "Terug" : "Back");
+    assert.match(app.text(), /Who is learning\?/);
+    await app.tap(child.nickname);
+    await app.type("PIN", "1234");
+    await app.tap(af ? "Meld aan" : "Sign in");
+    await app.layout();
+    const own = () => {
+      assert.ok(app.text().includes(child.nickname + "!"), app.text());
+      assert.ok(app.text().includes(child.buddyName));
+      assert.ok(!app.text().includes(other.nickname) && !app.text().includes(other.buddyName));
+      assert.doesNotMatch(pictures(app), new RegExp(`${other.avatarKey}|lion`));
+    };
+    own();
+    await app.tap(names(app)[3]);
+    await app.tap(home);
+    own();
+    await app.tap(logOut);
+    assert.match(app.text(), /Who is learning\?/);
+  };
+  const [neo, anele] = kids;
+  await visit(neo, anele, ["Home", "Log out"]);
+  await visit(anele, neo, ["Tuis", "Teken uit"]);
+  await visit(neo, anele, ["Home", "Log out"]);
+  // The app closed and opened again.
+  await app.close();
+  app = await render(h(MobileAccess, { base: "https://test.invalid", fetcher }));
+  await visit(anele, neo, ["Tuis", "Teken uit"]);
+  await app.close();
+  studyInCalendar(false);
+  stored.clear();
+});
+
+test("the phone is unlinked at the PIN page: the linking page speaks the picker's language, not the child's", async () => {
+  for (const pickerAf of [false, true]) {
+    // Made up: the child always has the other language than the picker.
+    const child = { id: "c1", nickname: "Anele", gradeNumber: 4, avatarKey: "rhino", language: pickerAf ? "en" : "af" };
+    const fetcher = async (url) => {
+      const path = new URL(url).pathname.replace("/api/mobile/v1", "");
+      const reply = {
+        "/device/link": { deviceToken: "d".repeat(43) },
+        "/device/children": { children: [child], studyInCalendar: true },
+      }[path];
+      return { ok: !!reply, status: reply ? 200 : 401, url, json: async () => reply ?? { error: "unauthorized" } };
+    };
+    stored.clear();
+    studyInCalendar(false);
+    const app = await render(h(MobileAccess, { base: "https://test.invalid", fetcher }));
+    await app.type("Linking code", "AAAA-BBBB");
+    await app.tap("Connect");
+    if (pickerAf) await app.tap("EN");
+    await app.tap("Anele");
+    assert.ok(app.text().includes(pickerAf ? "Hi Anele!" : "Hallo Anele!"), app.text());
+    await app.type("PIN", "1234");
+    await app.tap(pickerAf ? "Sign in" : "Meld aan");
+    assert.ok(names(app).includes(pickerAf ? "Koppel" : "Connect"), names(app).join());
+    assert.ok(!app.text().includes("Anele"));
+    await app.close();
+  }
+  studyInCalendar(false);
+  stored.clear();
+});
+
+test("the PIN page's greeting is the website's, in both languages", () => {
+  const { PIN } = require("../pinWords.cjs");
+  for (const [lang, file] of LANGS) {
+    const words = fs.readFileSync(path.join(__dirname, `../../src/i18n/${file}.ts`), "utf8");
+    assert.ok(words.includes(`hi: (name: S) => \`${PIN[lang].hi("${name}")}\``));
+    assert.ok(words.includes(`typePin: "${PIN[lang].type}"`));
+  }
+});
+
+test("opening the app: plain paper until the server answers, and a way on without a connection", async () => {
+  const base = "https://test.invalid";
+  const child = { id: "c1", nickname: "Neo", avatarKey: "owl", language: "en" };
+  let online = true;
+  const fetcher = async (url) => {
+    if (!online) throw new TypeError("Network request failed");
+    const reply = url.endsWith("/device/link")
+      ? { deviceToken: "d".repeat(43) }
+      : { children: [child], studyInCalendar: true };
+    return { ok: true, status: 200, url, json: async () => reply };
+  };
+  const pictures = (app) => app.all().filter((n) => n.type === "Image").length;
+  stored.clear();
+  studyInCalendar(false);
+  let app = await render(h(MobileAccess, { base, fetcher }));
+  // The first linking cannot know the switch yet, so it keeps the earlier page.
+  assert.ok(pictures(app) > 0);
+  await app.type("Linking code", "AAAA-BBBB");
+  await app.tap("Connect");
+  await app.close();
+  // Opened again, as a new app that knows nothing of the look.
+  studyInCalendar(false);
+  online = false;
+  app = await render(h(MobileAccess, { base, fetcher }));
+  assert.equal(pictures(app), 0);
+  assert.deepEqual(names(app), ["Retry connection"]);
+  online = true;
+  await app.tap("Retry connection");
+  assert.match(app.text(), /Who is learning\?/);
+  await app.close();
+  studyInCalendar(false);
+  stored.clear();
 });
 
 test("signing in: the server's reply decides which tile the home has, for each child anew", async () => {
