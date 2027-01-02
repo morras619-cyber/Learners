@@ -62,6 +62,15 @@ Reader's report, not yet checked line by line. No wrong answer key and no double
 - Grades 1 to 3 language plans: 321 findings are words broken by the narrow printed columns. Copying fault, one careful scripted pass.
 
 ## The 13 official lines: printed that way (checked 2 January 2027)
+
 Compared by script and on the page pictures with the KABV PDFs from www.education.gov.za: all 13 are faithful copies. The faults are in the printed Afrikaans curriculum, not ours. The pages and both wordings: `q-curriculum.jsonl`.
+
 - The questions were searched for the same faults: the Moon, the seven life processes and sepals are taught correctly; the other searched wordings (insect bites, crawling, court hearing, sperm, pattern in liquids) do not occur in them. Lessons: only the Moon, sepals and life processes were searched; nothing wrong found.
 - **Open question 634 (founder, to be added to `docs/open-questions.md` at the join):** may the app show a corrected Afrikaans line, with the printed wording kept beside its source? Recommended for the five that state wrong science: NST-G6-T4-01-05, NST-G6-T2-01-02, NS-G7-T1-01-04, NS-G7-T1-03-02, NS-G7-T1-03-22. The corrected wording needs an Afrikaans teacher. Until then nothing changes.
+
+## Afrikaans First Additional Language (q-afrfal.jsonl, 208 findings)
+
+Checked against the files:
+
+- **AFRFAL-G6-T3-04-02-W1:** "toneelspeler" and "toneelspeelster" are marked wrong (the word list is closed). Add them.
+- **Names that are not in the text:** AFRFAL-G7-T1-02-02-Q7 and T4-02-04-Q3 (Nadia; the strip has Emma), T3-02-01-Q6 (Ruan; the drama has Jamie), T4-02-04-Q6 (Kevin; the story has Arjun).
