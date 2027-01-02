@@ -1604,18 +1604,18 @@ The gap is shown as `___`.
 | Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
 | Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
 
-### AFRHL-G4-T1-04-03-Q3: Choose all that apply
+### AFRHL-G4-T1-04-03-Q3v2: Choose all that apply
 
-|                       | Afrikaans                                                                                      |
-| --------------------- | ---------------------------------------------------------------------------------------------- |
-| Question              | Kies AL die woorde wat met 'n hoofletter moet begin.                                           |
-| Option a ✔            | thabo                                                                                          |
-| Option b ✔            | johannesburg                                                                                   |
-| Option c              | maandag                                                                                        |
-| Option d              | hond                                                                                           |
-| Answer                | thabo, johannesburg                                                                            |
-| Hint                  | Name van mense en plekke kry 'n hoofletter.                                                    |
-| Why (after answering) | Thabo en Johannesburg is eiename. In Afrikaans kry die dae van die week nie 'n hoofletter nie. |
+|                       | Afrikaans                                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Kies AL die woorde wat met 'n hoofletter moet begin.                                                                       |
+| Option a ✔            | thabo                                                                                                                      |
+| Option b ✔            | johannesburg                                                                                                               |
+| Option c ✔            | maandag                                                                                                                    |
+| Option d              | hond                                                                                                                       |
+| Answer                | thabo, johannesburg, maandag                                                                                               |
+| Hint                  | Hoe skryf jy jou eie naam, jou dorp se naam en vandag se dag?                                                              |
+| Why (after answering) | Thabo en Johannesburg is eiename. Maandag is 'n dag van die week, en dae kry ook 'n hoofletter. 'Hond' is 'n gewone woord. |
 
 ### AFRHL-G4-T1-04-03-Q4: Choose one
 
@@ -1938,7 +1938,7 @@ The gap is shown as `___`.
 | Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
 | Mix-up if d: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 
-### AFRHL-G4-T1-04-05-Q7: Choose one
+### AFRHL-G4-T1-04-05-Q7v2: Choose one
 
 |                         | Afrikaans                                                                                                                     |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -1946,7 +1946,7 @@ The gap is shown as `___`.
 | Option a                | Vanmiddag ons speel lekker in die park.                                                                                       |
 | Option b                | Ons vanmiddag speel lekker in die park.                                                                                       |
 | Option c ✔              | Ons speel vanmiddag lekker in die park.                                                                                       |
-| Option d                | Ons speel in die park lekker vanmiddag.                                                                                       |
+| Option d                | Lekker ons speel vanmiddag in die park.                                                                                       |
 | Answer                  | Ons speel vanmiddag lekker in die park.                                                                                       |
 | Hint                    | Die werkwoord staan tweede, en dan kom tyd, wyse en plek.                                                                     |
 | Why (after answering)   | Ons (onderwerp) speel (werkwoord) vanmiddag (tyd) lekker (wyse) in die park (plek).                                           |
@@ -2848,17 +2848,17 @@ The gap is shown as `___`.
 | Mix-up if c: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis. |
 | Mix-up if d: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis. |
 
-### AFRHL-G4-T2-04-03-Q4: Word bank
+### AFRHL-G4-T2-04-03-Q4v2: Word bank
 
-|                             | Afrikaans                                                                |
-| --------------------------- | ------------------------------------------------------------------------ |
-| Question                    | Ek ___ die antwoord op die vraag.                                        |
-| Option a ✔                  | weet                                                                     |
-| Option b                    | ken                                                                      |
-| Answer                      | weet                                                                     |
-| Hint                        | Jy 'ken' 'n persoon of plek; jy 'weet' 'n feit.                          |
-| Why (after answering)       | 'n Antwoord is iets wat jy weet. Jy ken 'n persoon, 'n plek of 'n gedig. |
-| Mix-up if b: CONFUSED_WORDS | Verwar woorde wat na aan mekaar is in betekenis, soos 'ken' en 'weet'.   |
+|                             | Afrikaans                                                                               |
+| --------------------------- | --------------------------------------------------------------------------------------- |
+| Question                    | Ek ___ dat die winkel oop is.                                                           |
+| Option a ✔                  | weet                                                                                    |
+| Option b                    | ken                                                                                     |
+| Answer                      | weet                                                                                    |
+| Hint                        | Jy 'ken' 'n persoon of plek; jy 'weet' 'n feit.                                         |
+| Why (after answering)       | Dat die winkel oop is, is 'n feit: jy weet dit. Jy ken 'n persoon, 'n plek of 'n gedig. |
+| Mix-up if b: CONFUSED_WORDS | Verwar woorde wat na aan mekaar is in betekenis, soos 'ken' en 'weet'.                  |
 
 The gap is shown as `___`.
 
@@ -2994,13 +2994,13 @@ The gap is shown as `___`.
 | Hint                  | 'n Afleiding het 'n voor- of agtervoegsel wat nie alleen 'n woord kan wees nie.                                   |
 | Why (after answering) | Skoon + -heid, speel + -er en on- + gesond is afleidings. Huisdeur en skoolhoof is samestellings van twee woorde. |
 
-### AFRHL-G4-T2-04-04-Q6: Choose one
+### AFRHL-G4-T2-04-04-Q6v2: Choose one
 
 |                         | Afrikaans                                                                                                                     |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Question                | Voeg die sinne saam met 'omdat': Sizwe is moeg. Hy het tot laat gelees.                                                       |
 | Option a                | Sizwe is moeg omdat hy het tot laat gelees.                                                                                   |
-| Option b                | Sizwe is moeg omdat hy gelees het tot laat.                                                                                   |
+| Option b                | Sizwe is moeg omdat gelees hy tot laat het.                                                                                   |
 | Option c                | Sizwe is moeg omdat het hy tot laat gelees.                                                                                   |
 | Option d ✔              | Sizwe is moeg omdat hy tot laat gelees het.                                                                                   |
 | Answer                  | Sizwe is moeg omdat hy tot laat gelees het.                                                                                   |
@@ -3585,18 +3585,18 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRHL-G4-T3-04-01-Q5: Choose one
+### AFRHL-G4-T3-04-01-Q5v2: Choose one
 
 |                          | Afrikaans                                                                                                        |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| Question                 | Wat is die basisvorm van 'ongeduldig'?                                                                           |
+| Question                 | Haal al die voor- en agtervoegsels van 'ongeduldig' af. Watter woord bly oor?                                    |
 | Option a                 | ongeduld                                                                                                         |
 | Option b                 | geduldig                                                                                                         |
 | Option c                 | ig                                                                                                               |
 | Option d ✔               | geduld                                                                                                           |
 | Answer                   | geduld                                                                                                           |
-| Hint                     | Haal die voorvoegsel en die agtervoegsel af.                                                                     |
-| Why (after answering)    | On- is die voorvoegsel, -ig is die agtervoegsel, en 'geduld' is die basisvorm.                                   |
+| Hint                     | Watter deel staan voor, en watter deel staan agter?                                                              |
+| Why (after answering)    | On- is die voorvoegsel en -ig is die agtervoegsel. 'Geduld' bly oor.                                             |
 | Mix-up if a: AFFIX_MIXED | Verwar die basisvorm met die voorvoegsel of agtervoegsel, of kies 'n affiks wat nie die regte betekenis gee nie. |
 | Mix-up if b: AFFIX_MIXED | Verwar die basisvorm met die voorvoegsel of agtervoegsel, of kies 'n affiks wat nie die regte betekenis gee nie. |
 | Mix-up if c: AFFIX_MIXED | Verwar die basisvorm met die voorvoegsel of agtervoegsel, of kies 'n affiks wat nie die regte betekenis gee nie. |
@@ -5256,12 +5256,12 @@ The gap is shown as `___`.
 | Hint                  | Vra by elke woord: is dit 'n naam, 'n handeling, of sê dit hoe iets is of gebeur?                                               |
 | Why (after answering) | Vrolike beskryf die kind (byvoeglike naamwoord), kind is 'n naam, sing is die handeling en hard sê hoe die kind sing (bywoord). |
 
-### AFRHL-G4-T4-04-03-Q6: Choose one
+### AFRHL-G4-T4-04-03-Q6v2: Choose one
 
 |                                      | Afrikaans                                                                                         |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | Question                             | Wat is die meervoud van 'bed'?                                                                    |
-| Option a                             | bedde                                                                                             |
+| Option a                             | beddels                                                                                           |
 | Option b                             | beds                                                                                              |
 | Option c                             | beddes                                                                                            |
 | Option d ✔                           | beddens                                                                                           |

@@ -1738,17 +1738,17 @@ The gap is shown as `___`.
 | Hint                  | Wanneer? Waar? Hoe?                                                   |
 | Why (after answering) | Gister sê wanneer (tyd), hier sê waar (plek) en stadig sê hoe (wyse). |
 
-### AFRFAL-G5-T1-04-05-Q2: Choose one
+### AFRFAL-G5-T1-04-05-Q2v2: Choose one
 
 |                                  | Afrikaans                                                                                                                                                    |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Question                         | Watter sin is 'n saamgestelde sin?                                                                                                                           |
+| Question                         | Watter sin bestaan uit twee hoofsinne?                                                                                                                       |
 | Option a ✔                       | Ek eet en my broer drink sap.                                                                                                                                |
 | Option b                         | Ek eet 'n appel.                                                                                                                                             |
 | Option c                         | Ek eet, omdat ek honger is.                                                                                                                                  |
 | Option d                         | Eet jou brood, Sipho!                                                                                                                                        |
 | Answer                           | Ek eet en my broer drink sap.                                                                                                                                |
-| Hint                             | 'n Saamgestelde sin het twee hoofsinne. Kyk na die voegwoord en waar die werkwoord staan.                                                                    |
+| Hint                             | Kan albei dele van die sin alleen staan?                                                                                                                     |
 | Why (after answering)            | Ek eet en my broer drink sap: twee hoofsinne met en.                                                                                                         |
 | Mix-up if b: SENTENCE_TYPE_MIXED | Verwar die soorte sinne: enkelvoudige sin (een gesegde), saamgestelde sin (twee hoofsinne met 'n voegwoord) en komplekse sin (met 'n bysin, bv. ná 'omdat'). |
 | Mix-up if c: SENTENCE_TYPE_MIXED | Verwar die soorte sinne: enkelvoudige sin (een gesegde), saamgestelde sin (twee hoofsinne met 'n voegwoord) en komplekse sin (met 'n bysin, bv. ná 'omdat'). |
@@ -2870,16 +2870,16 @@ The gap is shown as `___`.
 | Hint                  | Party woorde verander as hulle meervoud word. |
 | Why (after answering) | kind - kinders, skip - skepe, oog - oë.       |
 
-### AFRFAL-G5-T2-04-04-Q2: Word bank
+### AFRFAL-G5-T2-04-04-Q2v2: Word bank
 
 |                                      | Afrikaans                                                                                         |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| Question                             | Kyk na die klein ___ in die nes.                                                                  |
+| Question                             | Gebruik die verkleinwoord van voël: Kyk na die ___ in die nes.                                    |
 | Option a ✔                           | voëltjie                                                                                          |
 | Option b                             | voëls                                                                                             |
 | Option c                             | voël                                                                                              |
 | Answer                               | voëltjie                                                                                          |
-| Hint                                 | Lees die hele sin. Watter woord sê hoe groot die voël is?                                         |
+| Hint                                 | Watter uitgang wys dat iets klein is?                                                             |
 | Why (after answering)                | Die verkleinwoord van voël is voëltjie.                                                           |
 | Mix-up if b: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 
@@ -2945,11 +2945,11 @@ The gap is shown as `___`.
 | Mix-up if b: SOUND_CHANGE_MISSED     | Vergeet dat die klank of spelling binne-in die woord verander in die meervoud (bv. dag - dae, skip - skepe).     |
 | Mix-up if d: SPELLING_PATTERN        | Vergeet om die medeklinker te verdubbel ná 'n kort klinker, of skryf 'n klank met 'n letter wat dit nie kry nie. |
 
-### AFRFAL-G5-T2-04-04-Q7: Choose one
+### AFRFAL-G5-T2-04-04-Q7v2: Choose one
 
 |                                  | Afrikaans                                                                                                                                    |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                         | Sipho sê dat hy honger is. Watter sin is die direkte rede?                                                                                   |
+| Question                         | Sipho praat oor homself: Sipho sê dat hy honger is. Watter sin is die direkte rede?                                                          |
 | Option a                         | Sipho sê: "Hy is honger."                                                                                                                    |
 | Option b                         | Sipho sê: "Ek honger is."                                                                                                                    |
 | Option c                         | Sipho sê "dat ek honger is."                                                                                                                 |
@@ -3608,12 +3608,12 @@ The gap is shown as `___`.
 | Hint                  | Die antwoord is 'n datum.                                                          |
 | Why (after answering) | Die antwoord is 'n datum. Daarom vra ons: Wanneer?                                 |
 
-### AFRFAL-G5-T3-04-01-Q6: Choose one
+### AFRFAL-G5-T3-04-01-Q6v2: Choose one
 
 |                                      | Afrikaans                                                                                         |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | Question                             | Wat is die meervoud van 'bed'?                                                                    |
-| Option a                             | bedde                                                                                             |
+| Option a                             | beddels                                                                                           |
 | Option b                             | beds                                                                                              |
 | Option c                             | bedte                                                                                             |
 | Option d ✔                           | beddens                                                                                           |
@@ -3770,18 +3770,18 @@ The gap is shown as `___`.
 
 ## AFRFAL-G5-T3-04-02
 
-### AFRFAL-G5-T3-04-02-Q1: Choose one
+### AFRFAL-G5-T3-04-02-Q1v2: Choose one
 
-|                       | Afrikaans                                                                |
-| --------------------- | ------------------------------------------------------------------------ |
-| Question              | Wat is die basisvorm (stam) van die woord 'onvriendelik'?                |
-| Option a ✔            | vriend                                                                   |
-| Option b              | vriendelik                                                               |
-| Option c              | on                                                                       |
-| Option d              | onvriend                                                                 |
-| Answer                | vriend                                                                   |
-| Hint                  | Haal die voorvoegsel en die agtervoegsel af.                             |
-| Why (after answering) | On- is 'n voorvoegsel en -elik 'n agtervoegsel. Die basisvorm is vriend. |
+|                       | Afrikaans                                                                       |
+| --------------------- | ------------------------------------------------------------------------------- |
+| Question              | Haal al die voor- en agtervoegsels van 'onvriendelik' af. Watter woord bly oor? |
+| Option a ✔            | vriend                                                                          |
+| Option b              | vriendelik                                                                      |
+| Option c              | on                                                                              |
+| Option d              | onvriend                                                                        |
+| Answer                | vriend                                                                          |
+| Hint                  | Watter deel staan voor, en watter deel staan agter?                             |
+| Why (after answering) | On- is 'n voorvoegsel en -elik 'n agtervoegsel. Vriend bly oor.                 |
 
 ### AFRFAL-G5-T3-04-02-Q2: Choose one
 

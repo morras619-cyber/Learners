@@ -97,7 +97,7 @@ Written for this app, not copied from a book.
 
 **Waar woon die diere?**
 
-> Elke dier het 'n huis. Die voël bou 'n nes in die boom. Die by woon in 'n korf. Die konyn grawe 'n gat in die grond. Die spinnekop maak 'n web.
+> Elke dier het 'n huis. Die voël bou 'n nes in die boom. Die by woon in 'n korf. Die konyn grawe 'n gat in die grond. Die spinnekop maak 'n spinnerak.
 
 ### Passage grootvyf
 
@@ -2878,19 +2878,18 @@ The gap is shown as `___`.
 | Hint                  | Sê die woorde hardop. Watter een klink reg? |
 | Why (after answering) | Een kraan, twee krane.                      |
 
-### AFRHL-G2-T1-05-02-Q2: Put in order
+### AFRHL-G2-T1-05-02-Q2v2: Put in order
 
 |                       | Afrikaans                                                               |
 | --------------------- | ----------------------------------------------------------------------- |
 | Question              | Sit die woorde in volgorde.                                             |
 | Option a (place 1)    | Ons                                                                     |
-| Option b (place 2)    | spaar                                                                   |
-| Option c (place 3)    | elke                                                                    |
-| Option d (place 4)    | dag                                                                     |
-| Option e (place 5)    | water.                                                                  |
-| Answer                | Ons → spaar → elke → dag → water.                                       |
+| Option b (place 2)    | moet                                                                    |
+| Option c (place 3)    | water                                                                   |
+| Option d (place 4)    | spaar.                                                                  |
+| Answer                | Ons → moet → water → spaar.                                             |
 | Hint                  | Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt. |
-| Why (after answering) | Ons spaar elke dag water.                                               |
+| Why (after answering) | Ons moet water spaar.                                                   |
 
 ### AFRHL-G2-T1-05-02-Q3: Word bank
 
@@ -3052,19 +3051,21 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRHL-G2-T1-05-03-Q6: Choose one
+### AFRHL-G2-T1-05-03-Q6v2: Word bank
 
 |                                   | Afrikaans                                                                      |
 | --------------------------------- | ------------------------------------------------------------------------------ |
-| Question                          | Watter woord is reg gespel?                                                    |
+| Question                          | Die baba ___ in sy bed.                                                        |
 | Option a                          | slap                                                                           |
 | Option b ✔                        | slaap                                                                          |
 | Option c                          | slaaap                                                                         |
 | Answer                            | slaap                                                                          |
-| Hint                              | Sê die woord stadig. Luister na elke klank.                                    |
+| Hint                              | Watter woord pas? Sê dit stadig en luister na die klank in die middel.         |
 | Why (after answering)             | Slaap: s-l-aa-p.                                                               |
 | Mix-up if a: SHORT_LONG_VOWEL     | Verwar 'n kort klank en 'n lang klank (soos a en aa, e en ee, o en oo).        |
 | Mix-up if c: LETTER_EXTRA_MISSING | Sit 'n ekstra letter by of laat 'n letter uit (soos draaai of drai vir draai). |
+
+The gap is shown as `___`.
 
 ### AFRHL-G2-T1-05-03-Q7: Choose one
 
@@ -3120,17 +3121,19 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRHL-G2-T1-05-04-Q3: Choose one
+### AFRHL-G2-T1-05-04-Q3v2: Word bank
 
-|                       | Afrikaans                                   |
-| --------------------- | ------------------------------------------- |
-| Question              | Watter woord is reg gespel?                 |
-| Option a ✔            | maan                                        |
-| Option b              | man                                         |
-| Option c              | mahn                                        |
-| Answer                | maan                                        |
-| Hint                  | Sê die woord stadig. Luister na elke klank. |
-| Why (after answering) | Maan het 'n lang aa.                        |
+|                       | Afrikaans                                                              |
+| --------------------- | ---------------------------------------------------------------------- |
+| Question              | Snags skyn die ___.                                                    |
+| Option a ✔            | maan                                                                   |
+| Option b              | man                                                                    |
+| Option c              | mahn                                                                   |
+| Answer                | maan                                                                   |
+| Hint                  | Watter woord pas? Sê dit stadig en luister na die klank in die middel. |
+| Why (after answering) | Maan het 'n lang aa.                                                   |
+
+The gap is shown as `___`.
 
 ### AFRHL-G2-T1-05-04-Q4: Word bank
 
@@ -4702,17 +4705,19 @@ The gap is shown as `___`.
 
 The child sees the pictures without their words.
 
-### AFRHL-G2-T2-03-08-Q2: Choose one
+### AFRHL-G2-T2-03-08-Q2v2: Word bank
 
-|                       | Afrikaans                                   |
-| --------------------- | ------------------------------------------- |
-| Question              | Watter woord is reg gespel?                 |
-| Option a ✔            | droom                                       |
-| Option b              | drom                                        |
-| Option c              | doom                                        |
-| Answer                | droom                                       |
-| Hint                  | Sê die woord stadig. Luister na elke klank. |
-| Why (after answering) | Droom: dr aan die begin en 'n lang oo.      |
+|                       | Afrikaans                                                 |
+| --------------------- | --------------------------------------------------------- |
+| Question              | Ek slaap en ___ van 'n draak.                             |
+| Option a ✔            | droom                                                     |
+| Option b              | drom                                                      |
+| Option c              | doom                                                      |
+| Answer                | droom                                                     |
+| Hint                  | Watter woord pas? Sê dit stadig en luister na elke klank. |
+| Why (after answering) | Droom: dr aan die begin en 'n lang oo.                    |
+
+The gap is shown as `___`.
 
 ### AFRHL-G2-T2-03-08-Q3: Word bank
 
@@ -4914,17 +4919,19 @@ The gap is shown as `___`.
 | Hint                  | Woorde wat rym, klink aan die einde dieselfde. |
 | Why (after answering) | Leeu en skreeu rym.                            |
 
-### AFRHL-G2-T2-03-10-Q2: Choose one
+### AFRHL-G2-T2-03-10-Q2v2: Word bank
 
-|                       | Afrikaans                                   |
-| --------------------- | ------------------------------------------- |
-| Question              | Watter woord is reg gespel?                 |
-| Option a ✔            | sneeu                                       |
-| Option b              | sneu                                        |
-| Option c              | snee                                        |
-| Answer                | sneeu                                       |
-| Hint                  | Sê die woord stadig. Luister na elke klank. |
-| Why (after answering) | Sneeu eindig met eeu.                       |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Question              | Ons bou 'n man van ___.                          |
+| Option a ✔            | sneeu                                            |
+| Option b              | sneu                                             |
+| Option c              | snee                                             |
+| Answer                | sneeu                                            |
+| Hint                  | Dit is wit en koud. Luister na die laaste klank. |
+| Why (after answering) | Sneeu eindig met eeu.                            |
+
+The gap is shown as `___`.
 
 ### AFRHL-G2-T2-03-10-Q3: True or false
 
@@ -6271,18 +6278,18 @@ The gap is shown as `___`.
 | Hint                  | Lees die derde sin.     |
 | Why (after answering) | Die by woon in 'n korf. |
 
-### AFRHL-G2-T2-04-11-Q3: Choose one
+### AFRHL-G2-T2-04-11-Q3v2: Choose one
 
-|                       | Afrikaans                  |
-| --------------------- | -------------------------- |
-| Passage               | skuiling                   |
-| Question              | Wat maak die spinnekop?    |
-| Option a ✔            | 🕸️ spinnerak               |
-| Option b              | 🏠 huis                    |
-| Option c              | 🌳 boom                    |
-| Answer                | spinnerak                  |
-| Hint                  | Lees die laaste sin.       |
-| Why (after answering) | Die spinnekop maak 'n web. |
+|                       | Afrikaans                        |
+| --------------------- | -------------------------------- |
+| Passage               | skuiling                         |
+| Question              | Wat maak die spinnekop?          |
+| Option a ✔            | 🕸️ spinnerak                     |
+| Option b              | 🛏️ bed                           |
+| Option c              | 🌳 boom                          |
+| Answer                | spinnerak                        |
+| Hint                  | Lees die laaste sin.             |
+| Why (after answering) | Die spinnekop maak 'n spinnerak. |
 
 ### AFRHL-G2-T2-04-11-Q4: Choose one
 
@@ -6371,16 +6378,16 @@ The gap is shown as `___`.
 | Hint                  | Sê elke woord stadig. |
 | Why (after answering) | Gooi het ooi.         |
 
-### AFRHL-G2-T2-05-03-Q2: Choose one
+### AFRHL-G2-T2-05-03-Q2v2: Choose one
 
 |                       | Afrikaans                                             |
 | --------------------- | ----------------------------------------------------- |
-| Question              | Watter een pas op 'n plakkaat?                        |
+| Question              | Watter een wys 'n sterk gevoel?                       |
 | Option a ✔            | Spaar water!                                          |
 | Option b              | spaar water                                           |
 | Option c              | Spaar water.                                          |
 | Answer                | Spaar water!                                          |
-| Hint                  | 'n Plakkaat roep hard: watter teken wys dit?          |
+| Hint                  | Watter teken wys dat ons iets hard sê?                |
 | Why (after answering) | 'n Uitroepteken (!) wys dat ons dit hard en sterk sê. |
 
 ### AFRHL-G2-T2-05-03-Q3: Choose one
@@ -6532,20 +6539,19 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRHL-G2-T2-05-04-Q6: Put in order
+### AFRHL-G2-T2-05-04-Q6v2: Put in order
 
-|                       | Afrikaans                               |
-| --------------------- | --------------------------------------- |
-| Question              | Sit die woorde in volgorde.             |
-| Option a (place 1)    | Lebo                                    |
-| Option b (place 2)    | spaar                                   |
-| Option c (place 3)    | water                                   |
-| Option d (place 4)    | by                                      |
-| Option e (place 5)    | die                                     |
-| Option f (place 6)    | huis.                                   |
-| Answer                | Lebo → spaar → water → by → die → huis. |
-| Hint                  | Watter woord begin met 'n hoofletter?   |
-| Why (after answering) | Lebo spaar water by die huis.           |
+|                       | Afrikaans                             |
+| --------------------- | ------------------------------------- |
+| Question              | Sit die woorde in volgorde.           |
+| Option a (place 1)    | Lebo                                  |
+| Option b (place 2)    | draai                                 |
+| Option c (place 3)    | die                                   |
+| Option d (place 4)    | kraan                                 |
+| Option e (place 5)    | toe.                                  |
+| Answer                | Lebo → draai → die → kraan → toe.     |
+| Hint                  | Watter woord begin met 'n hoofletter? |
+| Why (after answering) | Lebo draai die kraan toe.             |
 
 ### AFRHL-G2-T2-05-04-Q7: Choose one
 
@@ -7252,20 +7258,19 @@ The gap is shown as `___`.
 | Hint                  | Kyk na die hoofletter en die teken aan die einde.     |
 | Why (after answering) | 'n Sin begin met 'n hoofletter en eindig met 'n punt. |
 
-### AFRHL-G2-T2-05-11-Q3: Put in order
+### AFRHL-G2-T2-05-11-Q3v2: Put in order
 
 |                       | Afrikaans                                                               |
 | --------------------- | ----------------------------------------------------------------------- |
 | Question              | Sit die woorde in volgorde.                                             |
 | Option a (place 1)    | Die                                                                     |
 | Option b (place 2)    | skaap                                                                   |
-| Option c (place 3)    | gee                                                                     |
-| Option d (place 4)    | vir                                                                     |
-| Option e (place 5)    | ons                                                                     |
-| Option f (place 6)    | wol.                                                                    |
-| Answer                | Die → skaap → gee → vir → ons → wol.                                    |
+| Option c (place 3)    | eet                                                                     |
+| Option d (place 4)    | groen                                                                   |
+| Option e (place 5)    | gras.                                                                   |
+| Answer                | Die → skaap → eet → groen → gras.                                       |
 | Hint                  | Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt. |
-| Why (after answering) | Die skaap gee vir ons wol.                                              |
+| Why (after answering) | Die skaap eet groen gras.                                               |
 
 ### AFRHL-G2-T2-05-11-Q4: Word bank
 
@@ -13036,17 +13041,17 @@ The gap is shown as `___`.
 
 ## AFRHL-G2-T4-05-01
 
-### AFRHL-G2-T4-05-01-Q1: Word bank
+### AFRHL-G2-T4-05-01-Q1v2: Word bank
 
-|                       | Afrikaans                           |
-| --------------------- | ----------------------------------- |
-| Question              | ___ was daar 'n klein muis.         |
-| Option a ✔            | Eendag                              |
-| Option b              | Uiteindelik                         |
-| Option c              | Daarna                              |
-| Answer                | Eendag                              |
-| Hint                  | Hoe begin 'n storie?                |
-| Why (after answering) | 'n Storie begin dikwels met Eendag. |
+|                       | Afrikaans                                     |
+| --------------------- | --------------------------------------------- |
+| Question              | Die storie begin: ___ was daar 'n klein muis. |
+| Option a ✔            | Eendag                                        |
+| Option b              | Uiteindelik                                   |
+| Option c              | Daarna                                        |
+| Answer                | Eendag                                        |
+| Hint                  | Hoe begin 'n storie?                          |
+| Why (after answering) | 'n Storie begin dikwels met Eendag.           |
 
 The gap is shown as `___`.
 

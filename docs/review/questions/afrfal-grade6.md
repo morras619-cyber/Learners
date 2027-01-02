@@ -1794,14 +1794,14 @@ The gap is shown as `___`.
 | Why (after answering)               | In 'die groot rooi boot' word die oo-klank herhaal: dit is assonansie.                                                                             |
 | Mix-up if c: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 
-### AFRFAL-G6-T1-04-05-Q5: Choose one
+### AFRFAL-G6-T1-04-05-Q5v2: Choose one
 
 |                                        | Afrikaans                                                                                                                                            |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Question                               | Juffrou sê vir die klas: "Julle moet stilbly." Een van die leerders vertel dit later vir 'n maat in 'n ander klas. Watter sin is die indirekte rede? |
 | Option a ✔                             | Juffrou sê dat ons moet stilbly.                                                                                                                     |
 | Option b                               | Juffrou sê dat julle moet stilbly.                                                                                                                   |
-| Option c                               | Juffrou sê dat ons stilbly moet.                                                                                                                     |
+| Option c                               | Juffrou sê dat moet ons stilbly.                                                                                                                     |
 | Option d                               | Juffrou sê: ons moet stilbly.                                                                                                                        |
 | Answer                                 | Juffrou sê dat ons moet stilbly.                                                                                                                     |
 | Hint                                   | Dink aan wie nou praat, en wie moet stilbly.                                                                                                         |
@@ -3718,13 +3718,13 @@ The gap is shown as `___`.
 
 ## AFRFAL-G6-T3-04-02
 
-### AFRFAL-G6-T3-04-02-Q1v2: Spell it
+### AFRFAL-G6-T3-04-02-Q1v3: Spell it
 
 |                       | Afrikaans                                                      |
 | --------------------- | -------------------------------------------------------------- |
 | Question              | Skryf een woord vir: iemand wat boeke skryf.                   |
 | Answer                | skrywer                                                        |
-| Also accepted         | outeur, skryfster                                              |
+| Also accepted         | outeur, skryfster, boekskrywer, romanskrywer                   |
 | Hint                  | Watter werker se naam pas hier? Dink aan wat die persoon doen. |
 | Why (after answering) | 'n Skrywer is iemand wat boeke skryf.                          |
 
@@ -5072,11 +5072,11 @@ The gap is shown as `___`.
 | Mix-up if c: SYMBOL_MIXED | Gee 'n simbool 'n betekenis wat nie by die gebruik daarvan pas nie.                                |
 | Mix-up if d: SYMBOL_MIXED | Gee 'n simbool 'n betekenis wat nie by die gebruik daarvan pas nie.                                |
 
-### AFRFAL-G6-T4-04-03-Q8: Choose one
+### AFRFAL-G6-T4-04-03-Q8v2: Choose one
 
 |                                   | Afrikaans                                                                                                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                          | 'Zanele sê dat sy die prent geteken het.' Wat het Zanele presies gesê?                                                                                      |
+| Question                          | Zanele praat oor haarself: 'Zanele sê dat sy die prent geteken het.' Wat het Zanele presies gesê?                                                           |
 | Option a                          | Zanele sê: "Sy het die prent geteken."                                                                                                                      |
 | Option b ✔                        | Zanele sê: "Ek het die prent geteken."                                                                                                                      |
 | Option c                          | Zanele sê: Ek het die prent geteken.                                                                                                                        |

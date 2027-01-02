@@ -2807,17 +2807,17 @@ The gap is shown as `___`.
 | Mix-up if c: HOMONYM_HOMOPHONE_MIXED | Verwar homonieme (dieselfde woord, ander betekenis) en homofone (klink dieselfde, word anders gespel).   |
 | Mix-up if d: SYNONYM_ANTONYM_MIXED   | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse). |
 
-### AFRFAL-G7-T2-04-04-Q5: Choose one
+### AFRFAL-G7-T2-04-04-Q5v2: Choose one
 
 |                                  | Afrikaans                                                                                                                                                    |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Question                         | Watter sin is 'n saamgestelde sin?                                                                                                                           |
+| Question                         | Watter sin bestaan uit twee hoofsinne?                                                                                                                       |
 | Option a ✔                       | Thabo is honger, want hy het nie ontbyt geëet nie.                                                                                                           |
 | Option b                         | Thabo is honger.                                                                                                                                             |
 | Option c                         | Thabo is honger, omdat hy nie ontbyt geëet het nie.                                                                                                          |
 | Option d                         | Eet jou ontbyt, Thabo!                                                                                                                                       |
 | Answer                           | Thabo is honger, want hy het nie ontbyt geëet nie.                                                                                                           |
-| Hint                             | 'n Saamgestelde sin het twee hoofsinne. Kan albei dele van die sin alleen staan?                                                                             |
+| Hint                             | Kan albei dele van die sin alleen staan?                                                                                                                     |
 | Why (after answering)            | Thabo is honger, want hy het nie ontbyt geëet nie: twee hoofsinne met want verbind. Ná omdat kom 'n bysin.                                                   |
 | Mix-up if b: SENTENCE_TYPE_MIXED | Verwar die soorte sinne: enkelvoudige sin (een gesegde), saamgestelde sin (twee hoofsinne met 'n voegwoord) en komplekse sin (met 'n bysin, bv. ná 'omdat'). |
 | Mix-up if c: SENTENCE_TYPE_MIXED | Verwar die soorte sinne: enkelvoudige sin (een gesegde), saamgestelde sin (twee hoofsinne met 'n voegwoord) en komplekse sin (met 'n bysin, bv. ná 'omdat'). |
@@ -3776,18 +3776,18 @@ The gap is shown as `___`.
 | Mix-up if c: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).                                                         |
 | Mix-up if d: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).                                                         |
 
-### AFRFAL-G7-T3-04-04-Q3: Put in order
+### AFRFAL-G7-T3-04-04-Q3v2: Choose one
 
-|                       | Afrikaans                                                                                                                    |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Question              | Hoekom mag leerders nie oor die skool se heining klim nie? Rangskik die redes van die belangrikste na die minste belangrike. |
-| Option a (place 1)    | Jy kan iemand se lewe in gevaar stel.                                                                                        |
-| Option b (place 2)    | Iemand kan seerkry.                                                                                                          |
-| Option c (place 3)    | Dit kan skade aan eiendom doen.                                                                                              |
-| Option d (place 4)    | Dit lyk sleg.                                                                                                                |
-| Answer                | Jy kan iemand se lewe in gevaar stel. → Iemand kan seerkry. → Dit kan skade aan eiendom doen. → Dit lyk sleg.                |
-| Hint                  | Wat is die gevaarlikste?                                                                                                     |
-| Why (after answering) | Lewensgevaar is die belangrikste rede, dan seerkry, dan skade, en laastens net 'n slegte indruk.                             |
+|                       | Afrikaans                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| Question              | Hoekom mag leerders nie oor die skool se heining klim nie? Watter rede is die belangrikste? |
+| Option a ✔            | Jy kan iemand se lewe in gevaar stel.                                                       |
+| Option b              | Iemand kan seerkry.                                                                         |
+| Option c              | Dit kan skade aan eiendom doen.                                                             |
+| Option d              | Dit lyk sleg.                                                                               |
+| Answer                | Jy kan iemand se lewe in gevaar stel.                                                       |
+| Hint                  | Wat is die gevaarlikste?                                                                    |
+| Why (after answering) | Lewensgevaar is die ernstigste: 'n lewe kan nie vervang word nie.                           |
 
 ### AFRFAL-G7-T3-04-04-Q4: Choose one
 

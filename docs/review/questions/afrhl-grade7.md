@@ -2888,19 +2888,19 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRHL-G7-T2-04-04-Q4: Choose all that apply
+### AFRHL-G7-T2-04-04-Q4v2: Choose all that apply
 
-|                       | Afrikaans                                                                                                                    |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Question              | Kies AL die woorde wat altyd met 'n hoofletter geskryf word.                                                                 |
-| Option a ✔            | Sipho                                                                                                                        |
-| Option b ✔            | Durban                                                                                                                       |
-| Option c              | maandag                                                                                                                      |
-| Option d              | desember                                                                                                                     |
-| Option e              | rivier                                                                                                                       |
-| Answer                | Sipho, Durban                                                                                                                |
-| Hint                  | Watter woorde is die naam van een bepaalde persoon of plek? Dink ook aan die reël vir dae en maande in Afrikaans.            |
-| Why (after answering) | Sipho en Durban is eiename en kry hoofletters. In Afrikaans skryf ons dae en maande (maandag, desember) met 'n klein letter. |
+|                       | Afrikaans                                                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question              | Kies AL die woorde wat altyd met 'n hoofletter geskryf moet word.                                                              |
+| Option a ✔            | sipho                                                                                                                          |
+| Option b ✔            | durban                                                                                                                         |
+| Option c ✔            | maandag                                                                                                                        |
+| Option d ✔            | desember                                                                                                                       |
+| Option e              | rivier                                                                                                                         |
+| Answer                | sipho, durban, maandag, desember                                                                                               |
+| Hint                  | Watter woorde is die naam van 'n bepaalde persoon of plek? Dink ook aan die reël vir dae en maande.                            |
+| Why (after answering) | Sipho en Durban is eiename. Dae en maande (Maandag, Desember) kry in Afrikaans ook 'n hoofletter. 'Rivier' is 'n gewone woord. |
 
 ### AFRHL-G7-T2-04-04-Q5: Word bank
 
@@ -4056,16 +4056,16 @@ The gap is shown as `___`.
 | Mix-up if b: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
 | Mix-up if c: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
 
-### AFRHL-G7-T3-04-05-Q3: Word bank
+### AFRHL-G7-T3-04-05-Q3v2: Word bank
 
-|                       | Afrikaans                                                                                            |
-| --------------------- | ---------------------------------------------------------------------------------------------------- |
-| Question              | Lwazi hou van ___ appel wat sy ma gisteraand gekoop het.                                             |
-| Option a ✔            | die                                                                                                  |
-| Option b              | 'n                                                                                                   |
-| Answer                | die                                                                                                  |
-| Hint                  | Gaan dit oor 'n bepaalde appel, of enige appel?                                                      |
-| Why (after answering) | Die appel wat Lwazi se ma gekoop het, is 'n bepaalde appel: ons gebruik die bepaalde lidwoord 'die'. |
+|                       | Afrikaans                                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------------------------- |
+| Question              | Lwazi kies ___ grootste appel in die hele bak.                                                        |
+| Option a ✔            | die                                                                                                   |
+| Option b              | 'n                                                                                                    |
+| Answer                | die                                                                                                   |
+| Hint                  | Hoeveel appels kan die grootste wees?                                                                 |
+| Why (after answering) | Net een appel is die grootste. Dit is 'n bepaalde appel, dus gebruik ons die bepaalde lidwoord 'die'. |
 
 The gap is shown as `___`.
 
@@ -5358,19 +5358,18 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRHL-G7-T4-04-04-Q3: Choose one
+### AFRHL-G7-T4-04-04-Q3v2: Choose one
 
 |                         | Afrikaans                                                                                                                              |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Question                | 'Jy het jou huiswerk gedoen.' Watter sin is die vraagvorm?                                                                             |
 | Option a ✔              | Het jy jou huiswerk gedoen?                                                                                                            |
-| Option b                | Jy het jou huiswerk gedoen?                                                                                                            |
+| Option b                | Jy het jou huiswerk gedoen.                                                                                                            |
 | Option c                | Jy jou huiswerk het gedoen?                                                                                                            |
 | Option d                | Gedoen jy jou huiswerk het?                                                                                                            |
 | Answer                  | Het jy jou huiswerk gedoen?                                                                                                            |
 | Hint                    | Dink aan waar die werkwoord in 'n ja-of-nee-vraag staan.                                                                               |
 | Why (after answering)   | Het jy jou huiswerk gedoen? Die werkwoord 'het' kom eerste, en die sin eindig met 'n vraagteken.                                       |
-| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 | Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 | Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 

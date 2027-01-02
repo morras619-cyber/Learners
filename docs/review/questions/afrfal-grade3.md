@@ -191,14 +191,14 @@ Written for this app, not copied from a book.
 | Hint                  | Lees elke antwoord.                     |
 | Why (after answering) | Groot en yslik beteken amper dieselfde. |
 
-### AFRFAL-G3-T1-02-28-Q3: True or false
+### AFRFAL-G3-T1-02-28-Q3v2: True or false
 
-|                       | Afrikaans                        |
-| --------------------- | -------------------------------- |
-| Question              | Vinnig en gou beteken dieselfde. |
-| Answer                | Waar                             |
-| Hint                  | Dink aan 'n vinnige hardloper.   |
-| Why (after answering) | Vinnig en gou beteken dieselfde. |
+|                       | Afrikaans                             |
+| --------------------- | ------------------------------------- |
+| Question              | Vinnig en stadig beteken dieselfde.   |
+| Answer                | Onwaar                                |
+| Hint                  | Dink aan 'n haas en 'n skilpad.       |
+| Why (after answering) | Vinnig en stadig is teenoorgesteldes. |
 
 ### AFRFAL-G3-T1-02-28-Q4: Choose one
 
@@ -411,14 +411,14 @@ The child sees the pictures without their words.
 | Hint                  | Lees elke antwoord.               |
 | Why (after answering) | Die son en die maan is anders.    |
 
-### AFRFAL-G3-T1-02-30-Q3: True or false
+### AFRFAL-G3-T1-02-30-Q3v2: True or false
 
-|                       | Afrikaans                                         |
-| --------------------- | ------------------------------------------------- |
-| Question              | Twee potlode is dieselfde ding.                   |
-| Answer                | Waar                                              |
-| Hint                  | Is 'n potlood en 'n potlood dieselfde?            |
-| Why (after answering) | 'n Potlood en 'n potlood is dieselfde soort ding. |
+|                       | Afrikaans                                                   |
+| --------------------- | ----------------------------------------------------------- |
+| Question              | Twee potlode is dieselfde soort ding.                       |
+| Answer                | Waar                                                        |
+| Hint                  | Wat doen ons met elke potlood?                              |
+| Why (after answering) | Ons skryf met albei potlode: hulle is dieselfde soort ding. |
 
 ### AFRFAL-G3-T1-02-30-Q4: Choose one
 
@@ -2588,17 +2588,17 @@ The gap is shown as `___`.
 
 ## AFRFAL-G3-T1-07-01
 
-### AFRFAL-G3-T1-07-01-Q1: Word bank
+### AFRFAL-G3-T1-07-01-Q1v2: Word bank
 
-|                       | Afrikaans                           |
-| --------------------- | ----------------------------------- |
-| Question              | Dit is ___ boek. Ek het dit gekoop. |
-| Option a ✔            | my                                  |
-| Option b              | jou                                 |
-| Option c              | hulle                               |
-| Answer                | my                                  |
-| Hint                  | Lees die sin. Watter woord pas?     |
-| Why (after answering) | Ek het dit gekoop: dit is my boek.  |
+|                       | Afrikaans                                           |
+| --------------------- | --------------------------------------------------- |
+| Question              | Die boek behoort aan my. Dit is ___ boek.           |
+| Option a ✔            | my                                                  |
+| Option b              | jou                                                 |
+| Option c              | hulle                                               |
+| Answer                | my                                                  |
+| Hint                  | Wie se boek is dit?                                 |
+| Why (after answering) | Die boek behoort aan my, dus sê ek: dit is my boek. |
 
 The gap is shown as `___`.
 
@@ -6448,19 +6448,19 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T2-06-03-Q4: Choose one
+### AFRFAL-G3-T2-06-03-Q4v2: Choose one
 
-|                       | Afrikaans                                                                   |
-| --------------------- | --------------------------------------------------------------------------- |
-| Question              | Watter een is reg?                                                          |
-| Option a ✔            | Thabo se bal                                                                |
-| Option b              | Thabo sy bal                                                                |
-| Option c              | Thabo's bal                                                                 |
-| Answer                | Thabo se bal                                                                |
-| Hint                  | Hoe wys ons in Afrikaans aan wie iets behoort?                              |
-| Why (after answering) | In Afrikaans sê ons: Thabo se bal.                                          |
-| Mix-up if b: SE_SY    | Het 'sy', 'haar' of 's gebruik waar Afrikaans 'se' gebruik om besit te wys. |
-| Mix-up if c: SE_SY    | Het 'sy', 'haar' of 's gebruik waar Afrikaans 'se' gebruik om besit te wys. |
+|                         | Afrikaans                                                                   |
+| ----------------------- | --------------------------------------------------------------------------- |
+| Question                | Watter een is reg?                                                          |
+| Option a ✔              | Thabo se bal                                                                |
+| Option b                | Thabo bal                                                                   |
+| Option c                | Thabo's bal                                                                 |
+| Answer                  | Thabo se bal                                                                |
+| Hint                    | Hoe wys ons in Afrikaans aan wie iets behoort?                              |
+| Why (after answering)   | In Afrikaans sê ons: Thabo se bal.                                          |
+| Mix-up if b: GEEN_BESIT | Het 'n sin of woord gekies wat nie wys aan wie iets behoort nie.            |
+| Mix-up if c: SE_SY      | Het 'sy', 'haar' of 's gebruik waar Afrikaans 'se' gebruik om besit te wys. |
 
 ### AFRFAL-G3-T2-06-03-Q5: Word bank
 
@@ -7077,17 +7077,17 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T2-06-09-Q2: Word bank
+### AFRFAL-G3-T2-06-09-Q2v2: Word bank
 
 |                       | Afrikaans                       |
 | --------------------- | ------------------------------- |
-| Question              | Die voël sit ___ die dak.       |
+| Question              | Die boek lê ___ die tafel.      |
 | Option a ✔            | op                              |
 | Option b              | in                              |
 | Option c              | deur                            |
 | Answer                | op                              |
 | Hint                  | Lees die sin. Watter woord pas? |
-| Why (after answering) | Die voël sit op die dak.        |
+| Why (after answering) | Die boek lê op die tafel.       |
 
 The gap is shown as `___`.
 
@@ -10309,7 +10309,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                       |
 | --------------------- | ----------------------------------------------- |
-| Question              | Wat gebeur alles nou?                           |
+| Question              | Watter sinne sê wat nou gebeur?                 |
 | Option a ✔            | Die blare val.                                  |
 | Option b              | Die wind het gewaai.                            |
 | Option c              | Die blare sal val.                              |
@@ -10907,19 +10907,19 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRFAL-G3-T3-06-07-Q5: Choose one
+### AFRFAL-G3-T3-06-07-Q5v2: Word bank
 
-|                         | Afrikaans                                                            |
-| ----------------------- | -------------------------------------------------------------------- |
-| Question                | Watter een is reg?                                                   |
-| Option a ✔              | drie koppies tee                                                     |
-| Option b                | drie tees                                                            |
-| Option c                | drie tee                                                             |
-| Answer                  | drie koppies tee                                                     |
-| Hint                    | Hoe tel ons iets wat ons nie kan tel nie?                            |
-| Why (after answering)   | Tee is ontelbaar: ons sê drie koppies tee.                           |
-| Mix-up if b: MAAT_NODIG | Het 'n ontelbare woord getel sonder 'n maateenheid (bv. twee melke). |
-| Mix-up if c: MAAT_NODIG | Het 'n ontelbare woord getel sonder 'n maateenheid (bv. twee melke). |
+|                       | Afrikaans                                                |
+| --------------------- | -------------------------------------------------------- |
+| Question              | Ma drink drie ___ tee.                                   |
+| Option a ✔            | koppies                                                  |
+| Option b              | snye                                                     |
+| Option c              | pare                                                     |
+| Answer                | koppies                                                  |
+| Hint                  | Waaruit drink ons tee?                                   |
+| Why (after answering) | Tee is ontelbaar. Ons tel die koppies: drie koppies tee. |
+
+The gap is shown as `___`.
 
 ### AFRFAL-G3-T3-06-07-Q6: True or false
 
@@ -11429,17 +11429,17 @@ The gap is shown as `___`.
 | Hint                  | Wat kom ná kalmer?     |
 | Why (after answering) | Kalm, kalmer, kalmste. |
 
-### AFRFAL-G3-T4-02-34-Q2: Word bank
+### AFRFAL-G3-T4-02-34-Q2v2: Word bank
 
-|                       | Afrikaans                       |
-| --------------------- | ------------------------------- |
-| Question              | Ons ___ in die natuur.          |
-| Option a ✔            | stap                            |
-| Option b              | slaap                           |
-| Option c              | skryf                           |
-| Answer                | stap                            |
-| Hint                  | Lees die sin. Watter woord pas? |
-| Why (after answering) | Ons stap in die natuur.         |
+|                       | Afrikaans                           |
+| --------------------- | ----------------------------------- |
+| Question              | Ons trek stapskoene aan en ___ ver. |
+| Option a ✔            | stap                                |
+| Option b              | slaap                               |
+| Option c              | skryf                               |
+| Answer                | stap                                |
+| Hint                  | Lees die sin. Watter woord pas?     |
+| Why (after answering) | Met stapskoene aan stap ons ver.    |
 
 The gap is shown as `___`.
 
@@ -13574,16 +13574,16 @@ The gap is shown as `___`.
 | Hint                  | Lees elke antwoord.                               |
 | Why (after answering) | Die is vir 'n bepaalde ding; 'n is vir enige een. |
 
-### AFRFAL-G3-T4-06-02-Q3: Word bank
+### AFRFAL-G3-T4-06-02-Q3v2: Word bank
 
-|                       | Afrikaans                                                 |
-| --------------------- | --------------------------------------------------------- |
-| Question              | ___ hond van ons buurman blaf.                            |
-| Option a ✔            | Die                                                       |
-| Option b              | 'n                                                        |
-| Answer                | Die                                                       |
-| Hint                  | Lees die sin. Watter woord pas?                           |
-| Why (after answering) | Ons praat van 'n bepaalde hond: die hond van ons buurman. |
+|                       | Afrikaans                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| Question              | Ons buurman het een hond. ___ hond se naam is Wagter.         |
+| Option a ✔            | Die                                                           |
+| Option b              | 'n                                                            |
+| Answer                | Die                                                           |
+| Hint                  | Weet ons van watter hond ons praat?                           |
+| Why (after answering) | Ons weet van watter hond ons praat: die hond van ons buurman. |
 
 The gap is shown as `___`.
 
@@ -14286,19 +14286,19 @@ The gap is shown as `___`.
 | Hint                  | Kan ons 'n getal voor die woord sit?                       |
 | Why (after answering) | Melk en suiker is ontelbaar. Ons kan skoene en lepels tel. |
 
-### AFRFAL-G3-T4-06-08-Q7: Choose one
+### AFRFAL-G3-T4-06-08-Q7v2: Word bank
 
-|                         | Afrikaans                                                            |
-| ----------------------- | -------------------------------------------------------------------- |
-| Question                | Hoe tel ons water?                                                   |
-| Option a                | twee waters                                                          |
-| Option b ✔              | twee bottels water                                                   |
-| Option c                | twee water                                                           |
-| Answer                  | twee bottels water                                                   |
-| Hint                    | Hoe tel ons iets wat ons nie kan tel nie?                            |
-| Why (after answering)   | Ons tel water met bottels: twee bottels water.                       |
-| Mix-up if a: MAAT_NODIG | Het 'n ontelbare woord getel sonder 'n maateenheid (bv. twee melke). |
-| Mix-up if c: MAAT_NODIG | Het 'n ontelbare woord getel sonder 'n maateenheid (bv. twee melke). |
+|                       | Afrikaans                                                    |
+| --------------------- | ------------------------------------------------------------ |
+| Question              | Ben koop twee ___ water.                                     |
+| Option a              | snye                                                         |
+| Option b ✔            | bottels                                                      |
+| Option c              | pare                                                         |
+| Answer                | bottels                                                      |
+| Hint                  | Waarin koop ons water?                                       |
+| Why (after answering) | Water is ontelbaar. Ons tel die bottels: twee bottels water. |
+
+The gap is shown as `___`.
 
 ### AFRFAL-G3-T4-06-08-Q8: Match
 

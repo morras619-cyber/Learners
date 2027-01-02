@@ -2968,11 +2968,11 @@ The gap is shown as `___`.
 | Mix-up if c: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 | Mix-up if d: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 
-### AFRHL-G5-T2-04-04-Q4: Choose one
+### AFRHL-G5-T2-04-04-Q4v2: Choose one
 
 |                                        | Afrikaans                                                                                                                        |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Question                               | Verander na direkte rede: Pa sê dat hy laat sal wees.                                                                            |
+| Question                               | Pa praat oor homself: Pa sê dat hy laat sal wees. Watter sin is die direkte rede?                                                |
 | Option a ✔                             | Pa sê: "Ek sal laat wees."                                                                                                       |
 | Option b                               | Pa sê: "Hy sal laat wees."                                                                                                       |
 | Option c                               | Pa sê: Ek sal laat wees.                                                                                                         |
@@ -3632,19 +3632,18 @@ The gap is shown as `___`.
 | Mix-up if c: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 | Mix-up if d: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 
-### AFRHL-G5-T3-04-01-Q2: Choose one
+### AFRHL-G5-T3-04-01-Q2v2: Choose one
 
 |                         | Afrikaans                                                                                                                     |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Question                | Maak 'n vraagsin van: Lebo het haar huiswerk gedoen.                                                                          |
 | Option a ✔              | Het Lebo haar huiswerk gedoen?                                                                                                |
-| Option b                | Lebo het haar huiswerk gedoen?                                                                                                |
+| Option b                | Lebo het haar huiswerk gedoen.                                                                                                |
 | Option c                | Het Lebo haar huiswerk gedoen.                                                                                                |
 | Option d                | Lebo haar huiswerk gedoen het?                                                                                                |
 | Answer                  | Het Lebo haar huiswerk gedoen?                                                                                                |
 | Hint                    | Die werkwoord 'het' kom eerste, en die sin eindig met 'n vraagteken.                                                          |
 | Why (after answering)   | Het Lebo haar huiswerk gedoen? Die werkwoord staan voor, met 'n vraagteken aan die einde.                                     |
-| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 
 ### AFRHL-G5-T3-04-01-Q3: True or false
@@ -3894,18 +3893,18 @@ The gap is shown as `___`.
 | Mix-up if c: COMPOUND_DERIVATIVE_MIXED | Verwar 'n samestelling (twee woorde saam, bv. voetbal) en 'n afleiding ('n woord met 'n voor- of agtervoegsel, bv. vriendskap). |
 | Mix-up if d: COMPOUND_DERIVATIVE_MIXED | Verwar 'n samestelling (twee woorde saam, bv. voetbal) en 'n afleiding ('n woord met 'n voor- of agtervoegsel, bv. vriendskap). |
 
-### AFRHL-G5-T3-04-02-Q5: Choose one
+### AFRHL-G5-T3-04-02-Q5v2: Choose one
 
 |                              | Afrikaans                                                                                                                                           |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                     | Wat is die basisvorm van die woord 'onveiligheid'?                                                                                                  |
+| Question                     | Haal al die voor- en agtervoegsels van 'onveiligheid' af. Watter woord bly oor?                                                                     |
 | Option a                     | onveilig                                                                                                                                            |
 | Option b ✔                   | veilig                                                                                                                                              |
 | Option c                     | veiligheid                                                                                                                                          |
 | Option d                     | heid                                                                                                                                                |
 | Answer                       | veilig                                                                                                                                              |
-| Hint                         | Haal die voorvoegsel en die agtervoegsel weg.                                                                                                       |
-| Why (after answering)        | On- + veilig + -heid: as die voorvoegsel on- en die agtervoegsel -heid weg is, bly die basisvorm 'veilig' oor.                                      |
+| Hint                         | Watter deel staan voor, en watter deel staan agter?                                                                                                 |
+| Why (after answering)        | On- + veilig + -heid: sonder die voorvoegsel on- en die agtervoegsel -heid bly 'veilig' oor.                                                        |
 | Mix-up if a: BASE_FORM_MIXED | Hou 'n voor- of agtervoegsel aan die woord wanneer die basisvorm (die woord sonder affikse) gevra word.                                             |
 | Mix-up if c: BASE_FORM_MIXED | Hou 'n voor- of agtervoegsel aan die woord wanneer die basisvorm (die woord sonder affikse) gevra word.                                             |
 | Mix-up if d: AFFIX_MIXED     | Verwar voorvoegsels (voor die woord, bv. on-, her-) en agtervoegsels (agter die woord, bv. -heid, -skap), of neem 'n samestelling vir 'n afleiding. |
@@ -4014,21 +4013,21 @@ The gap is shown as `___`.
 | Hint                  | Begin by die hoofletter. Waar staan die werkwoorde ná 'dat'?                       |
 | Why (after answering) | Juffrou sê dat ons die boek moet lees: ná 'dat' skuif die werkwoorde na die einde. |
 
-### AFRHL-G5-T3-04-03-Q5: Choose one
+### AFRHL-G5-T3-04-03-Q5v2: Choose one
 
-|                         | Afrikaans                                                                                                                     |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Question                | Watter sin het die korrekte woordorde?                                                                                        |
-| Option a ✔              | Ons gaan môre met die bus skool toe.                                                                                          |
-| Option b                | Ons gaan skool toe môre met die bus.                                                                                          |
-| Option c                | Ons gaan met die bus môre skool toe.                                                                                          |
-| Option d                | Môre ons gaan met die bus skool toe.                                                                                          |
-| Answer                  | Ons gaan môre met die bus skool toe.                                                                                          |
-| Hint                    | Onthou die volgorde: tyd, wyse, plek.                                                                                         |
-| Why (after answering)   | Ons gaan môre (tyd) met die bus (wyse) skool toe (plek). As 'môre' voor staan, moet 'gaan' direk daarna kom.                  |
-| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
-| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
-| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+|                         | Afrikaans                                                                                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Watter sin het die korrekte woordorde?                                                                                                             |
+| Option a ✔              | Ons gaan môre met die bus skool toe.                                                                                                               |
+| Option b                | Ons môre gaan met die bus skool toe.                                                                                                               |
+| Option c                | Ons met die bus gaan môre skool toe.                                                                                                               |
+| Option d                | Môre ons gaan met die bus skool toe.                                                                                                               |
+| Answer                  | Ons gaan môre met die bus skool toe.                                                                                                               |
+| Hint                    | Kyk eers waar die werkwoord 'gaan' staan: dit is die tweede deel van die sin.                                                                      |
+| Why (after answering)   | Die werkwoord 'gaan' staan tweede. Dan kom tyd (môre), wyse (met die bus) en plek (skool toe). As 'môre' voor staan, moet 'gaan' direk daarna kom. |
+| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat').                      |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat').                      |
+| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat').                      |
 
 ### AFRHL-G5-T3-04-03-Q6: True or false
 
@@ -5096,19 +5095,18 @@ The gap is shown as `___`.
 | Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
 
-### AFRHL-G5-T4-04-03-Q6: Choose one
+### AFRHL-G5-T4-04-03-Q6v2: Choose one
 
 |                                | Afrikaans                                                                                                                     |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
 | Question                       | Verander na die vraagvorm: Die trein vertrek om agtuur.                                                                       |
-| Option a                       | Die trein vertrek om agtuur?                                                                                                  |
+| Option a                       | Die trein vertrek om agtuur.                                                                                                  |
 | Option b ✔                     | Vertrek die trein om agtuur?                                                                                                  |
 | Option c                       | Vertrek die trein om agtuur.                                                                                                  |
 | Option d                       | Om agtuur die trein vertrek?                                                                                                  |
 | Answer                         | Vertrek die trein om agtuur?                                                                                                  |
 | Hint                           | In 'n vraag sonder vraagwoord verskuif die werkwoord.                                                                         |
 | Why (after answering)          | Die werkwoord 'vertrek' skuif na voor, en die vraag eindig met 'n vraagteken.                                                 |
-| Mix-up if a: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if c: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, kommapunt, aanhalingstekens) en waar elkeen kom.    |
 | Mix-up if d: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 

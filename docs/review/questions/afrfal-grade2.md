@@ -1388,18 +1388,18 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
-### AFRFAL-G2-T1-05-04-Q6: Choose one
+### AFRFAL-G2-T1-05-04-Q6v2: Choose one
 
 |                              | Afrikaans                                             |
 | ---------------------------- | ----------------------------------------------------- |
 | Question                     | Met watter klank eindig dit?                          |
-| Picture                      | 🐀 rot                                                |
+| Picture                      | 🐈 kat                                                |
 | Option a ✔                   | t                                                     |
-| Option b                     | r                                                     |
-| Option c                     | o                                                     |
+| Option b                     | k                                                     |
+| Option c                     | a                                                     |
 | Answer                       | t                                                     |
 | Hint                         | Sê die prent se naam stadig.                          |
-| Why (after answering)        | R-o-t: rot eindig met t.                              |
+| Why (after answering)        | K-a-t: kat eindig met t.                              |
 | Mix-up if b: START_END_MIXED | Verwar die begin-, middel- en eindklank van 'n woord. |
 | Mix-up if c: START_END_MIXED | Verwar die begin-, middel- en eindklank van 'n woord. |
 
@@ -9654,20 +9654,19 @@ The gap is shown as `___`.
 | Hint                  | Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt. |
 | Why (after answering) | Ons kyk na 'n video.                                                    |
 
-### AFRFAL-G2-T4-06-07-Q3: Put in order
+### AFRFAL-G2-T4-06-07-Q3v2: Put in order
 
 |                       | Afrikaans                                                               |
 | --------------------- | ----------------------------------------------------------------------- |
 | Question              | Sit die woorde in volgorde.                                             |
 | Option a (place 1)    | Sipho                                                                   |
-| Option b (place 2)    | stuur                                                                   |
-| Option c (place 3)    | vir                                                                     |
-| Option d (place 4)    | haar                                                                    |
-| Option e (place 5)    | 'n                                                                      |
-| Option f (place 6)    | boodskap.                                                               |
-| Answer                | Sipho → stuur → vir → haar → 'n → boodskap.                             |
+| Option b (place 2)    | kry                                                                     |
+| Option c (place 3)    | 'n                                                                      |
+| Option d (place 4)    | nuwe                                                                    |
+| Option e (place 5)    | foon.                                                                   |
+| Answer                | Sipho → kry → 'n → nuwe → foon.                                         |
 | Hint                  | Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt. |
-| Why (after answering) | Sipho stuur vir haar 'n boodskap.                                       |
+| Why (after answering) | Sipho kry 'n nuwe foon.                                                 |
 
 ### AFRFAL-G2-T4-06-07-Q4: Put in order
 

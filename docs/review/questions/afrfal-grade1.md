@@ -2206,15 +2206,15 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
-### AFRFAL-G1-T1-04-07-Q5: True or false
+### AFRFAL-G1-T1-04-07-Q5v2: True or false
 
 |                                   | Afrikaans                                             |
 | --------------------------------- | ----------------------------------------------------- |
 | Question                          | Dit begin met s.                                      |
-| Picture                           | 🧦 sokkies                                            |
+| Picture                           | ☀️ son                                                |
 | Answer                            | Waar                                                  |
 | Hint                              | Sê die prent se naam stadig. Wat is die eerste klank? |
-| Why (after answering)             | Sokkies begin met s.                                  |
+| Why (after answering)             | Son begin met s.                                      |
 | Mix-up if false: ANDER_BEGINKLANK | Het 'n woord gekies wat met 'n ander klank begin.     |
 
 The child sees the pictures without their words.
@@ -4876,15 +4876,15 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
-### AFRFAL-G1-T2-04-02-Q3: True or false
+### AFRFAL-G1-T2-04-02-Q3v2: True or false
 
 |                       | Afrikaans                                             |
 | --------------------- | ----------------------------------------------------- |
 | Question              | Dit begin met p.                                      |
-| Picture               | 🍳 pan                                                |
+| Picture               | ✏️ potlood                                            |
 | Answer                | Waar                                                  |
 | Hint                  | Sê die prent se naam stadig. Wat is die eerste klank? |
-| Why (after answering) | Pan begin met p.                                      |
+| Why (after answering) | Potlood begin met p.                                  |
 
 The child sees the pictures without their words.
 
@@ -8947,17 +8947,17 @@ The child sees the pictures without their words.
 | Mix-up if b: MEERVOUD_EEN | Het die woord vir net een gekies, nie vir meer as een nie. |
 | Mix-up if c: MEERVOUD_E   | Het -e gebruik waar die woord -s kry.                      |
 
-### AFRFAL-G1-T3-04-08-Q5: Choose one
+### AFRFAL-G1-T3-04-08-Q5v2: Choose one
 
 |                           | Afrikaans                                                  |
 | ------------------------- | ---------------------------------------------------------- |
-| Question                  | Een piering, twee ...                                      |
-| Option a                  | pieringe                                                   |
-| Option b ✔                | pierings                                                   |
-| Option c                  | piering                                                    |
-| Answer                    | pierings                                                   |
+| Question                  | Een lepel, twee ...                                        |
+| Option a                  | lepele                                                     |
+| Option b ✔                | lepels                                                     |
+| Option c                  | lepel                                                      |
+| Answer                    | lepels                                                     |
 | Hint                      | Hoe sê ons dit as daar meer as een is?                     |
-| Why (after answering)     | Een piering, twee pierings.                                |
+| Why (after answering)     | Een lepel, twee lepels.                                    |
 | Mix-up if a: MEERVOUD_E   | Het -e gebruik waar die woord -s kry.                      |
 | Mix-up if c: MEERVOUD_EEN | Het die woord vir net een gekies, nie vir meer as een nie. |
 

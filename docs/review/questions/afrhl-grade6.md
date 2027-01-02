@@ -3338,12 +3338,13 @@ The gap is shown as `___`.
 | Hint                  | Dink aan wie of wat die frase beskryf.                                                                                   |
 | Why (after answering) | iemand wat boeke skryf: skrywer; 'n plek waar jy boeke leen: biblioteek; iemand wat 'n vliegtuig vlieg: vlieënier.       |
 
-### AFRHL-G6-T3-04-02-Q3: Spell it
+### AFRHL-G6-T3-04-02-Q3v2: Spell it
 
 |                       | Afrikaans                                                                            |
 | --------------------- | ------------------------------------------------------------------------------------ |
 | Question              | Skryf een woord vir: 'n boek met die betekenisse van woorde in alfabetiese volgorde. |
 | Answer                | woordeboek                                                                           |
+| Also accepted         | leksikon                                                                             |
 | Hint                  | Watter boek gebruik leerders om op te soek wat 'n woord beteken?                     |
 | Why (after answering) | 'n Woordeboek gee die betekenisse van woorde in alfabetiese volgorde.                |
 
@@ -4490,11 +4491,11 @@ The gap is shown as `___`.
 | Hint                  | Sê elke woord hardop.                                       |
 | Why (after answering) | woef - hond, miaau - kat, kwaak - padda, koekelekoe - haan. |
 
-### AFRHL-G6-T4-04-02-Q4: Choose one
+### AFRHL-G6-T4-04-02-Q4v2: Choose one
 
 |                                        | Afrikaans                                                                                                                              |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                               | Zanele sê dat sy die pap gaan kook. Watter sin is die direkte rede?                                                                    |
+| Question                               | Zanele praat oor haarself: Zanele sê dat sy die pap gaan kook. Watter sin is die direkte rede?                                         |
 | Option a ✔                             | Zanele sê: "Ek gaan die pap kook."                                                                                                     |
 | Option b                               | Zanele sê: "Sy gaan die pap kook."                                                                                                     |
 | Option c                               | Zanele sê dat ek die pap gaan kook.                                                                                                    |

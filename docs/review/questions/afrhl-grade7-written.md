@@ -231,12 +231,12 @@ Rules: spelling slips go to the parent.
 
 ### AFRHL-G7-T1-04-03-W1: Typed word (marked by the app), 1 mark
 
-|                        | Afrikaans                                             |
-| ---------------------- | ----------------------------------------------------- |
-| Question               | Gee die teenoorgestelde (antoniem) van “vriendelik”.  |
-| Model answer           | onvriendelik                                          |
-| Marking points         | 1. onvriendelik                                       |
-| Accepted typed answers | onvriendelik; ongeskik; nors; kwaai; stuurs; onbeskof |
+|                        | Afrikaans                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| Question               | Gee die teenoorgestelde (antoniem) van “vriendelik”.                          |
+| Model answer           | onvriendelik                                                                  |
+| Marking points         | 1. onvriendelik                                                               |
+| Accepted typed answers | onvriendelik; ongeskik; nors; kwaai; stuurs; onbeskof; bitsig; nukkerig; suur |
 
 Marking points in English for the parent: 1. onvriendelik (unfriendly)
 
@@ -554,12 +554,12 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 ### AFRHL-G7-T3-04-04-W1: Typed word (marked by the app), 1 mark
 
-|                        | Afrikaans                                          |
-| ---------------------- | -------------------------------------------------- |
-| Question               | Gee een woord vir: iemand wat 'n vuurtoring oppas. |
-| Model answer           | vuurtoringwagter                                   |
-| Marking points         | 1. vuurtoringwagter                                |
-| Accepted typed answers | vuurtoringwagter; vuurtoringwag; ligwagter         |
+|                        | Afrikaans                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| Question               | Gee een woord vir: iemand wat 'n vuurtoring oppas.                                  |
+| Model answer           | vuurtoringwagter                                                                    |
+| Marking points         | 1. vuurtoringwagter                                                                 |
+| Accepted typed answers | vuurtoringwagter; vuurtoringwag; ligwagter; vuurtoringopsigter; vuurtoringbewaarder |
 
 Marking points in English for the parent: 1. vuurtoringwagter (lighthouse keeper)
 

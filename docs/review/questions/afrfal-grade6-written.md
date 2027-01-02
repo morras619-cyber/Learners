@@ -192,7 +192,7 @@ Rules: spelling counts; a different single word is marked wrong.
 
 Marking points in English for the parent: 1. Writes “toet-toet”
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## AFRFAL-G6-T2-02-01
 

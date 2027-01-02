@@ -592,12 +592,12 @@ Rules: spelling slips go to the parent.
 
 ### AFRFAL-G7-T4-04-04-W2: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
-|                        | Afrikaans                                                         |
-| ---------------------- | ----------------------------------------------------------------- |
-| Question               | Maak 'n vraag van die sin: “Anele neem die flitslig.”             |
-| Model answer           | Neem Anele die flitslig?                                          |
-| Marking points         | 1. Neem Anele die flitslig?                                       |
-| Accepted typed answers | Neem Anele die flitslig?; Wat neem Anele?; Wie neem die flitslig? |
+|                        | Afrikaans                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Question               | Maak 'n vraag van die sin: “Anele neem die flitslig.”                                                                               |
+| Model answer           | Neem Anele die flitslig?                                                                                                            |
+| Marking points         | 1. Neem Anele die flitslig?                                                                                                         |
+| Accepted typed answers | Neem Anele die flitslig?; Wat neem Anele?; Wie neem die flitslig?; Hoekom neem Anele die flitslig?; Waarom neem Anele die flitslig? |
 
 Marking points in English for the parent: 1. Does Anele take the torch?
 

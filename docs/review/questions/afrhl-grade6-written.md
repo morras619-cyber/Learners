@@ -167,12 +167,12 @@ Rules: spelling counts; a different single word is marked wrong.
 
 ### AFRHL-G6-T1-04-03-W1: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
-|                        | Afrikaans                                             |
-| ---------------------- | ----------------------------------------------------- |
-| Question               | Skryf in die indirekte rede: "Ek is moeg," sê Amahle. |
-| Model answer           | Amahle sê dat sy moeg is.                             |
-| Marking points         | 1. Amahle sê (dat) sy moeg is.                        |
-| Accepted typed answers | Amahle sê dat sy moeg is.; Amahle sê sy is moeg.      |
+|                        | Afrikaans                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Question               | Skryf in die indirekte rede: "Ek is moeg," sê Amahle.                                                          |
+| Model answer           | Amahle sê dat sy moeg is.                                                                                      |
+| Marking points         | 1. Amahle sê (dat) sy moeg is.                                                                                 |
+| Accepted typed answers | Amahle sê dat sy moeg is.; Amahle sê sy is moeg.; Amahle het gesê dat sy moeg is.; Amahle het gesê sy is moeg. |
 
 Marking points in English for the parent: 1. Amahle sê (dat) sy moeg is. (reported speech: "sy", verb at the end after "dat")
 
@@ -187,7 +187,7 @@ Rules: spelling counts.
 | Question               | Skryf die antoniem (teenoorgestelde) van "oud". |
 | Model answer           | jonk                                            |
 | Marking points         | 1. Skryf “jonk”                                 |
-| Accepted typed answers | jonk; nuut                                      |
+| Accepted typed answers | jonk; nuut; modern; jeugdig                     |
 
 Marking points in English for the parent: 1. Writes “jonk”
 
@@ -439,12 +439,12 @@ Rules: spelling counts.
 
 ### AFRHL-G6-T3-04-02-W1: Typed word (marked by the app), 1 mark
 
-|                        | Afrikaans                                    |
-| ---------------------- | -------------------------------------------- |
-| Question               | Skryf een woord vir: iemand wat boeke skryf. |
-| Model answer           | skrywer                                      |
-| Marking points         | 1. Skryf “skrywer”                           |
-| Accepted typed answers | skrywer; outeur; skryfster                   |
+|                        | Afrikaans                                             |
+| ---------------------- | ----------------------------------------------------- |
+| Question               | Skryf een woord vir: iemand wat boeke skryf.          |
+| Model answer           | skrywer                                               |
+| Marking points         | 1. Skryf “skrywer”                                    |
+| Accepted typed answers | skrywer; outeur; skryfster; boekskrywer; romanskrywer |
 
 Marking points in English for the parent: 1. Writes “skrywer”
 
@@ -531,7 +531,7 @@ Rules: the later marks count only if the first point is right.
 | Question               | Skryf een voorbeeld van onomatopee (klanknabootsing) uit die gedig. |
 | Model answer           | drup                                                                |
 | Marking points         | 1. Skryf “drup”                                                     |
-| Accepted typed answers | drup; klap; woe-oe                                                  |
+| Accepted typed answers | drup; klap; woe-oe; dreun                                           |
 
 Marking points in English for the parent: 1. Writes “drup”
 

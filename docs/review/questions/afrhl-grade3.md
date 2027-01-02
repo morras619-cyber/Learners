@@ -5252,14 +5252,14 @@ The gap is shown as `___`.
 | Hint                  | Die ng word nk.                    |
 | Why (after answering) | Garing word garinkie: ga-rin-kie.  |
 
-### AFRHL-G3-T3-02-05-Q6: True or false
+### AFRHL-G3-T3-02-05-Q6v2: True or false
 
-|                       | Afrikaans                                        |
-| --------------------- | ------------------------------------------------ |
-| Question              | Die verkleinwoord van leerling is leerlinkie.    |
-| Answer                | Waar                                             |
-| Hint                  | Leer-ling het twee lettergrepe en eindig op -ng. |
-| Why (after answering) | Leerling word leerlinkie.                        |
+|                       | Afrikaans                                      |
+| --------------------- | ---------------------------------------------- |
+| Question              | Die verkleinwoord van horing is horinkie.      |
+| Answer                | Waar                                           |
+| Hint                  | Ho-ring het twee lettergrepe en eindig op -ng. |
+| Why (after answering) | Horing word horinkie.                          |
 
 ### AFRHL-G3-T3-02-05-Q7: Choose one
 
@@ -7782,14 +7782,14 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRHL-G3-T4-02-03-Q4: Word bank
+### AFRHL-G3-T4-02-03-Q4v2: Word bank
 
 |                       | Afrikaans                                                  |
 | --------------------- | ---------------------------------------------------------- |
 | Question              | Die ___ wapper in die wind.                                |
 | Option a ✔            | vlae                                                       |
 | Option b              | vlaë                                                       |
-| Option c              | vlagge                                                     |
+| Option c              | vlags                                                      |
 | Answer                | vlae                                                       |
 | Hint                  | Een vlag, baie ... Hierdie woord kry nie 'n deelteken nie. |
 | Why (after answering) | Vlae kry nie 'n deelteken nie.                             |
@@ -8831,17 +8831,17 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### AFRHL-G3-T4-04-08-Q5: Word bank
+### AFRHL-G3-T4-04-08-Q5v2: Word bank
 
-|                       | Afrikaans                                          |
-| --------------------- | -------------------------------------------------- |
-| Question              | Mpho vee die vloer ___ Kagiso was die skottelgoed. |
-| Option a ✔            | en                                                 |
-| Option b              | want                                               |
-| Option c              | omdat                                              |
-| Answer                | en                                                 |
-| Hint                  | Albei kinders werk.                                |
-| Why (after answering) | En voeg twee dinge saam wat albei gebeur.          |
+|                       | Afrikaans                                           |
+| --------------------- | --------------------------------------------------- |
+| Question              | Ek het 'n broer ___ ek het ook 'n suster.           |
+| Option a ✔            | en                                                  |
+| Option b              | of                                                  |
+| Option c              | omdat                                               |
+| Answer                | en                                                  |
+| Hint                  | Kyk na die woord 'ook'.                             |
+| Why (after answering) | En voeg twee dinge saam: 'n broer en ook 'n suster. |
 
 The gap is shown as `___`.
 

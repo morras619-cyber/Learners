@@ -1601,15 +1601,15 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
-### AFRHL-G1-T2-03-04-Q7: True or false
+### AFRHL-G1-T2-03-04-Q7v2: True or false
 
 |                                | Afrikaans                                                                                         |
 | ------------------------------ | ------------------------------------------------------------------------------------------------- |
 | Question                       | Dit eindig met g.                                                                                 |
-| Picture                        | ⚡ weerlig                                                                                        |
+| Picture                        | 👁️ oog                                                                                            |
 | Answer                         | Waar                                                                                              |
 | Hint                           | Sê die prent se naam stadig. Wat is die laaste klank?                                             |
-| Why (after answering)          | Weerlig eindig met g.                                                                             |
+| Why (after answering)          | Oog eindig met g.                                                                                 |
 | Mix-up if false: KLANK_POSISIE | Is nog nie seker of die klank aan die begin, in die middel of aan die einde van die woord is nie. |
 
 The child sees the pictures without their words.
@@ -2440,15 +2440,15 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
-### AFRHL-G1-T2-03-11-Q8: True or false
+### AFRHL-G1-T2-03-11-Q8v2: True or false
 
 |                                | Afrikaans                                                                                         |
 | ------------------------------ | ------------------------------------------------------------------------------------------------- |
 | Question                       | Die r is aan die begin.                                                                           |
-| Picture                        | 🐀 rot                                                                                            |
+| Picture                        | 💍 ring                                                                                           |
 | Answer                         | Waar                                                                                              |
 | Hint                           | Sê die prent se naam stadig. Luister na elke klank.                                               |
-| Why (after answering)          | Rot begin met r.                                                                                  |
+| Why (after answering)          | Ring begin met r.                                                                                 |
 | Mix-up if false: KLANK_POSISIE | Is nog nie seker of die klank aan die begin, in die middel of aan die einde van die woord is nie. |
 
 The child sees the pictures without their words.
@@ -5023,15 +5023,15 @@ The gap is shown as `___`.
 | Mix-up if a: KLANK_VOLGORDE | Het die regte klanke, maar in 'n ander volgorde.                       |
 | Mix-up if b: WOORDFAMILIE   | Het 'n woord uit 'n ander woordfamilie (met 'n ander rymklank) gekies. |
 
-### AFRHL-G1-T3-03-01-Q8: True or false
+### AFRHL-G1-T3-03-01-Q8v2: True or false
 
 |                                | Afrikaans                                                                                         |
 | ------------------------------ | ------------------------------------------------------------------------------------------------- |
 | Question                       | Die a is in die middel.                                                                           |
-| Picture                        | 🍳 pan                                                                                            |
+| Picture                        | 🐈 kat                                                                                            |
 | Answer                         | Waar                                                                                              |
-| Hint                           | Sê die prent se naam stadig: p-a-n.                                                               |
-| Why (after answering)          | Pan: p-a-n. Die a is in die middel.                                                               |
+| Hint                           | Sê die prent se naam stadig: k-a-t.                                                               |
+| Why (after answering)          | Kat: k-a-t. Die a is in die middel.                                                               |
 | Mix-up if false: KLANK_POSISIE | Is nog nie seker of die klank aan die begin, in die middel of aan die einde van die woord is nie. |
 
 The child sees the pictures without their words.
@@ -6752,18 +6752,18 @@ The gap is shown as `___`.
 | Why (after answering)       | 'n Hond het hondevoer en skoon water nodig, nie lekkers nie. |
 | Mix-up if true: TROETELDIER | Is nog nie seker hoe ons vir 'n troeteldier sorg nie.        |
 
-### AFRHL-G1-T3-04-06-Q8: Put in order
+### AFRHL-G1-T3-04-06-Q8v2: Choose one
 
-|                       | Afrikaans                                                                     |
-| --------------------- | ----------------------------------------------------------------------------- |
-| Passage               | nina-hond                                                                     |
-| Question              | Sit die storie in volgorde.                                                   |
-| Option a (place 3)    | Sy borsel sy hare.                                                            |
-| Option b (place 1)    | Nina kry 'n hondjie.                                                          |
-| Option c (place 2)    | Sy stap saam met hom in die park.                                             |
-| Answer                | Nina kry 'n hondjie. → Sy stap saam met hom in die park. → Sy borsel sy hare. |
-| Hint                  | Wat het eerste gebeur?                                                        |
-| Why (after answering) | Nina kry 'n hondjie, stap met hom in die park en borsel dan sy hare.          |
+|                       | Afrikaans                                      |
+| --------------------- | ---------------------------------------------- |
+| Passage               | nina-hond                                      |
+| Question              | Wat gebeur eerste?                             |
+| Option a              | Sy borsel sy hare.                             |
+| Option b ✔            | Nina kry 'n hondjie.                           |
+| Option c              | Sy stap saam met hom in die park.              |
+| Answer                | Nina kry 'n hondjie.                           |
+| Hint                  | Lees die eerste sin weer.                      |
+| Why (after answering) | Eers kry Nina 'n hondjie. Dan sorg sy vir hom. |
 
 ## AFRHL-G1-T3-04-07
 

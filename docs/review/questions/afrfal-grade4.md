@@ -1987,18 +1987,18 @@ The gap is shown as `___`.
 | Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.              |
 | Mix-up if c: NEGATION_WORD    | Gebruik nie die ontkenningswoord wat by die sin pas nie (bv. altyd - nooit, iemand - niemand, iets - niks). |
 
-### AFRFAL-G4-T1-04-05-Q6: Choose one
+### AFRFAL-G4-T1-04-05-Q6v2: Choose one
 
 |                         | Afrikaans                                                                                                                              |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Question                | Watter sin het die woorde in die regte volgorde?                                                                                       |
 | Option a ✔              | Ons swem Saterdag lekker in die dam.                                                                                                   |
-| Option b                | Ons swem in die dam lekker Saterdag.                                                                                                   |
-| Option c                | Ons swem lekker Saterdag in die dam.                                                                                                   |
-| Option d                | Ons swem in die dam Saterdag lekker.                                                                                                   |
+| Option b                | Saterdag ons swem lekker in die dam.                                                                                                   |
+| Option c                | Ons Saterdag swem lekker in die dam.                                                                                                   |
+| Option d                | Lekker ons swem Saterdag in die dam.                                                                                                   |
 | Answer                  | Ons swem Saterdag lekker in die dam.                                                                                                   |
-| Hint                    | Ná die werkwoord volg die bywoorde in 'n vaste volgorde. Watter soort bywoord kom eerste?                                              |
-| Why (after answering)   | Ná die werkwoord kom tyd (Saterdag), dan wyse (lekker), dan plek (in die dam).                                                         |
+| Hint                    | Die werkwoord is die tweede deel van die sin. Waar staan 'swem'?                                                                       |
+| Why (after answering)   | Die werkwoord 'swem' staan tweede. Daarna kom tyd (Saterdag), wyse (lekker) en plek (in die dam).                                      |
 | Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 | Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 | Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
@@ -3904,18 +3904,18 @@ The gap is shown as `___`.
 
 ## AFRFAL-G4-T3-04-02
 
-### AFRFAL-G4-T3-04-02-Q1: Choose one
+### AFRFAL-G4-T3-04-02-Q1v2: Choose one
 
-|                       | Afrikaans                                                                |
-| --------------------- | ------------------------------------------------------------------------ |
-| Question              | Wat is die basisvorm van 'onvriendelik'?                                 |
-| Option a ✔            | vriend                                                                   |
-| Option b              | on                                                                       |
-| Option c              | elik                                                                     |
-| Option d              | vriendelik                                                               |
-| Answer                | vriend                                                                   |
-| Hint                  | Haal die voorvoegsel en die agtervoegsel af. Wat bly oor?                |
-| Why (after answering) | Vriend is die basisvorm. On- is 'n voorvoegsel en -elik 'n agtervoegsel. |
+|                       | Afrikaans                                                                       |
+| --------------------- | ------------------------------------------------------------------------------- |
+| Question              | Haal al die voor- en agtervoegsels van 'onvriendelik' af. Watter woord bly oor? |
+| Option a ✔            | vriend                                                                          |
+| Option b              | on                                                                              |
+| Option c              | elik                                                                            |
+| Option d              | vriendelik                                                                      |
+| Answer                | vriend                                                                          |
+| Hint                  | Watter deel staan voor, en watter deel staan agter?                             |
+| Why (after answering) | Vriend bly oor. On- is 'n voorvoegsel en -elik 'n agtervoegsel.                 |
 
 ### AFRFAL-G4-T3-04-02-Q2: Match
 
@@ -3980,11 +3980,11 @@ The gap is shown as `___`.
 | Mix-up if b: MEANING_RELATED | Kies 'n woord wat by die onderwerp pas, maar nie die betekenis het waarna die vraag vra nie.   |
 | Mix-up if c: MEANING_RELATED | Kies 'n woord wat by die onderwerp pas, maar nie die betekenis het waarna die vraag vra nie.   |
 
-### AFRFAL-G4-T3-04-02-Q6: Choose one
+### AFRFAL-G4-T3-04-02-Q6v2: Choose one
 
 |                                        | Afrikaans                                                                                                                        |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Question                               | 'Lerato sê dat sy die boek gelees het.' Watter sin is die direkte rede?                                                          |
+| Question                               | Lerato praat oor haarself: 'Lerato sê dat sy die boek gelees het.' Watter sin is die direkte rede?                               |
 | Option a ✔                             | Lerato sê: "Ek het die boek gelees."                                                                                             |
 | Option b                               | Lerato sê: "Sy het die boek gelees."                                                                                             |
 | Option c                               | Lerato sê "ek het die boek gelees".                                                                                              |
@@ -4155,18 +4155,18 @@ The gap is shown as `___`.
 | Hint                  | Dit is vaste vergelykings. Dink aan waarvoor elke dier bekend is.               |
 | Why (after answering) | Ons sê: so sterk soos 'n os, so slim soos 'n jakkals en so stadig soos 'n slak. |
 
-### AFRFAL-G4-T3-04-03-Q6: Choose one
+### AFRFAL-G4-T3-04-03-Q6v2: Choose one
 
 |                          | Afrikaans                                                                                                            |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| Question                 | Wat is die basisvorm van 'onbeleefdheid'?                                                                            |
+| Question                 | Haal die voorvoegsel en die agtervoegsel van 'onbeleefdheid' af. Watter woord bly oor?                               |
 | Option a                 | onbeleefd                                                                                                            |
 | Option b                 | beleefdheid                                                                                                          |
 | Option c                 | heid                                                                                                                 |
 | Option d ✔               | beleefd                                                                                                              |
 | Answer                   | beleefd                                                                                                              |
-| Hint                     | Haal die voorvoegsel en die agtervoegsel af. Wat bly oor?                                                            |
-| Why (after answering)    | On- is die voorvoegsel en -heid die agtervoegsel. Beleefd is die basisvorm.                                          |
+| Hint                     | Watter deel staan voor, en watter deel staan agter?                                                                  |
+| Why (after answering)    | On- is die voorvoegsel en -heid is die agtervoegsel. 'Beleefd' bly oor.                                              |
 | Mix-up if a: AFFIX_MIXED | Verwar die basisvorm met die voorvoegsel of agtervoegsel, of kies 'n woord met 'n ander affiks as waarna gevra word. |
 | Mix-up if b: AFFIX_MIXED | Verwar die basisvorm met die voorvoegsel of agtervoegsel, of kies 'n woord met 'n ander affiks as waarna gevra word. |
 | Mix-up if c: AFFIX_MIXED | Verwar die basisvorm met die voorvoegsel of agtervoegsel, of kies 'n woord met 'n ander affiks as waarna gevra word. |
@@ -4880,13 +4880,13 @@ The gap is shown as `___`.
 
 ## AFRFAL-G4-T4-04-01
 
-### AFRFAL-G4-T4-04-01-Q1v2: Spell it
+### AFRFAL-G4-T4-04-01-Q1v3: Spell it
 
 |                       | Afrikaans                                                  |
 | --------------------- | ---------------------------------------------------------- |
 | Question              | Skryf een woord vir: iemand wat kinders in die skool leer. |
 | Answer                | onderwyser                                                 |
-| Also accepted         | onderwyseres, juffrou, opvoeder, leerkrag                  |
+| Also accepted         | onderwyseres, juffrou, meneer, opvoeder, leerkrag          |
 | Hint                  | Dink aan die persoon voor die klas wat lesse gee.          |
 | Why (after answering) | 'n Onderwyser leer kinders in die skool.                   |
 
@@ -5248,15 +5248,15 @@ The gap is shown as `___`.
 | Hint                  | 'n Antoniem is die teenoorgestelde.   |
 | Why (after answering) | warm - koud, vol - leeg, lank - kort. |
 
-### AFRFAL-G4-T4-04-03-Q2: Word bank
+### AFRFAL-G4-T4-04-03-Q2v2: Word bank
 
 |                       | Afrikaans                                                                 |
 | --------------------- | ------------------------------------------------------------------------- |
-| Question              | Thabo het ___ appel en 'n piesang in sy skooltas.                         |
+| Question              | Kies enige een: Neem ___ appel uit die bak.                               |
 | Option a ✔            | 'n                                                                        |
 | Option b              | die                                                                       |
 | Answer                | 'n                                                                        |
-| Hint                  | Is dit 'n bepaalde appel, of net een appel?                               |
+| Hint                  | Is dit 'n bepaalde appel, of maak dit nie saak watter een nie?            |
 | Why (after answering) | Ons praat van enige appel. Daarom gebruik ons die onbepaalde lidwoord 'n. |
 
 The gap is shown as `___`.
