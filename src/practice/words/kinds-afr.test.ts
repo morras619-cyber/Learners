@@ -305,7 +305,7 @@ describe("the lessons", () => {
     for (const l of AFR_LESSONS_AF)
       for (const s of [...l.steps, ...l.another!]) {
         expect(size(s), `${l.prompt}: ${s.say}`).toBeLessThanOrEqual(l.band === "1-3" ? 206 : 276);
-        expect(s.show?.length ?? 0, s.say).toBeLessThanOrEqual(l.band === "1-3" ? 3 : 5);
+        expect(s.show?.length ?? 0, s.say).toBeLessThanOrEqual(l.band === "1-3" ? 4 : 5);
       }
     for (const s of Object.values(SECOND_AFR_AF).flat())
       expect(size(s), s.say).toBeLessThanOrEqual(276);

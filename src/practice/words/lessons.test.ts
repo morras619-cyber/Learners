@@ -155,6 +155,19 @@ describe("each lesson", () => {
       "more-less 1-3",
       "sentence-job 1-3",
       "built-word 4-7",
+      // kinds-afr-more.ts
+      "word-count 1-3",
+      "gap-build 1-3",
+      "belongs 1-3",
+      "speech-marks 1-3",
+      "joining 1-3",
+      "sound-twins 4-7",
+      "clash-pair 4-7",
+      "stem-word 4-7",
+      "hyphen 4-7",
+      "strong-form 4-7",
+      "reflex 4-7",
+      "word-job 4-7",
     ]);
   });
 });

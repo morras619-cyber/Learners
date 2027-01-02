@@ -4,6 +4,7 @@
  */
 import { asks } from "./kinds-language";
 import { card, mixed, tell, tryOut, type WordLesson } from "./lesson";
+import { SEED_NOTES } from "./second-afr-terms-af";
 
 const band = "4-7";
 
@@ -135,6 +136,7 @@ export const TERM_LESSONS_AF: WordLesson[] = mixed([
     band,
     when: asks("compare"),
     prompt: "Jy wil wys hoe 'n saadjie 'n blom word. Wat teken jy?",
+    another: SEED_NOTES,
     steps: [
       tell(
         "Kyk hoe elke tekening lyk. Wat kan elkeen goed wys?",
@@ -165,6 +167,7 @@ export const TERM_LESSONS_AF: WordLesson[] = mixed([
     band,
     when: asks("ideas"),
     prompt: "Jy wil wys hoe 'n saadjie 'n blom word. Wat teken jy?",
+    another: SEED_NOTES,
     steps: [
       tell(
         "Vra eers wat die tekening moet wys.",
