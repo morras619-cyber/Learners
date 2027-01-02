@@ -21,3 +21,10 @@ Summary of the readers' reports for Social Sciences, Life Skills and Life Orient
 
 ## Patterns
 "Watter" without a noun (73); "volwassene" for "grootmens" (about 65); "vir" + length of time; ", so" + normal word order; "hulle" for one person; "om ... te" as subject; English question order; boeregemeenskap -> landbougemeenskap (teacher).
+
+## Science and Technology (q-nst-tech.jsonl, 438 findings)
+A child can be marked wrong unfairly; replace or reword first, and add to the doubted list until then:
+- **NST-G5-T1-01-05-Q8** (Afrikaans only): "Watter van hierdie diere het bene?" also means legs: an ant has legs, a whale has none. Use "beendere ('n geraamte binne-in hul liggaam)". Checked against the file.
+- **NST-G4-T3-04-03-Q2** (English too): a whistle is also loud and a shout can be high, so more than one matching is fair. New sounds needed.
+- **TECH-G7-T3-02-01-Q1** (English too): says a simple circuit needs a switch; a Grade 6 note teaches that it does not. Teacher decides.
+- "plakkershutte" (Grade 7 Technology, T4-05-01-Q4 and Q7) is hurtful: "informele nedersettings".
