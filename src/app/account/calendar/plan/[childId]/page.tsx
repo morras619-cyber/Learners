@@ -1,3 +1,4 @@
+import { eventTitle } from "@/i18n/event-title";
 import { ParentLoading } from "@/components/parent/ParentPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -84,7 +85,7 @@ async function Plan({
               aria-labelledby={`test-${test.eventId}`}
             >
               <h2 id={`test-${test.eventId}`} className="text-xl font-bold">
-                {test.title} · {formatDay(test.day, language)}
+                {eventTitle(test.title, language)} · {formatDay(test.day, language)}
               </h2>
               <p className="text-sm text-zinc-700">
                 {test.subject.name} · {/* A book, or not known yet: no "0 topics". */}

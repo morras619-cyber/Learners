@@ -10,6 +10,8 @@
  * query is the signed-in child's own (mobileLearner).
  */
 import { z } from "zod";
+import { toLanguage } from "@/i18n/languages";
+import { eventTitle } from "@/i18n/event-title";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { getLearnerDb } from "@/db/learner-db";
 import { childTopicName, planTopicName } from "./topic-name";
@@ -94,13 +96,14 @@ export async function mobileCalendar(request: Request) {
   );
   const s = study.session;
   const mine = await studyOffers(db, learner, s, opts);
+  const language = toLanguage(learner.language);
   const c = messagesFor(learner.language).calendar;
   const shown = (e: Occurrence) => {
     const offer = isTest(e) ? offers.get(e.id) : undefined;
     return {
       id: e.id,
       kind: e.kind,
-      title: e.title,
+      title: eventTitle(e.title, language),
       startTime: e.startTime,
       endTime: e.endTime,
       subjectCode: e.subject?.code ?? null,
@@ -192,7 +195,7 @@ export async function mobileCalendar(request: Request) {
       kind: s.kind === "next_paper" ? "study" : s.kind,
       ...(s.kind === "next_paper" && { ifWanted: true }),
       eventId: s.test.eventId,
-      testTitle: s.test.title,
+      testTitle: eventTitle(s.test.title, language),
       testDay: s.test.day,
       subjectCode: s.test.subject.code,
       subjectName: s.test.subject.name,
@@ -204,7 +207,7 @@ export async function mobileCalendar(request: Request) {
       topics: (s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics).map(topicOf(s.test)),
       also: s.also && {
         ifWanted: s.also.kind === "next_paper",
-        testTitle: s.also.test.title,
+        testTitle: eventTitle(s.also.test.title, language),
         testDay: s.also.test.day,
         subjectCode: s.also.test.subject.code,
         subjectName: s.also.test.subject.name,
@@ -258,16 +261,17 @@ export async function mobileExams(request: Request) {
   const subjectName = (code: string | null) =>
     data.subjects.find((s) => s.code === code)?.name ?? null;
   const x = practiceExamMessagesFor(learner.language);
+  const language = toLanguage(learner.language);
   /** A practice exam (LE4.02) has no recorded test's title: it goes by its own name. */
   const titleOf = (t: { title: string | null; exam: PaperNamed | null }) =>
-    t.exam ? x.name(t.exam) : t.title;
+    t.exam ? x.name(t.exam) : t.title && eventTitle(t.title, language);
   return mobileJson({
     version: VERSION,
     today: data.today,
     canChooseTest: canChooseTest(learner),
     coming: data.coming.map((t) => ({
       eventId: t.id,
-      title: t.title,
+      title: t.title && eventTitle(t.title, language),
       day: t.day,
       subjectName: subjectName(t.subjectCode),
       canPractise: t.canTest,

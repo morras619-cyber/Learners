@@ -6,6 +6,7 @@
  * (getChild throws ChildNotFoundError otherwise; an event of another family is "not found").
  */
 import { z } from "zod";
+import { eventTitle } from "@/i18n/event-title";
 import { withoutHeld } from "@/curriculum/held-content";
 import type { Db } from "@/db/client";
 import { addDays, dateToDay } from "@/lib/calendar";
@@ -323,7 +324,7 @@ async function cardsFromPlan(
     const coming = ours.filter((d) => d.kind === "study").length;
     return {
       eventId: t.eventId,
-      title: t.title,
+      title: eventTitle(t.title, language ?? "en"),
       kind: t.kind,
       day: t.day,
       subjectName: t.subject.name,
@@ -418,7 +419,11 @@ export async function readyForTest(
     help,
     brief,
     child,
-    event: { id: event.id, title: event.title, day: dateToDay(event.date) },
+    event: {
+      id: event.id,
+      title: eventTitle(event.title, opts.language ?? "en"),
+      day: dateToDay(event.date),
+    },
     today: data.today,
     showsDraft: data.showsDraft,
     // Null for a test in the past or with no topics ticked.

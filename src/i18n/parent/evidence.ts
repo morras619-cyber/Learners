@@ -39,8 +39,8 @@ const AF: typeof EN = {
       : `By ${n} antwoorde weet ons nie of daar hulp was nie, so hulle is onder “Met hulp of voorheen gesien”.`,
   leftOut: (n) =>
     n === 1
-      ? "1 antwoord tel nie hier nie: daar was 'n fout in die vraag, of ons kan nie meer sien watter vraag dit was nie. Die punt wat jou kind toe gesien het, het nie verander nie."
-      : `${n} antwoorde tel nie hier nie: daar was foute in die vrae, of ons kan nie meer sien watter vrae dit was nie. Die punte wat jou kind toe gesien het, het nie verander nie.`,
+      ? "1 antwoord tel nie hier nie: daar was 'n fout in die vraag, of ons kan nie meer sien watter vraag dit was nie. Die punt wat u kind toe gesien het, het nie verander nie."
+      : `${n} antwoorde tel nie hier nie: daar was foute in die vrae, of ons kan nie meer sien watter vrae dit was nie. Die punte wat u kind toe gesien het, het nie verander nie.`,
   transfer: "In 'n nuwe soort taak: Wraggies kan dit nog nie sien nie.",
   school: "Skoolpunte: Wraggies het geen nie.",
   changed: {
@@ -94,7 +94,7 @@ export const markedByParent = (marks: number, of: number, language: ParentLangua
       ? "'n Ouer het alles wat hier tel, self nagesien."
       : "A parent marked everything counted here."
     : language === "af"
-      ? `'n Ouer het antwoorde wat ${marks} van hierdie ${of} punte tel, self nagesien.`
+      ? `'n Ouer het self die antwoorde nagesien wat ${marks} van hierdie ${of} punte tel.`
       : `A parent marked answers worth ${marks} of these ${of} marks.`;
 
 /** Answers that are in none of the numbers beside this line. */
@@ -103,7 +103,7 @@ export const leftOutLine = (n: number, language: ParentLanguage) => wordsIn(lang
 /** On one test: a mistake was found in some of its questions later. The mark stays as it was. */
 export const correctedLater = (n: number, language: ParentLanguage) =>
   language === "af"
-    ? `In ${n === 1 ? "1 vraag" : `${n} vrae`} van hierdie toets was daar 'n fout, of ons kan nie meer sien watter ${n === 1 ? "vraag dit was" : "vrae dit was"} nie. Die punt bly soos dit was, maar ons gebruik ${n === 1 ? "daardie vraag" : "daardie vrae"} nie om te besluit wat jou kind nou nodig het nie.`
+    ? `In ${n === 1 ? "1 vraag" : `${n} vrae`} van hierdie toets was daar 'n fout, of ons kan nie meer sien watter ${n === 1 ? "vraag dit was" : "vrae dit was"} nie. Die punt bly soos dit was, maar ons gebruik ${n === 1 ? "daardie vraag" : "daardie vrae"} nie om te besluit wat u kind nou nodig het nie.`
     : `${n === 1 ? "1 question" : `${n} questions`} of this test had a mistake, or we can no longer tell which ${n === 1 ? "question it was" : "questions they were"}. The mark stays as it was, but we do not use ${n === 1 ? "that question" : "those questions"} to decide what your child needs now.`;
 
 /** One dated line, for a child whose older answers were told as "alone" before (child.ts). */

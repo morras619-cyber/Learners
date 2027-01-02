@@ -789,6 +789,46 @@
   .topics details[open] .more:not([open]) summary svg {
     transform: none;
   }
+  /* A finished test: the subject, its ticks and crosses, and the marks as the big figure. */
+  .row.result {
+    align-items: flex-start;
+  }
+  .result .what {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .result .what > [data-testid="result-counts"] {
+    margin: 9px 0 5px;
+    font-size: 16px;
+  }
+  .result .mark {
+    display: block;
+    color: var(--brand);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-top: 6px;
+  }
+  .result > svg:last-child {
+    flex: none;
+    margin-top: 11px;
+  }
+  @media (min-width: 620px) {
+    .result .what {
+      padding-right: 215px;
+    }
+    .result .mark {
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin: 0;
+      background: #edf5f1;
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-size: 18px;
+    }
+  }
   .stamp {
     color: var(--brand);
     background: #edf5f1;

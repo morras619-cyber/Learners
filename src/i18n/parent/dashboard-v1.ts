@@ -9,6 +9,8 @@
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 
 const EN = {
+  /** The browser tab. */
+  pageTitle: "Parent dashboard",
   nav: ["Overview", "Learning progress", "Exam preparation", "Calendar", "Reports"],
   navLong: ["Overview", "Learning progress", "Exam preparation", "Calendar", "Reports"],
   navShort: ["Overview", "Progress", "Exams", "Calendar", "Reports"],
@@ -165,6 +167,7 @@ const EN = {
 export type DashboardWords = typeof EN;
 
 const AF: DashboardWords = {
+  pageTitle: "Oueroorsig",
   nav: ["Oorsig", "Leervordering", "Toetse en eksamens", "Kalender", "Verslae"],
   navLong: ["Oorsig", "Leervordering", "Toetsvoorbereiding", "Kalender", "Verslae"],
   navShort: ["Oorsig", "Vordering", "Toetse", "Kalender", "Verslae"],

@@ -14,6 +14,7 @@
  * Family scope: getChild first; another family's child throws ChildNotFoundError. Read-only.
  */
 import "server-only";
+import type { Tally as AnswerTally } from "@/exams/answer-state";
 import { learningPageData } from "@/app/account/children/[childId]/learning/learning-data";
 import type { JourneyBoxProps } from "@/app/account/children/[childId]/learning/JourneyBox";
 import { visibleStatuses } from "@/curriculum/status";
@@ -179,6 +180,8 @@ export type FinishedTest = {
   /** Checked answers only; what still waits for the parent is told apart. */
   of: number;
   waiting: number;
+  /** How many answers were right, wrong, partly right, or still wait. */
+  tally: AnswerTally;
   /** Of the answers: on questions the child had met before. */
   metBefore: number;
   byParent: number;
@@ -889,6 +892,7 @@ export async function parentProgress(
       marks: t.marksAwarded,
       of: t.marksChecked,
       waiting: t.waitingCount,
+      tally: t.tally,
       metBefore: metBefore(t.id),
       byParent: t.byParent,
       terms: termsOf.get(t.id) ?? [],

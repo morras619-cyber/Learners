@@ -40,6 +40,7 @@ async function Study() {
           data={data}
           offers={offers}
           m={m}
+          language={toLanguage(learner.language)}
           sketch={false}
           words={calendarPlanMessagesFor(learner.language)}
           name={(t) => displayTitle(t.title)}

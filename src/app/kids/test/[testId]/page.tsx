@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense, type ComponentProps, type ReactNode } from "react";
+import { eventTitle } from "@/i18n/event-title";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
 import { Check } from "@/components/kids/icons";
@@ -229,7 +230,9 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const centre = sketch && !view.onCalendar;
   // LE4.02: a practice exam says so, and which part of the paper this question stands in.
   const x = practiceExamMessagesFor(learner.language);
-  const name = view.exam ? x.name(view.exam) : (view.title ?? m.test.title);
+  const name = view.exam
+    ? x.name(view.exam)
+    : ((view.title && eventTitle(view.title, language)) ?? m.test.title);
   const backHref = centre ? "/kids/exams" : "/kids/calendar";
   const primary = sketch ? sk.go : BTN_PRIMARY;
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;

@@ -248,6 +248,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                 key={e.id}
                 event={e}
                 m={m}
+                language={lang}
                 subjectName={subjectName(e.subject?.code)}
                 back={back}
                 canTest={!!offers.get(e.id)?.canTest && e.day >= today}
@@ -321,6 +322,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
             data={study}
             offers={sessionOffers}
             m={m}
+            language={lang}
             sketch
             steps={steps}
             words={cp}
@@ -358,6 +360,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                   <EventCard
                     event={e}
                     m={m}
+                    language={lang}
                     subjectName={subjectName(e.subject?.code)}
                     when={whenWords(e.day, today, c)}
                     back={back}

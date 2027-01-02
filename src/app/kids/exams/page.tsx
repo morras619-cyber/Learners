@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { eventTitle } from "@/i18n/event-title";
 import { BookIcon, SubjectIcon } from "@/components/kids/icons";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
@@ -36,7 +37,7 @@ async function Centre() {
   const titleOf = (t: { title: string | null; subjectCode: string; exam: PaperNamed | null }) =>
     t.exam
       ? `${nameOf(t.subjectCode) ?? ""} · ${practiceExamMessagesFor(learner.language).name(t.exam)}`
-      : (t.title ?? nameOf(t.subjectCode) ?? m.test.title);
+      : ((t.title && eventTitle(t.title, lang)) ?? nameOf(t.subjectCode) ?? m.test.title);
   return (
     <SketchPage grades={gradeGroup(learner.gradeNumber)} draft={lang}>
       <div lang={htmlLang(learner.language)} className="contents">
@@ -70,7 +71,7 @@ async function Centre() {
             {data.coming.map((t) => (
               <div key={t.id} className={`${sk.card} flex flex-col gap-3 text-left`}>
                 <p className="text-lg font-bold">
-                  {t.title}
+                  {t.title && eventTitle(t.title, lang)}
                   <span className="block text-base font-semibold">
                     {[nameOf(t.subjectCode), whenWords(t.day, data.today, m.calendar)]
                       .filter(Boolean)

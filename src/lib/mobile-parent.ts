@@ -11,6 +11,8 @@
  * cannot sign in on the phone yet (founder decision D2, open question 430).
  */
 import "server-only";
+import type { Language } from "@/i18n/languages";
+import { eventTitle } from "@/i18n/event-title";
 import { learningPageData } from "@/app/account/children/[childId]/learning/learning-data";
 import type { JourneyBoxProps } from "@/app/account/children/[childId]/learning/JourneyBox";
 import { calmWords, whyNext } from "@/app/account/children/[childId]/progress/calm-words";
@@ -159,11 +161,11 @@ const readyOf = (c: ReadyCard) => ({
   })),
 });
 type FamilyItem = Awaited<ReturnType<typeof familyCalendar>>["items"][number];
-const eventOf = (e: FamilyItem) => ({
+const eventOf = (language: Language) => (e: FamilyItem) => ({
   id: e.id,
   day: e.day,
   kind: e.kind,
-  title: e.title,
+  title: eventTitle(e.title, language),
   subjectName: e.subject?.name ?? null,
   startTime: e.startTime,
   endTime: e.endTime,
@@ -317,7 +319,7 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
     /** Why some numbers are lower than before (as on the website); null where none is. */
     changed: learning.some((p) => p?.recounted) ? countedChange(language) : null,
     coming: ready.cards.map(readyOf),
-    reminders: calendar.reminders.map(eventOf),
+    reminders: calendar.reminders.map(eventOf(language)),
   };
 }
 
@@ -553,7 +555,9 @@ export const parentTests = (db: Db, parentId: string, childId: string, o: Mobile
         kind: t.kind,
         title: t.exam
           ? practiceExamMessagesFor(o.language).name(t.exam)
-          : (t.calendarEvent?.title ?? t.subject.name),
+          : t.calendarEvent
+            ? eventTitle(t.calendarEvent.title, o.language)
+            : t.subject.name,
         subjectName: t.subject.name,
         day: saDay(t.startedAt),
         time: timeOf(t.startedAt),
@@ -596,7 +600,11 @@ export const parentTestReport = (
       showsDraft: true,
       child: { id: r.child.id, nickname: r.child.nickname },
       id: test.id,
-      title: r.exam ? x.name(r.exam) : (test.eventTitle ?? test.subjectName),
+      title: r.exam
+        ? x.name(r.exam)
+        : test.eventTitle
+          ? eventTitle(test.eventTitle, language)
+          : test.subjectName,
       subjectName: test.subjectName,
       shapedLike: test.blueprintTitle,
       day: saDay(test.startedAt),
@@ -728,7 +736,7 @@ export async function parentCalendar(
     today: c.today,
     weeks,
     children: c.children.map(({ id, nickname, avatarKey }) => ({ id, nickname, avatarKey })),
-    items: c.items.map(eventOf),
-    reminders: c.reminders.map(eventOf),
+    items: c.items.map(eventOf(o.language)),
+    reminders: c.reminders.map(eventOf(o.language)),
   };
 }

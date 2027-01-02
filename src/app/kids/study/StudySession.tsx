@@ -6,6 +6,8 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Language } from "@/i18n/languages";
+import { eventTitle } from "@/i18n/event-title";
 import { BookIcon, Check, Chevron, SubjectIcon } from "@/components/kids/icons";
 import {
   BTN_CHECK,
@@ -119,6 +121,7 @@ export function StudySession({
   data: { session, today, rounds, availability },
   offers: { canTest, check },
   m,
+  language,
   sketch,
   steps,
   words,
@@ -127,6 +130,7 @@ export function StudySession({
   data: Today;
   offers: TestOffer;
   m: Messages;
+  language: Language;
   sketch: boolean;
   /** By card (topic and paper): what the planner has for it now (planner/study-round.ts). */
   steps?: ReadonlyMap<string, { title: string }>;
@@ -172,7 +176,7 @@ export function StudySession({
   const about = sketch ? sk.tapedLine : "text-xl font-extrabold text-[#1b2540]";
   const paper = (d: PlanDay) => (
     <span className={sketch ? sk.kicker : "text-base font-semibold text-zinc-500"}>
-      {t.forTest(d.test.title, whenWords(d.test.day, today, m.calendar))}
+      {t.forTest(eventTitle(d.test.title, language), whenWords(d.test.day, today, m.calendar))}
     </span>
   );
   const also = session?.also;

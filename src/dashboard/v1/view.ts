@@ -15,6 +15,7 @@ import {
   shortYou,
   whyNext,
 } from "@/app/account/children/[childId]/progress/calm-words";
+import { eventTitle } from "@/i18n/event-title";
 import { plainAnswer } from "@/app/account/children/[childId]/progress/plain-answer";
 import {
   nextText,
@@ -27,7 +28,7 @@ import { count, FINISHED_SHOWN } from "@/dashboard/day-work";
 import type { FinishedTest, Group, ParentProgress, YouCan } from "@/dashboard/parent-progress";
 import { WRITTEN_MIN_GRADE } from "@/questions/written";
 import type { ParentWeek } from "@/dashboard/parent-week";
-import { dashboardWords } from "@/i18n/parent/dashboard-v1";
+import { dashboardWords, dayText } from "@/i18n/parent/dashboard-v1";
 import { countedChange, leftOutLine, markedByParent } from "@/i18n/parent/evidence";
 import { titleWithPart, topicSays, type TopicSays } from "@/i18n/parent/topic-says";
 import { youngCheckWords } from "@/i18n/parent/young-checks";
@@ -103,6 +104,10 @@ export type FinishedView = Pick<FinishedTest, "id" | "kind" | "subject" | "marks
   day: string;
   title: string;
   result: string;
+  /** The same, in its parts: the subject and the day, the mark, and the ticks and crosses. */
+  about: string;
+  mark: string | null;
+  tally: FinishedTest["tally"] | null;
   notes: string;
 };
 export type DashboardView = {
@@ -154,6 +159,14 @@ export function finishedView(
   const exam = practiceExamMessagesFor(language);
   const day = saDay(x.at);
   const marked = x.kind !== "check";
+  const mark = !marked
+    ? null
+    : x.waiting === 0
+      ? t.finishedMarks(x.marks, x.of)
+      : x.of > 0
+        ? t.finishedSoFar(x.marks, x.of)
+        : t.finishedUnmarked;
+  const year = day.slice(0, 4) !== today.slice(0, 4) ? day.slice(0, 4) : null;
   return {
     id: x.id,
     kind: x.kind,
@@ -161,19 +174,13 @@ export function finishedView(
     marks: x.marks,
     of: x.of,
     day,
-    title: x.paper ? exam.name(x.paper) : t.finishedKind(x.kind, x.calendarTitle),
-    result: [
-      x.subjectName,
-      marked &&
-        (x.waiting === 0
-          ? t.finishedMarks(x.marks, x.of)
-          : x.of > 0
-            ? t.finishedSoFar(x.marks, x.of)
-            : t.finishedUnmarked),
-      day.slice(0, 4) !== today.slice(0, 4) && day.slice(0, 4),
-    ]
-      .filter(Boolean)
-      .join(" · "),
+    title: x.paper
+      ? exam.name(x.paper)
+      : t.finishedKind(x.kind, x.calendarTitle && eventTitle(x.calendarTitle, language)),
+    result: [x.subjectName, mark, year].filter(Boolean).join(" · "),
+    about: [x.subjectName, [dayText(day, language), year].filter(Boolean).join(" ")].join(" · "),
+    mark,
+    tally: marked ? x.tally : null,
     notes: [
       x.terms.length > 0
         ? `${exam.covers(x.terms)}.`

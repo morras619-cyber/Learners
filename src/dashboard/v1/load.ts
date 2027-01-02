@@ -4,6 +4,7 @@
  * another family's child is "not found". Reads only; nothing about the visit is stored.
  */
 import "server-only";
+import { eventTitle } from "@/i18n/event-title";
 import { namesForParent } from "@/curriculum/browse";
 import { parentWeek } from "@/dashboard/parent-week";
 import type { Db } from "@/db/client";
@@ -106,7 +107,7 @@ async function testsOf(
       id: e.id,
       kind: e.kind as "test" | "exam",
       day: e.day,
-      title: e.title,
+      title: eventTitle(e.title, o.language),
       subject: e.subject && {
         code: e.subject.code,
         name: names.subjects.get(e.subject.code) ?? e.subject.name,

@@ -84,7 +84,7 @@ function TappedAnswer({
   return (
     <>
       <div className="flex flex-col gap-2 sm:flex-row">
-        <AnswerBox label={t.answer(name)} state={state} lang={lang}>
+        <AnswerBox label={t.answer(name).replace(/:$/, "")} state={state} lang={lang}>
           {a.given}
         </AnswerBox>
         {state !== "right" && (
@@ -148,7 +148,7 @@ function WrittenCheck({
       {memo.format === "on_paper" ? (
         <p className="text-base">{t.wroteOnPaper(name)}</p>
       ) : (
-        <AnswerBox label={t.answer(name)} state={state} lang={lang}>
+        <AnswerBox label={t.answer(name).replace(/:$/, "")} state={state} lang={lang}>
           {a.given}
         </AnswerBox>
       )}
@@ -306,8 +306,10 @@ async function Report({
                     : test.subjectName}
               </h2>
               <p className="text-base text-zinc-700">
-                {test.subjectName}
-                {test.blueprintTitle && t.shaped(test.blueprintTitle)} ·{" "}
+                {/* A test with no name of its own goes by its subject: not said twice. */}
+                {(exam || test.eventTitle) && `${test.subjectName} · `}
+                {test.blueprintTitle &&
+                  `${t.shaped(test.blueprintTitle).replace(/^ · /, "")} · `}{" "}
                 {formatDay(test.startedAt, new Date(), language)} {formatTime(test.startedAt)}
               </p>
             </div>
@@ -395,7 +397,7 @@ async function Report({
 
         {exam && (
           <section
-            className="flex flex-col gap-2 text-base"
+            className={`${card} flex flex-col gap-2 p-4 text-base`}
             aria-labelledby="this-exam"
             data-testid="exam-report"
           >
@@ -500,7 +502,7 @@ async function Report({
         </section>
 
         {test.completed && waiting.length > 0 && (
-          <section className="flex flex-col gap-2" aria-labelledby="to-check">
+          <section className={`${card} flex flex-col gap-2 p-4`} aria-labelledby="to-check">
             <h2 id="to-check" className="text-xl font-bold">
               {t.toCheck}
             </h2>
@@ -521,7 +523,7 @@ async function Report({
         )}
 
         {test.completed && r.workOnNext.length + r.notKnownYet.length > 0 && (
-          <section className="flex flex-col gap-2" aria-labelledby="work-on">
+          <section className={`${card} flex flex-col gap-2 p-4`} aria-labelledby="work-on">
             <h2 id="work-on" className="text-xl font-bold">
               {t.next}
             </h2>
@@ -546,7 +548,7 @@ async function Report({
         )}
 
         {r.mixUps.length > 0 && (
-          <section className="flex flex-col gap-2" aria-labelledby="mix-ups">
+          <section className={`${card} flex flex-col gap-2 p-4`} aria-labelledby="mix-ups">
             <h2 id="mix-ups" className="text-xl font-bold">
               {t.mistakes}
             </h2>
@@ -562,7 +564,7 @@ async function Report({
         )}
 
         {r.onPaper.length + r.missingTopics.length + r.partsNotAsked.length > 0 && (
-          <section className="flex flex-col gap-2" aria-labelledby="not-in-test">
+          <section className={`${card} flex flex-col gap-2 p-4`} aria-labelledby="not-in-test">
             <h2 id="not-in-test" className="text-xl font-bold">
               {t.notIn}
             </h2>

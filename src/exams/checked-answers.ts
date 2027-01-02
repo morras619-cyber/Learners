@@ -10,6 +10,7 @@
 import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
 import type { Language } from "@/i18n/languages";
+import { answerState, tallyOf } from "./answer-state";
 import {
   type Plan,
   practiceTestReport,
@@ -135,6 +136,14 @@ export async function checkedTestsForParent(...args: Parameters<typeof practiceT
     _sum: { marks: true },
   });
   const byParent = new Map(parent.map((w) => [w.practiceTestId, w._sum.marks ?? 0]));
+  const given = await args[0].practiceTestAnswer.findMany({
+    where: { practiceTest: { learnerProfileId: child.id } },
+    select: { practiceTestId: true, isCorrect: true, marksAwarded: true },
+  });
+  const states = (id: string) =>
+    given
+      .filter((a) => a.practiceTestId === id)
+      .map((a) => answerState({ correct: a.isCorrect, marksAwarded: a.marksAwarded }));
   return {
     child,
     tests: tests.map((t) => ({
@@ -142,6 +151,8 @@ export async function checkedTestsForParent(...args: Parameters<typeof practiceT
       marksChecked: t.marksTotal - (marks.get(t.id) ?? 0),
       /** Of those: the marks on answers a parent marked (FD-0124). */
       byParent: byParent.get(t.id) ?? 0,
+      /** How many answers were right, wrong, partly right, or still wait. */
+      tally: tallyOf(states(t.id), t.total),
     })),
   };
 }

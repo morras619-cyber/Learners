@@ -10,6 +10,8 @@ import {
   StarIcon,
   TargetIcon,
 } from "@/components/kids/icons";
+import type { Language } from "@/i18n/languages";
+import { eventTitle } from "@/i18n/event-title";
 import { BTN_QUIET, IconTile, SOFT_SHADOW } from "@/components/kids/ui";
 import sk from "@/components/sketch/sketch.module.css";
 import type { Messages } from "@/i18n";
@@ -46,6 +48,7 @@ export function whenWords(day: string, today: string, c: Messages["calendar"]) {
 export function EventCard({
   event,
   m,
+  language,
   subjectName,
   when,
   back,
@@ -57,6 +60,8 @@ export function EventCard({
 }: {
   event: Occurrence;
   m: Messages;
+  /** The child's language, for a title the app itself knows ("Maths test"). */
+  language: Language;
   subjectName?: string;
   when?: string;
   back: string;
@@ -100,7 +105,7 @@ export function EventCard({
                 : `text-xl font-extrabold text-[#1b2540] ${event.done ? "line-through" : ""}`
             }
           >
-            {event.title}
+            {eventTitle(event.title, language)}
           </span>
           {(when || time) && (
             <span className={sketch ? sk.kicker : "text-base font-bold text-zinc-600"}>

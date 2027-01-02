@@ -340,6 +340,7 @@ describe("the finished tests, as the parent reads them (#176)", () => {
     marks: 17,
     of: 20,
     waiting: 0,
+    tally: { right: 17, wrong: 3, partly: 0, waiting: 0, none: 0 },
     metBefore: 0,
     byParent: 0,
     topics: ["Reading"],
@@ -353,6 +354,28 @@ describe("the finished tests, as the parent reads them (#176)", () => {
   it("a final mark, in both languages, with what it was about", () => {
     expect(says({})).toEqual(["Practice test", "Afrikaans · 17 of 20 marks", "About: Reading."]);
     expect(says({}, "af")).toEqual(["Oefentoets", "Afrikaans · 17 uit 20 punte", "Oor: Reading."]);
+  });
+  it("the row's parts, and the calendar's own title in the parent's language", () => {
+    const x = { ...test, calendarTitle: "Maths test" };
+    const [en, af] = (["en", "af"] as const).map((l) => finishedView(x, l, "2027-03-04"));
+    expect([en.title, en.about, en.mark]).toEqual([
+      "Practice test for: Maths test",
+      "Afrikaans · 2 Mar",
+      "17 of 20 marks",
+    ]);
+    expect([af.title, af.about, af.mark]).toEqual([
+      "Oefentoets vir: Wiskundetoets",
+      "Afrikaans · 2 Mrt",
+      "17 uit 20 punte",
+    ]);
+    expect(af.tally).toEqual(test.tally);
+    // What a parent typed stays as it was typed.
+    expect(finishedView({ ...test, calendarTitle: "Ouma's test" }, "af", "2027-03-04").title).toBe(
+      "Oefentoets vir: Ouma's test",
+    );
+    // The short check gives no mark here, so no ticks and crosses either.
+    const check = finishedView({ ...test, kind: "check" }, "af", "2027-03-04");
+    expect([check.mark, check.tally]).toEqual([null, null]);
   });
   it("a mark is never final while an answer waits", () => {
     expect(says({ marks: 3, of: 5, waiting: 2 })).toEqual([

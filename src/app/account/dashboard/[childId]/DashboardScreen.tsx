@@ -11,6 +11,8 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { setParentLanguageAction } from "@/app/account/language-action";
 import { progressWords } from "@/app/account/children/[childId]/progress/progress-words";
+import { ResultCounts } from "@/components/parent/ResultMark";
+import { subjectLook } from "@/components/parent/subject-look";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { latestEvents } from "@/dashboard/v1/latest-events";
 import type {
@@ -46,19 +48,6 @@ const GROUP_ORDER: Group[] = ["alone", "learning", "needs", "unknown"];
 /** How many topics and skills stand in each of the app's four groups, in that order. */
 const groupCounts = (topics: readonly { group: Group }[]) =>
   GROUP_ORDER.map((g) => topics.filter((t) => t.group === g).length);
-/** The package's icon and colour for each kind of subject. */
-const LOOKS: [RegExp, IconName, string][] = [
-  [/^MATH/, "calculator", "mint"],
-  [/^ENG/, "book-open", "blue"],
-  [/^AFR/, "languages", "purple"],
-  [/^N/, "flask-conical", "orange"],
-  [/^(SS|HIST|GEO)/, "globe", "blue"],
-  [/^L/, "heart-pulse", "rose"],
-  [/^EMS/, "chart-column", "mint"],
-  [/^TECH/, "compass", "orange"],
-];
-const lookOf = (code: string) =>
-  LOOKS.find(([is]) => is.test(code)) ?? [/./, "notebook-text", "rose"];
 
 type Sheet =
   | { kind: "profile" | "language" | "insights" | "alerts" | "evidence" | "method" }
@@ -69,10 +58,10 @@ type Sheet =
   | { kind: "group"; group: Group };
 
 const SubjectIcon = ({ code }: { code: string }) => {
-  const [, icon, tone] = lookOf(code);
+  const { icon, tone } = subjectLook(code);
   return (
     <span className={`badge ${tone}`}>
-      <Icon name={icon as IconName} size={21} />
+      <Icon name={icon} size={21} />
     </span>
   );
 };
@@ -724,14 +713,13 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
       <h2>{t.finished}</h2>
       {data.finished.length === 0 && <p className="empty">{data.finishedNone}</p>}
       {data.finished.map((x) => (
-        <Link key={x.id} className="row test" href={`${page}/tests/${x.id}`}>
-          <span className="stamp">
-            <small>{monthShort(x.day, language)}</small>
-            {Number(x.day.slice(8))}
-          </span>
-          <span>
+        <Link key={x.id} className="row test result" href={`${page}/tests/${x.id}`}>
+          <SubjectIcon code={x.subject} />
+          <span className="what">
             <b>{x.title}</b>
-            <small>{x.result}</small>
+            <small>{x.about}</small>
+            {x.mark && <strong className="mark">{x.mark}</strong>}
+            {x.tally && <ResultCounts tally={x.tally} language={language} />}
             {x.notes && <small>{x.notes}</small>}
           </span>
           <Icon name="chevron-right" size={18} />

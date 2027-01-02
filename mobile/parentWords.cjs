@@ -672,7 +672,7 @@ const WORDS = [
           `${s(marks, "punt", "punte")} van die kleedrepetisie was vir werk wat net voor die toets verduidelik is, of ons is nie seker nie. Dit tel in die punt, maar nie vir "Gereed" nie.`,
         byParent: (test, marks, of) =>
           marks < of
-            ? `${test}: 'n ouer het antwoorde wat ${marks} van hierdie ${of} punte tel, self nagesien. Wraggies het die res nagesien.`
+            ? `${test}: 'n ouer het self die antwoorde nagesien wat ${marks} van hierdie ${of} punte tel. Wraggies het die res nagesien.`
             : `${test}: 'n ouer het alles wat hier tel, self nagesien.`,
         topicByParent: "'n Ouer het sommige antwoorde oor hierdie onderwerp in die kleedrepetisie self nagesien.",
         short: "Daar is nie genoeg studiedae oor vir elke onderwerp nie.",

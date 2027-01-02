@@ -275,6 +275,7 @@ async function ChildHome() {
                   <EventCard
                     event={e}
                     m={m}
+                    language={toLanguage(learner.language)}
                     subjectName={subjects.find((s) => s.code === e.subject?.code)?.name}
                     when={whenWords(e.day, today, m.calendar)}
                     back="/kids/home"

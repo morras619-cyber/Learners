@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { eventTitle } from "@/i18n/event-title";
 import type { Language } from "@/i18n/languages";
 import { parentWords } from "@/i18n/parent";
 import { avatarFor } from "@/lib/avatars";
@@ -40,7 +41,9 @@ export function EventLine({
         {avatarFor(item.child.avatarKey).emoji}
       </span>
       <span className="flex flex-col">
-        <strong className={`text-base ${item.done ? "line-through" : ""}`}>{item.title}</strong>
+        <strong className={`text-base ${item.done ? "line-through" : ""}`}>
+          {eventTitle(item.title, language)}
+        </strong>
         <span className="text-sm text-zinc-700">
           {item.child.nickname}
           {when && ` · ${when}`} · {extra.join(" · ")}

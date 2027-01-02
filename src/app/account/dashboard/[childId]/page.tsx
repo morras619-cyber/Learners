@@ -2,13 +2,13 @@
  * Parent Dashboard V1.0 (issue #67, WP10), behind PARENT_DASHBOARD. Only the parent who signed in,
  * and only their own child: another family's child, or the switch off, is "not found".
  */
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ParentWaiting } from "@/components/parent/ParentPage";
 import { loadDashboard } from "@/dashboard/v1/load";
 import { getDb } from "@/db/client";
+import { dashboardWords } from "@/i18n/parent/dashboard-v1";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
@@ -16,7 +16,9 @@ import { requireParent } from "@/lib/session";
 import { DashboardScreen } from "./DashboardScreen";
 import "./dashboard.css";
 
-export const metadata: Metadata = { title: "Parent dashboard - Wraggies" };
+export const generateMetadata = async () => ({
+  title: `${dashboardWords(await parentLanguage()).pageTitle} - Wraggies`,
+});
 
 async function Dashboard({ params }: { params: Promise<{ childId: string }> }) {
   await connection();
