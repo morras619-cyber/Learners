@@ -31,18 +31,18 @@ const EN = {
 };
 const AF: typeof EN = {
   taught: (right, of) => `Net ná 'n les of 'n verduideliking: ${right} van ${of} reg.`,
-  later: (right, of) => `Alleen ná 'n blaaskans: ${right} van ${of} reg.`,
-  laterMeans: `Ná 'n blaaskans: ${DAYS} dae of langer sonder om dit te oefen.`,
+  later: (right, of) => `Sonder hulp, nadat dit 'n ruk nie geoefen is nie: ${right} van ${of} reg.`,
+  laterMeans: `'n Ruk nie geoefen nie: ${DAYS} dae of langer.`,
   unsure: (n) =>
     n === 1
-      ? "By 1 antwoord weet ons nie of daar hulp was nie, so dit is onder “Met hulp of voorheen gesien”."
-      : `By ${n} antwoorde weet ons nie of daar hulp was nie, so hulle is onder “Met hulp of voorheen gesien”.`,
+      ? "By 1 antwoord weet ons nie of daar hulp was nie, daarom tel dit onder “Met hulp of voorheen gesien”."
+      : `By ${n} antwoorde weet ons nie of daar hulp was nie, daarom tel hulle onder “Met hulp of voorheen gesien”.`,
   leftOut: (n) =>
     n === 1
-      ? "1 antwoord tel nie hier nie: daar was 'n fout in die vraag, of ons kan nie meer sien watter vraag dit was nie. Die punt wat u kind toe gesien het, het nie verander nie."
-      : `${n} antwoorde tel nie hier nie: daar was foute in die vrae, of ons kan nie meer sien watter vrae dit was nie. Die punte wat u kind toe gesien het, het nie verander nie.`,
-  transfer: "In 'n nuwe soort taak: Wraggies kan dit nog nie sien nie.",
-  school: "Skoolpunte: Wraggies het geen nie.",
+      ? "1 antwoord tel nie hier mee nie: daar was 'n fout in die vraag, of ons kan nie meer sien watter vraag dit was nie. Die punt wat u kind toe gesien het, het nie verander nie."
+      : `${n} antwoorde tel nie hier mee nie: daar was foute in die vrae, of ons kan nie meer sien watter vrae dit was nie. Die punte wat u kind toe gesien het, het nie verander nie.`,
+  transfer: "Wraggies kan nog nie sien of u kind dit in 'n nuwe soort taak kan gebruik nie.",
+  school: "Wraggies het nie die skool se punte nie.",
   changed: {
     title: "Hoekom party getalle nou laer is",
     text: "Sedert 27 Desember 2026 tel net antwoorde sonder onlangse onderrig as “alleen”. Geen punt het verander nie.",

@@ -13,6 +13,6 @@ const EN = {
 const AF: typeof EN = {
   review: "Gaan rustig weer deur al die onderwerpe",
   none: (n) =>
-    `${n} kry nie oefentoetse nie: in Graad 1 tot 3 bied die kalender eerder ’n kort toetsie sonder punte aan.`,
+    `${n} kry nie oefentoetse nie: in Graad 1 tot 3 bied die kalender eerder ’n kort toets sonder punte aan.`,
 };
 export const youngCheckWords = (language: Language) => (language === "af" ? AF : EN);

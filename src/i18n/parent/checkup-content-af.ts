@@ -22,11 +22,11 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
     workOnNext:
       "Vergelyking van breuke: watter een is groter, en hoekom. 'n Groter onderste getal beteken kleiner stukke, so 1/8 is kleiner as 1/4.",
     tryTogether:
-      "Vou twee ewe groot velle papier: een in 4 stroke, een in 8. Kleur 1 strook op elkeen in. Watter ingekleurde deel is groter? Probeer dan 3/4 en 5/8, en vra hoe hulle weet.",
+      "Vou twee ewe groot velle papier: een in 4 stroke, een in 8. Kleur 1 strook op elkeen in. Watter ingekleurde deel is groter? Probeer dan 3/4 en 5/8, en vra hoe u kind dit weet.",
   },
   "FR6-EQUIV": {
     workOnNext:
-      "Ekwivalente breuke: dieselfde hoeveelheid op verskillende maniere geskryf, soos 1/2 = 2/4 = 4/8. Waarmee die onderste getal ook al gemaal word, word die boonste getal ook gemaal.",
+      "Ekwivalente breuke: dieselfde hoeveelheid op verskillende maniere geskryf, soos 1/2 = 2/4 = 4/8. Maal die boonste en die onderste getal met dieselfde getal.",
     tryTogether:
       "Sny 'n sny brood in die helfte, sny dan elke helfte in twee, en dan weer. Tel elke keer die stukke: 1 van 2, 2 van 4, 4 van 8. Gesels oor hoekom dit steeds dieselfde hoeveelheid brood is.",
   },
@@ -40,7 +40,7 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
     workOnNext:
       "Gemengde getalle: om die heelgetalle en die breuke op te tel, en om 'n heel in dele op te breek wanneer daar nie genoeg dele is om af te trek nie.",
     tryTogether:
-      "Gebruik heel en opgesnyde vrugte (of papiersirkels): wys 2 1/4 en neem 3/4 weg. Laat hulle self uitvind dat een heel eers in kwarte gesny moet word.",
+      "Gebruik heel en opgesnyde vrugte (of papiersirkels): wys 2 1/4 en neem 3/4 weg. Laat u kind self uitvind dat 'n hele een eers in kwarte gesny moet word.",
   },
   "FR6-OF": {
     workOnNext:
@@ -55,9 +55,9 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
   },
   "FR5-COMPARE": {
     workOnNext:
-      "Om breuke volgens 'n prent te benoem en eenvoudige breuke te vergelyk: die onderste getal is hoeveel gelyke dele daar is, die boonste getal hoeveel geneem is.",
+      "Om breuke uit 'n prent te benoem en eenvoudige breuke te vergelyk: die onderste getal is hoeveel gelyke dele daar is, die boonste getal hoeveel geneem is.",
     tryTogether:
-      "Sny 'n pizza, roti of papiersirkel in gelyke dele. Vra hulle om die breuk vir 1 stuk, 2 stukke, ensovoorts te benoem, en te sê watter een meer is.",
+      "Sny 'n pizza, roti of papiersirkel in gelyke dele. Vra u kind watter breuk 1 stuk is, watter breuk 2 stukke is, ensovoorts, en watter een die meeste is.",
   },
   "FR5-EQUIV": {
     workOnNext:
@@ -134,7 +134,7 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
     workOnNext:
       "Plekwaarde: in 2 456 is die 2 gelyk aan 2 000, die 4 aan 400, die 5 aan 50 en die 6 aan 6.",
     tryTogether:
-      "Skryf 'n 4-syfergetal van 'n kasregisterstrokie of nommerplaat af. Vra wat elke syfer werd is, en skryf die getal dan as duisende + honderde + tiene + ene.",
+      "Skryf 'n 4-syfergetal van 'n kasstrokie of nommerplaat af. Vra wat elke syfer werd is, en skryf die getal dan as duisende + honderde + tiene + ene.",
   },
   "MUL5-3BY2": {
     workOnNext:
@@ -150,7 +150,7 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
   },
   "ADD6-6DIGIT": {
     workOnNext:
-      "Optelling en aftrekking van 6-syfergetalle: skryf ene onder ene en werk van die ene af, met oordra of uitruil; of rond een getal na 'n maklike getal af en pas dit aan.",
+      "Optelling en aftrekking van 6-syfergetalle: skryf ene onder ene en werk van die ene af, met oordra of uitruil; of rond een getal tot 'n maklike getal af en pas dit aan.",
     tryTogether:
       "Gebruik twee groot getalle uit 'n nuusberig of pryslys (byvoorbeeld 'n motor se prys). Tel hulle in kolomme bymekaar, en toets dit dan deur een getal af te rond en aan te pas.",
   },
@@ -162,7 +162,7 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
   },
   "DEC6-COMPARE": {
     workOnNext:
-      "Vergelyking van desimale breuke: 0,5 is 5 tiendes, en dit is 50 honderdstes, so dit is groter as 0,25 (25 honderdstes). Meer syfers ná die komma beteken nie groter nie.",
+      "Vergelyking van desimale breuke: 0,5 is 5 tiendes, en dit is 50 honderdstes, so dit is groter as 0,25 (25 honderdstes). Meer syfers ná die komma beteken nie dat die getal groter is nie.",
     tryTogether:
       "Teken twee vierkante van 10 by 10 blokkies. Kleur 0,5 (5 kolomme) op die een in en 0,25 (2 kolomme en 5 blokkies) op die ander. Watter een bedek meer? Probeer dan 0,4 en 0,36.",
   },

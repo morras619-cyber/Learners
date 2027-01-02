@@ -100,11 +100,12 @@ const EN = {
 };
 type Words = typeof EN;
 const AF: Words = {
-  alone: (right, of) => `${right} van ${of} ${of === 1 ? "vraag" : "vrae"} alleen reg beantwoord.`,
+  alone: (right, of) =>
+    `${right} van ${of} ${of === 1 ? "vraag" : "vrae"} sonder hulp reg beantwoord.`,
   part: (n) => (n === 1 ? "1 deel het nog onderrig nodig" : `${n} dele het nog onderrig nodig`),
   line: { well: "Gaan goed", needs: "Het aandag nodig", learning: "Op pad" },
   easier: "makliker vrae",
-  easierSoFar: "tot dusver makliker vrae",
+  easierSoFar: "tot nou toe makliker vrae",
   harder: "moeiliker vrae",
   better: "beter as voorheen",
   unnamed: (n, others) =>
@@ -113,25 +114,25 @@ const AF: Words = {
   more: "Sien die bewyse",
   offer: {
     lesson:
-      "'n Kort les oor wat moeilik was, en dan oefening. As dit goed gaan, vrae alleen op 'n ander dag.",
-    alone: "Vrae sonder 'n les vooraf, om te sien of dit nou alleen goed gaan.",
+      "'n Kort les oor wat moeilik was, en dan oefening. As dit goed gaan, vra ons op 'n ander dag vrae sonder hulp.",
+    alone: "Vrae sonder 'n les vooraf, om te sien of dit nou sonder hulp goed gaan.",
   },
-  choice: (x) => `Ook gereed om te kies: ${x}`,
-  later: "Hierdie een het vandag hulp gekry. Meer kom op 'n ander dag.",
+  choice: (x) => `Kan ook gekies word: ${x}`,
+  later: "Ons het vandag hiermee gehelp. Op 'n ander dag gaan ons daarmee verder.",
   tried:
-    "Wraggies het die maniere gebruik wat dit het om dit te verduidelik. 'n Paar rustige minute saam, of 'n woordjie met die onderwyser, sal nou die meeste help.",
-  asked: "Ons het u hulp hiermee gevra. Sien die versoek op die oorsig.",
-  none: "Geen volgende aktiwiteit word op die oomblik hier aanbeveel nie.",
-  why: "Verskeie antwoorde hieroor was nie reg nie, in meer as een ronde. Regte antwoorde met hulp, of op makliker vrae, is nog nie genoeg om te sê dit is nou reg nie.",
+    "Wraggies het dit al verduidelik op al die maniere wat ons het. 'n Paar rustige minute saam, of 'n geselsie met die onderwyser, sal nou die meeste help.",
+  asked: "Ons het u gevra om hiermee te help. U kry die versoek op die oorsig.",
+  none: "Ons het op die oomblik geen volgende voorstel hiervoor nie.",
+  why: "Verskeie antwoorde hieroor was nie reg nie, in meer as een rondte. Regte antwoorde met hulp, of op makliker vrae, is nog nie genoeg om te sê dat dit nou goed gaan nie.",
   whole: "Die antwoorde wys nie watter deel moeilik is nie, net dat verskeie nie reg was nie.",
   counted: (x, own, helped) =>
-    `${x}, tot dusver: ${own} alleen${helped ? `, ${helped} met hulp of voorheen gesien` : ""}.`,
+    `${x}, tot nou toe: ${own} sonder hulp${helped ? `, ${helped} met hulp of voorheen gesien` : ""}.`,
   none0: "geen",
   of: (right, of) => `${right} van ${of} reg`,
   helped: (right, of) => `Met hulp of voorheen gesien: ${right} van ${of} reg.`,
   better2: (x) =>
-    `${x}: dit was voorheen moeilik. Latere antwoorde alleen, op ewe moeilike vrae, het beter gegaan.`,
-  mixUp: (x) => `'n Verwarring wat teruggekom het: ${x}`,
+    `${x}: dit was voorheen moeilik. Latere antwoorde sonder hulp, op vrae wat net so moeilik was, was beter.`,
+  mixUp: (x) => `Iets wat weer deurmekaar geraak het: ${x}`,
   early: (x) => `Nog te vroeg om te sê: ${x}.`,
   untried: (n) =>
     n === 1

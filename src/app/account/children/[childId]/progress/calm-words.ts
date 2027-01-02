@@ -174,28 +174,28 @@ type CalmWords = typeof EN;
 const AF: CalmWords = {
   offer: {
     resume: (_n, x) => `Gaan aan met ${x}.`,
-    diagnose: (n, x) => `'n Paar vrae om te sien waar ${n} nou is met ${x}.`,
+    diagnose: (n, x) => `'n Paar vrae om te sien hoe dit met ${x} gaan.`,
     teach: (_n, x) => `'n Kort les oor ${x}.`,
-    independent_check: (n, x) => `${n} kan dit alleen probeer: ${x}.`,
-    retention_check: (n, x) => `'n Kort kontrole: weet ${n} dit nog? ${x}.`,
+    independent_check: (n, x) => `${n} kan dit nou sonder hulp probeer: ${x}.`,
+    retention_check: (n, x) => `Onthou ${n} dit nog? 'n Paar vrae oor ${x}.`,
     transfer_check: (_n, x) => `'n Nuwe soort vraag oor ${x}.`,
     practice: (_n, x) => `Oefening met ${x}.`,
     test_preparation: (_n, x, day) => `Oefening met ${x}${day ? ` vir die toets op ${day}` : ""}.`,
-    explore: (_n, x) => `Iets nuuts om te verken: ${x}.`,
+    explore: (_n, x) => `Iets nuuts om te ontdek: ${x}.`,
   },
-  checkUp: (x) => `'n Kort kontrole oor ${x}, om dit vars te hou.`,
+  checkUp: (x) => `'n Kort toets oor ${x}, om dit vars te hou.`,
   together: (n, x, needs = false) =>
     `As u wil, vra ${n} om u 'n voorbeeld te wys: ${x}${needs ? " (het nog onderrig nodig)" : ""}.`,
-  asked: (x) => `Help asseblief 'n bietjie met: ${x}.`,
-  askedTeacher: (n, x) => `Gesels asseblief kortliks met ${n} se onderwyser oor: ${x}.`,
+  asked: (x) => `Help asseblief 'n bietjie hiermee: ${x}.`,
+  askedTeacher: (n, x) => `Gesels asseblief kortliks met ${n} se onderwyser hieroor: ${x}.`,
   needHelp: "Ons het u hulp nodig",
   next: "Volgende:",
-  alone: (n, k) => `${n} kan ${k} ${k === 1 ? "ding" : "dinge"} alleen doen.`,
+  alone: (n, k) => `${n} kan ${k} ${k === 1 ? "ding" : "dinge"} sonder hulp doen.`,
   remembered: (k) =>
     k === 1
-      ? "1 vaardigheid alleen gewys en later nog onthou."
-      : `${k} vaardighede alleen gewys en later nog onthou.`,
-  squares: "Elke blokkie is een onderwerp of vaardigheid wat tot dusver geoefen is.",
+      ? "1 vaardigheid is sonder hulp gewys en later nog onthou."
+      : `${k} vaardighede is sonder hulp gewys en later nog onthou.`,
+  squares: "Elke blokkie is een onderwerp of vaardigheid wat tot nou toe geoefen is.",
   allAnswers: "Alle vrae tot nou",
   periodAnswers: "Vrae in hierdie tydperk",
   notMark: "Nie 'n skoolpunt nie.",
@@ -207,89 +207,88 @@ const AF: CalmWords = {
   family: "U gesin",
   lastActive: "Laas besig:",
   lockedHere: (n) =>
-    `'n Ruk lank gesluit ná te veel verkeerde PIN's. U kan dit nou oopmaak op ${n} se bladsy.`,
+    `Die verkeerde PIN is te veel keer ingetik, dus is dit 'n ruk lank gesluit. U kan dit nou op ${n} se bladsy oopmaak.`,
   settings: "Instellings",
   settingsFor: (n) => `Instellings vir ${n}`,
   school: "Skool",
-  setUpNote: "Vir 'n gedeelde toestel. U word hier uitgeteken.",
+  setUpNote: "Vir 'n toestel wat julle deel. Ons meld u hier af.",
   show: "Wys",
-  chat: (n) => `As u wil, vra ${n} wat nuut geleer is.`,
+  chat: (n) => `As u wil, vra ${n}: “Wat het jy nuuts geleer?”`,
 
   more: "Meer",
   about: "Meer oor hierdie getalle",
   draftAfrikaans: "Konsep: die Afrikaans word nog nagegaan.",
-  shownAlone: (day) => `alleen, ${day}`,
+  shownAlone: (day) => `sonder hulp, ${day}`,
   stillKnows: (day) => `onthou dit, ${day}`,
   activity: (a) =>
-    `${a.today ? "Vandag" : "Tot dusver"}: ${a.questions} ${a.questions === 1 ? "vraag" : "vrae"} in ${list(a.subjects, "en")}.`,
+    `${a.today ? "Vandag" : "Tot nou toe"}: ${a.questions} ${a.questions === 1 ? "vraag" : "vrae"} in ${list(a.subjects, "en")}.`,
   needs: (x, more) =>
     more === 0
       ? `Dit het nog onderrig nodig: ${x}.`
       : `Dit het nog onderrig nodig: ${x} en nog ${more} ${more === 1 ? "onderwerp" : "onderwerpe"}.`,
   noneAloneBut: (x, more, skills) =>
-    `Nog nie seker van enige ${skills ? "vaardigheid" : "onderwerp"} alleen nie; ${AF.needs(x, more).replace(/^D/, "d")}`,
+    `Ons weet nog nie watter ${skills ? "vaardighede" : "onderwerpe"} sonder hulp lukt nie; ${AF.needs(x, more).replace(/^D/, "d")}`,
   noneAlone: (group, k, skills) => {
     const what = `${k} ${skills ? (k === 1 ? "vaardigheid" : "vaardighede") : k === 1 ? "onderwerp" : "onderwerpe"}`;
-    return `Nog nie seker van enige ${skills ? "vaardigheid" : "onderwerp"} alleen nie; ${what} ${group === "needs" ? "het nog onderrig nodig" : "op pad"}.`;
+    return `Ons weet nog nie watter ${skills ? "vaardighede" : "onderwerpe"} sonder hulp lukt nie; ${what} ${group === "needs" ? "het nog onderrig nodig" : "is op pad"}.`;
   },
-  notKnown: (n) => `Ons weet nog nie wat ${n} alleen kan doen nie.`,
+  notKnown: (n) => `Ons weet nog nie wat ${n} sonder hulp kan doen nie.`,
   worked: (f) =>
-    `${{ today: "Vandag", week: "Hierdie week", soFar: "Tot dusver" }[f.span]}: ${list(
+    `${{ today: "Vandag", week: "Hierdie week", soFar: "Tot nou toe" }[f.span]}: ${list(
       [
         ...f.topics.map(
           (t, i) =>
-            `${t.questions}${i > 0 ? "" : t.questions === 1 ? " vraag" : " vrae"} oor ${t.title}${t.checkup ? " (toets-jouself)" : ""}`,
+            `${t.questions}${i > 0 ? "" : t.questions === 1 ? " vraag" : " vrae"} oor ${t.title}${t.checkup ? " (kort toets)" : ""}`,
         ),
         ...(f.more > 0 ? [`nog ${f.more} ${f.more === 1 ? "onderwerp" : "onderwerpe"}`] : []),
       ],
       "en",
     )}.`,
   stuck: (xs) =>
-    `Nie dadelik reg nie, tot dusver: ${xs
+    `Tot nou toe nie met die eerste probeerslag reg nie: ${xs
       .map(
         (x, i) =>
           `${x.title} (${x.notRight} van ${x.of}${i > 0 ? "" : ` ${x.of === 1 ? "vraag" : "vrae"}`}${x.helped > 0 ? `; ${x.helped} daarna reg ná hulp` : ""})`,
       )
       .join(", ")}.`,
   rightFirst: (xs) =>
-    `Tot dusver dadelik reg: ${xs
+    `Tot nou toe met die eerste probeerslag reg: ${xs
       .map(
         (x, i) => `${x.title} (${x.of} van ${x.of}${i > 0 ? "" : x.of === 1 ? " vraag" : " vrae"})`,
       )
       .join(", ")}.`,
   opened: (xs) =>
-    `Lesse tot dusver oopgemaak: ${xs.map((x) => `${x.title} (${x.times} keer)`).join(", ")}.`,
+    `Lesse tot nou toe oopgemaak: ${xs.map((x) => `${x.title} (${x.times} keer)`).join(", ")}.`,
   checkUpsDone: (n, times, questions, day) =>
     times === 1
-      ? `${n} het op ${day} 'n toets-jouself gedoen: ${questions} vrae.`
-      : `${n} het al ${times} keer 'n toets-jouself gedoen, laas op ${day}: altesaam ${questions} vrae.`,
-  checkUpOn: (x, day, questions) => `Toets-jouself op ${day}: ${questions} vrae oor ${x}.`,
+      ? `${n} het op ${day} 'n kort toets gedoen: ${questions} vrae.`
+      : `${n} het al ${times} keer 'n kort toets gedoen, laas op ${day}: altesaam ${questions} vrae.`,
+  checkUpOn: (x, day, questions) => `Kort toets op ${day}: ${questions} vrae oor ${x}.`,
   whyFirst: {
     open_work: "Dit is reeds begin, dus kom dit eerste.",
     test_very_soon: "Daar is binnekort 'n toets oor die onderwerp, dus kom dit eerste.",
     class_topic: "Dit is nou die klas se onderwerp, dus kom dit eerste.",
     difficulty: null,
     hard_round: null,
-    test_check:
-      "Dit was nog nie alles reg in die oefentoets nie, dus kom 'n paar nuwe vrae eerste.",
+    test_check: "Nie alles was in die oefentoets reg nie, dus kom 'n paar nuwe vrae eerste.",
     just_checked:
-      "Oefening in die onderwerp van die laaste toets-jouself kom voor die volgende een.",
-    look_back: "Dit is 'n kort terugkyk na ouer werk.",
+      "Ná 'n kort toets kom daar eers oefening oor daardie onderwerp, en dan die volgende toets.",
+    look_back: "Dit is kort hersiening van ouer werk.",
     brain_priority: null,
     brain_order: null,
   },
   alsoNeeds: (x) => `Dit het ook nog onderrig nodig: ${x}.`,
   notNext: {
     none: (x) => `Nog nie beplan nie: ${x}.`,
-    choice: (x) => `Ook daar om te kies: ${x}.`,
+    choice: (x) => `Kan ook gekies word: ${x}.`,
     plan: (x) => `In die studieplan vir die toets: ${x}.`,
   },
-  noCheckUp: (n) => `${n} het nog nie 'n toets-jouself klaargemaak nie.`,
-  canCheck: "Nog geen toets-jouself nie:",
+  noCheckUp: (n) => `${n} het nog nie 'n kort toets klaargemaak nie.`,
+  canCheck: "Nog geen kort toets nie:",
   tryAtHome: "Iets om saam te probeer, as u wil",
   numbers: "Wat die antwoorde gewys het",
   sameWords:
-    "Waar \"Hoe dit gaan\" 'n woord vir 'n vaardigheid het, is dit hier dieselfde woord. Daardie bladsy kyk na al die werk, daarom kan sy woord versigtiger wees as hierdie antwoorde.",
+    '\'n Vaardigheid het hier dieselfde beskrywing as by "Hoe dit gaan". Daardie bladsy kyk na al die werk, daarom kan die beskrywing versigtiger wees as wat hierdie antwoorde wys.',
   unknownMeans:
     '"Ons weet nog nie" beteken ons het nog nie genoeg antwoorde, op genoeg verskillende dae, gesien om iets billiks te sê nie. Dit is nie \'n slegte uitslag nie.',
   beforeAfter: (k) =>

@@ -90,7 +90,7 @@ export const MIX_UPS_AF: Readonly<Record<string, MixUpAf>> = {
     parentText:
       "Die verwarring is om die boonste getalle op te tel of af te trek terwyl die onderste getalle nog verskil (1/2 + 1/4 = 2/4), in plaas daarvan om eers 1/2 na 2/4 te verander.",
     doTogether:
-      "Met muntstukke of maatkoppies: 'n halwe koppie plus 'n kwart koppie. Gooi dit in en sien dis drie kwarte. Gesels daaroor om eers die halwe vir twee kwarte om te ruil.",
+      "Met muntstukke of maatkoppies: 'n halwe koppie plus 'n kwart koppie. Gooi dit in en kyk: dit is drie kwarte. Gesels daaroor om eers die halwe vir twee kwarte om te ruil.",
   },
   MIXED_DROPS_WHOLE: {
     parentText:
@@ -118,7 +118,7 @@ export const MIX_UPS_AF: Readonly<Record<string, MixUpAf>> = {
   },
   OF_MULTIPLIES_BY_BOTTOM: {
     parentText:
-      "Om 'n breuk van 'n getal te kry, is die verwarring om met die onderste getal te maal (1/4 van 20 = 80), so die antwoord word groter in plaas van kleiner.",
+      "Om 'n breuk van 'n getal te kry, is die verwarring om met die onderste getal te maal (1/4 van 20 = 80), en dan word die antwoord groter in plaas van kleiner.",
     doTogether:
       "Vra eers: 'Sal 'n kwart van 20 meer of minder as 20 wees?' Deel dan regte voorwerpe in gelyke groepe.",
   },
@@ -132,7 +132,7 @@ export const MIX_UPS_AF: Readonly<Record<string, MixUpAf>> = {
     parentText:
       "Die verwarring is om te dink 'n breuk se persentasie kom uit sy syfers, byvoorbeeld dat 1/4 dieselfde as 4% of 14% is, in plaas van 25%.",
     doTogether:
-      "Gebruik R1 = 100 sent: 'n kwart van R1 is 25c, so 1/4 = 25%. Probeer 'n halwe (50c) en 'n tiende (10c).",
+      "Gebruik R1 = 100 sent: 'n kwart van R1 is 25c, dus is 1/4 = 25%. Probeer 'n halwe (50c) en 'n tiende (10c).",
   },
   PERCENT_AS_PLAIN_NUMBER: {
     parentText:
@@ -154,13 +154,13 @@ export const MIX_UPS_AF: Readonly<Record<string, MixUpAf>> = {
   },
   STOPS_AFTER_FIRST_STEP: {
     parentText:
-      "Die eerste stap van 'n woordsom met twee stappe is reg, maar word dan as die antwoord gegee (byvoorbeeld hoeveel spandeer is wanneer die vraag vra hoeveel oor is).",
+      "Die eerste stap van 'n woordsom met twee stappe is reg, maar word dan as die antwoord gegee (byvoorbeeld hoeveel geld uitgegee is wanneer die vraag vra hoeveel geld oor is).",
     doTogether:
       "Vra u kind om voor die antwoord in eie woorde te sê wat die vraag wil hê, en hoe 'n mens sal weet die werk is klaar.",
   },
   ANSWERS_A_DIFFERENT_QUESTION: {
     parentText:
-      "Die verwarring is om 'n verwante hoeveelheid uit te werk, maar nie die een waarvoor die vraag vra nie (byvoorbeeld hoeveel oor is wanneer die vraag vra hoeveel spandeer is).",
+      "Die verwarring is om 'n verwante hoeveelheid uit te werk, maar nie die een waarvoor die vraag vra nie (byvoorbeeld hoeveel geld oor is wanneer die vraag vra hoeveel geld uitgegee is).",
     doTogether:
       "Lees saam 'n woordsom en onderstreep die vraagdeel. Vra: 'Wat presies moet die antwoord vir ons sê?'",
   },

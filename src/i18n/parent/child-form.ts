@@ -65,7 +65,7 @@ const AF: ChildFormWords = {
   gradeN: (n) => `Graad ${n}`,
   learningLanguage: "Leertaal",
   learningLanguageHint:
-    "Vrae, die tutor en u kind se skerms gebruik hierdie taal. U kan dit later verander.",
+    "Die vrae, die verduidelikings en u kind se skerms is in hierdie taal. U kan dit later verander.",
   subjects: "Taalvakke",
   subjectsHint:
     "Op skool neem u kind een Huistaal en een Eerste Addisionele Taal. U kind sien net hierdie twee taalvakke.",
@@ -76,12 +76,12 @@ const AF: ChildFormWords = {
   },
   arts: "Skeppende Kunste (kies twee)",
   artsHint: "In Graad 7 neem u kind twee van die vier kunsvorme. U kind sien net hierdie twee.",
-  buddy: "Kies jou maatjie",
-  buddyHint: "Kies 'n karakter om jou leermaatjie in Wraggies te wees.",
+  buddy: "Kies u kind se maatjie",
+  buddyHint: "Kies 'n karakter om u kind se leermaatjie in Wraggies te wees.",
   previous: "Vorige maatjie",
   next: "Volgende maatjie",
   buddyHow: (n) =>
-    `Vee of gebruik die pyle om al ${n} te sien. Die maatjie in die middel is gekies. U kind tik daarop om aan te meld, en dit hou hulle geselskap terwyl hulle leer.`,
+    `Vee of gebruik die pyle om al ${n} te sien. Die maatjie in die middel is gekies. U kind tik daarop om aan te meld, en leer dan saam met die maatjie.`,
   buddies: {
     lion: "Leeu",
     owl: "Uil",
@@ -97,7 +97,7 @@ const AF: ChildFormWords = {
   add: "Voeg kind by",
   save: "Stoor veranderinge",
   pin: "PIN (4 syfers)",
-  pinHint: "U kind tik dit om aan te meld. Kies iets wat hulle kan onthou.",
+  pinHint: "U kind tik dit in om aan te meld. Kies iets wat maklik is om te onthou.",
   pinAgain: "Tik die PIN weer",
   changePin: "Verander PIN",
   savePin: "Stoor nuwe PIN",
@@ -107,7 +107,7 @@ const AF: ChildFormWords = {
     "Please enter a nickname.": "Tik asseblief 'n noemnaam in.",
     "Nicknames can have at most 30 letters.": "'n Noemnaam kan hoogstens 30 letters hê.",
     "Use letters only (spaces, - and ' are fine). No numbers or symbols.":
-      "Gebruik net letters (spasies, - en ' is reg). Geen syfers of simbole nie.",
+      "Gebruik net letters (spasies, - en ' mag ook). Geen syfers of simbole nie.",
     "Please choose a grade.": "Kies asseblief 'n graad.",
     "Please choose a picture.": "Kies asseblief 'n prent.",
     "Please choose a language.": "Kies asseblief 'n taal.",

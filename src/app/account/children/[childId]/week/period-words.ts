@@ -32,11 +32,12 @@ const AF: PeriodWords = {
   month: {
     title: "Een maand",
     link: "Sien die maand",
-    before: "Die maand voor dit",
+    before: "Die vorige maand",
     after: "Die volgende maand",
-    nothing: (n) => `Daar is niks van ${n} om vir hierdie maand te wys nie. 'n Blaaskans is reg.`,
+    nothing: (n) =>
+      `Daar is hierdie maand niks van ${n} om te wys nie. Dit is heeltemal reg om 'n blaaskans te vat.`,
     improvedNone:
-      "Niks nuuts om hierdie maand te vertel nie. Dit beteken nie dat niks geleer is nie.",
+      "Daar is hierdie maand niks nuuts om te wys nie. Dit beteken nie dat niks geleer is nie.",
     taughtNone: "Geen lesse hierdie maand nie.",
   },
   games: (n, count) =>
@@ -45,10 +46,10 @@ const AF: PeriodWords = {
     `${n} het ${count === 1 ? "1 oefentoets" : `${count} oefentoetse`} klaargemaak.`,
   testsLink: "Sien die oefentoetse",
   taught: (count) =>
-    `Wraggies het in ${count === 1 ? "1 sessie" : `${count} sessies`} hier onderrig gegee.`,
+    `Wraggies het hier in ${count === 1 ? "1 sessie" : `${count} sessies`} lesse gegee.`,
   taughtElsewhere:
-    "Hoe daardie onderrig gaan, staan by “Sien hoe dit oor die algemeen gaan”, want dit word as een storie vertel, nie per week of maand nie.",
+    "Hoe dit met daardie lesse gaan, staan by “Sien hoe dit oor die algemeen gaan”, want ons wys dit as een geheel, nie per week of maand nie.",
   soFar: (done, of, grade) =>
-    `Tot dusver geoefen: ${done} van die ${of} onderwerpe wat Wraggies vir Graad ${grade} het. Dit tel wat geoefen is, nie wat u kind verstaan nie.`,
+    `Tot nou toe geoefen: ${done} van die ${of} onderwerpe wat Wraggies vir Graad ${grade} het. Dit tel wat geoefen is, nie wat u kind verstaan nie.`,
 };
 export const periodWords = (language: ParentLanguage): PeriodWords => (language === "af" ? AF : EN);

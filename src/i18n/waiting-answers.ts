@@ -14,11 +14,12 @@ const en = {
 };
 export type WaitingWords = typeof en;
 const af: WaitingWords = {
-  waiting: (n) => (n === 1 ? "nog 1 antwoord om na te gaan" : `nog ${n} antwoorde om na te gaan`),
+  waiting: (n) => (n === 1 ? "nog 1 antwoord om na te sien" : `nog ${n} antwoorde om na te sien`),
   noneChecked: "Nog geen punte nie",
-  restsOn: "Dit gebruik net antwoorde wat klaar nagegaan is, ten minste 2 oor 'n onderwerp.",
+  restsOn:
+    "Ons kyk hier net na antwoorde wat klaar nagesien is, en net as daar ten minste 2 oor 'n onderwerp is.",
   notKnown: (topics) =>
-    `Ons kan nog nie sê nie oor: ${topics}. Te min antwoorde is nagegaan. Gaan asseblief die antwoorde na wat wag.`,
+    `Oor hierdie onderwerpe kan ons nog niks sê nie: ${topics}. Daar is nog te min antwoorde nagesien. Sien asseblief die antwoorde na wat nog wag.`,
 };
 export const waitingWords = (language: string): WaitingWords =>
   language.startsWith("af") ? af : en;

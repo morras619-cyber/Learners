@@ -45,29 +45,29 @@ const af: HomeworkParentWords = {
     `${name} kan Huiswerkhulp op die tuisblad oopmaak wanneer ’n wiskundesom moeilik is. Dit verduidelik; ${name} doen die werk.`,
   howTitle: "Wat gebeur",
   how: [
-    "Jou kind tik ’n som, of kies hoe die vraag lyk en vul die getalle in.",
-    "By ’n woordsom kies jou kind wat in die storie gebeur, wat ons weet en wat ons moet uitvind. Die app lees nie die storie nie.",
-    "Die app wys die vraag terug, en jou kind sê of dit die regte een is.",
+    "U kind tik ’n som in, of kies hoe die vraag lyk en vul die getalle in.",
+    "By ’n woordsom kies jou kind wat in die storie gebeur, wat ons weet en wat ons moet uitvind. Wraggies lees nie die storie nie.",
+    "Wraggies wys die vraag weer, en u kind sê of dit die regte een is.",
     "Dan wys dit ’n uitgewerkte voorbeeld van dieselfde soort met ander getalle.",
-    "Jou kind werk self die antwoord uit. Die app sê of dit reg is, en gee ’n wenk as dit nie is nie.",
+    "Jou kind werk self die antwoord uit. Wraggies sê of dit reg is, en gee ’n wenk as dit nog nie reg is nie.",
     "Ná drie probeerslae stop dit en sê jou kind moet ’n onderwyser of ’n grootmens vra.",
   ],
   kindsTitle: (grade) => `Waarmee dit in Graad ${grade} kan help`,
   kindsNote:
-    "Elke soort volg die skool se leerplan vir die graad. By enigiets anders sê die app dat dit nog nie daarmee kan help nie.",
+    "Elke soort pas by die skool se plan vir die graad. As dit iets anders is, sê Wraggies dat ons nog nie daarmee kan help nie.",
   notTitle: "Wat dit nie doen nie",
   not: [
     "Dit gee nooit die antwoord op jou kind se eie som nie.",
     "Dit hou nie die somme of antwoorde wat jou kind tik nie. Dit is weg wanneer die bladsy toegaan.",
-    "Dit verander nie jou kind se vordering, sterre of leerplan nie, en dit vertel jou niks oor hoe die huiswerk gegaan het nie.",
+    "Dit verander nie u kind se vordering, sterre of studieplan nie, en ons wys u nie hoe die huiswerk gegaan het nie.",
     "Dit neem nie foto’s nie, en kinders kan nie daarmee gesels nie.",
     "Jou kind se huiswerkantwoorde word nie na enige kunsmatige-intelligensie-diens (KI) buite Wraggies gestuur nie.",
     "Dit help vir eers net met wiskunde.",
   ],
   waitTitle: "Wanneer dit wag",
-  wait: "As jou kind iets oop het wat sonder hulp gedoen moet word, soos ’n toets, wag Huiswerkhulp totdat dit klaar is.",
-  helpTitle: "As jy wil help",
-  help: "Vra jou kind om die voorbeeld in eie woorde aan jou te verduidelik. As ’n som daarna steeds nie sin maak nie, is ’n briefie aan die onderwyser ’n goeie volgende stap.",
+  wait: "As u kind met iets besig is wat sonder hulp gedoen moet word, soos ’n toets, kan die Huiswerkhulp eers daarna oopgemaak word.",
+  helpTitle: "As u wil help",
+  help: "Vra u kind om die voorbeeld in eie woorde aan u te verduidelik. As die som dan nog nie duidelik is nie, kan u gerus vir die onderwyser ’n briefie skryf.",
 };
 export const homeworkParentFor = (language: unknown): HomeworkParentWords =>
   language === "af" ? af : en;

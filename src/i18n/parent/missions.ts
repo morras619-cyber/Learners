@@ -28,7 +28,7 @@ const formatted = (locale: string, day: string) =>
 const AF: typeof EN = {
   notice: (on) => `Voorstelle is ${on ? "aan" : "af"}.`,
   intro:
-    "Wraggies maak nie meer 'n daaglikse missie nie. Die tuisblad stel eerder een ding voor om te doen. Die missies van die laaste 14 dae, as daar was, bly hier.",
+    "Wraggies gee nie meer 'n missie vir elke dag nie. Die tuisblad stel nou net een ding op 'n slag voor. Missies van die laaste 14 dae kan u nog hier sien.",
   last14: "Die laaste 14 dae",
   none: "Nog geen missies nie.",
   noMission: "Geen missie nie ('n af dag, of niks wat gedoen moes word nie)",

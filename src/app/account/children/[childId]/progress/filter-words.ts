@@ -40,12 +40,12 @@ const AF: FilterWords = {
     week: "Hierdie week",
   },
   lastTerm: "Vorige kwartaal",
-  now: "Net onderwerpe wat in hierdie tydperk geoefen is. Die etikette is oor nou, uit al die werk tot dusver.",
+  now: "Net onderwerpe wat in hierdie tydperk geoefen is. Die beskrywings wys hoe dit nou gaan, volgens al die werk tot nou toe.",
   nothing: (n) =>
-    `Geen oefenantwoorde van ${n} om vir hierdie tydperk te wys nie. 'n Blaaskans is reg.`,
-  improvedNone: "Niks om vir hierdie keuse te vertel nie. Dit beteken nie dat niks geleer is nie.",
-  taughtNone: "Geen lesse om van te vertel vir hierdie keuse nie.",
+    `Daar is geen oefenantwoorde van ${n} in hierdie tydperk nie. Dit is heeltemal reg om 'n blaaskans te vat.`,
+  improvedNone: "Daar is niks om hier te wys nie. Dit beteken nie dat niks geleer is nie.",
+  taughtNone: "Daar was geen lesse in die tydperk of vak wat u gekies het nie.",
   taughtElsewhere:
-    "Lesse in stappe wat klaar is, word nie vir 'n tydperk gewys nie. Kies “Alles tot nou” om hulle te sien.",
+    "Stap-vir-stap-lesse wat klaar is, wys ons nie per tydperk nie. Kies “Alles tot nou” om dit te sien.",
 };
 export const filterWords = (language: ParentLanguage): FilterWords => (language === "af" ? AF : EN);

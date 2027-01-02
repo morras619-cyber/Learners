@@ -66,14 +66,14 @@ export type StoryWords = typeof EN;
 const AF: StoryWords = {
   thisWeek: "Hierdie week",
   thisMonth: "Hierdie maand",
-  soFar: "Tot dusver",
+  soFar: "Tot nou toe",
   questions: (n) => (n === 1 ? "1 vraag" : `${n} vrae`),
   alone: "alleen",
   helped: "met hulp of voorheen gesien",
   bar: (when, alone, helped) =>
     `${when}: ${alone + helped === 1 ? "1 vraag" : `${alone + helped} vrae`}, ${alone} alleen, ${helped} met hulp of voorheen gesien`,
-  noneWeek: "Nog geen oefening hierdie week nie. 'n Blaaskans is reg.",
-  noneMonth: "Nog geen oefening hierdie maand nie. 'n Blaaskans is reg.",
+  noneWeek: "Nog geen oefening hierdie week nie. Dit is heeltemal reg om 'n blaaskans te vat.",
+  noneMonth: "Nog geen oefening hierdie maand nie. Dit is heeltemal reg om 'n blaaskans te vat.",
   last: (day) => `Laaste oefening: ${day}`,
   days: ["Ma", "Di", "Wo", "Do", "Vr", "Sa", "So"],
   well: "Dit het goed gegaan",
@@ -82,27 +82,30 @@ const AF: StoryWords = {
   helpFacts: "Met hulp of voorheen gesien",
   say: {
     remembers: (day) => `op ${day} steeds onthou`,
-    shown: (day) => `op ${day} alleen gewys`,
-    slipped: (day) => `op ${day} alleen gewys, maar nie in die jongste antwoorde nie`,
-    later: (day) => `op ${day} met 'n kontrole nog nie heeltemal reg nie`,
+    shown: (day) => `op ${day} sonder hulp gewys`,
+    slipped: (day) => `op ${day} sonder hulp gewys, maar nie in die jongste antwoorde nie`,
+    later: (day) => `toe ons dit op ${day} weer gevra het, was dit nog nie heeltemal reg nie`,
     alone: "kan dit alleen doen",
     needs: "het nog onderrig nodig",
     right: (right, of) => `${right} van ${of} reg`,
     helped: (n) => (n === 1 ? "1 vraag" : `${n} vrae`),
   },
   growthNeeds:
-    "Om te sê wat verbeter het, het ons antwoorde sonder hulp oor dieselfde vaardigheid nodig, op verskillende dae.",
+    "Voordat ons kan sê wat verbeter het, moet ons antwoorde sonder hulp oor dieselfde vaardigheid sien, op verskillende dae.",
   before: "Voor oefening",
   after: "Ná oefening",
   change: {
     improved: "Meer reg ná oefening",
     no_clear_change: "Nog geen duidelike verandering nie",
-    went_back: "Minder reg ná oefening, so dit bly op die lys",
+    went_back: "Minder reg ná oefening, dus bly dit op die lys",
   },
-  changeTitle: "Toets-jouself-antwoorde, voor en ná oefening",
+  changeTitle: "Antwoorde in kort toetse, voor en ná oefening",
   changeNone: (n) =>
     `Ons wys voor en ná sodra daar ten minste ${n} antwoorde aan elke kant van die oefening is.`,
-  rightAfter: (n) => (n === 1 ? "Daarna reg ná hulp: een keer." : `Daarna reg ná hulp: ${n} keer.`),
+  rightAfter: (n) =>
+    n === 1
+      ? "Ná hulp is dit een keer wel reg beantwoord."
+      : `Ná hulp is dit ${n} keer wel reg beantwoord.`,
   unmarked: (n) =>
     n === 1
       ? "1 geskrewe antwoord is nog nie nagesien nie."

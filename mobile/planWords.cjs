@@ -211,7 +211,7 @@ const WORDS = [
       startTest: "Begin ’n oefentoets",
       nothingHere: "Nog geen oefentoets hier nie. Jy kan steeds hierdie vak leer en oefen.",
       notNow: "Kies nou eers ander onderwerpe.",
-      done: "Klaar met hierdie oefentoetse",
+      done: "Oefentoetse wat klaar is",
     },
     exam: {
       heading: "Oefenvraestelle",
@@ -220,7 +220,7 @@ const WORDS = [
       parts: "In hierdie vraestel",
       noHints: "Daar is geen wenke nie. Jy sien jou punte aan die einde.",
       onPaper:
-        "Die konsep-patroon wat ons volg, het ook dele op papier. Hulle is nie in hierdie oefenvraestel nie:",
+        "Die konseppatroon wat ons volg, het ook dele op papier. Dit is nie in hierdie oefenvraestel nie:",
       open: "Maak die oefenvraestel oop",
       startNew: "Of maak ’n nuwe een oop",
       notNow: "Nie nou nie",

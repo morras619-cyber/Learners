@@ -41,16 +41,17 @@ export const PARENT_WORDS_AF: ParentWords = {
 
   decision: {
     explanationWorked: (n) =>
-      `Ná die les het ${n} die volgende paar vrae alleen reg gehad. 'n Goeie begin; ons kyk oor die volgende paar dae weer.`,
-    bHelped: (n) => `Ná die tweede verduideliking het ${n} meer van die volgende vrae reg gehad.`,
+      `Ná die les het ${n} die volgende paar vrae sonder hulp reg beantwoord. Dit is 'n goeie begin; ons kyk oor 'n paar dae weer.`,
+    bHelped: (n) =>
+      `Ná die tweede verduideliking het ${n} meer van die volgende vrae reg beantwoord.`,
     bNotShown: (n) =>
       `${n} het verbeter. Ons kan nie sê watter verduideliking die verskil gemaak het nie.`,
     alone: (n, right, of, days) =>
-      `${n} het dit sonder hulp gedoen: ${right} uit ${of} nuwe vrae reg, op ${days} ${days === 1 ? "dag" : "dae"}, met 'n storievraag ook by.`,
+      `${n} het dit sonder hulp gedoen: ${right} uit ${of} nuwe vrae reg, op ${days} ${days === 1 ? "dag" : "dae"}, ook 'n woordsom.`,
     remembered: (n, check) =>
-      `By die ${check}, ná 'n tyd sonder oefening, kon ${n} dit steeds sonder hulp doen.`,
+      `By die ${check}, nadat dit 'n ruk nie geoefen is nie, kon ${n} dit nog steeds sonder hulp doen.`,
     aloneWhilePractising: (n, check) =>
-      `By die ${check} het ${n} dit sonder hulp gedoen. ${n} het ook in die dae voor dit geoefen, so dit wys dat dit met oefening nog daar is, maar nog nie dat dit sonder oefening bly nie.`,
+      `By die ${check} het ${n} dit sonder hulp gedoen. ${n} het ook in die dae daarvoor geoefen. Dit wys dus dat dit met oefening nog daar is, maar nog nie dat dit sonder oefening bly nie.`,
     forgotten: (n, check) =>
       `By die ${check}, ná 'n tyd sonder oefening, kon ${n} dit nog nie sonder hulp doen nie. Dit is normaal; ons sal dit weer leer.`,
     notShownWhilePractising: (n, check) =>
@@ -60,38 +61,38 @@ export const PARENT_WORDS_AF: ParentWords = {
     practiseAgain: (n) =>
       `${n} doen dit steeds die beste met 'n bietjie hulp. Ons oefen dit met al hoe minder hulp, en toets dan weer sonder hulp.`,
     revisionPractice: (n) =>
-      `${n} kon dit nog nie alleen by die toets doen nie, so ons gaan dit weer deur met oefening, en toets dan weer sonder hulp.`,
+      `${n} kon dit nog nie alleen by die toets doen nie, dus oefen ons dit weer, en toets dan weer sonder hulp.`,
     revisionLesson: (n) =>
-      `${n} kon dit nog nie alleen by die toets doen nie, so ons gaan dit weer deur met 'n kort les en oefening, en toets dan weer sonder hulp.`,
+      `${n} kon dit nog nie alleen by die toets doen nie, dus gaan ons dit weer deur met 'n kort les en oefening, en toets dan weer sonder hulp.`,
     retaughtMixUp: () =>
-      "Dieselfde verwarring het teruggekom, so ons leer dit weer en begin by die verduideliking wat voorheen gehelp het.",
+      "Dieselfde verwarring het teruggekom, dus leer ons dit weer en begin by die verduideliking wat voorheen gehelp het.",
     retaught: () => "Ons leer dit weer en begin by die verduideliking wat voorheen gehelp het.",
     lateCheckPassed: (n) =>
-      `${n} het dit sonder hulp gedoen by 'n latere toets wat laat gedoen is. Omdat dit laat was, weet ons nog nie of ${n} dit oor tyd onthou nie.`,
+      `${n} het dit sonder hulp gedoen by 'n latere toets wat laat gedoen is. Omdat dit laat was, weet ons nog nie of ${n} dit met verloop van tyd onthou nie.`,
     lateCheckFailed: () =>
       "'n Latere toets, wat laat gedoen is, het nog nie goed gegaan nie. Ons leer dit weer.",
     notYetConfirmed: (n) =>
-      `${n} verbeter nog. Ons weet nog nie of ${n} dit sonder hulp kan doen nie, so die oefening gaan aan.`,
+      `${n} verbeter nog. Ons weet nog nie of ${n} dit sonder hulp kan doen nie, dus gaan die oefening aan.`,
     notEnoughRecent: () =>
       "Daar was nie genoeg onlangse oefening om iets hieroor te sê nie. Ons weet nog nie.",
     copying: (n) =>
       `${n} volg die uitgewerkte voorbeeld noukeurig, maar kan nog nie nuwe vrae daarsonder doen nie.`,
     switchedUnsure: (n) =>
-      `${n} was ná die eerste verduideliking nog nie seker nie, en dis reg so. Ons weet nog nie of dit gehelp het nie; volgende keer verduidelik ons dit ook op 'n ander manier.`,
+      `${n} was ná die eerste verduideliking nog nie seker nie, en dit is heeltemal normaal. Ons weet nog nie of dit gehelp het nie; volgende keer verduidelik ons dit ook op 'n ander manier.`,
     switchedConfused: (n) =>
-      `Die eerste verduideliking het nie vir ${n} gewerk nie, so ons het na 'n ander manier van verduidelik oorgegaan sonder om vir meer oefening te wag.`,
+      `Die eerste verduideliking het nie vir ${n} gewerk nie. Ons het dus nie vir meer oefening gewag nie, maar dit dadelik op 'n ander manier verduidelik.`,
     switchedMixUpBack: () =>
-      "Dieselfde verwarring het teruggekom, so ons verduidelik dit nou op 'n ander manier.",
+      "Dieselfde verwarring het teruggekom, dus verduidelik ons dit nou op 'n ander manier.",
     switched: () =>
-      "Die eerste verduideliking het nie genoeg gehelp nie, so ons leer dit op 'n ander manier.",
+      "Die eerste verduideliking het nie genoeg gehelp nie, dus leer ons dit op 'n ander manier.",
     steppedBack: (n) =>
-      `Dit het gelyk of ${n} 'n vroeëre stap ook moeilik vind, so ons het teruggegaan om dit eers te oefen.`,
+      `Dit het gelyk of ${n} 'n vroeëre stap ook moeilik vind, dus het ons teruggegaan om dit eers te oefen.`,
     stepBackNotNeeded: () =>
-      "Ons het 'n vroeëre stap nagegaan, en dit lyk nie of dit die rede is waarom dit moeilik is nie, so ons werk verder aan hierdie vaardigheid.",
+      "Ons het 'n vroeëre stap nagegaan, en dit lyk nie of dit die rede is hoekom dit moeilik is nie. Ons werk dus verder aan hierdie vaardigheid.",
     readyToResume: (n) =>
       `Nadat ons na die vroeëre stap teruggegaan het, was ${n} gereed om met hierdie vaardigheid aan te gaan. Dit beteken nog nie dat die vroeëre stap ten volle geleer is nie; ons hou dop hoe dit gaan.`,
     transferNotAvailable: (n) =>
-      `Ons het nog nie vrae van 'n nuwe soort hiervoor nie, so ons kan nog nie sê of ${n} dit in 'n nuwe situasie kan gebruik nie.`,
+      `Ons het nog nie vrae van 'n nuwe soort hiervoor nie, dus kan ons nog nie sê of ${n} dit in 'n nuwe situasie kan gebruik nie.`,
     transferShown: (n) =>
       `${n} het dit ook sonder hulp gebruik by vrae van 'n nuwe soort, in 'n nuwe situasie.`,
     transferNotEnough: (n) =>
@@ -107,7 +108,7 @@ export const PARENT_WORDS_AF: ParentWords = {
   journey: {
     closed: {
       status: (n) =>
-        `Ons het die vrae hiervoor bygewerk, so hierdie rondte het gestop voordat dit 'n antwoord bereik het. Niks wat ${n} gedoen het, is verlore nie.`,
+        `Ons het die vrae hiervoor bygewerk, dus het hierdie rondte gestop voordat ons iets kon sê. Niks wat ${n} gedoen het, is verlore nie.`,
       next: (n) => `${n} begin weer met die nuwe vrae, van die eerste les af.`,
     },
     learning: {
@@ -154,7 +155,7 @@ export const PARENT_WORDS_AF: ParentWords = {
       notEnoughRecent: "Ons weet nog nie: daar was nie genoeg onlangse oefening om te kan sê nie.",
       notYetConfirmed: (n) =>
         `${n} verbeter, maar ons weet nog nie of ${n} dit sonder hulp kan doen nie.`,
-      ended: "Hierdie leerreis is verby.",
+      ended: "Ons het klaar hieraan gewerk.",
       nextAsked: "Sien hieronder hoe u kan help.",
       nextNotYet: "Nog oefening sal help; ons begin weer by wat gehelp het.",
       nextSkillGap:
@@ -174,16 +175,16 @@ export const PARENT_WORDS_AF: ParentWords = {
     withHelp: {
       title: "Dit gaan beter, met hulp",
       text: (n, thing) =>
-        `Dit gaan beter met ${n} se werk aan ${thing} wanneer daar 'n wenk, 'n voorbeeld of 'n nuwe verduideliking is om op te steun. Dit is regte vordering.`,
+        `${n} se werk aan ${thing} gaan beter met 'n wenk, 'n voorbeeld of 'n nuwe verduideliking. Dit is ware vordering.`,
       doing: (n) =>
         `Volgende vra Wraggies 'n paar vrae sonder hulp, om te sien of ${n} dit nou alleen kan doen.`,
       after: (n) =>
-        `Hierdie nota verdwyn sodra ${n} in twee sessies goed doen met vrae sonder hulp, of sodra Wraggies sien dat ${n} dit alleen kan doen.`,
+        `Hierdie nota verdwyn sodra dit in twee sessies goed gaan met vrae sonder hulp, of sodra Wraggies sien dat ${n} dit alleen kan doen.`,
     },
     gentle: {
       title: "Net om u te laat weet",
       text: (n, thing) =>
-        `${n} het al 'n paar keer op verskillende dae aan ${thing} gewerk, en dit het nog nie gevat nie. Dit is 'n normale deel van leer.`,
+        `${n} het al 'n paar keer op verskillende dae aan ${thing} gewerk, en dit is nog nie duidelik nie. Dit is 'n normale deel van leer.`,
       doingAnotherWay:
         "Wraggies verduidelik dit nou op 'n ander manier, met nuwe prente, en hou dop hoe die volgende vrae gaan.",
       doingAgain:

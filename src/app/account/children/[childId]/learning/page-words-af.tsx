@@ -2,7 +2,7 @@
  * OQ346: the Afrikaans words of the parent's "What Wraggies knows" page, the same parts as
  * page-words.tsx (TypeScript checks it). DRAFT: a first Afrikaans version, not yet checked by a
  * first-language speaker, so the page says so. Kept out of src/i18n/af.ts until that review.
- * The check-up is "toets-jouself", as the child's screens call it (src/i18n/dx-af.ts).
+ * The check-up is "kort toets" for parents; the child's frozen screens still say "toets-jouself".
  */
 import { RULES } from "@/diagnosis/evidence";
 import { BRAIN_RULES } from "@/learning/brain";
@@ -41,7 +41,7 @@ export const pageWordsAf: PageWords = {
     tryTogether: "Probeer saam:",
     askedTeacher: "As dit moeilik bly, kan 'n gesprek met die onderwyser help.",
     nothingToDo: "U hoef nou niks te doen nie.",
-    timeline: "Wat tot dusver gebeur het",
+    timeline: "Wat tot nou toe gebeur het",
   },
 
   level: {
@@ -53,12 +53,11 @@ export const pageWordsAf: PageWords = {
   sure: {
     not_sure_yet: "Nog nie seker nie",
     fairly_sure: "Redelik seker",
-    quite_sure: "Taamlik seker",
+    quite_sure: "Baie seker",
   },
   pattern: {
     none: null,
-    slips:
-      "'n Paar verkeerde antwoorde, maar geen patroon nie: almal maak foutjies, so dit is nie 'n swakheid nie.",
+    slips: "'n Paar verkeerde antwoorde, maar geen patroon nie. Almal maak foutjies.",
     pattern:
       "'n Patroon oor verskeie dae en soorte vrae: hierdie vaardigheid het nog werk nodig (nie op grond van een antwoord of een dag nie).",
   },
@@ -73,7 +72,8 @@ export const pageWordsAf: PageWords = {
     kinds: (n) => `Antwoorde op nog ${plural(n, "soort vraag", "soorte vrae")}.`,
     moreRightAlone: (right, of, want) =>
       `Meer reg sonder hulp: nou ${right} van die laaste ${of}, ${want} nodig.`,
-    mixUp: "'n Waarskynlike verwarring om eers te oorkom (sien die toets-jouself-verslag).",
+    mixUp:
+      "Iets wat waarskynlik verwarrend is en eers reggestel moet word (sien wat die kort toetse wys).",
     laterCheck: (from) => `'n Kort toets vanaf ${from}, met geen les, wenke of hulp tussenin nie.`,
     laterCheckAgain: (from) =>
       `Die vorige latere toets het nie goed gegaan nie: oefen eers, dan nog 'n toets vanaf ${from}.`,
@@ -81,13 +81,13 @@ export const pageWordsAf: PageWords = {
       "\"Kan dit gebruik\" (die vaardigheid in 'n nuwe soort probleem) kom in 'n latere deel.",
   },
   next: {
-    findOut: "Vind uit waar u kind nou is: 'n kort toets-jouself.",
+    findOut: "Kyk eers hoe dit nou gaan, met 'n kort toets.",
     lookUnderneath:
-      "Kyk dieper: toets die vroeëre vaardighede wat hiervoor nodig is, en leer dit dan op 'n ander manier.",
+      "Kyk eers na vroeër werk wat hiervoor nodig is, en leer dit dan op 'n ander manier.",
     teach: "Leer dit eers: 'n kort les.",
     practiseAlone: (n) =>
-      `Oefen sonder hulp (geen wenke nie), met nuwe vrae, op 'n dag sonder 'n les hieroor, sodat ons kan sien wat ${n} alleen kan doen.`,
-    checkNow: "'n Kort toets noudat daar tyd verby is, om te sien of dit gebly het.",
+      `Oefen sonder hulp (geen wenke nie), met nuwe vrae, op 'n dag sonder 'n les hieroor, sodat ons kan sien wat ${n} sonder hulp kan doen.`,
+    checkNow: "Dit is nou tyd vir 'n kort toets, om te sien of dit gebly het.",
     checkFrom: (from) =>
       `Vir nou niks nuuts nie. 'n Kort toets vanaf ${from} om te sien of dit gebly het.`,
     keepStrong: "Hou dit sterk met nou en dan 'n vraag.",
@@ -107,16 +107,15 @@ export const pageWordsAf: PageWords = {
     show: "2. Wat die antwoorde wys",
     onTheirOwn: "Sonder hulp:",
     noneAlone: "nog geen antwoorde op nuwe vrae sonder hulp nie.",
-    alone: (right, of, days) =>
-      `${right} van ${of} nuwe vrae reg met geen hulp nie, op ${dae(days)}.`,
-    withHelp: "Met hulp of direk ná onderrig:",
+    alone: (right, of, days) => `${right} van ${of} nuwe vrae sonder hulp reg, op ${dae(days)}.`,
+    withHelp: "Met hulp of net ná 'n les:",
     helped: (right, of, n) =>
       `${right} van ${of} reg. Dit wys dat ${n} leer; dit tel nie vir "kan dit alleen doen" nie.`,
-    say: "3. Wat ons tot dusver kan sê",
+    say: "3. Wat ons tot nou toe kan sê",
     howSure: (sure) => `Hoe seker: ${sure}`,
     laterCheck: (day, right, of) => `Latere toets op ${day}: ${right} van ${of} reg.`,
     stillNeeded: "Nog nodig vir die volgende stap:",
-    overTime: "Oor tyd:",
+    overTime: "Met verloop van tyd:",
     next: "Volgende:",
   },
 
@@ -131,8 +130,8 @@ export const pageWordsAf: PageWords = {
     </>
   ),
   onlyFractions: "Dit is vir eers net vir Graad 6-breuke.",
-  otherJourneys: "Ander leerreise",
-  backToReport: "Terug na die toets-jouself-verslag",
+  otherJourneys: "Ander stap-vir-stap-lesse",
+  backToReport: "Terug na wat die kort toetse wys",
 
   how: {
     title: "Hoe ons besluit",
@@ -164,10 +163,9 @@ export const pageWordsAf: PageWords = {
         &apos;n Vlak kan weer afgaan as &apos;n latere toets nie goed gaan nie.
       </>,
       <>
-        Een verkeerde antwoord, of een slegte dag, word nooit &apos;n swakheid genoem nie. Vir
-        &apos;n patroon moet minder as die helfte reg wees oor ten minste{" "}
-        {BRAIN_RULES.pattern.answers} antwoorde, op {BRAIN_RULES.pattern.days} dae en{" "}
-        {BRAIN_RULES.pattern.kinds} soorte vrae.
+        Een verkeerde antwoord, of een slegte dag, is nooit &apos;n patroon nie. Daarvoor moet
+        minder as die helfte reg wees oor ten minste {BRAIN_RULES.pattern.answers} antwoorde, op{" "}
+        {BRAIN_RULES.pattern.days} dae en {BRAIN_RULES.pattern.kinds} soorte vrae.
       </>,
       <>
         Hierdie is vroeë reëls, nie vaste standaarde nie: ons gaan dit saam met onderwysers na en

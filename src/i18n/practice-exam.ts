@@ -115,7 +115,7 @@ const af: PracticeExamMessages = {
   saved: "Elke antwoord word gestoor. Jy kan ophou en later terugkom.",
   noHints: "Daar is geen wenke nie. Jy sien jou punte aan die einde.",
   onPaper:
-    "Die konsep-patroon wat ons volg, het ook dele op papier. Hulle is nie in hierdie oefenvraestel nie:",
+    "Die konseppatroon wat ons volg, het ook dele op papier. Dit is nie in hierdie oefenvraestel nie:",
   parts: "In hierdie vraestel",
   metBefore: (n) =>
     n === 1
@@ -142,24 +142,24 @@ const af: PracticeExamMessages = {
     shorter: (marks, of) =>
       `Dit het ${marks} punte. Die konsep-skoolpatroon wat dit volg, het ${of}.`,
     notTheSchools:
-      "Dit voorspel nie die skool se eie vraestel nie, en die punt sê niks finaals oor wat jou kind weet nie.",
+      "Dit voorspel nie wat in die skool se vraestel gaan wees nie, en die punt sê niks finaals oor wat u kind weet nie.",
     notCompared:
-      "Twee oefenvraestelle met dieselfde patroon is nie ewe moeilik nie, so moenie hul punte vergelyk nie.",
+      "Twee oefenvraestelle met dieselfde patroon is nie ewe moeilik nie. Moet dus nie die punte met mekaar vergelyk nie.",
     sections: "Punte per deel",
     ofSchool: (n) => `(${n} in die patroon)`,
     otherTerms: "Dele van die patroon waarvan die werk nie in hierdie kwartale is nie:",
     notAsked: "Onderwerpe van hierdie kwartale wat nie in hierdie vraestel gevra is nie:",
     missingTopics:
-      "Hierdie onderwerpe het nog geen vrae in Wraggies nie (hersien uit die skoolboek):",
+      "Wraggies het nog nie vrae oor hierdie onderwerpe nie (hersien dit uit die skoolboek):",
     missing: "Dele waarvoor Wraggies nog geen vrae het nie:",
-    onPaper: "Die konsep-patroon wat dit volg, het ook dele wat op papier gedoen word:",
+    onPaper: "Die konseppatroon wat dit volg, het ook dele wat op papier gedoen word:",
     leftOut: "’n Deel van die werk is uitgelaat omdat Wraggies dit vir eers laat rus.",
     thinking: "Soorte denke (konsep)",
     thinkingNote:
       "Wraggies het dit volgens die soort vraag uitgewerk. Geen onderwyser het dit al nagegaan nie.",
     wanted: (marks, of, wanted) =>
-      `${marks} van ${of} punte (die patroon vra omtrent ${wanted} van ${of})`,
-    notPlaced: (marks, of) => `Nog nie ingedeel nie: ${marks} van ${of} punte`,
+      `${marks} uit ${of} punte (die patroon vra omtrent ${wanted} uit ${of})`,
+    notPlaced: (marks, of) => `Nog nie ingedeel nie: ${marks} uit ${of} punte`,
   },
 };
 export const practiceExamMessagesFor = (language: string): PracticeExamMessages =>

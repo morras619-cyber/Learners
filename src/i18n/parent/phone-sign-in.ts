@@ -24,23 +24,23 @@ const EN = {
 export type PhoneSignInWords = typeof EN;
 
 const AF: PhoneSignInWords = {
-  title: "Maak u ouerarea op u foon oop",
-  start: "Het u nou net “Vir ouers” in die Wraggies-app getik? Tik dan u wagwoord.",
-  notYou: "Indien nie, of as u wil ophou, meld hier af.",
+  title: "Maak die oorsig vir ouers op u foon oop",
+  start: "Het u nou net op “Vir ouers” in die Wraggies-app getik? Tik dan u wagwoord in.",
+  notYou: "As dit nie u was nie, of as u wil ophou, meld hier af.",
   password: "U wagwoord",
   stay: "Hou my ook in hierdie blaaier aangemeld",
   stayHint: "Los dit leeg op 'n foon wat u kind ook gebruik.",
   show: "Wys my kode",
-  busy: "Kyk tans...",
+  busy: "Ons kyk gou...",
   code: "U kode",
-  type: "Gaan terug na die Wraggies-app en tik hierdie kode daar. Dit werk een keer, vir 10 minute.",
+  type: "Gaan terug na die Wraggies-app en tik hierdie kode daar in. Die kode werk net een keer, en net vir 10 minute.",
   secret:
     "Moet nooit hierdie kode vir iemand gee nie. Wraggies vra dit nooit per foon of boodskap nie.",
   logOut: "Meld in hierdie blaaier af",
   loggedOut: "U is nou in hierdie blaaier afgemeld.",
-  gone: "Hierdie bladsy is te oud. Gaan terug na die Wraggies-app en tik weer “Vir ouers”.",
+  gone: "Hierdie bladsy is te oud. Gaan terug na die Wraggies-app en tik weer op “Vir ouers”.",
   wrong: "Daardie wagwoord is nie reg nie. Probeer asseblief weer.",
-  tooMany: "Te veel pogings. Wag asseblief 15 minute.",
+  tooMany: "U het te veel keer probeer. Wag asseblief 15 minute.",
   open: "U ouerarea is op 'n foon oop.",
   close: "Maak dit op alle fone toe",
 };

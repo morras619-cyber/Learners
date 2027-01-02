@@ -64,45 +64,47 @@ export type OverviewWords = typeof EN;
 
 const AF: OverviewWords = {
   chart: "Wat ons gesien het",
-  steps: { before: "Besig om te oefen", now: "Self gewys", later: "Onthou dit" },
+  steps: { before: "Besig om te oefen", now: "Sonder hulp gewys", later: "Onthou dit" },
   noChange: "Nog niks om hier te wys nie",
-  noneAlone: "Nog geen vaardigheid self gewys nie",
-  noneAloneNote: "'n Vaardigheid kom hier sodra dit sonder hulp gewys is, op meer as een dag.",
-  stepsFor: "Stap vir stap, tot dusver vir Graad 6-breuke.",
+  noneAlone: "Nog geen vaardigheid sonder hulp gewys nie",
+  noneAloneNote: "'n Vaardigheid verskyn hier sodra dit op meer as een dag sonder hulp gewys is.",
+  stepsFor: "Stap vir stap, tot nou toe net vir Graad 6-breuke.",
   noSteps:
-    "Antwoorde in oefening. Ons volg vaardighede vir eers net in Graad 6-breuke stap vir stap.",
+    "Hierdie antwoorde kom uit oefening. Ons volg vaardighede vir eers net by Graad 6-breuke stap vir stap.",
   again: "Om weer na te kyk",
-  againSays: (x, day) => `${x}: met 'n latere kontrole nog nie heeltemal reg nie (${day}).`,
-  slipped: (x, day) => `${x}: op ${day} self gewys, maar nie in die jongste antwoorde nie.`,
-  noneNew: "Geen vaardigheid nuut self gewys nie",
-  noneNewNote: "Wat voorheen self gewys is, staan onder “Kan dit alleen doen”.",
-  noneNewPeriod: "Kies “Alles tot nou” om te sien wat voorheen self gewys is.",
+  againSays: (x, day) =>
+    `${x}: toe ons dit later weer gevra het, was dit nog nie heeltemal reg nie (${day}).`,
+  slipped: (x, day) => `${x}: op ${day} sonder hulp gewys, maar nie in die jongste antwoorde nie.`,
+  noneNew: "Geen nuwe vaardigheid sonder hulp gewys nie",
+  noneNewNote: "Wat voorheen sonder hulp gewys is, staan onder “Kan dit alleen doen”.",
+  noneNewPeriod: "Kies “Alles tot nou” om te sien wat voorheen sonder hulp gewys is.",
   bySkill: "Breuke word vaardigheid vir vaardigheid getel.",
   overTimeTitle: "Hoekom is daar nie 'n grafieklyn nie?",
   overTime:
-    "Die vrae verskil van week tot week en van toets tot toets, en so 'n lyn kan 'n verandering wys wat nie werklik is nie. Ons sal een teken wanneer resultate regverdig vergelyk kan word.",
+    "Die vrae verskil van week tot week en van toets tot toets. 'n Lyn kan dus 'n verandering wys wat nie werklik daar is nie. Ons sal een teken sodra ons die uitslae regverdig kan vergelyk.",
   tests: "Oefentoetsuitslae",
-  testSays: (subject, day, n, of) => `${subject}, oefentoets op ${day}: ${n} van ${of} punte`,
+  testSays: (subject, day, n, of) => `${subject}, oefentoets op ${day}: ${n} uit ${of} punte`,
   different: "Die toetse verskil, dus kan hierdie punte nie vergelyk word nie.",
   met: (n) =>
     n === 1
-      ? "1 vraag in hierdie toetse was nie vir u kind nuut nie."
-      : `${n} vrae in hierdie toetse was nie vir u kind nuut nie.`,
+      ? "U kind het 1 vraag in hierdie toetse al voorheen gesien."
+      : `U kind het ${n} vrae in hierdie toetse al voorheen gesien.`,
   byParent: "'n Ouer het sommige van hierdie antwoorde self nagesien.",
   waiting: (n) =>
     n === 1
-      ? "1 toets het geskrewe antwoorde wat u moet nagaan."
-      : `${n} toetse het geskrewe antwoorde wat u moet nagaan.`,
+      ? "1 toets het geskrewe antwoorde wat u moet nasien."
+      : `${n} toetse het geskrewe antwoorde wat u moet nasien.`,
   alsoTested: (names) => `Ook getoets: ${names}.`,
   allTests: "Sien al die oefentoetse",
-  skills: "Nou self gewys",
+  skills: "Nou sonder hulp gewys",
   now: "Hoe dit nou staan",
   practised: (n, of) => `${n} van ${of} onderwerpe geoefen`,
   more: (n) => `en nog ${n}`,
-  moreAlone: (n) => (n === 1 ? "nog 1 vaardigheid self gewys" : `nog ${n} vaardighede self gewys`),
+  moreAlone: (n) =>
+    n === 1 ? "nog 1 vaardigheid sonder hulp gewys" : `nog ${n} vaardighede sonder hulp gewys`,
   moreOf: (n, group) => `nog ${n}: ${group}`,
   few: "Ons het nog antwoorde sonder hulp nodig, op meer as een dag.",
-  allSubjects: "Vir al die vakke",
+  allSubjects: "Vir alle vakke",
   child: "Kind",
   children: "U kinders",
   grade: (g) => `Graad ${g}`,

@@ -132,25 +132,25 @@ const AF: CheckupWords = {
   overallWord: {
     not_enough_evidence: "Nog nie genoeg bewyse nie",
     improving: "Dit gaan al beter",
-    mixed: "Vordering in party dele, 'n bietjie terug in ander",
+    mixed: "In party dele gaan dit beter, in ander 'n bietjie minder goed",
     keep_practising: "Hou aan oefen",
     doing_well: "Dit gaan goed",
   },
   sureWord: {
     not_sure_yet: "Nog nie seker nie",
     fairly_sure: "Redelik seker",
-    quite_sure: "Taamlik seker",
+    quite_sure: "Baie seker",
   },
   changeWord: {
     improved: "Beter ná oefening",
     no_clear_change: "Nog geen duidelike verandering nie",
-    went_back: "'n Bietjie teruggegaan",
+    went_back: "'n Bietjie minder goed as voorheen",
   },
   step: {
     lesson: "Leer dit ('n kort les)",
     guided: "Oefen met wenke",
-    independent: "Oefen op hul eie",
-    retest: "Wys wat hulle geleer het ('n kort hertoets)",
+    independent: "Oefen sonder hulp",
+    retest: "Wys wat geleer is ('n kort hertoets)",
   },
   stepStatus: { done: "klaar", next: "volgende", later: "later", tomorrow: "van môre af" },
   day: (day) => `${Number(day.slice(8, 10))} ${MONTHS[Number(day.slice(5, 7)) - 1]}`,
@@ -162,48 +162,48 @@ const AF: CheckupWords = {
   change: (word, before, after) =>
     `${word}: vooraf ${before.right} van ${before.answers} reg, daarna ${after.right} van ${after.answers}.`,
   startsEarlier: (n, names) =>
-    `Die gaping begin blykbaar vroeër: ${n} het die vaardigheid van 'n vorige graad ook moeilik gevind (${names.join(", ")}). Die oefening begin daar.`,
+    `Dit lyk of die gaping by vroeër werk begin: ${n} het die vaardigheid van 'n vorige graad ook moeilik gevind (${names.join(", ")}). Die oefening begin daar.`,
   earlierFine: (names, grade) =>
-    `Die vaardigheid van 'n vorige graad (${names.join(", ")}) lyk goed, so dit is die Graad ${grade}-stap self wat moeilik is.`,
-  notFinished: (n) => `${n} het nog nie 'n toets-jouself oor hierdie onderwerp klaargemaak nie.`,
+    `Die vaardigheid van 'n vorige graad (${names.join(", ")}) lyk goed. Dit is dus die Graad ${grade}-werk self wat moeilik is.`,
+  notFinished: (n) => `${n} het nog nie 'n kort toets oor hierdie onderwerp klaargemaak nie.`,
   overall: (word) => `Oor die algemeen: ${word}`,
-  progressed: (n, names) => `${n} het gevorder met ${list(names, "en")}. `,
+  progressed: (n, names) => `Dit gaan beter met ${list(names, "en")}. `,
   practice: (names) => `${capital(list(names, "en"))} het nog oefening nodig.`,
   sure: (word, answers, days) =>
     `Hoe seker is ons? ${word}: ${s(answers, "antwoord", "antwoorde")} oor ${s(days, "dag", "dae")}.`,
   notSure: (n, times) => ` ${n} het ${s(times, "keer", "keer")} "nog nie seker nie" gesê.`,
   resting: (n, days) =>
-    `dit neem langer as gewoonlik. 'n Onderwyser kan help uitvind hoekom. Ons bied ${days} dae lank nie nog rondtes hiervan aan nie; ${n} kan steeds vrylik oefen.`,
+    `dit neem langer as gewoonlik. 'n Onderwyser kan help uitvind hoekom. Ons laat dit nou ${days} dae lank rus; ${n} kan intussen steeds self oefen.`,
   others: (n) => `Ander vaardighede (${n}, nog nie getoets nie)`,
-  workOnNext: "Waaraan om volgende te werk",
+  workOnNext: "Waaraan nou gewerk kan word",
   stepBack: "Eers 'n stap terug: ",
-  mixUp: "'n Waarskynlike verwarring:",
+  mixUp: "Wat waarskynlik verwarrend is:",
   tryThis: "Probeer dit saam (omtrent 10 minute)",
   overTime: "Met verloop van tyd",
   misunderstandings: "Moontlike misverstande",
-  grownOut: "het dit blykbaar ontgroei",
+  grownOut: "kom blykbaar nie meer voor nie",
   seen: (times, days, names) =>
     `${times} keer gesien op ${s(days, "dag", "dae")} (${names.join(", ")}).`,
   tryTogether: "Probeer saam:",
   wordProblems: "Woordsomme:",
   wordProblemsText: (n, sums, stories) =>
-    `${n} doen die gewone berekeninge goed (${sums.right} van ${sums.answers} reg), maar vind dieselfde wiskunde moeiliker in 'n storie (${stories.right} van ${stories.answers} reg). Om die vraag saam te lees, en te vra "wat moet ons uitvind?", help dalk meer as ekstra somme.`,
+    `${n} doen die gewone berekeninge goed (${sums.right} van ${sums.answers} reg), maar vind dieselfde wiskunde moeiliker in 'n storie (${stories.right} van ${stories.answers} reg). Dit help dalk meer om die vraag saam te lees en te vra "Wat moet ons uitvind?" as om ekstra somme te doen.`,
   wordProblemsApart: (n, skills) =>
     `${n} vaar goed met ${list(skills.map(small), "en")}, maar vind dit moeiliker in 'n storie. Ons kan nog nie sê hoekom nie.`,
   wordProblemsNotYet: (n, skills) =>
     `Ons weet nog nie hoe ${n} met ${list(skills.map(small), "en")} in 'n storie vaar nie.`,
   nextSteps: (n) => `${n} se volgende stappe`,
   none: (grade) =>
-    `Daar is nog geen toets-jouself vir Graad ${grade} nie. Die eerste een is vir Graad 6-breuke.`,
-  knows: "Wat Wraggies tot nou toe weet, vaardigheid vir vaardigheid (vroeë weergawe)",
+    `Daar is nog nie kort toetse vir Graad ${grade} nie. Die eerste een gaan oor Graad 6-breuke.`,
+  knows: "Wat ons tot nou toe oor elke vaardigheid weet (vroeë weergawe)",
   how: "Hoe dit werk",
   howList: (n, r) => [
-    `'n Toets-jouself vra 'n paar vrae per vaardigheid: party oor die idee, party berekeninge, party woordsomme, en party wat kyk of daar 'n algemene verwarring is. ${n} hoor nie of 'n antwoord reg of verkeerd is nie, en kan "nog nie seker nie" sê.`,
-    `Ons gee eers 'n beskrywing wanneer daar genoeg bewyse is: ten minste ${r.answers} antwoorde, op ten minste ${r.days} verskillende dae, van ten minste ${r.categories} soorte. Een toets-jouself gee nooit 'n beskrywing nie.`,
+    `'n Kort toets vra 'n paar vrae per vaardigheid: party oor die idee, party berekeninge, party woordsomme, en party wat kyk of daar 'n algemene verwarring is. ${n} hoor nie of 'n antwoord reg of verkeerd is nie, en kan "nog nie seker nie" sê.`,
+    `Ons sê eers iets oor 'n vaardigheid as daar genoeg bewyse is: ten minste ${r.answers} antwoorde, op ten minste ${r.days} verskillende dae, van ten minste ${r.categories} soorte. Een kort toets is nooit genoeg daarvoor nie.`,
     `"Nog nie genoeg bewyse nie" beteken ons het nog nie genoeg antwoorde, op genoeg verskillende dae, gesien om iets billiks te sê nie. Dit is nie 'n slegte uitslag nie: meer van hierdie kort toetse sal wys.`,
     `"Geleer" beteken nou sterk, en steeds reg toe ons omtrent 'n week later weer getoets het. Die getalle vir "vooraf" en "daarna" verskyn eers wanneer daar ten minste ${r.before} antwoorde aan elke kant is.`,
     "'n Misverstand word net gewys wanneer dieselfde soort verkeerde antwoord meer as een keer, op verskillende dae, voorkom.",
-    `Hierdie reëls is 'n eerste weergawe en is nog nie teen regte uitslae getoets nie. 'n Onderwyser het die vrae nog nie nagegaan nie. Sien dit as 'n wenk, nie 'n uitspraak nie, en gesels met ${n} se onderwyser as u bekommerd is. Dit is 'n gids vir ouers, nie 'n diagnose van 'n leerprobleem nie.`,
+    `Hierdie reëls is 'n eerste weergawe en is nog nie teen regte uitslae getoets nie. 'n Onderwyser het die vrae nog nie nagegaan nie. Sien dit as 'n aanduiding, nie as 'n finale uitspraak nie, en gesels met ${n} se onderwyser as u bekommerd is. Dit is 'n gids vir ouers, nie 'n diagnose van 'n leerprobleem nie.`,
   ],
   back: "Terug na vordering",
 };

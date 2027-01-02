@@ -139,7 +139,7 @@ export function sameDaySteps(
   const observed =
     o && o.answers > 0
       ? af
-        ? `${from === to ? `Gesien op ${from}: in die kykie het ${name}` : `Gesien in die kykies tussen ${from} en ${to}: ${name} het`} ${o.right} uit ${o.answers} vrae hieroor reg gehad (${wrong} verkeerd${unsure ? `, ${unsure} "nie seker nie"` : ""}). Dit is wat ons gesien het, nie 'n etiket nie.`
+        ? `${from === to ? `Gesien op ${from}: in die kykie het ${name}` : `Gesien in die kykies tussen ${from} en ${to}: ${name} het`} ${o.right} uit ${o.answers} vrae hieroor reg gehad (${wrong} verkeerd${unsure ? `, ${unsure} "nie seker nie"` : ""}). Dit is net wat ons gesien het, nie 'n oordeel oor u kind nie.`
         : `${from === to ? `Seen on ${from}: in the check-up,` : `Seen in check-ups between ${from} and ${to}:`} ${name} got ${o.right} of ${o.answers} questions on this right (${wrong} wrong${unsure ? `, ${unsure} "not sure"` : ""}). This is what we saw, not a label.`
       : null;
   const lessons = j.lessons ?? [];
@@ -179,17 +179,17 @@ export function sameDaySteps(
     // "Still fresh" only when the questions came the same day as the lesson.
     const sameDay = ev.every((a) => a.day === taughtOn);
     initial = af
-      ? `Eerste teken van verbetering ná die onderrig op ${on(taughtOn)}: ${name} het ${right} uit ${ev.length} vrae reg gehad${sameDay ? ". Die les was nog vars, so dit is nog nie geleer nie." : ` op ${on(last)}. Dit is nog nie "kan dit alleen doen" nie.`}`
+      ? `Eerste teken van verbetering ná die les op ${on(taughtOn)}: ${name} het ${right} uit ${ev.length} vrae reg beantwoord${sameDay ? ". Die les was nog vars, dus is dit nog nie geleer nie." : ` op ${on(last)}. Dit is nog nie "kan dit alleen doen" nie.`}`
       : `First sign of improvement after the teaching on ${on(taughtOn)}: ${name} got ${right} of ${ev.length} questions right${sameDay ? ". The lesson was still fresh, so this is not yet learnt." : ` on ${on(last)}. This is not yet "can do it alone".`}`;
   } else if (first) {
     const taughtOn = on(lessonBy(first.day ?? daysBetween(start, dateToDay(first.decidedOn))));
     initial =
       first.kind === "switched_method" && first.note.startsWith("child unsure")
         ? af
-          ? `Ná die onderrig op ${taughtOn} was ${name} nog nie seker nie, so ons weet nog nie of dit gehelp het nie.`
+          ? `Ná die les op ${taughtOn} was ${name} nog nie seker nie, dus weet ons nog nie of dit gehelp het nie.`
           : `After the teaching on ${taughtOn}, ${name} wasn't sure yet, so we don't know yet whether it helped.`
         : af
-          ? `Ná die onderrig op ${taughtOn} het dit nog nie gevat nie.`
+          ? `Ná die les op ${taughtOn} was dit nog nie duidelik nie.`
           : `Straight after the teaching on ${taughtOn}, it hadn't clicked yet.`;
   }
   const alone = j.decisions.find((d) => d.kind === "independent_confirmed");
@@ -204,7 +204,7 @@ export function sameDaySteps(
       : `Shown without help on later days: ${right} of ${ev.length} new questions right, on ${days} days.${kept ? " It was still there at the later check." : " We check again after one and three weeks to see if it stays."}`;
   } else
     lasting = af
-      ? "Blywende begrip: nog nie gekontroleer nie. Ons kyk op latere dae sonder hulp, en weer ná een en drie weke."
+      ? "Of dit bly, weet ons nog nie. Ons vra dit op 'n latere dag sonder hulp, en weer ná een en drie weke."
       : "Lasting understanding: not checked yet. We check on later days without help, and again after one and three weeks.";
   return { observed, taught, initial, lasting };
 }

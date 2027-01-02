@@ -44,7 +44,7 @@ const NAMES: Record<TemplateKey, readonly [en: string, af: string]> = {
   "prime-factors": ["Prime factors", "Priemfaktore"],
   "lcm-hcf": [
     "Lowest common multiple, highest common factor",
-    "Kleinste gemene veelvoud, grootste gemene faktor",
+    "Kleinste gemene veelvoud, grootste gemene deler",
   ],
   "number-pattern": ["Number patterns", "Getalpatrone"],
   "flow-diagram": ["Flow diagrams", "Vloeidiagramme"],

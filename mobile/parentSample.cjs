@@ -186,8 +186,8 @@ function sampleParent() {
   };
   /** The website's own lines (src/i18n/parent/evidence.ts; phone-words.test.ts keeps them equal). */
   const kindsOf = (w) => [
-    w(["In a new kind of task: Wraggies cannot see this yet.", "In 'n nuwe soort taak: Wraggies kan dit nog nie sien nie."]),
-    w(["School results: Wraggies has none.", "Skoolpunte: Wraggies het geen nie."]),
+    w(["In a new kind of task: Wraggies cannot see this yet.", "Wraggies kan nog nie sien of u kind dit in 'n nuwe soort taak kan gebruik nie."]),
+    w(["School results: Wraggies has none.", "Wraggies het nie die skool se punte nie."]),
   ];
   const sum = (rows) =>
     rows.reduce(
@@ -732,7 +732,7 @@ function sampleParent() {
             waiting: row.waiting,
             waitingText:
               row.waiting > 0
-                ? w([`${row.waiting} answers still to check`, `nog ${row.waiting} antwoorde om na te gaan`])
+                ? w([`${row.waiting} answers still to check`, `nog ${row.waiting} antwoorde om na te sien`])
                 : null,
           },
         ],
@@ -772,7 +772,7 @@ function sampleParent() {
             ],
             scope: w([
               "This is only about the topics ticked for this test, and what was practised here. The school's paper may ask other things too.",
-              "Dit gaan net oor die onderwerpe wat vir hierdie toets gemerk is, en wat hier geoefen is. Die skool se vraestel kan ook ander dinge vra.",
+              "Dit gaan net oor die onderwerpe wat u vir hierdie toets gemerk het en wat hier geoefen is. Die skool kan ook ander dinge vra.",
             ]),
           },
           shortOfDays: false,

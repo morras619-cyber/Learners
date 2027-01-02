@@ -31,11 +31,14 @@ vi.mock("@/lib/session", () => ({
   requireParent: async () => ({ userId: state.parentId, email: "p@example.test", role: "parent" }),
 }));
 
+import TestListPage from "@/app/account/children/[childId]/tests/page";
 import TestReportPage from "@/app/account/children/[childId]/tests/[testId]/page";
 import TestPage from "@/app/kids/test/[testId]/page";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { learnerOptions } from "@/curriculum/browse";
 import { homeEn } from "@/i18n/home-en";
+import { parentWords } from "@/i18n/parent";
+import { dashboardWords } from "@/i18n/parent/dashboard-v1";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { plannerFacts } from "@/learning/planner/facts";
@@ -49,6 +52,8 @@ import { giveAccountConsent } from "@/lib/consent";
 import { createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
 import { seededRng } from "@/practice/numbers";
+import { parentProgress } from "@/dashboard/parent-progress";
+import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { examTopics } from "./centre";
 import {
   inTests,
@@ -429,13 +434,83 @@ describe("fresh papers", () => {
     const af = await parentPage(f.childId, id);
     state.language = undefined;
     expect(part(af, "met-before")).toMatch(/^\d+ van hierdie vrae was nie vir Lindi nuut nie/);
-    for (const w of ["Punte per onderwerp", "Elke antwoord", "Lindi se antwoord:"])
-      expect(af).toContain(w);
+    const own = parentWords("af").report;
+    for (const w of [own.perTopic, own.every, "Lindi se antwoord:"]) expect(af).toContain(w);
     for (const w of ["Marks per topic", "Every answer", "right answer:", "Delete this"])
       expect(af).not.toContain(w);
     const view = (await testView(db, f.childId, id))!;
     expect((await db.practiceTest.findUniqueOrThrow({ where: { id } })).questionCount).toBe(
       view.total,
     );
+  });
+
+  it("marks are 'so far' while an answer waits, on the report, the list and the dashboard alike (FD-0139)", async () => {
+    const f = await child();
+    const topics = await db.topic.findMany({
+      where: {
+        subject: { code: "NST" },
+        grade: { number: 6 },
+        curriculumVersion: { isActive: true },
+        objectives: { some: { questions: { some: { type: { in: WRITTEN_DB_TYPES } } } } },
+      },
+      orderBy: { code: "asc" },
+      take: 4,
+    });
+    const id = await start(
+      f.learner,
+      topics.map((t) => t.id),
+      13,
+      "NST",
+    );
+    await finish(f.learner, id, () => true);
+    const written = (
+      await db.practiceTestAnswer.findMany({
+        where: { practiceTestId: id, markedBy: "parent" },
+        orderBy: { questionIndex: "asc" },
+      })
+    ).slice(0, 2);
+    expect(written).toHaveLength(2);
+    const set = (a: (typeof written)[number], data: object) =>
+      db.practiceTestAnswer.update({
+        where: {
+          practiceTestId_questionIndex: { practiceTestId: id, questionIndex: a.questionIndex },
+        },
+        data,
+      });
+    const cardOf = (html: string, a: (typeof written)[number]) =>
+      html.split(`id="answer-${a.questionIndex + 1}"`)[1].split("</li><li")[0];
+
+    // A written answer without marks: a good answer stands in sight, not behind the fold.
+    await set(written[1], { marksAwarded: 0, isCorrect: false });
+    const wrong = cardOf(await parentPage(f.childId, id), written[1]);
+    const before = wrong.split("<details")[0];
+    expect(before).toContain(parentWords("en").report.good);
+    expect(before).not.toContain("Right answer");
+
+    await set(written[0], { markedBy: "waiting", marksAwarded: null, isCorrect: false });
+    await db.practiceTest.update({ where: { id }, data: { waitingCount: 1 } });
+    const answers = await db.practiceTestAnswer.findMany({ where: { practiceTestId: id } });
+    const marked = answers.filter((a) => a.markedBy !== "waiting");
+    const got = marked.reduce((s, a) => s + (a.marksAwarded ?? 0), 0);
+    const of = marked.reduce((s, a) => s + a.marks, 0);
+    const progress = await parentProgress(db, f.parentId, f.childId, {
+      ...opts,
+      teachingEngine: false,
+    });
+    expect(progress.finished).toMatchObject([{ waiting: 1, marks: got, of }]);
+    for (const language of ["en", "af"] as const) {
+      state.language = language;
+      const sentence = dashboardWords(language).finishedSoFar(got, of);
+      expect(await parentPage(f.childId, id)).toContain(sentence);
+      const list = TestListPage({
+        params: Promise.resolve({ childId: f.childId }),
+        searchParams: Promise.resolve({}),
+      } as never) as unknown as { props: { children: never } };
+      expect(await renderPage(list.props.children)).toContain(sentence);
+    }
+    state.language = undefined;
+    // While it waits it has no "good answer" in sight before the parent opens the guide.
+    const waits = cardOf(await parentPage(f.childId, id), written[0]);
+    expect(waits.split("<details")[0]).not.toContain(parentWords("en").report.good);
   });
 });

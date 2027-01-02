@@ -73,7 +73,7 @@ const KINDS = {
   },
   af: {
     one: "Een soort vraag hieroor is nog nie vas nie: dit was op verskillende dae verkeerd.",
-    more: "Meer as een soort vraag hieroor is nog nie vas nie: hulle was op verskillende dae verkeerd.",
+    more: "Meer as een soort vraag hieroor is nog nie vas nie: dit was op verskillende dae verkeerd.",
   },
 } as const;
 
@@ -141,7 +141,7 @@ const AF: Words = {
       `'n Ander manier om dit te sien ('n kort aktiwiteit), met ${n} se eie keuses.`,
     "earlier-lesson": (n) => `'n Les oor 'n vroeëre idee, en ${n} het daarna vrae beantwoord.`,
   },
-  didNothingYet: (n) => `${n} het nog aan niks hieroor deelgeneem nie.`,
+  didNothingYet: (n) => `${n} het nog niks hieroor gedoen nie.`,
   nextTitle: "Wat Wraggies volgende beplan",
   next: {
     "lesson-A": () => "'n Kort les, dan 'n paar vrae.",
@@ -325,14 +325,14 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
     },
     earlierFirst: {
       decision: (n) =>
-        `${n} kan dit nog nie sonder hulp doen nie. Die toetsies dui daarop dat 'n vroeëre idee die rede is, so ons leer dit eers.`,
+        `${n} kan dit nog nie sonder hulp doen nie. Die kort toetse dui daarop dat die rede by vroeër werk lê, dus leer ons dit eers.`,
       status: (n) =>
-        `${n} kan dit nog nie sonder hulp doen nie. Die toetsies dui daarop dat 'n vroeëre idee die rede is.`,
-      next: "Eers die vroeëre idee. Dan kyk ons weer hierna.",
+        `${n} kan dit nog nie sonder hulp doen nie. Die kort toetse dui daarop dat die rede by vroeër werk lê.`,
+      next: "Eers die vroeër werk. Dan kyk ons weer hierna.",
     },
     steady: {
       decision: (n) =>
-        `${n} kry omtrent die helfte van hierdie vrae sonder hulp reg. Dit is 'n begin, maar nog nie bestendig nie, so ons kan nog nie sê dat ${n} dit alleen kan doen nie.`,
+        `${n} kry omtrent die helfte van hierdie vrae sonder hulp reg. Dit is 'n begin, maar nog nie bestendig nie, dus kan ons nog nie sê dat ${n} dit alleen kan doen nie.`,
       status: (n) =>
         `${n} kry omtrent die helfte van hierdie vrae sonder hulp reg. Dit is nog nie bestendig nie.`,
       next: "Later meer vrae hieroor, om te sien hoe dit gaan.",
@@ -383,9 +383,9 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
     },
     poolEmptyKept: {
       decision: (n) =>
-        `${n} het dit sonder hulp gedoen, en by 'n latere kykie weer sonder hulp. Ons weet nog nie van 'n kykie daarna nie: daar was nie genoeg nuwe vrae oor nie.`,
+        `${n} het dit sonder hulp gedoen, en by 'n latere kykie weer sonder hulp. Ons weet nog nie of dit daarna ook gebly het nie: daar was nie genoeg nuwe vrae oor nie.`,
       status: (n) =>
-        `${n} het dit sonder hulp gedoen, en by 'n latere kykie weer sonder hulp. Ons weet nog nie van 'n kykie daarna nie: daar was nie genoeg nuwe vrae oor nie.`,
+        `${n} het dit sonder hulp gedoen, en by 'n latere kykie weer sonder hulp. Ons weet nog nie of dit daarna ook gebly het nie: daar was nie genoeg nuwe vrae oor nie.`,
       next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
     },
     noStory: {
@@ -475,7 +475,7 @@ export function oneKindWords(note: string, language: UpdateLanguage = "en"): str
       : `${KINDS.en[kinds]} A chat with the teacher could help.`;
   if (note.startsWith(ONE_KIND_SWITCH))
     return language === "af"
-      ? "'n Soort vraag was weer verkeerd nadat ons dit geleer het, so ons verduidelik dit nou op 'n ander manier."
+      ? "'n Soort vraag was weer verkeerd nadat ons dit geleer het, dus verduidelik ons dit nou op 'n ander manier."
       : "A kind of question went wrong again after we taught it, so we're now explaining it a different way.";
   return null;
 }

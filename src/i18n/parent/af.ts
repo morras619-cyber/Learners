@@ -40,22 +40,23 @@ export const parentAf: ParentWords = {
       device_removed: "Foon verwyder. Kinders kan nie meer daarop aanmeld nie.",
       grade_year_saved: "Dankie. Die graad is gestoor.",
       grade_year_unchanged:
-        "Dit is reeds beantwoord, of die graad het intussen verander. Niks is verander nie. U kan die graad op die kind se wysigblad nagaan.",
+        "Hierdie vraag is al beantwoord, of die graad het intussen verander. Ons het niks verander nie. Kyk gerus na die graad op die bladsy waar u die profiel wysig.",
       grade_year_finished: "Dankie. Die profiel bly soos dit is totdat u dit verander of uitvee.",
       grade_year_later:
-        "Ons sal oor omtrent 'n week weer vra. U kan ook enige tyd die graad op die kind se wysigblad verander.",
+        "Ons vra oor omtrent 'n week weer. U kan die graad ook enige tyd by die kind se profiel verander.",
       grade_year_closed:
-        "Hierdie vraag is nie meer oop nie. U kan 'n graad op die kind se wysigblad verander.",
+        "Hierdie vraag is nie meer oop nie. U kan die graad by die kind se profiel verander.",
       grade_year_invalid: "Kies asseblief 'n graad.",
     },
     signedInAs: "Aangemeld as",
-    admin: "Admin-gedeelte: kurrikulumnagaan",
+    admin: "Admin: kurrikulum nagaan",
     comingTests: "Toetse wat kom",
     newYear: "Nuwe skooljaar",
     children: "U kinders",
     noChildren: "Nog geen kinders bygevoeg nie.",
     progress: "Vordering",
-    locked: "'n Ruk lank gesluit ná te veel verkeerde PIN's. U kan dit nou oopmaak by Vordering.",
+    locked:
+      "Die verkeerde PIN is te veel keer ingetik, dus is dit 'n ruk lank gesluit. U kan dit nou by Vordering oopmaak.",
     lastActive: "Laas besig",
     notYet: "Het nog nie geoefen nie",
     sessions: "Sessies hierdie week",
@@ -68,13 +69,13 @@ export const parentAf: ParentWords = {
     openCalendar: "Maak die kalender oop",
     phones: "Kinders se fone en tablette",
     phonesHow:
-      "Kinders meld aan op 'n foon of tablet wat u gekoppel het. Hulle tik op hul prentjie en tik hul PIN in.",
+      "Kinders meld aan op 'n foon of tablet wat u gekoppel het. Hulle tik op hul prentjie en voer dan hul PIN in.",
     link: "Koppel 'n kind se foon",
     linkHow:
-      "Wys 'n eenmalige kode (en 'n QR-kode) om op u kind se eie foon in te tik. U meld nie op hul foon aan nie.",
+      "Ons wys 'n eenmalige kode (en 'n QR-kode) wat u op u kind se foon intik. U meld nie self op daardie foon aan nie.",
     setUp: "Stel hierdie toestel vir my kinders op",
     setUpHow:
-      "Vir een toestel wat die gesin deel: dit wys dan al u kinders, en u word hier afgemeld, sodat u kind nie u rekening kan oopmaak nie.",
+      "Vir een toestel wat die hele gesin gebruik. Dit wys dan al u kinders. Ons meld u hier af, sodat u kind nie u rekening kan oopmaak nie.",
     linked: "Gekoppel",
     wasSetUp: "Opgestel",
     forNames: (names) => `Vir ${names || "niemand nie (kind uitgevee)"}`,
@@ -89,11 +90,11 @@ export const parentAf: ParentWords = {
   gradeYear: {
     question: (n) => `Nuwe skooljaar: in watter graad is ${n} nou?`,
     now: (n, g) =>
-      `Wraggies wys ${n} in Graad ${g}. Ons verander die graad net wanneer u vir ons sê. ${n} se vorige werk word gehou.`,
+      `Volgens Wraggies is ${n} in Graad ${g}. Ons verander die graad net as u ons laat weet. ${n} se vorige werk bly behoue.`,
     up: (g) => `Is nou in Graad ${g}`,
     upLabel: (n, g) => `${n}: is nou in Graad ${g}`,
     last: (n, g) =>
-      `Graad ${g} is die laaste graad wat Wraggies dek. ${n} kan Wraggies steeds vir hersiening gebruik. U hoef nou niks te doen nie. As u wil, kan u ${n} se data aflaai of uitvee.`,
+      `Wraggies gaan net tot Graad ${g}. ${n} kan Wraggies steeds vir hersiening gebruik. U hoef nou niks te doen nie. As u wil, kan u ${n} se data aflaai of uitvee.`,
     download: (n) => `Laai ${n} se data af`,
     delete: (n) => `Vee ${n} se data uit`,
     same: (g) => `Steeds in Graad ${g}`,
@@ -122,9 +123,9 @@ export const parentAf: ParentWords = {
     and: " en ",
     artsNotChosen: "nog nie gekies nie (al vier word gewys).",
     chooseTwo: "Kies twee",
-    checkups: "Toets-jouself",
+    checkups: "Kort toetse",
     checkupsHow:
-      "Kort toetse wat kyk watter deel van 'n onderwerp moeilik is, en hoekom. Ons sê eers iets wanneer daar genoeg bewyse is.",
+      "Kort toetse wat help uitvind watter deel van 'n onderwerp moeilik is, en hoekom. Ons sê eers iets wanneer daar genoeg bewyse is.",
     checkupsLink: "Sien wat die kort toetse wys",
     recent: "Onlangs gedoen",
     nothing: "Nog niks nie.",
@@ -137,30 +138,30 @@ export const parentAf: ParentWords = {
       game_check: "Pizzawinkel-toets",
     },
     kind: {
-      checkup: "Toets-jouself",
+      checkup: "Kort toets",
       lesson: "Les",
       guided: "Oefening met wenke",
-      independent: "Oefening op hul eie",
+      independent: "Oefening sonder hulp",
       retest: "Hertoets",
       journey: "Leersessie",
     },
-    questions: (n, soFar) => `${s(n, "vraag", "vrae")}${soFar ? " tot dusver" : ""}`,
+    questions: (n, soFar) => `${s(n, "vraag", "vrae")}${soFar ? " tot nou toe" : ""}`,
     right: (right, of) => `${right} van ${of} reg`,
     stopped: (n) => `Opgehou ná ${s(n, "vraag", "vrae")}`,
     inClass: "Nou in die klas",
     inClassNone: (n) =>
-      `Nog nie gekies nie. Sê vir ons waarmee ${n} se klas besig is, dan word dit eerste gewys.`,
+      `Nog nie gekies nie. Laat weet ons waarmee ${n} se klas besig is, dan wys ons dit eerste.`,
     inClassChoose: (n) => `Kies wat ${n} in die klas doen`,
     said: (n) => `Wat ${n} vir ons gesê het`,
     enjoys: "Hou van:",
-    hard: "Vind moeilik:",
+    hard: "Wat moeilik is:",
     saidNote: (n) =>
-      `Dit is wat ${n} gesê het, nie 'n uitslag nie. Ons gebruik dit net om te kies waar ons eerste kyk; ${n} se antwoorde besluit wat ons leer.`,
+      `Dit is wat ${n} self gesê het, nie 'n uitslag nie. Ons gebruik dit net om te weet waar om te begin kyk. Wat ons daarna leer, hang van ${n} se antwoorde af.`,
     missions: "Daaglikse missies",
     missionsLink: "Vandag se missie en die laaste 14 dae",
     tests: (toCheck) =>
       toCheck > 0
-        ? `Oefentoetsuitslae (${s(toCheck, "antwoord", "antwoorde")} om na te gaan)`
+        ? `Oefentoetsuitslae (${s(toCheck, "antwoord", "antwoorde")} om na te sien)`
         : "Oefentoetsuitslae",
     addEvent: "Voeg 'n toets, projek of sport by die kalender",
     edit: "Wysig profiel of verander PIN",
@@ -168,10 +169,10 @@ export const parentAf: ParentWords = {
 
   suggestions: {
     title: "Voorstelle",
-    state: (n, on) => `Voorstelle vir ${n} is ${on ? "aan" : "af"}.`,
+    state: (n, on) => `Voorstelle vir ${n} is ${on ? "aangeskakel" : "afgeskakel"}.`,
     turn: (on) => (on ? "Skakel voorstelle af" : "Skakel voorstelle aan"),
     note: (n) =>
-      `Af: Wraggies stel nie voor wat volgende kom nie, nie op ${n} se tuisblad of enige ander plek nie, en ${n} kies self. Die studieplan, kalender, toetse en elke onderwerp bly dieselfde.`,
+      `As voorstelle afgeskakel is, stel Wraggies nêrens voor wat om volgende te doen nie, ook nie op ${n} se tuisblad nie. ${n} kies dan self. Die studieplan, kalender, toetse en onderwerpe bly soos dit is.`,
     earlier: "Vorige daaglikse missies",
   },
 
@@ -183,14 +184,14 @@ export const parentAf: ParentWords = {
       deleted: "Inskrywing uitgevee.",
     },
     intro:
-      "Toetse, projekte, huiswerk, sport en skoolgeleenthede, sodat niemand vergeet nie. U kinders sien hul eie op hul tuisblad en kan huiswerk en projekte as klaar merk.",
+      "Toetse, projekte, huiswerk, sport en skoolgeleenthede, sodat niemand vergeet nie. U kinders sien op hul tuisblad wat vir hulle beplan is, en kan huiswerk en projekte afmerk as dit klaar is.",
     addChildFirst: "Voeg eers 'n kind by.",
     schoolDates: "Skooldatums",
     term: (n, from, to) => `Kwartaal ${n}: ${from} tot ${to}.`,
     holiday: "Skoolvakansie.",
     back: (n, day) => `Kwartaal ${n} begin op ${day}.`,
     official:
-      "Dit is die amptelike datums vir staatskole. 'n Onafhanklike skool se datums kan verskil. Die klas kan ook voor of agter die kwartaal wees.",
+      "Hierdie datums is die amptelike datums vir staatskole. Onafhanklike skole se datums kan verskil. Die klas kan ook vinniger of stadiger deur die kwartaal se werk gaan.",
     addFor: (n) => `Voeg by vir ${n}`,
     planFor: (n) => `Studieplan vir ${n}`,
     reminders: "Herinnerings",
@@ -215,10 +216,10 @@ export const parentAf: ParentWords = {
     save: "Stoor veranderinge",
     ready: "Gereed vir die toets? Hoe om vanaand te help",
     plan: "Sien die studieplan",
-    deleteEvery: "As u uitvee, word elke week van hierdie inskrywing verwyder.",
-    deleteOne: "As u uitvee, word dit van die kalender verwyder.",
+    deleteEvery: "As u dit uitvee, verdwyn hierdie inskrywing uit elke week.",
+    deleteOne: "As u dit uitvee, verdwyn dit van die kalender.",
     delete: "Vee hierdie inskrywing uit",
-    checkFields: "Kyk asseblief na die velde wat hieronder gemerk is.",
+    checkFields: "Kyk asseblief weer na die dele wat hieronder gemerk is.",
     what: "Wat is dit?",
     name: "Kort naam",
     nameHint:
@@ -233,18 +234,18 @@ export const parentAf: ParentWords = {
     subject: "Vak",
     optional: " (opsioneel)",
     chooseSubject: "Kies 'n vak",
-    cover: (kind) => `Wat gaan die ${KIND[kind]} dek? (opsioneel)`,
-    tick: "Merk die onderwerpe uit die klas se kennisgewing. Dit help om hersiening later te beplan.",
+    cover: (kind) => `Waaroor gaan die ${KIND[kind]}? (opsioneel)`,
+    tick: "Merk die onderwerpe wat in die skool se kennisgewing staan. Dit help ons om later hersiening te beplan.",
     ticked: (n) => ` (${n} gemerk)`,
-    remind: "Herinner ons",
+    remind: "Herinnering",
     noReminder: "Geen herinnering nie",
     before: { 1: "1 dag voor die tyd", 2: "2 dae voor die tyd", 7: "'n Week voor die tyd" },
-    remindHint: "Word in Wraggies gewys, op u rekeningblad en u kind se tuisblad.",
+    remindHint: "U sien dit in Wraggies op u rekeningblad, en u kind sien dit op die tuisblad.",
     also: "Voeg dit ook by vir (opsioneel)",
     youChose: (n) =>
-      `U het ${s(n, "onderwerp", "onderwerpe")} gekies. Net die onderwerpe wat u merk en stoor, word gebruik.`,
+      `U het ${s(n, "onderwerp", "onderwerpe")} gekies. Ons gebruik net die onderwerpe wat u merk en stoor.`,
     unknown: (kind) =>
-      `Ons weet nog nie wat die ${KIND[kind]} dek nie. Totdat u kies, word niks daarvoor beplan nie.`,
+      `Ons weet nog nie waaroor die ${KIND[kind]} gaan nie. Ons beplan niks daarvoor voordat u gekies het nie.`,
     suggestion: "'n Voorstel, nie bevestig nie",
     suggestionHow:
       'Uit die skoolplan: die onderwerpe van die kwartaal waarmee die klas besig is, tot by die onderwerp wat as "nou in die klas" gemerk is. Die skool besluit wat in die toets is, so kyk eers na die klas se kennisgewing.',
@@ -257,14 +258,14 @@ export const parentAf: ParentWords = {
     },
     notAnswered: "Kies",
     unknownPlan:
-      "Totdat u weet, het die plan algemene hersiening van die klaswerk, sodra u merk waarmee die klas besig is. Dit is dalk nie wat die skool vra nie.",
+      "Merk waarmee die klas besig is, dan beplan ons solank algemene hersiening van die klaswerk. Dit is dalk nie wat die skool gaan vra nie.",
     parts: "Net sekere dele van hierdie onderwerp?",
-    partsHint: "Merk net wat in die toets is. Niks gemerk nie beteken die hele onderwerp.",
+    partsHint: "Merk net wat in die toets is. As u niks merk nie, tel die hele onderwerp.",
     partsTicked: (n) => `${s(n, "deel", "dele")} gekies`,
     partsFailed: "Die dele kon nie oopmaak nie. Probeer asseblief weer.",
-    works: "Is daar 'n boek, storie, toneelstuk of gedig in?",
+    works: "Is daar 'n boek, storie, toneelstuk of gedig in die toets?",
     worksHint:
-      "Net die naam, en watter deel. Moenie name van mense of skole byvoeg nie. Wraggies het nie die boek nie: u kind lees verder in hul eie boek, en oefen lees en begrip in die algemeen.",
+      "Skryf net die naam en watter deel. Moenie name van mense of skole byskryf nie. Wraggies het nie die boek nie: u kind lees self verder daarin, en oefen hier lees en begrip in die algemeen.",
     work: (n) => `Boek, storie, toneelstuk of gedig ${n}`,
     workKinds: {
       novel: "Boek (roman)",
@@ -275,19 +276,19 @@ export const parentAf: ParentWords = {
       other: "Iets anders om te lees",
     },
     workKind: "Watter soort?",
-    workTitle: "Naam",
+    workTitle: "Titel",
     workRange: "Watter deel?",
     workRanges: { all: "Alles", chapters: "Hoofstukke", pages: "Bladsye" },
     workFrom: "Van",
     workTo: "Tot",
     addWork: "Voeg 'n boek, storie, toneelstuk of gedig by",
-    removeWork: "Haal hierdie een weg",
+    removeWork: "Haal hierdie een uit",
   },
   titles: {
     addChild: "Voeg 'n kind by",
     childProfile: "Kindprofiel",
     linkPhone: "Koppel 'n kind se foon",
-    checkup: "Toets-jouself",
+    checkup: "Kort toets",
     missions: "Daaglikse missies",
   },
   errors: {
@@ -300,14 +301,14 @@ export const parentAf: ParentWords = {
     "Please keep it to 60 letters or fewer.": "Hou dit asseblief by 60 letters of minder.",
     "Please keep it to one line.": "Hou dit asseblief op een reël.",
     "Please leave out email addresses and phone numbers.":
-      "Los asseblief e-posadresse en foonnommers uit.",
+      "Moet asseblief nie e-posadresse of foonnommers intik nie.",
     "Please choose what kind of event it is.": "Kies asseblief watter soort inskrywing dit is.",
     "Please add a start time too.": "Voeg asseblief ook 'n begintyd by.",
     "The end time must be after the start time.": "Die eindtyd moet ná die begintyd wees.",
     "Only sport, school events and 'other' can repeat.":
-      "Net sport, skoolgeleenthede en 'ander' kan herhaal.",
+      "Net sport, skoolgeleenthede en 'ander' kan herhaal word.",
     "The last week must be after the first date.": "Die laaste week moet ná die eerste datum wees.",
-    "Repeats can last at most a year.": "Herhalings kan hoogstens 'n jaar duur.",
+    "Repeats can last at most a year.": "'n Inskrywing kan vir hoogstens 'n jaar herhaal word.",
     "Only tests, exams, projects and homework have a subject.":
       "Net toetse, eksamens, projekte en huiswerk het 'n vak.",
     "Please choose the subject.": "Kies asseblief die vak.",
@@ -315,7 +316,7 @@ export const parentAf: ParentWords = {
     "Only a test or exam in a language has a book, story, play or poem.":
       "Net 'n toets of eksamen in 'n taal het 'n boek, storie, toneelstuk of gedig.",
     "If you know some of it, please choose 'Only partly'.":
-      "As u 'n deel daarvan weet, kies asseblief 'Net gedeeltelik'.",
+      "As u net 'n deel daarvan weet, kies 'Net gedeeltelik'.",
     "Please tick at least one topic, or choose 'Not yet'.":
       "Merk asseblief ten minste een onderwerp, of kies 'Nog nie'.",
     "At most five books, stories, plays or poems for one test.":
@@ -327,8 +328,8 @@ export const parentAf: ParentWords = {
     "Please fill in the name of the book, story, play or poem.":
       "Vul asseblief die naam van die boek, storie, toneelstuk of gedig in.",
     "Please keep it to 80 letters or fewer.": "Hou dit asseblief by 80 letters of minder.",
-    "That event or child was not found.": "Daardie inskrywing of kind is nie gevind nie.",
-    "Child not found.": "Kind nie gevind nie.",
+    "That event or child was not found.": "Ons kon nie daardie inskrywing of kind kry nie.",
+    "Child not found.": "Ons kon nie die kind kry nie.",
   },
 
   ready: {
@@ -344,12 +345,13 @@ export const parentAf: ParentWords = {
     readyFor: (n, when) => `${n}: gereed vir ${when}?`,
     scopes: {
       confirmed: "U het gesê dit is wat die skool vra.",
-      partly: "U weet net 'n deel van wat in hierdie toets is. Niks hier gaan oor die res nie.",
+      partly:
+        "U weet nog net 'n deel van wat in hierdie toets kom. Oor die res kan ons niks sê nie.",
       unknown:
-        "Dit is nog nie bekend wat in hierdie toets is nie, so ons kan nie sê hoe gereed u kind is nie. Merk die onderwerpe sodra u dit weet.",
+        "Ons weet nog nie waaroor hierdie toets gaan nie, dus kan ons nie sê hoe gereed u kind is nie. Merk die onderwerpe sodra u weet.",
     },
     works: (names) =>
-      `${names}: u kind lees dit in hul eie boek. Wraggies het dit nie en kan dit nie nagaan nie. Vra vanaand: waaroor gaan hierdie deel, en hoe weet jy dit?`,
+      `${names}: u kind lees dit self in die boek. Wraggies het nie die boek nie en kan nie nagaan hoe dit gaan nie. Vra vanaand: “Waaroor gaan hierdie deel, en hoe weet jy dit?”`,
     planned: (n, when) =>
       n === 0
         ? "Daar is nog geen studiesessie daarvoor beplan nie."
@@ -363,26 +365,26 @@ export const parentAf: ParentWords = {
       parts: (n, topic) => `${s(n, "deel", "dele")} van ${topic}`,
       more: (n) => `nog ${n}`,
       scope:
-        "Dit gaan net oor die onderwerpe wat vir hierdie toets gemerk is, en wat hier geoefen is. Die skool se vraestel kan ook ander dinge vra.",
+        "Dit gaan net oor die onderwerpe wat u vir hierdie toets gemerk het en wat hier geoefen is. Die skool kan ook ander dinge vra.",
     },
     book: "Hersien uit die skoolboek",
     onlyParts: "Net die dele wat u gemerk het",
     count: (ready, of) => `${ready} van ${of} ${of === 1 ? "onderwerp" : "onderwerpe"} gereed`,
-    check: "Waar staan ons?-toets",
-    rehearsal: "Kleedrepetisie",
+    check: "Kort begintoets",
+    rehearsal: "Laaste oefentoets",
     marks: (got, of, waiting) =>
-      `${of === 0 && waiting > 0 ? "Nog geen punte nie" : `${got} uit ${of}`}${waiting > 0 ? ` (${s(waiting, "antwoord", "antwoorde")} moet nog nagegaan word)` : ""}`,
+      `${of === 0 && waiting > 0 ? "Nog geen punte nie" : `${got} uit ${of}`}${waiting > 0 ? ` (${s(waiting, "antwoord", "antwoorde")} moet nog nagesien word)` : ""}`,
     metBefore: (marks, n) =>
-      `${s(marks, "punt", "punte")} van die kleedrepetisie was vir vrae wat ${n} al vantevore gesien het. Dit tel in die punt, maar nie vir "Gereed" nie.`,
+      `${s(marks, "punt", "punte")} van die laaste oefentoets was vir vrae wat ${n} al vantevore gesien het. Dit tel vir die punt, maar nie vir "Gereed" nie.`,
     notAlone: (marks) =>
-      `${s(marks, "punt", "punte")} van die kleedrepetisie was vir werk wat net voor die toets verduidelik is, of ons is nie seker nie. Dit tel in die punt, maar nie vir "Gereed" nie.`,
+      `${s(marks, "punt", "punte")} van die laaste oefentoets was vir werk wat net voor die toets verduidelik is, of ons kan nie seker wees nie. Dit tel vir die punt, maar nie vir "Gereed" nie.`,
     byParent: (test, marks, of) =>
       marks < of
         ? `${test}: ${marks} van hierdie ${of} punte kom van antwoorde wat 'n ouer self nagesien het. Wraggies het die res nagesien.`
         : `${test}: 'n ouer het alles wat hier tel, self nagesien.`,
     topicByParent:
-      "'n Ouer het sommige antwoorde oor hierdie onderwerp in die kleedrepetisie self nagesien.",
-    short: "Daar is nie genoeg studiedae oor vir elke onderwerp nie.",
+      "'n Ouer het sommige antwoorde oor hierdie onderwerp in die laaste oefentoets self nagesien.",
+    short: "Daar is te min studiedae oor om by elke onderwerp uit te kom.",
     addDay: "Voeg 'n studiedag by",
     all: "Sien elke onderwerp en hoe om vanaand te help",
     over: "Hierdie toets is verby. Sterkte met die uitslag!",
@@ -390,28 +392,28 @@ export const parentAf: ParentWords = {
     meaning: "Wat die woorde beteken",
     means: {
       ready:
-        ": in ten minste twee sessies geoefen en dit gaan goed, of die meeste punte vir hierdie onderwerp reg in die kleedrepetisie.",
+        ": in ten minste twee sessies geoefen en dit gaan goed, of die meeste punte vir hierdie onderwerp in die laaste oefentoets gekry.",
       nearly:
-        ": in ten minste twee sessies geoefen en bou nog op, of alleen reg in toetsies, met nog oefening wat kom.",
-      needs_work: ": foute oor ten minste twee sessies, so die plan gee dit meer tyd.",
-      too_early: ": net een sessie tot dusver. Ons oordeel nooit 'n onderwerp op een sessie nie.",
+        ": in ten minste twee sessies geoefen en op pad, of in kort toetse sonder hulp reggekry, met nog oefening wat kom.",
+      needs_work: ": foute in ten minste twee sessies, dus kry dit meer tyd in die plan.",
+      too_early: ": nog net een sessie. Ons oordeel nooit oor 'n onderwerp ná net een sessie nie.",
     },
     tooEarlyHome:
-      ": nog nie genoeg werk om te sê nie. Ons oordeel nooit 'n onderwerp op een sessie nie.",
+      ": nog te min werk om iets te kan sê. Ons oordeel nooit oor 'n onderwerp ná net een sessie nie.",
     change: "Verander die toets",
   },
 
   help: {
     title: "Help vanaand (omtrent 5 minute)",
     topic: "Onderwerp:",
-    ask: "Vra by aandete",
+    ask: "Vra tydens aandete",
     choices: (c) => `Keuses: ${c}`,
     show: "Wys die antwoord",
-    watch: "Let op vir",
-    own: (n) => `'n Verwarring wat ${n} al meer as een keer gehad het:`,
+    watch: "Let hierop",
+    own: (n) => `Iets wat vir ${n} al meer as een keer verwarrend was:`,
     national: (n) =>
-      `Baie Suid-Afrikaanse leerders vind dit moeilik (nasionale toetse, nie oor ${n} nie):`,
-    note: 'U hoef nie les te gee nie: vra, luister, en as nie een van julle seker is nie, sê "kom ons soek dit saam op" in die skoolboek.',
+      `Baie Suid-Afrikaanse leerders vind dit moeilik (volgens nasionale toetse; dit gaan nie oor ${n} nie):`,
+    note: 'U hoef nie skool te hou nie. Vra, luister, en as nie een van julle seker is nie, sê: "Kom ons soek dit saam in die skoolboek op."',
   },
 
   plan: {
@@ -429,27 +431,27 @@ export const parentAf: ParentWords = {
       read_again: "Lees dit weer een keer deur",
       test_day: "Toetsdag: hoogstens 'n kort opwarming",
       next_paper:
-        "Net as u kind wil: hoogstens 10 minute vir hierdie vraestel, ná die een wat vandag geskryf word",
+        "Net as u kind wil: nie langer as 10 minute vir hierdie vraestel nie, nadat die een van vandag geskryf is",
     },
-    shared: "Twee vraestelle deel hierdie dag: iets korts vir elk.",
+    shared: "Daar is twee vraestelle op hierdie dag: doen net iets korts vir elk.",
     noRoom: (x) =>
-      `Geen sessie pas voor hierdie toets in vir: ${x} nie. Voeg hieronder 'n studiedag by, of gaan saam daardeur.`,
+      `Hiervoor is daar nie meer tyd voor die toets nie: ${x}. Voeg hieronder 'n studiedag by, of gaan saam daardeur.`,
     intro: (n) =>
       `'n Voorgestelde plan vir ${n} se toetse en eksamens, gemaak uit die onderwerpe wat u gemerk het en wat ${n} geoefen het. Dit verander vanself ná elke sessie en wanneer 'n dag gemis word. U besluit: slaan dae oor, voeg dae by of verander die toets se onderwerpe.`,
-    none: "Nog geen plan nie. Voeg 'n toets of eksamen met sy onderwerpe by die kalender, dan verskyn 'n plan hier.",
+    none: "Daar is nog nie 'n plan nie. Voeg 'n toets of eksamen met die onderwerpe by die kalender, dan verskyn die plan hier.",
     topics: (n) => s(n, "onderwerp", "onderwerpe"),
     changeTopics: "verander onderwerpe",
-    resting: (x) => `${x} rus vir eers, so niks word daarvoor beplan nie.`,
+    resting: (x) => `${x} rus vir eers, dus beplan ons niks daarvoor nie.`,
     noTopics:
-      "Die onderwerpe wat vir hierdie toets gekies is, is nie meer in Wraggies nie. Maak die toets in die kalender oop om weer onderwerpe te kies.",
+      "Die onderwerpe wat u vir hierdie toets gekies het, is nie meer in Wraggies nie. Maak die toets in die kalender oop en kies weer.",
     noDays:
       "Daar is geen studiedae oor voor hierdie toets nie. Voeg hieronder 'n ekstra dag by as u wil.",
     book: " (hersien uit die skoolboek: nog geen oefening in Wraggies nie)",
-    reads: " (lees in hul eie boek)",
+    reads: " (lees self in die boek)",
     onlyParts: " (net die dele wat u gemerk het)",
     general: " (algemene hersiening, nie uit die toets nie)",
     unknown: (planned) =>
-      `Dit is nog nie bekend wat in hierdie toets is nie. ${planned ? "Totdat u die onderwerpe merk, is dit algemene hersiening van die klaswerk." : "Merk waarmee die klas nou besig is, dan word algemene hersiening daarvan hier beplan."}`,
+      `Dit is nog nie bekend wat in hierdie toets is nie. ${planned ? "Dit bly algemene hersiening van die klaswerk totdat u die onderwerpe merk." : "Merk waarmee die klas nou besig is, dan word algemene hersiening daarvan hier beplan."}`,
     hard: " · ekstra tyd: was moeilik",
     skip: "Slaan hierdie dag oor",
     change: "Verander die dae",
@@ -461,15 +463,15 @@ export const parentAf: ParentWords = {
     remove: "Verwyder",
     times: "Studietye",
     timesDefault:
-      "Nog nie gekies nie, so die plan gebruik Maandag tot Donderdag, omtrent 20 minute.",
+      "Nog nie gekies nie. Die plan gebruik dus Maandag tot Donderdag, omtrent 20 minute per dag.",
     missions: "Daaglikse missies",
     missionsNote: (n) => `Die studietye bepaal ook hoe lank ${n} se daaglikse missie is.`,
     saved: "Studietye gestoor. Die plan is bygewerk.",
     whichDays: "Dae waarop u kind gewoonlik kan studeer",
     days: ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrydag", "Saterdag", "Sondag"],
-    howLong: "Hoe lank elke sessie duur",
+    howLong: "Hoe lank elke sessie moet duur",
     minutes: (n) => `Omtrent ${n} minute`,
-    busy: "Geen studie op dae met sport of ander geleenthede nie",
+    busy: "Moenie leerwerk beplan op dae met sport of ander geleenthede nie",
     saveTimes: "Stoor studietye",
   },
 
@@ -477,67 +479,68 @@ export const parentAf: ParentWords = {
     title: "Oefentoetse",
     deleted: "Oefentoets uitgevee.",
     intro: (n) =>
-      `Oefentoetse wat ${n} voor 'n toets of eksamen op die kalender gedoen het. Dit word apart gehou van gewone oefening en verander nie ${n} se vordering nie. Dit bly hier totdat u dit uitvee.`,
+      `Hier is die oefentoetse wat ${n} voor 'n toets of eksamen op die kalender gedoen het. Ons hou dit apart van gewone oefening, en dit verander nie ${n} se vordering nie. Dit bly hier totdat u dit uitvee.`,
     introCentre: (n) =>
-      `Oefentoetse wat ${n} in die Eksamensentrum gedoen het, of voor 'n toets of eksamen op die kalender. Dit word apart gehou van gewone oefening en verander nie ${n} se vordering nie. Dit bly hier totdat u dit uitvee.`,
+      `Hier is die oefentoetse wat ${n} in die Eksamensentrum of voor 'n toets of eksamen op die kalender gedoen het. Ons hou dit apart van gewone oefening, en dit verander nie ${n} se vordering nie. Dit bly hier totdat u dit uitvee.`,
     none: (n) =>
-      `Nog geen oefentoetse nie. ${n} kan een begin by 'n toets of eksamen op hul kalender, sodra dit onderwerpe met vrae in Wraggies het.`,
+      `Nog geen oefentoetse nie. ${n} kan een begin by 'n toets of eksamen op die kalender, sodra die onderwerpe gekies is en Wraggies vrae daaroor het.`,
     noneCentre: (n) =>
-      `Nog geen oefentoetse nie. ${n} kan een in die Eksamensentrum begin, of by 'n toets of eksamen op hul kalender, oor onderwerpe met vrae in Wraggies.`,
+      `Nog geen oefentoetse nie. ${n} kan een in die Eksamensentrum begin, of by 'n toets of eksamen op die kalender, oor enige onderwerp waaroor Wraggies vrae het.`,
     quick: "Vinnige toets: ",
     marks: (got, of) => `${got} uit ${of} punte`,
     notFinished: (n, of) => `Nie klaar nie (${n} van ${of} beantwoord)`,
-    toCheck: (n) => `${s(n, "antwoord", "antwoorde")} om na te gaan`,
+    toCheck: (n) => `${s(n, "antwoord", "antwoorde")} om na te sien`,
   },
 
   report: {
     title: "Oefentoetsuitslag",
     checked: "Punte gestoor.",
     bad: "Daardie punte kon nie gestoor word nie. Probeer weer.",
-    shaped: (x) => ` · in die vorm van: ${x}`,
+    shaped: (x) => ` · opgestel soos: ${x}`,
     notFinished: (n, of) => `Nie klaar nie: ${n} van ${of} beantwoord`,
     waiting: (n, marks) =>
-      `${n === 1 ? "1 geskrewe antwoord wag dat u dit nagaan" : `${n} geskrewe antwoorde wag dat u dit nagaan`} (${s(marks, "punt", "punte")} werd, nog nie getel nie).`,
-    taken: (n, about) => `Tyd gebruik: ${s(n, "minuut", "minute")} (voorgestel omtrent ${about}).`,
+      `${n === 1 ? "1 geskrewe antwoord wag dat u dit nasien" : `${n} geskrewe antwoorde wag dat u dit nasien`} (${s(marks, "punt", "punte")} werd, nog nie getel nie).`,
+    taken: (n, about) =>
+      `Dit het ${s(n, "minuut", "minute")} geneem (ons stel omtrent ${about} voor).`,
     suggested: (about) => `Voorgestelde tyd: omtrent ${about} minute.`,
     guide:
-      "Wraggies merk 'n antwoord self net wanneer dit seker is. Geskrewe antwoorde waaroor dit nie seker kan wees nie, moet u met die nasienriglyn nagaan. Die toets is 'n riglyn, nie die skool se punt nie, en een toets is nie genoeg om te sê 'n onderwerp is moeilik nie.",
+      "Wraggies sien 'n antwoord net self na as ons seker is. Ander geskrewe antwoorde moet u self met die nasienriglyn nasien. Die uitslag is 'n aanduiding, nie 'n skoolpunt nie, en een toets is nie genoeg om te sê dat 'n onderwerp moeilik is nie.",
     metBefore: (k, n) =>
-      `${k} van hierdie vrae was nie vir ${n} nuut nie. 'n Toets vra eers nuwe vrae en gebruik vroeëre vrae wanneer daar nie genoeg is nie. 'n Regte antwoord op 'n vraag wat al gesien is, wys dalk net dat ${n} dit onthou.`,
+      `${n} het ${k} van hierdie vrae al voorheen gesien. 'n Toets begin met nuwe vrae, en gebruik weer ouer vrae as daar nie genoeg nuwes is nie. 'n Regte antwoord op 'n vraag wat al gesien is, wys dalk net dat ${n} dit onthou.`,
     perTopic: "Punte per onderwerp",
     notAnswered: (n) => ` (${n} nie beantwoord nie)`,
-    toCheck: "Om na te gaan",
+    toCheck: "Om na te sien",
     question: (n) => `Vraag ${n}`,
-    next: "Waaraan om volgende te werk",
+    next: "Waaraan nou gewerk kan word",
     nextNote: (n) =>
-      `Hierdie onderwerpe het minder as omtrent 6 uit 10 reg gehad. Die studieplan gee reeds meer tyd aan onderwerpe wat ${n} in gewone oefening moeilik vind.`,
+      `In hierdie onderwerpe was minder as omtrent 6 uit elke 10 antwoorde reg. Die studieplan gee reeds meer tyd aan onderwerpe wat in gewone oefening vir ${n} moeilik is.`,
     mistakes: "Soorte foute",
     times: (n) => ` (${n} keer)`,
     notIn: "Nie in hierdie oefentoets nie",
-    onPaper: "Die skooltoets het ook dele wat op papier gedoen word:",
+    onPaper: "Die skool se toets het ook dele wat 'n mens op papier doen:",
     noQuestions:
-      "Hierdie gemerkte onderwerpe het nog geen vrae in Wraggies nie (hersien uit die skoolboek):",
-    partsNotAsked: "Gemerkte dele wat hierdie oefentoets nie gevra het nie:",
-    every: "Elke antwoord",
+      "Wraggies het nog nie vrae oor hierdie onderwerpe wat u gemerk het nie (hersien dit uit die skoolboek):",
+    partsNotAsked: "Dele wat u gemerk het, maar wat nie in hierdie oefentoets gevra is nie:",
+    every: "Al die antwoorde",
     answer: (n) => `${n} se antwoord:`,
     right: "reg",
     rightAnswer: (x) => `regte antwoord: ${x}`,
     delete: "Vee hierdie oefentoets uit",
     all: (n) => `Al ${n} se oefentoetse`,
-    wroteOnPaper: (n) => `${n} het dit op papier geskryf. Kyk na die bladsy terwyl u merk.`,
-    waitingFor: (marks) => `Wag dat u dit nagaan (${s(marks, "punt", "punte")}).`,
+    wroteOnPaper: (n) => `${n} het dit op papier geskryf. Kyk na die bladsy terwyl u nasien.`,
+    waitingFor: (marks) => `Wag dat u dit nasien (${s(marks, "punt", "punte")}).`,
     outOf: (got, of) => `${got} uit ${of}`,
-    byYou: "(deur u nagegaan)",
-    byApp: "(deur Wraggies gemerk)",
-    slip: "Dit lyk soos 'n spelfout van",
-    slipCounts: "Hierdie vraag toets spelling, so skoolmemo's sou nie die punt gee nie.",
+    byYou: "(deur u nagesien)",
+    byApp: "(deur Wraggies nagesien)",
+    slip: "Dit lyk na 'n spelfout. Die regte spelling is",
+    slipCounts: "Hierdie vraag toets spelling, dus sal 'n skool se memo nie die punt gee nie.",
     slipFine:
       "Skoolmemo's trek nie punte af vir spelling in lees- en inhoudsvrae nie, tensy die spelling die betekenis verander.",
-    memo: "Nasienriglyn (konsep, nog nie deur 'n onderwyser nagegaan nie; die punte is in Engels)",
+    memo: "Nasienriglyn (konsep, nog nie deur 'n onderwyser nagegaan nie)",
     good: "'n Goeie antwoord:",
     also: "Ook reg:",
-    reason: "Soos in skoolmemo's: die punte vir die rede tel net as die eerste punt reg is.",
-    tick: (n) => `Merk wat ${n} se antwoord het (1 punt elk):`,
+    reason: "Soos in 'n skool se memo: die rede kry net punte as die eerste deel reg is.",
+    tick: (n) => `Merk af wat in ${n} se antwoord staan (1 punt elk):`,
     saveMarks: "Stoor die punte",
     changeMarks: "Verander die punte",
   },
@@ -545,13 +548,13 @@ export const parentAf: ParentWords = {
   class: {
     title: "Nou in die klas",
     intro: (n) =>
-      `Kies die onderwerp waarmee ${n} se klas in elke vak besig is. Dit word eerste op ${n} se skerms gewys. Klasse is dikwels voor of agter die plan se weke, so kies wat die klas werklik doen. ${n} kan dit ook op die onderwerp se skerm kies.`,
+      `Kies die onderwerp waarmee ${n} se klas in elke vak besig is. ${n} sien dit dan eerste. Klasse gaan dikwels vinniger of stadiger as die plan, kies dus waarmee die klas regtig besig is. ${n} kan dit ook self by die onderwerp kies.`,
     back: "Terug na vordering",
     saved: "Gestoor.",
     none: "Nie gekies nie",
     weeks: (w) => (/\d/.test(w) ? `(${/^\d+$/.test(w) ? "Week" : "Weke"} ${w})` : ""),
     englishNames:
-      "Sommige onderwerpe staan nog in Engels, omdat ons nog nie hul Afrikaanse naam in die skoolplan het nie.",
+      "Party onderwerpe is nog in Engels, omdat ons nog nie die amptelike Afrikaanse name het nie.",
     save: "Stoor",
   },
 
@@ -559,11 +562,11 @@ export const parentAf: ParentWords = {
     title: "Kennisgewings",
     notices: {
       saved: "Gestoor.",
-      all_off: "Kennisgewings op al u fone gestop.",
+      all_off: "Kennisgewings is op al u fone afgeskakel.",
       bad_time: "Kies asseblief 'n tyd binne die toegelate tye.",
     },
     intro:
-      "Wraggies kan gratis kort boodskappe na u foon stuur (nog net in Engels). Dit wys nooit u kind se naam of iets wat u getik het nie, en niks word tussen 20:00 en 07:00 gestuur nie.",
+      "Wraggies kan gratis kort boodskappe na u foon stuur (nog net in Engels). U kind se naam, of iets wat u ingetik het, staan nooit daarin nie. Ons stuur niks tussen 20:00 en 07:00 nie.",
     thisPhone: "Hierdie foon",
     button: {
       turnOn: "Kry kennisgewings op hierdie foon",
@@ -571,7 +574,7 @@ export const parentAf: ParentWords = {
       on: "Hierdie foon kry kennisgewings.",
       blocked:
         "Kennisgewings vir Wraggies is op hierdie foon geblokkeer. U kan dit in die blaaier se instellings toelaat.",
-      unsupported: "Hierdie blaaier kan nie kennisgewings kry nie.",
+      unsupported: "Kennisgewings werk nie in hierdie blaaier nie.",
       iphone:
         "Op 'n iPhone: maak Wraggies in Safari oop, tik op Share, dan 'Add to Home Screen', en maak dit van daar af oop.",
     },
@@ -581,9 +584,9 @@ export const parentAf: ParentWords = {
     stopAll: (n) => `Stop op al my fone (${n})`,
     what: "Wat om te stuur",
     choices: {
-      answersToCheck: ["Antwoorde om na te gaan", "Kort ná 'n oefentoets met geskrewe antwoorde."],
+      answersToCheck: ["Antwoorde om na te sien", "Kort ná 'n oefentoets met geskrewe antwoorde."],
       testReminders: [
-        "Wat kom",
+        "Wat voorlê",
         "Kalenderherinnerings op die dae wat u vir elke inskrywing gekies het.",
       ],
       readyCard: ["Gereed vir die toets?", "Twee dae voor 'n toets of eksamen."],
@@ -594,7 +597,7 @@ export const parentAf: ParentWords = {
     save: "Stoor",
     kids: "Kinders se fone",
     kidsHow: (words) =>
-      `U kan 'n kind se eie foon op studiedae een vriendelike herinnering laat wys: "${words}". Nooit 'n punt nie, nooit "jy het gemis" nie, nooit ná 19:00 nie. Nadat u dit aangeskakel het, laat u kind dit op hul foon toe.`,
+      `'n Kind se eie foon kan op studiedae een vriendelike herinnering wys: "${words}". Dit noem nooit punte of 'n dag wat gemis is nie, en kom nooit ná 19:00 nie. Skakel dit hier aan, en laat u kind dit dan op die foon toelaat.`,
     noPhone: "Nog geen kind se foon is gekoppel nie.",
     linkOne: "Koppel een van u rekeningblad af.",
     phoneFor: (names) => `Foon vir ${names || "niemand nie"}`,
