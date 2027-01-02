@@ -26,6 +26,7 @@ import { Sheet } from "./MoneyPics";
 import { ScenePic, sizeOf, spotOf } from "./SubjectPics";
 import { Guide } from "./Guide";
 import { usePracticeLook } from "./practice-look";
+import { useWindowFocus } from "./window-focus";
 
 /** A small phone: everything a little closer together, still 48 px to tap. */
 const SHORT = "[@media(max-height:700px)]:min-h-12! [@media(max-height:700px)]:text-xl!";
@@ -81,6 +82,8 @@ export function SubjectTutor({
 
   const nextRef = useRef<HTMLButtonElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useWindowFocus(box);
   // The keyboard goes where the work is: the first thing to tap, then the way on.
   useEffect(() => {
     if (!doing) nextRef.current?.focus({ preventScroll: true });
@@ -168,6 +171,7 @@ export function SubjectTutor({
       aria-modal="true"
       aria-labelledby="subject-tutor-title"
       data-testid="subject-tutor"
+      ref={box}
       data-kind={subject.kind}
       className={`fixed inset-0 z-50 flex justify-center overflow-y-auto ${look.over}`}
     >

@@ -38,9 +38,17 @@ import { ReadToMe } from "./ReadToMe";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { usePracticeLook } from "./practice-look";
 import { FractionText } from "./ui";
+import { useWindowFocus } from "./window-focus";
 
 /** A small phone (375 × 553): everything a little closer together, still 48 px to tap. */
 const SHORT_BUTTON = "[@media(max-height:600px)]:min-h-12! [@media(max-height:600px)]:text-xl!";
+
+/**
+ * A phone on its side: while there is something to do, a long story scrolls in its own place (two
+ * lines and the top of the next, so a child sees there is more), and the answers stay in sight.
+ */
+const STORY =
+  "[@media(max-height:430px)]:max-h-[3.4rem] [@media(max-height:430px)]:overflow-y-auto";
 
 /** The rest of a long count goes by itself, slowly enough to follow. */
 const NEXT_FRAME_MS = 420;
@@ -147,8 +155,19 @@ export function TutorDo(props: Props) {
   const part = mine ? words.you : first >= 0 && i >= first ? words.together : words.watch;
 
   const card = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useWindowFocus(box);
   const nextRef = useRef<HTMLButtonElement>(null);
   const doing = todo !== null;
+  // A long story that scrolls in its own place can be reached with the keyboard too.
+  const story = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = story.current;
+    if (!el) return;
+    if (el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY === "auto")
+      el.tabIndex = 0;
+    else el.removeAttribute("tabindex");
+  }, [i, doing, second]);
   // The keyboard goes where the work is: the place to tap, then "Next".
   useEffect(() => {
     if (!doing) nextRef.current?.focus({ preventScroll: true });
@@ -229,6 +248,7 @@ export function TutorDo(props: Props) {
       aria-modal="true"
       aria-labelledby="tutor-title"
       data-testid="tutor-do"
+      ref={box}
       data-band={young ? "young" : older ? "older" : "middle"}
       className={`fixed inset-0 z-50 flex justify-center overflow-y-auto ${look.over}`}
     >
@@ -241,13 +261,17 @@ export function TutorDo(props: Props) {
           className={`flex items-start gap-2 px-4 py-2 [@media(max-height:600px)]:py-1 ${look.head}`}
         >
           <h2 id="tutor-title" className="min-w-0 flex-1 text-left">
-            <span className={`block text-base font-bold ${look.headSoft}`}>
+            <span
+              className={`block text-base font-bold ${look.headSoft} ${doing && !mine ? "[@media(max-height:430px)]:sr-only" : ""}`}
+            >
               <span className="sr-only">{ui.title} </span>
               {mine ? ui.yourQuestion : heading}
               <span className="sr-only">: </span>
             </span>
             <span
-              className={`block leading-snug font-extrabold whitespace-pre-line ${
+              ref={story}
+              data-testid="tutor-prompt"
+              className={`block leading-snug font-extrabold whitespace-pre-line ${doing ? STORY : ""} ${
                 prompt.length > 60
                   ? "text-lg [@media(max-height:600px)]:text-base"
                   : "text-2xl [@media(max-height:600px)]:text-lg"

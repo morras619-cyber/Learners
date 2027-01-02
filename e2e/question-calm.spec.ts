@@ -421,6 +421,196 @@ for (const [grade, afrikaans] of [
     }
   });
 
+test("pictures to tap with larger text: every picture and word stays inside its card", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const id = await childOf(page, 2);
+  const round = rounds(id, "round", "pictures").find((r) => r.kind === "choose_all")!;
+  await openRound(page, round);
+  const look = (percent: number) =>
+    seen(page, "choices").evaluate((box, percent) => {
+      document.documentElement.style.fontSize = `${percent}%`;
+      const found: string[] = [];
+      let under = 0;
+      for (const card of box.querySelectorAll("button")) {
+        const c = card.getBoundingClientRect();
+        const [tick, face] = [...card.children].map((x) => x.getBoundingClientRect());
+        if (face.top >= tick.bottom) under++;
+        for (const x of card.querySelectorAll("*")) {
+          const r = x.getBoundingClientRect();
+          const out = Math.max(
+            c.left - r.left,
+            r.right - c.right,
+            c.top - r.top,
+            r.bottom - c.bottom,
+          );
+          if (out > 0.5) found.push(`${Math.round(out)}px outside its card: ${x.textContent}`);
+        }
+      }
+      return { cards: box.querySelectorAll("button").length, under, found };
+    }, percent);
+  for (const [width, percent] of [
+    [390, 100],
+    [320, 100],
+    [390, 150],
+    [360, 130],
+    [360, 150],
+    [360, 200],
+  ]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { cards, under, found } = await look(percent);
+    expect(cards).toBeGreaterThan(1);
+    expect(found, `${width}px, ${percent}% text`).toEqual([]);
+    // At the usual text size the picture stands beside its tick box, as always.
+    if (percent === 100) expect(under, `${width}px`).toBe(0);
+  }
+});
+
+for (const [grade, afrikaans, kind] of [
+  [2, false, "typed"],
+  [3, true, "typed"],
+  [7, false, "ems.total-cost"],
+] as const)
+  test(`Grade ${grade} ${afrikaans ? "Afrikaans" : "English"}: on a phone on its side no answer in a story lesson is covered, and the story can be read`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const id = await childOf(page, grade, afrikaans);
+    // The questions with the most words: their example has a long story too.
+    const [round] = rounds(id, "round", kind);
+    await openRound(page, round);
+    await page.setViewportSize({ width: 844, height: 390 });
+    const opens = button(page, /^(Show me how|Wys my hoe)$/);
+    await opens.click();
+    const lesson = page.getByTestId("tutor-do");
+    await expect(lesson).toBeVisible();
+    const story = (await lesson.getByTestId("tutor-prompt").innerText()).length;
+    expect(story).toBeGreaterThan(90);
+    let asked = 0;
+    for (let step = 0; step < 20; step++) {
+      const keys = lesson.locator('[data-act="key"]:enabled');
+      const showMe = lesson.getByTestId("act-show-me");
+      for (let tries = 0; tries < 2 && (await keys.count()); tries++) {
+        asked++;
+        const covered = await lesson.evaluate((d) =>
+          [...d.querySelectorAll<HTMLElement>('[data-act="key"]')]
+            .filter((b) => {
+              const r = b.getBoundingClientRect();
+              const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+              return !top || !b.contains(top);
+            })
+            .map(
+              (b) => `${b.innerText}: ${d.querySelector("[data-testid=tutor-says]")!.textContent}`,
+            ),
+        );
+        expect(covered).toEqual([]);
+        // The whole story: its last line comes into sight in its own place.
+        const end = await lesson.getByTestId("tutor-prompt").evaluate((x) => {
+          x.scrollTop = x.scrollHeight;
+          const range = document.createRange();
+          range.selectNodeContents(x);
+          const last = [...range.getClientRects()].pop()!.bottom - x.getBoundingClientRect().bottom;
+          const reachable = x.scrollHeight <= x.clientHeight + 1 || x.tabIndex === 0;
+          x.scrollTop = 0;
+          return { last, reachable };
+        });
+        expect(end.last).toBeLessThan(3);
+        expect(end.reachable).toBe(true);
+        await keys.last().click();
+      }
+      if (await showMe.count()) await showMe.click();
+      const next = lesson.getByRole("button", { name: /^(Next|Volgende)/ });
+      await expect(
+        next.or(lesson.getByRole("button", { name: /ready|reg!/ })).first(),
+      ).toBeVisible();
+      if (!(await next.count())) break;
+      await next.click();
+    }
+    expect(asked, "answers were looked at").toBeGreaterThan(0);
+  });
+
+/** Presses Tab often enough to go round, and says what got the focus outside the window. */
+async function tabsOutside(page: Page, window: string) {
+  const found: string[] = [];
+  for (const key of ["Tab", "Shift+Tab"])
+    for (let i = 0; i < 14; i++) {
+      await page.keyboard.press(key);
+      const out = await page.evaluate((window) => {
+        const at = document.activeElement;
+        // The end of the page: the browser's own buttons come next, then the window again.
+        if (!at || at === document.body || at === document.documentElement) return "";
+        return at.closest(window) ? "" : (at.textContent || at.tagName).slice(0, 40);
+      }, window);
+      if (out) found.push(`${key}: ${out}`);
+    }
+  return found;
+}
+
+for (const [grade, kind, window] of [
+  [6, "order-numbers", "tutor-do"],
+  [6, "id:NST-G6-T3-01-03-Q2", "subject-tutor"],
+  [2, "choose_all", "word-tutor"],
+] as const)
+  test(`the keyboard stays in the lesson window and comes back after it (${window})`, async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const id = await childOf(page, grade);
+    const [round] = rounds(id, "round", kind);
+    await openRound(page, round);
+    const hint = button(page, "Hint");
+    if (await hint.count()) await hint.click();
+    const opens = button(page, "Show me how");
+    await opens.focus();
+    await page.keyboard.press("Enter");
+    const lesson = page.getByTestId(window);
+    await expect(lesson).toBeVisible();
+    await expect
+      .poll(() => lesson.evaluate((d) => d.contains(document.activeElement)), "focus goes in")
+      .toBe(true);
+    expect(await tabsOutside(page, `[data-testid="${window}"]`)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(lesson).toHaveCount(0);
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement?.closest("main") !== null), "and back")
+      .toBe(true);
+    await expect(page.locator("main [inert], [inert] main")).toHaveCount(0);
+  });
+
+test("Exam Centre: with the keyboard no topic hides behind the start button", async ({ page }) => {
+  test.setTimeout(90_000);
+  await childOf(page, 6);
+  await page.goto("/kids/exams/MATH");
+  const terms = page.locator("main details > summary").filter({ visible: true });
+  await expect(terms.first()).toBeVisible();
+  for (const term of await terms.all())
+    if (!(await term.evaluate((x) => (x.parentElement as HTMLDetailsElement).open)))
+      await term.click();
+  const start = page.locator("main form button[type=submit]").filter({ visible: true });
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(size);
+    await terms.first().focus();
+    let looked = 0;
+    for (let i = 0; i < 60; i++) {
+      await page.keyboard.press("Tab");
+      if (await start.evaluate((x) => x === document.activeElement)) break;
+      const hidden = await page.evaluate(() => {
+        const at = document.activeElement!;
+        const row = (at.closest("label") ?? at).getBoundingClientRect();
+        const stay = at.closest("form")!.querySelector("button[type=submit]")!;
+        return row.bottom > stay.getBoundingClientRect().top + 1 ? row.bottom : 0;
+      });
+      expect(hidden, `${size.width}px, stop ${i + 1}`).toBe(0);
+      looked++;
+    }
+    expect(looked).toBeGreaterThan(8);
+  }
+});
+
 test("ordinary words stay whole; only the narrow columns of a match may split a long one", async ({
   page,
 }) => {
