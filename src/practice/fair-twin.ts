@@ -22,6 +22,7 @@ import { helpAllowed } from "./help";
 import { TOP_LEVEL, type Level } from "./levels";
 import { allKeys, givenBefore, servedKey } from "./no-repeats";
 import type { Rng } from "./numbers";
+import { SOLVED_KINDS } from "./own-solution";
 import {
   answeredResult,
   helpedResult,
@@ -53,7 +54,7 @@ type Plan = {
 /** Both go to submitAnswer or submitHelp: the questions it may pick from, and the numbers. */
 type Fair = { db: Db; rng: Rng };
 type At = { sessionId: string; index: number };
-type Opts = { now?: Date; rng?: Rng };
+type Opts = { now?: Date; rng?: Rng; drafts?: boolean };
 
 /** submitAnswer, with a fair second question where one is given after a wrong answer. */
 export async function answerFairly(
@@ -70,7 +71,12 @@ export async function answerFairly(
   return again.ok ? { ...again, levelUp: r.levelUp, xp: r.xp } : r;
 }
 
-/** submitHelp, in the same way. */
+/**
+ * submitHelp, in the same way. After "Show me the answer" for a kind with a worked solution
+ * (own-solution, draft) one second question follows too, as after a second mistake: the child reads
+ * how it works and then tries alone. It is the same open step ("twin"), so it is on record as a try
+ * after help and never as the child's own work, and nothing follows it. `outcome` stays "shown".
+ */
 export async function helpFairly(
   db: Db,
   learnerId: string,
@@ -79,8 +85,11 @@ export async function helpFairly(
 ): Promise<HelpResult> {
   const fair = await fairTwins(db, learnerId, input, opts.rng);
   const r = await submitHelp(fair.db, learnerId, input, opts.now, fair.rng);
-  if (!r.ok || r.outcome !== "explained") return r;
-  if (!(await putSecond(db, learnerId, input, opts.rng))) return r;
+  if (!r.ok) return r;
+  const shown = r.outcome === "shown" && input.step === "again" && !!opts.drafts;
+  if (r.outcome !== "explained" && !shown) return r;
+  const only = shown ? SOLVED_KINDS : undefined;
+  if (!(await putSecond(db, learnerId, input, opts.rng, only))) return r;
   const again = await helpedResult(db, learnerId, input);
   return again.ok ? again : r;
 }
@@ -157,7 +166,14 @@ async function roundAt(db: Db, learnerId: string, sessionId: string, plan: Plan,
  * second one, it is put in the child's own round as session.ts itself does, and explained later.
  * True when there is one. Marking, evidence and the later steps stay in session.ts.
  */
-async function putSecond(db: Db, learnerId: string, at: At, rng: Rng = Math.random) {
+async function putSecond(
+  db: Db,
+  learnerId: string,
+  at: At,
+  rng: Rng = Math.random,
+  /** Only for these kinds of question. */
+  only?: readonly string[],
+) {
   if (!z.uuid().safeParse(at.sessionId).success) return false;
   const s = await db.practiceSession.findFirst({
     where: { id: at.sessionId, learnerProfileId: learnerId, kind: "practice" },
@@ -177,7 +193,7 @@ async function putSecond(db: Db, learnerId: string, at: At, rng: Rng = Math.rand
     where: { id: slot.questionId },
     select: { templateKey: true, params: true },
   });
-  if (!q?.templateKey) return false;
+  if (!q?.templateKey || (only && !only.includes(q.templateKey))) return false;
   const kind = { key: q.templateKey, params: q.params, level };
   const look = (known: Known) => fairTape(kind, own, known, m, { afterwards: true, rng });
   const tape = look(askedOrLater) ?? look(asked);

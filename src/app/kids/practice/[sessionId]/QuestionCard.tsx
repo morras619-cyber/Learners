@@ -100,6 +100,9 @@ type Lesson = {
   another?: Step[];
   onesHeading?: string;
   handsOn?: HandsOn;
+  /** The finished question itself: there is no "Now you" after it. */
+  example?: boolean;
+  wayFrom?: number;
 };
 
 type Feedback = Extract<AnswerResult, { ok: true }>;
@@ -322,7 +325,13 @@ export function QuestionCard(props: Props) {
 
   /** After answering: the tutor works through THIS question (or the first one, before a twin). */
   function showOwn(
-    f: { tutor: Step[] | null; onesHeading?: string; handsOn?: HandsOn },
+    f: {
+      tutor: Step[] | null;
+      another?: Step[];
+      wayFrom?: number;
+      onesHeading?: string;
+      handsOn?: HandsOn;
+    },
     forPrompt = prompt,
   ) {
     openedFrom.current = document.activeElement;
@@ -331,6 +340,9 @@ export function QuestionCard(props: Props) {
         heading: m.tutorUi.yourQuestion,
         prompt: forPrompt,
         steps: f.tutor,
+        another: f.another,
+        wayFrom: f.wayFrom,
+        example: true,
         onesHeading: f.onesHeading,
         handsOn: f.handsOn,
       });
@@ -376,8 +388,9 @@ export function QuestionCard(props: Props) {
       }
       return;
     }
-    if (r.outcome === "twin" && r.help) {
-      playTryAgain();
+    // A new question follows: after a second mistake, or after the worked solution ("shown").
+    if (r.help) {
+      if (r.outcome !== "shown") playTryAgain();
       openHelp(r.help, r.twinLesson);
       return;
     }

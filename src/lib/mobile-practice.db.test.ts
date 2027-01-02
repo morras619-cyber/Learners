@@ -525,6 +525,38 @@ describe("phone practice: the website's engine, no answers before answering", ()
     }
   });
 
+  it("prime factors: the reason under the answer and both ways, only after the answer is shown", async () => {
+    const { token } = await phoneChild(7);
+    const { id } = await roundOf(token, 7, "prime-factors");
+    const wrong = await answer(token, id, {
+      index: 0,
+      answer: await scriptedAnswer(db, id, 0, false),
+    });
+    expect(keys(wrong.body).has("lesson")).toBe(false);
+    const res = await helpRoute(post(token, { index: 0, step: "again", gaveUp: true }), params(id));
+    const { explained, help, outcome, finished } = await res.json();
+    // The same line as on the website: why the last number is prime, not only that it is.
+    expect(explained.workedStep).toMatch(/ is prime: .*(?:fit into it)/);
+    expect(explained.lesson).toMatchObject({ prompt: null, yours: false, wayFrom: 2 });
+    expect(explained.lesson.ways).toHaveLength(2);
+    // One new question to try alone, also after the app is opened again.
+    expect({ outcome, finished, step: help.step }).toEqual({
+      outcome: "shown",
+      finished: false,
+      step: "twin",
+    });
+    expect(help.first.lesson).toEqual(explained.lesson);
+    expect((await view(token, id)).help.twin).toEqual(help.twin);
+    const next = (await scriptedHelpAnswer(db, id, true))!;
+    const last = await (await helpRoute(post(token, next), params(id))).json();
+    expect(last).toMatchObject({ outcome: "twin_right", help: null });
+    // Right, but after teaching: the child's own answers are as they were.
+    const own = await db.attempt.findMany({ where: { practiceSessionId: id } });
+    expect(own.map((a) => a.isCorrect)).toEqual([false]);
+    const tries = await db.helpTry.findMany({ where: { attemptId: own[0].id } });
+    expect(tries.map((t) => t.step).sort()).toEqual(["again", "twin"]);
+  });
+
   /** A Grade 2 English round, with hints, whose first question has a word lesson. */
   async function wordRound(token: string) {
     const topics = await db.topic.findMany({

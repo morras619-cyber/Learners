@@ -233,7 +233,9 @@ export async function helpAction(
   // submitHelp checks the session belongs to THIS child and that this help step is open.
   const r: HelpResult = waits
     ? { ok: false, reason: "already_answered" }
-    : await helpFairly(getLearnerDb(), learner.id, parsed.data);
+    : await helpFairly(getLearnerDb(), learner.id, parsed.data, {
+        drafts: getConfig().allowDraftContent,
+      });
   if (parsed.data.resend && !r.ok && r.reason === "already_answered")
     return ownSteps(
       learner.id,

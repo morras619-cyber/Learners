@@ -94,6 +94,8 @@ export type PhoneLesson = {
   headings: string[];
   /** The first way, and where there is one a really different second way. */
   ways: PhoneStep[][];
+  /** From this step of the first way the second one is offered too, not only at the end. */
+  wayFrom?: number;
   words: LessonWords & Record<"you" | "showMe" | "choose" | "open", string>;
 };
 export type PhoneWordLesson = {
@@ -133,6 +135,9 @@ export function phoneLesson(
     handsOn: HandsOn;
     /** "Your question", when the steps are about it and not about another example. */
     heading?: string;
+    /** The finished question itself, worked out: there is no "Now you" after either way. */
+    finished?: boolean;
+    wayFrom?: number;
   },
   language: string,
 ): PhoneLesson {
@@ -140,7 +145,7 @@ export function phoneLesson(
   const m = messagesFor(language);
   const words = doItMessagesFor(language);
   const sayOnes = x.onesHeading !== undefined;
-  const yours = x.another !== undefined;
+  const yours = x.another !== undefined && !x.finished;
   const headings = [...placeShortOf(m)];
   if (x.onesHeading) headings[0] = x.onesHeading;
   const shown = (picture: Pic): PhonePicture => {
@@ -204,6 +209,7 @@ export function phoneLesson(
     yours,
     headings,
     ways: [way(x.steps, false), ...(x.another?.length ? [way(x.another, true)] : [])],
+    ...(x.another?.length && x.wayFrom !== undefined && { wayFrom: x.wayFrom }),
     words: {
       ...ui,
       you: words.you,

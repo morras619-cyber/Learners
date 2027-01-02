@@ -66,6 +66,8 @@ type Props = {
   steps: DoStep[];
   /** The second way; empty where there is none. */
   another?: DoStep[];
+  /** From this step of the first way the other way is offered too, not only at the end. */
+  wayFrom?: number;
   onesHeading?: string;
   buddy: TutorBuddy;
   language: string;
@@ -437,15 +439,18 @@ export function TutorDo(props: Props) {
             />
           )}
 
-          {last && another && another.length > 0 && !doing && (
-            <button
-              type="button"
-              onClick={() => restart(!second)}
-              className={`${look.quiet} ${SHORT_BUTTON}`}
-            >
-              {second ? howTo.firstWay : howTo.anotherWay}
-            </button>
-          )}
+          {(last || (!second && props.wayFrom !== undefined && i >= props.wayFrom)) &&
+            another &&
+            another.length > 0 &&
+            !doing && (
+              <button
+                type="button"
+                onClick={() => restart(!second)}
+                className={`${look.quiet} ${SHORT_BUTTON}`}
+              >
+                {second ? howTo.firstWay : howTo.anotherWay}
+              </button>
+            )}
 
           {/* Always in sight: a long step scrolls behind the buttons. */}
           <div

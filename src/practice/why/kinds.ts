@@ -1340,9 +1340,19 @@ const primeFactors: Kind = (q) => {
     at /= p;
     return text;
   });
+  // How we know that what is left is prime: what was tested, and why that is enough.
+  const small = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+  const tried = small.filter((p) => p * p <= at);
+  const next = small[tried.length];
+  if (!next) return null;
   return [
     q.w.smallPrimes(sums.join(", ")),
-    q.w.allPrimes(f(at), `${f(n)} = ${fs.map(f).join(" × ")}`),
+    q.w.allPrimes(
+      f(at),
+      `${f(n)} = ${fs.map(f).join(" × ")}`,
+      tried.map(f),
+      `${f(next)} × ${f(next)} = ${f(next * next)}`,
+    ),
   ];
 };
 const lcmHcf: Kind = (q) => {

@@ -1941,3 +1941,15 @@ they are next relied on.
 - **Next:** "Continue expanding teaching coverage across all CAPS subjects and both languages. Continue developing the shared educational intelligence and its website and phone integration independently."
 - **Content report:** [2027-01-02-next-update.md](../review/content/2027-01-02-next-update.md). No reductions.
 - **Recovery point:** `690be18` with content `21db37e0…`.
+- **Done:** merged as `0647958` on 2 January 2027 and deployed to the shared preview only. Recorded checks: question import finished with nothing left to add, full CI green on the merge commit, `main` untouched (#6, comment 8304564721).
+
+### FD-0136 · Teach the reasoning, do not only show the answer
+
+**Date:** 2 January 2027. **Issue:** #6. **Source:** relayed by ChatGPT (comment 8304807967), not typed to Claude by the founder.
+
+- **Founder, as quoted there:** "The aim of our app is to genuinely help a kid understand. We have to walk step by step with the kid to ensure they fully understand."
+- **Direction, as relayed:** after "Show me the answer", or after the answer is shown following difficulty, the child can walk through a worked solution of that same question: what, how and why at each step. A bare answer, or only another example, is not enough. Still confused: a genuinely different explanation or the earlier idea, then a fresh question without help, and a later check under the existing rules.
+- **Keeps:** shown or helped work is never independent understanding; nothing is revealed during a test; for reading, the evidence in the text and not an invented rule; short explanations for simple recall; Soft Mint; one shared logic for website and phone, English and Afrikaans, Grades 1 to 7.
+- **Order:** prime factors first (including 121 and 278), then other mathematics, a language, a science and one other subject, before scaling.
+- **Not included:** no merge, deployment, pilot or shared-step activation, spending, real children or release.
+- **First slice:** [own-question-solutions.md](../review/uei1/own-question-solutions.md).

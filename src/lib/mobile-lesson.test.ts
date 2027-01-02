@@ -14,6 +14,7 @@ import { howToLesson } from "@/practice/how-to";
 import { actsFor, asksIn, handsOn } from "@/practice/how-to/act";
 import { questionAtLevel } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
+import { ownSolution } from "@/practice/own-solution";
 import { clueLesson } from "@/practice/words/clue";
 import type { StepView } from "@/practice/words/open";
 import { explain, type Step } from "@/practice/tutor";
@@ -238,5 +239,31 @@ describe("phoneWordLesson", () => {
       ["Stap 1 van 2", "Stap 2 van 2"],
     ]);
     expect(x.words.done).toBe("Ek is reg!");
+  });
+});
+
+describe("the worked solution of the child's own question on the phone", () => {
+  it.each(["en", "af"])("the app can play both ways, and no “Now you” follows (%s)", (lang) => {
+    const m = messagesFor(lang);
+    const q = { prompt: m.mq.primeFactorsOf("278"), answer: "2 × 139" };
+    const made = ownSolution("prime-factors", q, { grade: 7, m, h: howToMessagesFor(lang) })!;
+    const sent = phoneLesson(
+      { prompt: null, ...made, finished: true, handsOn: { grade: 7, ask: false } },
+      lang,
+    );
+    expect(sent.yours).toBe(false);
+    expect(sent.wayFrom).toBe(2);
+    expect(sent.heading).toBe(m.tutorUi.yourQuestion);
+    expect(sent.ways.map((w) => w.map((s) => s.say))).toEqual([
+      made.steps.map((s) => s.say),
+      made.another!.map((s) => s.say),
+    ]);
+    for (const step of sent.ways.flat()) {
+      expect(SCENE_KINDS).toContain(step.show!.picture.kind);
+      expect(step.show!.words).not.toMatch(/\{n\}|undefined/);
+      expect(step.act?.kind ?? "tap").toBe("tap");
+    }
+    const json = JSON.parse(JSON.stringify(sent));
+    expect(playable(json)).toEqual(json);
   });
 });
