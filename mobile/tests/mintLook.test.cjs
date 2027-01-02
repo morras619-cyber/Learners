@@ -30,10 +30,10 @@ function load() {
 }
 
 test("switch off: the question pages keep exactly their own styles", () => {
-  const { mintLook, practiceLook, topicLook, useLook } = load();
+  const { mintLook, practiceLook, topicLook, useLook: lookFor } = load();
   const old = { button: { minHeight: 48, backgroundColor: "gold" }, own: { padding: 3 } };
   for (const make of [mintLook, practiceLook, topicLook])
-    assert.equal(useLook(old, make(old)), old);
+    assert.equal(lookFor(old, make(old)), old);
   assert.deepEqual(old, {
     button: { minHeight: 48, backgroundColor: "gold" },
     own: { padding: 3 },
@@ -41,7 +41,7 @@ test("switch off: the question pages keep exactly their own styles", () => {
 });
 
 test("switch on: what a child taps is at least 48 high, and 64 for the youngest", () => {
-  const { practiceLook, useLook, show } = load();
+  const { practiceLook, useLook: lookFor, show } = load();
   const old = { own: { padding: 3 } };
   const looks = practiceLook(old);
   for (const [grade, least] of [
@@ -50,7 +50,7 @@ test("switch on: what a child taps is at least 48 high, and 64 for the youngest"
     ["senior", 48],
   ]) {
     show(grade);
-    const s = useLook(old, looks);
+    const s = lookFor(old, looks);
     assert.deepEqual(s.own, old.own, "a style without a new version stays");
     for (const name of ["button", "choice", "key", "check"]) {
       const { minHeight } = Object.assign({}, ...[s[name]].flat());
