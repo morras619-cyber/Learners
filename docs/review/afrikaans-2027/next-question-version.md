@@ -1,0 +1,23 @@
+# Afrikaans question corrections for the next content version
+
+Summary of the readers' reports for Social Sciences, Life Skills and Life Orientation. The full line lists were lost when the machine was replaced; the most serious ones are here. Nothing is applied yet. Marks given stay as they are; a change inside an option or target follows the marking lock (replacement question where it asks).
+
+## First
+- **LO-G7-T4-02-01-W3** memo point 1 (helping someone with epilepsy): "Maak die ruimte skoon" -> "Maak die ruimte oop (skuif voorwerpe weg)"; point 2 "'n volwassene" -> "'n grootmens".
+
+## Meaning
+- SSH-G5-T2-01-03-Q7: "heelhartig" for generous -> option c "vrygewig", target 1 "gewillig om te gee en te deel", and the why; together
+- SSG-G7-T3-01-08-W1: "babasterftesyfer"; SSH-G7-T1-01-03-Q6 "Waarop dui hierdie bron?"; SSH-G7-T1-01-05-Q6 "Waarop dui hierdie deel van sy boek?"; SSH-G6-T4-01-05-Q3 c "teëspoed"
+- Life Skills: G1 T2-01-01-Q3, T3-03-03-Q4 c; G2 T1-02-01-Q7, T2-02-02-Q6, T2-04-03-Q8, T3-02-06-Q5, T4-02-01-Q7 c; G3 T1-02-02-Q3, T1-02-04-Q2, T1-02-04-Q5, T1-05-01-Q6 a, T2-04-04-Q1; G4 T1-01-10-Q7 why, T4-01-06-Q2, T1-07-01-Q1 why; G5 T2-08-01-Q3; G6 T1-01-06-Q6 e, T3-01-09-Q3 hint ("geslag", not "seks")
+- LO Gr 7: T3-02-01-W1, T3-01-02-W3 "opgemaakte" -> "versinde" / "denkbeeldige"; T4-03-01-Q1 hint
+
+## Marking (no wrong key found)
+- LS-G2-T4-02-02-Q1: both orders are fair; new question, teacher
+- Accept lists lacking a natural answer (never marked wrong, only sent to the parent): SSG-G6-T1-01-02-W1 inhoudsbladsy; SSG-G6-T1-01-03-W1 and SSG-G7-T1-01-02-W2 ekwator, die ewenaar; SSG-G6-T1-01-07-W1 staafskaal; SSG-G6-T3-01-04-W2 die Amasone-oerwoud; SSG-G7-T4-01-07-W2 opvanggebiede; SSH-G6-T2-01-02-W1 Renessanse; SSH-G6-T3-01-04-W1 die Parlement, die wetgewer; SSH-G7-T1-01-02-W3 'n karavaan, die karavaan; SSH-G7-T3-01-06-W2 die Hugenote, Franse Hugenote
+- Answer inside the word (new question needed): SSG-G4-T3-01-01-Q5 and Q7, SSG-G5-T1-01-08-Q1, SSG-G5-T2-01-04-Q8, LS G5 T1-01-05-Q1 target p
+
+## Mix-up notes
+54 Life Skills and LO notes describe the child instead of the answer chosen, in both languages. Nobody sees them: `src/evidence/about-the-person.ts` drops every LS- and LO- label. Reword to "Het 'n antwoord gekies wat ...".
+
+## Patterns
+"Watter" without a noun (73); "volwassene" for "grootmens" (about 65); "vir" + length of time; ", so" + normal word order; "hulle" for one person; "om ... te" as subject; English question order; boeregemeenskap -> landbougemeenskap (teacher).
