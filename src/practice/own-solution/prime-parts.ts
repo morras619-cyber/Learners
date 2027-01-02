@@ -1,12 +1,14 @@
 /**
  * "Which part is confusing?" after the worked solution of a prime factors question: one short
- * lesson for each part the child can choose. It teaches at once: nothing is asked and nothing is
- * concluded about the child. Every lesson works with another number and ends with a bridge: the
- * place in the child's own solution where the idea was used. AI-written, AI-checked only.
+ * lesson for each part the child can choose. It teaches at once and concludes nothing about the
+ * child. There is one thing to try, in the first way only and about the example: a wrong tap gets a
+ * kind reply. Every lesson works with another number and ends with a bridge: the place in the
+ * child's own solution where the idea was used. AI-written, AI-checked only.
  *
- * The lessons about primes, factors and division are the ones of ../how-to, without their last
- * line (that one is about another task). "When to stop" is new. "I'm not sure" is the other way
- * through the same question, which the child has already been sent.
+ * Division is the lesson of ../how-to, and so are the pictures of primes and factors; where a reason
+ * was missing there, the step is said again here. Their last line is left out: it is about another
+ * task. "When to stop" is new. "I'm not sure" is the other way through the same question, which the
+ * child has already been sent.
  *
  * Pure and always the same for the same question: nothing is stored, marked or drawn by lot.
  */
@@ -31,9 +33,10 @@ import type { Finished, Solution } from "./index";
 /** Where to go back to in one way of the worked solution (0 is its first step), and the last step
  * of the lesson when the child came from that way. */
 export type Back = { at: number; bridge: DoStep };
+export type PartKey = "prime" | "factors" | "divide" | "stop";
 type Lesson = { prompt: string; steps: DoStep[]; another?: DoStep[] };
 export type LessonPart = Lesson & {
-  key: "prime" | "factors" | "divide" | "stop";
+  key: PartKey;
   label: string;
   /** One for each way of the solution: the child may have come from either. */
   back: { steps: Back; another: Back };
@@ -41,6 +44,8 @@ export type LessonPart = Lesson & {
 /** Not sure: open the way of the solution that is not on the screen, from its first step. */
 export type OtherWay = { key: "unsure"; label: string; otherWay: true };
 export type Parts = { title: string; backTo: string; items: (LessonPart | OtherWay)[] };
+
+type Spoken = OwnSolutionPartsMessages["primes"];
 
 /** A taller drawing does not fit on a small phone together with the words and the buttons. */
 const HIGHEST = 215;
@@ -51,9 +56,12 @@ const plain = (t: string) => t.replace(/\u00a0/g, " ").replace(/(?<=\d) (?=\d{3}
 const textsOf = ({ steps, another = [] }: Lesson) =>
   [...steps, ...another].flatMap((s) => {
     const pic = pictureOf(s);
-    if (pic.kind !== "drawn") return [s.say, s.tap ?? ""];
+    const asked = s.choose
+      ? [s.choose.question, ...s.choose.options.flatMap((o) => [o.text, o.tip ?? ""])]
+      : [];
+    if (pic.kind !== "drawn") return [s.say, s.tap ?? "", ...asked];
     const under = pic.mark?.on === "sum" ? [pic.mark.text] : [];
-    return [s.say, s.tap ?? "", pic.alt, ...printedOn(pic), ...under];
+    return [s.say, s.tap ?? "", pic.alt, ...printedOn(pic), ...under, ...asked];
   });
 /** 0: one of the numbers to avoid is what the lesson is about, or is made in a sum. 1: one is only
  * passed on the way ("rows of 6"). 2: none of them is there at all. */
@@ -76,24 +84,118 @@ function choose(make: Iterable<Lesson | null>, avoid: Set<number>): Lesson | nul
   return second;
 }
 
-/** A lesson of ../how-to without its questions and without its last line, about another task. */
-const reused = (x: HowTo | null): Lesson | null => {
-  if (!x) return null;
-  const way = (steps: DoStep[]) =>
-    withSums(steps)
-      .slice(0, -1)
-      .map((s) => {
-        const quiet = { ...s };
-        delete quiet.choose;
-        return quiet;
-      });
-  const made = { prompt: x.prompt, steps: way(x.steps), another: way(x.another) };
-  const tall = [...made.steps, ...made.another].some((s) => {
+/** A lesson of ../how-to without its last line, which is about another task. */
+const cut = (x: HowTo): HowTo => ({
+  ...x,
+  steps: withSums(x.steps).slice(0, -1),
+  another: withSums(x.another).slice(0, -1),
+});
+/** Only the question of step `at` stays; -1: none. */
+const askingAt = (steps: DoStep[], at: number): DoStep[] =>
+  steps.map((s, i) => {
+    const y = { ...s };
+    if (i !== at) delete y.choose;
+    return y;
+  });
+const again = (step: DoStep, text: string): DoStep => ({ ...step, say: show(text).say });
+const tooHigh = ({ steps, another = [] }: Lesson) =>
+  [...steps, ...another].some((s) => {
     const pic = pictureOf(s);
     return pic.kind === "drawn" && pic.h > HIGHEST;
   });
-  return tall ? null : made;
-};
+const dividers = (n: number) => upTo(1, n).filter((x) => n % x === 0);
+
+type Make = (s: Setting) => HowTo | null;
+type Build = (x: HowTo) => Lesson;
+
+/** What a prime number is: the groups of the shared lesson, then the reason for bigger groups. */
+function primeLesson(x: HowTo, w: Said, v: Spoken, avoid: Set<number>): Lesson {
+  const rows = (lines: string[], more = {}) => board(w.altRows, lines, more);
+  const p = Number(plain(x.answer));
+  const made = numbersIn(x.prompt).find((n) => n !== p)!;
+  const P = f(p);
+  /** "19 = 9 × 2 + 1" */
+  const packed = (size: number) =>
+    `${P} = ${f(Math.floor(p / size))} × ${f(size)} + ${f(p % size)}`;
+  // 4 groups of 6 is more than every prime that the shared lesson has (23 at most).
+  const sixes = avoid.has(6) || avoid.has(24);
+  const isOne = show(v.one, rows(["1 = 1 × 1"], { foot: [w.notOne] }));
+  const turned = rows([packed(2), packed(3), v.only(times(1, p))]);
+  const has = dividers(made);
+  return {
+    prompt: x.prompt,
+    steps: [
+      ...askingAt(x.steps.slice(0, 3), -1),
+      sixes
+        ? show(v.biggerToo, rows([], { head: P, foot: [w.miss("2, 3, 4, 5")] }))
+        : show(v.bigger, rows(["4 × 6 = 24", `24 > ${P}`])),
+      show(v.turnedGroups(P), turned, {
+        before: turned,
+        choose: {
+          question: v.howMany(P),
+          options: [
+            { text: "1", tip: v.itself(P) },
+            { text: "2" },
+            { text: "3", tip: v.noMore(P) },
+          ],
+          right: 1,
+        },
+      }),
+      isOne,
+    ],
+    another: [
+      show(
+        v.allFactors(f(made), has.map(f)),
+        rows(has.filter((a) => a * a <= made).map((a) => `${f(made)} = ${f(a)} × ${f(made / a)}`)),
+      ),
+      show(v.twoFactors(P), rows([`${P} = 1 × ${P}`])),
+      isOne,
+    ],
+  };
+}
+
+/** Finding factors: the pairs, with the reason why these are all of them; then the full rows. */
+function factorLesson(x: HowTo, v: Spoken): Lesson {
+  const n = numbersIn(x.prompt)[0];
+  const [first, pair, found] = askingAt(x.another, 1);
+  const a = dividers(n)
+    .filter((d) => d * d <= n)
+    .at(-1)!;
+  const missing = upTo(2, n / a - 1).filter((d) => d > 1 && n % d !== 0);
+  const drawing = found.draw as Drawn;
+  const all = drawing.lit - 1;
+  return {
+    prompt: x.prompt,
+    steps: [
+      again(first, v.lookForPairs(f(n), times(1, n))),
+      pair,
+      show(
+        v.allPairs(missing.map(f), f(n / a), `${f(a)} × ${f(n / a)}`),
+        { ...drawing, lit: all },
+        // With one pair only there is nothing new to tap for.
+        all > 1 ? { tap: found.tap } : {},
+      ),
+      show(v.inPair(x.answer, f(n)), drawing),
+    ],
+    another: askingAt(x.steps, -1).map((s, i) => (i ? s : again(s, v.fullRows(f(n))))),
+  };
+}
+
+/** Division: what is left over is asked. A small answer also shows that one more is too much. */
+function divideLesson(x: HowTo, v: Spoken): Lesson {
+  const [n, d] = numbersIn(x.prompt);
+  const q = Math.floor(n / d);
+  const lastAsked = x.steps.findLastIndex((s) => s.choose);
+  const another = askingAt(x.another, -1);
+  const [lo, hi] = [another[1], another[2]].map((s) => numbersIn(s.say)[0]);
+  // Under 10 the shared lesson tries sums on a line: too little, too much, the one in between.
+  if (q < 10 && hi > q + 1) {
+    const more = times(q + 1, d);
+    const say = v.between(f(lo), f(hi), more, times(q, d), f(n % d));
+    another[3] = under(again(another[3], say), `${more} > ${f(n)}`);
+  }
+  return { prompt: x.prompt, steps: askingAt(x.steps, lastAsked), another };
+}
 
 export function primeParts(
   q: Finished,
@@ -120,36 +222,21 @@ export function primeParts(
     rng: seededRng(0),
   });
   /** The same lesson with other numbers, again and again, always in the same order. */
-  function* tries(make: (s: Setting) => HowTo | null, s: Setting) {
-    for (let i = 0; i < TRIES; i++) yield reused(make({ ...s, rng: seededRng(n * TRIES + i) }));
+  function* tries(make: Make, s: Setting, build: Build) {
+    for (let i = 0; i < TRIES; i++) {
+      const x = make({ ...s, rng: seededRng(n * TRIES + i) });
+      const lesson = x && build(cut(x));
+      yield lesson && !tooHigh(lesson) ? lesson : null;
+    }
   }
-
-  const isOne = show(v.one, board(w.altRows, ["1 = 1 × 1"], { foot: [w.notOne] }));
-  const primeLesson = (s: Setting): HowTo | null => {
-    const x = howToPrimeComposite(s);
-    if (!x) return null;
-    const other = (steps: DoStep[], at: number, text: string) =>
-      steps.map((y, k) => (k === at ? { ...y, say: show(text).say } : y));
-    return {
-      ...x,
-      // The reason of the fourth step stood in its question, and nothing is asked here.
-      steps: other(x.steps, 3, v.isPrime(x.answer)),
-      // Not "up to 100": the child's own number may be 100, or need more tests than these.
-      another: other(x.another, 0, v.four),
-    };
-  };
-  const withOne = (x: Lesson | null): Lesson | null =>
-    x && { ...x, steps: [...x.steps, isOne], another: [...x.another!, isOne] };
 
   /** More than one pair first: "look for the rest" must find something. */
   function* factors() {
     const s = from(f(Math.max(n, 10)));
-    const pairs = (x: Lesson) => {
-      const pic = pictureOf(x.another!.at(-1)!);
-      return pic.kind === "drawn" ? printedOn(pic).filter((t) => t.includes("×")).length : 0;
-    };
-    for (const x of tries(howToFactorOf, s)) if (x && pairs(x) > 1) yield x;
-    yield* tries(howToFactorOf, s);
+    const build: Build = (x) => factorLesson(x, v);
+    const pairs = (x: Lesson) => dividers(numbersIn(x.prompt)[0]).length / 2 - 1;
+    for (const x of tries(howToFactorOf, s, build)) if (x && pairs(x) > 1) yield x;
+    yield* tries(howToFactorOf, s, build);
   }
 
   /**
@@ -161,12 +248,16 @@ export function primeParts(
   while (String(Math.floor(alike[0] / alike[1])).includes("0")) alike[0] += alike[1];
   const sum = ([a, b]: number[]) => from(`${f(a)} ÷ ${f(b)} = □`, f(Math.floor(a / b)));
   function* divisions() {
-    yield* tries(howToDivide, sum(alike));
-    yield* tries(howToDivide, sum([50, 3]));
+    const build: Build = (x) => divideLesson(x, v);
+    yield* tries(howToDivide, sum(alike), build);
+    yield* tries(howToDivide, sum([50, 3]), build);
   }
 
   const lessons = {
-    prime: withOne(choose(tries(primeLesson, from(f(n))), avoid)),
+    prime: choose(
+      tries(howToPrimeComposite, from(f(n)), (x) => primeLesson(x, w, v, avoid)),
+      avoid,
+    ),
     factors: choose(factors(), avoid),
     divide: choose(divisions(), avoid),
     stop: choose(
@@ -190,8 +281,6 @@ export function primeParts(
     ],
   };
 }
-
-type Spoken = OwnSolutionPartsMessages["primes"];
 
 /** The last step of each lesson, and where it goes back to, in the tree and in the tiles. */
 function bridges(
@@ -222,13 +311,12 @@ function bridges(
   const proved = saying(tree, w.covered(f(next - 1), f(last)));
   const listed = saying(tree, w.listed(f(last)));
   const shown = saying(tiles, w.oneRow(f(last), answer), w.lastSmall(f(last), small, answer));
-  const isPrime = (at: number, tests: boolean) =>
-    to(
-      at,
+  const isPrime = { steps: to(listed, v.backListed(f(n), f(last)), undefined, tree) };
+  if (proved >= 0)
+    isPrime.steps = to(
+      proved,
       v.backPrime(f(n), f(last)),
-      rows([`${f(last)} = 1 × ${f(last)}`], {
-        foot: tests && tested.length ? [w.miss(tested.map(f).join(", "))] : [],
-      }),
+      rows([], { head: f(last), foot: [w.miss(tested.map(f).join(", "))] }),
     );
 
   // The first split, and the first long rows.
@@ -256,49 +344,58 @@ function bridges(
   const over = (x: number, by: number, sum: string) => w.over(sum, f(x % by));
   const inTree = leftOver(tree, lefts, (x, by) => over(x, by, times(by, Math.floor(x / by))));
   const inTiles = leftOver(tiles, [last], (x, by) => over(x, by, times(Math.floor(x / by), by)));
-  const divided = (found: typeof inTree, exactAt: number): Back =>
+  const divided = (found: typeof inTree, exact: Back): Back =>
     found
       ? to(
           found.at,
           v.backLeft(f(n), `${f(found.x)} ÷ ${f(found.by)}`, found.line, f(found.by), f(found.x)),
           rows([found.line], { head: f(found.x) }),
         )
-      : to(exactAt, v.backExact(f(n), shared(n, p), f(p)), rows([shared(n, p)]));
+      : exact;
+  const exactTree = to(split, v.backExact(f(n), shared(n, p), f(p)), rows([shared(n, p)]));
+  const exactRows = v.backExactRows(f(n), f(p), f(n / p), shared(n, p));
 
   // Where the testing stopped, or else where the last number was finished.
   const square = times(next, next);
   const stopTree = saying(tree, w.stop(f(next), square, f(last)));
   const stopTiles = saying(tiles, w.longRows(f(next), f(next * next), f(last)));
   const end = saying(tree, w.read(answer), w.readAll(answer));
-  const stopped = (steps: DoStep[], at: number, ends: number) =>
-    at >= 0
-      ? to(at, v.backStop(f(n), f(last), f(next), square), undefined, steps)
-      : to(
-          ends,
-          v.backStopSmall(f(n), f(last), square),
-          rows([square, `${f(next * next)} > ${f(last)}`]),
-        );
+  const stopped = v.backStop(f(n), f(last), f(next), square);
+  // Small last numbers: on the list (tree), or every shorter row was tried (tiles, up to 7).
+  const tried = last === 2 ? v.backTwo(f(n)) : v.backTried(f(n), f(last), f(last - 1));
 
   return {
     division: inTree ? [inTree.x, inTree.by] : [n, p],
     prime: {
-      steps: isPrime(proved >= 0 ? proved : listed, proved >= 0),
-      another: isPrime(shown, true),
+      ...isPrime,
+      another: to(shown, v.backPrime(f(n), f(last)), undefined, tiles),
     },
     factors: {
       steps: to(split, factors, undefined, tree),
       another: to(ownRows, factors, undefined, tiles),
     },
-    divide: { steps: divided(inTree, split), another: divided(inTiles, ownRows) },
+    divide: {
+      steps: divided(inTree, exactTree),
+      another: divided(inTiles, to(ownRows, exactRows, undefined, tiles)),
+    },
     stop: {
-      steps: stopped(tree, stopTree, end),
-      another: stopped(tiles, stopTiles, shown),
+      steps:
+        stopTree >= 0
+          ? to(stopTree, stopped, undefined, tree)
+          : to(end, v.backEnds(f(n), f(last)), undefined, tree),
+      another:
+        stopTiles >= 0
+          ? to(stopTiles, stopped, undefined, tiles)
+          : to(shown, tried, undefined, tiles),
     },
   };
 }
 
-/** Three pairs each: with the pair that turns round there are four lines. Best ones first. */
-const STOP_NUMBERS = [20, 12, 18, 28, 32, 45, 50];
+/**
+ * Three pairs each: with the pair that turns round there are four lines. Best ones first. The last
+ * three have two pairs: for a round where all the others would use a number that is still to come.
+ */
+const STOP_NUMBERS = [20, 12, 18, 28, 32, 45, 50, 15, 8, 10];
 
 /**
  * When to stop: the pairs of a small number until they turn round; or a square of tiles that is too
@@ -310,6 +407,7 @@ function stopLesson(n: number, v: Spoken): Lesson {
   const firsts = upTo(1, side - 1).filter((a) => n % a === 0);
   const a = firsts.at(-1)!;
   const b = n / a;
+  const before = firsts.at(-2)!;
   const notIn = (from: number, to: number) =>
     from > to ? [] : upTo(from, to).flatMap((x) => (n % x ? [f(x)] : []));
 
@@ -365,7 +463,19 @@ function stopLesson(n: number, v: Spoken): Lesson {
       pairs(v.turnsRound(notIn(a + 1, b - 1), f(b), times(b, a), `${f(a)} × ${f(b)}`), end, {
         tap: v.tapTurned,
       }),
-      pairs(v.whyStop, end + 1),
+      pairs(v.whyStop, end + 1, {
+        choose: {
+          question: v.mustWe(`${f(b)} × ${f(a)}`, f(n / before)),
+          options: [
+            {
+              text: v.yes,
+              tip: v.hadPair(`${f(n / before)} × ${f(before)}`, `${f(before)} × ${f(n / before)}`),
+            },
+            { text: v.no },
+          ],
+          right: 1,
+        },
+      }),
     ],
     another: [
       show(v.square(f(side), f(side * side), N), tiles(side, side, n, v.altSquare(f(side), N))),

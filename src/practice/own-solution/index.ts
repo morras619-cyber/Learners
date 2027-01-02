@@ -12,7 +12,7 @@
 import type { DoStep } from "../how-to/act";
 import type { Words } from "../how-to/kit";
 import { primeFactorsSolved } from "./prime-factors";
-import { primeParts, type Parts } from "./prime-parts";
+import { primeParts, type LessonPart, type PartKey, type Parts } from "./prime-parts";
 
 /** The finished question, as the child saw it, with its answer. */
 export type Finished = { prompt: string; answer: string };
@@ -46,3 +46,16 @@ export const solutionParts = (
   solved: Solution,
   waiting: number[],
 ): Parts | null => (Object.hasOwn(PARTS, key) ? PARTS[key](q, words, solved, waiting) : null);
+
+/** What the child can choose from, without the lessons: this may go along with the solution. */
+export type PartChoices = Pick<Parts, "title" | "backTo"> & {
+  items: { key: PartKey | "unsure"; label: string }[];
+};
+export const partChoices = ({ title, backTo, items }: Parts): PartChoices => ({
+  title,
+  backTo,
+  items: items.map(({ key, label }) => ({ key, label })),
+});
+/** One lesson, for when the child taps it. Null: not one of the choices, or "I'm not sure". */
+export const onePart = ({ items }: Parts, key: string): LessonPart | null =>
+  items.find((x): x is LessonPart => x.key === key && "steps" in x) ?? null;

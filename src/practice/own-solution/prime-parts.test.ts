@@ -7,12 +7,12 @@ import "@/practice/fair-draw";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
-import { actsFor, maxActs, maxScreens, screensOf, type DoStep } from "../how-to/act";
+import { actsFor, asksIn, maxActs, maxScreens, screensOf, type DoStep } from "../how-to/act";
 import { LANGS, ROWS, plain, seen, type Lang } from "../how-to/test-lessons";
 import { countWords } from "../how-to/words";
 import { valueOf } from "../maths/kit";
 import { seededRng } from "../numbers";
-import { ownSolution, solutionParts } from ".";
+import { onePart, ownSolution, partChoices, solutionParts } from ".";
 import type { LessonPart, Parts } from "./prime-parts";
 
 const KIND = "prime-factors";
@@ -56,18 +56,30 @@ const TEXT = {
     factor: /So (\d+) is a factor(?: of (\d+))?/,
     factors: /So (\d+) and (\d+) are (?:both )?factors(?: of (\d+))?/,
     notFactor: /^Rows of (\d+): (\d+) left over\. So \1 is not a factor of (\d+)\./,
-    notFit: /^(?:.*= \d+\. )?((?:\d+(?:, | and )?)+) do(?:es)? not fit\./,
+    notFit: /^(?:.*= \d+\. But )?((?:\d+(?:, | and )?)+) do(?:es)? not fit\b/,
     notInto: /So (\d+) does not fit into (\d+)\./,
     fitsInto: /so (\d+) fits into (\d+)\./,
     groups: /^Now (\d+)\. In groups of 2, 3, 4 or 5 some are always left over/,
-    bigger: /^Bigger groups do not fit either, until (\d+) itself\. Only 1 and \1 fit/,
+    bigger:
+      /^Bigger groups\? 4 (?:groups of 6 is already 24|of those are already too many)\. So .* at most 3 groups\./,
+    round: /^2 or 3 equal groups, turned round, .* Those did not fit: (\d+) is prime\./,
+    has: /^Another way: write down all the factors\. (\d+) has ([\d, ]+ and \d+)\. That is (three|four), so \1 is composite\./,
+    two: /^(\d+) has only 1 and \1\. That is exactly two factors/,
+    inAlready: /(\d+) is in (\d+) × \1 already\. So these are all the pairs\./,
+    inPair: /^(\d+) is in a pair, so it is a factor of (\d+)\./,
+    tooMuch: /(\d+) × (\d+) = \d+ is too much\. (\d+) × \2 = \d+: \d+ stays over\./,
     one: /^Is 1 prime\? No\./,
-    only: /^In (\d+), this is how we knew that (\d+) is prime: only 1 and \2 itself fit\./,
+    only: /^For (\d+), this is how we knew that (\d+) is prime: only 1 and \2 itself fit\./,
+    listed: /^For (\d+) we took (\d+) from our list of primes\. .* only 1 and \2 fit\./,
+    ends: /^For (\d+), every end was prime, so we stopped\. (\d+) is on our list/,
+    triedTo: /^For (\d+) we tried rows of (?:2|2 to \d+) for \d+ tiles\./,
+    lastTwo: /^For (\d+), the last number was 2\./,
+    made: /^For (\d+) we made (\d+) full rows of (\d+)/,
     start: /You may start with (\d+) × (\d+) too\./,
-    more: /(\d+) × \1 = (\d+) is (?:already )?more than (\d+), so no new pairs come/,
+    more: /(\d+) × \1 = (\d+) is more than (\d+), so \3 has no new pairs/,
     square:
       /^Another way: tiles\. A square of (\d+) rows of \1 needs (\d+) tiles\. We have only (\d+)\./,
-    few: /^So rows of (\d+) or longer make fewer than \1 rows\. Rows of (\d+) make only (\d+)\./,
+    few: /^So rows of (\d+) or longer make fewer than \1 rows\. Rows of (\d+) make only (\d+) rows\./,
     turn: /^Turn the tiles: (\d+) rows of (\d+) become \2 rows of \1\./,
     enough: /^So rows shorter than (\d+) are enough to test\. At \1 we stop\./,
     turned: /Now (\d+): \1 × (\d+) = (\d+)\. That is \2 × \1 again, turned round\./,
@@ -81,25 +93,37 @@ const TEXT = {
   },
   af: {
     left: /(\d+) × (\d+) = (\d+), en (\d+) bly oor/g,
-    prime: /(\d+) (?:is (?:dus )?'n priemgetal\b(?! nie)|'n priemgetal is\b)/g,
+    prime: /(\d+) (?:is (?:dus )?'n priemgetal\b(?! nie)|'n priemgetal is\b|'n priemgetal\.)/g,
     composite: /(\d+) is (?:'n )?saamgestel/g,
     factor: /(?:Dus is )?(\d+) (?:is dus )?'n faktor(?: van (\d+))?\./,
     factors: /(?:Dus is )?(\d+) en (\d+) (?:albei |is dus )faktore(?: van (\d+))?/,
     notFactor: /^Rye van (\d+): (\d+) bly oor\. Dus is \1 nie 'n faktor van (\d+) nie\./,
-    notFit: /^(?:.*= \d+\. )?((?:\d+(?:, | en )?)+) pas nie\./,
+    notFit: /^(?:.*= \d+\. Maar )?((?:\d+(?:, | en )?)+) pas nie\b/,
     notInto: /Dus pas (\d+) nie in (\d+) nie\./,
     fitsInto: /dus pas (\d+) in (\d+)\./,
     groups: /^Nou (\d+)\. In groepe van 2, 3, 4 of 5 bly daar altyd iets oor/,
-    bigger: /^Groter groepe pas ook nie, tot by (\d+) self\. Net 1 en \1 pas/,
+    bigger:
+      /^Groter groepe\? 4 (?:groepe van 6 is reeds 24|daarvan is reeds te veel)\. .* hoogstens 3 groepe\./,
+    round: /^2 of 3 gelyke groepe .* omgedraai\. Dié pas nie: (\d+) is 'n priemgetal\./,
+    has: /^Nog 'n manier: skryf al die faktore neer\. (\d+) het ([\d, ]+ en \d+)\. Dit is (drie|vier): \1 is saamgestel\./,
+    two: /^(\d+) het net 1 en \1\. Dit is presies twee faktore/,
+    inAlready: /(\d+) is reeds in (\d+) × \1\. Dit is dus al die pare\./,
+    inPair: /^(\d+) is in 'n paar, dus is dit 'n faktor van (\d+)\./,
+    tooMuch: /(\d+) × (\d+) = \d+ is te veel\. (\d+) × \2 = \d+: \d+ bly oor\./,
     one: /^Is 1 'n priemgetal\? Nee\./,
     only: /^So het ons by (\d+) geweet dat (\d+) 'n priemgetal is: net 1 en \2 self pas\./,
+    listed: /^By (\d+) was (\d+) op ons lys van priemgetalle\. .* net 1 en \2 pas\./,
+    ends: /^By (\d+) was elke tak klaar\. (\d+) is op ons lys/,
+    triedTo: /^By (\d+) het ons vir \d+ teëls rye van (?:2|2 tot \d+) probeer\./,
+    lastTwo: /^By (\d+) was die laaste getal 2\./,
+    made: /^By (\d+) het ons (\d+) vol rye van (\d+) gemaak/,
     start: /Jy kan ook met (\d+) × (\d+) begin\./,
-    more: /(\d+) × \1 = (\d+) is (?:reeds )?meer as (\d+)\. Daar kom geen nuwe pare nie/,
+    more: /(\d+) × \1 = (\d+) is meer as (\d+), dus het \3 geen nuwe pare nie/,
     square:
       /^'n Ander manier: teëls\. 'n Vierkant van (\d+) rye van \1 het (\d+) teëls nodig\. Ons het net (\d+)\./,
-    few: /^Rye van (\d+) of langer gee dus minder as \1 rye\. Rye van (\d+) gee net (\d+)\./,
+    few: /^Rye van (\d+) of langer gee dus minder as \1 rye\. Rye van (\d+) gee net (\d+) rye\./,
     turn: /^Draai die teëls: (\d+) rye van (\d+) word \2 rye van \1\./,
-    enough: /^Dit is dus genoeg om rye korter as (\d+) te toets\. By \1 hou ons op\./,
+    enough: /^Ons hoef dus net rye korter as (\d+) te toets\. By \1 hou ons op\./,
     turned: /Nou (\d+): \1 × (\d+) = (\d+)\. Dit is weer \2 × \1, net omgedraai\./,
     tested: /^Daar bly elke keer iets oor/,
     weStop: /^Elke tak eindig by 'n priemgetal\. Ons is klaar/,
@@ -110,6 +134,31 @@ const TEXT = {
     less: /^(\d+) is minder as (\d+)\. Dus bly \1 oor/,
   },
 };
+/** The question of a step, every answer and every reply. */
+const askedIn = (s: DoStep) =>
+  s.choose
+    ? [s.choose.question, ...s.choose.options.flatMap((o) => [o.text, o.tip ?? ""])].map(plain)
+    : [];
+/** "278, 2" reads as a decimal number. Only a list that goes up may have such a comma. */
+const commas = (text: string) =>
+  [...text.matchAll(/(: )?(\d+(?:, \d+)+)/g)].flatMap((x) => {
+    const list = x[2].split(", ").map(Number);
+    const goesUp = list.every((n, i) => i === 0 || n > list[i - 1]);
+    const after = text.slice(x.index + x[0].length);
+    const named = /^ (?:and|en|or|of) \d/.test(after) || (!!x[1] && /^(?:$|[.;])/.test(after));
+    return goesUp && named ? [] : [x[2]];
+  });
+/** Every × or ÷ sum as the number and its factors: 278 ÷ 2 = 139 says what 278 = 2 × 139 says. */
+const facts = (texts: string[]) =>
+  texts.flatMap((t) =>
+    [...t.matchAll(/(\d+(?: [×÷] \d+)*) = (\d+(?: [×÷] \d+)*)/g)].flatMap(([sum, a, b]) => {
+      if (!/[×÷]/.test(sum)) return [];
+      const ns = (x: string) => x.match(/\d+/g)!.map(Number);
+      if (a.includes("÷")) return [`${ns(a)[0]}:${[ns(a)[1], ...ns(b)].sort((x, y) => x - y)}`];
+      const [whole, parts] = a.includes("×") ? [b, a] : [a, b];
+      return [`${whole}:${ns(parts).sort((x, y) => x - y)}`];
+    }),
+  );
 const nums = (re: RegExp, text: string) => re.exec(text)?.slice(1).map(Number) ?? null;
 
 /** Everything that is not true in one step, whatever lesson it is in. */
@@ -117,7 +166,17 @@ function untrue(step: DoStep, lang: Lang): string[] {
   const t = TEXT[lang];
   const out: string[] = [];
   const say = plain(step.say);
-  for (const whole of [say, ...onBoard(step), plain(step.tap ?? ""), altOf(step)]) {
+  // A long list goes on in the next line of the board.
+  const written = onBoard(step).join("\n").replace(/,\n/g, ", ").split("\n");
+  for (const words of [say, ...written, plain(step.tap ?? ""), altOf(step), ...askedIn(step)])
+    for (const x of commas(words)) out.push(`comma ${x} in ${words}`);
+  for (const whole of [
+    say,
+    ...onBoard(step),
+    plain(step.tap ?? ""),
+    altOf(step),
+    ...askedIn(step),
+  ]) {
     const line = whole.replace(
       /(\d+) ÷ (\d+) = (\d+) (?:r|res) (\d+)/g,
       (sum, n: string, d: string, q: string, r: string) => {
@@ -129,8 +188,8 @@ function untrue(step: DoStep, lang: Lang): string[] {
       const sides = sum.split(" = ").map((x) => valueOf(x.replace(/−/g, "-")) ?? valueOf(x));
       if (sides.some((x) => x === null || x !== sides[0])) out.push(sum);
     }
-    const more = /^(\d+) > (\d+)$/.exec(line);
-    if (more && +more[1] <= +more[2]) out.push(line);
+    const more = /^(.*) > (\d+)$/.exec(line);
+    if (more && !(valueOf(more[1].split(" = ").at(-1)!)! > +more[2])) out.push(line);
     for (const [, p, by, made, rest] of line.matchAll(t.left))
       if (+p * +by !== +made || +rest < 1 || +rest >= Math.max(+p, +by)) out.push(line);
     for (const [, x] of line.matchAll(t.prime)) if (!isPrime(+x)) out.push(line);
@@ -147,7 +206,10 @@ function untrue(step: DoStep, lang: Lang): string[] {
   check(t.more, (_, square, x) => square > x);
   check(t.less, (a, b) => a < b);
   check(t.groups, (n) => [2, 3, 4, 5].every((q) => n % q !== 0));
-  check(t.bigger, (n) => isPrime(n));
+  check(t.round, (n) => isPrime(n) && n % 2 > 0 && n % 3 > 0);
+  check(t.two, (n) => isPrime(n));
+  check(t.inPair, (g, n) => n % g === 0);
+  check(t.tooMuch, (k, _, q) => k === q + 1);
   return out;
 }
 
@@ -178,11 +240,19 @@ function faults(n: number, lang: Lang): string[] {
       if (countWords(say) > 20) bad(`${where} ${countWords(say)} words`, say);
       if (/undefined|NaN|null|\.\.|  /.test(say)) bad(`${where} broken`, say);
       for (const line of onBoard(step)) if (line.length > 60) bad("long line", line);
-      if (step.choose || step.before) bad(where, "asks a question");
       if (t.notAgain.test(say)) bad("another order called wrong", say);
       if (step.draw!.kind === "drawn" && step.draw!.h > 216 && !bridgesOf(part).includes(step))
         bad("too high", say);
     }
+
+    // One thing to try, in the first way only, with a reply for every wrong tap.
+    const asks = part.steps.filter((s) => s.choose);
+    if (asks.length !== 1 || asks[0] === part.steps[0]) bad(where, "not one question");
+    if ([...part.another!, ...bridgesOf(part)].some((s) => s.choose)) bad(where, "asks again");
+    const { options, right, question } = asks[0].choose!;
+    if (options.some((o, i) => (i === right) === !!o.tip)) bad(where, `no reply: ${question}`);
+    if (askedIn(asks[0]).some((x) => n > 10 && x.match(/\d+/g)?.includes(String(n))))
+      bad(where, `asks about the own number: ${question}`);
 
     // The bridge: the child's own number, and the step that uses the idea.
     for (const [from, back] of [
@@ -196,13 +266,26 @@ function faults(n: number, lang: Lang): string[] {
         continue;
       }
       const then = plain(there.say);
-      if (!new RegExp(`^(?:In|By|So het ons by) ${n}\\b`).test(say)) bad("no own number", say);
+      if (!new RegExp(`^(?:For|\\d+ fits exactly into|In|By|So het ons by) ${n}\\b`).test(say))
+        bad("no own number", say);
+      // Every sum of the bridge was seen there, or before it in the same way.
+      const before = from.slice(0, back.at + 1).flatMap((s) => [plain(s.say), ...onBoard(s)]);
+      const known = facts(before);
+      for (const fact of facts([say, ...onBoard(back.bridge)]))
+        if (!known.includes(fact)) bad(`${where} a sum that was never shown`, `${fact} in ${say}`);
+      if (
+        onBoard(back.bridge).length > 4 &&
+        !(back.bridge.draw as { taps?: unknown }).taps &&
+        where !== "factors"
+      )
+        bad(where, "more than 4 lines in the bridge");
       const reads = [then, ...onBoard(there)].join(" | ");
       if (part.key === "prime") {
-        const only = nums(t.only, say);
-        if (only?.[1] !== last) bad("bridge", say);
-        const primesSaid = [...then.matchAll(t.prime)].map((x) => +x[1]);
         const isListed = /^(\d+) (?:is on our list|is op ons lys)/.exec(then);
+        // "How we knew" only where it was proved; else it came from the list, and that is said.
+        const told = nums(isListed ? t.listed : t.only, say);
+        if (told?.join() !== `${n},${last}`) bad("bridge", say);
+        const primesSaid = [...then.matchAll(t.prime)].map((x) => +x[1]);
         if (!primesSaid.includes(last) && Number(isListed?.[1]) !== last) bad("not there", then);
       } else if (part.key === "factors") {
         const pair = nums(t.start, say);
@@ -222,6 +305,8 @@ function faults(n: number, lang: Lang): string[] {
           bad("not there", then);
       } else if (part.key === "divide") {
         const [over] = [...say.matchAll(t.left)];
+        if (!over && from === tiles && nums(t.made, say)?.join() !== [n, p, n / p].join())
+          bad("bridge", say);
         const exact = `${n} ÷ ${p} = ${n / p}`;
         if (over ? !reads.includes(over[0]) : !say.includes(exact)) bad("not there", reads);
         // Only where nothing is ever left over does the bridge show a division that fits.
@@ -231,27 +316,79 @@ function faults(n: number, lang: Lang): string[] {
           if (!sum.test(reads)) bad("not there", reads);
         }
       } else {
-        const [next, square, x] = nums(t.more, say) ?? [];
-        if (x !== last || square !== next * next) bad("bridge", say);
-        // Every smaller prime was tested, or the number is small enough to be on the list.
-        const [stops, ends] =
-          from === tree
-            ? [t.partner.test(then), t.weStop.test(then)]
-            : [t.longRows.test(then), [...then.matchAll(t.prime)].some((y) => +y[1] === last)];
-        if (!stops && !ends) bad("not there", then);
-        if (stops && !reads.includes(`${next} × ${next} = ${square}`)) bad("not there", reads);
-        // The step that says why to stop, wherever there is one.
-        if (!stops && from.some((s) => (from === tree ? t.partner : t.longRows).test(plain(s.say))))
-          bad("better step", then);
+        const stops = from === tree ? t.partner : t.longRows;
+        const more = nums(t.more, say);
+        // The step that says why to stop, wherever there is one; then its square, and only then.
+        if (from.some((x) => stops.test(plain(x.say))) !== !!more) bad("stop", say);
+        if (more) {
+          const [next, square, x] = more;
+          if (x !== last || square !== next * next || !stops.test(then)) bad("bridge", say);
+          if (!reads.includes(`${next} × ${next} = ${square}`)) bad("not there", reads);
+        } else if (/×/.test(say)) bad("a square that was not shown", say);
+        else if (from === tree) {
+          if (nums(t.ends, say)?.join() !== `${n},${last}` || !t.weStop.test(then))
+            bad("bridge", say);
+        } else {
+          // For 42: rows of 2 to 6, for 7 tiles.
+          const named = new Set([n, last, 2, last - 1]);
+          const numbers = say.match(/\d+/g)!.map(Number);
+          const all =
+            [...named].every((x) => numbers.includes(x)) && numbers.every((x) => named.has(x));
+          const good = last === 2 ? t.lastTwo.test(say) : t.triedTo.test(say) && all;
+          if (!good || ![...then.matchAll(t.prime)].some((y) => +y[1] === last)) bad("bridge", say);
+        }
       }
     }
   }
 
   // What a prime number is: every group size has its reason, and 1 is not forgotten.
-  const [prime, , , stop] = lessonsIn(parts);
-  const text = prime.steps.map((s) => plain(s.say));
-  if (!text.some((x) => t.groups.test(x)) || !text.some((x) => t.bigger.test(x)))
+  const [prime, factor, divide, stop] = lessonsIn(parts);
+  const text = prime.steps.map((x) => plain(x.say));
+  const q = Number(/\d+/.exec(plain(prime.steps[2].say))![0]);
+  if (![t.groups, t.bigger, t.round].every((re) => text.some((x) => re.test(x))))
     bad("prime without its reason");
+  if (4 * 6 <= q) bad("4 groups of 6 fit", String(q));
+  const made = prime.prompt
+    .match(/\d+/g)!
+    .map(Number)
+    .find((x) => x !== q)!;
+  const [all1, all2] = prime.another!.map((x) => plain(x.say));
+  const has = t.has.exec(all1);
+  const fs = factorsOf(made);
+  if (Number(has?.[1]) !== made || has![2].match(/\d+/g)!.join() !== fs.join())
+    bad("factors", all1);
+  if (fs.length !== (/three|drie/.test(has![3]) ? 3 : 4)) bad("counted", all1);
+  if (nums(t.two, all2)?.[0] !== q) bad("two factors", all2);
+  const drawnPairs = onBoard(prime.another![0]).join();
+  if (
+    drawnPairs !==
+    fs
+      .filter((d) => d * d <= made)
+      .map((d) => `${made} = ${d} × ${made / d}`)
+      .join()
+  )
+    bad("factors on the board", drawnPairs);
+
+  // Finding factors: every number up to the last partner is a factor, or said not to fit.
+  const F = Number(/\d+/.exec(factor.prompt)![0]);
+  const every = plain(factor.steps[2].say);
+  const [big, small] = nums(t.inAlready, every) ?? [];
+  const not = t.notFit.exec(every)?.[1].match(/\d+/g)?.map(Number) ?? [];
+  const between = Array.from({ length: big - 2 }, (_, i) => i + 2);
+  if (big * small !== F || big <= small) bad("all the pairs", every);
+  if (between.filter((d) => F % d !== 0).join() !== not.join()) bad("all the pairs", every);
+  if (factorsOf(F).some((d) => d > small && d < big)) bad("a pair is missing", every);
+  for (const d of factorsOf(F).filter((x) => x > 1 && x * x < F))
+    if (!onBoard(factor.steps[2]).includes(`${d} × ${F / d} = ${F}`))
+      bad("not on the board", every);
+  if (F % nums(t.inPair, plain(factor.steps[3].say))![0] !== 0) bad("in a pair");
+
+  // Division: one more group is shown to be too much where the answer is small.
+  const [N0, D0] = divide.prompt.match(/\d+/g)!.map(Number);
+  const q0 = Math.floor(N0 / D0);
+  const tooMuch = `${q0 + 1} × ${D0} = ${(q0 + 1) * D0}`;
+  if (q0 < 10 && !divide.another!.some((x) => plain(x.say).includes(tooMuch)))
+    bad("one more", tooMuch);
   for (const way of waysOf(prime))
     if (!t.one.test(plain(way.at(-1)!.say)) || !onBoard(way.at(-1)!).includes("1 = 1 × 1"))
       bad("nothing about 1");
@@ -302,6 +439,16 @@ describe("which part is confusing?", () => {
     expect(say("So 113 ÷ 6 = 18 r 6.")).toHaveLength(1);
     expect(say("20 = 6 × 3 + 1.")).toHaveLength(1);
     expect(say("So 3 does not fit into 12.")).toHaveLength(1);
+    for (const x of [
+      "In 278, 2 fits.",
+      "In 278, 2 and 139 fit.",
+      "For 121, 11 was prime.",
+      "41, 3",
+    ])
+      expect(commas(x), x).toHaveLength(1);
+    for (const x of ["2, 3 and 5 fit.", "Do not fit: 2, 3, 5", "1, 3, 9 en 27.", "For 278, we"])
+      expect(commas(x), x).toEqual([]);
+    expect(facts(["278 ÷ 2 = 139", "46 × 3 = 138, and 1"])).toEqual(["278:2,139", "138:3,46"]);
   });
 
   it("278: the texts of the bridges", () => {
@@ -309,10 +456,10 @@ describe("which part is confusing?", () => {
       lessonsIn(asked(278, lang).parts).map((p) => plain(p.back.steps.bridge.say)),
     );
     expect(en).toEqual([
-      "In 278, this is how we knew that 139 is prime: only 1 and 139 itself fit.",
-      "In 278, 2 fits exactly: 278 = 2 × 139. So 2 and 139 are factors of 278.",
-      "In 278, we tested 139 ÷ 3: 3 × 46 = 138, and 1 left over. So 3 does not fit into 139.",
-      "In 278, we stopped testing 139 at 13: 13 × 13 = 169 is more than 139, so no new pairs come.",
+      "For 278, this is how we knew that 139 is prime: only 1 and 139 itself fit.",
+      "2 fits exactly into 278: 278 = 2 × 139. So 2 and 139 are factors of 278.",
+      "For 278, we tested 139 ÷ 3: 3 × 46 = 138, and 1 left over. So 3 does not fit into 139.",
+      "For 278, we stopped testing 139 at 13: 13 × 13 = 169 is more than 139, so 139 has no new pairs.",
     ]);
     expect(af[0]).toBe("So het ons by 278 geweet dat 139 'n priemgetal is: net 1 en 139 self pas.");
   });
@@ -345,7 +492,10 @@ describe("which part is confusing?", () => {
       expect(lessons.map((x) => x.key)).toEqual(free ? KEYS : KEYS.slice(1));
       for (const part of lessons) {
         const steps = waysOf(part).flat();
-        const texts = [part.prompt, ...steps.flatMap((s) => [s.say, ...onBoard(s)])].map(plain);
+        const texts = [
+          part.prompt,
+          ...steps.flatMap((s) => [s.say, ...onBoard(s), ...askedIn(s)]),
+        ].map(plain);
         // Not what the lesson is about, and never worked out.
         expect(part.prompt.match(/\d+/g)!.map(Number)).not.toContain(n);
         for (const x of waiting) {
@@ -365,21 +515,44 @@ describe("which part is confusing?", () => {
     expect(passing.small).toBeLessThanOrEqual(140);
   });
 
-  it("the same question always gives the same lessons, and nothing is asked", () => {
+  it("the same question always gives the same lessons", () => {
     for (const n of [8, 36, 121, 278, 999])
-      for (const grade of [6, 7]) {
-        const { parts } = asked(n, "en", [20, 12], grade);
-        expect(parts).toEqual(asked(n, "en", [20, 12], grade).parts);
-        for (const part of lessonsIn(parts))
-          for (const way of waysOf(part)) {
-            const acts = actsFor([...way, part.back.steps.bridge], grade, { ask: false });
-            expect(acts.every((a) => a?.kind !== "pick")).toBe(true);
-            expect(acts.filter((a) => a?.kind === "tap").length).toBeLessThanOrEqual(
-              maxActs(grade),
-            );
+      for (const grade of [6, 7])
+        expect(asked(n, "en", [20, 12], grade).parts).toEqual(
+          asked(n, "en", [20, 12], grade).parts,
+        );
+  });
+
+  it("one question in a lesson, in the first way only; the rest is tapping", () => {
+    for (const n of NUMBERS)
+      for (const grade of [6, 7])
+        for (const part of lessonsIn(asked(n, "en", [], grade).parts))
+          waysOf(part).forEach((way, second) => {
+            const ask = asksIn({ grade, ask: true }, second > 0);
+            const acts = actsFor([...way, part.back.steps.bridge], grade, { ask });
+            const count = (kind: string) => acts.filter((a) => a?.kind === kind).length;
+            expect(count("pick")).toBe(second ? 0 : 1);
+            expect(count("pick") + count("tap")).toBeLessThanOrEqual(maxActs(grade));
             expect(screensOf(acts)).toBeLessThanOrEqual(maxScreens(grade));
-          }
-      }
+          });
+  });
+
+  it("the labels can go first, and one lesson when the child taps it", () => {
+    const { parts } = asked(278, "af");
+    const choices = partChoices(parts);
+    expect(choices).toEqual({
+      title: "Watter deel is verwarrend?",
+      backTo: "Terug na 278",
+      items: [
+        { key: "prime", label: "Wat 'n priemgetal is" },
+        { key: "factors", label: "Hoe om faktore te vind" },
+        { key: "divide", label: "Hoe om te deel, en wat oorbly" },
+        { key: "stop", label: "Wanneer om op te hou" },
+        { key: "unsure", label: "Ek is nie seker nie" },
+      ],
+    });
+    expect(KEYS.map((key) => onePart(parts, key))).toEqual(lessonsIn(parts));
+    for (const key of ["unsure", "constructor", ""]) expect(onePart(parts, key)).toBeNull();
   });
 
   it("not sure: the other way of the same question; no second copy of it is made", () => {
