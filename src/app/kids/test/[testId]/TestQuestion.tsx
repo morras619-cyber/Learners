@@ -8,6 +8,7 @@ import { useNewQuestion } from "@/components/kids/into-view";
 import { calmChoices, choiceColumns } from "@/components/kids/choice-columns";
 import { Check } from "@/components/kids/icons";
 import { BTN_CHECK, CHOICE, FractionText, HelperBubble, StatusRow } from "@/components/kids/ui";
+import { usePracticeLook } from "@/components/kids/practice-look";
 import { Visual } from "@/components/kids/Visual";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { messagesFor } from "@/i18n";
@@ -47,6 +48,7 @@ export function TestQuestion(props: Props) {
   // The calm Sketchbook look with the intelligent homepage switch: only looks change; the
   // buddy stays still and neutral, and nothing hints at an answer (FD-0077, LE4.19).
   const look = useQuestionLook();
+  const part = usePracticeLook();
   const start = useNewQuestion(0, !!look && index > 0);
   const story = props.tap?.passage ?? props.written?.passage;
   const [typed, setTyped] = useState("");
@@ -107,7 +109,7 @@ export function TestQuestion(props: Props) {
         <article
           data-testid="passage"
           aria-labelledby="passage-title"
-          className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
+          className={`w-full p-4 text-left text-xl leading-relaxed ${part.passage}`}
         >
           <h2
             id="passage-title"
@@ -130,7 +132,7 @@ export function TestQuestion(props: Props) {
           <p
             ref={story ? undefined : start}
             tabIndex={-1}
-            className={look.questionText}
+            className={`${look.questionText} ${part.words}`}
             data-testid="prompt"
           >
             {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
@@ -179,7 +181,7 @@ export function TestQuestion(props: Props) {
             autoFocus
             placeholder="?"
             className={
-              look?.input ??
+              (look && `${look.input} ${part.words}`) ??
               "ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
             }
           />
@@ -187,7 +189,7 @@ export function TestQuestion(props: Props) {
           <button
             type="submit"
             disabled={pending || typed.trim() === ""}
-            className={look?.check ?? BTN_CHECK}
+            className={(look && `${look.check} ${part.act}`) ?? BTN_CHECK}
           >
             <span
               className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}
@@ -210,7 +212,7 @@ export function TestQuestion(props: Props) {
               type="button"
               disabled={pending}
               onClick={() => send(String(i))}
-              className={`${look?.choice ?? CHOICE} ${notes?.words ?? "text-3xl"}`}
+              className={`${look?.choice ?? CHOICE} ${part.words} ${notes?.words ?? "text-3xl"}`}
             >
               <ChoiceText text={c} />
             </button>
@@ -250,6 +252,7 @@ function WrittenAnswer({
   m: ReturnType<typeof messagesFor>;
 }) {
   const look = useQuestionLook();
+  const part = usePracticeLook();
   const [text, setText] = useState("");
   const next = last ? m.test.finish : m.test.next;
   if (view.format === "on_paper") {
@@ -257,7 +260,7 @@ function WrittenAnswer({
       <div className="flex w-full flex-col gap-3">
         <p
           data-testid="on-paper"
-          className="rounded-[20px] bg-amber-50 p-4 text-xl font-semibold text-[#1b2540] ring-1 ring-amber-200"
+          className={`p-4 text-xl font-semibold ${part.mint ? part.wait : "rounded-[20px] bg-amber-50 text-[#1b2540] ring-1 ring-amber-200"}`}
         >
           {m.test.onPaperNow} ({m.test.worth(view.marks)})
         </p>
@@ -265,7 +268,7 @@ function WrittenAnswer({
           type="button"
           disabled={pending}
           onClick={() => onSend("")}
-          className={look?.check ?? BTN_CHECK}
+          className={(look && `${look.check} ${part.act}`) ?? BTN_CHECK}
         >
           {m.test.wroteOnPaper}
         </button>
@@ -288,8 +291,7 @@ function WrittenAnswer({
     spellCheck: false,
     lang: view.language === "af" ? "af" : "en",
     "aria-describedby": "letters-left",
-    className:
-      "ring-brand-teal w-full rounded-[20px] bg-white p-4 text-2xl font-semibold text-[#1b2540] ring-4 outline-none",
+    className: `w-full p-4 text-2xl font-semibold ${part.mint ? part.typed : "ring-brand-teal rounded-[20px] bg-white text-[#1b2540] ring-4 outline-none"}`,
   };
   return (
     <form
@@ -299,7 +301,7 @@ function WrittenAnswer({
         onSend(text);
       }}
     >
-      <label htmlFor="written-answer" className="text-xl font-bold text-[#1b2540]">
+      <label htmlFor="written-answer" className={`text-xl font-bold ${part.words}`}>
         {m.test.yourAnswerHere} ({m.test.worth(view.marks)})
       </label>
       {oneLine ? (
@@ -307,13 +309,16 @@ function WrittenAnswer({
       ) : (
         <textarea {...common} rows={view.format === "written" ? 4 : 2} />
       )}
-      <p id="letters-left" className="text-right text-lg text-zinc-600">
+      <p
+        id="letters-left"
+        className={`text-right text-lg ${part.mint ? part.soft : "text-zinc-600"}`}
+      >
         {m.test.lettersLeft(Math.max(0, left))}
       </p>
       <button
         type="submit"
         disabled={pending || text.trim() === ""}
-        className={look?.check ?? BTN_CHECK}
+        className={(look && `${look.check} ${part.act}`) ?? BTN_CHECK}
       >
         <span
           className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}

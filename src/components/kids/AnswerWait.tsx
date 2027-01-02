@@ -12,6 +12,7 @@
 import { unstable_isUnrecognizedActionError } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { answerWaitFor } from "@/i18n/answer-wait";
+import { usePracticeLook } from "./practice-look";
 
 /** How the browsers (and React, for a reply cut off halfway) say that the network failed. */
 const NETWORK =
@@ -107,10 +108,11 @@ const never = () => () => undefined;
  * over the bottom of the screen, so nothing moves when it goes, and it never stops a tap.
  */
 function GettingReady({ language }: { language: string }) {
+  const look = usePracticeLook();
   return (
     <p
       data-testid="getting-ready"
-      className="getting-ready pointer-events-none fixed inset-x-4 bottom-4 z-40 mx-auto max-w-sm rounded-[20px] bg-[#efedfd] p-3 text-center text-xl font-semibold text-[#2d2670] shadow-lg"
+      className={`getting-ready pointer-events-none fixed inset-x-4 bottom-4 z-40 mx-auto max-w-sm p-3 text-center text-xl font-semibold shadow-lg ${look.wait}`}
     >
       {answerWaitFor(language).wait}
     </p>
@@ -118,11 +120,9 @@ function GettingReady({ language }: { language: string }) {
 }
 
 function Note({ text }: { text: string }) {
+  const look = usePracticeLook();
   return (
-    <p
-      data-testid="answer-wait"
-      className="rounded-[20px] bg-[#efedfd] p-3 text-center text-xl font-semibold text-[#2d2670]"
-    >
+    <p data-testid="answer-wait" className={`p-3 text-center text-xl font-semibold ${look.wait}`}>
       {text}
     </p>
   );

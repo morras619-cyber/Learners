@@ -1,0 +1,438 @@
+/*
+ * Soft Mint (founder, 2 January 2027, FD-0133) on the practice, teaching and test screens: only
+ * what the shared parts (components/sketch/sketch.module.css) do not have. The colours are the
+ * shared ones, set by .paper around every page and every lesson window. Looks only, no sizes:
+ * those stand beside each part, so that the question, its answers and the main button stay as
+ * easy to reach as before.
+ *
+ * Nothing here says right or wrong by colour alone: a result always has its sign and its words.
+ */
+
+/* Words in the deep green of the look. Twice, because some shared parts set their own colour. */
+.words.words {
+  color: var(--text);
+}
+
+/* A heading in Fredoka: 600 is its real weight, never a made-up bolder one. */
+.name.name {
+  font-weight: 600;
+}
+
+.soft.soft {
+  color: var(--ink-soft);
+}
+
+/* A plain white sheet: a story, a picture, a list, a saved answer. */
+.sheet {
+  border-radius: 4px 4px 14px 4px;
+  background: #fff;
+  color: var(--text);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 3px 12px rgba(33, 60, 53, 0.07);
+}
+
+/* The title of a story. */
+.sheet h2 {
+  font-weight: 600;
+}
+
+/* A tip, a hint, "not quite": a yellow slip of paper with a gold edge. */
+.tip {
+  border-radius: 3px 3px 14px 3px;
+  background: var(--note-yellow);
+  color: var(--text);
+  box-shadow: inset 4px 0 0 var(--gold);
+}
+
+/* After an answer: a white sheet with an edge. The sign and the words say how it went. */
+.result {
+  border-radius: 4px 4px 14px 4px;
+  background: #fff;
+  color: var(--text);
+  box-shadow:
+    inset 5px 0 0 var(--result, var(--edge)),
+    0 0 0 1px var(--line),
+    0 3px 12px rgba(33, 60, 53, 0.07);
+}
+
+.result[data-result="right"] {
+  --result: var(--teal-pin);
+}
+
+.result[data-result="wrong"] {
+  --result: var(--coral);
+}
+
+.result[data-result="waiting"] {
+  --result: var(--amber);
+}
+
+/* The sign itself: a tick, "!" or "?". */
+.sign {
+  border-radius: 50%;
+  background: var(--note-coral);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--coral);
+}
+
+.sign[data-sign="right"] {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+
+.sign[data-sign="waiting"] {
+  background: var(--note-amber);
+  box-shadow: inset 0 0 0 2px var(--amber);
+}
+
+/* Good news, and "one moment" while an answer is on its way. */
+.news {
+  border-radius: 3px 3px 14px 3px;
+  background: var(--note-mint);
+  color: var(--text);
+}
+
+/* Words to tap. */
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* A small quiet button: listen, sounds on or off. */
+.small {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--edge);
+}
+
+.small[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* The two buttons of a lesson window: the one way on, and the quiet choices. */
+.main,
+.quiet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.main {
+  background: var(--ink);
+  color: #fff;
+}
+
+.quiet {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--edge);
+}
+
+/* A main button that waits for an answer: flat mint, as the shared main button. */
+.main:disabled,
+.nextKey:disabled {
+  background: var(--mint-2);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.quiet:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* A white form to tap, all alike, so that nothing on it is a clue. */
+.card {
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  box-shadow:
+    0 0 0 1.5px var(--tw-ring-color, var(--edge)),
+    0 3px 8px rgba(16, 91, 86, 0.07);
+}
+
+/* Chosen by the child (not "right"). */
+.chosen {
+  border-radius: 10px;
+  background: #d5efea;
+  color: var(--text);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* Which two belong together: a number on both, and a colour for each pair. */
+.pair {
+  border-radius: 10px;
+  background: var(--pair);
+  color: var(--text);
+  box-shadow: 0 0 0 3px var(--pair-edge);
+}
+
+.pairNumber {
+  background: var(--pair-edge);
+}
+
+.pair1 {
+  --pair: var(--note-mint);
+  --pair-edge: var(--ink);
+}
+
+.pair2 {
+  --pair: var(--note-amber);
+  --pair-edge: #8a5a00;
+}
+
+.pair3 {
+  --pair: var(--note-lavender);
+  --pair-edge: #5b4fc9;
+}
+
+.pair4 {
+  --pair: var(--note-sky);
+  --pair-edge: #215e99;
+}
+
+.pair5 {
+  --pair: var(--note-coral);
+  --pair-edge: #9a4632;
+}
+
+/* An answer shown in a lesson, not to tap there. */
+.shown {
+  border-radius: 10px;
+  background: #eef6f3;
+  color: var(--text);
+}
+
+/* The small empty square in front of an answer that can be ticked. */
+.tick {
+  background: #fff;
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--edge);
+}
+
+[aria-pressed="true"] > .tick {
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+/* A place in an order: its number, and the next empty place. */
+.number {
+  background: var(--note-mint);
+  color: var(--text);
+}
+
+.empty {
+  border-radius: 10px;
+  border-color: var(--edge);
+}
+
+/* The answer being built: letters, or one box of a fraction. */
+.typed {
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.typed:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.wanted {
+  color: #5f7772;
+}
+
+.ink {
+  background: var(--ink);
+}
+
+.deleteKey {
+  background: #eef6f3;
+}
+
+.nextKey {
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* The whole prototype notice as quiet words, as on the other pages. */
+.notice [role="note"] {
+  background: none;
+  color: var(--ink-soft);
+}
+
+/* ---- The lesson windows ("Show me how"): a sheet of the same paper over the page. ---- */
+
+.over {
+  background: rgba(16, 60, 56, 0.5);
+}
+
+.window {
+  --curves: 150px;
+}
+
+/* The top line of a window often is a question: in the letters to read, not the display ones. */
+.window h2 {
+  font-family: inherit;
+}
+
+.close {
+  border: 1.5px solid var(--edge);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--text);
+}
+
+/* The child's own buddy, who explains. Still: the picture of the step is what moves. */
+.guide {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--note-mint);
+  box-shadow: 0 2px 6px rgba(16, 91, 86, 0.14);
+}
+
+.guide img {
+  /* The picture sets its own size: here it follows the circle. */
+  width: 88% !important;
+  height: 88% !important;
+}
+
+.says {
+  border-radius: 16px 16px 16px 5px;
+  background: #fff;
+  color: var(--text);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 6px 16px rgba(16, 91, 86, 0.08);
+}
+
+/* Look again: the same words with a gold edge, never a cross. */
+.says[data-state="look-again"] {
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 6px 16px rgba(16, 91, 86, 0.08);
+}
+
+/* Grade 7: no character, a plain white strip. */
+.strip {
+  border-left: 4px solid var(--ink);
+  background: #fff;
+  color: var(--text);
+}
+
+/* How far: one piece for each step. */
+.step {
+  background: rgba(33, 92, 81, 0.2);
+}
+
+/* The buttons stay in sight; a long step goes on behind them. */
+.foot {
+  background: linear-gradient(transparent, var(--paper) 6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .main,
+  .quiet,
+  .card,
+  .small {
+    transition: scale 120ms ease;
+  }
+
+  .main:active:not(:disabled),
+  .quiet:active:not(:disabled),
+  .card:active:not(:disabled),
+  .small:active {
+    scale: 0.97;
+  }
+}
+
+/* ---- Pages around them. ---- */
+
+/* The end of a round, check-up, sitting or test: its words in the greens of the look. */
+.finish {
+  display: contents;
+}
+
+.finish section > p,
+.finish section > h1 {
+  color: var(--text);
+}
+
+.finish section > h1 {
+  font-weight: 600;
+}
+
+.finish form > button {
+  width: 100%;
+}
+
+/* How far in a lesson. */
+.progress {
+  display: contents;
+}
+
+.progress span {
+  color: var(--ink);
+}
+
+.progress [role="progressbar"] > span {
+  background: rgba(33, 92, 81, 0.2);
+}
+
+.progress [role="progressbar"] :global(.bg-brand-teal) {
+  background: var(--ink);
+}
+
+.star {
+  color: var(--gold);
+}
+
+/* A way on in a list: the next step, or a teaching journey. */
+.go {
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1.5px var(--edge),
+    0 3px 8px rgba(16, 91, 86, 0.07);
+}
+
+.goArrow {
+  background: var(--ink);
+  color: #fff;
+}
+
+.joined {
+  background: var(--mint-3);
+}
+
+/* One small mark for each question of a test: a tick, its number, or "?". */
+.mark {
+  border-color: var(--coral);
+  color: var(--text);
+}
+
+.mark[data-sign="right"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.mark[data-sign="waiting"] {
+  border-color: var(--amber);
+}

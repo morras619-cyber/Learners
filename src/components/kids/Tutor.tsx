@@ -16,12 +16,14 @@ import { howToMessagesFor } from "@/i18n/how-to";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Scene, Step, Token, Tone } from "@/practice/tutor";
 import { Buddy } from "./Buddy";
+import { Guide } from "./Guide";
 import { describeScene } from "./scene-words";
 import { Visual } from "./Visual";
 import { EquivalentAnim } from "./anim/EquivalentAnim";
 import { ArrowRight, BulbIcon, Close } from "./icons";
+import { usePracticeLook } from "./practice-look";
 import { ReadToMe } from "./ReadToMe";
-import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
+import { FractionText } from "./ui";
 
 /** Colours for the place value parts, the same on every picture. */
 const TONE_TEXT: Record<Tone, string> = {
@@ -392,6 +394,7 @@ export function Tutor({
 }) {
   const m = messagesFor(language);
   const ui = m.tutorUi;
+  const look = usePracticeLook();
   const howTo = howToMessagesFor(language);
   const [second, setSecond] = useState(false);
   const steps = second && another ? another : firstWay;
@@ -419,17 +422,19 @@ export function Tutor({
       role="dialog"
       aria-modal="true"
       aria-labelledby="tutor-title"
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#0b3f3b]/60 p-2 backdrop-blur-[2px]"
+      className={`fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-2 backdrop-blur-[2px] ${look.over}`}
     >
-      <div className="bg-brand-cream flex min-h-full w-full max-w-md flex-col gap-4 overflow-hidden rounded-[32px] shadow-2xl">
-        <div className="bg-brand-teal flex items-start justify-between gap-2 px-4 pt-4 pb-4 text-white">
+      <div
+        className={`flex min-h-full w-full max-w-md flex-col gap-4 overflow-hidden shadow-2xl ${look.mint ? "rounded-2xl" : "rounded-[32px]"} ${look.window}`}
+      >
+        <div className={`flex items-start justify-between gap-2 px-4 pt-4 pb-4 ${look.head}`}>
           <div className="text-left">
             <h2 id="tutor-title" className="flex items-center gap-2 text-2xl font-black">
               <BulbIcon className="h-8 w-8" /> {ui.title}
             </h2>
-            <p className="mt-1 text-lg text-white/85">
+            <p className={`mt-1 text-lg ${look.headSoft}`}>
               {heading}:{" "}
-              <span className="font-extrabold whitespace-pre-line text-white">
+              <span className={`font-extrabold whitespace-pre-line ${look.headWords}`}>
                 <FractionText text={prompt} />
               </span>
             </p>
@@ -438,7 +443,7 @@ export function Tutor({
             type="button"
             onClick={onClose}
             aria-label={ui.close}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/30 active:bg-white/20"
+            className={`flex h-12 w-12 shrink-0 items-center justify-center ${look.close}`}
           >
             <Close className="h-6 w-6" />
           </button>
@@ -447,16 +452,18 @@ export function Tutor({
         <div className="flex flex-1 flex-col gap-4 px-4 pb-4">
           {/* The helper and what they say */}
           <div className="flex items-center gap-1">
-            <div className="relative shrink-0 self-end">
-              <div className="absolute inset-1 rounded-full bg-[#ffe1a8]" aria-hidden />
-              <Mascot className="relative h-16 w-16" />
+            <div className={`relative shrink-0 self-end ${look.mint ? "mr-2" : ""}`}>
+              {!look.mint && (
+                <div className="absolute inset-1 rounded-full bg-[#ffe1a8]" aria-hidden />
+              )}
+              <Guide avatarKey={buddy.avatarKey} happy={last} className="relative h-16 w-16" />
             </div>
             {/* The live region stays in the page and only its words change: a region that is put in
                 new with its words already in it is often not read out. */}
             <div aria-live="polite" aria-atomic className="min-w-0 flex-1">
               <p
                 key={`say-${round}-${i}`}
-                className={`tutor-pop relative rounded-[24px] bg-white p-3 text-left text-xl font-semibold text-[#1b2540] ring-1 ring-black/5 ${SOFT_SHADOW}`}
+                className={`tutor-pop relative p-3 text-left text-xl font-semibold ${look.says}`}
                 data-testid="tutor-says"
               >
                 <FractionText text={step.say} />
@@ -475,7 +482,7 @@ export function Tutor({
             <div
               key={`scene-${round}-${i}`}
               aria-hidden
-              className={`flex min-h-48 w-full items-center justify-center rounded-[28px] bg-white p-3 ring-1 ring-black/5 ${SOFT_SHADOW}`}
+              className={`flex min-h-48 w-full items-center justify-center p-3 ${look.board}`}
               data-testid="tutor-scene"
             >
               <ScenePicture scene={step.scene} headings={headings} language={language} />
@@ -483,13 +490,14 @@ export function Tutor({
           )}
 
           <div className="flex items-center gap-3">
-            {/* One lion per screen: the guide above is the lion, so a lion buddy steps back. */}
-            {buddy.avatarKey !== "lion" && (
+            {/* One lion per screen: the guide above is the lion, so a lion buddy steps back. In Soft
+                Mint the guide above is the buddy itself. */}
+            {!look.mint && buddy.avatarKey !== "lion" && (
               <Buddy {...buddy} mood={last ? "happy" : (step.mood ?? "idle")} size="sm" />
             )}
             <div className="flex flex-1 flex-col gap-1.5">
               <p
-                className="text-right text-base font-extrabold text-[#1b2540]"
+                className={`text-right text-base font-extrabold ${look.words}`}
                 data-testid="tutor-step"
               >
                 {ui.stepOf(i + 1, steps.length)}
@@ -498,7 +506,7 @@ export function Tutor({
                 {steps.map((_, k) => (
                   <span
                     key={k}
-                    className={`flex-1 rounded-full ${k <= i ? "bg-brand-teal" : "bg-[#e6e0d2]"}`}
+                    className={`flex-1 rounded-full ${k <= i ? look.stepOn : look.stepOffTutor}`}
                   />
                 ))}
               </div>
@@ -514,7 +522,7 @@ export function Tutor({
                 setI(0);
                 setRound((r) => r + 1);
               }}
-              className={BTN_QUIET}
+              className={look.quiet}
             >
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>
@@ -529,11 +537,11 @@ export function Tutor({
                     setI(0);
                     setRound((r) => r + 1);
                   }}
-                  className={BTN_QUIET}
+                  className={look.quiet}
                 >
                   {ui.again}
                 </button>
-                <button ref={nextRef} type="button" onClick={onClose} className={BTN_DONE}>
+                <button ref={nextRef} type="button" onClick={onClose} className={look.done}>
                   {ui.done}
                 </button>
               </>
@@ -543,7 +551,7 @@ export function Tutor({
                   type="button"
                   onClick={() => setI((n) => Math.max(0, n - 1))}
                   disabled={i === 0}
-                  className={BTN_QUIET}
+                  className={look.quiet}
                 >
                   {ui.back}
                 </button>
@@ -552,7 +560,7 @@ export function Tutor({
                   type="button"
                   onClick={() => setI((n) => n + 1)}
                   // "Volgende" is longer than "Next": keep the word whole on a small phone.
-                  className={`${BTN_PRIMARY} gap-2! px-2! whitespace-nowrap`}
+                  className={`${look.main} gap-2! px-2! whitespace-nowrap`}
                 >
                   {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
                 </button>
@@ -561,7 +569,9 @@ export function Tutor({
           </div>
         </div>
         {/* This window covers the page's own notice. */}
-        <PrototypeBanner language={toLanguage(language)} compact />
+        <div className={look.notice}>
+          <PrototypeBanner language={toLanguage(language)} compact />
+        </div>
       </div>
     </div>
   );
