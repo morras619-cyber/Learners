@@ -255,7 +255,7 @@ export const MORE_LESSONS_AF: WordLesson[] = [
         "Is hy moeg of siek? Het hy pyn?",
         "Wie moet daarna kyk?",
       ),
-      tryOut("Die waterbak in 'n papegaai se hok het omgeval. Wat kan die papegaai doen?", [
+      tryOut("Die bak in 'n papegaai se hok het omgeval. Wat kan die papegaai doen?", [
         card("rivier toe vlieg", false, "Kyk na die hok se deur. Kan hy uit?"),
         card("net vir iemand wag", true, "Ja. Iemand moet dus elke dag kyk."),
       ]),

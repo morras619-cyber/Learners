@@ -246,7 +246,7 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         "Is it tired or ill? Is it in pain?",
         "Who must see to that?",
       ),
-      tryOut("The water bowl in a parrot's cage has fallen over. What can the parrot do?", [
+      tryOut("The bowl in a parrot's cage has fallen over. What can the parrot do?", [
         card("fly to the river", false, "Look at the door of the cage. Can it get out?"),
         card("only wait for somebody", true, "Yes. So somebody must look every day."),
       ]),
