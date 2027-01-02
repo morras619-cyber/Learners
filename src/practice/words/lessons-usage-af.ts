@@ -269,9 +269,9 @@ const texts: WordLesson[] = [
       tell("Party sinne gee net inligting. Ander kies woorde wat jou hartseer, kwaad of bly maak."),
       tryOut("Watter sin wil jou hart raak?", [
         card(
-          "Die eensame ou hond wag gebroke by die hek.",
+          "Die eensame ou hond wag treurig by die hek.",
           true,
-          "'Eensame' en 'gebroke' laat jou jammer voel. Dit is gevoelswoorde.",
+          "'Eensame' en 'treurig' laat jou jammer voel. Dit is gevoelswoorde.",
         ),
         card(
           "Die hond sit van twee tot vier by die hek.",

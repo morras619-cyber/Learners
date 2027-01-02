@@ -17,26 +17,29 @@ const YOUNG: WordLesson[] = [
   {
     ...young,
     kind: "word-count",
-    prompt: "Hoeveel woorde? My pa eet 'n peer.",
+    prompt: "Hoeveel woorde? My pa eet 'n ryp peer.",
     when: asksAfr("word-count", "count"),
     steps: [
-      tell("Ek sê die sin stadig. Ek lig 'n vinger vir elke woord.", "[My] [pa] [eet] ['n] [peer]"),
+      tell(
+        "Ek sê die sin stadig. Ek lig 'n vinger vir elke woord.",
+        "[My] [pa] [eet] ['n] [ryp] [peer]",
+      ),
       tryOut("Hoeveel vingers is op?", [
-        card("5", true, "My, pa, eet, 'n, peer. 'n Is ook 'n woord."),
-        card("4", false, "Het jy 'n vergeet? Dit is klein, maar dit tel."),
+        card("6", true, "My, pa, eet, 'n, ryp, peer. 'n Is ook 'n woord."),
+        card("5", false, "Het jy die woordjie 'n vergeet? Dit is klein, maar dit tel."),
       ]),
       tell("Nou jy. Sê jou sin stadig. Lig 'n vinger vir elke woord."),
     ],
     another: [
       see(
         ["Ma was haar twee hande."],
-        "Nog 'n manier: sit 'n blokkie neer vir elke woord. Hoeveel?",
+        "Nog 'n manier: kyk na die oop plekke. Watter stuk is een woord?",
         [
-          card("6 blokkies", false, "Het jy by hande twee keer geklap? Dit is een woord."),
-          card("5 blokkies", true, "Een blokkie vir elke woord. Hande kry ook net een."),
+          card("twee hande", false, "Daar is 'n oop plek tussen twee en hande."),
+          card("hande", true, "Geen oop plek nie. Hande is een woord, al klap jy twee keer."),
         ],
       ),
-      tell("Nou jy. Sit blokkies neer. Raak aan elkeen en sê een woord."),
+      tell("Nou jy. Trek 'n kring om elke woord. Tel die kringe."),
     ],
   },
   {
@@ -167,22 +170,24 @@ const YOUNG: WordLesson[] = [
         "Klein woorde las twee dele. Elkeen doen sy eie werk.",
         "en: nog iets by",
         "of: kies een",
-        "maar: dit loop anders",
-        "want: hier kom die rede",
       ),
-      see(["Ek bly in die bed, ___ ek is siek."], "Wat doen die tweede deel?", [
-        card("Dit gee die rede.", true, "Hoekom bly ek in die bed? Hier pas want."),
-        card("Dit laat my kies.", false, "Daar is niks om te kies nie."),
-      ]),
-      see(["Ek roep my hond, ___ hy kom nie."], "Wat doen die tweede deel hier?", [
-        card("Dit gee die rede.", false, "Roep ek hom omdat hy nie kom nie? Nee."),
-        card("Dit loop anders.", true, "Ek wou hê hy moet kom. Hier pas maar."),
+      see(
+        ["maar: dit loop anders", "want: hier kom die rede", "Ek bly in die bed, ___ ek is siek."],
+        "Hier is nog twee. Wat doen die tweede deel?",
+        [
+          card("Dit gee die rede.", true, "Hoekom bly ek in die bed? Hier pas want."),
+          card("Dit laat my kies.", false, "Daar is niks om te kies nie."),
+        ],
+      ),
+      see(["Die mango lyk lekker, ___ dit is suur."], "Wat doen die tweede deel hier?", [
+        card("Dit gee die rede.", false, "Lyk dit lekker omdat dit suur is? Nee."),
+        card("Dit loop anders.", true, "Ek het gedink dit is soet. Hier pas maar."),
       ]),
       tell("Nou jy. Kom daar iets by, kies jy, hoor jy 'n rede, of loop dit anders?"),
     ],
     another: [
       see(
-        ["hande saam: en", "twee hande uit: of", "stop-hand: maar", "wys terug: want"],
+        ["hande saam: en     twee hande uit: of", "stop-hand: maar     wys terug: want"],
         "Nog 'n manier: gebruik jou hande. 'Sy wil slaap, ___ die hond blaf.'",
         [
           card("hande saam", false, "Die hond help haar nie slaap nie."),
@@ -203,28 +208,29 @@ const WORDS: WordLesson[] = [
     steps: [
       tell(
         "So 'n woord se naam bestaan uit dele. Kyk wat hulle beteken.",
-        "homo-: dieselfde     poli-: baie",
-        "sin-: saam     ant-: teen",
-        "-foon: klank (soos in telefoon)",
-        "-niem: naam     -semie: betekenis",
+        "homo-: dieselfde",
+        "-foon: net die klank is dieselfde",
+        "-niem: die hele naam is dieselfde, ook die spelling",
       ),
       see(["Ek was siek.", "Ek was my hande."], "Wat is dieselfde by hierdie twee?", [
         card(
           "hoe die woord lyk en klink",
           true,
-          "Dieselfde naam, maar die betekenisse is vreemdes.",
+          "Dieselfde naam, maar die betekenisse het niks met mekaar te doen nie.",
         ),
         card("wat die woord beteken", false, "Siek wees en skoonmaak is nie dieselfde nie."),
       ]),
+      tell("Hier is nog naamdele.", "poli-: baie", "-semie: betekenis", "sin-: saam", "ant-: teen"),
       see(["my mond", "die mond van die rivier"], "En hierdie twee? Is die betekenisse familie?", [
         card("Nee", false, "Dink aan die vorm. Wat is altwee?"),
-        card("Ja", true, "Albei is 'n opening. Een woord het nou baie betekenisse."),
+        card("Ja", true, "Albei is 'n opening. Een woord het nou meer as een betekenis."),
       ]),
       tell(
-        "Nou jy. Wat is by jou woord dieselfde? Watter naamdele pas daarby?",
-        "homo-: dieselfde     poli-: baie",
-        "sin-: saam     ant-: teen",
-        "-foon: klank     -niem: naam     -semie: betekenis",
+        "Nou jy. Is net die klank dieselfde, of ook die spelling? Watter naamdele pas daarby?",
+        "homo-: dieselfde",
+        "-foon: net die klank is dieselfde",
+        "-niem: die hele naam is dieselfde, ook die spelling",
+        "poli-: baie",
       ),
     ],
     another: [
@@ -239,9 +245,10 @@ const WORDS: WordLesson[] = [
       ]),
       tell(
         "Nou jy. Skryf jou woord se inskrywing. Watter keuse vertel wat jy sien?",
-        "homo-: dieselfde     poli-: baie",
-        "sin-: saam     ant-: teen",
-        "-foon: klank     -niem: naam     -semie: betekenis",
+        "homo-: dieselfde",
+        "-foon: net die klank is dieselfde",
+        "-niem: die hele naam is dieselfde, ook die spelling",
+        "poli-: baie",
       ),
     ],
   },
@@ -300,7 +307,9 @@ const WORDS: WordLesson[] = [
         card("'n ronde bal", false, "'n Bal is rond. Niks stry hier nie."),
         card("'n ronde vierkant", true, "'n Vierkant het hoeke. Die woorde stry."),
       ]),
-      tell("Nou jy. Wat beteken elke woord alleen? Stry hulle, of pas hulle bymekaar?"),
+      tell(
+        "Nou jy. Wat beteken elke woord alleen? Stry hulle, of pas hulle bymekaar? Soms sit altwee in een woord.",
+      ),
     ],
     another: [
       see(
@@ -323,14 +332,19 @@ const WORDS: WordLesson[] = [
       tell(
         "Haal die stukke af wat voor en agter vasgeplak is.",
         "on | seker | heid",
-        "Die stam is 'seker'.",
+        "Die stam (basisvorm) is 'seker'.",
       ),
       see(["onleesbaar"], "Wat bly oor as alles afgehaal is?", [
         card("leesbaar", false, "Daar sit nog 'n stukkie agter aan vas."),
         card("lees", true, "On- en -baar is af. 'Lees' kan alleen staan."),
         card("baar", false, "Dit is die plakstukkie, nie die woord self nie."),
       ]),
-      tell("Soms verander die spelling as 'n stukkie afkom.", "loper → loop", "visser → vis"),
+      tell(
+        "Haal die stukke een vir een af. Stop as die woord nie meer by die betekenis pas nie.",
+        "Soms verander die spelling:",
+        "loper → loop",
+        "visser → vis",
+      ),
       tell("Nou jy. Watter stukke is vasgeplak? Kyk weer: kan daar nog een af?"),
     ],
     another: [
@@ -359,21 +373,22 @@ const WORDS: WordLesson[] = [
         card("bad + kamer", false, "Daar staan d en k. Hulle maak geen nuwe klank nie."),
       ]),
       tell(
-        "'n Pleknaam met 'n windrigting kry ook 'n koppelteken. Albei dele kry 'n hoofletter.",
+        "Windrigting + pleknaam kry meestal 'n koppelteken. Dan kry albei dele 'n hoofletter.",
         "Oos + Europa → Oos-Europa",
         "Oos-Europa → Oos-Europese",
+        "Weskus is een woord: 'n kus is nie self 'n pleknaam nie",
       ),
       tell(
-        "Nou jy. Watter twee dele sien jy? Bots daar klinkers? Is daar 'n windrigting in die naam?",
+        "Nou jy. Watter twee dele sien jy? Bots daar klinkers? Staan 'n windrigting voor 'n pleknaam?",
       ),
     ],
     another: [
-      tryOut("'n Ander manier: soek 'n kompaspyl. Watter woord kry een?", [
-        card("speelgrond", false, "'Speel' wys geen rigting nie. En l en g bots nie."),
-        card("Oos-Londen", true, "'Oos' is 'n rigting op 'n kompas, en dit is 'n pleknaam."),
+      tryOut("'n Ander manier: soek 'n windrigting. Watter pleknaam het een?", [
+        card("Kaapstad", false, "'Kaap' is nie 'n windrigting nie. Dit is een woord."),
+        card("Oos-Londen", true, "'Oos' is 'n windrigting. Hierdie pleknaam kry 'n koppelteken."),
       ]),
       tell(
-        "Nou jy. Is daar 'n kompaspyl? Druk anders die dele teen mekaar. Lees jy dit dan maklik?",
+        "Nou jy. Staan 'n windrigting voor 'n pleknaam? Druk anders die dele teen mekaar. Lees dit maklik?",
       ),
     ],
   },
@@ -398,7 +413,7 @@ const WORDS: WordLesson[] = [
           card("wat-", false, "Nou lees jy 'wat', met 'n kort a."),
         ],
       ),
-      tell("Nou jy. Bedek alles ná die eerste strepie. Klink die stuk al soos jou woord?"),
+      tell("Nou jy. Lees stukkie vir stukkie. Klink elke stukkie soos in jou woord?"),
     ],
   },
   {
@@ -442,23 +457,23 @@ const WORDS: WordLesson[] = [
   {
     ...older,
     kind: "reflex",
-    prompt: "Ek skud ___ droog.",
+    prompt: "Ek trek ___ warm aan.",
     when: asksAfr("reflex", "back"),
     steps: [
-      tell("Partykeer doen jy iets aan jouself.", "Jy was [jou].", "Julle trek [julle] aan."),
+      tell("Partykeer doen jy iets aan jouself.", "Jy droog [jou] af.", "Julle trek [julle] aan."),
       see(["Ons trek ons aan."], "Wie kry die klere aan?", [
         card("iemand anders", false, "Dan sou daar 'n ander naam staan."),
         card("ons self", true, "Doener en kryer is dieselfde. Die tweede 'ons' is refleksief."),
       ]),
-      see(["Ek skud ___ droog."], "Ek is die doener én die kryer. Watter woord pas?", [
-        card("my", true, "Ek doen dit, en my kry dit."),
+      see(["Ek trek ___ warm aan."], "Ek is die doener én die kryer. Watter woord pas?", [
+        card("my", true, "Ek doen dit, en ek kry dit ook. Dan sê ons 'my'."),
         card("ek", false, "'Ek' is die doener. Die kryer het 'n ander vorm."),
       ]),
       tell("Nou jy. Wie doen dit? Wie kry dit? Is dit dieselfde mens?"),
     ],
     another: [
       see(
-        ["A: Jy borsel jou.", "B: Jy borsel die hond."],
+        ["A: Jy was jou.", "B: Jy was die hond."],
         "'n Ander manier: teken 'n pyl van die doener af. Waar draai dit terug?",
         [
           card("by B", false, "Daar loop die pyl na die hond toe."),
@@ -523,13 +538,13 @@ const FORMS: WordLesson[] = [
     ],
     another: [
       see(["die kind wat lag"], "'n Ander manier: begin met 'wat'. Hoe sê jy dit korter?", [
-        card("die gelagte kind", false, "Dan het iemand iets aan die kind gedoen."),
+        card("die gelagte kind", false, "'Gelagte' sê ons nie. En die kind lag nou nog."),
         card("die laggende kind", true, "'Wat lag' is nou besig. Een woord sê dit."),
       ]),
       tell(
         "Nou jy. Sê dit eers met 'wat'. Watter vorm sê dieselfde?",
         "... wat nou iets doen",
-        "... wat klaar iets gekry het",
+        "... waarmee iets klaar gedoen is",
       ),
     ],
   },
@@ -563,7 +578,7 @@ const FORMS: WordLesson[] = [
           card("bal → Neo", false, "Skop die bal vir Neo? Kyk na 'deur'."),
         ],
       ),
-      tell("Nou jy. Teken die pyl by jou sin. By watter kant van die pyl begin die sin?"),
+      tell("Nou jy. Teken die pyl by jou sin. Begin die sin by die doener of by die ding?"),
     ],
   },
   {
@@ -622,7 +637,7 @@ const FORMS: WordLesson[] = [
         card("van die brood", true, "Dit sê hoe die ding is."),
       ]),
       tell(
-        "Nou jy. Vertel jou woord van 'n aksie of van 'n ding? Watter vraag antwoord dit?",
+        "Nou jy. Vertel jou woord van 'n aksie of van 'n ding? Watter vraag beantwoord dit?",
         "hoe: wyse",
         "wanneer: tyd",
         "waar: plek",

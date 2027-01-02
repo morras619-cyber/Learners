@@ -94,7 +94,7 @@ const marks: Record<string, WordStep[]> = {
         card("ná 'saam'", true, "'Neem twee dinge saam.' 'Wat?' 'n Jas en 'n pet!"),
       ],
     ),
-    tell("Nou jy. Stop by die teken. Is dit al 'n klaar sin? Kan jou maat dan 'Wat?' vra?"),
+    tell("Nou jy. Stop by die teken. Is dit al 'n volledige sin? Kan jou maat dan 'Wat?' vra?"),
   ],
   "'Die klok lui ons hardloop uit.' Waar kom die kommapunt?": [
     see(
@@ -184,7 +184,11 @@ const sentences: Record<string, WordStep[]> = {
       ["Ons het gery [toe die son sak].", "Ons het ... gery."],
       "'n Ander manier: sit een woord in die plek van die hele bysin. Watter woord pas?",
       [
-        card("laat", true, "'Laat' sê wanneer. So 'n woord is 'n bywoord, en die bysin dus ook."),
+        card(
+          "laat",
+          true,
+          "'Laat' sê wanneer. So 'n woord is 'n bywoord. Die bysin is dus bywoordelik.",
+        ),
         card("rooi", false, "'Rooi' beskryf 'n ding. Hierdie deel sê wanneer."),
       ],
     ),
@@ -250,6 +254,7 @@ const wordWork: Record<string, WordStep[]> = {
       "Kan jy elke stukkie alleen sê?",
       "'n Nuwe stukkie begin graag met 'n medeklinker.",
       "bl, br, kl en tr bly dikwels bymekaar.",
+      "Twee dieselfde medeklinkers gaan uitmekaar: bal-lon",
     ),
   ],
   "'Lwazi fluister saggies.' Watter soort bywoord is 'saggies'?": [
@@ -271,7 +276,7 @@ const wordWork: Record<string, WordStep[]> = {
       ["Lwazi kan die bal skop."],
       "'n Ander manier: teken 'n prent van die sin. Watter werkwoord sien jy daarin?",
       [
-        card("kan", false, "Teken 'kan'. Dit lukt nie. Dit help net."),
+        card("kan", false, "'Kan' kan jy nie teken nie. Dit help net."),
         card("skop", true, "Jy teken 'n voet teen 'n bal. Dit is die hoofwerkwoord."),
       ],
     ),
@@ -370,17 +375,23 @@ const wordWork: Record<string, WordStep[]> = {
   ],
   "Watter woord pas: 'n ___ sprinkane?": [
     tryOut("'n Ander manier: kyk hoe die groep beweeg. Hoe beweeg sprinkane saam?", [
-      card("Hulle swem saam.", false, "Sprinkane swem nie. Dink aan hulle oor 'n land."),
+      card("Hulle swem saam.", false, "Sprinkane swem nie. Dink aan hulle bo 'n mielieland."),
       card("Hulle vlieg saam.", true, "'Swerm' pas by diere wat so saam vlieg."),
     ]),
-    tell("Nou jy. Vlieg, loop, swem, hang, vaar of werk jou groep saam? Watter woord pas daarby?"),
+    tell(
+      "Nou jy. Hoe beweeg jou groep saam? Beweeg dit nie, dink hoe jy dit vashou.",
+      "vlieg, loop, swem, hang, vaar of werk saam",
+    ),
   ],
   "Watter woord pas: 'n ___ bobbejane?": [
     tryOut("'n Ander manier: kyk hoe die groep beweeg. Hoe beweeg bobbejane saam?", [
       card("Hulle loop saam.", true, "'Trop' pas by baie diere wat saam loop."),
       card("Hulle vaar saam.", false, "Net bote vaar. Dink aan hulle op 'n berg."),
     ]),
-    tell("Nou jy. Vlieg, loop, swem, hang, vaar of werk jou groep saam? Watter woord pas daarby?"),
+    tell(
+      "Nou jy. Hoe beweeg jou groep saam? Beweeg dit nie, dink hoe jy dit vashou.",
+      "vlieg, loop, swem, hang, vaar of werk saam",
+    ),
   ],
   "Watter woord is 'n versamelnaam: vloot, skip, matroos of see?": [
     see(
@@ -454,7 +465,7 @@ const wordWork: Record<string, WordStep[]> = {
   ],
   "'Sello het die bal geskop.' Watter woord is die voltooide deelwoord?": [
     see(
-      ["Sello het die bal ███."],
+      ["Sello het die bal ___."],
       "'n Ander manier: bedek een woord. Wat weet jy nou nie meer nie?",
       [
         card("wie dit gedoen het", false, "Sello staan nog daar."),
@@ -512,11 +523,11 @@ const style: Record<string, WordStep[]> = {
   ],
   "Watter sin wil hê jy moet iets voel?": [
     see(
-      ["Die eensame ou hond wag gebroke by die hek."],
+      ["Die eensame ou hond wag treurig by die hek."],
       "'n Ander manier: 'n robot kan net sien en tel. Watter woorde verstaan hy nie?",
       [
         card("hond, hek", false, "Dit kan die robot sien."),
-        card("eensame, gebroke", true, "Dit kan hy nie meet nie. Dit is gevoelstaal."),
+        card("eensame, treurig", true, "Dit kan hy nie meet nie. Dit is gevoelstaal."),
       ],
     ),
     tell("Nou jy. Laat die robot elke sin lees. Waar moet hy gevoelswoorde skrap?"),
@@ -553,7 +564,7 @@ const style: Record<string, WordStep[]> = {
       "'n Ander manier: wees 'n inspekteur met 'n notaboek. Wat kan jy in die winkel nagaan?",
       [
         card("of dit soos Ouma s'n is", false, "Wie se ouma? Daar is niks om te meet nie."),
-        card("wat dit kos", true, "Die prys is 'n feit. Die res van die notaboek bly leeg."),
+        card("wat dit kos", true, "Ja. Die prys kan hy nagaan, en ook of dit 7-uur gebak is."),
       ],
     ),
     tell("Nou jy. Wat kan die inspekteur nie meet nie? Watter woorde jaag 'n koper aan?"),
@@ -667,7 +678,7 @@ const reading: Record<string, WordStep[]> = {
       ["Wit ryp lê oor die kraal.", "Themba blaas op sy vingers en roep sy bok."],
       "'n Ander manier: bou 'n verhoog vir die storie. Wat sit jy agter Themba?",
       [
-        card("winkels en karre", false, "Lees weer. Watter plek het 'n kraal?"),
+        card("winkels en motors", false, "Lees weer. Watter plek het 'n kraal?"),
         card("'n kraal met wit gras", true, "Nou sien almal die plek, en hoe koud dit is."),
       ],
     ),

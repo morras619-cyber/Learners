@@ -63,6 +63,39 @@ describe("more Afrikaans questions (kinds-afr-more.ts)", () => {
   });
 });
 
+describe("corrections after the first independent read (2 January 2027)", () => {
+  const text = (kind: string, part = "") =>
+    textOf(AFR_MORE_LESSONS.find((l) => l.kind === kind && l.prompt.includes(part))!);
+
+  it("the hyphen rule is not taught as true for every place name", () => {
+    expect(text("hyphen")).toMatch(/meestal/);
+    expect(text("hyphen")).toMatch(/Weskus is een woord/);
+  });
+  it("homofoon is kept apart from homoniem: only the sound, or the spelling too", () => {
+    expect(text("sound-twins", "siek")).toMatch(/net die klank/);
+    expect(text("sound-twins", "siek")).toMatch(/ook die spelling/);
+  });
+  it("one joining word fits each example", () => {
+    expect(text("joining")).not.toMatch(/hy kom nie/);
+  });
+  it("counting words shows no number that is an answer of a linked question", () => {
+    const cards = AFR_MORE_LESSONS.find((l) => l.kind === "word-count")!.steps.flatMap((s) =>
+      s.act?.kind === "try" ? s.act.cards.map((c) => c.text) : [],
+    );
+    for (const q of bank)
+      if (wordKind(q) === "word-count")
+        for (const r of q.right) expect(cards, q.id).not.toContain(r);
+  });
+  it("splitting a word goes on past the first hyphen", () => {
+    const l = AFR_MORE_LESSONS.find((x) => x.kind === "split-word")!;
+    expect(l.another!.at(-1)!.say).toMatch(/elke stukkie/);
+  });
+  it("models no wrong Afrikaans", () => {
+    const all = [...AFR_MORE_LESSONS.map(textOf), JSON.stringify(SECOND_AFR_TERMS_AF)].join(" ");
+    expect(all).not.toMatch(/en my kry dit|lukt|klaar sin|bywoord, en die bysin dus ook/);
+  });
+});
+
 describe("the second ways of Grades 4 to 7", () => {
   it("say what the child does, and judge nobody's home, food or money", () => {
     for (const s of [...Object.values(SECOND_AFR_TERMS_AF).flat(), ...SEED_NOTES]) {
