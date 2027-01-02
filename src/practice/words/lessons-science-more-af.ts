@@ -163,7 +163,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
       tell("Nou jy. Wat is in die plek van die lamp, en wie stap? Wat noem jy die kring?"),
     ],
     [
-      tell("Nog 'n manier: jou ma staan stil in 'n veld. Jou maat stap om haar en verfilm haar."),
+      tell("Nog 'n manier: jou ma staan stil in 'n veld. Jou maat stap om haar en neem 'n video."),
       tryOut("In die video skuif die bome agter jou ma verby. Wat gebeur regtig?", [
         card(
           "My maat gaan in die rondte, en sy staan stil.",
@@ -589,7 +589,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
       tell(
         "Nog 'n manier: driehonderd motors ry uit 'n parkeerterrein.",
         "al die uitgange op een slag oop",
-        "of een valhek wat een motor op 'n slag deurlaat",
+        "of een slagboom wat een motor op 'n slag deurlaat",
       ),
       tryOut("Wanneer word die straat daar buite te vol?", [
         card(
@@ -600,10 +600,10 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         card(
           "as een op 'n slag uitry",
           false,
-          "Dan is dit 'n paar op 'n slag, en die straat bly aan die gang.",
+          "Dan kom hulle een vir een, en die straat bly aan die gang.",
         ),
       ]),
-      tryOut("Dit is laat, en net die een valhek is gebruik. Wat sien jy in die straat?", [
+      tryOut("Dit is laat, en net die een slagboom is gebruik. Wat sien jy in die straat?", [
         card("Daar ry nog motors.", true, "Ja. Dié wat binne gewag het, kom nog uit."),
         card(
           "Dit is al ure lank leeg.",
@@ -663,7 +663,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     [
       tell(
         "Maak 'n sin. Elke woord begin met dieselfde letter as 'n naam, en die volgorde bly dieselfde.",
-        "Ma Vra Altyd Melk, Jan Skink Uit Nuuskierigheid",
+        "Ma Vra Altyd Melk Jan Skink Uit Nuuskierigheid",
         "die eerste woord: die naaste aan die Son",
       ),
       tryOut("Twee woorde begin met 'n M. Hoe weet jy watter naam by watter een pas?", [
@@ -772,7 +772,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         "Vra drie dinge oor elke kos.",
         "Hou dit dae lank sonder 'n yskas?",
         "Kan ek dit op een klein vuurtjie kook?",
-        "Voed dit die lyf, of gee dit smaak aan die pot?",
+        "Voed dit die lyf, of gee dit die kos smaak?",
       ),
       tryOut("Watter een kry drie keer ja?", [
         card("lensies", true, "Ja. Dit hou maande lank, en dit kook in een pot."),

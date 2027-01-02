@@ -609,8 +609,8 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   "Drie tamatieplante lyk siek, elkeen om 'n ander rede. Hoe vind jy uit hoekom?": [
     tell(
       "Nog 'n manier: sit twee plante langs mekaar wat in net een ding verskil.",
-      "pot 1: by die venster, nie toe nie, kry water",
-      "pot 2: by die venster, nie toe nie, kry geen water nie",
+      "pot 1: by die venster, in oop lug, kry water",
+      "pot 2: by die venster, in oop lug, kry geen water nie",
     ),
     tryOut("Ná twee weke hang plant 2 se blare, en plant 1 s'n nie. Wat weet jy nou?", [
       card(
@@ -684,7 +684,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
         card(
           "Dit kom soos altyd by die volgende blom uit.",
           false,
-          "Wie vat dit soontoe? Nie een by kan inkom nie.",
+          "Wie vat dit soontoe? Nie een insek kan inkom nie.",
         ),
         card("Dit bly waar dit is.", true, "Ja. Niemand vat dit oor na die volgende blom toe nie."),
       ]),
@@ -943,9 +943,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
         "Jy het die sleutel gedraai. Waarheen het dit gegaan?",
       ),
     ]),
-    tell(
-      "Nou jy. Leef dit? Beweeg dit veral, of maak dit veral warm? Of doen 'n stroom iets anders?",
-    ),
+    tell("Nou jy. Leef dit? Beweeg dit veral, of maak dit veral warm? Of werk dit met 'n stroom?"),
   ],
   "Teen 'n hawemuur leef klipmossels net in een strook. Hoekom daar?": [
     see(

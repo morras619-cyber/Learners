@@ -631,7 +631,7 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         card(
           "when one drives out at a time",
           false,
-          "Then there are a few at a time, and the street keeps moving.",
+          "Then they come one by one, and the street keeps moving.",
         ),
       ]),
       tryOut("It is late, and only the one boom was used. What do you see in the street?", [
@@ -694,7 +694,7 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
     [
       tell(
         "Make a sentence. Each word begins with the same letter as a name, and the row stays the same.",
-        "Many Very Early Mornings, Jabu Sings Under Nets",
+        "Many Very Early Mornings Jabu Sings Under Nets",
         "the first word: the closest to the Sun",
       ),
       tryOut("Two words begin with an M. How do you know which name goes with which?", [

@@ -671,7 +671,7 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
       card(
         "It gets to the next flower as always.",
         false,
-        "Who takes it there? Not one bee can come in.",
+        "Who takes it there? Not one insect can come in.",
       ),
       card("It stays where it is.", true, "Yes. Nobody takes it across to the next flower."),
     ]),
@@ -902,7 +902,7 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
       card("It is not there yet.", false, "You turned the key. Where did that go?"),
     ]),
     tell(
-      "Now you. Is it alive? Does it mainly move, or mainly heat? Or does a current do something else?",
+      "Now you. Is it alive? Does it mainly move, or mainly heat? Or does it work with a current?",
     ),
   ],
   "On a harbour wall, limpets live in one strip only. Why there?": [
