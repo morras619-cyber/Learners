@@ -16,7 +16,7 @@ This review was done by an AI reader, not by a first-language teacher. Nothing h
 | 7 | 360 | 1 / 2 | 354 | 0 / 2 |
 | Total | 3900 | 13 / 22 | 3973 | 11 / 18 |
 
-All questions of a grade were read by eye, with their options and keys, and the explanations of the language questions. 'Unfair now' means: correct Afrikaans is marked wrong by the app today. Questions that were already replaced (marking-changes.jsonl) are not counted again.
+All questions of a grade were read by eye, with their options and keys. Hints and explanations were read where a search showed that they state a rule or say how something must be said, not all of them. 'Unfair now' means: correct Afrikaans gets a wrong mark. Two of these (AFRHL-G4-T1-04-03-Q3 and AFRHL-G7-T2-04-04-Q4) are already held back, so children do not get them now. Questions that were already replaced (marking-changes.jsonl) are not counted again.
 
 ## 1. Most serious: correct Afrikaans is marked wrong, or a false rule is taught
 
@@ -112,8 +112,8 @@ All questions of a grade were read by eye, with their options and keys, and the 
 
 ## What was also checked
 
-- **Lessons against marking.** The practice tasks in the nine Afrikaans language lesson files of `src/practice/words` were read. One conflict was found: the lesson says that days and months always take a capital letter, and the two questions at the top of this list say the opposite. The lesson is right. One lesson note is too strict (see the last table).
-- **Notes to parents.** All mix-up notes of both subjects, Grades 1 to 7, were read. None says that correct Afrikaans is wrong. Two are only as good as the question behind them: ACTIVE_PASSIVE_MIXED and SE_SY.
+- **Lessons against marking.** The practice tasks (question, options, feedback) in nine Afrikaans language lesson files of `src/practice/words` were read, not every line of explanation around them. One conflict was found: the lesson says that days and months always take a capital letter, and the two questions at the top of this list say the opposite. The lesson is right. One lesson note is too strict (see the last table).
+- **Notes to parents.** Only the mix-up notes were read, not other parent screens. All mix-up notes of both subjects, Grades 1 to 7, were read. None says that correct Afrikaans is wrong. Two are only as good as the question behind them: ACTIVE_PASSIVE_MIXED and SE_SY.
 - **Too-loose marking.** No wrong answer was found that gets a mark for the wrong reason, apart from the one already corrected (AFRFAL-G7-T4-04-04-W2, a question without a question mark). Two accepted answers are a little wide, and may stay: 'koud' for 'yskoud' (AFRFAL-G7-T1-02-04-W2) and 'na 50 minute' without the accent (AFRFAL-G6-T2-02-01-W1).
 - **Old evidence.** Every row has the field `evidence`. 'marking' means that an old wrong answer may have been right, so the answer should not count against the child. 'wording' means that only the words change. No old mark is changed by this list.
 - **Limits.** Words that depend on a dictionary (beddens/bedde, pierings/pieringe, leerlinkie/leerlingetjie) could not be looked up here. A teacher or HAT must decide.
