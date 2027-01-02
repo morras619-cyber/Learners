@@ -8,6 +8,8 @@ import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
 import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 import HandsOnLesson from "./HandsOnLesson";
+import OwnSolution, { solvedLesson } from "./OwnSolution";
+import { useSketch } from "./SketchParts";
 import WordLesson from "./WordLesson";
 import { ReadQuestion } from "./ReadToMe";
 import { Words } from "./sceneParts/kit";
@@ -520,6 +522,9 @@ export default function LivePractice({
   const [revision, setRevision] = useState(0);
   const [reload, setReload] = useState(0);
   const [ready, setReady] = useState(false);
+  // A question worked out step by step comes first; the new one when the child asks for it.
+  const [trying, setTrying] = useState(false);
+  const calm = !!useSketch();
   const inFlight = useRef(false);
   // The way of explaining a lesson showed last before this try; the answer takes it along, so that
   // no way is held to have failed that the child was not on.
@@ -603,6 +608,7 @@ export default function LivePractice({
     setExample(null);
     setLesson(null);
     setFirstMove("");
+    setTrying(false);
     setRevision((n) => n + 1);
     setReload((n) => n + 1);
   };
@@ -645,6 +651,7 @@ export default function LivePractice({
       setFirstMove("");
       setFeedback(result);
       if (result.help) {
+        setTrying(false);
         setExampleSeen(false);
         setView((old) => ({ ...old, help: result.help, wordLesson: result.wordLesson === true }));
         setRevision((n) => n + 1);
@@ -677,6 +684,13 @@ export default function LivePractice({
     if (first && !lesson?.own) setFirstMove(first);
   };
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
+  // Only once the answer may be seen, and never in a round without help.
+  const solved = (value) => (calm && view?.noHints === false ? solvedLesson(value) : null);
+  const solvedFirst = view?.help?.step === "twin" ? solved(view.help.first) : null;
+  const explaining = !!solvedFirst && !trying;
+  const ended = feedback && !feedback.help ? feedback.explained || feedback : null;
+  const wentRight = feedback?.correct === true || ["got_it", "twin_right"].includes(feedback?.outcome);
+  const solvedLast = ended && !wentRight ? solved(ended) : null;
   const reading = question
     ? readingLayout(question, {
         allowDrama: view.noHints === false && !view.help,
@@ -702,8 +716,11 @@ export default function LivePractice({
   // LiveLearner is an outer ScrollView. Give the reading frame a bounded viewport so
   // the inner passage/question scrolls, not the entire page and its progress/footer.
   const readingHeight = readingShown && viewportHeight > 0 ? viewportHeight : undefined;
+  // The worked solution in the same way: its steps scroll, its buttons stay in sight (not on a phone on its side).
+  const solving = ready && ((explaining && !ended) || !!solvedLast);
+  const solvingHeight = solving && viewportHeight >= 480 ? viewportHeight : undefined;
   const mathsDesk = allowsPracticeTools(view, entrySubject);
-  const deskShown = ready && mathsDesk && !reading && !example &&
+  const deskShown = ready && mathsDesk && !reading && !explaining && !example &&
     (!feedback || !!feedback.help) && (!view.completed || !!view.help) && !!question;
   const rememberHint = async () => {
     if (inFlight.current || !ready || view.noHints !== false || view.help) return false;
@@ -730,6 +747,7 @@ export default function LivePractice({
         deskShown && s.deskRoot,
         readingShown && s.readingRoot,
         readingHeight && { flex: 0, height: readingHeight },
+        solvingHeight && { flex: undefined, flexGrow: 0, flexShrink: 0, flexBasis: solvingHeight, gap: 6, paddingVertical: 6 },
       ]}
     >
       <View
@@ -786,7 +804,7 @@ export default function LivePractice({
           {view ? Math.min(view.index + 1, view.total) + "/" + view.total : "…"}
         </Text>
       </View>
-      {!readingShown && !deskShown && (
+      {!readingShown && !deskShown && !solving && (
         <Text style={s.topic}>{view?.topic?.title || t("Practice", "Oefening")}</Text>
       )}
       {view?.showsDraft && !readingShown && !deskShown && (
@@ -823,8 +841,13 @@ export default function LivePractice({
       )}
       {ready && (!view.completed || view.help) && (
         <>
-          {!!view.lengthNote && <Text style={s.lengthNote}>{view.lengthNote}</Text>}
-          {view.noHints === false && !example && view.help?.step === "twin" && (
+          {!!view.lengthNote && !solving && <Text style={s.lengthNote}>{view.lengthNote}</Text>}
+          {explaining && !ended && (
+            <OwnSolution inside={!!solvingHeight} lesson={solvedFirst} title={t("The right answer:", "Die regte antwoord:")}
+              own={view.current?.prompt} answer={view.help.first.correctAnswer} lang={lang} audio={api.audio}
+              leave={t("Try a new one", "Probeer ’n nuwe een")} onLeave={() => setTrying(true)} />
+          )}
+          {view.noHints === false && !example && view.help?.step === "twin" && !solvedFirst && (
             <Explanation value={view.help.first}
               onSteps={(hands) => setLesson({ hands, own: view.current?.prompt })} />
           )}
@@ -867,7 +890,11 @@ export default function LivePractice({
               />
             </View>
           )}
-          {feedback && !feedback.help ? (
+          {solvedLast ? (
+            <OwnSolution inside={!!solvingHeight} lesson={solvedLast} title={t("The right answer:", "Die regte antwoord:")}
+              own={question?.prompt} answer={ended.correctAnswer} lang={lang} audio={api.audio}
+              leave={feedback.finished ? t("Continue", "Gaan voort") : t("Next question", "Volgende vraag")} onLeave={refresh} />
+          ) : feedback && !feedback.help ? (
             <View style={s.card}>
               <BuddyPortrait buddy={buddy} excited={feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome)}
                 style={s.mascot}
@@ -886,7 +913,7 @@ export default function LivePractice({
                 disabled={busy}
               />
             </View>
-          ) : question ? (
+          ) : question && !explaining ? (
             <Question
               key={revision}
               question={question}

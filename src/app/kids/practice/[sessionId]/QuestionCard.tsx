@@ -17,6 +17,7 @@ import { Tutor } from "@/components/kids/Tutor";
 import { TutorDo } from "@/components/kids/TutorDo";
 import { SubjectTutor } from "@/components/kids/SubjectTutor";
 import { WordTutor } from "@/components/kids/WordTutor";
+import { OwnSolution, type Solved } from "@/components/kids/OwnSolution";
 import { workedSteps } from "@/components/kids/worked-steps";
 import { helpEndMessagesFor } from "@/i18n/help-end";
 import { messagesFor } from "@/i18n";
@@ -24,6 +25,7 @@ import { questionCalmFor } from "@/i18n/question-calm";
 import { firstMove as firstMoveIn } from "@/practice/first-move";
 import type { AnswerResult, Explained, HelpResult, HelpView } from "@/practice/session";
 import type { HandsOn } from "@/practice/how-to/act";
+import type { OwnSteps } from "@/practice/show-me-how";
 import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
 import type { Way } from "@/practice/way-that-failed";
@@ -172,6 +174,13 @@ function Passage({
       ))}
     </article>
   );
+}
+
+/** The worked solution of the question, where the server sent one with the answer. */
+function solvedOf(e: Explained & OwnSteps): Solved | null {
+  if (!e.solved || !e.tutor || !e.handsOn) return null;
+  const { tutor: steps, another, wayFrom, onesHeading, handsOn } = e;
+  return { steps, another, wayFrom, onesHeading, grade: handsOn.grade };
 }
 
 export function QuestionCard(props: Props) {
@@ -447,6 +456,12 @@ export function QuestionCard(props: Props) {
     });
   }
 
+  /** Enough of the explanation: the new question. */
+  function tryNew() {
+    setReady(true);
+    setTryKey((k) => k + 1);
+  }
+
   /** "Show me the answer": the help ends at once. */
   function giveUp() {
     if (pending || !help) return;
@@ -461,6 +476,17 @@ export function QuestionCard(props: Props) {
   }
 
   const answering = !feedback && !done && !explaining;
+  // Calm: a question that ended without the right answer, of a kind that is worked out step by
+  // step: the answer comes with its first step. Other kinds, and right answers, stay as they were.
+  const solvedFirst = explaining && solvedOf(explaining);
+  const ended = !look
+    ? null
+    : done && !doneRight
+      ? done.explained
+      : feedback?.correct === false
+        ? feedback
+        : null;
+  const solvedLast = ended && solvedOf(ended);
   const ruledOut = help?.step === "again" ? help.ruledOut : [];
   const h = m.help;
 
@@ -705,16 +731,41 @@ export function QuestionCard(props: Props) {
 
       {visual && <Visual visual={visual} language={props.language} />}
 
-      {explaining && (
+      {explaining && solvedFirst && (
+        <OwnSolution
+          {...solvedFirst}
+          title={h.hereIsHow}
+          answer={explaining.correctAnswer}
+          language={props.language}
+          leave={calm.tryNew}
+          onLeave={tryNew}
+        />
+      )}
+      {ended && solvedLast && (
+        <OwnSolution
+          {...solvedLast}
+          title={
+            feedback
+              ? encourage
+              : done?.outcome === "shown"
+                ? h.shown
+                : helpEndMessagesFor(props.language).stillNotRight
+          }
+          answer={ended.correctAnswer}
+          language={props.language}
+          leave={(done ?? feedback)?.finished ? t.seeResults : calm.nextQuestion}
+          onLeave={refresh}
+          ended={done?.outcome ?? "wrong"}
+        />
+      )}
+
+      {explaining && !solvedFirst && (
         <ExplainFirst
           answer={explaining.correctAnswer}
           workedStep={explaining.workedStep}
           language={props.language}
           onShowSteps={explaining.tutor ? () => showOwn(explaining, props.prompt) : undefined}
-          onReady={() => {
-            setReady(true);
-            setTryKey((k) => k + 1);
-          }}
+          onReady={tryNew}
         />
       )}
 
@@ -891,7 +942,7 @@ export function QuestionCard(props: Props) {
         </p>
       )}
 
-      {done && (
+      {done && !solvedLast && (
         <div className="flex w-full flex-col gap-4" role="status">
           <div
             id={`${ids}r`}
@@ -951,7 +1002,7 @@ export function QuestionCard(props: Props) {
         </div>
       )}
 
-      {feedback && (
+      {feedback && !solvedLast && (
         <div className="flex w-full flex-col gap-4" role="status">
           {feedback.levelUp && (
             <p className={`p-3 text-2xl font-extrabold ${part.levelUp}`}>{t.levelUp}</p>

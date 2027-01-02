@@ -512,6 +512,8 @@ describe("phone practice: the website's engine, no answers before answering", ()
     const step = (await scriptedHelpAnswer(db, id, false))!;
     const res = await (await helpRoute(post(token, step), params(id))).json();
     expect(res.explained.lesson).toMatchObject({ prompt: null, yours: false });
+    // Not worked out step by step: it waits behind its button, as before.
+    expect(res.explained.lesson).not.toHaveProperty("solved");
     // Nothing is asked: the answer is on the screen already. There is something to do.
     const acts = res.explained.lesson.ways[0].flatMap(
       (s: { act?: { kind: string } }) => s.act ?? [],
@@ -537,7 +539,12 @@ describe("phone practice: the website's engine, no answers before answering", ()
     const { explained, help, outcome, finished } = await res.json();
     // The same line as on the website: why the last number is prime, not only that it is.
     expect(explained.workedStep).toMatch(/ is prime: .*(?:fit into it)/);
-    expect(explained.lesson).toMatchObject({ prompt: null, yours: false, wayFrom: 2 });
+    expect(explained.lesson).toMatchObject({
+      prompt: null,
+      yours: false,
+      wayFrom: 2,
+      solved: true,
+    });
     expect(explained.lesson.ways).toHaveLength(2);
     // One new question to try alone, also after the app is opened again.
     expect({ outcome, finished, step: help.step }).toEqual({
