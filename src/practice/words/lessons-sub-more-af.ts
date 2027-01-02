@@ -126,7 +126,7 @@ export const SUB_MORE_AF: WordLesson[] = [
     band: "4-7",
     prompt: "Kea het pers verf. Sy soek lila vir 'n blom. Wat gebeur in die potjie?",
     steps: [
-      tryOut("Sy roer 'n bietjie wit by die pers in. Hoe lyk dit nou?", [
+      tryOut("Sy roer wit verf by die pers in. Hoe lyk dit nou?", [
         card("soos ligter pers", true, "Ja. Dit is lila: nog pers, net ligter."),
         card("soos 'n nuwe kleur", false, "Daar is net pers en wit in. Is dit nog pers?"),
       ]),
@@ -137,9 +137,9 @@ export const SUB_MORE_AF: WordLesson[] = [
         "rooi met geel by → oranje, 'n ander kleur",
         "een kleur, net ligter of donkerder → monochromaties",
       ),
-      tryOut("Nou soek sy donker pers vir 'n grot. Wat moet by?", [
-        card("die donkerste verf", true, "Ja. Dit word donkerder, en dit bly pers."),
-        card("nog wit", false, "Dan word dit nog ligter. Sy wil die ander kant toe."),
+      tryOut("Nou soek sy donker pers vir 'n grot. Waarvoor moet sy oppas?", [
+        card("dat dit pers bly", true, "Ja. Donkerder, maar steeds dieselfde kleur."),
+        card("dat dit ligter word", false, "Sy wil die ander kant toe. Wat moet dieselfde bly?"),
       ]),
       tell("Nou jou vraag. Word dit ligter of donkerder, of is dit 'n ander kleur?"),
     ],
@@ -368,7 +368,86 @@ export const SUB_MORE_AF: WordLesson[] = [
         card("nee, sy is vol verf", true, "Ja. Verf laat merke op haar."),
         card("ja, sy is skoon", false, "Kyk na haar gesig. Wat het die verf gedoen?"),
       ]),
-      tell("Nou bad jy die pop met elke ding in jou vraag. Watter een help haar?"),
+      tell("Nou bad jy die pop met elke ding in jou vraag. Help dit haar?"),
+    ],
+  },
+  {
+    kind: "sub-need-want",
+    band: "4-7",
+    when: ownLesson("hard month"),
+    prompt: "'n Bril, 'n goue horlosie en 'n haarsny: drie soorte uitgawes. Wat is die verskil?",
+    steps: [
+      tell(
+        "Drie kinders sorteer waaraan hulle geld bestee.",
+        "Ayanda, by behoeftes: my bril",
+        "Sipho, by begeertes: 'n goue horlosie",
+        "Zanele, by dienste: 'n haarsny",
+      ),
+      tryOut("Vat die bril en die horlosie 'n jaar lank weg. Wie kry swaar by die skool?", [
+        card("Ayanda", true, "Ja. Sy kan nie die bord lees nie."),
+        card("Sipho", false, "Hy is dalk hartseer. Maar wat kan hy steeds by die skool doen?"),
+      ]),
+      tryOut("Waarvoor het Zanele betaal?", [
+        card("werk wat iemand gedoen het", true, "Ja. Sy kan dit nie in 'n sak sit nie."),
+        card("iets vir haar rak", false, "Soek dit op haar rak. Wat het sy regtig gekry?"),
+      ]),
+      tell("Nou jou vraag. Is dit die meeste soos die bril, die horlosie of die haarsny?"),
+    ],
+    another: [
+      tell(
+        "Nog 'n manier: die geld is hierdie maand min. Ma kyk na haar lys.",
+        "mieliemeel, taxigeld werk toe, 'n rekenaarspeletjie",
+      ),
+      tryOut("Een ding moet van die lys af. Watter een maak die minste saak vir die gesin?", [
+        card("die rekenaarspeletjie", true, "Ja. Niemand ly honger of verloor 'n werk nie."),
+        card("die mieliemeel", false, "Dink aan aandete. Wat gaan hulle eet?"),
+      ]),
+      tell("Oor wat op die lys bly, sê Ma: 'Dit is ons behoeftes.'"),
+      tell("Nou jou vraag. Bly dit hierdie maand op Ma se lys? Is dit een van haar behoeftes?"),
+    ],
+  },
+  {
+    kind: "sub-money-way",
+    band: "4-7",
+    when: ownLesson("in and out words"),
+    prompt: "'Uitgang', 'uitvoer', 'uitasem': wat is in al drie woorde dieselfde?",
+    steps: [
+      tell(
+        "Party lang woorde gee met hul eerste letters 'n leidraad.",
+        "uit-: uitgang, uitvoer, uitasem",
+        "in-: ingang, invoer, inasem",
+      ),
+      tryOut("'n Plaas voer lemoene uit. Waarheen gaan die lemoene?", [
+        card("na 'n ander land", true, "Ja. Die eerste deel van 'uitvoer' sê dit vir jou."),
+        card("na ons land toe", false, "Dit is invoer. Dink aan die uitgang van 'n winkel."),
+      ]),
+      tryOut("Asem in. Waarheen gaan die lug?", [
+        card("na jou longe toe", true, "Ja. Ook hier wys die eerste deel die rigting."),
+        card("weg van jou longe af", false, "Doen dit stadig. Word jou bors groter of kleiner?"),
+      ]),
+      tell("Nie elke woord het so 'n leidraad nie. Doen eers die woorde wat een het."),
+      tell("Nou jou vraag. Kyk na die eerste letters. Watter kant toe gaan die geld?"),
+    ],
+    another: [
+      tell(
+        "Nog 'n manier: Nomsa verkoop vetkoek. Haar boekie het drie bladsye.",
+        "bladsy 1: my skatting vir volgende maand",
+        "bladsy 2: R20 van 'n klant",
+        "bladsy 3: R35 vir gas",
+      ),
+      tryOut("Sy verkoop nog vier vetkoeke. Op watter bladsy skryf sy dit?", [
+        card("bladsy 2", true, "Ja. Nou is daar meer in haar blik."),
+        card("bladsy 3", false, "Kyk in haar blik. Is daar nou meer in, of minder?"),
+      ]),
+      tryOut("Vir volgende maand skryf sy: 'meel, R120'. Wat sal dit met haar blik doen?", [
+        card(
+          "dit leër maak",
+          true,
+          "Ja. Dit het nog nie gebeur nie, maar die rigting is dieselfde.",
+        ),
+        card("dit voller maak", false, "Wie kry die R120: Nomsa of die winkel?"),
+      ]),
+      tell("Nou jou vraag. Is dit 'n skatting vooruit, 'n voller blik of 'n leër blik?"),
     ],
   },
 ];

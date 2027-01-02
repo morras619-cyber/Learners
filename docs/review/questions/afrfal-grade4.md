@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade4.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-293 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+307 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33c: Afrikaans Eerste Addisionele Taal Grade 4, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2027,6 +2027,95 @@ The gap is shown as `___`.
 | Hint                                   | Dink aan die verskil tussen 'n vergelyking en 'n metafoor.                                                                                         |
 | Why (after answering)                  | Onwaar: die sin sê die maan IS 'n bord, sonder 'soos'. Dit is 'n metafoor.                                                                         |
 | Mix-up if true: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
+
+### AFRFAL-G4-T1-04-05-Q9: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | 'Die koek is gaar.' Watter sin is die ontkenning?                                              |
+| Option a                      | Die koek is nie gaar.                                                                          |
+| Option b                      | Die koek is gaar nie.                                                                          |
+| Option c ✔                    | Die koek is nie gaar nie.                                                                      |
+| Option d                      | Die koek is nog in die oond.                                                                   |
+| Answer                        | Die koek is nie gaar nie.                                                                      |
+| Hint                          | Die sin gaan nog oor 'gaar'. Tel die 'nie's.                                                   |
+| Why (after answering)         | Een 'nie' staan voor 'gaar', en een 'nie' sluit die sin.                                       |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRFAL-G4-T1-04-05-Q10: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | 'Vusi wil buite sit.' Watter sin is die ontkenning?                                            |
+| Option a ✔                    | Vusi wil nie buite sit nie.                                                                    |
+| Option b                      | Vusi wil nie buite sit.                                                                        |
+| Option c                      | Vusi wil buite sit nie.                                                                        |
+| Option d                      | Vusi wil graag in die son sit.                                                                 |
+| Answer                        | Vusi wil nie buite sit nie.                                                                    |
+| Hint                          | Wil Vusi dit doen of nie? Is die sin klaar?                                                    |
+| Why (after answering)         | Een 'nie' ontken 'wil'. Die ander 'nie' staan ná 'sit'.                                        |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRFAL-G4-T1-04-05-Q11: Choose one
+
+|                               | Afrikaans                                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Mia dra altyd sokkies.' Watter sin is die ontkenning?                                                      |
+| Option a                      | Mia dra altyd sokkies nie.                                                                                  |
+| Option b                      | Mia dra nooit sokkies.                                                                                      |
+| Option c                      | Mia dra baie dik sokkies.                                                                                   |
+| Option d ✔                    | Mia dra nooit sokkies nie.                                                                                  |
+| Answer                        | Mia dra nooit sokkies nie.                                                                                  |
+| Hint                          | 'Altyd' het sy eie nee-woord. Kyk dan na die einde.                                                         |
+| Why (after answering)         | 'Altyd' word 'nooit', en 'nie' sluit die sin.                                                               |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.              |
+| Mix-up if a: NEGATION_WORD    | Gebruik nie die ontkenningswoord wat by die sin pas nie (bv. altyd - nooit, iemand - niemand, iets - niks). |
+
+### AFRFAL-G4-T1-04-05-Q12: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | Watter ontkennende sin is volledig?                                                            |
+| Option a                      | Die pad is nie lank.                                                                           |
+| Option b ✔                    | Die hond is nie vuil nie.                                                                      |
+| Option c                      | Niemand is vandag by die hek.                                                                  |
+| Option d                      | Die kas is nooit toe.                                                                          |
+| Answer                        | Die hond is nie vuil nie.                                                                      |
+| Hint                          | Kyk na die laaste woord van elke sin.                                                          |
+| Why (after answering)         | Net die sin oor die hond het ook die 'nie' aan die einde.                                      |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRFAL-G4-T1-04-05-Q13: Choose one
+
+|                               | Afrikaans                                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Daar is iets onder die mat.' Watter sin is die ontkenning?                                                 |
+| Option a                      | Daar is niks onder die mat.                                                                                 |
+| Option b                      | Daar is iets onder die mat nie.                                                                             |
+| Option c ✔                    | Daar is niks onder die mat nie.                                                                             |
+| Option d                      | Daar is iets bo-op die mat.                                                                                 |
+| Answer                        | Daar is niks onder die mat nie.                                                                             |
+| Hint                          | Die plek bly dieselfde. Watter woord moet verander, en wat kom by?                                          |
+| Why (after answering)         | 'Iets' word 'niks', en 'nie' sluit die sin.                                                                 |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.              |
+| Mix-up if b: NEGATION_WORD    | Gebruik nie die ontkenningswoord wat by die sin pas nie (bv. altyd - nooit, iemand - niemand, iets - niks). |
+
+### AFRFAL-G4-T1-04-05-Q14: Choose one
+
+|                       | Afrikaans                                      |
+| --------------------- | ---------------------------------------------- |
+| Question              | Watter ontkennende sin het nog 'n 'nie' nodig? |
+| Option a ✔            | Ek het niks gekoop.                            |
+| Option b              | Die sop is nie koud nie.                       |
+| Option c              | Niemand het gewen nie.                         |
+| Option d              | Ons loop nooit ver nie.                        |
+| Answer                | Ek het niks gekoop.                            |
+| Hint                  | Lees die vier sinne hardop. Hoe eindig elkeen? |
+| Why (after answering) | Dit moet wees: Ek het niks gekoop nie.         |
 
 ## AFRFAL-G4-T2-02-01
 
@@ -4898,6 +4987,64 @@ The gap is shown as `___`.
 | Hint                  | Al die woorde begin met sk. Kyk na die derde letter.                            |
 | Why (after answering) | skaap (a), skip (i), skool (o), skud (u): die derde letter bepaal die volgorde. |
 
+### AFRFAL-G4-T4-04-01-Q9: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | 'Die tee is soet.' Watter sin is die ontkenning?                                               |
+| Option a ✔                    | Die tee is nie soet nie.                                                                       |
+| Option b                      | Die tee is nie soet.                                                                           |
+| Option c                      | Die tee is soet nie.                                                                           |
+| Option d                      | Die tee is nou baie bitter.                                                                    |
+| Answer                        | Die tee is nie soet nie.                                                                       |
+| Hint                          | Die sin gaan nog oor 'soet'. Tel dan die 'nie's.                                               |
+| Why (after answering)         | Hier is twee 'nie's nodig: een voor 'soet' en een aan die einde.                               |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRFAL-G4-T4-04-01-Q10: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | 'Sam kan die tas dra.' Watter sin is die ontkenning?                                           |
+| Option a                      | Sam kan nie die tas dra.                                                                       |
+| Option b                      | Sam kan die tas dra nie.                                                                       |
+| Option c                      | Sam wil liewer die boks dra.                                                                   |
+| Option d ✔                    | Sam kan nie die tas dra nie.                                                                   |
+| Answer                        | Sam kan nie die tas dra nie.                                                                   |
+| Hint                          | Sê ons dat Sam dit nié kan doen nie? Is die sin klaar?                                         |
+| Why (after answering)         | Een 'nie' ontken 'kan'. Die ander 'nie' sluit die sin.                                         |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRFAL-G4-T4-04-01-Q11: Choose one
+
+|                               | Afrikaans                                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Iemand klop aan die deur.' Watter sin is die ontkenning?                                                   |
+| Option a                      | Iemand klop aan die deur nie.                                                                               |
+| Option b ✔                    | Niemand klop aan die deur nie.                                                                              |
+| Option c                      | Niemand klop aan die deur.                                                                                  |
+| Option d                      | Almal klop hard aan die deur.                                                                               |
+| Answer                        | Niemand klop aan die deur nie.                                                                              |
+| Hint                          | Daar is geen mens by die deur nie. Watter woord sê dit? Kyk ook na die einde.                               |
+| Why (after answering)         | 'Iemand' word 'niemand', en 'nie' sluit die sin.                                                            |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.              |
+| Mix-up if a: NEGATION_WORD    | Gebruik nie die ontkenningswoord wat by die sin pas nie (bv. altyd - nooit, iemand - niemand, iets - niks). |
+
+### AFRFAL-G4-T4-04-01-Q12: Choose one
+
+|                       | Afrikaans                                          |
+| --------------------- | -------------------------------------------------- |
+| Question              | Een ontkennende sin kort nog 'n 'nie'. Watter een? |
+| Option a              | Die boom is nie groot nie.                         |
+| Option b              | Die melk is nie warm nie.                          |
+| Option c ✔            | Die trap is nie hoog.                              |
+| Option d              | Niemand eet nou nie.                               |
+| Answer                | Die trap is nie hoog.                              |
+| Hint                  | Kyk na die laaste woord van elke sin.              |
+| Why (after answering) | Dit moet wees: Die trap is nie hoog nie.           |
+
 ## AFRFAL-G4-T4-04-02
 
 ### AFRFAL-G4-T4-04-02-Q1: Choose one
@@ -5023,6 +5170,65 @@ The gap is shown as `___`.
 | Mix-up if b: SENTENCE_KIND_MIXED | Verwar die sinsoorte: stelsin, vraagsin, bevelsin en uitroepsin.                    |
 | Mix-up if c: SENTENCE_KIND_MIXED | Verwar die sinsoorte: stelsin, vraagsin, bevelsin en uitroepsin.                    |
 | Mix-up if d: SENTENCE_KIND_MIXED | Verwar die sinsoorte: stelsin, vraagsin, bevelsin en uitroepsin.                    |
+
+### AFRFAL-G4-T4-04-02-Q9: Choose one
+
+|                               | Afrikaans                                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Ons sien iets in die water.' Watter sin is die ontkenning?                                                 |
+| Option a                      | Ons sien iets in die water nie.                                                                             |
+| Option b                      | Ons sien niks in die water.                                                                                 |
+| Option c ✔                    | Ons sien niks in die water nie.                                                                             |
+| Option d                      | Ons sien 'n vis in die water.                                                                               |
+| Answer                        | Ons sien niks in die water nie.                                                                             |
+| Hint                          | 'Iets' het sy eie nee-woord. Kyk dan hoe die sin eindig.                                                    |
+| Why (after answering)         | 'Iets' word 'niks', en 'nie' sluit die sin.                                                                 |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.              |
+| Mix-up if a: NEGATION_WORD    | Gebruik nie die ontkenningswoord wat by die sin pas nie (bv. altyd - nooit, iemand - niemand, iets - niks). |
+
+### AFRFAL-G4-T4-04-02-Q10: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | 'Is die winkel ver?' Watter ontkennende antwoord is volledig?                                  |
+| Option a                      | Nee, die winkel is nie ver.                                                                    |
+| Option b ✔                    | Nee, die winkel is nie ver nie.                                                                |
+| Option c                      | Nee, die winkel is ver nie.                                                                    |
+| Option d                      | Ja, die winkel is baie ver.                                                                    |
+| Answer                        | Nee, die winkel is nie ver nie.                                                                |
+| Hint                          | Kyk na die deel ná die komma. Is dit 'n volledige sin met nee?                                 |
+| Why (after answering)         | Ná 'nee' het die sin nog steeds twee 'nie's nodig.                                             |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRFAL-G4-T4-04-02-Q11: Choose one
+
+|                               | Afrikaans                                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Die trein is altyd vol.' Watter sin is die ontkenning?                                                     |
+| Option a                      | Die trein is nooit vol.                                                                                     |
+| Option b                      | Die trein is altyd vol nie.                                                                                 |
+| Option c                      | Die trein is soms nog vol.                                                                                  |
+| Option d ✔                    | Die trein is nooit vol nie.                                                                                 |
+| Answer                        | Die trein is nooit vol nie.                                                                                 |
+| Hint                          | Watter nee-woord pas by 'altyd'? Is die sin dan klaar?                                                      |
+| Why (after answering)         | 'Altyd' word 'nooit', en 'nie' sluit die sin.                                                               |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.              |
+| Mix-up if b: NEGATION_WORD    | Gebruik nie die ontkenningswoord wat by die sin pas nie (bv. altyd - nooit, iemand - niemand, iets - niks). |
+
+### AFRFAL-G4-T4-04-02-Q12: Choose one
+
+|                            | Afrikaans                                                                                                   |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                   | 'Die glas is leeg.' Watter ontkennende sin sê dieselfde?                                                    |
+| Option a ✔                 | Daar is niks in die glas nie.                                                                               |
+| Option b                   | Daar is niemand in die glas nie.                                                                            |
+| Option c                   | Daar is nog melk in die glas.                                                                               |
+| Option d                   | Daar is niks langs die glas nie.                                                                            |
+| Answer                     | Daar is niks in die glas nie.                                                                               |
+| Hint                       | Dink aan goed, nie aan mense nie. Waar kyk ons?                                                             |
+| Why (after answering)      | Leeg beteken daar is geen goed binne-in nie: niks ... nie. 'Niemand' is vir mense.                          |
+| Mix-up if b: NEGATION_WORD | Gebruik nie die ontkenningswoord wat by die sin pas nie (bv. altyd - nooit, iemand - niemand, iets - niks). |
 
 ## AFRFAL-G4-T4-04-03
 

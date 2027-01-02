@@ -48,8 +48,10 @@ export const MORE_IDEAS_EN: WordLesson[] = [
         "Then its nose would point north all the time. Halfway, it would walk backwards.",
       ),
     ]),
-    tell("The Moon moves like that horse. Its trip around us takes about four weeks."),
-    tell("Now you. Think of the horse: how long does one full turn of the Moon take?"),
+    tell(
+      "The Moon goes round us as the horse goes round the track. One trip takes about four weeks.",
+    ),
+    tell("Now you. What does the horse's body do in one round? Is the Moon different?"),
   ),
   idea(
     "idea-moon-orbit",
@@ -296,5 +298,23 @@ export const MORE_IDEAS_EN: WordLesson[] = [
       card("both, for they look alike", false, "Looks can fool you. Ask about the bones inside."),
     ]),
     tell("Now you. What it looks like does not count. Is there a backbone inside?"),
+  ),
+  idea(
+    "idea-day-length",
+    "A shop opens at 08:00 and shuts at 17:00. How can a day be like a shop?",
+    tell(
+      "Sunrise opens the day and sunset shuts it. So count the hours in between.",
+      "shop: 08:00 → 17:00, 9 hours open",
+    ),
+    tryOut("Now the shop opens later and shuts earlier. What happens to its open hours?", [
+      card("It is open for fewer hours.", true, "Yes. You lose a bit at both ends."),
+      card("Nothing changes.", false, "Try it: from 09:00 to 16:00. Count again."),
+    ]),
+    tell(
+      "Now think of your own days, first in a cold month and then in a hot one.",
+      "When do you switch on the lights at home?",
+      "Is it light when you wake up?",
+    ),
+    tell("Now you. When does the Sun open the day, and when does it shut it?"),
   ),
 ];

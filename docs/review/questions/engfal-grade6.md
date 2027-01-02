@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade6.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-284 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+296 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28g: English First Additional Language Grade 6, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c), in simpler English than Home Language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1552,6 +1552,64 @@ The gap is shown as `___`.
 | Why (after answering)            | True. It is an idiom. It means heavy rain, not real animals falling from the sky. |
 | Mix-up if false: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.       |
 
+### ENGFAL-G6-T1-04-03-Q9: Word bank
+
+|                                  | English                                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | Take a torch with you ___ the road is dark.                                                                                |
+| Option a                         | or                                                                                                                         |
+| Option b ✔                       | because                                                                                                                    |
+| Option c                         | but                                                                                                                        |
+| Answer                           | because                                                                                                                    |
+| Hint                             | What does the second part tell you about the torch?                                                                        |
+| Why (after answering)            | The dark road is the reason for the torch. 'Because' brings a reason.                                                      |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+| Mix-up if c: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T1-04-03-Q10: Word bank
+
+|                                  | English                                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | You can pay now ___ on Friday.                                                                                             |
+| Option a                         | so                                                                                                                         |
+| Option b                         | because                                                                                                                    |
+| Option c ✔                       | or                                                                                                                         |
+| Answer                           | or                                                                                                                         |
+| Hint                             | How many times must you pay? You get two days to think about.                                                              |
+| Why (after answering)            | You pay only once and choose the day. 'Or' gives a choice.                                                                 |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T1-04-03-Q11: Choose one
+
+|                                        | English                                                                                                  |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                               | Change to indirect speech: My sister said, "I live near the station."                                    |
+| Option a                               | My sister said that I live near the station.                                                             |
+| Option b ✔                             | My sister said that she lived near the station.                                                          |
+| Option c                               | My sister said, I was living near the station.                                                           |
+| Answer                                 | My sister said that she lived near the station.                                                          |
+| Hint                                   | Who is 'I' here? And do you need the comma when you tell it yourself?                                    |
+| Why (after answering)                  | 'I' is my sister, so it becomes 'she'. 'Live' moves back to 'lived', and there is no comma after 'said'. |
+| Mix-up if a: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech.      |
+
+### ENGFAL-G6-T1-04-03-Q12: Choose one
+
+|                                        | English                                                                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                               | Change to indirect speech: My uncle said, "I need a hammer."                                        |
+| Option a                               | My uncle said, I was needing a hammer.                                                              |
+| Option b                               | My uncle said that I need a hammer.                                                                 |
+| Option c ✔                             | My uncle said that he needed a hammer.                                                              |
+| Answer                                 | My uncle said that he needed a hammer.                                                              |
+| Hint                                   | Check two words: the one for the speaker, and the verb.                                             |
+| Why (after answering)                  | 'I' is my uncle, so it becomes 'he'. The verb moves one step back: 'need' becomes 'needed'.         |
+| Mix-up if b: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech. |
+
 ## ENGFAL-G6-T1-04-04
 
 ### ENGFAL-G6-T1-04-04-Q1: Word bank
@@ -1697,6 +1755,38 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G6-T1-04-04-Q10: Word bank
+
+|                                  | English                                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | Stir the paint ___ it is smooth.                                                                                           |
+| Option a ✔                       | until                                                                                                                      |
+| Option b                         | but                                                                                                                        |
+| Option c                         | or                                                                                                                         |
+| Answer                           | until                                                                                                                      |
+| Hint                             | The second part tells you when you can stop.                                                                               |
+| Why (after answering)            | You keep stirring, and you stop when the paint is smooth. 'Until' shows when something ends.                               |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+| Mix-up if c: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T1-04-04-Q11: Word bank
+
+|                                  | English                                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | There was no chalk, ___ Mr Adams wrote on a big sheet of paper.                                                            |
+| Option a                         | because                                                                                                                    |
+| Option b                         | or                                                                                                                         |
+| Option c ✔                       | so                                                                                                                         |
+| Answer                           | so                                                                                                                         |
+| Hint                             | What happened first, and what happened then?                                                                               |
+| Why (after answering)            | No chalk came first. Writing on paper was the result, and 'so' brings a result.                                            |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G6-T1-04-05
 
 ### ENGFAL-G6-T1-04-05-Q1: Match
@@ -1814,6 +1904,91 @@ The gap is shown as `___`.
 | Hint                                | Does the sentence ask something, or tell someone to do something?                                                     |
 | Why (after answering)               | False. It tells someone to do something, so it is a command. A question asks something and ends with a question mark. |
 | Mix-up if true: SENTENCE_TYPE_MIXED | Mixes up statements, questions and commands.                                                                          |
+
+### ENGFAL-G6-T1-04-05-Q9: Word bank
+
+|                                  | English                                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | The film was very long, ___ nobody got bored.                                                                              |
+| Option a                         | so                                                                                                                         |
+| Option b ✔                       | but                                                                                                                        |
+| Option c                         | because                                                                                                                    |
+| Answer                           | but                                                                                                                        |
+| Hint                             | What do you expect people to feel in a very long film?                                                                     |
+| Why (after answering)            | You expect people to get bored, but they did not. 'But' shows something you do not expect.                                 |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+| Mix-up if c: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T1-04-05-Q10: Word bank
+
+|                                  | English                                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | Speak softly ___ the baby can sleep.                                                                                       |
+| Option a                         | but                                                                                                                        |
+| Option b                         | or                                                                                                                         |
+| Option c ✔                       | so that                                                                                                                    |
+| Answer                           | so that                                                                                                                    |
+| Hint                             | Why must you speak softly? Is the second part a wish or a surprise?                                                        |
+| Why (after answering)            | The sleeping baby is what you hope for. 'So that' brings the purpose.                                                      |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T1-04-05-Q11: Choose one
+
+|                                        | English                                                                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                               | Change to reported speech: The twins said to Mrs Botha, "We are hungry."                            |
+| Option a ✔                             | The twins said to Mrs Botha that they were hungry.                                                  |
+| Option b                               | The twins said to Mrs Botha that we are hungry.                                                     |
+| Option c                               | The twins said to Mrs Botha that they was hungry.                                                   |
+| Answer                                 | The twins said to Mrs Botha that they were hungry.                                                  |
+| Hint                                   | Are you one of the twins? Then move the verb back in time.                                          |
+| Why (after answering)                  | 'We' means the twins, so it becomes 'they'. 'Are' becomes 'were', because 'they' is more than one.  |
+| Mix-up if b: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech. |
+| Mix-up if c: SUBJECT_VERB_AGREEMENT    | Uses a singular verb with a plural subject, or a plural verb with a singular subject.               |
+
+### ENGFAL-G6-T1-04-05-Q12: Choose one
+
+|                                        | English                                                                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                               | Change to reported speech: Aunt Rose said, "I will sell my eggs on Friday."                         |
+| Option a                               | Aunt Rose said that I will sell my eggs on Friday.                                                  |
+| Option b ✔                             | Aunt Rose said that she would sell her eggs on Friday.                                              |
+| Option c                               | Aunt Rose said that she would be selling my eggs on Friday.                                         |
+| Answer                                 | Aunt Rose said that she would sell her eggs on Friday.                                              |
+| Hint                                   | Two words show whose eggs they are and who sells them. Check both, and then the verb.               |
+| Why (after answering)                  | 'I' becomes 'she' and 'my' becomes 'her'. 'Will' moves back to 'would'.                             |
+| Mix-up if a: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech. |
+
+### ENGFAL-G6-T1-04-05-Q13: Choose one
+
+|                                        | English                                                                                                 |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Question                               | Change to reported speech: Grandpa said, "I have my glasses."                                           |
+| Option a                               | Grandpa said that he had my glasses.                                                                    |
+| Option b                               | Grandpa said that I have my glasses.                                                                    |
+| Option c ✔                             | Grandpa said that he had his glasses.                                                                   |
+| Answer                                 | Grandpa said that he had his glasses.                                                                   |
+| Hint                                   | Whose glasses are they? Look at every word that points to the speaker.                                  |
+| Why (after answering)                  | The glasses belong to Grandpa, so 'my' becomes 'his'. 'I' becomes 'he', and 'have' moves back to 'had'. |
+| Mix-up if b: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech.     |
+
+### ENGFAL-G6-T1-04-05-Q14: Choose one
+
+|                                        | English                                                                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                               | Change to reported speech: The girls said to Mr Botha, "We can swim."                               |
+| Option a ✔                             | The girls said to Mr Botha that they could swim.                                                    |
+| Option b                               | The girls said to Mr Botha that we can swim.                                                        |
+| Option c                               | The girls said to Mr Botha that we were able to swim.                                               |
+| Answer                                 | The girls said to Mr Botha that they could swim.                                                    |
+| Hint                                   | You are the messenger, not one of the girls. What does 'we' become?                                 |
+| Why (after answering)                  | 'We' means the girls, so it becomes 'they'. 'Can' moves back to 'could'.                            |
+| Mix-up if b: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech. |
 
 ## ENGFAL-G6-T2-02-01
 

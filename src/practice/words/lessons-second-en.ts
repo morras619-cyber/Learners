@@ -133,7 +133,7 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
     tell(
       "And these lead somewhere else again.",
       "Phone me when ... → the moment to do it",
-      "I save money so that ... → what I hope to reach",
+      "I whisper so that ... → what I hope to reach",
       "He went swimming although ... → what could have stopped him",
     ),
     tell("Now you. Read up to the gap with each word. What must come next?"),
@@ -344,19 +344,19 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
     tell("Heat is not a ball. It is energy. Only the way it gets there is like the ball."),
     tell("Now you. Is the heat handed over, carried across, or thrown across?"),
   ],
-  "Why is it hot in South Africa in January, but cold in France?": [
+  "Why is it hot in South Africa in February, but cool in August?": [
     tell(
       "Another way: lay paper flat. Shine a torch straight down on it. Then tilt the torch.",
       "Straight down: a small, bright circle",
       "Tilted: a long, weak patch",
     ),
-    tryOut("In January our half leans towards the Sun. Which patch is like our light then?", [
+    tryOut("In February our half leans towards the Sun. Which patch is like our light then?", [
       card(
         "the small, bright circle",
         true,
         "Yes. The same light on less ground, so it heats more.",
       ),
-      card("the long, weak patch", false, "That is how the light falls on France in January."),
+      card("the long, weak patch", false, "That is how the light falls on us in August."),
     ]),
     tell("Now you. Is the light there like the small circle, or like the long patch?"),
   ],
@@ -380,13 +380,15 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
     tell("Now you. Which one is hotter? That is your full jar. When will it stop?"),
   ],
   "Does a pencil pull on you?": [
-    tryOut("Another way: go to Mars. There is almost no air, but a dropped stone falls. Why?", [
-      card("The air pushes it down.", false, "There is almost no air on Mars."),
-      card("Mars pulls it.", true, "Yes. Mars has mass, so it pulls."),
-      card("Nothing pulls it.", false, "Then it would just stay where you let go."),
-    ]),
+    tryOut(
+      "Another way: stand on a bathroom scale on Mars. It shows less than here. What pulls you down?",
+      [
+        card("Mars itself", true, "Yes. Mars has mass, so it pulls."),
+        card("nothing", false, "Then the scale would show 0."),
+      ],
+    ),
     tell(
-      "The stone falls more slowly there than here.",
+      "So Mars pulls you less than the Earth does. Look at the mass.",
       "Mars: less mass, a weaker pull",
       "The Earth: more mass, a stronger pull",
       "A pencil: very little mass, a pull you cannot feel",

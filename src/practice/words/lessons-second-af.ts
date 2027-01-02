@@ -138,6 +138,32 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     ]),
     tell("Nou jy. Maak van jou sin 'n vraag. Antwoord dan met nee."),
   ],
+  "Almal is uit die huis. Watter ontkennende sin sê dieselfde?": [
+    see(
+      ["Almal is uit die huis."],
+      "Nog 'n manier: maak 'n prentjie in jou kop van die eerste sin. Wie sien jy binne?",
+      [
+        card("geen mens nie", true, "Ja. Die kamers is stil. Dit is wat 'niemand' sê."),
+        card("net een mens", false, "'Almal' is uit. Daar bly nie eens een agter nie."),
+      ],
+    ),
+    tell("Nou jy. Watter sin pas by presies dieselfde prentjie?"),
+  ],
+  "Dit is ons bal. Die bal is ___.": [
+    tryOut(
+      "Nog 'n manier: toets met 'n naam.",
+      [
+        card("Hanna se", false, "Hanna se wat? Dit soek nog 'n ding."),
+        card("Hanna s'n", true, "Dit kan alleen staan."),
+      ],
+      "Die bal is ___.",
+    ),
+    tell("Nou jy. Pas 'se' of 's'n' in jou gaping? Kies dan die woord wat dieselfde werk doen."),
+  ],
+  "Die kind ___ skoen weg is, huil.": [
+    tell("Nog 'n manier: maak twee sinne.", "Die kind huil.", "Die kind [se] skoen is weg."),
+    tell("Nou jy. Staan daar 'se' in jou tweede sin? Dan pas 'wie se'."),
+  ],
   "Wie vra, en wie vertel?": [
     tryOut("Nog 'n manier: probeer antwoord. Op watter een kan jy antwoord?", [
       card("Wanneer eet ons", true, "Ek kan sê: om een. Dit vra dus."),
@@ -244,19 +270,19 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     ),
     tell("Nou jy. Word die hitte aangegee, deur iets saamgedra, of oorgegooi?"),
   ],
-  "Hoekom is dit in Januarie warm in Suid-Afrika, maar koud in Frankryk?": [
+  "Hoekom is dit in Februarie warm in Suid-Afrika, maar koel in Augustus?": [
     tell(
       "Nog 'n manier: sit papier plat neer. Skyn met 'n flits reguit af daarop, en dan skuins.",
       "Reguit af: 'n klein, helder kol",
       "Skuins: 'n lang, flou kol",
     ),
-    tryOut("In Januarie leun ons helfte na die Son toe. Watter kol is soos ons lig?", [
+    tryOut("In Februarie leun ons helfte na die Son toe. Watter kol is soos ons lig?", [
       card(
         "die klein, helder kol",
         true,
         "Ja. Dieselfde lig op minder grond, dus word dit warmer.",
       ),
-      card("die lang, flou kol", false, "So val die lig in Januarie op Frankryk."),
+      card("die lang, flou kol", false, "So val die lig in Augustus op ons."),
     ]),
     tell("Nou jy. Is die lig daar soos die klein kol, of soos die lang kol?"),
   ],
@@ -276,13 +302,15 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     tell("Nou jy. Watter een is warmer? Dit is jou vol fles. Wanneer sal dit ophou?"),
   ],
   "Trek 'n potlood aan jou?": [
-    tryOut("Nog 'n manier: gaan na Mars. Daar is amper geen lug nie, maar 'n klip val. Hoekom?", [
-      card("Die lug druk dit af.", false, "Daar is amper geen lug op Mars nie."),
-      card("Mars trek dit aan.", true, "Ja. Mars het massa, dus trek dit."),
-      card("Niks trek dit nie.", false, "Dan sou dit bly waar jy dit los."),
-    ]),
+    tryOut(
+      "Nog 'n manier: staan op Mars op 'n badkamerskaal. Dit wys minder as hier. Wat trek jou ondertoe?",
+      [
+        card("Mars self", true, "Ja. Mars het massa, dus trek dit."),
+        card("niks", false, "Dan sou die skaal 0 wys."),
+      ],
+    ),
     tell(
-      "Die klip val daar stadiger as hier.",
+      "Mars trek jou dus swakker as die Aarde. Kyk na die massa.",
       "Mars: minder massa, 'n swakker trekkrag",
       "Die Aarde: meer massa, 'n sterker trekkrag",
       "'n Potlood: baie min massa, jy voel die trekkrag nie",

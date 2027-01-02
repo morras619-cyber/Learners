@@ -207,6 +207,15 @@ This needs no change to the database structure and no change to stored rows. It 
 | --------------------- | ----------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | AFRFAL-G1-T2-02-22-Q2 | AFRFAL-G1-T2-02-22-Q2v2 | marking | More than one right answer: 'Ben is groot' and 'Ben is bly' are also good sentences; in the new sentence only 'jammer' fits. |
 
+## Added later the same day
+
+One more, found while the lessons of Technology were read. It is not part of the 54 above. Its old answers stay in the history and no longer
+count in conclusions.
+
+| Old question        | New                   | Kind      | What was wrong                                                                                                                                                           |
+| ------------------- | --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TECH-G7-T4-05-01-Q1 | TECH-G7-T4-05-01-Q1v2 | ambiguous | The question asked about 'the scenario', but no scenario was shown, so a child could not know that six people need the shelter; the new question tells the story itself. |
+
 ## 4. For a teacher or first-language reader
 
 - **AFRFAL-G5-T3-04-01-Q6 and AFRHL-G4-T4-04-03-Q6:** is _bedde_ an accepted plural of _bed_ in any sense? If not, both questions stay. If so, both replacements

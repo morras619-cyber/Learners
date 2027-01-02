@@ -20,7 +20,8 @@ export const GRAMMAR_KINDS = [
   "small-form",
   "word-order",
 ] as const;
-export type GrammarKind = (typeof GRAMMAR_KINDS)[number];
+/** Making a question is a skill of its own, in both languages (kinds-usage.ts has the English). */
+export type GrammarKind = (typeof GRAMMAR_KINDS)[number] | "make-question";
 type Found = { kind: GrammarKind; ask: string } | null;
 
 const lower = (s: string) => s.toLocaleLowerCase("en").trim();
@@ -168,7 +169,7 @@ export function grammarAsk(q: Ask, bare: string): Found {
     return way ? { kind: "small-form", ask: way } : null;
   }
   if (one && /\bvraag(vorm|sin)\b/.test(bare) && /\?$/.test(right) && !/\bsoort\b/.test(bare))
-    return { kind: "word-order", ask: "question" };
+    return { kind: "make-question", ask: "question" };
   if ((one || tf) && /\bwoordorde\b/.test(bare)) {
     const asked = tf ? lower(/['"‘“](.+?)['"’”]/.exec(q.prompt)?.[1] ?? "") : right;
     if (/\bomdat\b/.test(asked)) return null;

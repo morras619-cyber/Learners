@@ -121,7 +121,10 @@ describe("the exact difficulty", () => {
         "Gister ons het gespeel.",
       ]),
     ],
-    ["word-order question", ask("af", "Maak 'n vraagsin van: Sy lees.", ["Lees sy?", "Sy lees?"])],
+    [
+      "make-question question",
+      ask("af", "Maak 'n vraagsin van: Sy lees.", ["Lees sy?", "Sy lees?"]),
+    ],
   ])("%s", (want, q) => {
     const found = languageAsk(q);
     expect(`${found?.kind} ${found?.ask}`).toBe(want);
@@ -163,11 +166,11 @@ describe("the exact difficulty", () => {
 
 describe("next to the questions children get", () => {
   const lessons = [...GRAMMAR_LESSONS_EN, ...GRAMMAR_LESSONS_AF];
+  // Making a question is shared with kinds-usage.ts; its Afrikaans lesson is one of these.
+  const kinds: readonly string[] = [...GRAMMAR_KINDS, "make-question"];
   const found = askedQuestions(process.cwd())
     .map((q) => ({ q, ask: languageAsk(q) }))
-    .filter(
-      ({ q, ask }) => ask && (GRAMMAR_KINDS as readonly string[]).includes(wordKind(q) ?? ""),
-    );
+    .filter(({ q, ask }) => ask && kinds.includes(wordKind(q) ?? ""));
 
   it("knows many of them, and each has a lesson that does not give its answer away", () => {
     expect(found.length).toBeGreaterThan(150);

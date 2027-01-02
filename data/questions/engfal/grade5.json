@@ -1610,6 +1610,66 @@
       }
     },
     {
+      "id": "ENGFAL-G5-T1-04-02-Q9",
+      "objective": "ENGFAL-G5-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday my brother ___ his lunch at home.",
+        "options": {
+          "a": "forgets",
+          "b": "forgot",
+          "c": "will forget"
+        },
+        "hint": "Which word tells you when? Is that day over?",
+        "why": "'Yesterday' is over. 'Forget' changes inside: its past form is 'forgot'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T1-04-02-Q10",
+      "objective": "ENGFAL-G5-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last Tuesday the taxi ___ ten minutes late.",
+        "options": {
+          "a": "came",
+          "b": "comes",
+          "c": "will come"
+        },
+        "hint": "Find the time words. Did it happen already?",
+        "why": "Last Tuesday is over. The past form of 'come' is 'came'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T1-04-02-Q11",
+      "objective": "ENGFAL-G5-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last night the dogs ___ for a long time.",
+        "options": {
+          "a": "bark",
+          "b": "will bark",
+          "c": "barked"
+        },
+        "hint": "Is last night behind us or still to come?",
+        "why": "Last night is over. 'Bark' is a regular verb, so the past form gets -ed: 'barked'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G5-T1-04-03-Q1",
       "objective": "ENGFAL-G5-T1-04-03",
       "format": "match",
@@ -1764,6 +1824,50 @@
       }
     },
     {
+      "id": "ENGFAL-G5-T1-04-03-Q9",
+      "objective": "ENGFAL-G5-T1-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last week our teacher ___ us a new game.",
+        "options": {
+          "a": "taught",
+          "b": "teached",
+          "c": "teaches",
+          "d": "will teach"
+        },
+        "hint": "The time is over. Does every verb take -ed?",
+        "why": "Last week is over. 'Teach' has its own past form: 'taught'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VERB_FORM_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T1-04-03-Q10",
+      "objective": "ENGFAL-G5-T1-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday Grandpa ___ asleep in his chair.",
+        "options": {
+          "a": "falls",
+          "b": "falled",
+          "c": "will fall",
+          "d": "fell"
+        },
+        "hint": "The day before today is over. Think of the special past form.",
+        "why": "'Yesterday' needs the past. 'Fall' does not take -ed: we say 'fell'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "VERB_FORM_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G5-T1-04-04-Q1",
       "objective": "ENGFAL-G5-T1-04-04",
       "format": "word_bank",
@@ -1914,6 +2018,48 @@
       "answer": "false",
       "mixUps": {
         "true": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T1-04-04-Q9",
+      "objective": "ENGFAL-G5-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last month the workers ___ the road near our school.",
+        "options": {
+          "a": "close",
+          "b": "closed",
+          "c": "will close"
+        },
+        "hint": "Look at the first two words. Are they about the past or the future?",
+        "why": "Last month is over, and 'closed' is the past form of 'close'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T1-04-04-Q10",
+      "objective": "ENGFAL-G5-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday our neighbours ___ us some lemons.",
+        "options": {
+          "a": "gived",
+          "b": "will give",
+          "c": "gave",
+          "d": "give"
+        },
+        "hint": "When did we get the lemons? This verb has its own past form.",
+        "why": "'Yesterday' is over. The past form of 'give' is 'gave'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "VERB_FORM_MIXED",
+        "b": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
       }
     },
     {
@@ -2863,6 +3009,26 @@
       }
     },
     {
+      "id": "ENGFAL-G5-T2-04-01-Q9",
+      "objective": "ENGFAL-G5-T2-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yuck, this milk is sour ___",
+        "options": {
+          "a": "?",
+          "b": "!",
+          "c": ","
+        },
+        "hint": "Say it as if you have just tasted the milk. What do people hear in your voice?",
+        "why": "Somebody bursts out with a strong feeling here. A strong feeling gets an exclamation mark."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "PUNCTUATION_MIXED",
+        "c": "PUNCTUATION_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G5-T2-04-02-Q1",
       "objective": "ENGFAL-G5-T2-04-02",
       "format": "word_bank",
@@ -3263,6 +3429,66 @@
       }
     },
     {
+      "id": "ENGFAL-G5-T2-04-03-Q11",
+      "objective": "ENGFAL-G5-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence gives a command?",
+        "options": {
+          "a": "Bring your pencils to the front.",
+          "b": "The new pencils are at the front.",
+          "c": "We all need a pencil for this work."
+        },
+        "hint": "After which one would you stand up and do something?",
+        "why": "'Bring' tells you what you must do. The others only tell you something."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SENTENCE_TYPE_MIXED",
+        "c": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T2-04-03-Q12",
+      "objective": "ENGFAL-G5-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The marks at the end are gone. Which one is a statement?",
+        "options": {
+          "a": "Can the librarian help us",
+          "b": "Ask the librarian to help you",
+          "c": "The librarian can help us"
+        },
+        "hint": "After which one do you only say: 'Oh, I see'?",
+        "why": "'The librarian can help us' just tells you something. The first one asks, and the second one tells you what to do."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SENTENCE_TYPE_MIXED",
+        "b": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T2-04-03-Q13",
+      "objective": "ENGFAL-G5-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The marks at the end are gone. Which one is a question?",
+        "options": {
+          "a": "I know where she put the map",
+          "b": "Where did she put the map",
+          "c": "Put the map where she can see it"
+        },
+        "hint": "The word 'where' is in all of them. Which one waits for an answer?",
+        "why": "You must name a place to answer the second one. The first one tells, and the last one gives a command."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SENTENCE_TYPE_MIXED",
+        "c": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G5-T2-04-04-Q1",
       "objective": "ENGFAL-G5-T2-04-04",
       "format": "choose_one",
@@ -3416,6 +3642,37 @@
       "mixUps": {
         "false": "TENSE_MIXED"
       }
+    },
+    {
+      "id": "ENGFAL-G5-T2-04-04-Q9",
+      "objective": "ENGFAL-G5-T2-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Why are the lights still on ___",
+        "options": {
+          "a": "!",
+          "b": ",",
+          "c": "?"
+        },
+        "hint": "Must the listener do something, feel something, or tell you something?",
+        "why": "Somebody must give a reason, so this is a question. It ends with a question mark."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PUNCTUATION_MIXED",
+        "b": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T2-04-04-Q10",
+      "objective": "ENGFAL-G5-T2-04-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'I asked her when the shop opens' needs a question mark at the end.",
+        "hint": "Does the speaker want an answer from you now, or tell you what happened?",
+        "why": "The speaker only tells you what happened. Nobody has to answer, so it ends with a full stop."
+      },
+      "answer": "false"
     },
     {
       "id": "ENGFAL-G5-T3-02-01-Q1",

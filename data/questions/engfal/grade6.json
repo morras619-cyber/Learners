@@ -1776,6 +1776,84 @@
       }
     },
     {
+      "id": "ENGFAL-G6-T1-04-03-Q9",
+      "objective": "ENGFAL-G6-T1-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Take a torch with you ___ the road is dark.",
+        "options": {
+          "a": "or",
+          "b": "because",
+          "c": "but"
+        },
+        "hint": "What does the second part tell you about the torch?",
+        "why": "The dark road is the reason for the torch. 'Because' brings a reason."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "c": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-03-Q10",
+      "objective": "ENGFAL-G6-T1-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "You can pay now ___ on Friday.",
+        "options": {
+          "a": "so",
+          "b": "because",
+          "c": "or"
+        },
+        "hint": "How many times must you pay? You get two days to think about.",
+        "why": "You pay only once and choose the day. 'Or' gives a choice."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "b": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-03-Q11",
+      "objective": "ENGFAL-G6-T1-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to indirect speech: My sister said, \"I live near the station.\"",
+        "options": {
+          "a": "My sister said that I live near the station.",
+          "b": "My sister said that she lived near the station.",
+          "c": "My sister said, I was living near the station."
+        },
+        "hint": "Who is 'I' here? And do you need the comma when you tell it yourself?",
+        "why": "'I' is my sister, so it becomes 'she'. 'Live' moves back to 'lived', and there is no comma after 'said'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "REPORTED_SPEECH_UNCHANGED"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-03-Q12",
+      "objective": "ENGFAL-G6-T1-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to indirect speech: My uncle said, \"I need a hammer.\"",
+        "options": {
+          "a": "My uncle said, I was needing a hammer.",
+          "b": "My uncle said that I need a hammer.",
+          "c": "My uncle said that he needed a hammer."
+        },
+        "hint": "Check two words: the one for the speaker, and the verb.",
+        "why": "'I' is my uncle, so it becomes 'he'. The verb moves one step back: 'need' becomes 'needed'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "b": "REPORTED_SPEECH_UNCHANGED"
+      }
+    },
+    {
       "id": "ENGFAL-G6-T1-04-04-Q1",
       "objective": "ENGFAL-G6-T1-04-04",
       "format": "word_bank",
@@ -1959,6 +2037,46 @@
       }
     },
     {
+      "id": "ENGFAL-G6-T1-04-04-Q10",
+      "objective": "ENGFAL-G6-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Stir the paint ___ it is smooth.",
+        "options": {
+          "a": "until",
+          "b": "but",
+          "c": "or"
+        },
+        "hint": "The second part tells you when you can stop.",
+        "why": "You keep stirring, and you stop when the paint is smooth. 'Until' shows when something ends."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CONJUNCTION_MEANING",
+        "c": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-04-Q11",
+      "objective": "ENGFAL-G6-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "There was no chalk, ___ Mr Adams wrote on a big sheet of paper.",
+        "options": {
+          "a": "because",
+          "b": "or",
+          "c": "so"
+        },
+        "hint": "What happened first, and what happened then?",
+        "why": "No chalk came first. Writing on paper was the result, and 'so' brings a result."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "b": "CONJUNCTION_MEANING"
+      }
+    },
+    {
       "id": "ENGFAL-G6-T1-04-05-Q1",
       "objective": "ENGFAL-G6-T1-04-05",
       "format": "match",
@@ -2118,6 +2236,123 @@
       "answer": "false",
       "mixUps": {
         "true": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-05-Q9",
+      "objective": "ENGFAL-G6-T1-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The film was very long, ___ nobody got bored.",
+        "options": {
+          "a": "so",
+          "b": "but",
+          "c": "because"
+        },
+        "hint": "What do you expect people to feel in a very long film?",
+        "why": "You expect people to get bored, but they did not. 'But' shows something you do not expect."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "c": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-05-Q10",
+      "objective": "ENGFAL-G6-T1-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Speak softly ___ the baby can sleep.",
+        "options": {
+          "a": "but",
+          "b": "or",
+          "c": "so that"
+        },
+        "hint": "Why must you speak softly? Is the second part a wish or a surprise?",
+        "why": "The sleeping baby is what you hope for. 'So that' brings the purpose."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "b": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-05-Q11",
+      "objective": "ENGFAL-G6-T1-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to reported speech: The twins said to Mrs Botha, \"We are hungry.\"",
+        "options": {
+          "a": "The twins said to Mrs Botha that they were hungry.",
+          "b": "The twins said to Mrs Botha that we are hungry.",
+          "c": "The twins said to Mrs Botha that they was hungry."
+        },
+        "hint": "Are you one of the twins? Then move the verb back in time.",
+        "why": "'We' means the twins, so it becomes 'they'. 'Are' becomes 'were', because 'they' is more than one."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "REPORTED_SPEECH_UNCHANGED",
+        "c": "SUBJECT_VERB_AGREEMENT"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-05-Q12",
+      "objective": "ENGFAL-G6-T1-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to reported speech: Aunt Rose said, \"I will sell my eggs on Friday.\"",
+        "options": {
+          "a": "Aunt Rose said that I will sell my eggs on Friday.",
+          "b": "Aunt Rose said that she would sell her eggs on Friday.",
+          "c": "Aunt Rose said that she would be selling my eggs on Friday."
+        },
+        "hint": "Two words show whose eggs they are and who sells them. Check both, and then the verb.",
+        "why": "'I' becomes 'she' and 'my' becomes 'her'. 'Will' moves back to 'would'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "REPORTED_SPEECH_UNCHANGED"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-05-Q13",
+      "objective": "ENGFAL-G6-T1-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to reported speech: Grandpa said, \"I have my glasses.\"",
+        "options": {
+          "a": "Grandpa said that he had my glasses.",
+          "b": "Grandpa said that I have my glasses.",
+          "c": "Grandpa said that he had his glasses."
+        },
+        "hint": "Whose glasses are they? Look at every word that points to the speaker.",
+        "why": "The glasses belong to Grandpa, so 'my' becomes 'his'. 'I' becomes 'he', and 'have' moves back to 'had'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "b": "REPORTED_SPEECH_UNCHANGED"
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-05-Q14",
+      "objective": "ENGFAL-G6-T1-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to reported speech: The girls said to Mr Botha, \"We can swim.\"",
+        "options": {
+          "a": "The girls said to Mr Botha that they could swim.",
+          "b": "The girls said to Mr Botha that we can swim.",
+          "c": "The girls said to Mr Botha that we were able to swim."
+        },
+        "hint": "You are the messenger, not one of the girls. What does 'we' become?",
+        "why": "'We' means the girls, so it becomes 'they'. 'Can' moves back to 'could'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "REPORTED_SPEECH_UNCHANGED"
       }
     },
     {

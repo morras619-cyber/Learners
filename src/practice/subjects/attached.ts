@@ -3,6 +3,7 @@
  * 2026. The `read` prints come from `scripts/review/subject-lessons.ts --print`: change one only after
  * reading the changed question next to its lesson. See index.ts.
  */
+import type { LeverAlone } from "./lever-lessons";
 import type { EnergyOptions, PathOptions } from "./circuit-lessons";
 import type { TownOptions } from "./map-lessons";
 
@@ -18,7 +19,7 @@ export type Attached = { read: { en: string; af: string } } & (
   | { kind: "budget"; stall?: true }
   | { kind: "lever" }
   | { kind: "food" }
-  | { kind: "leverClass"; own: "broom" | "suitcase" }
+  | { kind: "leverClass"; own: LeverAlone }
 );
 
 export const ATTACHED: Record<string, Attached> = {
@@ -378,7 +379,7 @@ export const ATTACHED: Record<string, Attached> = {
   },
   "TECH-G7-T1-02-02-Q5": {
     kind: "leverClass",
-    own: "suitcase",
+    own: "count",
     read: { en: "0727a464cca5dfcf", af: "5d14fd867c04a88c" },
   },
 

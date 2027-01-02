@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade6.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-268 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+274 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28a: English Home Language Grade 6, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1275,6 +1275,72 @@ The gap is shown as `___`.
 | Mix-up if c: SYLLABLE_SPLIT_MIXED | Splits a word between letters that belong to the same syllable.                                     |
 | Mix-up if d: SYLLABLE_SPLIT_MIXED | Splits a word between letters that belong to the same syllable.                                     |
 
+### ENGHL-G6-T1-04-01-Q9: Word bank
+
+|                                  | English                                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                         | Last Monday the principal ___ about the school garden.                                     |
+| Option a                         | speaks                                                                                     |
+| Option b                         | speaked                                                                                    |
+| Option c ✔                       | spoke                                                                                      |
+| Option d                         | will speak                                                                                 |
+| Answer                           | spoke                                                                                      |
+| Hint                             | Which words set the time? Check whether the verb is regular.                               |
+| Why (after answering)            | Last Monday is over, so the simple past is needed. 'Speak' has its own past form: 'spoke'. |
+| Mix-up if a: TENSE_MIXED         | Uses the wrong tense for the time the sentence talks about.                                |
+| Mix-up if b: IRREGULAR_PAST_RULE | Adds -ed to a verb that has its own past form ('catched' instead of 'caught').             |
+| Mix-up if d: TENSE_MIXED         | Uses the wrong tense for the time the sentence talks about.                                |
+
+The gap is shown as `___`.
+
+### ENGHL-G6-T1-04-01-Q10: Word bank
+
+|                          | English                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| Question                 | Next year the town ___ a new swimming pool.                                                |
+| Option a                 | built                                                                                      |
+| Option b ✔               | will build                                                                                 |
+| Option c                 | building                                                                                   |
+| Answer                   | will build                                                                                 |
+| Hint                     | Does the pool exist already? The verb must also be complete.                               |
+| Why (after answering)    | Next year still has to come. The simple future is 'will' and the plain verb: 'will build'. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                |
+
+The gap is shown as `___`.
+
+### ENGHL-G6-T1-04-01-Q11: Word bank
+
+|                                  | English                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------ |
+| Question                         | Yesterday Nadia ___ all her lines for the play.                                |
+| Option a ✔                       | knew                                                                           |
+| Option b                         | knows                                                                          |
+| Option c                         | knowed                                                                         |
+| Option d                         | will know                                                                      |
+| Answer                           | knew                                                                           |
+| Hint                             | Find the time word, then think about the special form of this verb.            |
+| Why (after answering)            | 'Yesterday' is over. The simple past of 'know' is 'knew'.                      |
+| Mix-up if b: TENSE_MIXED         | Uses the wrong tense for the time the sentence talks about.                    |
+| Mix-up if c: IRREGULAR_PAST_RULE | Adds -ed to a verb that has its own past form ('catched' instead of 'caught'). |
+| Mix-up if d: TENSE_MIXED         | Uses the wrong tense for the time the sentence talks about.                    |
+
+The gap is shown as `___`.
+
+### ENGHL-G6-T1-04-01-Q12: Word bank
+
+|                          | English                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| Question                 | Tomorrow the librarian ___ us how to find a book.                               |
+| Option a                 | showed                                                                          |
+| Option b                 | showing                                                                         |
+| Option c ✔               | will show                                                                       |
+| Answer                   | will show                                                                       |
+| Hint                     | Has the lesson in the library happened yet?                                     |
+| Why (after answering)    | 'Tomorrow' is in the future, so we need 'will' and the plain verb: 'will show'. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                     |
+
+The gap is shown as `___`.
+
 ## ENGHL-G6-T1-04-02
 
 ### ENGHL-G6-T1-04-02-Q1: Match
@@ -1397,6 +1463,39 @@ The gap is shown as `___`.
 | Answer                | arrive – depart; shallow – deep; generous – selfish                         |
 | Hint                  | An antonym means the opposite.                                              |
 | Why (after answering) | Arrive is the opposite of depart, shallow of deep, and generous of selfish. |
+
+### ENGHL-G6-T1-04-02-Q9: Word bank
+
+|                                  | English                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------ |
+| Question                         | Last night somebody ___ the garden gate open.                                  |
+| Option a                         | leaves                                                                         |
+| Option b ✔                       | left                                                                           |
+| Option c                         | leaved                                                                         |
+| Option d                         | will leave                                                                     |
+| Answer                           | left                                                                           |
+| Hint                             | Is last night over? Say the verb in that time.                                 |
+| Why (after answering)            | Last night is over. 'Leave' does not take -ed: its past form is 'left'.        |
+| Mix-up if a: TENSE_MIXED         | Uses the wrong tense for the time the sentence talks about.                    |
+| Mix-up if c: IRREGULAR_PAST_RULE | Adds -ed to a verb that has its own past form ('catched' instead of 'caught'). |
+| Mix-up if d: TENSE_MIXED         | Uses the wrong tense for the time the sentence talks about.                    |
+
+The gap is shown as `___`.
+
+### ENGHL-G6-T1-04-02-Q10: Word bank
+
+|                          | English                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| Question                 | Next Saturday the swimmers ___ from Durban.                                          |
+| Option a ✔               | will return                                                                          |
+| Option b                 | returned                                                                             |
+| Option c                 | returning                                                                            |
+| Answer                   | will return                                                                          |
+| Hint                     | Are the swimmers home already, or must we still wait?                                |
+| Why (after answering)    | Next Saturday still has to come, so we use 'will' and the plain verb: 'will return'. |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                          |
+
+The gap is shown as `___`.
 
 ## ENGHL-G6-T1-04-03
 

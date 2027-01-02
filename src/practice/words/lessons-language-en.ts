@@ -523,6 +523,7 @@ const timeVerb: WordLesson[] = [
       "cook → cook[ed]",
       "drink → dr[a]nk",
       "cut → cut",
+      "break → broke (but 'broken' needs a helper: has broken)",
     ),
     frame2: "___ we drank ginger beer.",
     days: [
@@ -990,7 +991,9 @@ const clauses: WordLesson = {
         "It breaks. 'And', 'but', 'or' and 'so' stay in the middle, between two equal parts: compound.",
       ),
     ]),
-    tell("Now you. Is there a joining word? Can it move to the front with its part?"),
+    tell(
+      "Now you. Does a joining word link two parts, each with a verb? Can it move to the front?",
+    ),
   ],
 };
 const whoDoes: WordLesson = {

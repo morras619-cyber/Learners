@@ -3629,6 +3629,122 @@
       }
     },
     {
+      "id": "AFRFAL-G6-T2-04-04-Q9",
+      "objective": "AFRFAL-G6-T2-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die meisie ___ tas oop is, soek haar pen.",
+        "options": {
+          "a": "wat",
+          "b": "wie se",
+          "c": "waar"
+        },
+        "hint": "Aan wie behoort die tas? Soek die woord wat dit wys.",
+        "why": "Die tas behoort aan die meisie. 'Wie se' wys dit."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "PRONOUN_QW_MIXED",
+        "c": "PRONOUN_QW_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-04-Q10",
+      "objective": "AFRFAL-G6-T2-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die bus ___ na Kimberley ry, is blou.",
+        "options": {
+          "a": "waar",
+          "b": "hy",
+          "c": "wat"
+        },
+        "hint": "Die gaping wys terug na 'die bus'. Is die bus die een wat iets doen?",
+        "why": "'Wat' wys terug na die bus self. Die bus ry."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PRONOUN_QW_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-04-Q11",
+      "objective": "AFRFAL-G6-T2-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die vriend vir ___ Anele wag, is laat.",
+        "options": {
+          "a": "wie",
+          "b": "waar",
+          "c": "hy"
+        },
+        "hint": "Kyk na die klein woord net voor die gaping. Gaan dit oor 'n mens of 'n plek?",
+        "why": "Ná 'vir' gebruik ons 'wie' as ons van 'n mens praat."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_QW_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-04-Q12",
+      "objective": "AFRFAL-G6-T2-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die voël ___ in die dak nes maak, sing elke oggend.",
+        "options": {
+          "a": "watter",
+          "b": "wat",
+          "c": "hy"
+        },
+        "hint": "Ons kies nie tussen voëls nie. Ons sê net meer oor hierdie een.",
+        "why": "'Wat' wys terug na die voël self. 'Watter' vra vir 'n keuse."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "PRONOUN_QW_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-04-Q13",
+      "objective": "AFRFAL-G6-T2-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die tannie by ___ ons eiers koop, het baie hoenders.",
+        "options": {
+          "a": "sy",
+          "b": "watter",
+          "c": "wie"
+        },
+        "hint": "Die klein woord 'by' staan voor die gaping. Gaan dit oor 'n mens?",
+        "why": "Ná 'by' gebruik ons 'wie' as ons van 'n mens praat."
+      },
+      "answer": "c",
+      "mixUps": {
+        "b": "PRONOUN_QW_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-04-Q14",
+      "objective": "AFRFAL-G6-T2-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die seun ___ fiets 'n pap band het, stap skool toe.",
+        "options": {
+          "a": "wie se",
+          "b": "wat",
+          "c": "waar"
+        },
+        "hint": "Stap die fiets skool toe, of die seun? Hoe hoort die fiets by hom?",
+        "why": "Die fiets behoort aan die seun. 'Wie se' wys dit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_QW_MIXED",
+        "c": "PRONOUN_QW_MIXED"
+      }
+    },
+    {
       "id": "AFRFAL-G6-T3-02-01-Q1",
       "objective": "AFRFAL-G6-T3-02-01",
       "format": "choose_one",

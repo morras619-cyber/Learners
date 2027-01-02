@@ -3018,6 +3018,87 @@
       }
     },
     {
+      "id": "ENGHL-G4-T2-04-02-Q9",
+      "objective": "ENGHL-G4-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last Thursday our hen ___ three eggs.",
+        "options": {
+          "a": "will lay",
+          "b": "laid",
+          "c": "lays"
+        },
+        "hint": "Is last Thursday over, or must it still come?",
+        "why": "Last Thursday is over. The past form of 'lay' is 'laid'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T2-04-02-Q10",
+      "objective": "ENGHL-G4-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last year my cousins ___ on a farm.",
+        "options": {
+          "a": "lived",
+          "b": "live",
+          "c": "will live"
+        },
+        "hint": "Which two words tell you the time?",
+        "why": "Last year is over. 'Live' is a regular verb: 'lived'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T2-04-02-Q11",
+      "objective": "ENGHL-G4-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday Farouk ___ his drum to the music room.",
+        "options": {
+          "a": "takes",
+          "b": "taked",
+          "c": "will take",
+          "d": "took"
+        },
+        "hint": "The day is over. Is this a verb that takes -ed?",
+        "why": "'Yesterday' is over. 'Take' is irregular: its past form is 'took'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T2-04-02-Q12",
+      "objective": "ENGHL-G4-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Next month Uncle Dan ___ his old bakkie.",
+        "options": {
+          "a": "will sell",
+          "b": "sold",
+          "c": "selling"
+        },
+        "hint": "Does he still have the bakkie today? Look at the time words.",
+        "why": "Next month still has to come. The future tense is 'will' and the plain verb: 'will sell'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "VERB_FORM_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G4-T2-04-03-Q1",
       "objective": "ENGHL-G4-T2-04-03",
       "format": "choose_one",
@@ -3329,6 +3410,46 @@
         "why": "The second letters are a, a, e and u. 'Maize' and 'mango' both start with 'ma', so look at the third letter: i comes before n. So: maize, mango, melon, mud."
       },
       "answer": ["d", "a", "b", "c"]
+    },
+    {
+      "id": "ENGHL-G4-T2-04-04-Q9",
+      "objective": "ENGHL-G4-T2-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Next week the cleaners ___ all the windows.",
+        "options": {
+          "a": "washed",
+          "b": "will wash",
+          "c": "washing"
+        },
+        "hint": "Are the windows clean already, or must it still happen?",
+        "why": "Next week still has to come. We use 'will' and the plain verb: 'will wash'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T2-04-04-Q10",
+      "objective": "ENGHL-G4-T2-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Tomorrow Naledi ___ her speech to the class.",
+        "options": {
+          "a": "gave",
+          "b": "giving",
+          "c": "will give"
+        },
+        "hint": "Has the class heard the speech yet?",
+        "why": "'Tomorrow' is in the future, so we use 'will' and the plain verb: 'will give'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "VERB_FORM_MIXED"
+      }
     },
     {
       "id": "ENGHL-G4-T3-02-01-Q1",
@@ -4146,6 +4267,90 @@
       }
     },
     {
+      "id": "ENGHL-G4-T3-04-01-Q9",
+      "objective": "ENGHL-G4-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Choose the complex sentence.",
+        "options": {
+          "a": "Although the hill was steep, Palesa did not stop.",
+          "b": "Palesa rested for a while at the top of the hill.",
+          "c": "The hill was steep, but Palesa was strong.",
+          "d": "Palesa rode up the steep hill in the pouring rain."
+        },
+        "hint": "Split each sentence at its joining word. Can both parts stand alone?",
+        "why": "'Although the hill was steep' cannot stand alone. It leans on the other part, so the sentence is complex."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SENTENCE_TYPE_MIXED",
+        "c": "SENTENCE_TYPE_MIXED",
+        "d": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-01-Q10",
+      "objective": "ENGHL-G4-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Choose the simple sentence.",
+        "options": {
+          "a": "Grandmother smiles when she uses her best cups.",
+          "b": "The cups are old, but they are still beautiful.",
+          "c": "Grandmother keeps her best cups in a tall cupboard.",
+          "d": "Because the cups are old, we wash them carefully."
+        },
+        "hint": "Look for the one that cannot be cut into two parts with a verb in each.",
+        "why": "'Keeps' is the only verb, so there is one part. Each of the other sentences has two verbs and two parts."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SENTENCE_TYPE_MIXED",
+        "b": "SENTENCE_TYPE_MIXED",
+        "d": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-01-Q11",
+      "objective": "ENGHL-G4-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the root word in 'careless'?",
+        "options": {
+          "a": "less",
+          "b": "car",
+          "c": "care"
+        },
+        "hint": "Take off the ending. What is left must still fit the meaning.",
+        "why": "Take off '-less' and 'care' is left. Someone who is careless takes no care. A car has nothing to do with it."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WORD_PART_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-01-Q12",
+      "objective": "ENGHL-G4-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the root word in 'unfairly'?",
+        "options": {
+          "a": "unfair",
+          "b": "fair",
+          "c": "air",
+          "d": "fairly"
+        },
+        "hint": "There is a piece in front and a piece at the back.",
+        "why": "Take off 'un-' and '-ly', and 'fair' is left. 'Air' is a real word, but its meaning does not fit."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_PART_MIXED",
+        "d": "WORD_PART_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G4-T3-04-02-Q1",
       "objective": "ENGHL-G4-T3-04-02",
       "format": "choose_one",
@@ -4330,6 +4535,41 @@
       }
     },
     {
+      "id": "ENGHL-G4-T3-04-02-Q10",
+      "objective": "ENGHL-G4-T3-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'The guard opened the gate after he had checked our tickets' is a complex sentence.",
+        "hint": "Cover the first five words. Is what is left a finished sentence?",
+        "why": "'After he had checked our tickets' has a verb but cannot stand alone. It leans on the main part."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-02-Q11",
+      "objective": "ENGHL-G4-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these is a complex sentence?",
+        "options": {
+          "a": "The frogs in our garden became quiet at sunrise.",
+          "b": "The frogs stopped, so the garden was still.",
+          "c": "Quiet frogs in the still garden.",
+          "d": "The frogs stopped as soon as the sun rose."
+        },
+        "hint": "First find the sentences with two verbs. Then test each part alone.",
+        "why": "'As soon as the sun rose' cannot stand alone. It needs 'The frogs stopped', so the sentence is complex."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "SENTENCE_TYPE_MIXED",
+        "b": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G4-T3-04-03-Q1",
       "objective": "ENGHL-G4-T3-04-03",
       "format": "choose_one",
@@ -4480,6 +4720,60 @@
       "answer": "false",
       "mixUps": {
         "true": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-03-Q9",
+      "objective": "ENGHL-G4-T3-04-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'The old bridge near the mill shakes in a strong wind' is a complex sentence.",
+        "hint": "How many verbs are there? Length does not count.",
+        "why": "There is one verb, 'shakes'. 'Near the mill' and 'in a strong wind' have no verbs, so the sentence is simple."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-03-Q10",
+      "objective": "ENGHL-G4-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the stem of 'darkness'?",
+        "options": {
+          "a": "dark",
+          "b": "ness",
+          "c": "ark"
+        },
+        "hint": "Which piece was added to make the long word?",
+        "why": "'-ness' was added to 'dark'. Darkness is when it is dark."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_PART_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-03-Q11",
+      "objective": "ENGHL-G4-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the stem of 'painters'?",
+        "options": {
+          "a": "painter",
+          "b": "pain",
+          "c": "ers",
+          "d": "paint"
+        },
+        "hint": "Cut more than once. Check the meaning after each cut.",
+        "why": "Take off '-s', then '-er'. 'Paint' is left, and painters paint. A pain is something that hurts."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "WORD_PART_MIXED",
+        "c": "WORD_PART_MIXED"
       }
     },
     {
@@ -4685,6 +4979,20 @@
       }
     },
     {
+      "id": "ENGHL-G4-T3-04-04-Q11",
+      "objective": "ENGHL-G4-T3-04-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'The baker and his daughter open the shop at dawn' is a simple sentence.",
+        "hint": "The word 'and' can join two people or two sentences. What does it join here?",
+        "why": "'And' joins two people, not two sentences. There is one verb, 'open', so the sentence is simple."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G4-T3-04-05-Q1",
       "objective": "ENGHL-G4-T3-04-05",
       "format": "word_bank",
@@ -4878,6 +5186,46 @@
       "mixUps": {
         "a": "CONJUNCTION_MEANING",
         "b": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-05-Q11",
+      "objective": "ENGHL-G4-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the stem of 'quickly'?",
+        "options": {
+          "a": "ly",
+          "b": "quick",
+          "c": "kly"
+        },
+        "hint": "Which ending tells how something is done? Take it off.",
+        "why": "Take off '-ly' and 'quick' is left. To do something quickly is to be quick."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_PART_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G4-T3-04-05-Q12",
+      "objective": "ENGHL-G4-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the stem of 'unopened'?",
+        "options": {
+          "a": "opened",
+          "b": "unopen",
+          "c": "open",
+          "d": "pen"
+        },
+        "hint": "Peel off the front and the end. Keep the word that still has the same idea.",
+        "why": "Take off 'un-' and '-ed', and 'open' is left. A pen has nothing to do with it."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WORD_PART_MIXED",
+        "b": "WORD_PART_MIXED"
       }
     },
     {

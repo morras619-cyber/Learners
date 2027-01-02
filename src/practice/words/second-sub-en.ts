@@ -92,7 +92,7 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
   "Tomato, toothpaste, petroleum jelly: three groups. How do you sort them?": [
     tell(
       "Another way: walk through a house with three boxes.",
-      "kitchen: things like lemon → box 1, acids",
+      "kitchen: things like sour milk → box 1, acids",
       "under the sink: things like soap → box 2, bases",
       "what is like neither → box 3, neutral",
     ),
@@ -102,11 +102,11 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
         true,
         "Yes. Ash in water is a base, like soap. It can burn skin: leave it to grown-ups.",
       ),
-      card("the one with lemon", false, "Ash is not sour food. What do they use it for?"),
+      card("the one with sour milk", false, "Ash is not sour food. What do they use it for?"),
     ]),
-    tryOut("You find a naartjie. It is sweet, but a little sharp as well. Which box?", [
-      card("the one with lemon", true, "Yes. It is family of the lemon, sweet or not."),
-      card("the third box", false, "Think of its family. Which fruit is like a naartjie?"),
+    tryOut("You find a granadilla. It is sweet, but a little sharp as well. Which box?", [
+      card("the one with sour milk", true, "Yes. Sweet or not, it is a sharp fruit."),
+      card("the third box", false, "Think of the taste. Is there nothing sharp in it?"),
     ]),
     tell("Now walk through your question with the three boxes. Never taste a cleaner!"),
   ],
@@ -132,9 +132,9 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       "backwards → was it ever alive, or part of a living thing?",
       "forwards → can it still grow or hatch?",
     ),
-    tryOut("Play the film of a wooden ruler backwards. What do you see?", [
-      card("a tree in a wood", true, "Yes. So it was once part of something alive."),
-      card("a ruler in a mine", false, "Nobody digs up wood. Where does it come from?"),
+    tryOut("Play the film of a woollen sock backwards. What do you see?", [
+      card("a sheep in a field", true, "Yes. So it was once part of something alive."),
+      card("a sock in a mine", false, "Nobody digs up wool. Where does it come from?"),
     ]),
     tryOut("Play the film of a sunflower pip forwards, with rain. What do you see?", [
       card("a green shoot", true, "Yes. It was only waiting. It is still alive."),
@@ -185,11 +185,11 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       "Made like: a hard cover / poles and sticks",
       "For whom, and is it big enough?",
     ),
-    tryOut("You stand in front of a dog kennel with a tin roof. What goes on line 1?", [
-      card("a person", true, "Yes. No dog can saw and hammer. Human-made."),
-      card("an animal", false, "Who held the hammer? The dog only lives there."),
+    tryOut("You stand in front of a pigsty with a tin roof. What goes on line 1?", [
+      card("a person", true, "Yes. No pig can saw and hammer. Made by a person."),
+      card("an animal", false, "Who held the hammer? The pig only lives there."),
     ]),
-    tryOut("Could a cow sleep in that kennel? What goes on line 3?", [
+    tryOut("Could a cow sleep in that pigsty? What goes on line 3?", [
       card("No, far too small", true, "Yes. Each animal needs a size that fits."),
       card("Yes, it has a roof", false, "Try to push the cow in. What gets stuck?"),
     ]),

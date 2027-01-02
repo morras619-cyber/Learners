@@ -25,8 +25,7 @@ export const USAGE_KINDS = [
   "adj-place",
   "clause-job",
 ] as const;
-type Known =
-  (typeof USAGE_KINDS)[number] | "agree" | "plural-form" | "word-order" | "sound-pattern";
+type Known = (typeof USAGE_KINDS)[number] | "agree" | "plural-form" | "sound-pattern";
 type Found = { kind: Known; ask: string } | null;
 
 const set = (s: string) => new Set(s.split("|"));
@@ -221,7 +220,7 @@ export function usageAsk(q: Ask, bare: string): Found {
     if (has(/^which question is correct\b/) && helper) return { kind: "make-question", ask: "do" };
   }
   if (!en && q.format === "order" && has(/\bwoorde\b.*\bvraag\b|\bvraag\b.*\bwoorde\b/))
-    return { kind: "word-order", ask: "question" };
+    return { kind: "make-question", ask: "question" };
 
   // ---- English plurals
   if (en && one && has(/\bplural of\b/)) {

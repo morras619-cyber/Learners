@@ -25,6 +25,7 @@ import {
 import type { PictureWord } from "@/questions/pictures";
 import { GRAMMAR_LESSONS_AF } from "./lessons-grammar-af";
 import { IDEA_LESSONS_AF } from "./lessons-ideas-af";
+import { OWN_IDEAS_AF } from "./lessons-ideas-own-af";
 import { COMPREHENSION_LESSONS_AF } from "./lessons-comprehension-af";
 import { GAP_LESSONS_AF } from "./lessons-gaps-af";
 import { SCAN_LESSONS_AF } from "./lessons-scan-af";
@@ -1350,15 +1351,15 @@ const stories: WordLesson[] = [
         "[1860]  →  1994  →  2010",
       ),
       inOrder("Geen jaartalle nie? Wat het mense eerste gebruik? Tik daarop.", [
-        card("'n ossewa", true, "Ja. Daar is geen enjin nie. Diere trek dit."),
+        card("'n houtvuur", true, "Ja. Hierop het mense eerste gekook."),
         card(
-          "'n stoomtrein",
+          "'n koolstoof",
           true,
-          "Ja. Nou is daar 'n enjin, maar dit loop met steenkool.",
-          "Dit het 'n enjin. Wat het mense voor enjins gebruik?",
+          "Ja. Nou is daar 'n stoof, maar dit brand steenkool.",
+          "Dit kom uit 'n fabriek. Waarop het mense voor dit gekook?",
         ),
         card(
-          "'n straalvliegtuig",
+          "'n mikrogolfoond",
           true,
           "Ja. Dit is die nuutste.",
           "Dit is baie nuwer. Wat het lank daarvoor gekom?",
@@ -1842,6 +1843,7 @@ export const LESSONS_AF: WordLesson[] = withSecondWays(SECOND_WAYS_AF, [
   ...TEXT_LESSONS_AF,
   ...YOUNG_LESSONS_AF,
   ...IDEA_LESSONS_AF,
+  ...OWN_IDEAS_AF,
   ...AFR_LESSONS_AF,
   ...SUB_LESSONS_AF,
 ]).map(oldRule);

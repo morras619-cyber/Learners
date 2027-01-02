@@ -672,6 +672,18 @@ export const AF: SubjectWords = {
         ask: "'n Tas kantel op sy wiele as jy die handvatsel lig. Watter klas hefboom?",
         yes: "Ja. Die gewig van die tas is in die middel.",
       },
+      count: {
+        crowbar: "Ja. Hier is die spil in die middel. Ons noem dit klas 1.",
+        press: "Ja. Die knoffel is die las. Las in die middel: klas 2.",
+        tongs: "Ja. Vingers druk in die middel. Is dit klas 1, klas 2 of 'n ander een?",
+        ask: "'n Tas kantel op sy wiele as jy dit lig. Wat is hier in die middel?",
+        at: {
+          pivot: "Dit kantel op die wiele. Is hulle in die middel?",
+          load: "",
+          effort: "Die hand lig die handvatsel. Is dit in die middel?",
+        },
+        build: "'n Ander manier: bou een soos die braaitang. Tik op die plek vir die krag.",
+      },
       yours: "Nou jou vraag. Wat is in die middel: die spil, las of krag?",
       build: "'n Ander manier: bou een. Derdeklashefboom: tik op die plek vir die krag.",
       spot: (n: number) => `Plek ${n}`,

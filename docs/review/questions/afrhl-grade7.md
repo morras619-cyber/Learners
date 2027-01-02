@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade7.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-298 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+312 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33b: Afrikaans Huistaal Grade 7, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -3976,6 +3976,53 @@ The gap is shown as `___`.
 | Hint                  | Watter woorde gee inligting, en watter woorde wil jou laat lus kry?                                                             |
 | Why (after answering) | Onweerstaanbare en heerlike is oorredende gevoelstaal. Die prys en die plek is net inligting.                                   |
 
+### AFRHL-G7-T3-04-04-Q9: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Tannie Megan se kwas is breed en oom Farouk s'n is smal. Die breë kwas is ___.                                                                |
+| Option a                   | haar                                                                                                                                          |
+| Option b                   | syne                                                                                                                                          |
+| Option c ✔                 | hare                                                                                                                                          |
+| Answer                     | hare                                                                                                                                          |
+| Hint                       | Wie se kwas is breed? Kyk dan of daar nog 'n woord ná die gaping staan.                                                                       |
+| Why (after answering)      | Die breë kwas behoort aan tannie Megan. Omdat daar geen selfstandige naamwoord volg nie, staan 'hare' alleen.                                 |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T3-04-04-Q10: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Kyle sê vir Ayesha: 'Jou naam staan hier. Hierdie sitplek is ___.'                                                                            |
+| Option a ✔                 | joune                                                                                                                                         |
+| Option b                   | jou                                                                                                                                           |
+| Option c                   | jy                                                                                                                                            |
+| Answer                     | joune                                                                                                                                         |
+| Hint                       | Aan wie behoort die sitplek? Volg daar 'n selfstandige naamwoord?                                                                             |
+| Why (after answering)      | Die sitplek behoort aan Ayesha, met wie Kyle praat. Die woord staan alleen: 'joune'.                                                          |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T3-04-04-Q11: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Meneer Naidoo poets ___ beeld tot dit blink.                                                                                                  |
+| Option a                   | hom                                                                                                                                           |
+| Option b ✔                 | sy                                                                                                                                            |
+| Option c                   | hy                                                                                                                                            |
+| Answer                     | sy                                                                                                                                            |
+| Hint                       | Die gaping staan voor 'n ding. Watter woord kan voor 'n ding staan en wys wie die eienaar is?                                                 |
+| Why (after answering)      | 'Beeld' volg op die gaping, en 'sy beeld' wys dat dit aan meneer Naidoo behoort.                                                              |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
 ## AFRHL-G7-T3-04-05
 
 ### AFRHL-G7-T3-04-05-Q1: Choose one
@@ -4099,6 +4146,70 @@ The gap is shown as `___`.
 | Mix-up if a: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse). |
 | Mix-up if c: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse). |
 | Mix-up if d: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse). |
+
+### AFRHL-G7-T3-04-05-Q9: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Nomvula het ___ verkyker op die rots laat lê.                                                                                                 |
+| Option a                   | hare                                                                                                                                          |
+| Option b ✔                 | haar                                                                                                                                          |
+| Option c                   | hy                                                                                                                                            |
+| Answer                     | haar                                                                                                                                          |
+| Hint                       | Kyk wat ná die gaping staan. Kan die woord saam met 'n ding gebruik word?                                                                     |
+| Why (after answering)      | 'Haar' staan voor die ding: haar verkyker. 'Hare' sou alleen staan.                                                                           |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T3-04-05-Q10: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | My naam staan op die blou fles, so almal weet die fles is ___.                                                                                |
+| Option a                   | my                                                                                                                                            |
+| Option b                   | ek                                                                                                                                            |
+| Option c ✔                 | myne                                                                                                                                          |
+| Answer                     | myne                                                                                                                                          |
+| Hint                       | Staan daar 'n ding ná die gaping, of eindig die sin?                                                                                          |
+| Why (after answering)      | Die sin eindig dadelik, daarom het jy die vorm nodig wat alleen kan staan: 'myne'.                                                            |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T3-04-05-Q11: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Jy mag ___ toespraak môre eerste lewer.                                                                                                       |
+| Option a ✔                 | jou                                                                                                                                           |
+| Option b                   | jy                                                                                                                                            |
+| Option c                   | joune                                                                                                                                         |
+| Answer                     | jou                                                                                                                                           |
+| Hint                       | Vervang die gaping met 'die'. Watter soort woord volg dan?                                                                                    |
+| Why (after answering)      | 'Jou' staan voor die ding, 'toespraak'. 'Joune' sou alleen staan.                                                                             |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T3-04-05-Q12: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Oupa wys na die perd op die ou foto. 'As seun het ek hom self geleer galop,' sê hy. Die perd was ___.                                         |
+| Option a                   | hom                                                                                                                                           |
+| Option b                   | hy                                                                                                                                            |
+| Option c ✔                 | syne                                                                                                                                          |
+| Answer                     | syne                                                                                                                                          |
+| Hint                       | Die laaste sin sê aan wie die perd behoort het. Kan jou woord alleen staan?                                                                   |
+| Why (after answering)      | Die perd het aan Oupa behoort. Ná die gaping kom niks meer nie, daarom pas 'syne'.                                                            |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
 
 ## AFRHL-G7-T4-02-01
 
@@ -5155,6 +5266,64 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### AFRHL-G7-T4-04-03-Q12: Choose one
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Verander na die vraagvorm: Die raad gaan die ou stasie herstel.                                                                        |
+| Option a                       | Gaan die raad die ou stasie herstel.                                                                                                   |
+| Option b                       | Gaan herstel die raad die ou stasie?                                                                                                   |
+| Option c                       | Die raad die ou stasie gaan herstel?                                                                                                   |
+| Option d ✔                     | Gaan die raad die ou stasie herstel?                                                                                                   |
+| Answer                         | Gaan die raad die ou stasie herstel?                                                                                                   |
+| Hint                           | Hier is twee werkwoorde. Skuif net een, en kyk dan na die leesteken.                                                                   |
+| Why (after answering)          | 'Gaan' skuif na voor, 'herstel' bly agter, en die vraag eindig met 'n vraagteken.                                                      |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if a: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, kommapunt, aanhalingstekens) en waar elkeen kom.             |
+
+### AFRHL-G7-T4-04-03-Q13: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Watter een is self in die vraagvorm en rapporteer nie net 'n vraag nie?                                                                |
+| Option a                | Die joernalis vra hoe laat dit begin.                                                                                                  |
+| Option b ✔              | Hoe laat begin die toespraak?                                                                                                          |
+| Option c                | Niemand weet hoe laat dit begin nie.                                                                                                   |
+| Option d                | Begin hoe laat die toespraak?                                                                                                          |
+| Answer                  | Hoe laat begin die toespraak?                                                                                                          |
+| Hint                    | 'n Stelsin kan ook 'n vraagwoord bevat. Kyk waar die werkwoord staan en hoe die sin eindig.                                            |
+| Why (after answering)   | Die werkwoord volg dadelik op 'hoe laat', en die sin eindig met 'n vraagteken.                                                         |
+| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRHL-G7-T4-04-03-Q14: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Die antwoord is: 'Met die veerboot.' Watter vraagsin pas daarby?                                                                       |
+| Option a ✔              | Hoe kom die toeriste op die eiland?                                                                                                    |
+| Option b                | Hoe die toeriste kom op die eiland?                                                                                                    |
+| Option c                | Wanneer kom die toeriste op die eiland?                                                                                                |
+| Option d                | Wie kom saam met die toeriste?                                                                                                         |
+| Answer                  | Hoe kom die toeriste op die eiland?                                                                                                    |
+| Hint                    | Gee die antwoord 'n tyd, 'n persoon of 'n manier? Toets daarna die volgorde.                                                           |
+| Why (after answering)   | 'Met die veerboot' sê op watter manier, en die werkwoord volg dadelik op die vraagwoord.                                               |
+| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRHL-G7-T4-04-03-Q15: Put in order
+
+|                       | Afrikaans                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n vraag te maak.                                           |
+| Option a (place 5)    | weer invul?                                                                        |
+| Option b (place 3)    | ons                                                                                |
+| Option c (place 1)    | Hoekom                                                                             |
+| Option d (place 4)    | die vorm                                                                           |
+| Option e (place 2)    | moet                                                                               |
+| Answer                | Hoekom → moet → ons → die vorm → weer invul?                                       |
+| Hint                  | Die vraagwoord open die vraag. Een werkwoord volg dadelik; waar wag die ander een? |
+| Why (after answering) | 'Moet' staan tweede en 'invul' staan laaste: Hoekom moet ons die vorm weer invul?  |
+
 ## AFRHL-G7-T4-04-04
 
 ### AFRHL-G7-T4-04-04-Q1: Choose one
@@ -5284,6 +5453,51 @@ The gap is shown as `___`.
 | Mix-up if a: NOUN_KIND_MIXED_GROUP | Kies 'n versamelnaam wat by 'n ander groep diere of dinge hoort.                                      |
 | Mix-up if c: NOUN_KIND_MIXED_GROUP | Kies 'n versamelnaam wat by 'n ander groep diere of dinge hoort.                                      |
 | Mix-up if d: NOUN_KIND_MIXED_GROUP | Kies 'n versamelnaam wat by 'n ander groep diere of dinge hoort.                                      |
+
+### AFRHL-G7-T4-04-04-Q9: Choose one
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Verander na die vraagvorm: Die komponis het die lied self geskryf.                                                                     |
+| Option a                       | Het geskryf die komponis die lied self?                                                                                                |
+| Option b                       | Die komponis die lied self geskryf het?                                                                                                |
+| Option c ✔                     | Het die komponis die lied self geskryf?                                                                                                |
+| Option d                       | Het die komponis die lied self geskryf.                                                                                                |
+| Answer                         | Het die komponis die lied self geskryf?                                                                                                |
+| Hint                           | Soek al die dele van die gesegde. Watter deel bly waar dit is?                                                                         |
+| Why (after answering)          | Net die helper skuif na voor; die deelwoord bly aan die einde, voor die vraagteken.                                                    |
+| Mix-up if a: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, kommapunt, aanhalingstekens) en waar elkeen kom.             |
+
+### AFRHL-G7-T4-04-04-Q10: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Imraan berei 'n onderhoud voor: 'Wanneer jy het begin skilder?' Watter vraagsin is reg?                                                |
+| Option a                | Wanneer begin het jy skilder?                                                                                                          |
+| Option b                | Het wanneer jy begin skilder?                                                                                                          |
+| Option c                | Jy wanneer het begin skilder?                                                                                                          |
+| Option d ✔              | Wanneer het jy begin skilder?                                                                                                          |
+| Answer                  | Wanneer het jy begin skilder?                                                                                                          |
+| Hint                    | Imraan het die regte vraagwoord gekies. Watter twee woorde moet plekke ruil?                                                           |
+| Why (after answering)   | Ná die vraagwoord kom 'het', en eers dan 'jy'.                                                                                         |
+| Mix-up if a: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRHL-G7-T4-04-04-Q11: Put in order
+
+|                       | Afrikaans                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n vraag te maak.                                               |
+| Option a (place 3)    | die kamera                                                                             |
+| Option b (place 2)    | hulle                                                                                  |
+| Option c (place 4)    | gebruik?                                                                               |
+| Option d (place 1)    | Mag                                                                                    |
+| Answer                | Mag → hulle → die kamera → gebruik?                                                    |
+| Hint                  | Die woord met die hoofletter vra toestemming. Wie vra dit?                             |
+| Why (after answering) | 'Mag' begin, 'hulle' volg, en 'gebruik' sluit die vraag: Mag hulle die kamera gebruik? |
 
 ## Classroom only (no questions)
 

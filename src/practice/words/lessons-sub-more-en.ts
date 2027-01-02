@@ -121,7 +121,7 @@ export const SUB_MORE_EN: WordLesson[] = [
     band: "4-7",
     prompt: "Kea has purple paint. She wants lilac for a flower. What happens in the pot?",
     steps: [
-      tryOut("She stirs a little white into the purple. How does it look now?", [
+      tryOut("She stirs white paint into the purple. How does it look now?", [
         card("like a lighter purple", true, "Yes. That is lilac: still purple, only lighter."),
         card(
           "like a new colour",
@@ -136,9 +136,9 @@ export const SUB_MORE_EN: WordLesson[] = [
         "red with yellow in it → orange, another colour",
         "one colour, only lighter or darker → monochromatic",
       ),
-      tryOut("Now she wants dark purple for a cave. What must go in?", [
-        card("the darkest paint", true, "Yes. It gets darker, and it stays purple."),
-        card("more white", false, "Then it gets even lighter. She wants the other way."),
+      tryOut("Now she wants dark purple for a cave. What must she watch out for?", [
+        card("that it stays purple", true, "Yes. Darker, but still the same colour."),
+        card("that it gets lighter", false, "She wants the other way. What must stay the same?"),
       ]),
       tell("Now your question. Does it get lighter or darker, or is it another colour?"),
     ],
@@ -332,7 +332,82 @@ export const SUB_MORE_EN: WordLesson[] = [
         card("no, she is full of paint", true, "Yes. Paint leaves marks on her."),
         card("yes, she is clean", false, "Look at her face. What did the paint do?"),
       ]),
-      tell("Now wash the doll with each thing in your question. Which one helps her?"),
+      tell("Now wash the doll with each thing in your question. Does it help her?"),
+    ],
+  },
+  {
+    kind: "sub-need-want",
+    band: "4-7",
+    when: ownLesson("hard month"),
+    prompt: "Glasses, a gold watch and a haircut: three kinds of spending. What is different?",
+    steps: [
+      tell(
+        "Three children sort what they spend money on.",
+        "Ayanda, under needs: my glasses",
+        "Sipho, under wants: a gold watch",
+        "Zanele, under services: a haircut",
+      ),
+      tryOut("Take the glasses and the watch away for a year. Who has a hard time at school?", [
+        card("Ayanda", true, "Yes. She cannot read the board."),
+        card("Sipho", false, "He may be sad. But what can he still do at school?"),
+      ]),
+      tryOut("What did Zanele pay for?", [
+        card("work that somebody did", true, "Yes. She cannot put it in a bag."),
+        card("a thing for her shelf", false, "Look for it on her shelf. What did she really get?"),
+      ]),
+      tell("Now your question. Is it most like the glasses, the watch or the haircut?"),
+    ],
+    another: [
+      tell(
+        "Another way: money is short this month. Ma looks at her list.",
+        "maize meal, taxi money for work, a computer game",
+      ),
+      tryOut("One thing must be crossed out. Which one hurts the family least?", [
+        card("the computer game", true, "Yes. Nobody goes hungry or loses a job."),
+        card("the maize meal", false, "Think of supper time. What will they eat?"),
+      ]),
+      tell("About what stays on the list, Ma says: 'These are our needs.'"),
+      tell("Now your question. Does it stay on Ma's list this month? Is it one of her needs?"),
+    ],
+  },
+  {
+    kind: "sub-money-way",
+    band: "4-7",
+    when: ownLesson("in and out words"),
+    prompt: "'Exit', 'export', 'exhale': what do the three words share?",
+    steps: [
+      tell(
+        "Some long words give a clue with their first letters.",
+        "ex-: exit, export, exhale",
+        "in-: indoors, inside, inhale",
+      ),
+      tryOut("A farm exports oranges. Where do the oranges go?", [
+        card("out of the country", true, "Yes. In many words, 'ex' tells you: out."),
+        card("into the country", false, "Those are imports. Think of the exit of a shop."),
+      ]),
+      tryOut("Inhale. Where does the air go?", [
+        card("into your lungs", true, "Yes. In many words, 'in' tells you just that."),
+        card("out of your lungs", false, "Do it slowly. Does your chest get bigger or smaller?"),
+      ]),
+      tell("Not every word has such a clue. Do the words with a clue first."),
+      tell("Now your question. Look at the first letters. Which way does the money go?"),
+    ],
+    another: [
+      tell(
+        "Another way: Nomsa sells vetkoek. Her notebook has three pages.",
+        "page 1: my guess for next month",
+        "page 2: R20 from a customer",
+        "page 3: R35 for gas",
+      ),
+      tryOut("She sells four more vetkoek. On which page does she write it?", [
+        card("page 2", true, "Yes. Now there is more in her tin."),
+        card("page 3", false, "Look in her tin. Is there more in it now, or less?"),
+      ]),
+      tryOut("For next month she writes: 'flour, R120'. What will that do to her tin?", [
+        card("make it emptier", true, "Yes. It has not happened yet, but it is the same way."),
+        card("make it fuller", false, "Who gets the R120: Nomsa or the shop?"),
+      ]),
+      tell("Now your question. Is it a guess ahead, a fuller tin or an emptier tin?"),
     ],
   },
 ];

@@ -286,7 +286,7 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
       ["jy   deur   besem"],
       "'n Ander manier: teken dit van die kant af. Jy staan voor die deur. Waar is die besem?",
       [
-        card("tussen my en die deur", false, "Dan sou jy die besem sien. Dit is weggesteek."),
+        card("aan my kant van die deur", false, "Dan sou jy die besem sien. Dit is weggesteek."),
         card("aan die ander kant van die deur", true, "Daarvoor sê ons: agter die deur."),
       ],
     ),

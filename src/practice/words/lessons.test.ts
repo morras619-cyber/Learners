@@ -109,7 +109,6 @@ describe("each lesson", () => {
       "ing-noun 4-7",
       "letter-team 1-3",
       "magic-e 1-3",
-      "make-question 4-7",
       "many-ending 1-3",
       "past-own 1-3",
       "plural-y 1-3",

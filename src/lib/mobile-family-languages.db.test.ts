@@ -669,18 +669,40 @@ function allowed(k: Kid, t: Topic, until = today) {
   const strong = (xs: Practised[]) => xs.length >= 8 && sessions(xs) >= 2 && share(xs) >= 0.8;
   const own = parts.map((xs) => xs.filter((a) => a.own));
   if (parts.every(strong) && own.every(strong)) return "alone";
-  // Difficulty is known however little was done alone (#117, WP01): and one bad round is never
-  // enough: without any single round, under half of the last ten that remain must still be right.
-  const weak = parts.some(
-    (xs) =>
-      xs.length >= 6 &&
-      sessions(xs) >= 2 &&
-      share(xs) < 0.5 &&
-      [...new Set(xs.map((a) => a.sessionId))].every((one) => {
-        const rest = xs.filter((a) => a.sessionId !== one);
-        return share(rest) < 0.5;
-      }),
-  );
+  // Difficulty is known however little was done alone (#117, WP01), and one bad round is never
+  // enough: without any single round, under half of the last ten that remain must still be right;
+  // or two of the newest rounds were each under half right, with six answers between them.
+  const bad = (xs: Practised[]) => share(xs) < 0.5;
+  const rounds = (xs: Practised[]) => [...Map.groupBy(xs, (a) => a.sessionId).values()];
+  const hard = (xs: Practised[]) => {
+    if (xs.length < 6 || sessions(xs) < 2 || !bad(xs)) return false;
+    const newest: Practised[][] = [];
+    for (const r of rounds(xs).reverse())
+      if (newest.length < 2 || newest.flat().length < 10) newest.push(r);
+    const two = newest.filter(bad);
+    return (
+      (two.length >= 2 && two.flat().length >= 6) ||
+      rounds(xs).every((r) => bad(xs.filter((a) => a.sessionId !== r[0].sessionId)))
+    );
+  };
+  // Once it is there, only right answers of the child's own can end it: never one with help or
+  // straight after a lesson (approved, #117). Looked at after every round.
+  const stays = (xs: Practised[]) => {
+    let [weak, counted, sofar] = [false, [] as Practised[], [] as Practised[]];
+    for (const r of rounds(xs)) {
+      sofar = [...sofar, ...r];
+      counted = [...counted, ...r.filter((a) => !weak || !a.right || a.own)];
+      const now = hard(counted);
+      if (weak && !now) counted = sofar;
+      weak = now;
+    }
+    return weak;
+  };
+  const first = k.practised.filter((a) => a.topicId === t.id && !a.again && a.day <= until);
+  const weak = t.objectiveIds.some((id) => {
+    const xs = first.filter((a) => a.objectiveId === id);
+    return stays(xs.filter((a) => a.unaided)) || stays(xs);
+  });
   if (weak) return "needs";
   if (!own.some((xs) => sessions(xs) >= 2)) return "unknown";
   return "learning";
