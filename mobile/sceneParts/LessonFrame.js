@@ -77,7 +77,7 @@ export function Steps({ i, n, part, count }) {
 }
 
 /**
- * What is said now, beside the lion (none in Grade 7: `band` "older"). `turn` changes when there is
+ * What is said now, beside the animal that shows: `buddy`, or the lion (none in Grade 7: `band` "older"). `turn` changes when there is
  * something new to hear: then a screen reader goes to it. `longest`: letters in the longest line of the
  * lesson, so the size of the words does not jump from step to step.
  */

@@ -30,10 +30,10 @@ export function Action({ label, onPress, disabled, selected, primary, half, help
         half && s.half,
         primary && s.primary,
         selected && s.selected,
-        disabled && (help ? s.helpOff : s.disabled),
+        disabled && (help ? s.helpOff : primary ? s.primaryOff : s.disabled),
       ]}
     >
-      <Text style={[s.buttonText, primary && s.white]}>{label}</Text>
+      <Text style={[s.buttonText, primary && s.white, primary && disabled && s.primaryOffText]}>{label}</Text>
     </Pressable>
   );
 }
@@ -378,6 +378,8 @@ export const s = StyleSheet.create({
   selected: { backgroundColor: "#D9ECE6", borderColor: WRAGGIES.teal, borderWidth: 2 },
   disabled: { opacity: 0.45 },
   helpOff: { opacity: 0.45 },
+  primaryOff: { opacity: 0.45 },
+  primaryOffText: {},
   input: {
     borderWidth: 1,
     borderColor: WRAGGIES.teal,

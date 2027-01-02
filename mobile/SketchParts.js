@@ -114,6 +114,10 @@ export function Taped({ children, compact = false, style }) {
   );
 }
 
+/** A main button that cannot be used yet, the same on every page: pale and flat, words still readable. */
+export const OFF = { borderColor: MINT.mint2, backgroundColor: MINT.mint2 };
+export const OFF_TEXT = { color: INK_SOFT };
+
 /** The buttons: "go" is the one main action, "other" an equally clear plain choice. */
 export function InkButton({
   label,
@@ -136,10 +140,17 @@ export function InkButton({
         big && { minHeight: 64 },
         other ? s.other : s.go,
         pressed && s.sunk,
-        disabled && { opacity: 0.5 },
+        disabled && (other ? { opacity: 0.5 } : OFF),
       ]}
     >
-      <Text style={[s.buttonText, big && { fontSize: 22 }, !other && { color: "#fff" }]}>
+      <Text
+        style={[
+          s.buttonText,
+          big && { fontSize: 22 },
+          !other && { color: "#fff" },
+          !other && disabled && OFF_TEXT,
+        ]}
+      >
         {label}
         {arrow ? "\u00a0→" : ""}
       </Text>

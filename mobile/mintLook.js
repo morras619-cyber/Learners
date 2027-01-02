@@ -3,7 +3,7 @@
 // intelligent home is off; with it on, these are laid over them, under the same names.
 import { StyleSheet } from "react-native";
 import { DISPLAY_SEMIBOLD } from "./displayTypography";
-import { INK, INK_SOFT, TEXT, useSketch } from "./SketchParts";
+import { INK, INK_SOFT, OFF, OFF_TEXT, TEXT, useSketch } from "./SketchParts";
 const { MINT } = require("./softMint.cjs");
 
 const BLACK = "NunitoSans_800ExtraBold";
@@ -71,6 +71,8 @@ const mint = StyleSheet.create({
   button,
   buttonText: { fontFamily: BLACK, fontSize: 17, color: INK, textAlign: "center" },
   primary: { borderColor: INK, backgroundColor: INK },
+  primaryOff: OFF,
+  primaryOffText: OFF_TEXT,
   selected: { borderColor: INK, borderWidth: 2.5, backgroundColor: MINT.mint1 },
   input: {
     borderWidth: 1.5,
@@ -171,7 +173,8 @@ const practice = StyleSheet.create({
     backgroundColor: INK,
     padding: 10,
   },
-  inactive: { backgroundColor: MINT.mint2 },
+  inactive: OFF,
+  inactiveText: OFF_TEXT,
   guide: mint.askHelp,
   guideLabel: { flexShrink: 1, fontFamily: BLACK, fontSize: 17, color: INK },
   link: help,

@@ -59,11 +59,11 @@ function Button({
         variant === "primary" && s.primary,
         variant === "link" && s.link,
         selected && s.selected,
-        disabled && s.disabled,
+        disabled && (variant === "primary" ? s.primaryOff : s.disabled),
       ]}
     >
       {emoji && <Text style={s.picture}>{emoji}</Text>}
-      {!hideWord && <Text style={[s.buttonText, variant === "primary" && s.primaryLabel]}>{label}</Text>}
+      {!hideWord && <Text style={[s.buttonText, variant === "primary" && s.primaryLabel, variant === "primary" && disabled && s.primaryOffText]}>{label}</Text>}
     </Pressable>
   );
 }
@@ -367,7 +367,7 @@ export function Question({
           onPress={() => onAnswer(encoded, hint)}
           style={({pressed}) => [s.check, (busy || encoded === null) && s.inactive, pressed && {opacity:0.8}]}
         >
-          <Text style={[s.buttonText,{color: busy || encoded === null ? WRAGGIES.teal : "white"}]}>
+          <Text style={[s.buttonText,busy || encoded === null ? s.inactiveText : {color:"white"}]}>
             {t("Check answer","Kontroleer antwoord")}
           </Text>
         </Pressable>
@@ -949,6 +949,7 @@ const s = StyleSheet.create({
   softLabel:{fontFamily:"NunitoSans_700Bold",fontSize:20,lineHeight:26},
   check:{minHeight:52,backgroundColor:WRAGGIES.teal,borderRadius:15,justifyContent:"center",padding:10},
   inactive:{backgroundColor:"#c4e1da"},
+  inactiveText:{color:WRAGGIES.teal},
   root: { flex: 1, gap: 12, padding: 16 },
   progressHeader: { flexDirection: "row", alignItems: "center", gap: 12 },
   close: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
@@ -1000,6 +1001,8 @@ const s = StyleSheet.create({
   link: { backgroundColor: "transparent", borderWidth: 0 },
   selected: { backgroundColor: "#B9E5D3", borderWidth: 2, borderColor: WRAGGIES.teal },
   disabled: { opacity: 0.5 },
+  primaryOff: { opacity: 0.5 },
+  primaryOffText: {},
   input: {
     borderColor: WRAGGIES.teal,
     borderWidth: 1,

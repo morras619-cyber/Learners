@@ -12,7 +12,7 @@ function load() {
   const known = {
     "react-native": { StyleSheet: { create: (styles) => styles } },
     "./displayTypography": { DISPLAY_SEMIBOLD: "Fredoka_600SemiBold" },
-    "./SketchParts": { INK: "#115e55", INK_SOFT: "#3e5a55", TEXT: "#133f3a", useSketch: () => look },
+    "./SketchParts": { INK: "#115e55", INK_SOFT: "#3e5a55", OFF: {}, OFF_TEXT: {}, TEXT: "#133f3a", useSketch: () => look },
     "./softMint.cjs": require("../softMint.cjs"),
   };
   const module = { exports: {} };

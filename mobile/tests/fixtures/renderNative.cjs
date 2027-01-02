@@ -111,9 +111,9 @@ const STAND_INS = {
     { __esModule: true, default: host("Svg") },
     { get: (x, name) => x[name] ?? host(name) },
   ),
-  // Moving pictures: nothing a child reads or taps to get on.
-  "./BuddyPortrait": { default: () => null },
-  "../BuddyPortrait": { default: () => null },
+  // Moving pictures: nothing a child reads or taps to get on. Which buddy it is stays to be seen.
+  "./BuddyPortrait": { default: host("BuddyPortrait") },
+  "../BuddyPortrait": { default: host("BuddyPortrait") },
   "./Sunbird": { default: () => null },
 };
 for (const x of Object.values(STAND_INS)) if (x.default) x.__esModule = true;
