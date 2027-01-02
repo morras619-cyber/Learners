@@ -417,6 +417,24 @@ for (const { n, af, answer, backTo } of CASES)
         await lesson.getByRole("button", { name: /^(Next|Volgende)$/ }).click();
       }
       await look(`${name}-part-last`);
+      // Whole lines of the step's words are on the screen at once, with nothing over them; the rest
+      // of the words and the buttons come with one scroll.
+      const says = lesson.getByTestId("tutor-says");
+      const free = await says.evaluate((p) => {
+        const r = p.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        let y = Math.max(0, r.top + 1);
+        const from = y;
+        while (y < Math.min(r.bottom, innerHeight) && p.contains(document.elementFromPoint(x, y)))
+          y += 2;
+        return { top: r.top, share: (y - from) / Math.min(r.height, innerHeight * 0.6) };
+      });
+      if (free.top < -1 || free.share < 0.95) faults.push(`${name}: words ${JSON.stringify(free)}`);
+      for (const b of [lesson.getByRole("button", { name: /^(Watch again|Kyk weer)$/ }), end]) {
+        await b.scrollIntoViewIfNeeded();
+        await expect(b).toBeInViewport({ ratio: 1 });
+      }
+      await look(`${name}-part-last-buttons`);
       await end.click();
       await expect(lesson).toHaveCount(0);
       await expect(solution.getByTestId("solution-step")).toHaveText(/\D3 (of|van) /);

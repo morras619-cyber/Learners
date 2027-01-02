@@ -203,6 +203,30 @@ test("very big text: the lion's words stop growing, and an arrow says that there
   }
 });
 
+test("very big text on a small phone: the buttons stand under the step, not over its words", async () => {
+  const inScroll = (app, name) => {
+    const has = (n) => !!n?.children?.some((c) => (c.props?.accessibilityLabel ?? "") === name || has(c));
+    return app.all().some((n) => n.type === "ScrollView" && has(n));
+  };
+  const old = { ...window };
+  try {
+    for (const [width, height, fontScale, under] of [[375, 553, 2, true], [320, 568, 1.5, true], [667, 375, 1.3, true], [375, 553, 1, false], [667, 375, 1, false], [390, 844, 2, false], [768, 1024, 2, false]]) {
+      Object.assign(window, { width, height, fontScale });
+      const app = await show(lessonOf([step(null), step(null)]));
+      assert.equal(inScroll(app, EN.words.next), under, `lesson ${width}x${height} at ${fontScale}`);
+      await app.tap(EN.words.next);
+      assert.ok(offered(app, EN.words.done) && offered(app, EN.words.again));
+      await app.close();
+      if (height < 480) continue; // there the whole page scrolls, with the solution in it
+      const own = await atSolution(PARTS, { viewportHeight: height });
+      assert.equal(inScroll(own, "Next step"), under, `solution ${width}x${height} at ${fontScale}`);
+      await own.close();
+    }
+  } finally {
+    Object.assign(window, old);
+  }
+});
+
 test("with movement on, the rest runs by itself; closing it halfway stops the clock", async (t) => {
   const jump = (shown) => pic({ ...PICTURES.jumps, shown }, { words: `${shown} jumps` });
   const act = { kind: "tap", ask: "jump", say: "Tap to jump.", frames: [jump(0), jump(1)], taps: 1 };
@@ -732,10 +756,10 @@ test("after a wrong answer: the answer, and the steps of the child's own questio
 });
 
 /** A round with the one learner look, where a worked solution comes with the answer. */
-const openCalm = (api) => {
+const openCalm = (api, more) => {
   stored.clear();
   const { SketchLook } = loadScreen("SketchParts.js");
-  const screen = React.createElement(LivePractice, { api, token: "child", sessionId: "p1", lang: 0, buddy: buddies.lion, onClose() {}, onExpired() {} });
+  const screen = React.createElement(LivePractice, { api, token: "child", sessionId: "p1", lang: 0, buddy: buddies.lion, onClose() {}, onExpired() {}, ...more });
   return render(React.createElement(SketchLook.Provider, { value: "senior" }, screen));
 };
 const SOLVED = lessonOf([], { prompt: null, yours: false, solved: true, wayFrom: 1, ways: [
@@ -830,14 +854,14 @@ const PARTS = { title: "Which part is confusing?", backTo: "On to your 12", item
   partAt("divide", "Dividing", 2), partAt("stop", "When to stop testing", 2), { key: "unsure", label: "I'm not sure" },
 ] };
 /** The child gave up on 12. Nothing that is done with a part may ask the server anything. */
-const atSolution = (parts = PARTS) => {
+const atSolution = (parts = PARTS, more) => {
   const first = { ...gaveUp, lesson: { ...SOLVED, ...(parts && { parts }) } };
   const never = (name) => async () => assert.fail(`${name} was called`);
   let calls = 0;
   return openCalm({
     practice: async () => (calls++ ? assert.fail("practice was called again") : view(hard, { help: { step: "twin", first, twin: fresh } })),
     answerPractice: never("answer"), helpPractice: never("help"), examplePractice: never("example"),
-  });
+  }, more);
 };
 
 test("which part is confusing: offered with the other way, five choices, and one tap back", async () => {

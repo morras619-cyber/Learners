@@ -1,6 +1,7 @@
 /**
  * The full screen round a lesson: what it is about at the top, the way on at the bottom, and the
- * step in between. The way on never leaves the screen; with very big text only the middle scrolls.
+ * step in between. The way on never leaves the screen; only with very big text on a small phone it
+ * stands under the step and scrolls with it, so that the words of the step keep their room.
  */
 import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, View, useWindowDimensions } from "react-native";
@@ -26,6 +27,12 @@ const GROW_SAY = 1.6;
  */
 const REST_MS = 350;
 const Changed = createContext(null);
+
+/** Very big text and a small screen: buttons that stay in sight would leave no room for the words. */
+export function useTight() {
+  const { height, fontScale } = useWindowDimensions();
+  return fontScale >= 1.3 && height / Math.min(fontScale, GROW) < 520;
+}
 
 /** `onPress`, but not in the moment after the buttons have changed. */
 export function useRest(onPress) {
@@ -118,6 +125,7 @@ export default function LessonFrame({ band, heading, prompt, close, onClose, tur
   const { width, height } = useWindowDimensions();
   const moving = useLearningMotion();
   const [seen, setSeen] = useState(0);
+  const tight = useTight();
   const older = band === "older";
   const column = Math.min(width, 680);
   // Something new is said at the top: go there, for a child who had scrolled down (very big text).
@@ -134,6 +142,16 @@ export default function LessonFrame({ band, heading, prompt, close, onClose, tur
   const [full, setFull] = useState(0);
   const [down, setDown] = useState(0);
   const more = seen > 0 && full - seen - down > 24;
+  const foot = (
+    <View style={[s.footer, tight ? { marginHorizontal: -12 } : { width: column }]}>
+      {footer}
+      <Text maxFontSizeMultiplier={GROW} style={s.notice}>
+        {lang
+          ? "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie"
+          : "Prototype - content not yet teacher-reviewed"}
+      </Text>
+    </View>
+  );
   // A long story in the header stays readable, and still leaves room for the picture.
   const size = !prompt ? 22 : prompt.length > 110 ? 16 : prompt.length > 60 ? 18 : 22;
   return (
@@ -168,6 +186,7 @@ export default function LessonFrame({ band, heading, prompt, close, onClose, tur
                   bounces={false}
                 >
                   {children({ width: column - 24, height: seen || height - 170 })}
+                  {tight && foot}
                 </ScrollView>
                 {more && (
                   // A screen reader goes there by itself, so it does not hear this button.
@@ -183,14 +202,7 @@ export default function LessonFrame({ band, heading, prompt, close, onClose, tur
                     </Pressable>
                   </View>
                 )}
-                <View style={[s.footer, { width: column }]}>
-                  {footer}
-                  <Text maxFontSizeMultiplier={GROW} style={s.notice}>
-                    {lang
-                      ? "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie"
-                      : "Prototype - content not yet teacher-reviewed"}
-                  </Text>
-                </View>
+                {!tight && foot}
               </SafeAreaView>
             </View>
           </Moving.Provider>

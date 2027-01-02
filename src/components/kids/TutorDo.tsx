@@ -44,6 +44,17 @@ import { useWindowFocus } from "./window-focus";
 const SHORT_BUTTON = "[@media(max-height:600px)]:min-h-12! [@media(max-height:600px)]:text-xl!";
 
 /**
+ * Very big letters on a small screen (200% on a phone): the buttons stand under each other at the
+ * end of the step, so that they do not cover its words. Measured in letters, so no screen with
+ * letters of the normal size gets here; SCREEN is the window that is measured.
+ */
+const SCREEN = "[container-type:size]";
+const BIG_FOOT =
+  "[@container_((max-height:26rem)_and_(max-width:26rem))_or_(max-height:14rem)]:static";
+const BIG_BUTTON =
+  "[@container_((max-height:26rem)_and_(max-width:26rem))_or_(max-height:14rem)]:basis-full";
+
+/**
  * A phone on its side: while there is something to do, a long story scrolls in its own place (two
  * lines and the top of the next, so a child sees there is more), and the answers stay in sight.
  */
@@ -178,6 +189,17 @@ export function TutorDo(props: Props) {
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
   }, [i, doing, second]);
+  // Very big letters: the buttons are under the step (BIG_FOOT), so the next step starts at its words.
+  const foot = useRef<HTMLDivElement>(null);
+  const says = useRef<HTMLDivElement>(null);
+  const place = `${second}-${i}-${doing}-${tried.length}`;
+  const was = useRef(place);
+  useEffect(() => {
+    if (was.current === place) return;
+    was.current = place;
+    if (foot.current && getComputedStyle(foot.current).position === "static")
+      says.current?.scrollIntoView({ block: "start" });
+  }, [place]);
   // The keyboard goes where the work is: the place to tap, then "Next".
   useEffect(() => {
     if (!doing) nextRef.current?.focus({ preventScroll: true });
@@ -260,7 +282,7 @@ export function TutorDo(props: Props) {
       data-testid="tutor-do"
       ref={box}
       data-band={young ? "young" : older ? "older" : "middle"}
-      className={`fixed inset-0 z-50 flex justify-center overflow-y-auto ${look.over}`}
+      className={`fixed inset-0 z-50 flex justify-center overflow-y-auto ${SCREEN} ${look.over}`}
     >
       <div
         ref={card}
@@ -322,7 +344,8 @@ export function TutorDo(props: Props) {
           </div>
 
           <div
-            className={`flex items-center [@media(max-height:600px)]:[&_p]:py-1.5! ${look.mint ? "gap-2" : "gap-1"}`}
+            ref={says}
+            className={`flex scroll-mt-1 items-center [@media(max-height:600px)]:[&_p]:py-1.5! ${look.mint ? "gap-2" : "gap-1"}`}
           >
             {/* One character: the lion shows, and at "Now you" the child's own animal takes over. In
                 Soft Mint it is the child's own animal all the way. */}
@@ -454,16 +477,17 @@ export function TutorDo(props: Props) {
               </button>
             )}
 
-          {/* Always in sight: a long step scrolls behind the buttons. */}
+          {/* Always in sight, but for very big letters: a long step scrolls behind the buttons. */}
           <div
-            className={`sticky bottom-0 z-10 -mx-3 mt-auto flex ${props.finish && last && !doing ? "flex-wrap" : ""} gap-3 px-3 pt-1 pb-3 [@media(max-height:600px)]:pb-2 ${look.foot}`}
+            ref={foot}
+            className={`sticky bottom-0 z-10 -mx-3 mt-auto flex ${BIG_FOOT} ${props.finish && last && !doing ? "flex-wrap" : ""} gap-3 px-3 pt-1 pb-3 [@media(max-height:600px)]:pb-2 ${look.foot}`}
           >
             {last && !doing ? (
               <>
                 <button
                   type="button"
                   onClick={() => restart(second)}
-                  className={`${look.quiet} ${SHORT_BUTTON} flex-1`}
+                  className={`${look.quiet} ${SHORT_BUTTON} flex-1 ${props.finish ? BIG_BUTTON : ""}`}
                 >
                   {ui.again}
                 </button>
@@ -473,7 +497,7 @@ export function TutorDo(props: Props) {
                   onClick={() =>
                     props.finish ? props.finish.go() : onClose(mine ? step.say : undefined)
                   }
-                  className={`${look.done} ${SHORT_BUTTON} relative flex-1 px-2! ${props.finish ? "" : "whitespace-nowrap"}`}
+                  className={`${look.done} ${SHORT_BUTTON} relative flex-1 px-2! ${props.finish ? BIG_BUTTON : "whitespace-nowrap"}`}
                 >
                   {young && <Hand />}
                   {props.finish?.label ?? ui.done}

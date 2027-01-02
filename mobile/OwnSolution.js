@@ -9,7 +9,7 @@
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo, ScrollView, View, useWindowDimensions } from "react-native";
-import { LessonButton, Say, Steps } from "./sceneParts/LessonFrame";
+import { LessonButton, Say, Steps, useTight } from "./sceneParts/LessonFrame";
 import HandsOnLesson from "./HandsOnLesson";
 import Picture, { saysItself } from "./sceneParts/Picture";
 import { Words } from "./sceneParts/kit";
@@ -123,6 +123,32 @@ export default function OwnSolution({ lesson, title, happened, own, answer, leav
   // height at every step, so that the page does not jump.
   const left = inside && seen ? seen - words : height - 390;
   const high = Math.max(inside ? 128 : 170, Math.min(380, left));
+  // Very big text: under the step, so that its words keep their room.
+  const tight = useTight() && inside;
+  const buttons = !choosing && (
+    <View style={{ gap: 8 }}>
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        {i > 0 && <LessonButton narrow icon="arrow-back" label={w.back} onPress={() => go({ way, i: i - 1 })} />}
+        {last ? (
+          <LessonButton main label={leave} onPress={out} />
+        ) : (
+          <LessonButton main label={lang ? "Volgende stap" : "Next step"} onPress={() => go({ way, i: i + 1 })} />
+        )}
+      </View>
+      {(otherWay || !last) && (
+        <View style={{ flexDirection: "row", gap: 10 }}>
+          {otherWay && <LessonButton label={way ? w.firstWay : w.anotherWay} onPress={() => go({ way: 1 - way, i: 0 })} />}
+          {withParts && <LessonButton label={lesson.parts.title} onPress={() => setChoosing(true)} />}
+          {!withParts && !last && <LessonButton label={leave} onPress={out} />}
+        </View>
+      )}
+      {withParts && !last && (
+        <View style={{ flexDirection: "row" }}>
+          <LessonButton label={leave} onPress={out} />
+        </View>
+      )}
+    </View>
+  );
   return (
     <View style={[look.card, { gap: 8, paddingVertical: 10 }, inside && { flex: 1 }]}>
       <ScrollView ref={scroll} onLayout={(e) => setSeen(e.nativeEvent.layout.height)} style={inside && { flex: 1 }} contentContainerStyle={{ gap: 8 }}>
@@ -152,29 +178,9 @@ export default function OwnSolution({ lesson, title, happened, own, answer, leav
           </View>
         )}
         </>)}
+        {tight && buttons}
       </ScrollView>
-      {!choosing && (<>
-      <View style={{ flexDirection: "row", gap: 10 }}>
-        {i > 0 && <LessonButton narrow icon="arrow-back" label={w.back} onPress={() => go({ way, i: i - 1 })} />}
-        {last ? (
-          <LessonButton main label={leave} onPress={out} />
-        ) : (
-          <LessonButton main label={lang ? "Volgende stap" : "Next step"} onPress={() => go({ way, i: i + 1 })} />
-        )}
-      </View>
-      {(otherWay || !last) && (
-        <View style={{ flexDirection: "row", gap: 10 }}>
-          {otherWay && <LessonButton label={way ? w.firstWay : w.anotherWay} onPress={() => go({ way: 1 - way, i: 0 })} />}
-          {withParts && <LessonButton label={lesson.parts.title} onPress={() => setChoosing(true)} />}
-          {!withParts && !last && <LessonButton label={leave} onPress={out} />}
-        </View>
-      )}
-      {withParts && !last && (
-        <View style={{ flexDirection: "row" }}>
-          <LessonButton label={leave} onPress={out} />
-        </View>
-      )}
-      </>)}
+      {!tight && buttons}
       {!!part && <HandsOnLesson lesson={part.lesson} buddy={buddy} lang={lang} audio={audio} onClose={close}
         // Never past steps that the child has not seen yet.
         onDone={() => back({ way, i: Math.min(i, part.at) })} />}
