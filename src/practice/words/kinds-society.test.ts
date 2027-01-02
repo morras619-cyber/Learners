@@ -73,6 +73,18 @@ describe("Geography, History and Life Skills questions that share a way of think
       }
   });
 
+  it("gives no lesson about time to an order that is not about time", () => {
+    for (const id of [
+      "LS-G5-T1-01-02-Q6",
+      "SSG-G6-T3-01-03-Q8",
+      "LS-G5-T2-08-01-Q1",
+      "SSG-G5-T2-01-02-Q1",
+      "NST-G4-T3-04-02-Q5",
+    ])
+      expect(at(id).map(wordKind), id).toEqual([null, null]);
+    expect(at("SSG-G5-T4-01-02-Q8").map(wordKind)).toEqual(["order-events", "order-events"]);
+  });
+
   // Read next to the lessons, and left out on purpose.
   it.each([
     ["SSG-G4-T3-01-06-Q6", "the lesson would say it outright"],
@@ -80,6 +92,19 @@ describe("Geography, History and Life Skills questions that share a way of think
     ["SSG-G6-T1-01-02-Q4", "as above"],
     ["SSG-G7-T2-01-03-Q5", "the board would name every pair"],
     ["SSG-G7-T3-01-04-Q5", "people who died of AIDS: not next to torches that go out"],
+    ["SSG-G4-T4-01-05-Q1", "what a spring is: a word to learn"],
+    ["SSG-G6-T1-01-07-Q2", "the names of the two scales: the board would name every pair"],
+    ["SSG-G7-T1-01-04-Q5", "the word for a landmark"],
+    ["SSG-G7-T2-01-01-Q4", "the names of the layers of the Earth"],
+    ["SSG-G7-T4-01-04-Q2", "in doubt: guided tours are a project here and eco-tourism in Q6"],
+    ["SSG-G7-T4-01-04-Q6", "as above"],
+    ["SSG-G5-T2-01-07-Q2", "in doubt: a slope fits tourism too"],
+    ["SSG-G5-T4-01-05-Q1", "in doubt: a power station is not mining"],
+    ["SSG-G4-T4-01-08-Q7", "in doubt: some towns have boreholes and no dam"],
+    ["SSH-G5-T2-01-02-Q1", "who owned the land: a History teacher must help (OQ625)"],
+    ["SSH-G5-T2-01-02-Q7", "as above"],
+    ["SSH-G5-T2-01-03-Q3", "how Khoisan and farmers lived together: as above"],
+    ["SSH-G5-T1-01-08-Q6", "how San and Khoikhoi lived together: as above"],
     ["SSG-G6-T4-01-03-Q2", "people moved by force: a History teacher must help"],
     ["SSG-G6-T3-01-02-Q1", "in doubt: see doubted-questions.ts"],
     ["SSH-G5-T3-01-02-Q1", "in doubt: see doubted-questions.ts"],

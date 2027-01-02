@@ -15,10 +15,10 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "Count the front doors. The more people, the more they need.",
         "very few doors → open land all round",
         "some doors → people share one shop",
-        "thousands of doors → tall blocks, buses, hooters",
+        "thousands of doors → blocks of flats, buses, hooters",
       ),
       tryOut("Twenty families live near one another. What do they probably share?", [
-        card("a clinic or a shop", true, "Yes. So few people do not need more than that."),
+        card("a clinic or a shop", true, "Yes. A few families often share one."),
         card("ten banks", false, "Who would stand in ten banks? Count the families again."),
       ]),
       tryOut("More and more people come to live there. What gets less?", [
@@ -68,7 +68,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     ],
     another: [
       tell("Another way: look at what the worker has in their hands."),
-      tryOut("Somebody holds a net full of honeycomb. What must be near?", [
+      tryOut("Somebody holds a wooden frame full of honeycomb. What must be near?", [
         card("beehives", true, "Yes. What is in the hands shows where the work is."),
         card("a till", false, "A till is for taking money. What holds the honey?"),
       ]),
@@ -119,7 +119,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     prompt: "A friend must find your tent at a big camp. What do you tell her to look for?",
     steps: [
       tell(
-        "A good sign on the way passes two tests.",
+        "A good thing to show the way by passes two tests.",
         "1  Will it still be there tomorrow?",
         "2  Can a stranger see it easily?",
       ),
@@ -132,7 +132,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("the flagpole on the hill", true, "Yes. It stays there, and she sees it from far."),
       ]),
       tryOut(
-        "Some signs were built, others grew or formed by themselves. Which was the flagpole?",
+        "Some things were built, others grew or formed by themselves. Which was the flagpole?",
         [
           card("built by people", true, "Yes. Somebody made it and put it up."),
           card("formed by itself", false, "Does a pole with a rope and a flag grow there?"),
@@ -178,7 +178,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     ],
     another: [
       tell(
-        "Another way: draw the road, and turn the paper so that you always go away from yourself.",
+        "Another way: draw the road, and turn the paper so that the road always goes away from you.",
       ),
       tryOut("Your road goes up the page and turns to your left. What do you do with the paper?", [
         card(
@@ -194,7 +194,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
   {
     kind: "soc-clear-way",
     band: "4-7",
-    prompt: "Somebody phones: 'Where is the tap at your camp?' What do you say?",
+    prompt: "A friend phones: 'Where is the tap at your camp?' What do you say?",
     steps: [
       tell(
         "The other person cannot see your finger. Your words must do all the work.",
@@ -242,6 +242,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "N → E → S → W → and N again",
         "N and S are across from each other",
         "E and W are across from each other",
+        "halfway between two → both names, N or S first",
       ),
       tryOut("You know where W is on a page. Where do you look for E?", [
         card("right across from it", true, "Yes. Those two are always opposite each other."),
@@ -265,7 +266,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("the left hand", false, "That one is on the side where the Sun goes down."),
       ]),
       tell(
-        "Now lie down in your mind on the map in your question, nose to N. What lies at each arm?",
+        "Now stand in your mind on the map in your question, and face N. What lies at each arm?",
       ),
     ],
   },
@@ -276,10 +277,10 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "Take a thing away, and ask what goes wrong in the body or the home.",
-        "nothing to drink or eat → people get weak",
+        "not eating or drinking → weak",
         "no roof → wet, cold or burnt by the sun",
-        "nobody to heal or comfort → it does not get better",
-        "nothing to cook or see with → cold and dark",
+        "nobody to heal or comfort → it stays bad",
+        "no way to cook or see → cold and dark",
       ),
       tryOut("They forgot the chess set. What goes wrong?", [
         card("they get weak", false, "Do people need chess to stay alive?"),
@@ -314,8 +315,8 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "Put your eye in the right place first, and only then draw.",
-        "eye over the thing → you see its top, not how tall",
-        "eye next to the thing → you see how tall, not its top",
+        "eye over the thing = plan view → its top, not how tall",
+        "eye next to it = side view → how tall, not its top",
       ),
       tryOut("The fly looks straight down on the candle. What does it draw?", [
         card(
@@ -351,7 +352,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "Ask in this order, and stop at the first yes.",
         "Did they pay somebody for it?",
         "Did they plant it and look after it first?",
-        "Did it swim, or did it run away?",
+        "Was it an animal? In water, or on land?",
         "If not: they picked what nobody had planted.",
       ),
       tryOut("Ayanda comes home with prickly pears from the veld. Which question gets a yes?", [
@@ -391,8 +392,8 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       tell(
         "'Stock' here means animals on a farm, not plants. Ask two things.",
         "Does it have feathers? → the word for farm birds",
-        "No feathers, and about as big as you? → small",
-        "No feathers, and much heavier than a grown-up? → large",
+        "No feathers, and as big as a horse? → large",
+        "No feathers, and smaller than that? → small",
       ),
       tryOut("A goose lays eggs and has feathers. Where does it go?", [
         card("with the farm birds", true, "Yes. Feathers decide, and not the size."),
@@ -432,7 +433,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "Take the water away. What can no longer happen?",
         "nobody drinks, and nothing grows → living things",
         "nothing gets clean → washing",
-        "nothing is made → factories and machines",
+        "nothing is made → workshops",
         "nobody plays → fun",
       ),
       tryOut("There is no water at the car wash. What can no longer happen?", [
@@ -508,20 +509,23 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "It sank in. Under your feet it stands between the stones and the sand.",
         "rain sinks in → it fills up, slowly",
         "people dig or drill → they reach it",
-        "something must lift it → or it stays down there",
+        "very deep down → a pump or a bucket must lift it",
       ),
-      tryOut("You dig deep on the beach, and water stands in the hole. Where did it come from?", [
-        card("from the sand all round and below", true, "Yes. Your hole only opened a way to it."),
+      tryOut("A farmer scoops a shallow hole in a dry river bed. Water stands in it. Where from?", [
+        card("from the sand all round and below", true, "Yes. The hole only opened a way to it."),
         card("from the sky, just now", false, "The sky is blue. Look at the sides of the hole."),
       ]),
-      tryOut("Ten children scoop from that hole all day. What happens to the water in it?", [
-        card("it stands lower and lower", true, "Yes. More goes out than can seep in."),
-        card(
-          "it stays exactly as high",
-          false,
-          "It seeps in slowly. How fast do ten children scoop?",
-        ),
-      ]),
+      tryOut(
+        "Ten people fill their cans from that hole all day. What happens to the water in it?",
+        [
+          card("it stands lower and lower", true, "Yes. More goes out than can seep in."),
+          card(
+            "it stays exactly as high",
+            false,
+            "It seeps in slowly. How fast do ten people fill cans?",
+          ),
+        ],
+      ),
       tell(
         "Now your question. Draw the ground cut open. Where is the water, and how does it come up?",
       ),
@@ -536,7 +540,11 @@ export const SOC_LESSONS_EN: WordLesson[] = [
             true,
             "Yes. A narrow way down, and something that lifts.",
           ),
-          card("wait until it jumps out", false, "It lies still down there. What could lift it?"),
+          card(
+            "wait until it comes up",
+            false,
+            "In this glass the water lies still. What could lift it?",
+          ),
         ],
       ),
       tell(
@@ -559,16 +567,20 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("the flask", true, "Yes. It closes, it holds enough, and you can carry it."),
         card("the bathtub", false, "It holds a lot. But who carries it up the hill?"),
       ]),
-      tryOut("Somebody has a paper bag for your water. What happens?", [
-        card("it gets soft and breaks", true, "Yes. So look at what it is made of too."),
-        card("it keeps the water in all day", false, "What does paper do when it gets wet?"),
+      tryOut("Somebody gives you a reed basket for your water. What happens?", [
+        card(
+          "the water runs out through the gaps",
+          true,
+          "Yes. So look at what it is made of too.",
+        ),
+        card("it keeps the water in all day", false, "What does water do when it finds a gap?"),
       ]),
       tell(
         "Now your question. Who needs the water, how much, and for how long? Then test each thing.",
       ),
     ],
     another: [
-      tell("Another way: count how many glasses fit in."),
+      tell("Another way: count how many glasses of water fit in."),
       tryOut("You pour a flask full of water into glasses. And a teaspoon?", [
         card(
           "the flask fills more glasses",
@@ -615,7 +627,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     another: [
       tell("Another way: draw the trip from the water to the cup."),
       tryOut(
-        "Drawing 1 has only a tap. Drawing 2 has a queue, a truck and a can. What do you see?",
+        "Drawing 1 has only a tap. Drawing 2 has many people, a truck and a can. What do you see?",
         [
           card("the second way has more steps", true, "Yes. At every step there can be a delay."),
           card("both ways are just as quick", false, "Count the things in each drawing."),
@@ -631,9 +643,9 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "Places fit inside each other, like boxes.",
-        "Africa → a very big box with many lands in it",
-        "a land → has its own government",
-        "a city → one place inside a land",
+        "Africa → a very big box with many boxes in it",
+        "a country → has its own government",
+        "a city → one place inside a country",
       ),
       tryOut("The school office may be a small room. Why is it still the main office?", [
         card(
@@ -647,13 +659,13 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           "Yes. The job makes it the main one, not the size.",
         ),
       ]),
-      tryOut("Our land stops, and our neighbours' land starts. What may mark that place?", [
+      tryOut("Our country stops, and our neighbours' country starts. What may mark that place?", [
         card(
           "a river or a fence",
           true,
           "Yes. On a map there is a line, and in the veld something real.",
         ),
-        card("only a city", false, "Must there be houses where one land stops?"),
+        card("only a city", false, "Must there be houses where a country stops?"),
       ]),
       tell(
         "Now your question. Which box is it about? Is it about size, about a job, or about where something stops?",
@@ -663,7 +675,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       tell("Another way: put the word in a sentence about a trip."),
       tryOut("You say: 'I drive out of Lesotho, and I show my passport.' What did you cross?", [
         card(
-          "the place where one land stops",
+          "the place where one country stops",
           true,
           "Yes. On the other side there is another government.",
         ),
@@ -740,8 +752,8 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "Look at the two sides of the wall apart.",
-        "above the wall → water stops, spreads and stands still",
-        "below the wall → what the wall lets through",
+        "above the wall (upstream) → water stops and stands still",
+        "below the wall (downstream) → what the wall lets through",
       ),
       tryOut("A leaf floats down and comes to the wall. What happens to it?", [
         card("it stays above the wall", true, "Yes. What the water carries is stopped there too."),
@@ -760,14 +772,10 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       ),
     ],
     another: [
-      tell(
-        "Another way: put your hand across the gutter when it rains.",
-        "one side fills up",
-        "the other side gets only a little",
-      ),
-      tryOut("Sand rolls along in the gutter. Where do you find it after five minutes?", [
-        card("in a heap against your hand", true, "Yes. Still water drops what it was carrying."),
-        card("all on the other side", false, "How would it get past your hand?"),
+      tell("Another way: pour water down a sloping tray, and hold your hand across it."),
+      tryOut("Where does the water stand higher?", [
+        card("above my hand", true, "Yes. Below it, only a little gets through."),
+        card("below my hand", false, "The water comes from the top. What is in its way?"),
       ]),
       tell("Now put your hand in the river of your question. Who or what is on which side?"),
     ],
@@ -855,10 +863,10 @@ export const SOC_LESSONS_EN: WordLesson[] = [
   {
     kind: "soc-today-or-years",
     band: "4-7",
-    prompt: "Your friend is cross this morning. Does that mean she is a cross person?",
+    prompt: "Your friend wears a raincoat today. Does she wear it all year?",
     steps: [
       tell(
-        "One morning is not a whole life. It works like that with the air outside too.",
+        "One morning is not a whole year. It works like that with the air outside too.",
         "now, today, this week → weather",
         "usually, over many years → climate",
       ),
@@ -905,9 +913,9 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       tell(
         "First name the trouble of the place. Then look for what answers it.",
         "too little water → get it, keep it, or wait for it",
-        "too hot → cool off, or stay out of the sun",
-        "too much rain → let it run off",
-        "too little light → get up to where the light is",
+        "too hot → cool off, or find shade",
+        "too much of something → get rid of it",
+        "too little light → get up to the light",
       ),
       tryOut("What is the trouble for a polar bear?", [
         card("the cold", true, "Yes. And the thick fur answers it."),
@@ -925,7 +933,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           "Right. What helps in one place can hurt in another.",
         ),
       ]),
-      tell("Now your question. What is the trouble there? Which answer fits that trouble?"),
+      tell("Now your question. What is the trouble? What answers it?"),
     ],
     another: [
       tell("Another way: send a plant to the wrong place, and see what goes wrong."),
@@ -940,9 +948,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           card("it grows even faster", false, "What does it get to drink there every week?"),
         ],
       ),
-      tell(
-        "Now send each plant, animal or person in your question to that place. What keeps them going there?",
-      ),
+      tell("Now go to your question's place. What keeps life going?"),
     ],
   },
   {
@@ -990,14 +996,14 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       tell(
         "Walk over the land and ask about every day.",
         "Can we drink, and can our animals drink?",
-        "Can we plant, or get food some other way?",
-        "Can we build here, and is it safe?",
+        "Can we get food here, and can we build?",
+        "Is it safe, and does somebody live here already?",
         "Can others reach us, and we them?",
       ),
       tryOut(
         "The first place has a fine view, but the nearest water is a day's walk away. Do you stay?",
         [
-          card("no, we walk on", true, "Right. Without that one thing nobody stays for long."),
+          card("no, we walk on", true, "Right. Without water near, every day is much harder."),
           card("yes, for the view", false, "What do the children and the cattle drink tonight?"),
         ],
       ),
@@ -1086,7 +1092,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "Dirt does not stay where it was made. Find what carries it.",
         "fine and dry → the wind takes it along",
         "in water → it goes where the water goes",
-        "covered, wet or cleaned → it stays behind",
+        "something holds it or takes it out → it stays behind",
       ),
       tryOut(
         "There is a wind, and the neighbour's washing hangs outside. What happens to the flour?",
@@ -1133,9 +1139,9 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "Name the danger, and then ask where it touches the body.",
-        "falls from above → ?",
-        "floats in the air → ?",
-        "makes you hot and thirsty → ?",
+        "What could hurt somebody here?",
+        "Which part: head, eyes, skin or lungs?",
+        "What can come between?",
         "Each danger needs its own protection.",
       ),
       tryOut("Bees sting. What does the net do, and what not?", [
@@ -1146,9 +1152,13 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           "Look at his hands. Is there a net over them?",
         ),
       ]),
-      tryOut("Somebody must fetch him if something goes wrong. What must he do before he goes?", [
-        card("tell somebody where he is", true, "Yes. Other people can be protection as well."),
-        card("go quietly on his own", false, "Who would know that he needs help?"),
+      tryOut("Bees can crawl up his trouser legs. What helps?", [
+        card(
+          "trousers tucked into his boots",
+          true,
+          "Yes. That closes the very place where they get in.",
+        ),
+        card("a bigger hat", false, "What does a hat cover? And where are the bees now?"),
       ]),
       tell(
         "Now your question. What is the danger down there? Where does it reach the body, and what comes between?",
@@ -1316,42 +1326,37 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         ),
         card("yes, that is right", false, "How far is 2 cm? And then you are only halfway."),
       ]),
-      tell("Now guess for your question: more or less than one jump? About how many? And m or km?"),
+      tell("Now guess for your question: about how many jumps? And is it m or km?"),
     ],
   },
   {
     kind: "soc-stretch-map",
     band: "4-7",
-    prompt:
-      "A photo is made twice as big. It shows a ruler, and a note: '1 cm is 10 cm'. Which is still right?",
+    prompt: "A scale says how long 1 cm on paper is in real life. How can you write that?",
     steps: [
       tell(
-        "A scale can be written in words, or drawn as a bar with marks.",
+        "A scale can be written in words, or drawn as a line with marks.",
         "words: '1 cm is 5 m'",
-        "bar: |—5—|—10—|—15—|",
+        "line: 0 |——| 5 m |——| 10 m |——| 15 m",
       ),
-      tryOut("You stretch a page. What happens to a bar that is drawn on it?", [
-        card(
-          "it gets longer with everything else",
-          true,
-          "Yes. So its marks still fit the picture.",
-        ),
-        card("it stays as it was", false, "It is ink on the same page. What does the page do?"),
+      tryOut("You print a page at half its size. How long is a 6 cm line on it now?", [
+        card("3 cm", true, "Yes. What is drawn changes along with the page."),
+        card("still 6 cm", false, "It is ink on the same page. What does the page do?"),
       ]),
-      tryOut("A note says: '1 cm is 10 m'. Which bar tells you the same?", [
+      tryOut("A note says: '1 cm is 10 m'. Which line tells you the same?", [
         card(
           "marks at 1 m, 2 m and 3 m, each 1 cm apart",
           false,
-          "One centimetre along that bar, and how many metres is it?",
+          "One centimetre along that line, and how many metres is it?",
         ),
         card(
           "marks at 10 m, 20 m and 30 m, each 1 cm apart",
           true,
-          "Yes. Every centimetre is worth 10 m, in the words and on the bar.",
+          "Yes. Every centimetre is worth 10 m, in the words and on the line.",
         ),
       ]),
       tell(
-        "Now your question. Is that scale in words, or is it a bar? Test it with one centimetre.",
+        "Now your question. Is that scale in words, or is it a line? Test it with one centimetre.",
       ),
     ],
     another: [
@@ -1372,8 +1377,8 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "There are two ways to measure between two points.",
-        "the bee flies over everything → one straight line",
-        "the beetle follows the path → every bend counts",
+        "the bee flies over everything → a straight line (direct)",
+        "the beetle follows the path → every bend counts (indirect)",
       ),
       tryOut("The path bends round a big tree. Who feels that bend?", [
         card("the beetle", true, "Yes. Bends only make the way along the path longer."),
@@ -1442,8 +1447,8 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     another: [
       tell(
         "Another way: draw two circles and one arrow.",
-        "the arrow starts here → this land sends it out",
-        "the arrow ends here → this land gets it in",
+        "the arrow starts here → this country sends it out",
+        "the arrow ends here → it comes into this country",
       ),
       tryOut("You draw an arrow from Kenya to France for roses. Where does France stand?", [
         card("where the arrow starts", false, "Who grew the roses, and who put them in a vase?"),
@@ -1464,7 +1469,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "A price tells you what you pay. It does not tell you what the maker got.",
         "Did the maker earn enough to live on?",
         "Is the work safe, and are the hours bearable?",
-        "Who carries what the cheap price leaves out?",
+        "Who pays for what the low price does not cover?",
       ),
       tryOut("The knitter paid R8 for wool, and she got R5 for the scarf. How did she do?", [
         card("she gained R5", false, "First take off what the wool cost her. What is left?"),
@@ -1489,9 +1494,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           ),
         ],
       ),
-      tell(
-        "Now your question. Go to the maker first, and then to the shop. What does the maker gain or lose?",
-      ),
+      tell("Now your question. Go to the maker first. What does the maker gain or lose?"),
     ],
     another: [
       tell("Another way: you swap places with the person who made it."),
@@ -1501,7 +1504,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           card(
             "those hours are mine, and I want to be paid",
             true,
-            "Yes. Work that is not paid makes somebody else rich.",
+            "Yes. The seller gains from hours that nobody paid you for.",
           ),
           card(
             "the buyer is happy, so I am too",
@@ -1521,21 +1524,13 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       tell(
         "Plants do a lot of quiet work. Take them away, and that work stops.",
         "leaves → break the fall of the rain",
-        "roots → hold the ground together",
-        "dead leaves → rot and feed the ground again",
+        "roots → hold the soil together",
+        "dead leaves → rot and feed the soil again",
         "branches → a home and food for animals",
       ),
-      tryOut("It pours on your bare slope. What runs down to the path?", [
-        card(
-          "brown water, full of ground",
-          true,
-          "Yes. Nothing held the ground, and nothing slowed the water.",
-        ),
-        card(
-          "only clear water",
-          false,
-          "Who was holding the ground before you pulled the grass out?",
-        ),
+      tryOut("It pours on your bare slope. What is different about the water on the path?", [
+        card("it is brown", true, "Yes. Now ask what made it brown."),
+        card("nothing, it looks like rain", false, "Scoop some up and look. What floats in it?"),
       ]),
       tryOut("A weaver bird had its nest in your only tree, and the tree is gone. What now?", [
         card("the bird weaves a nest in the air", false, "What does a nest hang from?"),
@@ -1548,10 +1543,10 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       tell("Now your question. Which quiet work has stopped there? What follows from that?"),
     ],
     another: [
-      tell("Another way: pour water on two trays, one with grass and one with bare ground."),
+      tell("Another way: pour water on two trays, one with grass and one with bare soil."),
       tryOut("You hold both trays skew. From which one does the water run off slowly?", [
         card("the one with grass", true, "Yes. The grass slows it, and some sinks in."),
-        card("the bare one", false, "What could slow the water on bare ground?"),
+        card("the bare one", false, "What could slow the water on bare soil?"),
       ]),
       tell(
         "Now pour the water over your question. What holds it back there, and what goes along with it?",
@@ -1564,11 +1559,11 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     prompt: "Birds leave a dry vlei and fly to a full dam. Two things made them go. Which two?",
     steps: [
       tell(
-        "Somebody who moves has reasons at both ends.",
-        "trouble in the old place → it pushes you away",
-        "something good in the new place → it pulls you",
-        "out in the country = open land, people far apart",
-        "in the city = close together, many streets",
+        "Somebody who chooses to move often has reasons at both ends.",
+        "trouble in the old place → a push",
+        "something good in the new place → a pull",
+        "out in the country (rural) = farms and much open land",
+        "in the city (urban) = close together, many streets",
       ),
       tryOut("The vlei is dry. Does that push the birds away, or does it pull them closer?", [
         card("it pushes them away", true, "Yes. It is something at the place they leave."),
@@ -1597,55 +1592,6 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         ),
       ]),
       tell("Now write both letters for your question. Which sentence belongs in which letter?"),
-    ],
-  },
-  {
-    kind: "soc-earth-inside",
-    band: "4-7",
-    prompt: "Nobody has ever been to the middle of the Earth. How can you still picture it?",
-    steps: [
-      tell(
-        "Think of a peach, and go in from the outside.",
-        "the skin → thin, and we live on it",
-        "the flesh → thickest of all, hot, moves very slowly",
-        "the stone → metal, in two parts",
-        "the outer part of the stone flows, the middle does not",
-      ),
-      tryOut("You cut the peach in two. What takes up most of the space?", [
-        card("the skin", false, "You can peel it off with your nails. What is under it?"),
-        card("the flesh", true, "Yes. The skin is only a very thin layer round it."),
-      ]),
-      tryOut("The very middle is the hottest, but it is solid. What holds the metal together?", [
-        card(
-          "everything above it presses on it",
-          true,
-          "Yes. So much weight squeezes the metal tight.",
-        ),
-        card(
-          "the cold down there",
-          false,
-          "It gets hotter as you go in. What rests on the middle?",
-        ),
-      ]),
-      tell("Now your question. Draw the peach. Begin at the skin, and go in step by step."),
-    ],
-    another: [
-      tell("Another way: travel in a lift down to the middle, and call out what you see."),
-      tryOut("The lift has just left our feet. What goes past first, and for how long?", [
-        card(
-          "rock we stand on, only for a moment",
-          true,
-          "Yes. After that comes a very long trip through hot rock.",
-        ),
-        card(
-          "liquid metal, for hours",
-          false,
-          "That is much deeper. What is right under your shoes?",
-        ),
-      ]),
-      tell(
-        "Now ride the lift in your question. Are you near the top, in the long part, or near the middle?",
-      ),
     ],
   },
   {
@@ -1680,17 +1626,15 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           "Yes. Heat from below carries them along.",
         ),
       ]),
-      tell(
-        "Now your question. Is there an edge there? Do the pieces push, part or scrape past each other?",
-      ),
+      tell("Now your question. Is there an edge? Do the pieces push, part or scrape past?"),
     ],
     another: [
-      tell("Another way: lay two sheets of paper against each other on a table."),
-      tryOut("You push them slowly towards each other. Where do they bend?", [
-        card("where they meet", true, "Yes. And you feel a jerk when they suddenly slip."),
-        card("at the far ends", false, "Look where your two sheets touch."),
+      tell("Another way: lay two thin towels against each other on a table."),
+      tryOut("You push them slowly towards each other. Where do they rise?", [
+        card("where they meet", true, "Yes. Where they meet, they fold up."),
+        card("at the far ends", false, "Look where your two towels touch."),
       ]),
-      tell("Now move the two sheets like the plates in your question. What opens, folds or slips?"),
+      tell("Now move the two towels like the plates in your question. What opens, folds or slips?"),
     ],
   },
   {
@@ -1737,29 +1681,29 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     kind: "soc-average-life",
     band: "4-7",
     prompt:
-      "The torches of one factory burn for 10 hours on average. Does each torch stop after exactly 10 hours?",
+      "The kites of one class stay up for 10 minutes on average. Does each one land after exactly 10?",
     steps: [
       tell(
         "An average puts many different numbers into one number.",
-        "4 h, 9 h, 17 h → together 30 h",
-        "30 h shared over 3 torches → 10 h",
-        "Not one of them burned for exactly 10 hours.",
+        "4 min, 9 min, 17 min → together 30 min",
+        "30 min shared over 3 kites → 10 min",
+        "Not one of them stayed up for exactly 10 minutes.",
       ),
-      tryOut("Somebody says: 'The average is 10, so no torch burns longer.' Is that right?", [
-        card("yes, 10 is the end", false, "Look at the third torch. How long did it burn?"),
+      tryOut("Somebody says: 'The average is 10, so no kite stays up longer.' Is that right?", [
+        card("yes, 10 is the end", false, "Look at the third kite. How long did it stay up?"),
         card(
-          "no, some burn much longer",
+          "no, some stay up much longer",
           true,
-          "Right. Others burn shorter, and that evens it out.",
+          "Right. Others land sooner, and that evens it out.",
         ),
       ]),
       tryOut(
-        "Next year many more torches stop on the very first day. What happens to the average?",
+        "On a calm day many more kites land in the first minute. What happens to the average?",
         [
           card(
             "it drops",
             true,
-            "Yes. Very short times pull it down, even if the good ones stay good.",
+            "Yes. Very short times pull it down, even if the others stay the same.",
           ),
           card("it stays 10", false, "Put a few zeros in the sum and share again."),
         ],
@@ -1772,9 +1716,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("5 blocks", true, "Yes. 5 is the average, but there was a 2 and an 8 as well."),
         card("8 blocks", false, "Do you have enough blocks for three piles of 8?"),
       ]),
-      tell(
-        "Now see the piles in your question. Did more very low piles come, or fewer? What does the average do?",
-      ),
+      tell("Now see piles in your question. More low ones, or fewer? And the average?"),
     ],
   },
   {
@@ -1801,7 +1743,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("it grows faster", true, "Yes. More people stay, so there are more."),
         card("it gets smaller", false, "Who leaves the count? Is that now more or fewer people?"),
       ]),
-      tell("Now your question. Make the chain link by link. Is there a jump without a 'so'?"),
+      tell("Now your question. Make the chain, link by link."),
     ],
     another: [
       tell("Another way: turn it round, and take the good thing away."),
@@ -1809,9 +1751,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("more people get hurt again", true, "Yes. So you know what the light had been doing."),
         card("nobody notices", false, "What did the drivers see before there was a light?"),
       ]),
-      tell(
-        "Now take away each thing in your question. Would more people fall ill, or would nothing change?",
-      ),
+      tell("Now take away each thing. Would more people fall ill?"),
     ],
   },
   {
@@ -1822,9 +1762,10 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "Put two things on the scale, and then ask who is doing it.",
-        "Does nature stay whole, or get better?",
-        "Do the people who live there gain something?",
-        "neighbours working together for nature, or paying guests?",
+        "Does nature stay whole?",
+        "Do the people who live there gain?",
+        "neighbours look after nature → their own project",
+        "guests pay to enjoy nature → tourism; it can be both",
       ),
       tryOut("A company from far away builds a big car park right on the spring. What is wrong?", [
         card(
@@ -1835,11 +1776,11 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card(
           "nature loses, and so do the people there",
           true,
-          "Yes. It does not pass either of the two questions.",
+          "Yes. Neither of the two questions gets a yes.",
         ),
       ]),
       tryOut(
-        "Another plan: few guests, a path of planks, and people from the village show the way. Does that pass?",
+        "Another plan: few guests, a plank path, and villagers show the way. Does it get a yes twice?",
         [
           card(
             "yes, both questions",
@@ -1853,9 +1794,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           ),
         ],
       ),
-      tell(
-        "Now your question. Nature: whole or harmed? The people there: gain or loss? Guests, or neighbours?",
-      ),
+      tell("Now your question. What do nature and the people there gain? Do guests pay?"),
     ],
     another: [
       tell("Another way: come back after ten years. What do you find?"),
@@ -1863,9 +1802,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("fewer birds, and then fewer guests", true, "Yes. What people came for was used up."),
         card("more birds than ever", false, "Where would they sit and nest now?"),
       ]),
-      tell(
-        "Now look ten years ahead in your question. What is still there, and who is glad about it?",
-      ),
+      tell("Now look ten years ahead in your question. What is there, and who is glad?"),
     ],
   },
   {
@@ -1925,10 +1862,10 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "Each road gives something else.",
         "things they left in the ground → may be very, very old",
         "what somebody wrote → only from when people wrote it",
-        "people who live there now → go along, look and listen",
+        "people who live there now → ask first, then go along",
       ),
       tryOut(
-        "You stay in the village for a month and go out on the boats. Whom do you learn from?",
+        "The villagers let you stay for a month, and take you out on the boats. Whom do you learn from?",
         [
           card(
             "people who are alive now",
@@ -1955,13 +1892,13 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     ],
     another: [
       tell("Another way: look into the bag of the one who wants to know."),
-      tryOut("In the bag are a pen, a notebook and a sleeping mat. What is the plan?", [
+      tryOut("In the bag are a small brush, a trowel and labels. What is the plan?", [
         card(
-          "to stay with people and write down what happens",
+          "to look for things in the ground",
           true,
           "Yes. The bag shows the road that was chosen.",
         ),
-        card("to dig a deep hole", false, "Is there a spade in the bag?"),
+        card("to ask people about today", false, "What would you do with a trowel in a talk?"),
       ]),
       tell(
         "Now pack the bag for each person in your question. Spade, library card or sleeping mat?",
@@ -1984,17 +1921,20 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "The friend eats alone and hides the rest. Tomorrow he catches nothing. Who helps him?",
         [
           card("everybody, gladly", false, "How did they feel yesterday when they got nothing?"),
-          card("perhaps nobody", true, "Yes. So giving today is also help for yourself later."),
+          card("perhaps nobody", true, "Yes. When all share, nobody stays hungry on a bad day."),
         ],
       ),
-      tryOut("They all know beforehand how every catch is divided. What does that save them?", [
-        card("arguing at every meal", true, "Yes. Nobody has to wonder whether it will be fair."),
-        card(
-          "the work of catching fish",
-          false,
-          "They still have to fish. What no longer happens at supper?",
-        ),
-      ]),
+      tryOut(
+        "They all know beforehand how every catch is divided. What does each one know at supper?",
+        [
+          card(
+            "that there is a part for me",
+            true,
+            "Yes. Nobody has to wonder about it, whoever caught the fish.",
+          ),
+          card("that only the catcher eats", false, "How did they agree to divide each catch?"),
+        ],
+      ),
       tell("Now your question. What would happen in such a group if one person kept everything?"),
     ],
     another: [
@@ -2020,108 +1960,6 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     ],
   },
   {
-    kind: "soc-lent-land",
-    band: "4-7",
-    prompt: "You have a library book at home. May you read it? May you sell it?",
-    steps: [
-      tell(
-        "Having something to use is not the same as owning it.",
-        "to use → I may work with it or read it",
-        "to own → I may also sell it",
-        "to use → when I am done, it goes back for others",
-      ),
-      tryOut("You move to another town. What happens to the library book?", [
-        card(
-          "it goes back, and somebody else gets it",
-          true,
-          "Yes. It was there for everybody, and your turn is over.",
-        ),
-        card("it is mine, for I read it", false, "Who kept the book for all the readers?"),
-      ]),
-      tryOut("Whose are the books in such a library?", [
-        card(
-          "they belong to all the readers together",
-          true,
-          "Yes. And one person sees to it that everyone gets a turn.",
-        ),
-        card(
-          "they belong to whoever reads fastest",
-          false,
-          "Does a fast reader take the books home for ever?",
-        ),
-      ]),
-      tell("Now your question. Was it to use or to own? Who saw to it that everybody got a turn?"),
-    ],
-    another: [
-      tell("Another way: think of the soccer field at school."),
-      tryOut("Your team plays there every Friday. What may your team not do?", [
-        card("run on it", false, "That is what you use it for. What may only an owner do?"),
-        card("sell a piece of it", true, "Yes. You have a turn on it, but it is not yours."),
-      ]),
-      tell(
-        "Now think of each thing in your question like that field. Who may use it, and who may sell it?",
-      ),
-    ],
-  },
-  {
-    kind: "soc-side-by-side",
-    band: "4-7",
-    prompt: "Two clubs share one sports ground for twenty years. What do you find at the end?",
-    steps: [
-      tell(
-        "People who share a place do not stay strangers. Look for several things.",
-        "they give what they have for what they need",
-        "each one learns from the other",
-        "some change over, or start a family together",
-        "and sometimes there is trouble",
-      ),
-      tryOut("Both clubs want the field on Saturday. What happens there?", [
-        card("trouble now and then", true, "Yes. That also belongs to living close together."),
-        card(
-          "they never see each other",
-          false,
-          "They use the same gate and the same tap every week.",
-        ),
-      ]),
-      tryOut("After twenty years one club has players from both. What does that show?", [
-        card(
-          "the other club vanished in a week",
-          false,
-          "How long did it take, and who still plays there?",
-        ),
-        card(
-          "people slowly became part of each other's lives",
-          true,
-          "Yes. It went bit by bit, and not in one day.",
-        ),
-      ]),
-      tell(
-        "Now your question. What could each group give? What went well, what was hard, and how fast did it go?",
-      ),
-    ],
-    another: [
-      tell("Another way: watch the gate between two gardens for a year."),
-      tryOut(
-        "In spring a bowl of tomatoes goes through, and in winter a bag of wood comes back. What is this?",
-        [
-          card(
-            "each one gives what the other needs",
-            true,
-            "Yes. Nobody has everything, so the gate stays busy.",
-          ),
-          card(
-            "they never speak to each other",
-            false,
-            "Who carried the tomatoes and the wood through the gate?",
-          ),
-        ],
-      ),
-      tell(
-        "Now stand at the gate in your question. What goes through, who goes through, and what do they argue about?",
-      ),
-    ],
-  },
-  {
     kind: "soc-homestead",
     band: "4-7",
     prompt: "Your family and your uncle's family camp in the wild. How do you put up the tents?",
@@ -2132,13 +1970,13 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "Who belongs together? → sleep near one another",
         "One tent, a ring of tents, a few rings: it grows.",
       ),
-      tryOut("At night you hear baboons. Where does the box with all the food go?", [
+      tryOut("All your bicycles must be safe at night. Where do they go?", [
         card(
           "in the middle of the ring",
           true,
-          "Yes. There everybody can watch it, from every tent.",
+          "Yes. There everybody can watch them, from every tent.",
         ),
-        card("far away behind the bushes", false, "Who would hear it if the baboons came?"),
+        card("far away behind the bushes", false, "Who would hear it if somebody took them?"),
       ]),
       tryOut(
         "A week later three more rings of tents stand near yours. What do you call all of it together?",
@@ -2193,7 +2031,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           "Yes. When one job rests, people have time for another.",
         ),
       ]),
-      tryOut("You put a paper boat on a river. Which way does it go by itself?", [
+      tryOut("A leaf falls on a river. Which way does it go by itself?", [
         card(
           "with the stream, down to the sea",
           true,
@@ -2227,11 +2065,10 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       "A big sailing ship has one captain and eighty sailors. Who sits down to write up the food?",
     steps: [
       tell(
-        "Ask two things about each group on board.",
+        "Ask three things about each group on board.",
         "Who gives orders, and who carries them out?",
         "How many of them are there?",
-        "top: one person → then a few helpers",
-        "→ then who can read and count → then the many",
+        "Who has a skill that only a few have?",
       ),
       tryOut("There are eighty sailors and one captain. Where are most people?", [
         card("at the top", false, "How many captains does one ship have?"),
@@ -2270,23 +2107,23 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "Test the vote with four questions.",
-        "Does everybody count for the same?",
+        "Does every vote count the same?",
         "Can nobody see or punish what I chose?",
         "Does somebody count who gains nothing from it?",
         "May we think again next time?",
       ),
       tryOut(
-        "The class must call out its choice, and the biggest boy stares at each one. What goes wrong?",
+        "The class must call out its choice, and one learner stares hard at each one. What goes wrong?",
         [
           card(
-            "people call out what he wants",
+            "people call out what that learner wants",
             true,
             "Yes. Somebody who is afraid no longer chooses freely.",
           ),
           card(
             "nothing, for everybody had a turn",
             false,
-            "Would you call out something else right next to him?",
+            "Would you call out something else right next to that learner?",
           ),
         ],
       ),
@@ -2331,7 +2168,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "The body can also practise, before the real thing comes.",
         "something much weaker that looks like it → practice",
         "the body remembers what it looks like",
-        "the real illness comes → the body is ready",
+        "the real illness comes → the body is better prepared",
       ),
       tryOut("When does the goalkeeper's practice help him most?", [
         card(
@@ -2342,11 +2179,11 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("after the match", false, "Then the ball is already in the net."),
       ]),
       tryOut("Every team gets a goalkeeper who stops that shot. What happens to the shot?", [
-        card("it scores more and more", false, "Who still lets it through?"),
+        card("it scores more and more", false, "Count again. How many of those shots still score?"),
         card(
           "it hardly ever scores, and people stop using it",
           true,
-          "Yes. What finds no open goal anywhere can disappear.",
+          "Yes. If a shot hardly ever works, it can slowly disappear.",
         ),
       ]),
       tell(
@@ -2405,9 +2242,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           "You see that with your own eyes. What do you not see?",
         ),
       ]),
-      tell(
-        "Now your question. What is the tiny thing there? How did it get in, and what did people know then?",
-      ),
+      tell("Now your question. What tiny thing? What did people know?"),
     ],
     another: [
       tell("Another way: be a detective, and change only one thing."),
@@ -2419,9 +2254,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         ),
         card("guess, and ask who agrees", false, "Could many people also guess wrong together?"),
       ]),
-      tell(
-        "Now be the detective in your question. What was different between the two, and what follows from that?",
-      ),
+      tell("Now be your question's detective. What was different?"),
     ],
   },
   {
@@ -2455,7 +2288,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           card("no, for she won nothing", false, "Who worked for it, week after week?"),
         ],
       ),
-      tell("Now your question. Did the person do it, or did the person get it or have it?"),
+      tell("Now your question. Was it effort or a good quality? Or did they just get it?"),
     ],
     another: [
       tell("Another way: move to an island, with nothing in your hands."),
@@ -2463,16 +2296,14 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("the cap", false, "Your hands are empty. What needs no hands to carry?"),
         card("making people laugh", true, "Yes. That is in you, and not in your bag."),
       ]),
-      tell(
-        "Now your question. What goes along to the island because the person practised it or did it?",
-      ),
+      tell("Now your question. What goes along because the person practised it or worked for it?"),
     ],
   },
   {
     kind: "soc-now-or-one-day",
     band: "4-7",
     prompt:
-      "Ravi bakes flat bread, loves films about the sea, and wonders what he will be. Are these three the same?",
+      "Ravi bakes bread, asks everybody about boats, and wonders what he will be. Are these three the same?",
     steps: [
       tell(
         "Three words, and three different questions.",
@@ -2480,11 +2311,11 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         "interested → do you go back to it, even with no one asking?",
         "possible → could it work later, if you keep on?",
       ),
-      tryOut("Ravi watches every film about the sea, but he cannot swim. What is that?", [
+      tryOut("Ravi asks everybody about boats, but he has never sailed one. What is that?", [
         card(
           "something he is able to do",
           false,
-          "Can he do it today, or does he like to look at it?",
+          "Can he sail today, or does he want to know more about it?",
         ),
         card(
           "something he is interested in",
@@ -2493,19 +2324,17 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         ),
       ]),
       tryOut(
-        "He takes lessons, so that he can perhaps be a diver one day. What does 'perhaps one day' tell you?",
+        "He takes lessons, so that he can perhaps sail a boat one day. What does 'perhaps one day' tell you?",
         [
           card(
             "it is still possible, not done yet",
             true,
             "Yes. It lies ahead, and the lessons bring it closer.",
           ),
-          card("he is a diver already", false, "Look at the word 'perhaps'. Is that today?"),
+          card("he can sail a boat already", false, "Look at the word 'perhaps'. Is that today?"),
         ],
       ),
-      tell(
-        "Now your question. Put each sentence under today, under 'likes it', or under 'perhaps later'. Do they help each other?",
-      ),
+      tell("Now your question. Is each sentence 'able', 'interested' or 'possible'?"),
     ],
     another: [
       tell(
@@ -2529,9 +2358,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
           ),
         ],
       ),
-      tell(
-        "Now draw the plant for your question. What is there, what pulls it up, and how high could it go?",
-      ),
+      tell("Now draw your question's plant. What is there, what pulls, how high could it go?"),
     ],
   },
   {
@@ -2540,7 +2367,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     prompt: "In the shed stands a lemonade bottle with something clear in it. What is it?",
     steps: [
       tell(
-        "You cannot see it, and you never try it out. Ask three things.",
+        "You cannot see what it is, and you never try it out. Ask three things.",
         "Was it made to eat or drink?",
         "Is it in its own bottle, with its own words on it?",
         "Is it meant for me, and can small hands get at it?",
@@ -2563,9 +2390,9 @@ export const SOC_LESSONS_EN: WordLesson[] = [
       tryOut("Your cousin is two and cannot read. What keeps that child safe?", [
         card("a big word on the bottle", false, "What does a word help somebody who cannot read?"),
         card(
-          "a high cupboard that is locked",
+          "a place that small hands cannot reach",
           true,
-          "Yes. What small hands cannot reach, they cannot open.",
+          "Yes. Then nothing in there can be opened by mistake.",
         ),
       ]),
       tell(
@@ -2593,7 +2420,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
     prompt: "A watering can has a hole in the bottom. How do you keep it from getting empty?",
     steps: [
       tell(
-        "Your body is mostly water. Ask what goes out, and what comes in.",
+        "Your body is mostly water, with some salts. Ask what goes out, and what comes in.",
         "more out than in → the body dries out",
         "signs of that → things that are wet become dry",
         "the same in as out → the body can carry on",
@@ -2618,7 +2445,7 @@ export const SOC_LESSONS_EN: WordLesson[] = [
         card("the plant jumps about", false, "Has it the strength for that, with so little water?"),
       ]),
       tell(
-        "Now your question. What does the body lose there? So what does it need, and how would you see it?",
+        "Now your question. What goes out, and what must come in? If it goes on, a grown-up asks the clinic.",
       ),
     ],
     another: [

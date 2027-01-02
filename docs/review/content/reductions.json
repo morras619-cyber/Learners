@@ -48,6 +48,20 @@
       "plan": "Bring it back as a practice question, never as a later check, in the next decimals revision, once a maths teacher has answered the place-value question in data/journeys/grade6-decimals.json.",
       "state": "open",
       "recorded": "2027-01-01"
+    },
+    {
+      "ids": [
+        "LS-G5-T1-01-02-Q6",
+        "LS-G5-T2-08-01-Q1",
+        "NST-G4-T3-04-02-Q5",
+        "SSG-G5-T2-01-02-Q1",
+        "SSG-G6-T3-01-03-Q8"
+      ],
+      "lost": ["teaching", "second way"],
+      "why": "The questions are right and stay in the bank. They ask for an order that is not about time (the dictionary, the lines of a stave, soft to loud, the coast going inland, wet to dry), and a lesson about \"what happened first?\" was given with them. That lesson could only mislead.",
+      "plan": "Each gets a lesson about its own kind of order when one is written. Until then the question's own hint and explanation help.",
+      "state": "open",
+      "recorded": "2027-01-02"
     }
   ]
 }
