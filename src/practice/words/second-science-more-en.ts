@@ -280,7 +280,7 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
       card("It belongs to a girl called Zinzi.", false, "Nothing on the glove tells you a name."),
       card("It probably fits a child.", true, "Yes. You compared it with hands that you know."),
       card(
-        "I may say nothing, for I was not there.",
+        "I may say nothing.",
         false,
         "You were not there, but the glove itself tells you something.",
       ),
@@ -299,20 +299,30 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
   ],
   "You stir salt into the water for the pap. You cannot see it any more. Is it gone?": [
     tell(
-      "Another way: fill a glass with marbles, and shake fine sugar over them.",
+      "Another way: fill a glass with marbles, and shake tiny glass beads over them.",
       "the marbles → water, seen from very, very close",
-      "the sugar → what you stir into it",
+      "the beads → what you stir into it",
     ),
-    tryOut("You shake the glass a little. Where does the sugar go?", [
-      card("It is used up.", false, "Pour everything out on a tray. All the sugar is still there."),
+    tryOut("You shake the glass a little. Where do the beads go?", [
+      card(
+        "They are used up.",
+        false,
+        "Pour everything out on a tray. All the beads are still there.",
+      ),
       card(
         "into the gaps, at the top and at the bottom",
         true,
         "Yes. There is room between the marbles, all the way down.",
       ),
-      card("It becomes marbles.", false, "Each grain stays sugar, and each marble stays a marble."),
+      card(
+        "They become marbles.",
+        false,
+        "Each bead stays a bead, and each marble stays a marble.",
+      ),
     ]),
-    tell("In a real glass the pieces are far too small to see. So you see only clear water."),
+    tell(
+      "Real pieces are far too small to see. They never stop moving, so none of them stay in a heap.",
+    ),
     tell(
       "Now you. Think of the marbles. Where is the thing that dissolved, and is it still the same?",
     ),
@@ -353,25 +363,20 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
         card("the pond's", true, "Yes. Five names against two."),
       ],
     ),
-    tryOut("Somebody fills the pond with sand, but hurts no frog. What happens to the list?", [
-      card("Names go off it.", true, "Yes. The frogs, reeds and dragonflies have nowhere to live."),
+    tryOut("The reeds are cut down, and the herons nested in them. What happens to the list?", [
+      card("Names go off it.", true, "Yes. The reeds go off it, and then the herons."),
       card(
         "It stays as long as it was.",
         false,
-        "Come back next year. Where would a frog lay its eggs?",
+        "Come back next year. Where would the herons nest?",
       ),
     ]),
     tell("Now you. Write the list. What is too small to see? Who needs that place?"),
   ],
   "A mother has curly hair and speaks four languages. Which can her baby get from her at birth?": [
     see(
-      [
-        "Two puppies of one mother grow up in two homes.",
-        "Both: long ears",
-        "One: sits when you tell it",
-        "One: a torn ear",
-      ],
-      "Another way: see what both puppies have. What came from their mother?",
+      ["Both: long ears", "One: sits when you tell it", "One: a torn ear"],
+      "Another way: two puppies grow up in two homes. What came from their mother?",
       [
         card(
           "the torn ear",
@@ -489,18 +494,16 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
     tell("Now you. Where did each grain come from? What goes slowly, and what goes fast?"),
   ],
   "You shake sand, soil and water in a jar and leave it overnight. What do you see?": [
-    tell(
-      "Another way: lay twenty wet sheets of newspaper on each other, with a heavy stone on top.",
-    ),
+    tell("Another way: lay twenty wet sheets of newspaper on each other, with a heavy pot on top."),
     tryOut("You come back when it is all dry. What do you find?", [
       card(
         "loose sheets, as before",
         false,
-        "The stone pressed them together for days. They stick to each other.",
+        "The pot pressed them together for days. They stick to each other.",
       ),
-      card("one stiff board", true, "Yes. Weight and time made one piece out of many."),
+      card("one stiff sheet", true, "Yes. Weight and time made one piece out of many."),
     ]),
-    tryOut("Look at the board from the side. What do you see?", [
+    tryOut("Look at the stiff sheet from the side. What do you see?", [
       card(
         "thin lines, one above the other",
         true,
@@ -598,8 +601,8 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
   "Three tomato plants look sick, each for a different reason. How do you find out why?": [
     tell(
       "Another way: put two plants next to each other that differ in only one thing.",
-      "pot 1: window, open air, water",
-      "pot 2: window, open air, no water",
+      "pot 1: at the window, not shut in, watered",
+      "pot 2: at the window, not shut in, not watered",
     ),
     tryOut(
       "After two weeks plant 2 hangs its leaves, and plant 1 does not. What do you know now?",
@@ -646,7 +649,7 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
       ),
       card("It lies there.", true, "Yes. No wind, no kite. There is nothing to blow it up."),
     ]),
-    tryOut("Now a white plate. It lies where the Sun does not reach. Can you see it from here?", [
+    tryOut("Now a white plate. It lies where the Sun does not reach. Does it shine?", [
       card(
         "No, nothing shines on it.",
         true,
@@ -664,17 +667,13 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
     tell(
       "Another way: build a glass house over a garden. Not one insect or other animal can come in.",
     ),
-    tryOut("The pumpkins in there have big flowers. What happens next?", [
+    tryOut("The pumpkins in there have big flowers. What happens to the pollen?", [
       card(
-        "There are more pumpkins than ever.",
+        "It gets to the next flower as always.",
         false,
-        "Who takes the pollen across to the next flower?",
+        "Who takes it there? Not one bee can come in.",
       ),
-      card(
-        "Hardly any pumpkins grow.",
-        true,
-        "Yes. The pollen stays where it is. Nobody takes it across.",
-      ),
+      card("It stays where it is.", true, "Yes. Nobody takes it across to the next flower."),
     ]),
     tryOut("Now a glass house with goats, and no plants at all. What happens?", [
       card(
@@ -709,6 +708,7 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
       ),
     ]),
     tell("It is the same with a bean plant. A big photo of the sprout still has no pods."),
+    tell("Take a photo of the old one next year as well. Something will be new again."),
     tell("Now you. Make the young one bigger in your mind. What is still missing?"),
   ],
   "Ten ducklings hatch. Will all ten of them grow old?": [
@@ -746,14 +746,14 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
   ],
   "Your hands are wet, and you want to put in a plug. What do you do first?": [
     tell(
-      "Another way: draw the road. Electricity always looks for a road to the ground.",
+      "Another way: draw the road. Electricity can run through some things to the ground.",
       "wire → something wet or metal → you → the ground",
     ),
-    tryOut("After a storm a wire hangs in a wet hedge. You see no sparks. Is there a road?", [
+    tryOut("After a storm a power line hangs in a wet hedge. You see no sparks. Is there a road?", [
       card(
         "No, for I see nothing.",
         false,
-        "You can never see it. Look for water, metal and a person.",
+        "You can never see it. Stay far away from a power line, wet or dry.",
       ),
       card(
         "Yes, the hedge is wet.",
@@ -761,7 +761,9 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
         "Yes. So you stay far away, and an adult phones for help.",
       ),
     ]),
-    tell("You close the road by staying away and staying dry. An adult does the rest."),
+    tell(
+      "You keep off the road by staying away from it. Keep water away too. An adult does the rest.",
+    ),
     tell(
       "Now you. Draw the road in your question. Does it run through you? How do you stay off it?",
     ),
@@ -801,9 +803,9 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
         "Yes. Whether it is much or little, and for what reason, does not matter.",
       ),
     ]),
-    tryOut("Who has no list at all?", [
-      card("nobody who eats", true, "Yes. Young or old, much or little: everyone has a list."),
-      card("somebody who eats a lot", false, "That list is only longer."),
+    tryOut("Who has a list like this?", [
+      card("everyone who eats", true, "Yes. Young or old, much or little: everyone has a list."),
+      card("only somebody who eats a lot", false, "A short list is also a list."),
     ]),
     tell("Now you. Does it go on the list: does it go into the mouth, day after day?"),
   ],
@@ -849,10 +851,15 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
   "A dry bone lies in the veld. Does it count as part of the biosphere?": [
     tell(
       "Another way: you have green stickers. Stick one wherever something lives.",
-      "And one on whatever a living thing has left behind.",
+      "One on whatever was once part of a living thing.",
+      "One on whatever came out of a body.",
     ),
     tryOut("Where do you stick none?", [
-      card("under a stone in the veld", false, "Lift the stone. Ants and woodlice live there."),
+      card(
+        "under a stone in the veld",
+        false,
+        "Ants and woodlice live there. So that place gets a sticker.",
+      ),
       card(
         "in the hot middle of the Earth",
         true,
@@ -867,16 +874,12 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
   ],
   "You mix yeast, warm water and sugar. Soon it bubbles. Why?": [
     see(
-      [
-        "Two glasses stand in the sun for two weeks.",
-        "sand and clean water: looks the same",
-        "pond water: has turned green",
-      ],
-      "Another way: do not look for legs or leaves. Wait. What happened in the pond water?",
+      ["sand and clean water: looks the same", "pond water: has turned green"],
+      "Another way: two glasses stand in the sun for two weeks. What happened in the pond water?",
       [
         card("The water got old.", false, "The other glass is just as old, and it is still clear."),
         card(
-          "Something tiny fed and multiplied.",
+          "Something tiny grew and multiplied.",
           true,
           "Yes. One alone is too small to see. Millions together look green.",
         ),
@@ -886,45 +889,38 @@ export const SECOND_SCIENCE_MORE_EN: Record<string, WordStep[]> = {
     tell("Now you. Would it multiply if you waited? Could you see one single one of them?"),
   ],
   "A steam train is a system. What makes it one?": [
-    tryOut("Another way: ask how you can stop it. How do you stop a clock that you wind up?", [
+    tryOut("Another way: ask how you can stop it. How do you stop a music box that you wind up?", [
       card("Pull out the plug.", false, "It has none. What is moving inside it?"),
       card(
-        "Hold one of its wheels.",
+        "Hold the drum that turns.",
         true,
-        "Yes. The wheels work together. One stands still, and so do all of them.",
+        "Yes. The parts work together. Hold one, and all of them stop.",
       ),
     ]),
-    tryOut("The clock has run down. You wind it up. Where is the energy before the wheels move?", [
+    tryOut("The music box has run down. You wind it up. Where is the energy before it plays?", [
       card("stored in the spring", true, "Yes. Your hand put it there. Then it becomes movement."),
       card("It is not there yet.", false, "You turned the key. Where did that go?"),
     ]),
-    tell("Now you. What would stop it: no current, no heat, a part that is held, or no food?"),
+    tell(
+      "Now you. Is it alive? Does it mainly move, or mainly heat? Or does a current do something else?",
+    ),
   ],
   "On a harbour wall, limpets live in one strip only. Why there?": [
     see(
-      [
-        "morning: dry, and crabs hide under stones",
-        "midday: under the sea",
-        "evening: dry again",
-        "midnight: under the sea",
-      ],
+      ["morning and evening: dry, and crabs hide", "midday and midnight: under the sea"],
       "Another way: keep a diary of one spot halfway down the rocks. What comes at midday?",
       [
         card("nothing", false, "Look at the second line. What is over the rocks then?"),
         card("the sea, with bits of food in it", true, "Yes. Anemones open up and catch it."),
       ],
     ),
-    tryOut("One day the sea stops coming up. What will the diary say after that?", [
+    tryOut("Which animal can live at this spot?", [
       card(
-        "dry, dry, dry",
+        "one that can be wet and dry in turn",
         true,
-        "Yes. And what needs the sea to come back cannot go on living there.",
+        "Yes. The diary says wet, dry, wet, dry, day after day.",
       ),
-      card(
-        "the same as always",
-        false,
-        "The second and the fourth line are gone. Who needed them?",
-      ),
+      card("one that must never dry out", false, "Read the morning line. What would it do then?"),
     ]),
     tell("Now you. Write the diary for your spot. When is the sea there, and what does it bring?"),
   ],

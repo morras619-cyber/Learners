@@ -46,6 +46,7 @@ describe("more questions of science and technology with a lesson", () => {
     ["NST-G4-T4-03-01-Q3", "how many planets there are is a fact to know"],
     ["NST-G6-T3-04-09-Q8", "the lesson would give the answer"],
     ["NS-G7-T1-03-11-Q7", "the lesson would give the answer"],
+    ["NS-G7-T4-01-02-Q7", "solar panels: feeling or seeing does not decide it"],
     ["NS-G7-T4-01-02-Q5", "summer and winter: the lesson does not say"],
     ["NS-G7-T4-01-04-Q6", "the equator is not in the lesson"],
     ["NST-G6-T4-01-02-Q4", "the sentence has no place for the asteroid belt"],
@@ -70,7 +71,7 @@ describe("more questions of science and technology with a lesson", () => {
       [SCIENCE_LESSONS_AF, "Mercurius Venus Aarde Mars Jupiter Saturnus Uranus Neptunus"],
     ] as const) {
       const l = lessons.find((x) => x.kind === "sci-row-of-names")!;
-      const sentence = l.steps[0].show!.map((s) => s.split(": ")[1]).join(" ");
+      const sentence = l.steps[0].show![0];
       const first = (s: string) => s.split(" ").map((w) => w[0]);
       expect(first(sentence)).toEqual(first(names));
       for (const n of names.split(" ")) expect(textOf(l)).not.toContain(n);

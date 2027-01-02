@@ -20,7 +20,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
       tell(
         "Die wetenskapwoorde lyk baie eenders. Kyk na die stukkies waaruit hulle bestaan.",
         "-middel: dit doen die werk, soos 'n wasmiddel",
-        "opge-: met hierdie een het dit gebeur, dit het ingegaan",
+        "opgelos-: met hierdie een het dit gebeur, dit het ingegaan",
         "-baar: dit kan ingaan",
       ),
       tryOut("Watter een neem die ander op?", [
@@ -34,10 +34,10 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
       tell(
         "Nog 'n manier: dink aan 'n hotel en sy gaste.",
         "die hotel → die woord met -middel",
-        "die gaste → die woord met opge-",
+        "die gaste → die woord met opgelos-",
         "on- voor aan 'n woord → nie",
       ),
-      tryOut("Jy maak jellie met jelliekristalle en 'n beker kookwater. Wie is die gaste?", [
+      tryOut("Jy maak jellie met jelliekristalle en 'n beker warm water. Wie is die gaste?", [
         card("die kristalle", true, "Ja. Hulle gaan in, en dan kan jy hulle nie meer sien nie."),
         card(
           "wat in die beker is",
@@ -89,7 +89,11 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
       ),
       tryOut("Neute en rosyne lê in een bak. Wat antwoord jy?", [
         card("ja, en dan nee", true, "Ja. Twee goed, maar jy kan nog elke rosyntjie uitsoek."),
-        card("ja, en dan ja", false, "Kyk in die bak. Het 'n neut in 'n rosyntjie verdwyn?"),
+        card(
+          "ja, en dan ja",
+          false,
+          "Kyk in die bak. Het 'n neut in 'n rosyntjie versprei tot jy dit nie meer kon sien nie?",
+        ),
         card("nee", false, "Tel hulle: neute en rosyne. Dit is twee."),
       ]),
       tell("Jy vra vraag 2 net ná 'n ja by vraag 1. Twee keer ja is dus iets besonders."),
@@ -102,9 +106,9 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     [
       tell(
         "Wetenskaplikes bou lang woorde uit kort ou woorde. Party ken jy al.",
-        "[hidro]-: ge-de-[hidr]-eer",
-        "[lito]-: 'n mono[liet] is een reuse-blok daarvan",
-        "[atmo]-: van 'n ou woord vir wasem",
+        "[hidr]o-: gede[hidr]eer",
+        "[lito]-: 'n mono[liet] is een reuseblok daarvan",
+        "[atmo]-: van 'n ou woord vir damp",
       ),
       tryOut("Waarvan het 'n stapper te min as sy gedehidreer is?", [
         card("water", true, "Ja. 'n Woord met hidro- in het dus daarmee te doen."),
@@ -144,26 +148,32 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         "die naaste kring: 'n kort stappie",
         "die verste kring: 'n lang stappie",
       ),
-      tryOut("Waarom gaan al die kringe?", [
-        card("om die lamp", true, "Ja. Dit verlig elke kind, en dit bly waar dit is."),
-        card("om die langste kind", false, "Daardie kind stap ook, op 'n kring soos die ander."),
-        card("om die kind op die naaste kring", false, "Sy stap ook. Waarom stap sy?"),
+      tryOut("Al die kringe gaan om een ding. Wat is dit?", [
+        card("die lamp", true, "Ja. Dit verlig elke kind, en dit bly waar dit is."),
+        card("die langste kind", false, "Daardie kind stap ook, op 'n kring soos die ander."),
+        card(
+          "die kind op die naaste kring",
+          false,
+          "Sy stap ook. Wat is in die middel van haar kring?",
+        ),
       ]),
-      tell("Ons woon op een van die stappers. Vir ons lyk dit dus of die lamp verbygaan."),
+      tell(
+        "Ons woon op een van die stappers, en dié draai ook self. Dit lyk dus of die lamp verbygaan.",
+      ),
       tell("Nou jy. Wat is in die plek van die lamp, en wie stap? Wat noem jy die kring?"),
     ],
     [
-      tell("Nog 'n manier: sit op 'n mallemeule. Jou ma staan langsaan en waai."),
-      tryOut("Jy sien jou ma oor en oor verbygaan. Wat gebeur regtig?", [
+      tell("Nog 'n manier: jou ma staan stil in 'n veld. Jou maat stap om haar en verfilm haar."),
+      tryOut("In die video skuif die bome agter jou ma verby. Wat gebeur regtig?", [
         card(
-          "Ek gaan in die rondte, en sy staan stil.",
+          "My maat gaan in die rondte, en sy staan stil.",
           true,
           "Ja. Wat jy sien verbygaan, hoef nie self te beweeg nie.",
         ),
         card(
-          "Sy hardloop om my.",
+          "Sy en die bome hardloop in die rondte.",
           false,
-          "Vra haar agterna of sy moeg is. Wie het op die ding gesit wat draai?",
+          "Bome kan nie hardloop nie. Wie se voete het gestap terwyl die video gemaak is?",
         ),
       ]),
       tryOut("Jy wil weet wie regtig in die rondte gaan. Waar sien jy dit die beste?", [
@@ -173,9 +183,9 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
           "Ja. Van daar sien jy wat in die middel bly, en wie daarom gaan.",
         ),
         card(
-          "van my sitplek af",
+          "in die video",
           false,
-          "Van daar lyk dit of al die ander dinge beweeg. Dit is juis die moeilikheid.",
+          "In die video lyk dit of al die ander dinge beweeg. Dit is juis die moeilikheid.",
         ),
       ]),
       tell("Nou jy. Kyk van baie hoog af. Wat bly in die middel? Wie gaan daarom?"),
@@ -198,10 +208,10 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         ),
       ]),
       tell(
-        "Dink nou aan 'n reguit streep tussen daardie twee kolletjies. Die lemoen draai daarom.",
+        "Dink nou aan 'n reguit lyn tussen daardie twee kolletjies. Die lemoen draai daarom.",
         "kolletjie bo → deur die middel → kolletjie onder",
       ),
-      tryOut("Jy sny die lemoen oop. Kry jy die streep?", [
+      tryOut("'n Grootmens sny die lemoen oop. Kry jy die lyn?", [
         card(
           "Nee. Ek kan net daaraan dink.",
           true,
@@ -213,14 +223,14 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
           "Daar is net lemoen in. Niemand het 'n stokkie daarin gesteek nie.",
         ),
       ]),
-      tell("Nou jy. Sit die Aarde in die lemoen se plek. Waar begin, gaan en eindig sy streep?"),
+      tell("Nou jy. Sit die Aarde in die lemoen se plek. Waar begin, gaan en eindig sy lyn?"),
     ],
     [
       tell(
         "Nog 'n manier: staan op, strek jou arms uit en draai stadig op een plek in die rondte.",
       ),
       tryOut("Jou hande maak 'n groot kring in die kamer. Wat bly heeltyd bo dieselfde plek?", [
-        card("die streep van my kop tot my hakke", true, "Ja. Jy draai om daardie streep."),
+        card("die lyn van my kop tot my hakke", true, "Ja. Jy draai om daardie lyn."),
         card("my elmboë", false, "Hulle maak ook 'n kring, net kleiner as jou hande s'n."),
       ]),
       tryOut("Nou stap jy om 'n tafel. Is dit dieselfde beweging?", [
@@ -235,9 +245,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
           "Kyk na jou voete. Die eerste keer het hulle op een plek gebly.",
         ),
       ]),
-      tell(
-        "Nou jy. Is dit die streep waarom jy draai, of 'n pad wat jy volg? Kan jy daaraan raak?",
-      ),
+      tell("Nou jy. Is dit die lyn waarom jy draai, of 'n pad wat jy volg? Kan jy daaraan raak?"),
     ],
   ),
   lesson(
@@ -250,10 +258,13 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         "paal plat in die gras: 90°",
       ),
       tryOut("Hierdie paal leun 10°. Hoe lyk dit?", [
-        card("amper penorent", true, "Ja. 10 is naby 0, en dus is daar net 'n klein gaping."),
+        card("amper reguit op", true, "Ja. 10 is naby 0, en dus is daar net 'n klein gaping."),
         card("amper plat", false, "Plat is 90. Hoe ver is 10 daarvan af?"),
       ]),
-      tell("Nou jy. Begin by penorent. Hoe ver het dit oorgeleun? Is dit min of baie?"),
+      tell(
+        "Soms het jy ook 'n getal nodig: hoe ver die Aarde se lyn leun. Slaan dit in jou boek na.",
+      ),
+      tell("Nou jy. Hoe ver het dit van daardie streep af oorgeleun? Is dit min of baie?"),
     ],
     [
       tell(
@@ -274,7 +285,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     "Jy wil een koppie tee hê. Hoeveel water gooi jy in die ketel?",
     [
       tell(
-        "Om te spaar, beteken nie dat jy daarsonder klaarkom nie. Vra twee dinge.",
+        "Spaar beteken nie dat jy sonder iets moet klaarkom nie. Vra twee dinge.",
         "Kry ek nog wat ek wil hê?",
         "Vat dit minder elektrisiteit?",
       ),
@@ -292,7 +303,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     [
       tell("Nog 'n manier: staan voor die kragmeter en kyk hoe die syfers loop."),
       tryOut("Almal gaan vir die dag uit. Die syfers loop nog vinnig. Hoekom?", [
-        card("Iets het aan gebly.", true, "Ja. Dit kos geld, en niemand kry iets daarvoor nie."),
+        card("Iets het aangebly.", true, "Ja. Dit kos geld, en niemand kry iets daarvoor nie."),
         card("Die meter weet nie ons is uit nie.", false, "'n Meter tel net. Wat tel dit?"),
       ]),
       tryOut("Jy droog die wasgoed aan 'n draad, nie in 'n masjien nie. Wat doen die meter?", [
@@ -303,7 +314,9 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         ),
         card("Dit loop vinniger.", false, "Hoeveel elektrisiteit gebruik 'n wasgoeddraad?"),
       ]),
-      tell("Nou jy. Hou die meter dop. Loop dit vinniger of stadiger? Moet iemand iets ontbeer?"),
+      tell(
+        "Nou jy. Hou die meter dop. Loop dit vinniger of stadiger? Moet iemand sonder iets klaarkom?",
+      ),
     ],
   ),
   lesson(
@@ -312,7 +325,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     [
       tell(
         "Vra eers of albei die werk kan doen. Eers daarna tel ander dinge.",
-        "die werk: hou brood vars, en moenie breek nie",
+        "die werk: brood vars hou, en nie breek nie",
         "ander dinge: die prys, hoe dit lyk, hoe dit voel",
       ),
       tryOut("Jy vat die groene, want jou span dra groen. Waarvolgens het jy gekies?", [
@@ -320,10 +333,10 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         card(
           "hoe dit werk",
           false,
-          "Die rooie doen dit net so goed. Dit kon dus nie die deurslag gee nie.",
+          "Die rooie doen dit net so goed. Dit kon dus nie jou keuse bepaal nie.",
         ),
       ]),
-      tell("Nou jy. Wat is by albei dieselfde? Wat bly oor, en het die deurslag gegee?"),
+      tell("Nou jy. Wat is by albei dieselfde? Wat bly oor, en het dus die keuse bepaal?"),
     ],
     [
       tell(
@@ -338,7 +351,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
           card(
             "hoe dit voel",
             true,
-            "Ja. Die handskoene het dit weggevat, en niks anders was anders nie.",
+            "Ja. Die handskoene het dit weggevat, en al die ander dinge was dieselfde.",
           ),
           card(
             "die prys",
@@ -358,19 +371,22 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     "Is 'n eiervrug 'n groente of 'n vrug?",
     [
       tell(
-        "Dit hang af vir wie jy vra.",
+        "Dit hang daarvan af vir wie jy vra.",
         "'n kok: is dit soet?",
         "'n wetenskaplike: dra dit die sade?",
       ),
-      tryOut("Jy sny 'n eiervrug oop. Dit is vol klein saadjies. Wat sê 'n wetenskaplike?", [
-        card("Dit is 'n vrug.", true, "Ja. Dit is nie soet nie, maar dit is die kok se vraag."),
-        card(
-          "Dit is nie 'n vrug nie, want niemand eet dit rou nie.",
-          false,
-          "Dit gaan oor eet. Wat het jy gesien toe jy dit oopsny?",
-        ),
-      ]),
-      tell("Nou jy. Vra die wetenskaplike se vraag. Wat sien jy as jy dit oopsny?"),
+      tryOut(
+        "'n Grootmens sny 'n eiervrug oop. Dit is vol klein saadjies. Wat sê 'n wetenskaplike?",
+        [
+          card("Dit is 'n vrug.", true, "Ja. Dit is nie soet nie, maar dit is die kok se vraag."),
+          card(
+            "Dit is nie 'n vrug nie, want niemand eet dit rou nie.",
+            false,
+            "Dit gaan oor eet. Wat het jy daarin gesien?",
+          ),
+        ],
+      ),
+      tell("Nou jy. Vra die wetenskaplike se vraag. Wat sou jy sien as dit oopgesny word?"),
     ],
     [
       tell("Nog 'n manier: moenie iets sny nie. Gaan terug na die dag toe die plant geblom het."),
@@ -385,7 +401,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         card(
           "Die knoppie word groot en blink.",
           true,
-          "Die eiervrug hang dus waar die blom was.",
+          "Die eiervrug en sy sade hang dus waar die blom was.",
           "Waar kom hierdie knoppie vandaan? Soek dit eers.",
         ),
       ]),
@@ -398,19 +414,20 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
   ),
   lesson(
     "sci-built-to-travel",
-    "'n Veer, 'n kurkprop en 'n stukkie Velcro lê in die gras. Waarheen gaan elkeen?",
+    "'n Veer, 'n kurkprop, 'n broodkorsie en 'n stukkie Velcro lê in die gras. Waarheen gaan elkeen?",
     [
       tell(
         "Moenie na die naam kyk nie. Kyk hoe elkeen gebou is.",
         "veer: breed, en dit weeg amper niks",
-        "kurkprop: geen water kom in nie",
+        "kurkprop: lig, en geen water kom in nie",
         "Velcro: vol piepklein kloutjies",
+        "broodkorsie: iemand wil dit eet",
       ),
       tryOut("'n Hond hardloop deur die gras. Watter een gaan saam?", [
         card(
           "die Velcro",
           true,
-          "Ja. Die kloutjies gryp sy hare vas. Later los hulle op 'n ander plek.",
+          "Ja. Die kloutjies gryp sy hare vas. Later laat hulle op 'n ander plek los.",
         ),
         card("die kurkprop", false, "Dit is te glad om vas te hou. Waarin is dit beter?"),
       ]),
@@ -424,19 +441,23 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
       tell(
         "Nog 'n manier: wees self die plant. Jy kan nie loop nie, en jou kleintjies het hul eie plek nodig.",
       ),
-      tryOut("Jy woon op 'n rivieroewer. Wat gee jy vir jou sade?", [
-        card("'n jas wat hulle droog en bo hou", true, "Ja. Dan dra die rivier hulle vir jou weg."),
-        card("'n jas so swaar soos lood", false, "Dan sink hulle langs jou. Wie sou hulle dra?"),
-      ]),
-      tryOut("Iets moet jou sade verniet wegdra. Hoe maak jy dat hulle raakgesien word?", [
-        card("Ek sit 'n happie om hulle.", true, "Ja. Die happie is die reisgeld."),
+      tryOut("Jy woon op 'n rivieroewer. Watter van jou sade kom ver weg?", [
         card(
-          "Ek steek hulle onder my bas weg.",
-          false,
-          "Dan kry niemand hulle nie, en hulle kom nooit weg nie.",
+          "ligtes met 'n jas wat hulle droog hou",
+          true,
+          "Ja. Hulle bly bo-op die water, en die rivier dra hulle weg.",
         ),
+        card("dié wat so swaar soos lood is", false, "Hulle sink langs jou. Wie sou hulle dra?"),
       ]),
-      tell("Nou jy. Jy is hierdie plant. Vir wie, of waarvoor, het jy dit so gebou?"),
+      tryOut("'n Dier kom verby. Watter van jou sade gaan saam?", [
+        card(
+          "dié met 'n happie om hulle",
+          true,
+          "Ja. Die dier stop vir die happie, en die sade reis saam.",
+        ),
+        card("dié onder my bas", false, "Die dier kry dit nie. Wat sou hom laat stop?"),
+      ]),
+      tell("Nou jy. Kyk hoe hierdie saad gebou is. Wat kan dit van die ou plant af wegdra?"),
     ],
   ),
   lesson(
@@ -449,19 +470,19 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         "Hy hardloop: hy gaan van een plek na 'n ander.",
         "Hy sluk: hy kry sy kos.",
       ),
-      tryOut("Later lê daar klein mis teen die muur. Watter stukkie is dit?", [
-        card(
-          "Hy raak ontslae van wat sy lyf nie kan gebruik nie.",
-          true,
-          "Ja. Elke lewende ding moet dit ook doen.",
-        ),
-        card("Hy kry sy kos.", false, "Dit was vroeër. Wat kom aan die ander kant uit, en hoekom?"),
-      ]),
+      tryOut(
+        "Later het sy misbolletjies 'n wit punt. Dit is afval wat sy lyf gemaak het. Watter stukkie is dit?",
+        [
+          card("Hy raak van afval ontslae.", true, "Ja. Elke lewende ding moet dit ook doen."),
+          card("Hy kry sy kos.", false, "Dit was vroeër. Gaan hierdie in, of kom dit uit?"),
+        ],
+      ),
       tell(
         "Nie alles is so 'n stukkie nie. Vra: doen elke lewende ding dit, 'n boom ook?",
         "'n Boom draai sy blare na die lig: ja, al is dit stadig",
         "'n Boom vertel 'n grap: nee",
       ),
+      tell("Een stukkie is nie genoeg nie. 'n Lewende ding doen hulle almal, en 'n masjien nie."),
       tell(
         "Nou jy. Wat doen hierdie een? Soek die woord daarvoor, en vra: sou 'n boom dit ook doen?",
       ),
@@ -475,7 +496,9 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         card("Hy kry kleintjies.", true, "Ja. Geen speelding het dit al ooit gedoen nie."),
         card("Hy hardloop oor die vloer.", false, "Die speelding doen dit ook as jy dit opwen."),
       ]),
-      tell("Een ding alleen bewys dus niks nie. Iets wat lewe, doen almal, elk op sy eie manier."),
+      tell(
+        "Een ding alleen bewys dus niks nie. Iets wat lewe, doen al hierdie dinge, elk op sy eie manier.",
+      ),
       tryOut("Jy kom ná 'n maand terug. Wat kan jy sien het die regte muis gedoen?", [
         card("Hy is groter as tevore.", true, "Ja. Die speelding is nog net so klein."),
         card(
@@ -484,7 +507,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
           "Iemand kan dit aan die speelding doen. Wat doen 'n lyf vanself?",
         ),
       ]),
-      tell("Nou jy. Kan die speelding dit doen? Wat noem ons dit as 'n lewende ding dit doen?"),
+      tell("Nou jy. Doen elke lewende ding dit, selfs 'n boom op sy eie manier? Wat noem ons dit?"),
     ],
   ),
   lesson(
@@ -539,7 +562,11 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     "Dit stortreën op 'n teerpad en op 'n grasperk. Waar is die reën 'n uur later?",
     [
       tryOut("Wat gebeur op die teerpad?", [
-        card("Alles loop gelyk weg.", true, "Ja. Die geute is vol, en dan is die pad weer droog."),
+        card(
+          "Alles loop op een slag weg.",
+          true,
+          "Ja. Die stormwaterpype is vol, en dan is die pad weer droog.",
+        ),
         card(
           "Dit sak in die teer in.",
           false,
@@ -550,7 +577,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         card(
           "Dit sak in, en kom later bietjie vir bietjie uit.",
           true,
-          "Ja. Die geut kry dus minder op 'n slag, maar dit hou langer aan.",
+          "Ja. Die pype kry dus minder op 'n slag, maar dit hou langer aan.",
         ),
         card("Net soos op die pad.", false, "Stap môre daaroor. Jou skoene word nog nat."),
       ]),
@@ -560,38 +587,42 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     ],
     [
       tell(
-        "Nog 'n manier: duisend mense kom uit 'n stadion.",
-        "al die hekke gelyk oop",
-        "of net een klein hekkie oop",
+        "Nog 'n manier: driehonderd motors ry uit 'n parkeerterrein.",
+        "al die uitgange op een slag oop",
+        "of een valhek wat een motor op 'n slag deurlaat",
       ),
       tryOut("Wanneer word die straat daar buite te vol?", [
-        card("as almal gelyk uitkom", true, "Ja. Die straat kan nie so baie op een slag vat nie."),
         card(
-          "as hulle deur een hekkie kom",
+          "as almal op een slag uitry",
+          true,
+          "Ja. Die straat kan nie so baie op een slag vat nie.",
+        ),
+        card(
+          "as een op 'n slag uitry",
           false,
           "Dan is dit 'n paar op 'n slag, en die straat bly aan die gang.",
         ),
       ]),
-      tryOut("Dit is laat, en net die klein hekkie was oop. Wat sien jy in die straat?", [
-        card("Daar stap nog mense.", true, "Ja. Dié wat binne gewag het, kom nog uit."),
+      tryOut("Dit is laat, en net die een valhek is gebruik. Wat sien jy in die straat?", [
+        card("Daar ry nog motors.", true, "Ja. Dié wat binne gewag het, kom nog uit."),
         card(
           "Dit is al ure lank leeg.",
           false,
-          "So is dit as almal gelyk uitgekom het. Wie is nou nog binne?",
+          "So is dit as almal op een slag uitgery het. Wat is nou nog binne?",
         ),
       ]),
-      tell("Nou jy. Wat is die stadion, wie is die mense, en wat is die straat?"),
+      tell("Nou jy. Wat is die parkeerterrein, wat is die motors, en wat is die straat?"),
     ],
   ),
   lesson(
     "sci-feel-or-see",
-    "Maak jou oë toe en stap uit die skaduwee in die son in. Hoe weet jy dit?",
+    "Jy sit met jou oë toe, en die skaduwee skuif van jou af weg. Hoe weet jy dit?",
     [
       tryOut("Jou oë is toe. Wat sê vir jou dat jy in die son is?", [
         card("My vel word warm.", true, "Ja. Dit is een ding wat van die Son na ons toe kom."),
         card("Ek hoor dit brom.", false, "Luister mooi. Die Son is stil. Wat sê jou vel?"),
       ]),
-      tryOut("Maak nou jou oë oop. Wat het nog na jou toe gekom?", [
+      tryOut("Maak nou jou oë oop, met jou rug na die Son. Wat het nog na jou toe gekom?", [
         card(
           "Ek kan sien waar ek is.",
           true,
@@ -602,25 +633,27 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
       tell("Nou jy. Is dit iets wat jy op jou vel voel, of iets waarby jy kan sien?"),
     ],
     [
-      tell("Nog 'n manier: lê 'n dik plank oor een kol in die werf, en los die kol langsaan oop."),
-      tryOut("Ná 'n uur voel jy die grond op albei plekke. Wat is anders?", [
-        card("Dit is koeler onder die plank.", true, "Ja. Iets is dus daar uitgehou."),
+      tell(
+        "Nog 'n manier: gooi 'n dik kombers oor die een punt van 'n houttafel buite. Los die res oop.",
+      ),
+      tryOut("Ná 'n uur voel jy die tafelblad aan albei punte. Wat is anders?", [
+        card("Dit is koeler onder die kombers.", true, "Ja. Iets kon dus nie daar inkom nie."),
         card(
           "Daar is geen verskil nie.",
           false,
           "Probeer dit op 'n sonnige dag. Sit jou hand plat op albei.",
         ),
       ]),
-      tryOut("Jy loer onder die plank in sonder om dit te skuif. Wat is nog uitgehou?", [
-        card("Dit is donker daar.", true, "Ja. Die plank hou dus twee verskillende dinge uit."),
+      tryOut("Loer by een hoek in. Wat kon ook nie daar inkom nie?", [
+        card("Dit is donker daar.", true, "Ja. Die kombers keer dus twee verskillende dinge."),
         card(
           "Dit raas daar.",
           false,
-          "Die plank verander nie die geraas nie. Wat kan jy nie daar doen nie?",
+          "Die kombers maak nie geraas nie. Wat kan jy nie daar doen nie?",
         ),
       ]),
       tell(
-        "Nou jy. Wat sou nie onder die plank gebeur nie: word dit nie warm nie, of nie helder nie?",
+        "Nou jy. Wat sou nie onder die kombers gebeur nie: word dit nie warm nie, of nie helder nie?",
       ),
     ],
   ),
@@ -630,8 +663,8 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
     [
       tell(
         "Maak 'n sin. Elke woord begin met dieselfde letter as 'n naam, en die volgorde bly dieselfde.",
-        "naaste aan die Son: Ma Vra Altyd Melk",
-        "verder weg: Jan Skink Uit Nuuskierigheid",
+        "Ma Vra Altyd Melk, Jan Skink Uit Nuuskierigheid",
+        "die eerste woord: die naaste aan die Son",
       ),
       tryOut("Twee woorde begin met 'n M. Hoe weet jy watter naam by watter een pas?", [
         card(
@@ -649,7 +682,7 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         "linkerpinkie: die naaste aan die Son",
         "dan verder, vinger vir vinger, na regs",
       ),
-      tryOut("Jy raak een vir een daaraan. Aan watter hand is nommer vyf?", [
+      tryOut("Jy tik hulle een vir een. Aan watter hand is nommer vyf?", [
         card(
           "aan die regterhand",
           true,
@@ -657,8 +690,10 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
         ),
         card("aan die linkerhand", false, "Tel weer. Hoeveel vingers is aan daardie hand op?"),
       ]),
-      tell("Sê 'n naam by elke vinger, oor en oor, tot jy dit kan doen sonder om te kyk."),
-      tell("Nou jy. Raak aan tot by die vinger wat jy nodig het. Wie staan aan elke kant daarvan?"),
+      tell("Slaan die ry name in jou boek na. Gee elke vinger een, en sê hulle sonder om te kyk."),
+      tell(
+        "Nou jy. Tik vinger vir vinger tot by die een wat jy nodig het. Wie staan weerskante daarvan?",
+      ),
     ],
   ),
   lesson(
@@ -731,13 +766,13 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
   ),
   lesson(
     "sci-far-from-shop",
-    "Jy gaan stap vyf dae lank, ver van enige winkel. Wat gaan in jou sak?",
+    "Jy gaan stap vyf dae lank, ver van enige winkel. Wat gaan in jou rugsak?",
     [
       tell(
         "Vra drie dinge oor elke kos.",
         "Hou dit dae lank sonder 'n yskas?",
         "Kan ek dit op een klein vuurtjie kook?",
-        "Maak dit 'n moeë lyf weer sterk?",
+        "Voed dit die lyf, of gee dit smaak aan die pot?",
       ),
       tryOut("Watter een kry drie keer ja?", [
         card("lensies", true, "Ja. Dit hou maande lank, en dit kook in een pot."),
@@ -771,7 +806,9 @@ export const SCIENCE_LESSONS_AF: WordLesson[] = mixed([
           "Die vragmotor was koud, en dus het dit so ver gekom. Wat kort jy dan?",
         ),
       ]),
-      tell("Nou jy. Stuur elke kos op hierdie reis. Haak dit vas, en waar?"),
+      tell(
+        "Nou jy. Stuur elke kos op hierdie reis. Wie wag by die bord, en kan hulle daarop sterk word?",
+      ),
     ],
   ),
 ]);

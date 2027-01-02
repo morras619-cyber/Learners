@@ -45,7 +45,7 @@ const NAMED: Record<ScienceKind, Record<string, string>> = {
   },
   "sci-hard-around-soft": { "NST-G5-T1-02-03": "1 2 4 5 7" },
   "sci-hold-and-let-go": { "NST-G6-T2-05-04": "2 4 5 6 7 8" },
-  "sci-feel-or-see": { "NS-G7-T4-01-02": "1 3 4 6 7 8" },
+  "sci-feel-or-see": { "NS-G7-T4-01-02": "1 3 4 6 8" },
   "sci-row-of-names": { "NST-G6-T4-01-02": "2 5 6 7" },
   "sci-rot-or-melt": { "NS-G7-T2-03-06": "1 2 4 5 6 7" },
   "sci-far-from-shop": { "TECH-G7-T4-02-01": "1 5 7 8" },

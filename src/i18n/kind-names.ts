@@ -1032,15 +1032,15 @@ const af: Record<string, string> = {
   "sci-line-through": "die lyn waarom iets draai",
   "sci-lean": "hoe ver iets leun",
   "sci-still-done": "minder gebruik vir dieselfde werk",
-  "sci-what-decides": "wat die deurslag gee as albei werk",
+  "sci-what-decides": "wat die keuse bepaal as albei werk",
   "sci-seeds-inside": "waar die sade is",
   "sci-built-to-travel": "hoe sade reis",
   "sci-life-pieces": "wat lewende dinge doen",
   "sci-hard-around-soft": "bene wat beskerm",
   "sci-hold-and-let-go": "grond wat reën vashou",
-  "sci-feel-or-see": "wat van die Son na ons kom",
+  "sci-feel-or-see": "wat van die Son na ons toe kom",
   "sci-row-of-names": "'n ry name in volgorde",
-  "sci-rot-or-melt": "waarheen rommel moet gaan",
+  "sci-rot-or-melt": "waarheen afval moet gaan",
   "sci-far-from-shop": "kos wat by die plek pas",
 };
 export const kindNameFor = (kind: string, language: string): string | null =>

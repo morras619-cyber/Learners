@@ -29,7 +29,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
         "Ja. Staal is 'n goeie materiaal, maar nie hiervoor nie.",
       ),
     ]),
-    tryOut("Jy maak die wolketel vol. Wat loop skeef?", [
+    tryOut("Jy maak die ketel van wol vol water. Wat loop skeef?", [
       card(
         "Dit lek.",
         true,
@@ -52,7 +52,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
     tell(
       "Nog 'n manier: gooi dit deur 'n skoon lap, soos jy tee deur 'n siffie gooi.",
       "Opgelos: niks bly agter nie, en die res is helder",
-      "Nie opgelos nie: iets bly agter, of dit is troebel of dryf",
+      "Nie opgelos nie: iets bly agter of dryf, of dit is troebel",
     ),
     tryOut("Nat teeblare gaan deur die lap. Wat kry jy?", [
       card(
@@ -205,7 +205,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       card(
         "Die sokkie gaan om my.",
         true,
-        "Ja. Jy is swaar, en jy hou vas. Die ligte sokkie moet omkom.",
+        "Ja. Jy is swaar, en jy hou vas. Die ligte sokkie moet in die rondte gaan.",
       ),
     ]),
     tryOut("Nou die tyd. Tel die volmane van een verjaardag tot die volgende. Hoeveel is daar?", [
@@ -216,7 +216,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       ),
       card("net een", false, "Kyk 'n paar weke later weer op. Dit is al weer vol."),
     ]),
-    tell("Nou jy. Wie is in die middel, en wie kom om? En hoe dikwels in 'n jaar?"),
+    tell("Nou jy. Wie is in die middel, en wie gaan daarom? En hoe dikwels in 'n jaar?"),
   ],
   "'n Deur klap een keer toe. Langsaan boor iemand van die oggend tot die aand. Watter een is erger?":
     [
@@ -226,7 +226,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
         "'n harde klank → swaar voete",
       ),
       tryOut("Een mens stap een keer oor die gras. Wat gebeur daarmee?", [
-        card("Dit vrek.", false, "Kyk môre weer. Een paar voete is te min daarvoor."),
+        card("Dit gaan dood.", false, "Kyk môre weer. Een paar voete is te min daarvoor."),
         card(
           "Dit buig, en staan weer op.",
           true,
@@ -249,9 +249,9 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
     ],
   "Hou jou knie reguit en probeer 'n trappie klim. Hoekom is dit so moeilik?": [
     tell(
-      "Nog 'n manier: maak 'n arm van twee plat stokkies, 'n pen en 'n toutjie.",
+      "Nog 'n manier: maak 'n arm van twee plat stokkies, 'n spykertjie en 'n toutjie.",
       "stokkies → bene van die geraamte",
-      "die pen waarom hulle draai → gewrig",
+      "die spykertjie waarom hulle draai → gewrig",
       "toutjie → spier",
     ),
     tryOut("Jy haal die toutjie af. Wat doen die arm?", [
@@ -262,7 +262,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       ),
       card("Dit hang stil.", true, "Ja. Die stokkies makeer niks, maar niks trek hulle nie."),
     ]),
-    tryOut("Die toutjie is terug, maar daar is gom aan die pen. Jy trek. Wat gebeur?", [
+    tryOut("Die toutjie is terug, maar daar is gom aan die spykertjie. Jy trek. Wat gebeur?", [
       card("Die arm bly reguit.", true, "Ja. Iets trek, maar daar is geen plek wat kan draai nie."),
       card(
         "Die stokkie buig soos rubber.",
@@ -270,7 +270,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
         "'n Stokkie is hard. Dit breek voordat dit buig.",
       ),
     ]),
-    tell("Nou jy. Waaroor gaan jou vraag: die stokkies, die pen of die toutjie?"),
+    tell("Nou jy. Waaroor gaan jou vraag: die stokkies, die spykertjie of die toutjie?"),
   ],
   "'n Fossieltand is breed en plat. Wat het die dier geëet?": [
     tell(
@@ -287,7 +287,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       ),
       card("Dit pas waarskynlik 'n kind.", true, "Ja. Jy het dit vergelyk met hande wat jy ken."),
       card(
-        "Ek mag niks sê nie, want ek was nie daar nie.",
+        "Ek mag niks sê nie.",
         false,
         "Jy was nie daar nie, maar die handskoen self sê vir jou iets.",
       ),
@@ -304,25 +304,29 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "Jy roer sout in die water vir die pap. Jy kan dit nie meer sien nie. Is dit weg?": [
     tell(
-      "Nog 'n manier: maak 'n glas vol albasters, en strooi fyn suiker daaroor.",
+      "Nog 'n manier: maak 'n glas vol albasters, en strooi piepklein glaskraletjies daaroor.",
       "die albasters → water, van baie, baie naby gesien",
-      "die suiker → wat jy daarin roer",
+      "die kraletjies → wat jy daarin roer",
     ),
-    tryOut("Jy skud die glas 'n bietjie. Waar gaan die suiker heen?", [
-      card("Dit raak op.", false, "Gooi alles op 'n skinkbord uit. Al die suiker is nog daar."),
+    tryOut("Jy skud die glas 'n bietjie. Waar gaan die kraletjies heen?", [
+      card(
+        "Hulle raak op.",
+        false,
+        "Gooi alles op 'n skinkbord uit. Al die kraletjies is nog daar.",
+      ),
       card(
         "in die gaatjies, bo en onder",
         true,
         "Ja. Daar is plek tussen die albasters, tot heel onder.",
       ),
       card(
-        "Dit word albasters.",
+        "Hulle word albasters.",
         false,
-        "Elke korrel bly suiker, en elke albaster bly 'n albaster.",
+        "Elke kraletjie bly 'n kraletjie, en elke albaster bly 'n albaster.",
       ),
     ]),
     tell(
-      "In 'n regte glas is die stukkies veels te klein om te sien. Jy sien dus net helder water.",
+      "Regte stukkies is veels te klein om te sien. Hulle beweeg aanhoudend, en dus bly niks op 'n hoop nie.",
     ),
     tell("Nou jy. Dink aan die albasters. Waar is dit wat opgelos het, en is dit nog dieselfde?"),
   ],
@@ -366,29 +370,16 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
         card("die dam s'n", true, "Ja. Vyf name teen twee."),
       ],
     ),
-    tryOut("Iemand gooi die dam vol sand, maar maak geen padda seer nie. Wat word van die lys?", [
-      card(
-        "Daar val name af.",
-        true,
-        "Ja. Die paddas, riete en naaldekokers het nie meer blyplek nie.",
-      ),
-      card(
-        "Dit bly net so lank.",
-        false,
-        "Kom kyk volgende jaar. Waar sou 'n padda haar eiers lê?",
-      ),
+    tryOut("Die riete word afgesny, en die reiers het daarin nes gemaak. Wat word van die lys?", [
+      card("Daar val name af.", true, "Ja. Eers is die riete van die lys af, en dan die reiers."),
+      card("Dit bly net so lank.", false, "Kom kyk volgende jaar. Waar sou die reiers nes maak?"),
     ]),
     tell("Nou jy. Skryf die lys. Wat is te klein om te sien? Wie het daardie plek nodig?"),
   ],
   "'n Ma het krulhare en praat vier tale. Wat kan haar baba by geboorte van haar kry?": [
     see(
-      [
-        "Twee hondjies van een ma word in twee huise groot.",
-        "Albei: lang ore",
-        "Een: sit as jy dit sê",
-        "Een: 'n geskeurde oor",
-      ],
-      "Nog 'n manier: kyk wat albei hondjies het. Wat het van hul ma gekom?",
+      ["Albei: lang ore", "Een: gaan sit as jy so sê", "Een: 'n geskeurde oor"],
+      "Nog 'n manier: twee hondjies word in twee huise groot. Wat het van hul ma gekom?",
       [
         card(
           "die geskeurde oor",
@@ -401,7 +392,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
           "Ja. Albei het dit, in albei huise. Dit het saam met die lyf gekom.",
         ),
         card(
-          "om te sit as jy dit sê",
+          "dat hy gaan sit as jy so sê",
           false,
           "Net een kan dit doen, want iemand het dit vir hom geleer.",
         ),
@@ -414,7 +405,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "'n Madeliefie en 'n sonneblom het albei blomme. Is hulle dus dieselfde?": [
     tell(
-      "Nog 'n manier: teken twee sirkels wat gedeeltelik oor mekaar lê.",
+      "Nog 'n manier: teken twee sirkels wat gedeeltelik oormekaar lê.",
       "links: net die vlermuis",
       "in die middel, waar hulle oormekaar lê: albei",
       "regs: net die hen",
@@ -518,16 +509,16 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
     tell("Nou jy. Waar kom elke korrel vandaan? Wat gaan stadig, en wat gaan vinnig?"),
   ],
   "Jy skud sand, grond en water in 'n fles en los dit oornag. Wat sien jy?": [
-    tell("Nog 'n manier: sit twintig nat velle koerantpapier op mekaar, met 'n swaar klip bo-op."),
+    tell("Nog 'n manier: sit twintig nat velle koerantpapier op mekaar, met 'n swaar pot bo-op."),
     tryOut("Jy kom terug as alles droog is. Wat kry jy?", [
       card(
         "los velle, soos tevore",
         false,
-        "Die klip het hulle dae lank vasgedruk. Hulle kleef aan mekaar.",
+        "Die pot het hulle dae lank vasgedruk. Hulle kleef aan mekaar.",
       ),
-      card("een stywe plank", true, "Ja. Gewig en tyd het van baie velle een stuk gemaak."),
+      card("een stywe plaat", true, "Ja. Gewig en tyd het van baie velle een stuk gemaak."),
     ]),
-    tryOut("Kyk van die kant af na die stywe stuk. Wat sien jy?", [
+    tryOut("Kyk van die kant af na die stywe plaat. Wat sien jy?", [
       card(
         "dun strepies bo mekaar",
         true,
@@ -543,13 +534,13 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   "Moddersteen en beton is albei hard en grys. Watter een is 'n sedimentêre gesteente?": [
     tell(
       "Nog 'n manier: vat 'n vergrootglas en kyk van naby na drie dinge.",
-      "1. korrels of dun plaatjies, in bande aan mekaar vas",
-      "2. glad en deurskynend, geen korrels nie",
+      "1. korrels of dun plaatjies, in lae aan mekaar vas",
+      "2. glad en deursigtig, geen korrels nie",
       "3. los krummels wat deur jou vingers val",
     ),
-    tryOut("Watter een het die natuur saamgepers, band vir band?", [
-      card("nommer 2", false, "Geen korrels, geen bande nie: dit is gesmelt en gegiet."),
-      card("nommer 1", true, "Ja. Die bande sê vir jou dat dit bietjie vir bietjie neergelê is."),
+    tryOut("Watter een het die natuur saamgepers, laag vir laag?", [
+      card("nommer 2", false, "Geen korrels, geen lae nie: dit is gesmelt en gegiet."),
+      card("nommer 1", true, "Ja. Die lae sê vir jou dat dit bietjie vir bietjie neergelê is."),
       card("nommer 3", false, "Dit is net krummels. Niks het dit nog saamgepers nie."),
     ]),
     tell(
@@ -618,8 +609,8 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   "Drie tamatieplante lyk siek, elkeen om 'n ander rede. Hoe vind jy uit hoekom?": [
     tell(
       "Nog 'n manier: sit twee plante langs mekaar wat in net een ding verskil.",
-      "pot 1: venster, oop kamer, water",
-      "pot 2: venster, oop kamer, geen water",
+      "pot 1: by die venster, nie toe nie, kry water",
+      "pot 2: by die venster, nie toe nie, kry geen water nie",
     ),
     tryOut("Ná twee weke hang plant 2 se blare, en plant 1 s'n nie. Wat weet jy nou?", [
       card(
@@ -652,7 +643,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       "in die middel: vloeistof",
       "onder: vaste stof",
     ),
-    tryOut("Botter lê in 'n warm pan. Na watter kant gaan dit op die trappies?", [
+    tryOut("Botter lê in 'n warm pan. Na watter trappie toe gaan dit?", [
       card("een trappie af", false, "Dit was hard, en nou loop dit. Watter trappie is dit?"),
       card("een trappie op", true, "Ja. Van vaste stof na vloeistof. Dit het warmer geword."),
     ]),
@@ -670,9 +661,9 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
         false,
         "'n Vlieër hang aan die wind. Is daar wind op die Maan?",
       ),
-      card("Dit lê net daar.", true, "Ja. Geen wind, geen vlieër. Niks kan dit opblaas nie."),
+      card("Dit lê net daar.", true, "Ja. Sonder wind kan geen vlieër opstyg nie."),
     ]),
-    tryOut("Nou 'n wit bord. Dit lê waar die Son nie bykom nie. Kan jy dit van hier af sien?", [
+    tryOut("Nou 'n wit bord. Dit lê waar die Son nie bykom nie. Skyn dit?", [
       card(
         "Nee, niks skyn daarop nie.",
         true,
@@ -689,17 +680,13 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   "'n Eekhoring begrawe akkers en vergeet 'n paar. Wie word gehelp: die eekhoring of die akkerboom?":
     [
       tell("Nog 'n manier: bou 'n glashuis oor 'n tuin. Geen insek of ander dier kan inkom nie."),
-      tryOut("Die pampoene daarbinne het groot blomme. Wat gebeur dan?", [
+      tryOut("Die pampoene daarbinne het groot blomme. Wat word van die stuifmeel?", [
         card(
-          "Daar is meer pampoene as ooit.",
+          "Dit kom soos altyd by die volgende blom uit.",
           false,
-          "Wie vat die stuifmeel oor na die volgende blom toe?",
+          "Wie vat dit soontoe? Nie een by kan inkom nie.",
         ),
-        card(
-          "Daar groei amper geen pampoene nie.",
-          true,
-          "Ja. Die stuifmeel bly waar dit is. Niemand vat dit oor nie.",
-        ),
+        card("Dit bly waar dit is.", true, "Ja. Niemand vat dit oor na die volgende blom toe nie."),
       ]),
       tryOut("Nou 'n glashuis met bokke, en glad geen plante nie. Wat gebeur?", [
         card(
@@ -739,6 +726,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
     tell(
       "By 'n boontjieplant is dit net so. 'n Groot foto van die spruitjie het steeds nie peule nie.",
     ),
+    tell("Neem volgende jaar weer 'n foto van die grote. Iets sal weer nuut wees."),
     tell("Nou jy. Maak die jong een in jou gedagtes groter. Wat kort nog?"),
   ],
   "Tien eendjies broei uit. Sal al tien oud word?": [
@@ -750,9 +738,9 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       card(
         "by die laaste klip",
         false,
-        "Hulle het nooit so ver gekom nie. Waar was hulle toe die water opraak?",
+        "Hulle het nooit so ver gekom nie. Waar was hulle toe die water opgeraak het?",
       ),
-      card("by die tweede klip", true, "Ja. Hulle het nie eers tot aan die einde gestap nie."),
+      card("by die tweede klip", true, "Ja. Daar het hul stappie al opgehou."),
     ]),
     tell("Die paadjie wys wat volgende kan kom. Dit belowe nie dat almal daar uitkom nie."),
     tell(
@@ -771,7 +759,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       card("die hitte", true, "Ja. Die water koel die planke so af dat hulle ophou brand."),
     ]),
     tryOut(
-      "Veldwagters maak 'n breë strook gras om 'n kamp skoon. Watter poot kry 'n vuur nie daar nie?",
+      "Veldwagters maak 'n breë strook gras om 'n kamp skoon. Watter poot ontbreek daar vir 'n vuur?",
       [
         card("die brandstof", true, "Ja. Daar is niks op daardie strook wat kan brand nie."),
         card(
@@ -785,22 +773,25 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "Jou hande is nat, en jy wil 'n prop insteek. Wat doen jy eerste?": [
     tell(
-      "Nog 'n manier: teken die pad. Elektrisiteit soek altyd 'n pad grond toe.",
+      "Nog 'n manier: teken die pad. Elektrisiteit kan deur party dinge tot in die grond loop.",
       "draad → iets nats of metaal → jy → die grond",
     ),
-    tryOut("Ná 'n storm hang 'n draad in 'n nat heining. Jy sien geen vonke nie. Is daar 'n pad?", [
-      card(
-        "Nee, want ek sien niks.",
-        false,
-        "Jy kan dit nooit sien nie. Soek water, metaal en 'n mens.",
-      ),
-      card(
-        "Ja, die heining is nat.",
-        true,
-        "Ja. Daarom bly jy ver weg, en 'n grootmens bel om hulp.",
-      ),
-    ]),
-    tell("Jy maak die pad toe deur weg te bly en droog te bly. 'n Grootmens doen die res."),
+    tryOut(
+      "Ná 'n storm hang 'n kragdraad in 'n nat heining. Jy sien geen vonke nie. Is daar 'n pad?",
+      [
+        card(
+          "Nee, want ek sien niks.",
+          false,
+          "Jy kan dit nooit sien nie. Bly ver van 'n kragdraad af, nat of droog.",
+        ),
+        card(
+          "Ja, die heining is nat.",
+          true,
+          "Ja. Daarom bly jy ver weg, en 'n grootmens bel om hulp.",
+        ),
+      ],
+    ),
+    tell("Bly altyd weg van die pad af. Hou ook water weg. 'n Grootmens doen die res."),
     tell("Nou jy. Teken die pad in jou vraag. Loop dit deur jou? Hoe bly jy daarvan af?"),
   ],
   "Is mielies net koolhidraatkos?": [
@@ -817,7 +808,7 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       ],
     ),
     tell(
-      "'n Naam soos 'proteïenkos' gee net die boonste reël van 'n etiket. Dit laat die res uit.",
+      "'n Naam soos 'proteïenvoedsel' gee net die boonste reël van 'n etiket. Dit laat die res uit.",
     ),
     tell("Nou jy. Dink aan die etiket op hierdie kos. Is daar een reël, of verskeie?"),
   ],
@@ -838,9 +829,9 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
         "Ja. Of dit baie of min is, en om watter rede, maak nie saak nie.",
       ),
     ]),
-    tryOut("Wie het glad nie 'n lys nie?", [
-      card("niemand wat eet nie", true, "Ja. Oud of jonk, baie of min: elkeen het 'n lys."),
-      card("iemand wat baie eet", false, "Daardie lys is net langer."),
+    tryOut("Wie het so 'n lys?", [
+      card("elkeen wat eet", true, "Ja. Oud of jonk, baie of min: elkeen het 'n lys."),
+      card("net iemand wat baie eet", false, "'n Kort lys is ook 'n lys."),
     ]),
     tell("Nou jy. Kom dit op die lys: gaan dit dag na dag by die mond in?"),
   ],
@@ -885,15 +876,20 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
       card("een keer", true, "Ja. Jy het na al vier mure gekyk. Een stap, een draai."),
       card("nooit nie", false, "Dan sou jy heeltyd na dieselfde muur gekyk het."),
     ]),
-    tell("Nou jy. Een stap, een draai. Hoe lank vat die Maan om so rondom te stap?"),
+    tell("Nou jy. Een stap, een draai. Hoe lank neem die Maan vir sy stappie?"),
   ],
   "'n Droë been lê in die veld. Tel dit as deel van die biosfeer?": [
     tell(
       "Nog 'n manier: jy het groen plakkers. Plak een oral waar iets leef.",
-      "En een op alles wat 'n lewende ding agtergelaat het.",
+      "Een op alles wat eens deel van 'n lewende ding was.",
+      "Een op alles wat uit 'n lyf gekom het.",
     ),
     tryOut("Waar plak jy niks nie?", [
-      card("onder 'n klip in die veld", false, "Lig die klip op. Miere en houtluise woon daar."),
+      card(
+        "onder 'n klip in die veld",
+        false,
+        "Miere en houtluise woon daar. Daardie plek kry dus 'n plakker.",
+      ),
       card(
         "in die warm middel van die Aarde",
         true,
@@ -908,12 +904,8 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
   ],
   "Jy meng gis, louwarm water en suiker. Gou borrel dit. Hoekom?": [
     see(
-      [
-        "Twee glase staan twee weke lank in die son.",
-        "sand en skoon water: lyk dieselfde",
-        "damwater: het groen geword",
-      ],
-      "Nog 'n manier: moenie pote of blare soek nie. Wag. Wat het in die damwater gebeur?",
+      ["sand en skoon water: lyk dieselfde", "damwater: het groen geword"],
+      "Nog 'n manier: twee glase staan twee weke lank in die son. Wat het in die damwater gebeur?",
       [
         card(
           "Die water het oud geword.",
@@ -921,65 +913,59 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
           "Die ander glas is net so oud, en dit is nog helder.",
         ),
         card(
-          "Iets piepkleins het geëet en vermeerder.",
+          "Iets piepkleins het gegroei en vermeerder.",
           true,
           "Ja. Een alleen is te klein om te sien. Miljoene saam lyk groen.",
         ),
       ],
     ),
     tell("Wat jy eers nie kan sien nie, kan dus tog lewe. Die tyd wys dit."),
-    tell("Nou jy. Sou dit vermeerder as jy wag? Sou jy net een van hulle kon sien?"),
+    tell("Nou jy. Sou dit vermeerder as jy wag? Sou jy een alleen kon sien?"),
   ],
   "'n Stoomtrein is 'n stelsel. Wat maak dit een?": [
-    tryOut("Nog 'n manier: vra hoe jy dit kan stop. Hoe stop jy 'n horlosie wat jy opwen?", [
+    tryOut("Nog 'n manier: vra hoe jy dit kan stop. Hoe stop jy 'n speeldosie wat jy opwen?", [
       card("Trek die prop uit.", false, "Dit het nie een nie. Wat beweeg daarbinne?"),
       card(
-        "Hou een van die ratjies vas.",
+        "Hou die rolletjie vas wat draai.",
         true,
-        "Ja. Die ratjies werk saam. Een staan stil, en dan staan almal stil.",
+        "Ja. Die dele werk saam. Hou een vas, en almal staan stil.",
       ),
     ]),
-    tryOut(
-      "Die horlosie het afgeloop. Jy wen dit op. Waar is die energie voordat die ratjies draai?",
-      [
-        card(
-          "in die veer gestoor",
-          true,
-          "Ja. Jou hand het dit daar gesit. Dan word dit beweging.",
-        ),
-        card(
-          "Dit is nog nie daar nie.",
-          false,
-          "Jy het die sleutel gedraai. Waarheen het dit gegaan?",
-        ),
-      ],
+    tryOut("Die speeldosie het afgeloop. Jy wen dit op. Waar is die energie voordat dit speel?", [
+      card(
+        "in die opgewende veer gestoor",
+        true,
+        "Ja. Jou hand het dit daar gesit. Dan word dit beweging.",
+      ),
+      card(
+        "Dit is nog nie daar nie.",
+        false,
+        "Jy het die sleutel gedraai. Waarheen het dit gegaan?",
+      ),
+    ]),
+    tell(
+      "Nou jy. Leef dit? Beweeg dit veral, of maak dit veral warm? Of doen 'n stroom iets anders?",
     ),
-    tell("Nou jy. Wat sou dit stop: geen stroom, geen hitte, 'n deel wat vassit, of geen kos?"),
   ],
   "Teen 'n hawemuur leef klipmossels net in een strook. Hoekom daar?": [
     see(
-      [
-        "oggend: droog, krappe kruip onder klippe weg",
-        "middag: onder die see",
-        "aand: weer droog",
-        "middernag: onder die see",
-      ],
+      ["oggend en aand: droog, en krappe kruip weg", "middag en middernag: onder die see"],
       "Nog 'n manier: hou dagboek van een plek halfpad teen die rotse af. Wat kom in die middag?",
       [
         card("niks nie", false, "Kyk na die tweede reël. Wat is dan oor die rotse?"),
         card("die see, met stukkies kos in", true, "Ja. Seeanemone gaan oop en vang dit."),
       ],
     ),
-    tryOut("Eendag hou die see op styg. Wat sê die dagboek daarna?", [
+    tryOut("Watter dier kan op hierdie plek leef?", [
       card(
-        "droog, droog, droog",
+        "een wat beurtelings nat en droog kan wees",
         true,
-        "Ja. En wat nodig het dat die see terugkom, kan nie daar aanhou leef nie.",
+        "Ja. Die dagboek sê nat, droog, nat, droog, dag na dag.",
       ),
       card(
-        "dieselfde as altyd",
+        "een wat nooit droog mag word nie",
         false,
-        "Die tweede en vierde reël is weg. Wie het dit nodig gehad?",
+        "Lees die oggend se reël. Wat sou hy dan doen?",
       ),
     ]),
     tell("Nou jy. Skryf die dagboek vir jou plek. Wanneer is die see daar, en wat bring dit?"),
@@ -1061,7 +1047,11 @@ export const SECOND_SCIENCE_MORE_AF: Record<string, WordStep[]> = {
           true,
           "Ja. Jy sien dit nie, maar dit neem plek in. Dit bestaan dus ook uit klein stukkies.",
         ),
-        card("niks", false, "Niks kan nie terugstoot nie. Iets is in die pad."),
+        card(
+          "niks",
+          false,
+          "As daar niks was nie, sou dit nie terugstoot nie. Iets is in die pad.",
+        ),
       ],
     ),
     tell("Nou jy. Kan jy dit oor en oor middeldeur deel? Neem dit plek in?"),

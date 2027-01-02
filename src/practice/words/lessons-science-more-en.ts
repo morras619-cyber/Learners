@@ -41,7 +41,7 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         "the guests → the word with -ute",
         "in- at the front of a word → here it means: not",
       ),
-      tryOut("You make jelly with jelly crystals and a jug of hot water. Who are the guests?", [
+      tryOut("You make jelly with jelly crystals and a jug of warm water. Who are the guests?", [
         card("the crystals", true, "Yes. They go in, and then you cannot see them any more."),
         card(
           "what is in the jug",
@@ -99,7 +99,11 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
       ),
       tryOut("Nuts and raisins lie in one bowl. What do you answer?", [
         card("yes, and then no", true, "Yes. Two things, but you can still pick out every raisin."),
-        card("yes, and then yes", false, "Look into the bowl. Did a nut disappear into a raisin?"),
+        card(
+          "yes, and then yes",
+          false,
+          "Look into the bowl. Did a nut spread out in a raisin until you could not see it?",
+        ),
         card("no", false, "Count them: nuts and raisins. That makes two."),
       ]),
       tell(
@@ -171,21 +175,23 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         ),
         card("the child on the nearest ring", false, "She walks too. What does she walk around?"),
       ]),
-      tell("We live on one of the walkers. So to us it looks as if the lamp goes past."),
+      tell("We live on one of the walkers, and it spins as well. So the lamp seems to go past."),
       tell("Now you. What is in the place of the lamp, and who walks? What do you call the ring?"),
     ],
     [
-      tell("Another way: sit on a merry-go-round. Your mother stands next to it, and waves."),
-      tryOut("You see your mother go past, again and again. What is really happening?", [
+      tell(
+        "Another way: your mother stands still in a field. Your friend walks around her in a ring, and films her.",
+      ),
+      tryOut("In the film the trees behind your mother slide past. What is really happening?", [
         card(
-          "I go round, and she stands still.",
+          "My friend goes round, and she stands still.",
           true,
           "Yes. What you see going past need not be moving.",
         ),
         card(
-          "She runs around me.",
+          "She and the trees run round.",
           false,
-          "Ask her afterwards whether she is tired. Who was sitting on the thing that turns?",
+          "Trees cannot run. Whose feet walked while the film was made?",
         ),
       ]),
       tryOut("You want to know who really goes round. Where can you see that best?", [
@@ -195,9 +201,9 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
           "Yes. From there you see what stays in the middle, and who goes round it.",
         ),
         card(
-          "from my seat",
+          "in the film",
           false,
-          "From there everything else seems to move. That is the trouble.",
+          "In the film everything else seems to move. That is the trouble.",
         ),
       ]),
       tell("Now you. Look down from far above. What stays in the middle? Who goes round it?"),
@@ -223,7 +229,7 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         "Now think of a straight line between those two spots. The orange turns around it.",
         "spot on top → through the middle → spot at the bottom",
       ),
-      tryOut("You cut the orange open. Do you find the line?", [
+      tryOut("An adult cuts the orange open. Do you find the line?", [
         card(
           "No. I can only think of it.",
           true,
@@ -271,9 +277,12 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         "post flat on the grass: 90°",
       ),
       tryOut("This post leans 10°. What does it look like?", [
-        card("nearly upright", true, "Yes. 10 is close to 0, so there is only a small gap."),
+        card("nearly straight up", true, "Yes. 10 is close to 0, so there is only a small gap."),
         card("nearly flat", false, "Flat is 90. How far is 10 from that?"),
       ]),
+      tell(
+        "Sometimes you need a number too: how far the Earth's line leans. Look it up in your book.",
+      ),
       tell("Now you. Start at straight up. How far has it gone over? Is that a little or a lot?"),
     ],
     [
@@ -391,15 +400,18 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         "a cook: is it sweet?",
         "a scientist: does it hold the seeds?",
       ),
-      tryOut("You cut a brinjal open. It is full of small seeds. What does a scientist say?", [
-        card("It is a fruit.", true, "Yes. It is not sweet, but that is the cook's question."),
-        card(
-          "It is no fruit, for nobody eats it raw.",
-          false,
-          "That is about eating. What did you see when you cut it?",
-        ),
-      ]),
-      tell("Now you. Ask the scientist's question. What do you see when you cut it open?"),
+      tryOut(
+        "An adult cuts a brinjal open. It is full of small seeds. What does a scientist say?",
+        [
+          card("It is a fruit.", true, "Yes. It is not sweet, but that is the cook's question."),
+          card(
+            "It is no fruit, for nobody eats it raw.",
+            false,
+            "That is about eating. What did you see in it?",
+          ),
+        ],
+      ),
+      tell("Now you. Ask the scientist's question. What would you see if it was cut open?"),
     ],
     [
       tell("Another way: do not cut anything. Go back to the day when the plant was in bloom."),
@@ -414,7 +426,7 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         card(
           "The knob gets big and shiny.",
           true,
-          "So the brinjal hangs where the flower was.",
+          "So the brinjal and its seeds hang where the flower was.",
           "Where does this knob come from? Look for it first.",
         ),
       ]),
@@ -431,13 +443,14 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
   ),
   lesson(
     "sci-built-to-travel",
-    "A feather, a cork and a strip of Velcro lie in the grass. Which one goes where?",
+    "A feather, a cork, a crust of bread and some Velcro lie in the grass. Which goes where?",
     [
       tell(
         "Do not go by the name. Look at how each one is built.",
         "feather: wide, and it weighs almost nothing",
-        "cork: no water gets in",
+        "cork: light, and no water gets in",
         "Velcro: full of tiny claws",
+        "crust of bread: somebody wants to eat it",
       ),
       tryOut("A dog runs through the grass. Which one goes along with it?", [
         card(
@@ -457,19 +470,23 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
       tell(
         "Another way: be a plant. You cannot walk, and your young ones need their own place in the sun.",
       ),
-      tryOut("You live on the bank of a river. What do you give your seeds?", [
+      tryOut("You live on the bank of a river. Which of your seeds get far away?", [
         card(
-          "a coat that keeps them dry and on top",
+          "light ones in a coat that keeps them dry",
           true,
-          "Yes. Then the river carries them for you.",
+          "Yes. They stay on top, and the river carries them.",
         ),
-        card("a coat as heavy as lead", false, "Then they sink next to you. Who would carry them?"),
+        card("ones as heavy as lead", false, "They sink next to you. Who would carry them?"),
       ]),
-      tryOut("Something must carry your seeds for nothing. What can you do to be noticed?", [
-        card("Make a snack around them.", true, "Yes. The snack is the fare for the trip."),
-        card("Hide them under your bark.", false, "Then nobody finds them, and they never leave."),
+      tryOut("An animal passes by. Which of your seeds go along with it?", [
+        card(
+          "the ones with a snack around them",
+          true,
+          "Yes. It stops for the snack, and the seeds travel with it.",
+        ),
+        card("the ones under your bark", false, "It cannot find those. What would make it stop?"),
       ]),
-      tell("Now you. You are this plant. For whom, or for what, did you build it like that?"),
+      tell("Now you. Look at how this seed is built. What could carry it away from the old plant?"),
     ],
   ),
   lesson(
@@ -482,23 +499,19 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         "It runs: it goes from one place to another.",
         "It swallows: it gets its food.",
       ),
-      tryOut("Later there are small droppings on the wall. Which piece is that?", [
-        card(
-          "It gets rid of what its body cannot use.",
-          true,
-          "Yes. Every living thing has to do that as well.",
-        ),
-        card(
-          "It gets its food.",
-          false,
-          "That was earlier. What comes out at the other end, and why?",
-        ),
-      ]),
+      tryOut(
+        "Later its droppings have a white tip. That is waste that its body made. Which piece is that?",
+        [
+          card("It gets rid of waste.", true, "Yes. Every living thing has to do that as well."),
+          card("It gets its food.", false, "That was earlier. Is this going in, or coming out?"),
+        ],
+      ),
       tell(
         "Not everything is such a piece. Ask: does every living thing do it, a tree as well?",
         "A tree turns its leaves to the light: yes, only slowly",
         "A tree tells a joke: no",
       ),
+      tell("One piece is not enough. A living thing does all of them, and a machine does not."),
       tell(
         "Now you. What is this one doing? Find the word for that, and ask: would a tree do it too?",
       ),
@@ -523,7 +536,9 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
           "Somebody can do that to the toy. What does a body do by itself?",
         ),
       ]),
-      tell("Now you. Could the toy do this? What do we call it when a living thing does it?"),
+      tell(
+        "Now you. Does every living thing do this, even a tree in its own way? What is it called?",
+      ),
     ],
   ),
   lesson(
@@ -603,46 +618,46 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
     ],
     [
       tell(
-        "Another way: a thousand people come out of a stadium.",
-        "all the gates open at once",
-        "or only one small gate open",
+        "Another way: three hundred cars leave a car park.",
+        "all the exits open at once",
+        "or one boom that lets out one car at a time",
       ),
       tryOut("When does the street outside get too full?", [
         card(
-          "when they all come out at once",
+          "when they all drive out at once",
           true,
           "Yes. The street cannot take so many at the same time.",
         ),
         card(
-          "when they come through one small gate",
+          "when one drives out at a time",
           false,
           "Then there are a few at a time, and the street keeps moving.",
         ),
       ]),
-      tryOut("It is late, and only the small gate was open. What do you see in the street?", [
+      tryOut("It is late, and only the one boom was used. What do you see in the street?", [
         card(
-          "People are still walking there.",
+          "Cars are still driving there.",
           true,
-          "Yes. Those who waited inside are still coming out.",
+          "Yes. Those that waited inside are still coming out.",
         ),
         card(
           "It has been empty for hours.",
           false,
-          "That is so if everyone came out at once. Who is still inside now?",
+          "That is so if they all came out at once. What is still inside now?",
         ),
       ]),
-      tell("Now you. What is the stadium, who are the people, and what is the street?"),
+      tell("Now you. What is the car park, what are the cars, and what is the street?"),
     ],
   ),
   lesson(
     "sci-feel-or-see",
-    "Close your eyes and walk out of the shade into the sunshine. How do you know?",
+    "You sit with your eyes closed, and the shade moves off you. How do you know?",
     [
       tryOut("Your eyes are closed. What tells you that you are in the sun?", [
         card("My skin gets warm.", true, "Yes. That is one thing that comes to us from the Sun."),
         card("I hear it hum.", false, "Listen well. The Sun is quiet. What does your skin say?"),
       ]),
-      tryOut("Now open your eyes. What else has come to you?", [
+      tryOut("Now open your eyes, with your back to the Sun. What else has come to you?", [
         card("I can see where I am.", true, "Yes. That is the other thing, and you need no lamp."),
         card(
           "I can smell the grass.",
@@ -654,26 +669,22 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
     ],
     [
       tell(
-        "Another way: lay a thick board over one patch of the yard, and leave the next one open.",
+        "Another way: lay a thick blanket over one end of a wooden table outside. Leave the rest open.",
       ),
-      tryOut("After an hour you feel the ground in both places. What is different?", [
-        card("It is cooler under the board.", true, "Yes. So something was kept out there."),
+      tryOut("After an hour you feel the table top at both ends. What is different?", [
+        card("It is cooler under the blanket.", true, "Yes. So something was kept out there."),
         card(
           "There is no difference.",
           false,
           "Try it on a sunny day. Put your hand flat on both.",
         ),
       ]),
-      tryOut("You look under the board without moving it. What else was kept out?", [
-        card("It is dark there.", true, "Yes. So the board keeps out two different things."),
-        card(
-          "It is noisy there.",
-          false,
-          "The board does not change the noise. What can you not do there?",
-        ),
+      tryOut("Peep in at one corner. What else was kept out?", [
+        card("It is dark there.", true, "Yes. So the blanket keeps out two different things."),
+        card("It is noisy there.", false, "The blanket makes no noise. What can you not do there?"),
       ]),
       tell(
-        "Now you. What would not happen under the board: would it not get warm, or not be bright?",
+        "Now you. What would not happen under the blanket: would it not get warm, or not be bright?",
       ),
     ],
   ),
@@ -683,8 +694,8 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
     [
       tell(
         "Make a sentence. Each word begins with the same letter as a name, and the row stays the same.",
-        "closest to the Sun: Many Very Early Mornings",
-        "further away: Jabu Sings Under Nets",
+        "Many Very Early Mornings, Jabu Sings Under Nets",
+        "the first word: the closest to the Sun",
       ),
       tryOut("Two words begin with an M. How do you know which name goes with which?", [
         card(
@@ -706,7 +717,9 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         card("on the right hand", true, "Yes. Four on the left, and then the far four begin."),
         card("on the left hand", false, "Count again. How many fingers are up on that hand?"),
       ]),
-      tell("Say a name for each finger, on and on, until you can do it without looking."),
+      tell(
+        "Look up the row of names in your book. Give one to each finger, and say them without looking.",
+      ),
       tell("Now you. Touch your way to the finger that you need. Who stands on each side of it?"),
     ],
   ),
@@ -784,7 +797,7 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
         "Ask three things about every food.",
         "Does it keep for days without a fridge?",
         "Can I cook it on one small fire?",
-        "Does it make a tired body strong again?",
+        "Does it feed the body, or make the pot taste good?",
       ),
       tryOut("Which one gets a yes three times?", [
         card("lentils", true, "Yes. They keep for months, and they cook in one pot."),
@@ -818,7 +831,9 @@ export const SCIENCE_LESSONS_EN: WordLesson[] = mixed([
           "The truck was cold, so it got that far. What do you need next?",
         ),
       ]),
-      tell("Now you. Send each food on this journey. Does it get stuck, and where?"),
+      tell(
+        "Now you. Send each food on this journey. Who waits at the plate, and can they grow strong on it?",
+      ),
     ],
   ),
 ]);
