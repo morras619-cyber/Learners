@@ -41,6 +41,7 @@ import { ENG_WORD_LESSONS, STORY_AGAIN } from "./lessons-eng-words-en";
 import { READING_LESSONS_EN } from "./lessons-reading-en";
 import { SECOND_WAYS_EN } from "./lessons-second-en";
 import { LANGUAGE_LESSONS_EN } from "./lessons-language-en";
+import { SOC_LESSONS_EN } from "./lessons-society-en";
 import { SUB_LESSONS_EN } from "./lessons-sub-en";
 
 const p = (word: PictureWord, fits: boolean, reply: string) => pic(word, "en", fits, reply);
@@ -1978,4 +1979,5 @@ export const LESSONS_EN: WordLesson[] = withSecondWays(SECOND_WAYS_EN, [
   ...ENG_WORD_LESSONS,
   ...ENG_MORE_LESSONS,
   ...SUB_LESSONS_EN,
+  ...SOC_LESSONS_EN,
 ]);

@@ -16,6 +16,7 @@ import { afrAsk, afrSide } from "./kinds-afr";
 import { textAsk } from "./kinds-texts";
 import { LANGUAGE_SUBJECTS, type Format } from "@/questions/formats";
 import { IDEA_KINDS, ideaKind } from "./ideas";
+import { SOC_KINDS, societyKind } from "./kinds-society";
 import { SUB_KINDS, subjectKind, subjectSide } from "./kinds-sub";
 import { LANGUAGE_KINDS, languageKind } from "./kinds-language";
 
@@ -52,6 +53,7 @@ export const WORD_KINDS = [
   ...LANGUAGE_KINDS,
   ...IDEA_KINDS,
   ...SUB_KINDS,
+  ...SOC_KINDS,
 ] as const;
 export type WordKind = (typeof WORD_KINDS)[number];
 
@@ -336,7 +338,9 @@ export function wordKind(q: Ask): WordKind | null {
   const known = ideaKind(q) ?? taskKind(q);
   // The other subjects: a way of thinking comes before the question's own clue (kinds-sub.ts).
   if (!Object.hasOwn(LANGUAGE_SUBJECTS, q.subject))
-    return (known === null || known === "clue" ? subjectKind(q) : null) ?? known;
+    return (
+      (known === null || known === "clue" ? (subjectKind(q) ?? societyKind(q)) : null) ?? known
+    );
   if (known) return known;
   const more = moreAsk(q)?.kind;
   if (q.grade < 4) return youngAsk(q)?.kind ?? engAsk(q)?.kind ?? more ?? afrAsk(q)?.kind ?? null;
