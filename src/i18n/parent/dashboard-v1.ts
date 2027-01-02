@@ -106,6 +106,21 @@ const EN = {
   metBefore: (n: number) => (n === 1 ? "1 question was not new." : `${n} questions were not new.`),
   practiceNone: "No full practice test finished in this subject yet.",
   practiceNote: "Not a school mark.",
+  /** What was finished on the test pages, on the calendar or not (#176). */
+  finished: "Finished in Wraggies",
+  finishedNone: "No practice test finished yet.",
+  finishedNote:
+    "These are not school marks. One test shows one day. The next step looks at all the work, so Wraggies can suggest more practice after a good mark too.",
+  finishedKind: (kind: "test" | "exam" | "check", calendarTitle: string | null): string =>
+    kind === "check"
+      ? "Short check, to see where to start"
+      : calendarTitle
+        ? `Practice test for: ${calendarTitle}`
+        : "Practice test",
+  finishedMarks: (marks: number, of: number) => `${marks} of ${of} marks`,
+  finishedSoFar: (marks: number, of: number) => `${marks} of ${of} marks so far`,
+  finishedUnmarked: "No marks yet",
+  finishedAll: "All practice tests",
   openPreparation: "Open the preparation",
   viewSubject: "View subject",
   nextSteps: "Next steps",
@@ -244,6 +259,20 @@ const AF: DashboardWords = {
   metBefore: (n) => (n === 1 ? "1 vraag was nie nuut nie." : `${n} vrae was nie nuut nie.`),
   practiceNone: "Nog geen volledige oefentoets in hierdie vak voltooi nie.",
   practiceNote: "Nie 'n skoolpunt nie.",
+  finished: "In Wraggies voltooi",
+  finishedNone: "Nog geen oefentoets voltooi nie.",
+  finishedNote:
+    "Dit is nie skoolpunte nie. Een toets wys een dag. Die volgende stap kyk na al die werk, daarom kan Wraggies ook ná 'n goeie punt nog oefening voorstel.",
+  finishedKind: (kind, calendarTitle) =>
+    kind === "check"
+      ? "Kort kontrole, om te sien waar om te begin"
+      : calendarTitle
+        ? `Oefentoets vir: ${calendarTitle}`
+        : "Oefentoets",
+  finishedMarks: (marks, of) => `${marks} uit ${of} punte`,
+  finishedSoFar: (marks, of) => `${marks} uit ${of} punte tot dusver`,
+  finishedUnmarked: "Nog geen punte nie",
+  finishedAll: "Alle oefentoetse",
   openPreparation: "Maak die voorbereiding oop",
   viewSubject: "Sien vak",
   nextSteps: "Volgende stappe",

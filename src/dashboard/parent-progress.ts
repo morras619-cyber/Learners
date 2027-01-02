@@ -34,6 +34,7 @@ import {
 import { isOwn, type EvidenceClass } from "@/evidence/classes";
 import { checkedTestsForParent } from "@/exams/checked-answers";
 import { answersToCheck } from "@/exams/practice-test";
+import type { PaperNamed } from "@/i18n/practice-exam";
 import { classifyAnswers, type Level } from "@/learning/brain";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
@@ -162,6 +163,23 @@ export type Journey = {
   open: boolean;
   label: JourneyBoxProps["view"]["label"];
   status: string;
+};
+
+/** A finished practice test, practice exam or short check, whether or not the calendar knows it. */
+export type FinishedTest = {
+  id: string;
+  kind: "test" | "exam" | "check";
+  subject: string;
+  subjectName: string;
+  paper: PaperNamed | null;
+  /** The calendar test it was made for, if there is one. */
+  calendarTitle: string | null;
+  at: Date;
+  marks: number;
+  /** Checked answers only; what still waits for the parent is told apart. */
+  of: number;
+  waiting: number;
+  byParent: number;
 };
 
 /**
@@ -385,6 +403,8 @@ export type ParentProgress = {
   journeys: Journey[];
   /** Finished practice tests, oldest first. */
   tests: TestResult[];
+  /** Everything finished on the test pages, the latest first, each told as what it is (#176). */
+  finished: FinishedTest[];
   next: Next;
   youCan: YouCan;
   /** What was done, in counts; null when no question was answered yet. */
@@ -820,6 +840,27 @@ export async function parentProgress(
       label: box.view.label,
       status: box.view.status,
     })),
+    finished: tested.tests
+      .flatMap((t) =>
+        t.completedAt
+          ? [
+              {
+                id: t.id,
+                kind: t.exam ? ("exam" as const) : t.kind === "full" ? ("test" as const) : t.kind,
+                subject: t.subject.code,
+                subjectName: t.subject.name,
+                paper: t.exam ?? null,
+                calendarTitle: t.calendarEvent?.title ?? null,
+                at: t.completedAt,
+                marks: t.marksAwarded,
+                of: t.marksChecked,
+                waiting: t.waitingCount,
+                byParent: t.byParent,
+              },
+            ]
+          : [],
+      )
+      .sort((a, b) => b.at.getTime() - a.at.getTime()),
     // Full tests only: the short "Where are we?" check finds out where to start, it is no result.
     // A practice exam (LE4.02) is not set beside other tests: its paper is another kind of paper.
     tests: tested.tests

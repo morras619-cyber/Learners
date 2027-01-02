@@ -163,3 +163,106 @@ it("a first day says that nothing can be said yet, and the learning shows when t
   expect(partly.tests).toBeNull();
   expect(partly.subjects.length).toBeGreaterThan(0);
 });
+
+/** A finished test as the test pages store it, with no answers of its own: only its marks matter here. */
+async function finishedTest(
+  childId: string,
+  code: string,
+  o: { kind?: "full" | "check"; marks: number; of: number; day: string; paper?: number },
+) {
+  const subject = await db.subject.findUniqueOrThrow({ where: { code } });
+  const at = new Date(`${o.day}T13:00:00Z`);
+  const plan = {
+    items: [],
+    showsDraft: true,
+    language: "en",
+    blueprint: null,
+    onPaper: [],
+    missingTopicIds: [],
+    ...(o.paper && {
+      paper: {
+        kind: "exam",
+        term: o.paper,
+        covers: [1, 2],
+        sections: [],
+        schoolMarks: 50,
+        missingSections: [],
+        otherTermSections: [],
+        notAskedTopicIds: [],
+        leftOut: false,
+      },
+    }),
+  };
+  const t = await db.practiceTest.create({
+    data: {
+      learnerProfileId: childId,
+      subjectId: subject.id,
+      minutes: 20,
+      kind: o.kind ?? "full",
+      plan,
+      questionCount: o.of,
+      correctCount: o.marks,
+      marksTotal: o.of,
+      marksAwarded: o.marks,
+      startedAt: at,
+      completedAt: at,
+    },
+  });
+  return t.id;
+}
+
+it("a test that is on no calendar is shown with its marks, and told as what it is (#176)", async () => {
+  const f = await family("Neo");
+  const other = await family("Zanele");
+  const test = await finishedTest(f.childId, "AFRFAL", { marks: 17, of: 20, day: "2027-03-02" });
+  const exam = await finishedTest(f.childId, "MATH", {
+    marks: 9,
+    of: 15,
+    day: "2027-03-01",
+    paper: 2,
+  });
+  const check = await finishedTest(f.childId, "MATH", {
+    kind: "check",
+    marks: 3,
+    of: 6,
+    day: "2027-02-28",
+  });
+  await finishedTest(other.childId, "MATH", { marks: 1, of: 20, day: "2027-03-02" });
+
+  const en = await loadDashboard(db, f.parentId, f.childId, opts());
+  expect(en.tests).toEqual([]);
+  expect(en.finished.map((x) => [x.id, x.kind, x.marks, x.of, x.day])).toEqual([
+    [test, "test", 17, 20, "2027-03-02"],
+    [exam, "exam", 9, 15, "2027-03-01"],
+    [check, "check", 3, 6, "2027-02-28"],
+  ]);
+  expect(en.finished.map((x) => x.title)).toEqual([
+    "Practice test",
+    expect.stringMatching(/^(June practice exam|Practice for the June controlled test)$/),
+    "Short check, to see where to start",
+  ]);
+  const af = await loadDashboard(db, f.parentId, f.childId, opts("af"));
+  expect(af.finished[0]).toMatchObject({ title: "Oefentoets", marks: 17, of: 20 });
+  // A mark alone says nothing about a topic: no topic and no level comes from it.
+  expect(en.subjects).toEqual([]);
+  // It stays when the calendar cannot be read.
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  state.calendarDown = true;
+  const partly = await loadDashboard(db, f.parentId, f.childId, opts());
+  expect(partly.tests).toBeNull();
+  expect(partly.finished).toHaveLength(3);
+});
+
+it("an unfinished test is not among the finished ones, and a made-for test names its calendar test", async () => {
+  const f = await family("Neo");
+  const id = await finishedTest(f.childId, "MATH", { marks: 17, of: 20, day: "2027-03-02" });
+  await addTest(f, "Fractions test", []);
+  const event = await db.calendarEvent.findFirstOrThrow({ where: { title: "Fractions test" } });
+  await db.practiceTest.update({ where: { id }, data: { calendarEventId: event.id } });
+  const open = await finishedTest(f.childId, "MATH", { marks: 2, of: 4, day: "2027-03-02" });
+  await db.practiceTest.update({ where: { id: open }, data: { completedAt: null } });
+  const v = await loadDashboard(db, f.parentId, f.childId, opts());
+  expect(v.finished.map((x) => [x.id, x.title])).toEqual([
+    [id, "Practice test for: Fractions test"],
+  ]);
+});

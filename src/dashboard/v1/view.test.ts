@@ -28,6 +28,7 @@ function week(o: { language?: "en" | "af"; p?: object; w?: object } = {}): Paren
     lessons: [],
     journeys: [],
     tests: [],
+    finished: [],
     next: { kind: "nothing" },
     youCan: { kind: "nothing" },
     alsoAsked: [],

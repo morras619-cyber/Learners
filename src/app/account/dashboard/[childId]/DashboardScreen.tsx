@@ -719,6 +719,44 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
     </section>
   );
 
+  /** Short checks find out where to start: their row gives no mark (their own page does). */
+  const finishedSays = (x: DashboardView["finished"][number]) =>
+    [
+      x.subjectName,
+      x.kind === "check"
+        ? null
+        : x.waiting === 0
+          ? t.finishedMarks(x.marks, x.of)
+          : x.of > 0
+            ? t.finishedSoFar(x.marks, x.of)
+            : t.finishedUnmarked,
+      x.waiting > 0 && t.waiting(x.waiting),
+      x.kind !== "check" && x.byParent > 0 && markedByParent(x.byParent, x.of, data.language),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  const finished = (
+    <section className="panel" data-testid="finished">
+      <h2>{t.finished}</h2>
+      {data.finished.length === 0 && <p className="empty">{t.finishedNone}</p>}
+      {data.finished.slice(0, 5).map((x) => (
+        <Link key={x.id} className="row test" href={`${page}/tests/${x.id}`}>
+          <span className="stamp">
+            <small>{monthShort(x.day, language)}</small>
+            {Number(x.day.slice(8))}
+          </span>
+          <span>
+            <b>{x.title}</b>
+            <small>{finishedSays(x)}</small>
+          </span>
+          <Icon name="chevron-right" size={18} />
+        </Link>
+      ))}
+      {data.finished.length > 0 && <p className="hint">{t.finishedNote}</p>}
+      {data.finished.length > 0 && pageLink(t.finishedAll, `${page}/tests`)}
+    </section>
+  );
+
   const step = (n: number) => {
     const d = new Date(`${month}-01T00:00:00Z`);
     d.setUTCMonth(d.getUTCMonth() + n);
@@ -1117,7 +1155,12 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
           {split(subjectRows, helping())}
         </>
       ),
-    tests: () => split(testRows, nextSteps),
+    tests: () => (
+      <>
+        {split(testRows, nextSteps)}
+        {finished}
+      </>
+    ),
     calendar: () => split(calendar, testRows),
     reports: () => report,
     account: () => account,

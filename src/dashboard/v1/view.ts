@@ -24,10 +24,12 @@ import {
 import { displayTitle } from "@/components/kids/title";
 import { saDay } from "@/diagnosis/evidence";
 import { count } from "@/dashboard/day-work";
-import type { Group, ParentProgress, YouCan } from "@/dashboard/parent-progress";
+import type { FinishedTest, Group, ParentProgress, YouCan } from "@/dashboard/parent-progress";
 import type { ParentWeek } from "@/dashboard/parent-week";
+import { dashboardWords } from "@/i18n/parent/dashboard-v1";
 import { countedChange, leftOutLine } from "@/i18n/parent/evidence";
 import { titleWithPart, topicSays, type TopicSays } from "@/i18n/parent/topic-says";
+import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 
 export type Child = { id: string; nickname: string; grade: number; avatarKey: string };
@@ -119,6 +121,11 @@ export type DashboardView = {
   idea: string | null;
   /** Null: could not be read now. That is not "no tests". */
   tests: TestView[] | null;
+  /** What the child finished on the test pages, the latest first; the calendar plays no part. */
+  finished: (Pick<
+    FinishedTest,
+    "id" | "kind" | "subjectName" | "marks" | "of" | "waiting" | "byParent"
+  > & { subject: string; day: string; title: string })[];
   /** The first and last month the calendar can show, "YYYY-MM". */
   months: { from: string; to: string };
 };
@@ -289,6 +296,13 @@ export function dashboardView(
             : null,
         };
       }),
+    finished: p.finished.map(({ at, paper, calendarTitle, ...t }) => ({
+      ...t,
+      day: saDay(at),
+      title: paper
+        ? practiceExamMessagesFor(p.language).name(paper)
+        : dashboardWords(p.language).finishedKind(t.kind, calendarTitle),
+    })),
     months: o.months,
   };
 }

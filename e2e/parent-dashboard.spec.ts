@@ -53,6 +53,8 @@ test("a parent reads every screen, on every size and in both languages", async (
   // A test from the real family calendar, with no topics chosen yet.
   await page.goto(`${base}?view=tests`);
   await expect(page.getByText("No tests or exams on the calendar.")).toBeVisible();
+  // What was finished in Wraggies has its own list, whatever the calendar holds (#176).
+  await expect(page.getByTestId("finished")).toContainText("No practice test finished yet.");
   await page.getByRole("link", { name: "Add a test or exam" }).click();
   const seen = (label: string) => page.getByLabel(label, { exact: true }).filter({ visible: true });
   await seen("Short name").fill("Maths test");
