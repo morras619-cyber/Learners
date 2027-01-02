@@ -22,7 +22,7 @@ import { kindNameFor } from "@/i18n/kind-names";
 import { invitationFor, type Inviter } from "@/i18n/invitations";
 import { missionsOn } from "@/missions/mission";
 import { FOR_THE_CHILD } from "@/practice/brain-states";
-import { kindIn } from "@/practice/lesson-first";
+import { kindIn } from "@/practice/skill-kinds";
 import { checkupSize } from "./checkup-size";
 import { plannerFacts, type FactsOpts } from "./facts";
 import {

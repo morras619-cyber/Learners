@@ -22,8 +22,10 @@ import type { SubjectLesson } from "../subjects/types";
 import { asWordSteps } from "../subjects/in-words";
 import { beginsWith, secondWayFirst, startsWithSecondWay, type Way } from "../way-that-failed";
 import { lessonsFor, wordLesson } from "./choose";
-import { askedSide, wordKind, type Ask } from "./kinds";
+import { wordKind, type Ask } from "./kinds";
 import type { Card, Judge, WordStep } from "./lesson";
+import { skillName, stepIsOn } from "../skill-kinds";
+import { drawnSkill, wordSkill } from "./skill";
 
 type Item = {
   questionId: string;
@@ -37,6 +39,8 @@ type Plan = {
   items: Item[];
   noHints?: boolean;
   exampleBefore?: number[];
+  /** With the shared skill step on: the skill that the lesson before the first answer was about. */
+  taughtSkill?: string;
   pending?: { index: number; step: "again" | "twin"; exampleShown?: boolean; twin?: Item };
 };
 
@@ -239,15 +243,12 @@ export const lessonKindOf = (item: Unasked, subject: string, grade: number) => {
   return drawn ? `drawn ${drawn}` : wordKindOf(item, subject, grade);
 };
 /**
- * The same, with the side of its kind that is asked (kinds.ts, `askedSide`; null where the kind is one
- * thing, and for a drawn lesson). Read with the question's own key, as the lesson on the screen is.
+ * The skill of a question (skill.ts): its kind, the side of it that is asked and the lessons that fit.
+ * Null: no lesson settles it. Read with the question's own key, as the lesson on the screen is.
  */
 export const lessonSkillOf = (item: Unasked, subject: string, grade: number) => {
-  const drawn = drawnKind(item.authoredKey ?? undefined);
-  if (drawn) return { kind: `drawn ${drawn}`, side: null };
   const ask = askUnasked(item, subject, grade);
-  const kind = ask && wordKind(ask);
-  return kind ? { kind, side: askedSide(ask) } : null;
+  return drawnSkill(item.authoredKey) ?? (ask && wordSkill(ask));
 };
 const drawnKind = (key: string | undefined) => (key ? ATTACHED[key]?.kind : undefined);
 
@@ -299,7 +300,17 @@ export async function openWordLesson(
     const firstWords = wordsTwo ? pick(rng, wordsTwo) : words;
     const drawn = firstDrawn && other ? secondWayFirst(firstDrawn) : firstDrawn;
     const lesson = firstWords && other ? secondWayFirst(firstWords) : firstWords;
-    if (!(await recordHelp(db, now))) continue; // the round changed meanwhile: look again
+    // What this screen really gets. The phone cannot draw a map: there a question about one has
+    // another lesson or none, and a clue is about the question itself only.
+    const subject = now.topic.subject.code;
+    const about = drawn
+      ? drawnSkill(now.ask.id)
+      : lesson && lesson.kind !== "clue"
+        ? wordSkill(now.ask)
+        : null;
+    const taught = stepIsOn(subject) && about ? skillName(subject, about.kind, about) : null;
+    // The round changed meanwhile: look again.
+    if (!(await recordHelp(db, now, taught))) continue;
     if (drawn) return drawnView(drawn, now.ask, rng, beginsWith(drawn, other));
     if (!lesson) return null;
     return {
@@ -320,14 +331,17 @@ export async function openWordLesson(
 async function recordHelp(
   db: Db,
   { s, plan, index }: NonNullable<Awaited<ReturnType<typeof current>>>,
+  taught: string | null,
 ): Promise<boolean> {
   if (plan.pending?.step === "twin") return true;
   if (plan.pending) {
     if (plan.pending.exampleShown) return true;
     plan.pending.exampleShown = true;
   } else {
-    if (plan.exampleBefore?.includes(index)) return true;
-    plan.exampleBefore = [...(plan.exampleBefore ?? []), index];
+    const first = index === 0 && taught !== null && plan.taughtSkill !== taught;
+    if (plan.exampleBefore?.includes(index) && !first) return true;
+    plan.exampleBefore = [...new Set([...(plan.exampleBefore ?? []), index])];
+    if (first) plan.taughtSkill = taught;
   }
   // Written only if neither the plan nor the number of answers changed in between: an answer that
   // arrives at the same moment never leaves the next question without its record.

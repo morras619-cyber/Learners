@@ -244,6 +244,7 @@ export async function topicRounds(db: Db, learnerId: string, evidence?: readonly
       helpWay?: HelpWay;
       lookAgainOf?: string;
       exampleBefore?: number[];
+      taughtSkill?: string;
       items?: { questionId: string; objectiveId: string }[];
     };
     const answers = bySession.get(id) ?? [];
@@ -262,6 +263,8 @@ export async function topicRounds(db: Db, learnerId: string, evidence?: readonly
       offered: !!p.helpWay && !p.lookAgainOf,
       finished: completedAt !== null,
       opened: !!p.exampleBefore?.includes(0),
+      /** A hand-written first question, with the skill step on: what its lesson was really about. */
+      ...(p.taughtSkill && { taught: p.taughtSkill }),
       answered: answers.length,
       unaided: unaided.length,
       unaidedRight: unaided.filter((a) => a.correct).length,

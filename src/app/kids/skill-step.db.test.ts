@@ -160,7 +160,7 @@ const SAY = {
 describe("on the website", () => {
   it.each([
     ["en", 5, "G5-T1-01", "round-off"],
-    ["af", 2, "G2-T1-02", "add-subtract-within"],
+    ["af", 2, "G2-T1-02", "compare-symbol"],
   ] as const)("the whole way (%s, Grade %i)", async (language, grade, code, templateKey) => {
     const kid = await child(grade, language);
     const topicId = await hard(kid, code, templateKey);
@@ -514,7 +514,7 @@ describe("on the phone, in a build that says it can keep an answer", () => {
 
   it.each([
     ["en", 5, "G5-T1-01", "round-off"],
-    ["af", 2, "G2-T1-02", "add-subtract-within"],
+    ["af", 2, "G2-T1-02", "compare-symbol"],
   ] as const)(
     "the whole way, each check begun on one device and finished on the other (%s, Grade %i)",
     async (language, grade, code, key) => {
@@ -669,7 +669,7 @@ describe("on the phone, as the app is now", () => {
 
   it.each([
     ["af", 5, "G5-T1-01", "round-off"],
-    ["en", 2, "G2-T1-02", "add-subtract-within"],
+    ["en", 2, "G2-T1-02", "compare-symbol"],
   ] as const)("the step is not there (%s, Grade %i)", async (language, grade, code, key) => {
     const kid = await child(grade, language);
     const topicId = await hard(kid, code, key);

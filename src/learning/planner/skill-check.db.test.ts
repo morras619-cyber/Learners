@@ -16,11 +16,11 @@ import { kindNameFor } from "@/i18n/kind-names";
 import { resetConfigForTests } from "@/lib/config";
 import { setClassTopic } from "@/lib/class-topics";
 import { startMemory } from "@/practice/activities";
-import { HOW_TO_KINDS } from "@/practice/how-to";
-import { askedSkill, kindOf, SKILL_SUBJECTS, startWithLesson } from "@/practice/lesson-first";
+import { askedSkill, checkedSkill, kindOf, startWithLesson } from "@/practice/lesson-first";
 import { seededRng } from "@/practice/numbers";
 import { practiceView, questionsForTopics, submitHelp } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
+import { ALLOWED_KINDS } from "@/practice/skill-kinds";
 import { startOwnPractice } from "@/practice/todays-holds";
 import * as unseen from "@/practice/unseen";
 import { openWordLesson } from "@/practice/words/open";
@@ -40,13 +40,7 @@ import {
 import { plannerFacts } from "./facts";
 import { freshCheckHere, linkOf, quietHere, topicHelp } from "./home";
 import { plan, skillOf } from "./plan";
-import {
-  BROAD_KINDS,
-  mayBeAsked,
-  skillCheckEnd,
-  startFreshQuestions,
-  startSkillCheck,
-} from "./skill-check";
+import { mayBeAsked, skillCheckEnd, startFreshQuestions, startSkillCheck } from "./skill-check";
 
 const db = testDb();
 const drafts = { allowDraftContent: true };
@@ -58,7 +52,7 @@ const switchTo = (on: boolean) => {
 /** Maths topics without a check-up, and the kind of question that is hard there. */
 type Place = { topicId: string; part: string };
 const KINDS: Record<number, [topic: string, kind: string]> = {
-  2: ["G2-T1-02", "add-subtract-within"],
+  2: ["G2-T1-02", "compare-symbol"],
   4: ["G4-T1-05", "multiply"],
   5: ["G5-T1-01", "round-off"],
   // A second one for the same child (Grade 4).
@@ -108,7 +102,7 @@ const kindAsked = async (f: Family, topicId: string, questionId: string) => {
   const q = (await questionsForTopics(db, f.child, [topicId], true)).find(
     (x) => x.id === questionId,
   )!;
-  return kindOf(q, "MATH", f.child)!;
+  return askedSkill(q, "MATH", f.child)!;
 };
 /** And alone on day 3, all right. */
 async function aloneSeen(gradeNumber = 4, language: "en" | "af" = "en") {
@@ -257,8 +251,7 @@ describe("alone, on another day", () => {
   it("another way waits on a topic where a check of another kind is going on", async () => {
     const { f, topicId, kind } = await taught();
     const other = (await questionsForTopics(db, f.child, [topicId], true)).find(
-      ({ templateKey: k }) =>
-        k && k !== kind && HOW_TO_KINDS.includes(k) && !BROAD_KINDS.includes(k),
+      (q) => q.templateKey && ![null, kind].includes(checkedSkill(q, "MATH", f.child)),
     )!;
     const like = { ...drafts, now: day(2, 60), like: other.id };
     const second = (await startWithLesson(db, f.child, topicId, like))!;
@@ -375,35 +368,40 @@ describe("alone, on another day", () => {
     expect(mayBeAsked(sound, day(3))).toBe(true);
   });
 
-  it("a kind with more than one skill in it has no step (open question 621)", async () => {
-    const q = await db.question.findFirstOrThrow({
-      where: {
-        templateKey: { in: [...BROAD_KINDS] },
-        objective: {
-          topic: { subject: { code: "MATH" }, diagnosticSkills: { none: {} } },
-          // Only such questions on that part, so the lesson is surely about one.
-          questions: { every: { templateKey: { in: [...BROAD_KINDS] } } },
-        },
-      },
-      orderBy: { id: "asc" },
-      select: {
-        objective: {
-          select: {
-            id: true,
-            topicId: true,
-            topic: { select: { grade: { select: { number: true } } } },
+  it.each(["word-problem", "number-neighbours", "add-subtract-within", "times-table"])(
+    "%s mixes tasks that one lesson does not cover: no step (open question 621)",
+    async (templateKey) => {
+      const params = templateKey === "times-table" ? { path: ["divide"], equals: true } : undefined;
+      const mixed = { templateKey, ...(params && { params }) };
+      const q = await db.question.findFirstOrThrow({
+        where: {
+          ...mixed,
+          objective: {
+            topic: { subject: { code: "MATH" }, diagnosticSkills: { none: {} } },
+            // Only such questions on that part, so the lesson is surely about one.
+            questions: { every: mixed },
           },
         },
-      },
-    });
-    const { id: part, topicId, topic } = q.objective;
-    const f = await family(db, topic.grade.number, "en");
-    await round(db, f, topicId, [part], first(0), day(1));
-    const shown = (await lesson(db, f, topicId, all, day(2)))!;
-    const asked = await kindAsked(f, topicId, (await planOf(db, shown)).items[0].questionId);
-    expect(BROAD_KINDS).toContain(asked);
-    for (const n of [3, 4]) expect(await check(db, f, topicId, day(n))).toBeNull();
-  });
+        orderBy: { id: "asc" },
+        select: {
+          objective: {
+            select: {
+              id: true,
+              topicId: true,
+              topic: { select: { grade: { select: { number: true } } } },
+            },
+          },
+        },
+      });
+      const { id: part, topicId, topic } = q.objective;
+      const f = await family(db, topic.grade.number, "en");
+      await round(db, f, topicId, [part], first(0), day(1));
+      const shown = (await lesson(db, f, topicId, all, day(2)))!;
+      const asked = await kindAsked(f, topicId, (await planOf(db, shown)).items[0].questionId);
+      expect(asked).toBe(templateKey);
+      for (const n of [3, 4]) expect(await check(db, f, topicId, day(n))).toBeNull();
+    },
+  );
 
   it("too few new questions: today's ordinary round, and nothing says otherwise", async () => {
     const { f, topicId, kind } = await taught();
@@ -803,26 +801,33 @@ describe("switch off: identical; switch on: identical where the step does not be
   });
 });
 
-describe("a kind whose lessons differ for each side", () => {
-  const subjects = SKILL_SUBJECTS as string[];
+describe("a hand-written kind whose lessons differ", () => {
   const SUBJECT = "ENGFAL";
-  afterEach(() => {
-    subjects.splice(0, subjects.length, "MATH");
+  // No such subject is allowed in the app: only these tests open one.
+  beforeEach(() => {
+    ALLOWED_KINDS[SUBJECT] = { "who-word": true };
+    ALLOWED_KINDS.SSG = { "drawn compass": true };
   });
-  /** "he, she" or "his, her": one kind, two lessons (words/kinds.ts, askedSide). */
+  afterEach(() => {
+    delete ALLOWED_KINDS[SUBJECT];
+    delete ALLOWED_KINDS.SSG;
+  });
+  const topicOf = async (authoredKey: string) =>
+    (
+      await db.topic.findFirstOrThrow({
+        where: { objectives: { some: { questions: { some: { authoredKey } } } } },
+        select: { id: true },
+      })
+    ).id;
+  /** "he, she" or "his, her": one kind, several lessons (practice/words/skill.ts). */
   const questionsOf = async (f: Family) => {
-    const { id: topicId } = await db.topic.findFirstOrThrow({
-      where: {
-        objectives: { some: { questions: { some: { authoredKey: "ENGFAL-G3-T4-07-03-Q1" } } } },
-      },
-    });
-    const all4 = await questionsForTopics(db, f.child, [topicId], true);
-    return { topicId, all: all4.filter((q) => kindOf(q, SUBJECT, f.child) === "who-word") };
+    const topicId = await topicOf("ENGFAL-G3-T4-07-03-Q1");
+    const found = await questionsForTopics(db, f.child, [topicId], true);
+    return { topicId, all: found.filter((q) => kindOf(q, SUBJECT, f.child) === "who-word") };
   };
-
-  it("the check after a lesson asks the side that lesson taught, and no other", async () => {
-    subjects.push(SUBJECT);
-    // Afrikaans at home, so English is the additional language.
+  const OWN = "who-word#own, lesson 5+6";
+  /** Afrikaans at home, so English is the additional language. Its lesson was opened on day 1. */
+  async function shownWords(pictures: boolean) {
     const f = await family(db, 3, "af");
     const { topicId, all: both } = await questionsOf(f);
     const side = (id: string) =>
@@ -831,29 +836,88 @@ describe("a kind whose lessons differ for each side", () => {
         SUBJECT,
         f.child,
       );
-    const sides = new Set(both.map((q) => side(q.id)));
-    expect([...sides].sort()).toEqual(["who-word#he-his", "who-word#own"]);
-    const like = both.find((q) => side(q.id) === "who-word#own")!.id;
+    const like = both.find((q) => side(q.id) === OWN)!.id;
     const opts = { ...drafts, now: day(1), rng: seededRng(4), size: 5 as const, like };
     const id = (await startWithLesson(db, f.child, topicId, opts))!;
-    expect(await openWordLesson(db, f.child.id, id, { drafts: true })).not.toBeNull();
+    expect(await openWordLesson(db, f.child.id, id, { drafts: true, pictures })).not.toBeNull();
     await play(db, f, id, all, day(1));
+    return { f, topicId, id, side, both };
+  }
+
+  it.each([
+    ["website", true],
+    ["phone", false],
+  ])("%s: the check asks what that lesson answers, and nothing else", async (_, pictures) => {
+    const { f, topicId, id, side, both } = await shownWords(pictures);
+    expect(new Set(both.map((q) => side(q.id))).size).toBeGreaterThan(3);
+    expect(await planOf(db, id)).toMatchObject({ taughtSkill: OWN });
     const checked = (await startSkillCheck(db, f.child, topicId, { ...drafts, now: day(2) }))!;
     const { items, skillCheck } = await planOf(db, checked);
-    expect(skillCheck).toMatchObject({ kind: "who-word#own", step: "alone" });
-    expect(items.map((i) => side(i.questionId))).toEqual(Array(5).fill("who-word#own"));
+    expect(skillCheck).toMatchObject({ kind: OWN, step: "alone" });
+    expect(items.map((i) => side(i.questionId))).toEqual(Array(5).fill(OWN));
   });
 
-  it("another subject, or the switch off: the kind alone, as before", async () => {
+  it("no check where that screen showed another lesson, or none that is known", async () => {
+    const { f, topicId, id } = await shownWords(false);
+    const start = () => startSkillCheck(db, f.child, topicId, { ...drafts, now: day(2) });
+    const { taughtSkill, ...before } = await planOf(db, id);
+    for (const plan of [before, { ...before, taughtSkill: "who-word#he-his" }]) {
+      await db.practiceSession.update({ where: { id }, data: { plan: plan as never } });
+      expect(await start()).toBeNull();
+    }
+    const plan = { ...before, taughtSkill } as never;
+    await db.practiceSession.update({ where: { id }, data: { plan } });
+    expect(await start()).not.toBeNull();
+  });
+
+  it("a question about a map: only the website shows that lesson, the phone another", async () => {
+    const key = "SSG-G4-T2-01-05-Q8";
+    const topicId = await topicOf(key);
+    const { id: like } = await db.question.findUniqueOrThrow({ where: { authoredKey: key } });
+    const opened = async (pictures: boolean, again = false) => {
+      const f = await family(db, 4, "en");
+      const opts = { ...drafts, now: day(1), size: 5 as const, like };
+      const id = (await startWithLesson(db, f.child, topicId, opts))!;
+      const open = (p: boolean) =>
+        openWordLesson(db, f.child.id, id, { drafts: true, pictures: p });
+      const view = (await open(pictures))!;
+      if (again) await open(!pictures);
+      return { view, plan: (await planOf(db, id)) as { [k: string]: unknown } };
+    };
+    const website = await opened(true);
+    expect(website.view.subject?.kind).toBe("compass");
+    expect(website.plan).toMatchObject({ exampleBefore: [0], taughtSkill: "drawn compass" });
+    // The phone gets the question's own clue: help all the same, and it taught nothing to check.
+    const phone = await opened(false);
+    expect(phone.view).toMatchObject({ own: true });
+    expect(phone.view.subject).toBeUndefined();
+    expect(phone.plan.exampleBefore).toEqual([0]);
+    expect(phone.plan).not.toHaveProperty("taughtSkill");
+    // Begun on one and opened on the other: the map was really seen.
+    for (const startedOn of [true, false])
+      expect((await opened(startedOn, true)).plan).toMatchObject({ taughtSkill: "drawn compass" });
+  });
+
+  it("another subject, or the switch off: the kind alone, and nothing is kept", async () => {
     const f = await family(db, 3, "af");
     const { all: both } = await questionsOf(f);
-    const names = () => [...new Set(both.map((q) => askedSkill(q, SUBJECT, f.child)))];
-    expect(names()).toEqual(["who-word"]);
-    subjects.push(SUBJECT);
-    expect(names()).toHaveLength(2);
+    const names = () => new Set(both.map((q) => askedSkill(q, SUBJECT, f.child)));
+    expect(names().size).toBeGreaterThan(3);
+    delete ALLOWED_KINDS[SUBJECT];
+    expect([...names()]).toEqual(["who-word"]);
+    ALLOWED_KINDS[SUBJECT] = { "who-word": true };
     switchTo(false);
-    expect(names()).toEqual(["who-word"]);
+    expect([...names()]).toEqual(["who-word"]);
+    const { id } = await shownOff(f);
+    expect(await planOf(db, id)).not.toHaveProperty("taughtSkill");
   });
+  async function shownOff(f: Family) {
+    const { topicId, all: both } = await questionsOf(f);
+    const opts = { ...drafts, now: day(1), size: 5 as const, like: both[0].id };
+    const id = (await startWithLesson(db, f.child, topicId, opts))!;
+    expect(await openWordLesson(db, f.child.id, id, { drafts: true })).not.toBeNull();
+    return { id };
+  }
 });
 
 describe("the whole way, as one made-up child", () => {

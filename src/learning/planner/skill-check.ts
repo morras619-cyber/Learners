@@ -7,7 +7,7 @@
  * switch off nothing here is read.
  *
  * Maths topics without a check-up for now. A topic with a check-up has the Brain's own later check,
- * and is left as it is. Another subject is switched on by its code in SKILL_SUBJECTS.
+ * and is left as it is. What may be checked is a list (practice/skill-kinds.ts): nothing else ever is.
  */
 import "@/practice/fair-draw";
 import { z } from "zod";
@@ -34,7 +34,7 @@ import { daysBetween, todayInSA } from "@/lib/calendar";
 import { RULES as ACTIVITY } from "@/practice/activities";
 import { AT_END, explainsAtEnd } from "@/practice/explained-at-end";
 import { helpWaysHere, topicRounds } from "@/practice/help-round";
-import { kindIn, SKILL_SUBJECTS, askedSkill } from "@/practice/lesson-first";
+import { checkedSkill } from "@/practice/lesson-first";
 import type { Rng } from "@/practice/numbers";
 import {
   createSession,
@@ -42,22 +42,13 @@ import {
   questionsForTopics,
   type PracticeQuestion,
 } from "@/practice/session";
+import { skillSubjects } from "@/practice/skill-kinds";
 import { metBefore, unseenQuestions, type Unseen } from "@/practice/unseen";
 import { startOfSaDay } from "@/practice/xp";
 import { heldObjectives } from "./held-objectives";
 import { wentWellAlone } from "./own-work";
 import { HELP_WAYS, type Difficulty, type HelpFacts, type HelpWay, type SkillCheck } from "./plan";
 import { startTestCheck } from "./test-check";
-
-export { SKILL_SUBJECTS };
-
-/**
- * Kinds of question that hold more than one skill ("word-problem" mixes adding, taking away, times
- * and sharing), so five of them say too little about the one a lesson was about: no step for these
- * until a teacher answers open question 621. Others that are too broad are added here, and only here
- * (asked there too: "number-neighbours" and "add-subtract-within").
- */
-export const BROAD_KINDS: readonly string[] = ["word-problem"];
 
 type Child = Learner & Parameters<typeof learnerOptions>[0] & Parameters<typeof heldObjectives>[1];
 type Opts = { allowDraftContent: boolean; now?: Date; rng?: Rng };
@@ -100,13 +91,19 @@ export async function checkRunning(db: Db, learnerId: string, topicId: string, n
 
 /**
  * Which skill this question asks. The ONE place that says when two questions are about the same: the
- * lesson, the questions alone and the later ones are all matched by this value and nothing else: the
- * kind of question and the side of it that is asked (`askedSkill`, which the lessons use as well).
+ * lesson, the questions alone and the later ones are all matched by this value and nothing else
+ * (practice/skill-kinds.ts). Null: no step for it.
  */
-const skillAsked = (q: PracticeQuestion, subjectCode: string, child: Child): string | null => {
-  const skill = askedSkill(q, subjectCode, child);
-  return skill && BROAD_KINDS.includes(kindIn(skill)) ? null : skill;
-};
+const skillAsked = (q: PracticeQuestion, subjectCode: string, child: Child): string | null =>
+  checkedSkill(q, subjectCode, child);
+
+/**
+ * What the lesson of this help round was about. The same for a question made by code; for a
+ * hand-written one only what its own screen really showed (words/open.ts): the phone has no maps, and
+ * a clue teaches nothing about another question.
+ */
+const taughtIn = (r: Lesson, first: { skill: string | null; written: boolean } | undefined) =>
+  !first || (first.written && r.taught !== first.skill) ? null : first.skill;
 
 /** No puzzle, no question that somebody doubts, and none that was corrected and is not right yet. */
 export const mayBeAsked = (q: Pick<PracticeQuestion, "templateKey" | "authoredKey">, now: Date) =>
@@ -171,7 +168,7 @@ async function topicsWithStep(db: Db, child: Child, opts: Opts, topicId?: string
     where: {
       AND: [
         topicFilter(learnerOptions(child, opts.allowDraftContent)),
-        { id: { in: ids }, subject: { code: { in: [...SKILL_SUBJECTS] } } },
+        { id: { in: ids }, subject: { code: { in: skillSubjects() } } },
         { diagnosticSkills: { none: {} } },
       ],
     },
@@ -215,8 +212,11 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
     await helpTimes(db, child.id, ids),
   );
   const helps = await lessonsOf(db, child.id, evidence);
+  const firsts = new Map(
+    questions.map((q) => [q.id, { skill: about.get(q.id) ?? null, written: !q.templateKey }]),
+  );
   const rounds: LoopRound[] = [
-    ...helps.map((r) => asHelp(r, about.get(r.first ?? "") ?? null)),
+    ...helps.map((r) => asHelp(r, taughtIn(r, firsts.get(r.first ?? "")))),
     ...checks.flatMap((c) => {
       const p = SkillCheckIn.safeParse(c.plan);
       if (!p.success || !ids.includes(c.topicId)) return [];

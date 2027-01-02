@@ -207,11 +207,14 @@ Notes:
   The few questions after a practice test, begun on the phone by such an invitation, are marked
   `testCheck`, so a start sent again after a lost reply gets the same round back and not a second one.
   A round of the shared skill step (switch `SKILL_STEP`, off everywhere) is marked `skillCheck`: the
-  kind of question it asks (a name from the question bank, such as "round-off", with the side of
-  it that is asked where its lessons differ, such as "sound-true#end") and whether it is the
+  kind of question it asks (a name from the question bank, such as "round-off", with the task
+  or side that is asked where its lessons differ, such as "times-table#times") and whether it is the
   one alone or the later one, and that its answers are explained after the last one (`explained`).
   Purpose: to know afterwards what that round was for and that nothing was explained in between, so
   that the next step can be worked out again from the answers. It holds no result and nothing about the child.
+  With that switch on, a round whose first question is hand-written also keeps `taughtSkill`: the
+  same kind of name, for the lesson its screen really showed. Purpose: a phone that cannot draw a
+  map never leads to questions about a lesson the child did not see.
 - `attempts.answerGiven` is a number or the choice tapped. Children cannot type free text
   (a number box only accepts digits; anything else gets "Please type a number." and is not
   stored).
