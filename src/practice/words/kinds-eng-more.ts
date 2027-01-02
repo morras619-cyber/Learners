@@ -179,10 +179,7 @@ function older(q: Ask): Found {
   if (/^which sentence uses capital (?:and lowercase )?letters correctly\?$/i.test(p))
     return { kind: "capitals", ask: "sentence" };
   if (/^choose the (?:reported|indirect)\b.*\bsaid\b/i.test(p))
-    return {
-      kind: "speech-indirect",
-      ask: /\bthat (?:he|she) was \p{L}+$/u.test(right.replace(/\.$/, "")) ? "twin" : "one",
-    };
+    return { kind: "speech-indirect", ask: "one" };
   if (/^choose the direct speech for\b/i.test(p)) return { kind: "speech-direct", ask: "one" };
   if (
     /\b(?:indefinite|possessive|personal) pronouns?\b|\bwhat kind of pronoun\b/i.test(p) ||
@@ -199,6 +196,8 @@ export function moreAsk(q: Ask): MoreAsk | null {
   if (q.format === "word_bank") return gap(q);
   return q.grade < 4 ? young(q) : older(q);
 }
+/** Its key has the shape "... said that he was ...", like the Musa example: it needs another one. */
+export const saidHeWas = (q: Ask) => /\bthat (?:he|she) was\b/i.test(q.right[0] ?? "");
 /** For a lesson's own condition. */
 export const asksMore =
   (...sides: string[]) =>

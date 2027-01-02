@@ -310,7 +310,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       card("It moves: does not eat", true, "Yes. 'Does' took the s, and 'eat' is plain."),
     ]),
     tell(
-      "Some verbs have their own past form: that goes to 'did'. A plain verb just gets 'do not'.",
+      "A special past form? Use 'did'. After I, you, we or they, a plain verb gets 'do not'.",
       "ran → d[id] not run",
       "I sing → I [do] not sing",
     ),
@@ -472,7 +472,7 @@ export const SECOND_ENG_MORE_EN: Record<string, WordStep[]> = {
       card("do", false, "'Yes, they do.' But Zodwa is one person."),
     ]),
     tell("The helper has the s now. So the verb does not need it.", "[Does] Zodwa play chess?"),
-    tell("A word like 'where' still comes first.", "[Where] [does] she work?"),
+    tell("A word like 'when' still comes first.", "[When] [do] they work?"),
     tell("Now you. Give a short answer first. Use its last word in front of the person."),
   ],
   "'Yuck! This milk is sour.' What does 'yuck' do here?": [

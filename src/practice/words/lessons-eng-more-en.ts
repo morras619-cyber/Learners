@@ -3,7 +3,7 @@
  * way that works differently. Made up for Learners: no teacher has read them, and nobody knows yet
  * whether they help a child.
  */
-import { asksMore } from "./kinds-eng-more";
+import { asksMore, saidHeWas } from "./kinds-eng-more";
 import {
   card,
   inOrder,
@@ -635,7 +635,7 @@ const sentences: WordLesson[] = [
     [
       tell("Read all of it. Look at the other step too.", "[Pack your bag.] ___, walk to school."),
       tryOut("Where does walking to school come?", [
-        card("at the start", false, "Is the bag not packed before that?"),
+        card("at the start", false, "The bag is packed before that."),
         card("after another step", true, "Yes. The packing comes before it."),
       ]),
       tell(
@@ -876,11 +876,12 @@ const grammar: WordLesson[] = [
     ],
   ),
   // "Musa said that he was late" has the shape of "Ali said that he was tired": another example.
-  older(
-    "speech-indirect",
-    ["twin"],
-    'The boys said, "We like mangoes." Change it to indirect speech.',
-    [
+  {
+    kind: "speech-indirect",
+    band: "4-7",
+    when: saidHeWas,
+    prompt: 'The boys said, "We like mangoes." Change it to indirect speech.',
+    steps: [
       tell(
         "Now YOU tell what the boys said. You do not copy their words.",
         '"We like mangoes."  →  they ...',
@@ -909,10 +910,10 @@ const grammar: WordLesson[] = [
         '" "  →  [that]',
       ),
       tell(
-        "Now you. Who is speaking? Change that word first, then the verb. Then look at the marks.",
+        "Now you. Who is speaking? Change 'I' or 'we' first, then the verb. Then look at the marks.",
       ),
     ],
-    [
+    another: [
       tell("Another way: be the messenger. The boys told you this. Tomorrow you tell a friend."),
       tryOut("What do you say to your friend?", [
         card("We like mangoes.", false, "Your friend thinks that you are one of them."),
@@ -924,7 +925,7 @@ const grammar: WordLesson[] = [
       ]),
       tell("Now you. Be the messenger. How would you tell it a day later?"),
     ],
-  ),
+  },
   older(
     "pronoun-kind",
     ["one"],

@@ -25,7 +25,7 @@ describe("moreAsk", () => {
     ["ENGFAL-G3-T4-07-07-Q3", "who-word he-his"],
     ["ENGHL-G3-T1-04-02-Q1", "step-word start"],
     ["ENGHL-G3-T1-04-02-Q5", "step-word later"],
-    ["ENGHL-G4-T4-04-02-Q3", "speech-indirect twin"],
+    ["ENGHL-G4-T4-04-02-Q3", "speech-indirect one"],
     ["ENGHL-G4-T4-04-02-Q4", "speech-indirect one"],
     ["ENGHL-G2-T4-02-05-Q1", "how-word young"],
     ["ENGHL-G3-T3-04-04-Q1", "sentence-job young"],
@@ -59,6 +59,23 @@ describe("moreAsk", () => {
 });
 
 describe("the lessons", () => {
+  it.each([
+    ["ENGHL-G4-T4-04-02-Q3", "boys"],
+    ["ENGHL-G6-T1-04-03-Q3", "boys"],
+    ["ENGFAL-G4-T4-04-02-Q1", "boys"],
+    ["ENGFAL-G6-T1-04-03-Q1", "boys"],
+    ["ENGFAL-G6-T1-04-03-Q7", "boys"],
+    ["ENGHL-G7-T2-04-01-Q1", "boys"],
+    ["ENGHL-G4-T4-04-02-Q4", "Musa"],
+    ["ENGFAL-G5-T2-04-03-Q1", "Musa"],
+    ["ENGFAL-G7-T2-04-01-Q2", "Musa"],
+    ["ENGHL-G5-T2-04-03-Q2", "Musa"],
+  ])("%s has the example about %s, with a second way", (id, who) => {
+    const found = lessonsFor(all.find((q) => q.id === id)!);
+    expect(found.map((l) => l.prompt.includes(who))).toEqual([true]);
+    expect(found[0].another).toBeDefined();
+  });
+
   it("each have a second way, and each stand beside a question", () => {
     const used = new Set(all.flatMap((q) => lessonsFor(q)).map((l) => l.prompt));
     for (const l of ENG_MORE_LESSONS) {
