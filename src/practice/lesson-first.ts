@@ -10,6 +10,7 @@ import type { Db } from "@/db/client";
 import type { Learner } from "@/diagnosis/checkup";
 import { heldObjectives } from "@/learning/planner/held-objectives";
 import { toLanguage } from "@/i18n/languages";
+import { getConfig } from "@/lib/config";
 import { HOW_TO_KINDS } from "./how-to";
 import type { Level } from "./levels";
 import { shuffle, type Rng } from "./numbers";
@@ -22,7 +23,7 @@ import {
   type PracticeQuestion,
   type RoundSize,
 } from "./session";
-import { hasWordLesson, lessonKindOf } from "./words/open";
+import { hasWordLesson, lessonKindOf, lessonSkillOf } from "./words/open";
 
 type Opts = {
   allowDraftContent: boolean;
@@ -53,6 +54,27 @@ export function kindOf(q: PracticeQuestion, subject: string, learner: Learner) {
   return lessonKindOf({ authoredKey, ...item }, subject, learner.gradeNumber);
 }
 
+/** The subjects whose topics have the shared skill step (planner/skill-check.ts). */
+export const SKILL_SUBJECTS: readonly string[] = ["MATH"];
+
+/**
+ * Which skill this question asks: its kind and, where the lessons of a kind differ for each side of
+ * it (how a word starts, or how it ends), that side: "sound-true#end". Only in the subjects above and
+ * with the switches of the step on, so that a lesson and its later check are about the same skill;
+ * everywhere else it is the kind, as it always was.
+ */
+export function askedSkill(q: PracticeQuestion, subject: string, learner: Learner) {
+  const { skillStep, intelligentHome, allowDraftContent } = getConfig();
+  const on = skillStep && intelligentHome && allowDraftContent && SKILL_SUBJECTS.includes(subject);
+  if (q.templateKey || !on) return kindOf(q, subject, learner);
+  const { authoredKey } = q;
+  const item = tapVariant(authoredKey!, q.content, toLanguage(learner.language), () => 0.5);
+  const skill = lessonSkillOf({ authoredKey, ...item }, subject, learner.gradeNumber);
+  return skill && (skill.side ? `${skill.kind}#${skill.side}` : skill.kind);
+}
+/** The kind alone, which has a name for the child (i18n/kind-names.ts). */
+export const kindIn = (skill: string) => skill.split("#")[0];
+
 /** The kinds of these questions (newest first), the one missed most often first. */
 export function kindsMissed(
   missed: readonly string[],
@@ -64,7 +86,7 @@ export function kindsMissed(
   const times = new Map<string, number>();
   for (const id of missed) {
     const q = byId.get(id);
-    const kind = q && kindOf(q, subject, learner);
+    const kind = q && askedSkill(q, subject, learner);
     if (kind) times.set(kind, (times.get(kind) ?? 0) + 1);
   }
   // A stable sort: as often wrong, then the one that went wrong last.
@@ -105,7 +127,7 @@ async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts
     ...questions.filter((q) => needs.has(q.objectiveId)),
     ...questions.filter((q) => !needs.has(q.objectiveId)),
   ];
-  const kind = (q: PracticeQuestion) => kindOf(q, topic.subject.code, learner);
+  const kind = (q: PracticeQuestion) => askedSkill(q, topic.subject.code, learner);
   // The same setting of a sum gets new numbers; a hand-written one can only be asked again.
   const ofTheKind = (one: PracticeQuestion) => {
     const about = kind(one);

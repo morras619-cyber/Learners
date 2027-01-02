@@ -47,12 +47,14 @@ const windows: Record<string, (language: "en" | "af") => ReactElement> = {
           steps: [{ ask: "Look." }],
         },
       },
+      avatarKey: buddy.avatarKey,
       language,
       onClose,
     }),
   WordTutor: (language) =>
     createElement(WordTutor, {
       lesson: { language, prompt: "A dog", ways: [], steps: [{ say: "Look." }] },
+      avatarKey: buddy.avatarKey,
       language,
       onClose,
     } as unknown as Parameters<typeof WordTutor>[0]),

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -10,8 +9,8 @@ import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { gradeGroup } from "@/lib/grade-group";
 import { inviterFor } from "@/lib/inviter";
-import { buddyArt } from "@/components/sketch/buddy-art";
 import { KidsPage } from "../../KidsPage";
+import { KidsWaiting } from "../../KidsWaiting";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
@@ -23,7 +22,7 @@ import { Chevron, PinIcon, SubjectIcon } from "@/components/kids/icons";
 import { distinctTitles } from "@/components/kids/title";
 import { childTopicName } from "@/lib/topic-name";
 import { ActivityCard, ActivityNote } from "@/components/kids/ActivityCard";
-import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
+import { SketchHead, SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import { masteryStars, subjectOffers } from "@/practice/activities";
@@ -87,7 +86,6 @@ async function Topics({ params, searchParams }: Props) {
     );
     const h = homeMessagesFor(learner.language);
     const other = invitation?.mascot?.other ?? h.somethingElse;
-    const buddy = buddyArt(learner.avatarKey);
     const grades = gradeGroup(learner.gradeNumber);
     const w = childPageWordsFor(learner.language);
     const draft = data.showsDraft && toLanguage(learner.language);
@@ -110,35 +108,23 @@ async function Topics({ params, searchParams }: Props) {
             label={t.back}
             draft={draft}
           />
-          <h1 className={sk.title}>
-            <span className={sk.titleIcon} aria-hidden="true">
-              <SubjectIcon code={data.subject.code} className="h-full w-full" />
-            </span>
-            {data.subject.name}
-          </h1>
+          <SketchHead
+            title={data.subject.name}
+            icon={<SubjectIcon code={data.subject.code} className="h-full w-full" />}
+            avatar={learner.avatarKey}
+          />
           {invitation && (
             <section
               className={sk.taped}
               aria-labelledby="invitation"
               data-testid="subject-invitation"
             >
-              <div className={sk.inviter}>
-                <Image
-                  src={buddy.src}
-                  alt=""
-                  width={buddy.width}
-                  height={buddy.height}
-                  unoptimized
-                />
-                <div>
-                  <h2 id="invitation" className={sk.tapedLine}>
-                    {invitation.title}
-                  </h2>
-                  {/* Grades 1-3: the plan's own topic line is not for them; the page already
-                      shows the subject, and the button opens the topic. */}
-                  {grades !== "young" && <p className={sk.about}>{invitation.mission}</p>}
-                </div>
-              </div>
+              <h2 id="invitation" className={sk.tapedLine}>
+                {invitation.title}
+              </h2>
+              {/* Grades 1-3: the plan's own topic line is not for them; the page already
+                  shows the subject, and the button opens the topic. */}
+              {grades !== "young" && <p className={sk.about}>{invitation.mission}</p>}
               <p className={sk.choices}>
                 <Link href={linkOf(invitation)} className={sk.go}>
                   {invitation.action} <span aria-hidden="true">→</span>
@@ -161,7 +147,7 @@ async function Topics({ params, searchParams }: Props) {
               </p>
             </section>
           )}
-          <div id="topics" className="flex flex-col gap-5">
+          <div id="topics" className="flex flex-col gap-3">
             {terms.length === 0 && (
               <p className={`${sk.card} text-lg font-bold`}>{w.noneInSubject}</p>
             )}
@@ -366,7 +352,7 @@ export default function SubjectPage({ params, searchParams }: Props) {
   // The frame (the Sketchbook look or the old one) is chosen per request, inside the
   // streamed part, so the prebuilt page shell never depends on the switch.
   return (
-    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+    <Suspense fallback={<KidsWaiting />}>
       <Topics params={params} searchParams={searchParams} />
     </Suspense>
   );

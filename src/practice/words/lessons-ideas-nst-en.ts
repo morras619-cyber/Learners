@@ -18,7 +18,7 @@ export const NST_IDEAS_EN: WordLesson[] = [
     "idea-plant-food",
     "Some farmers grow lettuce in water, with no soil at all. How can it grow?",
     tell(
-      "A plant does not eat. It builds its own food, mostly in its green leaves.",
+      "A plant builds its own food, mostly in its green leaves.",
       "It needs: water, a gas from the air, and light",
       "It builds: a kind of sugar",
     ),
@@ -192,11 +192,10 @@ export const NST_IDEAS_EN: WordLesson[] = [
       card("190 g", false, "Nothing was taken out, so it cannot get lighter."),
     ]),
     tell(
-      "The salt grains came apart into particles. The moving water carried them everywhere.",
-      "At the top, in the middle, at the bottom: the same",
+      "Taste the water at the top, in the middle and at the bottom. It is just as salty everywhere.",
       "Salt stays salt, and water stays water",
     ),
-    tell("Now you. You cannot see it any more. Where is it, and how could you find out?"),
+    tell("Now you. You cannot see it any more. Where are its tiny particles now?"),
   ),
   idea(
     "idea-get-back",
@@ -328,7 +327,7 @@ export const NST_IDEAS_EN: WordLesson[] = [
     ]),
     tell(
       "Any power station that turns a generator works like this.",
-      "Something pushes. A turbine turns. A generator turns.",
+      "Something pushes, and two parts turn, one after the other.",
       "Only the thing that pushes is different.",
       "Think: what lifts the lid of a pot that boils?",
     ),

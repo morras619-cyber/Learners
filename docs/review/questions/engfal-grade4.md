@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade4.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-274 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+299 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28e: English First Additional Language Grade 4, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c), in simpler English than Home Language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2438,6 +2438,76 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G4-T2-04-02-Q9: Word bank
+
+|                          | English                                                     |
+| ------------------------ | ----------------------------------------------------------- |
+| Question                 | Yesterday I ___ my orange with Pule.                        |
+| Option a                 | share                                                       |
+| Option b                 | will share                                                  |
+| Option c ✔               | shared                                                      |
+| Answer                   | shared                                                      |
+| Hint                     | Which word tells you when? Is it over?                      |
+| Why (after answering)    | 'Yesterday' is over. 'Share' gets -d in the past: 'shared'. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T2-04-02-Q10: Word bank
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Question                     | Last week the cat ___ on the roof.                                           |
+| Option a ✔                   | slept                                                                        |
+| Option b                     | sleeps                                                                       |
+| Option c                     | sleeped                                                                      |
+| Option d                     | will sleep                                                                   |
+| Answer                       | slept                                                                        |
+| Hint                         | Last week is over. Does this verb take -ed?                                  |
+| Why (after answering)        | 'Sleep' has its own past form: 'slept'.                                      |
+| Mix-up if b: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                  |
+| Mix-up if c: VERB_FORM_MIXED | Uses a verb form that does not fit, such as adding -ed to an irregular verb. |
+| Mix-up if d: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                  |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T2-04-02-Q11: Word bank
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Question                     | Last night we ___ a strange noise outside.                                   |
+| Option a                     | hear                                                                         |
+| Option b                     | heared                                                                       |
+| Option c                     | will hear                                                                    |
+| Option d ✔                   | heard                                                                        |
+| Answer                       | heard                                                                        |
+| Hint                         | Is last night over? Think of the special past form.                          |
+| Why (after answering)        | Last night is over. The past form of 'hear' is 'heard'.                      |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                  |
+| Mix-up if b: VERB_FORM_MIXED | Uses a verb form that does not fit, such as adding -ed to an irregular verb. |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                  |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T2-04-02-Q12: Word bank
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Question                     | Last Friday Bongani ___ home in the rain.                                    |
+| Option a                     | runs                                                                         |
+| Option b ✔                   | ran                                                                          |
+| Option c                     | runned                                                                       |
+| Option d                     | will run                                                                     |
+| Answer                       | ran                                                                          |
+| Hint                         | Find the time words. Then say the verb for a day that is over.               |
+| Why (after answering)        | Last Friday is over. 'Run' changes inside: 'ran'.                            |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                  |
+| Mix-up if c: VERB_FORM_MIXED | Uses a verb form that does not fit, such as adding -ed to an irregular verb. |
+| Mix-up if d: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                  |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G4-T2-04-03
 
 ### ENGFAL-G4-T2-04-03-Q1: Choose one
@@ -2681,6 +2751,54 @@ The gap is shown as `___`.
 | Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.                           |
 | Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.                           |
 | Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.                           |
+
+### ENGFAL-G4-T2-04-04-Q9: Word bank
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Question                     | Next week the farmer ___ his mealies.                                        |
+| Option a ✔                   | will plant                                                                   |
+| Option b                     | planted                                                                      |
+| Option c                     | planting                                                                     |
+| Answer                       | will plant                                                                   |
+| Hint                         | Are the seeds in the ground already?                                         |
+| Why (after answering)        | Next week still has to come. We use 'will' and the plain verb: 'will plant'. |
+| Mix-up if b: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                  |
+| Mix-up if c: VERB_FORM_MIXED | Uses a verb form that does not fit, such as adding -ed to an irregular verb. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T2-04-04-Q10: Word bank
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Question                     | Tomorrow Dad ___ bread for the school sale.                                  |
+| Option a                     | baked                                                                        |
+| Option b                     | baking                                                                       |
+| Option c ✔                   | will bake                                                                    |
+| Answer                       | will bake                                                                    |
+| Hint                         | Must the day still come, or is it over?                                      |
+| Why (after answering)        | 'Tomorrow' is in the future. We say 'will' and the plain verb: 'will bake'.  |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                  |
+| Mix-up if b: VERB_FORM_MIXED | Uses a verb form that does not fit, such as adding -ed to an irregular verb. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T2-04-04-Q11: Word bank
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Question                     | Next Sunday the children ___ in the big park.                                |
+| Option a                     | played                                                                       |
+| Option b ✔                   | will play                                                                    |
+| Option c                     | playing                                                                      |
+| Answer                       | will play                                                                    |
+| Hint                         | Look at the word 'next'. Is that Sunday over?                                |
+| Why (after answering)        | Next Sunday still has to come, so we say 'will play'.                        |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                  |
+| Mix-up if c: VERB_FORM_MIXED | Uses a verb form that does not fit, such as adding -ed to an irregular verb. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G4-T3-02-01
 
@@ -3298,6 +3416,32 @@ The gap is shown as `___`.
 | Mix-up if b: PUNCTUATION_MIXED   | Uses or places a punctuation mark that does a different job from the one the sentence needs.                   |
 | Mix-up if c: CAPITAL_LETTER_RULE | Leaves out a capital letter that a name, place, day or sentence start needs, or adds one where none is needed. |
 
+### ENGFAL-G4-T3-04-01-Q9: Choose one
+
+|                       | English                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Question              | Choose the complex sentence.                                                            |
+| Option a              | We ate our bread under a big green tree.                                                |
+| Option b ✔            | When the bell rang, we packed our books.                                                |
+| Option c              | The girls sang and the boys danced.                                                     |
+| Option d              | After lunch we read a story in class.                                                   |
+| Answer                | When the bell rang, we packed our books.                                                |
+| Hint                  | Cut each sentence into parts. Look for a part that waits for more.                      |
+| Why (after answering) | 'When the bell rang' cannot stand alone: you wait for more. So the sentence is complex. |
+
+### ENGFAL-G4-T3-04-01-Q10: Choose one
+
+|                       | English                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Question              | Choose the simple sentence.                                                             |
+| Option a              | The boat stopped because the river was low.                                             |
+| Option b              | We waved when the boat came back.                                                       |
+| Option c              | The river was wide, but the boat was fast.                                              |
+| Option d ✔            | The small boat went slowly down the river.                                              |
+| Answer                | The small boat went slowly down the river.                                              |
+| Hint                  | Count the verbs in each sentence.                                                       |
+| Why (after answering) | 'Went' is the only verb, so there is only one part. The other sentences have two parts. |
+
 ## ENGFAL-G4-T3-04-02
 
 ### ENGFAL-G4-T3-04-02-Q1: Choose one
@@ -3415,6 +3559,56 @@ The gap is shown as `___`.
 | Mix-up if a: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
 | Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
 | Mix-up if c: INCOMPLETE_SENTENCE | Takes a group of words for a full sentence when it has no subject or no main verb.          |
+
+### ENGFAL-G4-T3-04-02-Q9: True or false
+
+|                       | English                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| Question              | True or false: 'The children waited inside until the storm passed' is a complex sentence. |
+| Answer                | True                                                                                      |
+| Hint                  | Say each part alone. Does one of them wait for more?                                      |
+| Why (after answering) | 'Until the storm passed' cannot stand alone. It leans on 'The children waited inside'.    |
+
+### ENGFAL-G4-T3-04-02-Q10: True or false
+
+|                       | English                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| Question              | True or false: 'My uncle sells fruit at the station every morning' is a complex sentence. |
+| Answer                | False                                                                                     |
+| Hint                  | A long sentence can have only one part. How many verbs do you see?                        |
+| Why (after answering) | There is one verb, 'sells', and no second part. So it is a simple sentence.               |
+
+### ENGFAL-G4-T3-04-02-Q11: Word bank
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | Sindi smiled ___ her team had won.                                                          |
+| Option a                         | or                                                                                          |
+| Option b ✔                       | because                                                                                     |
+| Option c                         | so                                                                                          |
+| Answer                           | because                                                                                     |
+| Hint                             | Ask 'why?' after the first part. What does the second part do?                              |
+| Why (after answering)            | The second part gives the reason for the smile. 'Because' brings a reason.                  |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+| Mix-up if c: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T3-04-02-Q12: Word bank
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | The children ran inside ___ it started to rain.                                             |
+| Option a ✔                       | because                                                                                     |
+| Option b                         | but                                                                                         |
+| Option c                         | or                                                                                          |
+| Answer                           | because                                                                                     |
+| Hint                             | Does the second part surprise you, or does it explain the first part?                       |
+| Why (after answering)            | The rain explains why they ran. 'Because' brings that reason.                               |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+| Mix-up if c: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G4-T3-04-03
 
@@ -3534,6 +3728,19 @@ The gap is shown as `___`.
 | Mix-up if b: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word or a word that looks alike. |
 | Mix-up if d: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word or a word that looks alike. |
 
+### ENGFAL-G4-T3-04-03-Q9: Choose one
+
+|                       | English                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question              | Which one is a complex sentence?                                                                         |
+| Option a              | Mrs Mabaso locked the door at five o'clock.                                                              |
+| Option b              | Mrs Mabaso locked up, and Tim closed the gate.                                                           |
+| Option c ✔            | Before she left, Mrs Mabaso locked the door.                                                             |
+| Option d              | The big wooden door of the shop was locked.                                                              |
+| Answer                | Before she left, Mrs Mabaso locked the door.                                                             |
+| Hint                  | Find two verbs first. Then see if one part needs the other.                                              |
+| Why (after answering) | 'Before she left' cannot stand alone. It needs 'Mrs Mabaso locked the door', so the sentence is complex. |
+
 ## ENGFAL-G4-T3-04-04
 
 ### ENGFAL-G4-T3-04-04-Q1: Choose one
@@ -3651,6 +3858,47 @@ The gap is shown as `___`.
 | Hint                                | Does it tell something, or ask something?                                                             |
 | Why (after answering)               | False. It asks something, so it is a question. A statement tells something and ends with a full stop. |
 | Mix-up if true: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.                            |
+
+### ENGFAL-G4-T3-04-04-Q9: True or false
+
+|                       | English                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------- |
+| Question              | True or false: 'The sleepy cat on the wall looked at the birds' is a simple sentence. |
+| Answer                | True                                                                                  |
+| Hint                  | Do not count the words. Count the verbs.                                              |
+| Why (after answering) | There is one verb, 'looked'. 'On the wall' has no verb, so it is not a second part.   |
+
+### ENGFAL-G4-T3-04-04-Q10: Word bank
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | I wanted to phone you, ___ I did not have your number.                                      |
+| Option a                         | because                                                                                     |
+| Option b                         | or                                                                                          |
+| Option c ✔                       | but                                                                                         |
+| Answer                           | but                                                                                         |
+| Hint                             | Did the phone call happen? Is that what you expect after the first part?                    |
+| Why (after answering)            | The first part makes you expect a call, but there was none. 'But' shows that difference.    |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T3-04-04-Q11: Word bank
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | The soup was too hot, ___ we waited for a while.                                            |
+| Option a ✔                       | so                                                                                          |
+| Option b                         | because                                                                                     |
+| Option c                         | or                                                                                          |
+| Answer                           | so                                                                                          |
+| Hint                             | Which came first: the hot soup or the waiting?                                              |
+| Why (after answering)            | The hot soup came first, and the waiting was the result. 'So' brings a result.              |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+| Mix-up if c: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G4-T3-04-05
 
@@ -3776,6 +4024,38 @@ The gap is shown as `___`.
 | Mix-up if a: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).             |
 | Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).             |
 | Mix-up if d: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).             |
+
+### ENGFAL-G4-T3-04-05-Q9: Word bank
+
+|                                  | English                                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Question                         | Hold my hand ___ we reach the other side.                                                       |
+| Option a                         | but                                                                                             |
+| Option b                         | or                                                                                              |
+| Option c ✔                       | until                                                                                           |
+| Answer                           | until                                                                                           |
+| Hint                             | The second part tells how long to do it.                                                        |
+| Why (after answering)            | You hold hands, and you stop when you are on the other side. 'Until' shows when something ends. |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked.     |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked.     |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T3-04-05-Q10: Word bank
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | Do you want to sit inside ___ outside?                                                      |
+| Option a                         | because                                                                                     |
+| Option b                         | but                                                                                         |
+| Option c ✔                       | or                                                                                          |
+| Answer                           | or                                                                                          |
+| Hint                             | How many of the two places can you sit in?                                                  |
+| Why (after answering)            | You can sit in only one place, so there is a choice. 'Or' gives a choice.                   |
+| Mix-up if a: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+| Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G4-T4-02-01
 
@@ -4486,6 +4766,36 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G4-T4-04-02-Q9: Word bank
+
+|                                     | English                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                            | The keys ___ on the kitchen table.                                                    |
+| Option a                            | is                                                                                    |
+| Option b                            | am                                                                                    |
+| Option c ✔                          | are                                                                                   |
+| Answer                              | are                                                                                   |
+| Hint                                | Is there one key, or are there more?                                                  |
+| Why (after answering)               | 'The keys' means more than one, so we say 'are'.                                      |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T4-04-02-Q10: Word bank
+
+|                                     | English                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                            | This pencil ___ too short for me.                                                     |
+| Option a ✔                          | is                                                                                    |
+| Option b                            | are                                                                                   |
+| Option c                            | am                                                                                    |
+| Answer                              | is                                                                                    |
+| Hint                                | Count the pencils. Do not look at the word 'me'.                                      |
+| Why (after answering)               | There is one pencil, so we say 'is'.                                                  |
+| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G4-T4-04-03
 
 ### ENGFAL-G4-T4-04-03-Q1: Choose one
@@ -4607,6 +4917,70 @@ The gap is shown as `___`.
 | Mix-up if a: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
 | Mix-up if b: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
 | Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
+
+### ENGFAL-G4-T4-04-03-Q9: Word bank
+
+|                                     | English                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                            | The cat ___ on the warm wall every afternoon.                                         |
+| Option a                            | sleep                                                                                 |
+| Option b ✔                          | sleeps                                                                                |
+| Option c                            | sleeping                                                                              |
+| Answer                              | sleeps                                                                                |
+| Hint                                | Say 'it' in the place of 'the cat'.                                                   |
+| Why (after answering)               | One cat: it sleeps. After he, she or it the verb gets an s.                           |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject. |
+| Mix-up if c: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb.          |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T4-04-03-Q10: Word bank
+
+|                                     | English                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                            | Our neighbours ___ vegetables in their yard.                                          |
+| Option a ✔                          | grow                                                                                  |
+| Option b                            | grows                                                                                 |
+| Option c                            | growing                                                                               |
+| Answer                              | grow                                                                                  |
+| Hint                                | Is it one neighbour, or more? Use one little word for them.                           |
+| Why (after answering)               | 'Our neighbours' are more than one: they grow. The verb has no s.                     |
+| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject. |
+| Mix-up if c: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb.          |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T4-04-03-Q11: Word bank
+
+|                                     | English                                                                                |
+| ----------------------------------- | -------------------------------------------------------------------------------------- |
+| Question                            | The teacher ___ our names on the board.                                                |
+| Option a                            | write                                                                                  |
+| Option b                            | writing                                                                                |
+| Option c ✔                          | writes                                                                                 |
+| Answer                              | writes                                                                                 |
+| Hint                                | How many people stand at the board?                                                    |
+| Why (after answering)               | The teacher is he or she, so the verb gets an s: 'writes'. 'Names' is not who does it. |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.  |
+| Mix-up if b: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb.           |
+
+The gap is shown as `___`.
+
+### ENGFAL-G4-T4-04-03-Q12: Word bank
+
+|                                     | English                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                            | The boys ___ the ball over the net.                                                   |
+| Option a                            | throws                                                                                |
+| Option b ✔                          | throw                                                                                 |
+| Option c                            | throwing                                                                              |
+| Answer                              | throw                                                                                 |
+| Hint                                | Say 'they' in the place of 'the boys'.                                                |
+| Why (after answering)               | 'The boys' are more than one: they throw. The s is on 'boys', not on the verb.        |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject. |
+| Mix-up if c: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb.          |
+
+The gap is shown as `___`.
 
 ## Classroom only (no questions)
 

@@ -76,6 +76,29 @@ describe("questions of the other subjects that share a way of thinking", () => {
     ["SSG-G5-T2-01-06-Q4", "which ocean is a fact to know"],
     ["SSG-G6-T4-01-06-Q3", "which province comes first is a fact to know"],
     ["SSG-G7-T4-01-05-Q1", "who uses the most water is a fact to know"],
+    // Read for the lessons of History, the arts, Technology and EMS, and left out on purpose.
+    ["SSH-G4-T2-01-02-Q5", "what makes a good leader: values"],
+    ["SSH-G5-T1-01-06-Q5", "beliefs of the San"],
+    ["SSH-G6-T2-01-05-Q5", "one of the reasons is faith"],
+    ["SSH-G6-T3-01-07-Q1", "rights and responsibilities: behaviour"],
+    ["SSH-G4-T3-01-07-Q3", "a year to know"],
+    ["SSH-G5-T3-01-06-Q2", "the two questions about the time leave two answers"],
+    ["TECH-G7-T2-01-01-Q7", "the lesson would give the answer"],
+    ["TECH-G7-T3-01-02-Q1", "the lesson would give the answer"],
+    ["LS-G4-T4-01-01-Q7", "safety on the road"],
+    ["LS-G6-T4-01-01-Q1", "first aid"],
+    // Taken out after the lessons were read by someone other than the writer.
+    [
+      "SSH-G7-T2-01-05-Q5",
+      "people held as slaves: no lesson until a teacher has helped to write it",
+    ],
+    ["SSH-G7-T3-01-05-Q2", "people robbed of their land: as above"],
+    ["SSH-G7-T3-01-05-Q3", "as above"],
+    ["SSH-G7-T3-01-05-Q5", "as above"],
+    ["SSH-G7-T3-01-05-Q8", "as above"],
+    ["SSH-G7-T3-01-08-Q1", "as above"],
+    ["SSH-G4-T4-01-03-Q4", "the air does not carry a radio wave"],
+    ["TECH-G7-T3-01-02-Q4", "a permanent magnet pulls without a current"],
   ])("leaves %s alone: %s", (id) => {
     expect(at(id).length).toBe(2);
     for (const q of at(id)) expect(isSkill(wordKind(q))).toBe(false);
@@ -93,6 +116,9 @@ describe("questions of the other subjects that share a way of thinking", () => {
       ["EMS-G7-T1-03-02-Q3", "EMS-G7-T1-03-02-Q1"],
       ["EMS-G7-T1-03-02-Q5", "EMS-G7-T1-03-02-Q1"],
       ["LS-G1-T1-03-04-Q2", "LS-G1-T1-03-04-Q1"],
+      ["LS-G4-T1-04-03-Q2", "CAMUSIC-G7-T1-01-01-Q6"],
+      ["LS-G5-T1-04-03-Q1", "CAMUSIC-G7-T1-01-01-Q6"],
+      ["LS-G4-T4-11-01-Q3", "CAMUSIC-G7-T1-01-01-Q1"],
     ]) {
       expect(at(own).map(wordKind)).toEqual(at(usual).map(wordKind));
       for (const i of [0, 1]) {
@@ -116,6 +142,18 @@ describe("questions of the other subjects that share a way of thinking", () => {
       for (const q of at(id)) {
         expect(wordKind(q), id).toBe(kind);
         expect(lessonsFor(q)[0]?.another, id).toBeTruthy();
+      }
+  });
+
+  it("shows no note shorter than a quaver, and no quarter of a beat, in Grades 4 to 6", () => {
+    const notes = helped.filter((q) => wordKind(q) === "sub-note-beats" && q.subject === "LS");
+    expect(new Set(notes.map((q) => q.id)).size).toBe(11);
+    for (const q of notes)
+      for (const l of lessonsFor(q)) {
+        expect(JSON.stringify(l), q.id).not.toMatch(
+          /semiquaver|sestiende|two flags|twee vlaggies|¼/i,
+        );
+        expect(l.another, q.id).toBeTruthy();
       }
   });
 

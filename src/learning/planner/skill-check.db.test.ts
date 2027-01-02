@@ -17,12 +17,13 @@ import { resetConfigForTests } from "@/lib/config";
 import { setClassTopic } from "@/lib/class-topics";
 import { startMemory } from "@/practice/activities";
 import { HOW_TO_KINDS } from "@/practice/how-to";
-import { kindOf, startWithLesson } from "@/practice/lesson-first";
+import { askedSkill, kindOf, SKILL_SUBJECTS, startWithLesson } from "@/practice/lesson-first";
 import { seededRng } from "@/practice/numbers";
 import { practiceView, questionsForTopics, submitHelp } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
 import { startOwnPractice } from "@/practice/todays-holds";
 import * as unseen from "@/practice/unseen";
+import { openWordLesson } from "@/practice/words/open";
 import {
   askable,
   check,
@@ -799,6 +800,59 @@ describe("switch off: identical; switch on: identical where the step does not be
         if (k < 3 || n === 2) expect(await everything(f, topicId, n)).toEqual(off);
       }
     }
+  });
+});
+
+describe("a kind whose lessons differ for each side", () => {
+  const subjects = SKILL_SUBJECTS as string[];
+  const SUBJECT = "ENGFAL";
+  afterEach(() => {
+    subjects.splice(0, subjects.length, "MATH");
+  });
+  /** "he, she" or "his, her": one kind, two lessons (words/kinds.ts, askedSide). */
+  const questionsOf = async (f: Family) => {
+    const { id: topicId } = await db.topic.findFirstOrThrow({
+      where: {
+        objectives: { some: { questions: { some: { authoredKey: "ENGFAL-G3-T4-07-03-Q1" } } } },
+      },
+    });
+    const all4 = await questionsForTopics(db, f.child, [topicId], true);
+    return { topicId, all: all4.filter((q) => kindOf(q, SUBJECT, f.child) === "who-word") };
+  };
+
+  it("the check after a lesson asks the side that lesson taught, and no other", async () => {
+    subjects.push(SUBJECT);
+    // Afrikaans at home, so English is the additional language.
+    const f = await family(db, 3, "af");
+    const { topicId, all: both } = await questionsOf(f);
+    const side = (id: string) =>
+      askedSkill(
+        both.find((q) => q.id === id)!,
+        SUBJECT,
+        f.child,
+      );
+    const sides = new Set(both.map((q) => side(q.id)));
+    expect([...sides].sort()).toEqual(["who-word#he-his", "who-word#own"]);
+    const like = both.find((q) => side(q.id) === "who-word#own")!.id;
+    const opts = { ...drafts, now: day(1), rng: seededRng(4), size: 5 as const, like };
+    const id = (await startWithLesson(db, f.child, topicId, opts))!;
+    expect(await openWordLesson(db, f.child.id, id, { drafts: true })).not.toBeNull();
+    await play(db, f, id, all, day(1));
+    const checked = (await startSkillCheck(db, f.child, topicId, { ...drafts, now: day(2) }))!;
+    const { items, skillCheck } = await planOf(db, checked);
+    expect(skillCheck).toMatchObject({ kind: "who-word#own", step: "alone" });
+    expect(items.map((i) => side(i.questionId))).toEqual(Array(5).fill("who-word#own"));
+  });
+
+  it("another subject, or the switch off: the kind alone, as before", async () => {
+    const f = await family(db, 3, "af");
+    const { all: both } = await questionsOf(f);
+    const names = () => [...new Set(both.map((q) => askedSkill(q, SUBJECT, f.child)))];
+    expect(names()).toEqual(["who-word"]);
+    subjects.push(SUBJECT);
+    expect(names()).toHaveLength(2);
+    switchTo(false);
+    expect(names()).toEqual(["who-word"]);
   });
 });
 

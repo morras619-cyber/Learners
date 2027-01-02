@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade4.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-281 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+299 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28b: English Home Language Grade 4, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2475,6 +2475,71 @@ The gap is shown as `___`.
 | Why (after answering)            | True. The proverb is not really about birds. It means that if you start early, you have a better chance of success. |
 | Mix-up if false: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                                         |
 
+### ENGHL-G4-T2-04-02-Q9: Word bank
+
+|                          | English                                                     |
+| ------------------------ | ----------------------------------------------------------- |
+| Question                 | Last Thursday our hen ___ three eggs.                       |
+| Option a                 | will lay                                                    |
+| Option b ✔               | laid                                                        |
+| Option c                 | lays                                                        |
+| Answer                   | laid                                                        |
+| Hint                     | Is last Thursday over, or must it still come?               |
+| Why (after answering)    | Last Thursday is over. The past form of 'lay' is 'laid'.    |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T2-04-02-Q10: Word bank
+
+|                          | English                                                     |
+| ------------------------ | ----------------------------------------------------------- |
+| Question                 | Last year my cousins ___ on a farm.                         |
+| Option a ✔               | lived                                                       |
+| Option b                 | live                                                        |
+| Option c                 | will live                                                   |
+| Answer                   | lived                                                       |
+| Hint                     | Which two words tell you the time?                          |
+| Why (after answering)    | Last year is over. 'Live' is a regular verb: 'lived'.       |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T2-04-02-Q11: Word bank
+
+|                          | English                                                            |
+| ------------------------ | ------------------------------------------------------------------ |
+| Question                 | Yesterday Farouk ___ his drum to the music room.                   |
+| Option a                 | takes                                                              |
+| Option b                 | taked                                                              |
+| Option c                 | will take                                                          |
+| Option d ✔               | took                                                               |
+| Answer                   | took                                                               |
+| Hint                     | The day is over. Is this a verb that takes -ed?                    |
+| Why (after answering)    | 'Yesterday' is over. 'Take' is irregular: its past form is 'took'. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.        |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.        |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T2-04-02-Q12: Word bank
+
+|                              | English                                                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Question                     | Next month Uncle Dan ___ his old bakkie.                                                                        |
+| Option a ✔                   | will sell                                                                                                       |
+| Option b                     | sold                                                                                                            |
+| Option c                     | selling                                                                                                         |
+| Answer                       | will sell                                                                                                       |
+| Hint                         | Does he still have the bakkie today? Look at the time words.                                                    |
+| Why (after answering)        | Next month still has to come. The future tense is 'will' and the plain verb: 'will sell'.                       |
+| Mix-up if b: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                     |
+| Mix-up if c: VERB_FORM_MIXED | Uses a verb form that does not fit, such as adding -ed to an irregular verb or using -ing with no helping verb. |
+
+The gap is shown as `___`.
+
 ## ENGHL-G4-T2-04-03
 
 ### ENGHL-G4-T2-04-03-Q1: Choose one
@@ -2710,6 +2775,38 @@ The gap is shown as `___`.
 | Answer                | maize → mango → melon → mud                                                                                                                                  |
 | Hint                  | When the first two letters are the same, look at the third letter.                                                                                           |
 | Why (after answering) | The second letters are a, a, e and u. 'Maize' and 'mango' both start with 'ma', so look at the third letter: i comes before n. So: maize, mango, melon, mud. |
+
+### ENGHL-G4-T2-04-04-Q9: Word bank
+
+|                              | English                                                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Question                     | Next week the cleaners ___ all the windows.                                                                     |
+| Option a                     | washed                                                                                                          |
+| Option b ✔                   | will wash                                                                                                       |
+| Option c                     | washing                                                                                                         |
+| Answer                       | will wash                                                                                                       |
+| Hint                         | Are the windows clean already, or must it still happen?                                                         |
+| Why (after answering)        | Next week still has to come. We use 'will' and the plain verb: 'will wash'.                                     |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                     |
+| Mix-up if c: VERB_FORM_MIXED | Uses a verb form that does not fit, such as adding -ed to an irregular verb or using -ing with no helping verb. |
+
+The gap is shown as `___`.
+
+### ENGHL-G4-T2-04-04-Q10: Word bank
+
+|                              | English                                                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Question                     | Tomorrow Naledi ___ her speech to the class.                                                                    |
+| Option a                     | gave                                                                                                            |
+| Option b                     | giving                                                                                                          |
+| Option c ✔                   | will give                                                                                                       |
+| Answer                       | will give                                                                                                       |
+| Hint                         | Has the class heard the speech yet?                                                                             |
+| Why (after answering)        | 'Tomorrow' is in the future, so we use 'will' and the plain verb: 'will give'.                                  |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                     |
+| Mix-up if b: VERB_FORM_MIXED | Uses a verb form that does not fit, such as adding -ed to an irregular verb or using -ing with no helping verb. |
+
+The gap is shown as `___`.
 
 ## ENGHL-G4-T3-02-01
 
@@ -3321,6 +3418,66 @@ The gap is shown as `___`.
 | Why (after answering)                | True. Months are names, so they start with a capital letter: April, May, June.                                 |
 | Mix-up if false: CAPITAL_LETTER_RULE | Leaves out a capital letter that a name, place, day or sentence start needs, or adds one where none is needed. |
 
+### ENGHL-G4-T3-04-01-Q9: Choose one
+
+|                                  | English                                                                                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                         | Choose the complex sentence.                                                                              |
+| Option a ✔                       | Although the hill was steep, Palesa did not stop.                                                         |
+| Option b                         | Palesa rested for a while at the top of the hill.                                                         |
+| Option c                         | The hill was steep, but Palesa was strong.                                                                |
+| Option d                         | Palesa rode up the steep hill in the pouring rain.                                                        |
+| Answer                           | Although the hill was steep, Palesa did not stop.                                                         |
+| Hint                             | Split each sentence at its joining word. Can both parts stand alone?                                      |
+| Why (after answering)            | 'Although the hill was steep' cannot stand alone. It leans on the other part, so the sentence is complex. |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.         |
+| Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.         |
+| Mix-up if d: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.         |
+
+### ENGHL-G4-T3-04-01-Q10: Choose one
+
+|                                  | English                                                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                         | Choose the simple sentence.                                                                              |
+| Option a                         | Grandmother smiles when she uses her best cups.                                                          |
+| Option b                         | The cups are old, but they are still beautiful.                                                          |
+| Option c ✔                       | Grandmother keeps her best cups in a tall cupboard.                                                      |
+| Option d                         | Because the cups are old, we wash them carefully.                                                        |
+| Answer                           | Grandmother keeps her best cups in a tall cupboard.                                                      |
+| Hint                             | Look for the one that cannot be cut into two parts with a verb in each.                                  |
+| Why (after answering)            | 'Keeps' is the only verb, so there is one part. Each of the other sentences has two verbs and two parts. |
+| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.        |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.        |
+| Mix-up if d: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.        |
+
+### ENGHL-G4-T3-04-01-Q11: Choose one
+
+|                              | English                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                     | What is the root word in 'careless'?                                                                         |
+| Option a                     | less                                                                                                         |
+| Option b                     | car                                                                                                          |
+| Option c ✔                   | care                                                                                                         |
+| Answer                       | care                                                                                                         |
+| Hint                         | Take off the ending. What is left must still fit the meaning.                                                |
+| Why (after answering)        | Take off '-less' and 'care' is left. Someone who is careless takes no care. A car has nothing to do with it. |
+| Mix-up if a: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).                                                        |
+
+### ENGHL-G4-T3-04-01-Q12: Choose one
+
+|                              | English                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- |
+| Question                     | What is the root word in 'unfairly'?                                                              |
+| Option a                     | unfair                                                                                            |
+| Option b ✔                   | fair                                                                                              |
+| Option c                     | air                                                                                               |
+| Option d                     | fairly                                                                                            |
+| Answer                       | fair                                                                                              |
+| Hint                         | There is a piece in front and a piece at the back.                                                |
+| Why (after answering)        | Take off 'un-' and '-ly', and 'fair' is left. 'Air' is a real word, but its meaning does not fit. |
+| Mix-up if a: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).                                             |
+| Mix-up if d: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).                                             |
+
 ## ENGHL-G4-T3-04-02
 
 ### ENGHL-G4-T3-04-02-Q1: Choose one
@@ -3458,6 +3615,31 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGHL-G4-T3-04-02-Q10: True or false
+
+|                                      | English                                                                                            |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Question                             | True or false: 'The guard opened the gate after he had checked our tickets' is a complex sentence. |
+| Answer                               | True                                                                                               |
+| Hint                                 | Cover the first five words. Is what is left a finished sentence?                                   |
+| Why (after answering)                | 'After he had checked our tickets' has a verb but cannot stand alone. It leans on the main part.   |
+| Mix-up if false: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.  |
+
+### ENGHL-G4-T3-04-02-Q11: Choose one
+
+|                                  | English                                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Question                         | Which of these is a complex sentence?                                                                   |
+| Option a                         | The frogs in our garden became quiet at sunrise.                                                        |
+| Option b                         | The frogs stopped, so the garden was still.                                                             |
+| Option c                         | Quiet frogs in the still garden.                                                                        |
+| Option d ✔                       | The frogs stopped as soon as the sun rose.                                                              |
+| Answer                           | The frogs stopped as soon as the sun rose.                                                              |
+| Hint                             | First find the sentences with two verbs. Then test each part alone.                                     |
+| Why (after answering)            | 'As soon as the sun rose' cannot stand alone. It needs 'The frogs stopped', so the sentence is complex. |
+| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.       |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.       |
+
 ## ENGHL-G4-T3-04-03
 
 ### ENGHL-G4-T3-04-03-Q1: Choose one
@@ -3569,6 +3751,44 @@ The gap is shown as `___`.
 | Hint                              | What usually comes after a colon?                                                                                                   |
 | Why (after answering)             | False. A colon comes before a list or an explanation, not in the middle of a short idea. The sentence should be: I need to go home. |
 | Mix-up if true: PUNCTUATION_MIXED | Uses or places a punctuation mark that does a different job from the one the sentence needs.                                        |
+
+### ENGHL-G4-T3-04-03-Q9: True or false
+
+|                                     | English                                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Question                            | True or false: 'The old bridge near the mill shakes in a strong wind' is a complex sentence.                  |
+| Answer                              | False                                                                                                         |
+| Hint                                | How many verbs are there? Length does not count.                                                              |
+| Why (after answering)               | There is one verb, 'shakes'. 'Near the mill' and 'in a strong wind' have no verbs, so the sentence is simple. |
+| Mix-up if true: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex.             |
+
+### ENGHL-G4-T3-04-03-Q10: Choose one
+
+|                              | English                                                   |
+| ---------------------------- | --------------------------------------------------------- |
+| Question                     | What is the stem of 'darkness'?                           |
+| Option a ✔                   | dark                                                      |
+| Option b                     | ness                                                      |
+| Option c                     | ark                                                       |
+| Answer                       | dark                                                      |
+| Hint                         | Which piece was added to make the long word?              |
+| Why (after answering)        | '-ness' was added to 'dark'. Darkness is when it is dark. |
+| Mix-up if b: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).     |
+
+### ENGHL-G4-T3-04-03-Q11: Choose one
+
+|                              | English                                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| Question                     | What is the stem of 'painters'?                                                                 |
+| Option a                     | painter                                                                                         |
+| Option b                     | pain                                                                                            |
+| Option c                     | ers                                                                                             |
+| Option d ✔                   | paint                                                                                           |
+| Answer                       | paint                                                                                           |
+| Hint                         | Cut more than once. Check the meaning after each cut.                                           |
+| Why (after answering)        | Take off '-s', then '-er'. 'Paint' is left, and painters paint. A pain is something that hurts. |
+| Mix-up if a: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).                                           |
+| Mix-up if c: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).                                           |
 
 ## ENGHL-G4-T3-04-04
 
@@ -3723,6 +3943,16 @@ The gap is shown as `___`.
 | Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked.            |
 
 The gap is shown as `___`.
+
+### ENGHL-G4-T3-04-04-Q11: True or false
+
+|                                      | English                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Question                             | True or false: 'The baker and his daughter open the shop at dawn' is a simple sentence.           |
+| Answer                               | True                                                                                              |
+| Hint                                 | The word 'and' can join two people or two sentences. What does it join here?                      |
+| Why (after answering)                | 'And' joins two people, not two sentences. There is one verb, 'open', so the sentence is simple.  |
+| Mix-up if false: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple and complex. |
 
 ## ENGHL-G4-T3-04-05
 
@@ -3879,6 +4109,34 @@ The gap is shown as `___`.
 | Mix-up if b: CONJUNCTION_MEANING | Picks a joining word (conjunction) whose meaning does not fit how the two ideas are linked. |
 
 The gap is shown as `___`.
+
+### ENGHL-G4-T3-04-05-Q11: Choose one
+
+|                              | English                                                                     |
+| ---------------------------- | --------------------------------------------------------------------------- |
+| Question                     | What is the stem of 'quickly'?                                              |
+| Option a                     | ly                                                                          |
+| Option b ✔                   | quick                                                                       |
+| Option c                     | kly                                                                         |
+| Answer                       | quick                                                                       |
+| Hint                         | Which ending tells how something is done? Take it off.                      |
+| Why (after answering)        | Take off '-ly' and 'quick' is left. To do something quickly is to be quick. |
+| Mix-up if a: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).                       |
+
+### ENGHL-G4-T3-04-05-Q12: Choose one
+
+|                              | English                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| Question                     | What is the stem of 'unopened'?                                                |
+| Option a                     | opened                                                                         |
+| Option b                     | unopen                                                                         |
+| Option c ✔                   | open                                                                           |
+| Option d                     | pen                                                                            |
+| Answer                       | open                                                                           |
+| Hint                         | Peel off the front and the end. Keep the word that still has the same idea.    |
+| Why (after answering)        | Take off 'un-' and '-ed', and 'open' is left. A pen has nothing to do with it. |
+| Mix-up if a: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).                          |
+| Mix-up if b: WORD_PART_MIXED | Mixes up a prefix, a suffix and the stem (root word).                          |
 
 ## ENGHL-G4-T4-02-01
 

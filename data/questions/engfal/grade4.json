@@ -2974,6 +2974,92 @@
       }
     },
     {
+      "id": "ENGFAL-G4-T2-04-02-Q9",
+      "objective": "ENGFAL-G4-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday I ___ my orange with Pule.",
+        "options": {
+          "a": "share",
+          "b": "will share",
+          "c": "shared"
+        },
+        "hint": "Which word tells you when? Is it over?",
+        "why": "'Yesterday' is over. 'Share' gets -d in the past: 'shared'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T2-04-02-Q10",
+      "objective": "ENGFAL-G4-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last week the cat ___ on the roof.",
+        "options": {
+          "a": "slept",
+          "b": "sleeps",
+          "c": "sleeped",
+          "d": "will sleep"
+        },
+        "hint": "Last week is over. Does this verb take -ed?",
+        "why": "'Sleep' has its own past form: 'slept'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "VERB_FORM_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T2-04-02-Q11",
+      "objective": "ENGFAL-G4-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last night we ___ a strange noise outside.",
+        "options": {
+          "a": "hear",
+          "b": "heared",
+          "c": "will hear",
+          "d": "heard"
+        },
+        "hint": "Is last night over? Think of the special past form.",
+        "why": "Last night is over. The past form of 'hear' is 'heard'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "VERB_FORM_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T2-04-02-Q12",
+      "objective": "ENGFAL-G4-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last Friday Bongani ___ home in the rain.",
+        "options": {
+          "a": "runs",
+          "b": "ran",
+          "c": "runned",
+          "d": "will run"
+        },
+        "hint": "Find the time words. Then say the verb for a day that is over.",
+        "why": "Last Friday is over. 'Run' changes inside: 'ran'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "VERB_FORM_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G4-T2-04-03-Q1",
       "objective": "ENGFAL-G4-T2-04-03",
       "format": "choose_one",
@@ -3291,6 +3377,66 @@
         "a": "SENTENCE_TYPE_MIXED",
         "b": "SENTENCE_TYPE_MIXED",
         "c": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T2-04-04-Q9",
+      "objective": "ENGFAL-G4-T2-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Next week the farmer ___ his mealies.",
+        "options": {
+          "a": "will plant",
+          "b": "planted",
+          "c": "planting"
+        },
+        "hint": "Are the seeds in the ground already?",
+        "why": "Next week still has to come. We use 'will' and the plain verb: 'will plant'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T2-04-04-Q10",
+      "objective": "ENGFAL-G4-T2-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Tomorrow Dad ___ bread for the school sale.",
+        "options": {
+          "a": "baked",
+          "b": "baking",
+          "c": "will bake"
+        },
+        "hint": "Must the day still come, or is it over?",
+        "why": "'Tomorrow' is in the future. We say 'will' and the plain verb: 'will bake'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T2-04-04-Q11",
+      "objective": "ENGFAL-G4-T2-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Next Sunday the children ___ in the big park.",
+        "options": {
+          "a": "played",
+          "b": "will play",
+          "c": "playing"
+        },
+        "hint": "Look at the word 'next'. Is that Sunday over?",
+        "why": "Next Sunday still has to come, so we say 'will play'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "VERB_FORM_MIXED"
       }
     },
     {
@@ -4108,6 +4254,40 @@
       }
     },
     {
+      "id": "ENGFAL-G4-T3-04-01-Q9",
+      "objective": "ENGFAL-G4-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Choose the complex sentence.",
+        "options": {
+          "a": "We ate our bread under a big green tree.",
+          "b": "When the bell rang, we packed our books.",
+          "c": "The girls sang and the boys danced.",
+          "d": "After lunch we read a story in class."
+        },
+        "hint": "Cut each sentence into parts. Look for a part that waits for more.",
+        "why": "'When the bell rang' cannot stand alone: you wait for more. So the sentence is complex."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-01-Q10",
+      "objective": "ENGFAL-G4-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Choose the simple sentence.",
+        "options": {
+          "a": "The boat stopped because the river was low.",
+          "b": "We waved when the boat came back.",
+          "c": "The river was wide, but the boat was fast.",
+          "d": "The small boat went slowly down the river."
+        },
+        "hint": "Count the verbs in each sentence.",
+        "why": "'Went' is the only verb, so there is only one part. The other sentences have two parts."
+      },
+      "answer": "d"
+    },
+    {
       "id": "ENGFAL-G4-T3-04-02-Q1",
       "objective": "ENGFAL-G4-T3-04-02",
       "format": "choose_one",
@@ -4261,6 +4441,68 @@
         "a": "CONJUNCTION_MEANING",
         "b": "CONJUNCTION_MEANING",
         "c": "INCOMPLETE_SENTENCE"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-02-Q9",
+      "objective": "ENGFAL-G4-T3-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'The children waited inside until the storm passed' is a complex sentence.",
+        "hint": "Say each part alone. Does one of them wait for more?",
+        "why": "'Until the storm passed' cannot stand alone. It leans on 'The children waited inside'."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-02-Q10",
+      "objective": "ENGFAL-G4-T3-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'My uncle sells fruit at the station every morning' is a complex sentence.",
+        "hint": "A long sentence can have only one part. How many verbs do you see?",
+        "why": "There is one verb, 'sells', and no second part. So it is a simple sentence."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-02-Q11",
+      "objective": "ENGFAL-G4-T3-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Sindi smiled ___ her team had won.",
+        "options": {
+          "a": "or",
+          "b": "because",
+          "c": "so"
+        },
+        "hint": "Ask 'why?' after the first part. What does the second part do?",
+        "why": "The second part gives the reason for the smile. 'Because' brings a reason."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "c": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-02-Q12",
+      "objective": "ENGFAL-G4-T3-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The children ran inside ___ it started to rain.",
+        "options": {
+          "a": "because",
+          "b": "but",
+          "c": "or"
+        },
+        "hint": "Does the second part surprise you, or does it explain the first part?",
+        "why": "The rain explains why they ran. 'Because' brings that reason."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CONJUNCTION_MEANING",
+        "c": "CONJUNCTION_MEANING"
       }
     },
     {
@@ -4420,6 +4662,23 @@
         "b": "WORD_MEANING_MIXED",
         "d": "WORD_MEANING_MIXED"
       }
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-03-Q9",
+      "objective": "ENGFAL-G4-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a complex sentence?",
+        "options": {
+          "a": "Mrs Mabaso locked the door at five o'clock.",
+          "b": "Mrs Mabaso locked up, and Tim closed the gate.",
+          "c": "Before she left, Mrs Mabaso locked the door.",
+          "d": "The big wooden door of the shop was locked."
+        },
+        "hint": "Find two verbs first. Then see if one part needs the other.",
+        "why": "'Before she left' cannot stand alone. It needs 'Mrs Mabaso locked the door', so the sentence is complex."
+      },
+      "answer": "c"
     },
     {
       "id": "ENGFAL-G4-T3-04-04-Q1",
@@ -4586,6 +4845,57 @@
       }
     },
     {
+      "id": "ENGFAL-G4-T3-04-04-Q9",
+      "objective": "ENGFAL-G4-T3-04-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'The sleepy cat on the wall looked at the birds' is a simple sentence.",
+        "hint": "Do not count the words. Count the verbs.",
+        "why": "There is one verb, 'looked'. 'On the wall' has no verb, so it is not a second part."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-04-Q10",
+      "objective": "ENGFAL-G4-T3-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I wanted to phone you, ___ I did not have your number.",
+        "options": {
+          "a": "because",
+          "b": "or",
+          "c": "but"
+        },
+        "hint": "Did the phone call happen? Is that what you expect after the first part?",
+        "why": "The first part makes you expect a call, but there was none. 'But' shows that difference."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "b": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-04-Q11",
+      "objective": "ENGFAL-G4-T3-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The soup was too hot, ___ we waited for a while.",
+        "options": {
+          "a": "so",
+          "b": "because",
+          "c": "or"
+        },
+        "hint": "Which came first: the hot soup or the waiting?",
+        "why": "The hot soup came first, and the waiting was the result. 'So' brings a result."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CONJUNCTION_MEANING",
+        "c": "CONJUNCTION_MEANING"
+      }
+    },
+    {
       "id": "ENGFAL-G4-T3-04-05-Q1",
       "objective": "ENGFAL-G4-T3-04-05",
       "format": "choose_one",
@@ -4748,6 +5058,46 @@
         "a": "PART_OF_SPEECH_MIXED",
         "c": "PART_OF_SPEECH_MIXED",
         "d": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-05-Q9",
+      "objective": "ENGFAL-G4-T3-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Hold my hand ___ we reach the other side.",
+        "options": {
+          "a": "but",
+          "b": "or",
+          "c": "until"
+        },
+        "hint": "The second part tells how long to do it.",
+        "why": "You hold hands, and you stop when you are on the other side. 'Until' shows when something ends."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "b": "CONJUNCTION_MEANING"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T3-04-05-Q10",
+      "objective": "ENGFAL-G4-T3-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Do you want to sit inside ___ outside?",
+        "options": {
+          "a": "because",
+          "b": "but",
+          "c": "or"
+        },
+        "hint": "How many of the two places can you sit in?",
+        "why": "You can sit in only one place, so there is a choice. 'Or' gives a choice."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MEANING",
+        "b": "CONJUNCTION_MEANING"
       }
     },
     {
@@ -5688,6 +6038,44 @@
       }
     },
     {
+      "id": "ENGFAL-G4-T4-04-02-Q9",
+      "objective": "ENGFAL-G4-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The keys ___ on the kitchen table.",
+        "options": {
+          "a": "is",
+          "b": "am",
+          "c": "are"
+        },
+        "hint": "Is there one key, or are there more?",
+        "why": "'The keys' means more than one, so we say 'are'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SUBJECT_VERB_AGREEMENT"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T4-04-02-Q10",
+      "objective": "ENGFAL-G4-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "This pencil ___ too short for me.",
+        "options": {
+          "a": "is",
+          "b": "are",
+          "c": "am"
+        },
+        "hint": "Count the pencils. Do not look at the word 'me'.",
+        "why": "There is one pencil, so we say 'is'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBJECT_VERB_AGREEMENT"
+      }
+    },
+    {
       "id": "ENGFAL-G4-T4-04-03-Q1",
       "objective": "ENGFAL-G4-T4-04-03",
       "format": "choose_one",
@@ -5845,6 +6233,86 @@
         "a": "PART_OF_SPEECH_MIXED",
         "b": "PART_OF_SPEECH_MIXED",
         "c": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T4-04-03-Q9",
+      "objective": "ENGFAL-G4-T4-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The cat ___ on the warm wall every afternoon.",
+        "options": {
+          "a": "sleep",
+          "b": "sleeps",
+          "c": "sleeping"
+        },
+        "hint": "Say 'it' in the place of 'the cat'.",
+        "why": "One cat: it sleeps. After he, she or it the verb gets an s."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SUBJECT_VERB_AGREEMENT",
+        "c": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T4-04-03-Q10",
+      "objective": "ENGFAL-G4-T4-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Our neighbours ___ vegetables in their yard.",
+        "options": {
+          "a": "grow",
+          "b": "grows",
+          "c": "growing"
+        },
+        "hint": "Is it one neighbour, or more? Use one little word for them.",
+        "why": "'Our neighbours' are more than one: they grow. The verb has no s."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBJECT_VERB_AGREEMENT",
+        "c": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T4-04-03-Q11",
+      "objective": "ENGFAL-G4-T4-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The teacher ___ our names on the board.",
+        "options": {
+          "a": "write",
+          "b": "writing",
+          "c": "writes"
+        },
+        "hint": "How many people stand at the board?",
+        "why": "The teacher is he or she, so the verb gets an s: 'writes'. 'Names' is not who does it."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SUBJECT_VERB_AGREEMENT",
+        "b": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T4-04-03-Q12",
+      "objective": "ENGFAL-G4-T4-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The boys ___ the ball over the net.",
+        "options": {
+          "a": "throws",
+          "b": "throw",
+          "c": "throwing"
+        },
+        "hint": "Say 'they' in the place of 'the boys'.",
+        "why": "'The boys' are more than one: they throw. The s is on 'boys', not on the verb."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SUBJECT_VERB_AGREEMENT",
+        "c": "VERB_FORM_MIXED"
       }
     }
   ],

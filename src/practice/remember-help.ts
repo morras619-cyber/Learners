@@ -9,7 +9,7 @@ import type { Db } from "@/db/client";
 import type { Learner } from "@/diagnosis/checkup";
 import { startMemory } from "./activities";
 import { helpRounds } from "./help-round";
-import { kindOf } from "./lesson-first";
+import { askedSkill } from "./lesson-first";
 import type { PracticeQuestion } from "./session";
 
 /** The questions about what this child's last opened lesson on each part explained, new to them. */
@@ -33,7 +33,7 @@ export async function aboutTheHelp(
     where: { id: questions[0].objective.topicId },
     select: { subject: { select: { code: true } } },
   });
-  const kind = (q: PracticeQuestion) => kindOf(q, subject.code, learner);
+  const kind = (q: PracticeQuestion) => askedSkill(q, subject.code, learner);
   const same = questions.filter((q) => {
     const first = taught.get(q.objectiveId);
     const about = first && kind(first);

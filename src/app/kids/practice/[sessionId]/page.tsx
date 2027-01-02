@@ -59,6 +59,7 @@ import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
 import { SketchActivityTop } from "@/components/sketch/Teaching";
 import { Visit } from "@/components/sketch/Visit";
+import mint from "@/components/kids/mint.module.css";
 import sk from "@/components/sketch/sketch.module.css";
 
 export const metadata: Metadata = { title: "Practice - Wraggies" };
@@ -152,13 +153,16 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     : null;
   // Said for the first time now: what was right, and how each of the others is done.
   const explained = skillEnd ? await explainedNow(getLearnerDb(), learner.id, view.sessionId) : [];
+  const [plain, strong] = getConfig().intelligentHome
+    ? [mint.soft, mint.words]
+    : ["text-zinc-700", "text-[#1b2540]"];
   const explanations = explained.length > 0 && answersAtEnd && (
-    <section data-testid="explained-at-end" className="w-full text-left text-lg text-zinc-700">
-      <h2 className="text-xl font-extrabold text-[#1b2540]">{answersAtEnd.title}</h2>
+    <section data-testid="explained-at-end" className={`w-full text-left text-lg ${plain}`}>
+      <h2 className={`text-xl font-extrabold ${strong}`}>{answersAtEnd.title}</h2>
       <ol className="mt-2 flex flex-col gap-3">
         {explained.map((x) => (
           <li key={x.index} data-right={x.correct}>
-            <p className="font-extrabold text-[#1b2540]">
+            <p className={`font-extrabold ${strong}`}>
               {x.index + 1}. <FractionText text={x.prompt} />
             </p>
             <p>
@@ -167,7 +171,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
             </p>
             {!x.correct && (
               <>
-                <p className="font-bold">
+                <p className={`font-bold ${strong}`}>
                   {t.rightAnswerWas} <FractionText text={x.correctAnswer} />
                 </p>
                 <p>{x.workedStep}</p>
@@ -307,9 +311,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       {passed && (
         <p
           data-testid="mastery-star"
-          className="flex items-center gap-2 text-2xl font-extrabold text-[#8a4b00]"
+          className={`flex items-center gap-2 text-2xl font-extrabold ${sketch ? mint.words : "text-[#8a4b00]"}`}
         >
-          <span aria-hidden className="text-4xl text-[#ffc83d]">
+          <span aria-hidden className={`text-4xl ${sketch ? mint.star : "text-[#ffc83d]"}`}>
             ★
           </span>
           {a.starLabel}
@@ -318,7 +322,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       {equal && (
         <>
           {next && (
-            <p data-testid="next-step" className="text-lg font-semibold text-zinc-700">
+            <p data-testid="next-step" className={`text-lg font-semibold ${mint.words}`}>
               {next.mission}
             </p>
           )}
@@ -351,7 +355,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       )}
       {next && !equal && (
         <div data-testid="next-step" className="flex w-full flex-col items-center gap-2">
-          <p className="text-lg font-semibold text-zinc-700">
+          <p className={`text-lg font-semibold ${mint.words}`}>
             {end.ifMore} {next.mission}
           </p>
           <Link href={linkOf(next)} className={quiet}>
@@ -365,7 +369,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           data-testid="look-again"
           className={sk.quietLinks}
         >
-          <p className="text-lg font-semibold text-zinc-700">{end.mayHelp}</p>
+          <p className={`text-lg font-semibold ${mint.words}`}>{end.mayHelp}</p>
           <button type="submit">{end.lookAgain(words.again)}</button>
         </form>
       )}
@@ -444,7 +448,10 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     </p>
   );
   const lengthLine = view.current && lengthNote && (
-    <p data-testid="round-length" className="text-center text-lg font-semibold text-zinc-700">
+    <p
+      data-testid="round-length"
+      className={`text-center text-lg font-semibold ${sketch ? mint.words : "text-zinc-700"}`}
+    >
       {lengthNote}
     </p>
   );
@@ -453,7 +460,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       <SketchPage calm grades={grades}>
         <CalmSketchLook grades={grades}>
           <div lang={htmlLang(learner.language)} className="contents">
-            {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+            {view.showsDraft && (
+              <div className={mint.notice}>
+                <PrototypeBanner language={toLanguage(learner.language)} />
+              </div>
+            )}
             <SketchActivityTop
               closeHref={closeHref}
               closeLabel={t.close}
@@ -470,7 +481,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
               )}
               {lengthLine}
               {view.current && answersAtEnd && (
-                <p className="text-center text-lg font-semibold text-zinc-700">
+                <p className={`text-center text-lg font-semibold ${mint.words}`}>
                   {answersAtEnd.later}
                 </p>
               )}
@@ -487,19 +498,19 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                     size={grades === "senior" ? "sm" : "md"}
                   />
                   <p className="text-3xl font-black">{finishTitle}</p>
-                  <h1 className="text-2xl font-extrabold text-[#1b2540]">{score}</h1>
+                  <h1 className={`text-2xl ${mint.name} ${mint.words}`}>{score}</h1>
                   {worked.length > 0 && (
-                    <p data-testid="worked-on" className="text-lg font-semibold text-zinc-700">
+                    <p data-testid="worked-on" className={`text-lg font-semibold ${mint.words}`}>
                       {end.workedOn} {worked.map((t) => topicName(t.title)).join("; ")}
                     </p>
                   )}
                   {finishLines.map((l) => (
-                    <p key={l} className="text-xl font-semibold text-zinc-700">
+                    <p key={l} className={`text-xl font-semibold ${mint.words}`}>
                       {l}
                     </p>
                   ))}
                   {explanations}
-                  <p data-testid="good-stop" className="text-lg font-semibold text-zinc-700">
+                  <p data-testid="good-stop" className={`text-lg font-semibold ${mint.words}`}>
                     {equal ? end.choose : end.goodStop}
                   </p>
                   <div className="mt-2 flex w-full flex-col gap-3">{finishActions}</div>

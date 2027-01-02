@@ -104,7 +104,7 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
   "Tamatie, tandepasta, petroleumjellie: drie groepe. Hoe sorteer jy hulle?": [
     tell(
       "Nog 'n manier: loop met drie bokse deur 'n huis.",
-      "kombuis: goed soos suurlemoen → boks 1, sure",
+      "kombuis: goed soos suurmelk → boks 1, sure",
       "onder die wasbak: goed soos seep → boks 2, basisse",
       "wat soos geen van die twee is nie → boks 3, neutraal",
     ),
@@ -114,11 +114,11 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
         true,
         "Ja. As in water is 'n basis, soos seep. Dit kan jou vel brand: los dit vir grootmense.",
       ),
-      card("die een met suurlemoen", false, "As is nie suur kos nie. Waarvoor gebruik hulle dit?"),
+      card("die een met suurmelk", false, "As is nie suur kos nie. Waarvoor gebruik hulle dit?"),
     ]),
-    tryOut("Jy kry 'n nartjie. Dit is soet, maar ook so 'n bietjie skerp. Watter boks?", [
-      card("die een met suurlemoen", true, "Ja. Dit is familie van die suurlemoen, soet of nie."),
-      card("die derde boks", false, "Dink aan sy familie. Watter vrug is soos 'n nartjie?"),
+    tryOut("Jy kry 'n grenadella. Dit is soet, maar ook so 'n bietjie skerp. Watter boks?", [
+      card("die een met suurmelk", true, "Ja. Soet of nie, dit is 'n skerp vrug."),
+      card("die derde boks", false, "Dink aan die smaak. Is daar niks skerps in nie?"),
     ]),
     tell("Nou loop jy met die drie bokse deur jou vraag. Moet nooit 'n skoonmaakmiddel proe nie!"),
   ],
@@ -144,9 +144,9 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       "agteruit → het dit geleef, of aan iets lewends behoort?",
       "vorentoe → kan dit nog groei of uitbroei?",
     ),
-    tryOut("Speel die film van 'n houtliniaal agteruit. Wat sien jy?", [
-      card("'n boom in 'n bos", true, "Ja. Dit was dus eers deel van iets wat leef."),
-      card("'n liniaal in 'n myn", false, "Niemand grawe hout uit nie. Waar kom dit vandaan?"),
+    tryOut("Speel die film van 'n wolsokkie agteruit. Wat sien jy?", [
+      card("'n skaap in die veld", true, "Ja. Dit was dus eers deel van iets wat leef."),
+      card("'n sokkie in 'n myn", false, "Niemand grawe wol uit nie. Waar kom dit vandaan?"),
     ]),
     tryOut("Speel die film van 'n sonneblompit vorentoe, met reën. Wat sien jy?", [
       card("'n groen spruitjie", true, "Ja. Dit het net gewag. Dit leef nog."),
@@ -208,11 +208,11 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       "Gemaak soos: 'n harde dop / pale en stokke",
       "Vir wie, en is dit groot genoeg?",
     ),
-    tryOut("Jy staan voor 'n hondehok met 'n sinkdak. Wat skryf jy op reël 1?", [
-      card("'n mens", true, "Ja. Geen hond kan saag en kap nie. Mensgemaak."),
-      card("'n dier", false, "Wie het die hamer vasgehou? Die hond bly net daar."),
+    tryOut("Jy staan voor 'n varkhok met 'n sinkdak. Wat skryf jy op reël 1?", [
+      card("'n mens", true, "Ja. Geen vark kan saag en kap nie. Mensgemaak."),
+      card("'n dier", false, "Wie het die hamer vasgehou? Die vark bly net daar."),
     ]),
-    tryOut("Sou 'n koei in daardie hok kon slaap? Wat skryf jy op reël 3?", [
+    tryOut("Sou 'n koei in daardie varkhok kon slaap? Wat skryf jy op reël 3?", [
       card("Nee, heeltemal te klein", true, "Ja. Elke dier het 'n grootte nodig wat pas."),
       card("Ja, dit het 'n dak", false, "Probeer die koei daarin stoot. Wat sit vas?"),
     ]),

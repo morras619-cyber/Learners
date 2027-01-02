@@ -4911,6 +4911,85 @@
       }
     },
     {
+      "id": "AFRFAL-G7-T3-04-04-Q9",
+      "objective": "AFRFAL-G7-T3-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "'Dit is my beurt,' sê Ruan. 'Hierdie beurt is ___.'",
+        "options": {
+          "a": "ek",
+          "b": "myne",
+          "c": "my"
+        },
+        "hint": "Kom daar nog 'n woord ná die gaping?",
+        "why": "'Myne' kan alleen staan. Dit beteken: my beurt."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T3-04-04-Q10",
+      "objective": "AFRFAL-G7-T3-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Tannie Rosa soek ___ leesbril in die kombuis.",
+        "options": {
+          "a": "hare",
+          "b": "dit",
+          "c": "haar"
+        },
+        "hint": "Kyk na die woord ná die gaping. Watter vorm staan voor 'n ding?",
+        "why": "'Haar' staan voor die ding: haar leesbril. 'Hare' staan alleen."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T3-04-04-Q11",
+      "objective": "AFRFAL-G7-T3-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Hierdie handskoene pas my nie. Is die handskoene ___, Pieter?",
+        "options": {
+          "a": "joune",
+          "b": "jou",
+          "c": "jy"
+        },
+        "hint": "Die vraag is of die handskoene aan Pieter behoort. Staan daar 'n ding ná die gaping?",
+        "why": "'Joune' staan alleen. Dit beteken: jou handskoene."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T3-04-04-Q12",
+      "objective": "AFRFAL-G7-T3-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Meneer Adams blaas ___ fluitjie.",
+        "options": {
+          "a": "hy",
+          "b": "hom",
+          "c": "sy"
+        },
+        "hint": "Wie se fluitjie is dit? Watter woord kan voor 'fluitjie' staan?",
+        "why": "'Sy' wys hier dat die fluitjie aan meneer Adams behoort."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PRONOUN_MIXED",
+        "b": "PRONOUN_MIXED"
+      }
+    },
+    {
       "id": "AFRFAL-G7-T3-04-05-Q1",
       "objective": "AFRFAL-G7-T3-04-05",
       "format": "word_bank",
@@ -5053,6 +5132,66 @@
       "answer": "true",
       "mixUps": {
         "false": "SYNONYM_ANTONYM_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T3-04-05-Q9",
+      "objective": "AFRFAL-G7-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die rooi sambreel is Zanele s'n. Die blou een is ook ___.",
+        "options": {
+          "a": "haar",
+          "b": "hare",
+          "c": "hy"
+        },
+        "hint": "Die tweede sin eindig by die gaping. Watter vorm kan alleen staan?",
+        "why": "'Hare' beteken hier: Zanele se sambreel. 'Haar' het nog 'n ding nodig."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T3-04-05-Q10",
+      "objective": "AFRFAL-G7-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Thandeka roep: 'Chris, ___ skoenveter is los!'",
+        "options": {
+          "a": "jou",
+          "b": "joune",
+          "c": "jy"
+        },
+        "hint": "Thandeka praat met Chris. Wat staan ná die gaping?",
+        "why": "'Jou' staan voor die ding: jou skoenveter."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T3-04-05-Q11",
+      "objective": "AFRFAL-G7-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Meneer Botha het die boot self gebou. Nou is die boot ___.",
+        "options": {
+          "a": "hy",
+          "b": "hom",
+          "c": "syne"
+        },
+        "hint": "Aan wie behoort die boot? Kom daar nog 'n ding ná die gaping?",
+        "why": "'Syne' kan alleen staan. Dit beteken: sy boot."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PRONOUN_MIXED",
+        "b": "PRONOUN_MIXED"
       }
     },
     {
@@ -6407,6 +6546,65 @@
       }
     },
     {
+      "id": "AFRFAL-G7-T4-04-03-Q12",
+      "objective": "AFRFAL-G7-T4-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die skip sal Kaapstad toe vaar.' Watter sin is in die vraagvorm?",
+        "options": {
+          "a": "Sal die skip Kaapstad toe vaar?",
+          "b": "Sal vaar die skip Kaapstad toe?",
+          "c": "Die skip Kaapstad toe sal vaar?",
+          "d": "Sal die skip Kaapstad toe vaar."
+        },
+        "hint": "Daar is twee werkwoorde. Watter een skuif? Kyk ook na die teken.",
+        "why": "'Sal' kom na voor en 'vaar' bly aan die einde. Dan kom die vraagteken."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "c": "WORD_ORDER",
+        "d": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-03-Q13",
+      "objective": "AFRFAL-G7-T4-04-03",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "jy",
+          "b": "hierdie sous?",
+          "c": "Hoe",
+          "d": "maak"
+        },
+        "hint": "Die vraagwoord kom eerste. Watter woord volg dan?",
+        "why": "Ná 'hoe' kom die werkwoord, en dan 'jy': Hoe maak jy hierdie sous?"
+      },
+      "answer": ["c", "d", "a", "b"]
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-03-Q14",
+      "objective": "AFRFAL-G7-T4-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Die antwoord is: 'In Julie.' Watter vraagsin pas daarby?",
+        "options": {
+          "a": "Waar is die skoolfees?",
+          "b": "Is wanneer die skoolfees?",
+          "c": "Wanneer is die skoolfees?",
+          "d": "Hoekom is die skoolfees laat?"
+        },
+        "hint": "Is 'In Julie' 'n plek, 'n rede of 'n tyd?",
+        "why": "Julie is 'n tyd. Ná die vraagwoord kom die werkwoord 'is'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "b": "WORD_ORDER"
+      }
+    },
+    {
       "id": "AFRFAL-G7-T4-04-04-Q1",
       "objective": "AFRFAL-G7-T4-04-04",
       "format": "choose_one",
@@ -6557,6 +6755,86 @@
         "a": "QUESTION_WORD_MIXED",
         "c": "QUESTION_WORD_MIXED",
         "d": "QUESTION_WORD_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-04-Q9",
+      "objective": "AFRFAL-G7-T4-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die bure het die alarm gehoor.' Watter sin is in die vraagvorm?",
+        "options": {
+          "a": "Die bure die alarm gehoor het?",
+          "b": "Het die bure die alarm gehoor?",
+          "c": "Het gehoor die bure die alarm?",
+          "d": "Die bure het die alarm gehoor."
+        },
+        "hint": "Die werkwoord het twee dele. Watter deel bly agter?",
+        "why": "'Het' kom na voor, en 'gehoor' bly aan die einde."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-04-Q10",
+      "objective": "AFRFAL-G7-T4-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een is self 'n vraagsin, met die woorde in die regte volgorde?",
+        "options": {
+          "a": "Almal weet wat Dineo teken.",
+          "b": "Wat op die muur Dineo teken?",
+          "c": "Vra vir Dineo wat sy teken.",
+          "d": "Wat teken Dineo op die muur?"
+        },
+        "hint": "Soek eers die sinne met 'n vraagteken. Vergelyk dan hul tweede woord.",
+        "why": "Ná die vraagwoord kom die werkwoord, en dan die naam."
+      },
+      "answer": "d",
+      "mixUps": {
+        "b": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-04-Q11",
+      "objective": "AFRFAL-G7-T4-04-04",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "die resep",
+          "b": "Wil",
+          "c": "afskryf?",
+          "d": "julle"
+        },
+        "hint": "Die vraag begin met 'n werkwoord. Wie kom daarna?",
+        "why": "'Wil' kom eerste, dan 'julle', en 'afskryf' kom laaste: Wil julle die resep afskryf?"
+      },
+      "answer": ["b", "d", "a", "c"]
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-04-Q12",
+      "objective": "AFRFAL-G7-T4-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Bongi skryf: 'Hoekom die yskas raas?' Watter vraagsin is reg?",
+        "options": {
+          "a": "Hoekom raas die yskas?",
+          "b": "Die yskas hoekom raas?",
+          "c": "Raas hoekom die yskas?",
+          "d": "Hoekom raas die yskas."
+        },
+        "hint": "Die vraagwoord is reg. Kyk wat dadelik daarna moet kom.",
+        "why": "Ná 'hoekom' kom die werkwoord 'raas', en dan 'die yskas'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "c": "WORD_ORDER",
+        "d": "PUNCTUATION_MIXED"
       }
     }
   ],

@@ -22,6 +22,7 @@ import { kindNameFor } from "@/i18n/kind-names";
 import { invitationFor, type Inviter } from "@/i18n/invitations";
 import { missionsOn } from "@/missions/mission";
 import { FOR_THE_CHILD } from "@/practice/brain-states";
+import { kindIn } from "@/practice/lesson-first";
 import { checkupSize } from "./checkup-size";
 import { plannerFacts, type FactsOpts } from "./facts";
 import {
@@ -131,7 +132,7 @@ const wayOf = (a: Candidate): HelpWay | null =>
  */
 function skillWords(language: string | undefined, a: Candidate) {
   const skill = a.inProgress ? null : skillOf(a);
-  const kind = skill && kindNameFor(skill.kind, language ?? "en");
+  const kind = skill && kindNameFor(kindIn(skill.kind), language ?? "en");
   if (!skill || !kind) return null;
   const { title, line, action } = homeMessagesFor(language).invitation[a.purpose];
   const mission = line(kind, "");

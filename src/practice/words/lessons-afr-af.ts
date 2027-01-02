@@ -6,6 +6,7 @@ import { afrAsk, type AfrAsk } from "./kinds-afr";
 import type { WordLesson, WordStep } from "./lesson";
 import { AFR_FORM_LESSONS } from "./lessons-afr-forms-af";
 import { AFR_LETTER_LESSONS } from "./lessons-afr-letters-af";
+import { AFR_MORE_LESSONS } from "./lessons-afr-more-af";
 
 /** The card that fits must not always be in the same place, also not in every second way. */
 const spread = (steps: WordStep[], start: number) =>
@@ -16,9 +17,11 @@ const spread = (steps: WordStep[], start: number) =>
     const by = (at - ((start + i) % cards.length) + cards.length) % cards.length;
     return { ...step, act: { ...step.act, cards: [...cards.slice(by), ...cards.slice(0, by)] } };
   });
-export const AFR_LESSONS_AF: WordLesson[] = [...AFR_LETTER_LESSONS, ...AFR_FORM_LESSONS].map(
-  (l, n) => ({ ...l, steps: spread(l.steps, n), another: spread(l.another!, n) }),
-);
+export const AFR_LESSONS_AF: WordLesson[] = [
+  ...AFR_LETTER_LESSONS,
+  ...AFR_FORM_LESSONS,
+  ...AFR_MORE_LESSONS,
+].map((l, n) => ({ ...l, steps: spread(l.steps, n), another: spread(l.another!, n) }));
 
 /** The older plural lessons, by what they teach. */
 const PLURALS: Record<string, string> = {

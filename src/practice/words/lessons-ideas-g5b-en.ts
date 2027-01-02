@@ -41,13 +41,13 @@ export const G5_LATER_IDEAS_EN: WordLesson[] = [
   ),
   idea(
     "idea-trace-back",
-    "A jersey is made of wool. Where did it begin?",
+    "Cheese is made from milk. Where did it begin?",
     tell(
       "Go back one step at a time. Ask each time: and where did that come from?",
-      "jersey ← wool ← sheep",
+      "cheese ← milk ← cow",
     ),
-    tryOut("Go back from a sheet of paper. Where did it begin?", [
-      card("as a tree", true, "Paper is made from wood, and wood is from a tree."),
+    tryOut("Go back from a packet of hot chips. Where did it begin?", [
+      card("as a plant", true, "Chips are cut from potatoes, and a potato grows on a plant."),
       card("in a shop", false, "The shop only sells it. Who made it, and from what?"),
       card("in a factory", false, "The factory made it from something. What was that?"),
     ]),
@@ -134,9 +134,9 @@ export const G5_LATER_IDEAS_EN: WordLesson[] = [
       ),
     ]),
     tell(
-      "Electricity also needs a path with no gap. On the way it brings energy to where we use it.",
-      "Path with no gap: it works",
-      "One gap in the path: it stops",
+      "Electricity also needs a path. On the way it brings energy to where we use it.",
+      "Track with no gap: the train goes",
+      "Track with a gap: the train stands still",
     ),
     tell(
       "Now you. Follow the path with your finger. Does it go all the way round, or is there a gap?",
@@ -265,7 +265,7 @@ export const G5_LATER_IDEAS_EN: WordLesson[] = [
       "Each time it lies on top of what was there before.",
     ),
     tell(
-      "Now imagine a whole lake, and the weight of all that sand pressing down, for millions of years.",
+      "Imagine a big lake, with sand as high as a house on the bottom. What does all that weight do?",
     ),
     tell("Now you. What carried it, where did it settle, and what did the weight and the time do?"),
   ),

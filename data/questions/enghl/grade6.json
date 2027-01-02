@@ -1411,6 +1411,88 @@
       }
     },
     {
+      "id": "ENGHL-G6-T1-04-01-Q9",
+      "objective": "ENGHL-G6-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last Monday the principal ___ about the school garden.",
+        "options": {
+          "a": "speaks",
+          "b": "speaked",
+          "c": "spoke",
+          "d": "will speak"
+        },
+        "hint": "Which words set the time? Check whether the verb is regular.",
+        "why": "Last Monday is over, so the simple past is needed. 'Speak' has its own past form: 'spoke'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "IRREGULAR_PAST_RULE",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-04-01-Q10",
+      "objective": "ENGHL-G6-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Next year the town ___ a new swimming pool.",
+        "options": {
+          "a": "built",
+          "b": "will build",
+          "c": "building"
+        },
+        "hint": "Does the pool exist already? The verb must also be complete.",
+        "why": "Next year still has to come. The simple future is 'will' and the plain verb: 'will build'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-04-01-Q11",
+      "objective": "ENGHL-G6-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday Nadia ___ all her lines for the play.",
+        "options": {
+          "a": "knew",
+          "b": "knows",
+          "c": "knowed",
+          "d": "will know"
+        },
+        "hint": "Find the time word, then think about the special form of this verb.",
+        "why": "'Yesterday' is over. The simple past of 'know' is 'knew'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "IRREGULAR_PAST_RULE",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-04-01-Q12",
+      "objective": "ENGHL-G6-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Tomorrow the librarian ___ us how to find a book.",
+        "options": {
+          "a": "showed",
+          "b": "showing",
+          "c": "will show"
+        },
+        "hint": "Has the lesson in the library happened yet?",
+        "why": "'Tomorrow' is in the future, so we need 'will' and the plain verb: 'will show'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G6-T1-04-02-Q1",
       "objective": "ENGHL-G6-T1-04-02",
       "format": "match",
@@ -1575,6 +1657,47 @@
         "a": "2",
         "b": "3",
         "c": "1"
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-04-02-Q9",
+      "objective": "ENGHL-G6-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last night somebody ___ the garden gate open.",
+        "options": {
+          "a": "leaves",
+          "b": "left",
+          "c": "leaved",
+          "d": "will leave"
+        },
+        "hint": "Is last night over? Say the verb in that time.",
+        "why": "Last night is over. 'Leave' does not take -ed: its past form is 'left'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "IRREGULAR_PAST_RULE",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-04-02-Q10",
+      "objective": "ENGHL-G6-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Next Saturday the swimmers ___ from Durban.",
+        "options": {
+          "a": "will return",
+          "b": "returned",
+          "c": "returning"
+        },
+        "hint": "Are the swimmers home already, or must we still wait?",
+        "why": "Next Saturday still has to come, so we use 'will' and the plain verb: 'will return'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED"
       }
     },
     {

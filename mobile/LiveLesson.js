@@ -7,6 +7,8 @@ import TeacherMascot from "./TeacherMascot";
 const { readOf } = require("./readPlayer.cjs");
 const { lessonPose } = require("./livingMascot/phonePoses.cjs");
 import { PrimaryAction } from "./FractionsUI";
+import { InkButton, TEXT, useSketch } from "./SketchParts";
+import { mintLook, useLook } from "./mintLook";
 import FractionExplorer from "./FractionExplorer";
 
 /**
@@ -19,6 +21,8 @@ import FractionExplorer from "./FractionExplorer";
  * (3 x 4) and the other skill-gap lessons are not fractions, as on the website.
  */
 export default function LiveLesson({ lesson, lang, buddy, busy, audio, onDone, onClose }) {
+  const s = useLook(styles, looks);
+  const Go = useSketch() ? InkButton : PrimaryAction;
   const t = (en, af) => (lang ? af : en);
   const steps = lesson.steps || [];
   const [index, setIndex] = useState(0);
@@ -90,11 +94,11 @@ export default function LiveLesson({ lesson, lang, buddy, busy, audio, onDone, o
             onPress={() => setIndex(index - 1)}
             style={s.button}
           >
-            <Text style={s.label}>{t("Back", "Terug")}</Text>
+            <Text style={s.buttonText}>{t("Back", "Terug")}</Text>
           </Pressable>
         )}
-        <View style={{ flex: 1 }}>
-          <PrimaryAction
+        <View style={s.go}>
+          <Go
             disabled={busy}
             label={last ? t("I've finished", "Ek is klaar") : t("Next", "Volgende")}
             onPress={() => (last ? onDone() : setIndex(index + 1))}
@@ -105,19 +109,22 @@ export default function LiveLesson({ lesson, lang, buddy, busy, audio, onDone, o
   );
 }
 
-const s = StyleSheet.create({
+const label = {
+  fontFamily: "NunitoSans_800ExtraBold",
+  fontSize: 17,
+  color: WRAGGIES.ink,
+  textAlign: "center",
+};
+const styles = StyleSheet.create({
   root: { padding: 18, gap: 16, flex: 1, backgroundColor: "#FFF7E6" },
   top: { flexDirection: "row", alignItems: "center", gap: 12 },
   close: { minWidth: 48, minHeight: 48, justifyContent: "center", alignItems: "center" },
   card: { backgroundColor: "white", padding: 20, borderRadius: 22, gap: 14 },
   row: { flexDirection: "row", gap: 10, alignItems: "center" },
   heading: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 24, color: WRAGGIES.teal },
-  label: {
-    fontFamily: "NunitoSans_800ExtraBold",
-    fontSize: 17,
-    color: WRAGGIES.ink,
-    textAlign: "center",
-  },
+  label,
+  buttonText: label,
+  go: { flex: 1 },
   step: {
     fontFamily: "NunitoSans_700Bold",
     fontSize: 21,
@@ -143,4 +150,8 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   mascot: { height: 110, width: 110, alignSelf: "center" },
+});
+const looks = mintLook(styles, {
+  go: { flex: 1, flexDirection: "row", justifyContent: "flex-end" },
+  step: [styles.step, { textAlign: "left", color: TEXT }],
 });

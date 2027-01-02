@@ -207,7 +207,8 @@ Notes:
   The few questions after a practice test, begun on the phone by such an invitation, are marked
   `testCheck`, so a start sent again after a lost reply gets the same round back and not a second one.
   A round of the shared skill step (switch `SKILL_STEP`, off everywhere) is marked `skillCheck`: the
-  kind of question it asks (a name from the question bank, such as "round-off") and whether it is the
+  kind of question it asks (a name from the question bank, such as "round-off", with the side of
+  it that is asked where its lessons differ, such as "sound-true#end") and whether it is the
   one alone or the later one, and that its answers are explained after the last one (`explained`).
   Purpose: to know afterwards what that round was for and that nothing was explained in between, so
   that the next step can be worked out again from the answers. It holds no result and nothing about the child.

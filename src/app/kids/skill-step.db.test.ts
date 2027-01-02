@@ -456,6 +456,8 @@ async function quietly(kid: Kid, sessionId: string, wrongAt = -1, to = Infinity)
 async function explains(page: string, sessionId: string, wrongAt: number) {
   const plain = (x: string) => x.replace(/<[^>]*>/g, "").replaceAll("&quot;", '"');
   const list = page.slice(page.indexOf("explained-at-end"));
+  // In the colours of the one look, not those from before it.
+  expect(list.slice(0, list.indexOf("</section>"))).not.toMatch(/text-zinc|#1b2540/);
   expect(list.match(/data-right="true"/g)).toHaveLength((await count(sessionId)) - 1);
   expect(list.match(/data-right="false"/g)).toHaveLength(1);
   const { shown } = await db.attempt.findFirstOrThrow({

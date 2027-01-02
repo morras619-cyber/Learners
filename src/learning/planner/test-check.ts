@@ -29,7 +29,7 @@ import {
   questionsForTopics,
   SHORT_SESSION_LENGTH,
 } from "@/practice/session";
-import { kindOf, kindsMissed } from "@/practice/lesson-first";
+import { kindsMissed, askedSkill } from "@/practice/lesson-first";
 import { shuffle } from "@/practice/numbers";
 import { EARLY_HELP } from "../early-help";
 import { heldObjectives } from "./held-objectives";
@@ -213,7 +213,7 @@ export async function startTestCheck(
       parts.includes(m.objectiveId) ? kindsMissed(m.questions, all, subject, child) : [],
     ),
   );
-  const wasMissed = (q: Fresh[number]) => kinds.has(kindOf(q, subject, child) ?? "");
+  const wasMissed = (q: Fresh[number]) => kinds.has(askedSkill(q, subject, child) ?? "");
   const questions = lists.flatMap((list) => {
     const mixed = shuffle(Math.random, list);
     return turnByTurn(

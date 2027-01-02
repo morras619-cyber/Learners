@@ -1471,6 +1471,72 @@
       }
     },
     {
+      "id": "ENGHL-G7-T1-04-01-Q9",
+      "objective": "ENGHL-G7-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday the rehearsal ___ an hour late.",
+        "options": {
+          "a": "begun",
+          "b": "begins",
+          "c": "began",
+          "d": "beginned"
+        },
+        "hint": "The time word asks for the simple past. Which form can stand without a helping verb?",
+        "why": "The simple past of 'begin' is 'began'. 'Begun' needs a helper, as in 'has begun'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "VERB_FORM_MIXED",
+        "b": "TENSE_MIXED",
+        "d": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G7-T1-04-01-Q10",
+      "objective": "ENGHL-G7-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last month an artist ___ a map on our school wall.",
+        "options": {
+          "a": "drew",
+          "b": "drawn",
+          "c": "draws",
+          "d": "drawed"
+        },
+        "hint": "The month is over. Which form needs no 'has' or 'had'?",
+        "why": "The simple past of 'draw' is 'drew'. 'Drawn' needs a helper, as in 'has drawn'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VERB_FORM_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G7-T1-04-01-Q11",
+      "objective": "ENGHL-G7-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last Friday the scouts ___ their tents up the hill.",
+        "options": {
+          "a": "carry",
+          "b": "carryed",
+          "c": "will carry",
+          "d": "carried"
+        },
+        "hint": "The day is over. What happens to the y before the ending?",
+        "why": "Last Friday is over. 'Carry' ends in a consonant and y, so the y becomes i before -ed: 'carried'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "VERB_FORM_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G7-T1-04-02-Q1",
       "objective": "ENGHL-G7-T1-04-02",
       "format": "choose_one",
@@ -1940,6 +2006,72 @@
       "mixUps": {
         "a": "TENSE_MIXED",
         "b": "SENTENCE_KIND_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G7-T1-04-04-Q9",
+      "objective": "ENGHL-G7-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday the committee ___ a new chairperson.",
+        "options": {
+          "a": "chosen",
+          "b": "chose",
+          "c": "chooses",
+          "d": "choosed"
+        },
+        "hint": "Look for the time word. Which form stands on its own in the past?",
+        "why": "The simple past of 'choose' is 'chose'. 'Chosen' needs a helper, as in 'has chosen'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "VERB_FORM_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G7-T1-04-04-Q10",
+      "objective": "ENGHL-G7-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last week the engineers ___ a crack in the dam wall.",
+        "options": {
+          "a": "seen",
+          "b": "see",
+          "c": "will see",
+          "d": "saw"
+        },
+        "hint": "The week is over. Try each form without adding any other word.",
+        "why": "The simple past of 'see' is 'saw'. 'Seen' needs a helper, as in 'have seen'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "VERB_FORM_MIXED",
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G7-T1-04-04-Q11",
+      "objective": "ENGHL-G7-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last Saturday the train ___ Bloemfontein before sunrise.",
+        "options": {
+          "a": "reaches",
+          "b": "reaching",
+          "c": "reached",
+          "d": "will reach"
+        },
+        "hint": "Is the journey over? The verb must also be complete.",
+        "why": "Last Saturday is over. 'Reach' is regular, so the simple past is 'reached'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "VERB_FORM_MIXED",
         "d": "TENSE_MIXED"
       }
     },

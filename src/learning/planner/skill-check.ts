@@ -34,7 +34,7 @@ import { daysBetween, todayInSA } from "@/lib/calendar";
 import { RULES as ACTIVITY } from "@/practice/activities";
 import { AT_END, explainsAtEnd } from "@/practice/explained-at-end";
 import { helpWaysHere, topicRounds } from "@/practice/help-round";
-import { kindOf } from "@/practice/lesson-first";
+import { kindIn, SKILL_SUBJECTS, askedSkill } from "@/practice/lesson-first";
 import type { Rng } from "@/practice/numbers";
 import {
   createSession,
@@ -49,8 +49,7 @@ import { wentWellAlone } from "./own-work";
 import { HELP_WAYS, type Difficulty, type HelpFacts, type HelpWay, type SkillCheck } from "./plan";
 import { startTestCheck } from "./test-check";
 
-/** The subjects whose topics have this step. */
-export const SKILL_SUBJECTS: readonly string[] = ["MATH"];
+export { SKILL_SUBJECTS };
 
 /**
  * Kinds of question that hold more than one skill ("word-problem" mixes adding, taking away, times
@@ -101,13 +100,12 @@ export async function checkRunning(db: Db, learnerId: string, topicId: string, n
 
 /**
  * Which skill this question asks. The ONE place that says when two questions are about the same: the
- * lesson, the questions alone and the later ones are all matched by this value and nothing else. Now
- * it is the kind of question. A kind that holds several sides (letters together at the start, in the
- * middle or at the end of a word) can be made narrower here, and only here.
+ * lesson, the questions alone and the later ones are all matched by this value and nothing else: the
+ * kind of question and the side of it that is asked (`askedSkill`, which the lessons use as well).
  */
 const skillAsked = (q: PracticeQuestion, subjectCode: string, child: Child): string | null => {
-  const kind = kindOf(q, subjectCode, child);
-  return kind && BROAD_KINDS.includes(kind) ? null : kind;
+  const skill = askedSkill(q, subjectCode, child);
+  return skill && BROAD_KINDS.includes(kindIn(skill)) ? null : skill;
 };
 
 /** No puzzle, no question that somebody doubts, and none that was corrected and is not right yet. */

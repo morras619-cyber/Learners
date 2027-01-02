@@ -6,6 +6,7 @@ import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { buddyOf } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
+import { gradeGroup } from "@/lib/grade-group";
 import { lessonFor } from "@/diagnosis/checkup";
 import { onlyRepeats } from "@/diagnosis/held-steps";
 import { htmlLang, toLanguage } from "@/i18n/languages";
@@ -17,6 +18,8 @@ import { messagesFor } from "@/i18n";
 import { sittingView } from "@/learning/engine/sitting";
 import { finishJourneyLessonAction, stopJourneyAction } from "../../journey/actions";
 import { Buddy } from "@/components/kids/Buddy";
+import mint from "@/components/kids/mint.module.css";
+import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
 import { SketchActivityTop } from "@/components/sketch/Teaching";
 import { lessonAllowed, lessonWay } from "@/learning/engine/b51/guard";
@@ -109,18 +112,24 @@ async function Lesson({
   );
   if (sketch)
     return (
-      <SketchPage calm>
-        <div lang={htmlLang(learner.language)} className="contents">
-          {lesson.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-          <SketchActivityTop
-            closeHref={closeHref}
-            closeLabel={m.dx.ui.backToTopic}
-            closeAction={closeAction}
-            subjectName={topic?.subject.name}
-            subjectCode={topic?.subject.code}
-          />
-          <div className="mx-auto flex w-full max-w-5xl flex-col">{steps}</div>
-        </div>
+      <SketchPage calm grades={gradeGroup(learner.gradeNumber)}>
+        <CalmSketchLook grades={gradeGroup(learner.gradeNumber)}>
+          <div lang={htmlLang(learner.language)} className="contents">
+            {lesson.showsDraft && (
+              <div className={mint.notice}>
+                <PrototypeBanner language={toLanguage(learner.language)} />
+              </div>
+            )}
+            <SketchActivityTop
+              closeHref={closeHref}
+              closeLabel={m.dx.ui.backToTopic}
+              closeAction={closeAction}
+              subjectName={topic?.subject.name}
+              subjectCode={topic?.subject.code}
+            />
+            <div className="mx-auto flex w-full max-w-5xl flex-col">{steps}</div>
+          </div>
+        </CalmSketchLook>
       </SketchPage>
     );
   return (

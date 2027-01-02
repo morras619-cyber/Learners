@@ -1,9 +1,11 @@
 "use client";
 
 import { AskToRead } from "@/components/kids/AskToRead";
+import { usePracticeLook } from "@/components/kids/practice-look";
 import { ReadToMe } from "@/components/kids/ReadToMe";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
 import { ChoiceText } from "@/components/kids/ChoiceText";
 import { calmChoices, choiceColumns } from "@/components/kids/choice-columns";
@@ -150,11 +152,12 @@ function Passage({
   passage: NonNullable<TapView["passage"]>;
   start?: ReturnType<typeof useNewQuestion>;
 }) {
+  const part = usePracticeLook();
   return (
     <article
       data-testid="passage"
       aria-labelledby="passage-title"
-      className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
+      className={`w-full p-4 text-left text-xl leading-relaxed ${part.passage}`}
     >
       <h2 id="passage-title" ref={start} tabIndex={-1} className="mb-2 text-2xl font-extrabold">
         {passage.title}
@@ -173,6 +176,7 @@ export function QuestionCard(props: Props) {
   const m = messagesFor(props.language);
   const t = m.kids;
   const look = useQuestionLook();
+  const part = usePracticeLook();
   const own: Shown = {
     type: props.type,
     prompt: props.prompt,
@@ -267,8 +271,11 @@ export function QuestionCard(props: Props) {
   // The worked example covers the screen; closed, the child is back where it was opened.
   const openedFrom = useRef<Element | null>(null);
   function closeLesson() {
-    setLesson(null);
-    setWordLesson(null);
+    // At once: behind an open window nothing can take the focus (window-focus.ts).
+    flushSync(() => {
+      setLesson(null);
+      setWordLesson(null);
+    });
     // After a word lesson too: its closing line is the one tip that stays. A lesson about the
     // child's own clue leaves the clue itself: a tip may only point at what is on the screen.
     if (look && wordLesson && !feedback && !done)
@@ -281,6 +288,7 @@ export function QuestionCard(props: Props) {
     // The box with the button goes away after the lesson: then the question itself gets the focus.
     const back = from instanceof HTMLButtonElement && !helpAgain.current?.contains(from);
     if (look) (back ? from : start.current)?.focus();
+    else if (from instanceof HTMLButtonElement) from.focus({ preventScroll: true });
   }
 
   /** "Show me how": the tutor works through a similar example (not this question). */
@@ -458,7 +466,7 @@ export function QuestionCard(props: Props) {
       onClick={showWordLesson}
       disabled={loadingLesson}
       data-testid="word-lesson"
-      className="mx-auto mt-3 flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95 disabled:opacity-60"
+      className={part.lessonButton}
     >
       <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
     </button>
@@ -514,7 +522,7 @@ export function QuestionCard(props: Props) {
           {hintOpen && (
             <div
               ref={look ? intoView : undefined}
-              className="w-full scroll-my-4 rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]"
+              className={`w-full scroll-my-4 p-3 text-center text-xl font-semibold ${part.hint}`}
             >
               {/* "Use your clue" has the hint in it: never the same words twice on one screen. */}
               {!wordLesson?.own && <p data-testid="hint">{q.tap.hint}</p>}
@@ -604,7 +612,7 @@ export function QuestionCard(props: Props) {
         (!look || answering) &&
         (sameStory ? (
           <details className="w-full">
-            <summary className="min-h-12 cursor-pointer py-2 text-lg font-bold text-[#2d2670] underline underline-offset-4">
+            <summary className={`min-h-12 cursor-pointer py-2 text-lg font-bold ${part.link}`}>
               {calm.readAgain}
             </summary>
             <Passage passage={q.tap.passage} />
@@ -620,7 +628,7 @@ export function QuestionCard(props: Props) {
             id={`${ids}q`}
             ref={q.tap?.passage && !sameStory ? undefined : start}
             tabIndex={-1}
-            className={look.questionText}
+            className={`${look.questionText} ${part.words}`}
             data-testid="prompt"
           >
             {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
@@ -670,10 +678,7 @@ export function QuestionCard(props: Props) {
       )}
 
       {q.tap?.picture && (
-        <p
-          data-testid="picture"
-          className="flex flex-col items-center rounded-[24px] bg-white px-6 py-3 ring-1 ring-[#d9d4ec]"
-        >
+        <p data-testid="picture" className={`flex flex-col items-center px-6 py-3 ${part.picture}`}>
           <span aria-hidden className="text-8xl leading-none">
             {q.tap.picture.emoji}
           </span>
@@ -711,7 +716,7 @@ export function QuestionCard(props: Props) {
           data-testid="help-again"
           ref={helpAgain}
           tabIndex={-1}
-          className={`w-full rounded-[22px] bg-[#fff8e1] text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d] ${look ? "scroll-my-4 px-3 py-2" : "p-4"}`}
+          className={`w-full text-center text-xl font-semibold ${part.again} ${look ? "scroll-my-4 px-3 py-2" : "p-4"}`}
         >
           {look && startTip ? (
             // One line for what happened, one for how to start.
@@ -743,7 +748,7 @@ export function QuestionCard(props: Props) {
               type="button"
               onClick={showExample}
               disabled={loadingLesson}
-              className="mx-auto mt-3 flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95 disabled:opacity-60"
+              className={part.lessonButton}
             >
               <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
             </button>
@@ -756,7 +761,7 @@ export function QuestionCard(props: Props) {
           ref={firstMoveRef}
           tabIndex={-1}
           data-testid="first-move"
-          className="flex w-full items-center gap-2 rounded-[20px] bg-[#fff8e1] px-4 py-2 text-left text-lg font-bold text-[#5c4300] outline-none"
+          className={`flex w-full items-center gap-2 px-4 py-2 text-left text-lg font-bold outline-none ${part.firstMove}`}
         >
           <BulbIcon className="h-7 w-7 shrink-0" /> <span>{firstMove}</span>
         </p>
@@ -764,7 +769,9 @@ export function QuestionCard(props: Props) {
 
       {/* Calm: said once, on the first question after opening or carrying on. */}
       {answering && !help && props.noHints && (!look || firstOfVisit) && (
-        <p className="text-lg font-semibold text-zinc-600">{m.activity.noHints}</p>
+        <p className={`text-lg font-semibold ${look ? part.soft : "text-zinc-600"}`}>
+          {m.activity.noHints}
+        </p>
       )}
 
       {!look && optionalHelp}
@@ -804,7 +811,7 @@ export function QuestionCard(props: Props) {
             aria-describedby={look ? `${ids}q` : undefined}
             placeholder="?"
             className={
-              look?.input ??
+              (look && `${look.input} ${part.words}`) ??
               "ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
             }
           />
@@ -812,10 +819,10 @@ export function QuestionCard(props: Props) {
           <button
             type="submit"
             disabled={pending || typed.trim() === ""}
-            className={look?.check ?? BTN_CHECK}
+            className={(look && `${look.check} ${part.act}`) ?? BTN_CHECK}
           >
             <span
-              className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}
+              className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "shrink-0 text-[#105b56]" : "text-[#21a03a]"}`}
             >
               <Check className="h-6 w-6" />
             </span>
@@ -840,7 +847,7 @@ export function QuestionCard(props: Props) {
                 disabled={pending || tried}
                 data-tried={tried || undefined}
                 onClick={() => send(String(i))}
-                className={`${look?.choice ?? CHOICE} ${notes?.words ?? "text-3xl"} ${tried ? `opacity-40 ${look ? "" : "line-through"}` : ""}`}
+                className={`${look?.choice ?? CHOICE} ${part.words} ${notes?.words ?? "text-3xl"} ${tried ? `opacity-40 ${look ? "" : "line-through"}` : ""}`}
               >
                 <ChoiceText text={c} />
                 {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
@@ -859,7 +866,7 @@ export function QuestionCard(props: Props) {
           onClick={giveUp}
           disabled={pending}
           data-testid="show-answer"
-          className="min-h-12 rounded-full px-4 text-lg font-bold text-[#2d2670] underline underline-offset-4 disabled:opacity-60"
+          className={`min-h-12 px-4 text-lg font-bold disabled:opacity-60 ${part.link}`}
         >
           {h.showAnswer}
         </button>
@@ -881,15 +888,12 @@ export function QuestionCard(props: Props) {
             id={`${ids}r`}
             data-result={doneRight ? "right" : "wrong"}
             data-outcome={done.outcome}
-            className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
-              doneRight ? "ring-green-500" : "ring-brand-coral"
-            }`}
+            className={`p-4 text-left text-xl ${part.result(doneRight)}`}
           >
             <p className="flex items-center gap-2 text-2xl font-extrabold">
               <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${
-                  doneRight ? "bg-green-500" : "bg-brand-coral"
-                }`}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center ${part.sign(doneRight)}`}
+                data-sign={doneRight ? "right" : "wrong"}
                 aria-hidden
               >
                 {doneRight ? <Check className="h-6 w-6" /> : "!"}
@@ -930,7 +934,7 @@ export function QuestionCard(props: Props) {
             autoFocus={!lesson}
             aria-describedby={look ? `${ids}r` : undefined}
             onClick={refresh}
-            className={look?.next ?? BTN_PRIMARY}
+            className={(look && `${look.next} ${part.act}`) ?? BTN_PRIMARY}
           >
             {done.finished ? t.seeResults : t.next}
           </button>
@@ -941,22 +945,17 @@ export function QuestionCard(props: Props) {
       {feedback && (
         <div className="flex w-full flex-col gap-4" role="status">
           {feedback.levelUp && (
-            <p className="rounded-[22px] bg-[#efedfd] p-3 text-2xl font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40">
-              {t.levelUp}
-            </p>
+            <p className={`p-3 text-2xl font-extrabold ${part.levelUp}`}>{t.levelUp}</p>
           )}
           <div
             id={`${ids}r`}
             data-result={feedback.correct ? "right" : "wrong"}
-            className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
-              feedback.correct ? "ring-green-500" : "ring-brand-coral"
-            }`}
+            className={`p-4 text-left text-xl ${part.result(feedback.correct)}`}
           >
             <p className="flex items-center gap-2 text-2xl font-extrabold">
               <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${
-                  feedback.correct ? "bg-green-500" : "bg-brand-coral"
-                }`}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center ${part.sign(feedback.correct)}`}
+                data-sign={feedback.correct ? "right" : "wrong"}
                 aria-hidden
               >
                 {feedback.correct ? <Check className="h-6 w-6" /> : "!"}
@@ -996,7 +995,7 @@ export function QuestionCard(props: Props) {
             autoFocus={!lesson}
             aria-describedby={look ? `${ids}r` : undefined}
             onClick={refresh}
-            className={look?.next ?? BTN_PRIMARY}
+            className={(look && `${look.next} ${part.act}`) ?? BTN_PRIMARY}
           >
             {feedback.finished ? t.seeResults : t.next}
           </button>
@@ -1031,6 +1030,7 @@ export function QuestionCard(props: Props) {
       {wordLesson?.subject && (
         <SubjectTutor
           lesson={{ ...wordLesson, subject: wordLesson.subject }}
+          avatarKey={buddy.avatarKey}
           language={props.language}
           onWay={onWay}
           onClose={closeLesson}
@@ -1039,6 +1039,7 @@ export function QuestionCard(props: Props) {
       {wordLesson && !wordLesson.subject && (
         <WordTutor
           lesson={wordLesson}
+          avatarKey={buddy.avatarKey}
           language={props.language}
           onWay={onWay}
           onClose={closeLesson}

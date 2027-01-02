@@ -22,7 +22,7 @@ import type { SubjectLesson } from "../subjects/types";
 import { asWordSteps } from "../subjects/in-words";
 import { beginsWith, secondWayFirst, startsWithSecondWay, type Way } from "../way-that-failed";
 import { lessonsFor, wordLesson } from "./choose";
-import { wordKind, type Ask } from "./kinds";
+import { askedSide, wordKind, type Ask } from "./kinds";
 import type { Card, Judge, WordStep } from "./lesson";
 
 type Item = {
@@ -237,6 +237,17 @@ async function failedForThisKind(
 export const lessonKindOf = (item: Unasked, subject: string, grade: number) => {
   const drawn = drawnKind(item.authoredKey ?? undefined);
   return drawn ? `drawn ${drawn}` : wordKindOf(item, subject, grade);
+};
+/**
+ * The same, with the side of its kind that is asked (kinds.ts, `askedSide`; null where the kind is one
+ * thing, and for a drawn lesson). Read with the question's own key, as the lesson on the screen is.
+ */
+export const lessonSkillOf = (item: Unasked, subject: string, grade: number) => {
+  const drawn = drawnKind(item.authoredKey ?? undefined);
+  if (drawn) return { kind: `drawn ${drawn}`, side: null };
+  const ask = askUnasked(item, subject, grade);
+  const kind = ask && wordKind(ask);
+  return kind ? { kind, side: askedSide(ask) } : null;
 };
 const drawnKind = (key: string | undefined) => (key ? ATTACHED[key]?.kind : undefined);
 

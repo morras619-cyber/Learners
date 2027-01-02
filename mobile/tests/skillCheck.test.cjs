@@ -1,10 +1,13 @@
 // The shared skill step on the phone (FD-0127): an answer that is only kept, and the answers at the end.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { React, loadScreen, render, stored } = require("./fixtures/renderNative.cjs");
+const { React, loadScreen, render, stored, flatten } = require("./fixtures/renderNative.cjs");
+const { bigEnough } = require("./fixtures/bigEnough.cjs");
+const { MINT } = require("../softMint.cjs");
 const { default: LivePractice } = loadScreen("LivePractice.js");
 const { default: LiveLearningCentre } = loadScreen("LiveLearningCentre.js");
 const { buddies } = loadScreen("mascotAssets.js");
+const { SketchLook } = loadScreen("SketchParts.js");
 
 const WORDS = [
   {
@@ -162,5 +165,67 @@ for (const ready of [true, false])
       assert.deepEqual(calls.find(([n]) => n === "startFresh"), ["startFresh", "t1"]);
       assert.ok(!calls.some(([n]) => n === "startPractice"));
     }
+    await app.close();
+  });
+
+// The Soft Mint look (the server's intelligent home is on): the same words and steps.
+for (const [lang, w] of WORDS.entries())
+  for (const grades of ["young", "middle", "senior"])
+    test(`Soft Mint, ${grades}, ${lang ? "af" : "en"}: a check on your own, its answers and the child's own buddy`, async () => {
+      stored.clear();
+      const s = server(w);
+      const app = await render(
+        React.createElement(SketchLook.Provider, { value: grades },
+          React.createElement(LivePractice, {
+            api: s.api, token: "child", sessionId: "c1", lang, buddy: buddies.elephant,
+            onClose() {}, onStop() {}, onNext() {}, onExpired() {},
+          }),
+        ),
+      );
+      for (let i = 0; i < 2; i++) {
+        bigEnough(app);
+        assert.ok(app.text().includes(w.later));
+        assert.doesNotMatch(app.text(), /SAID|RIGHT|✓/);
+        await app.tap("80\u00a0000");
+        await app.tap(w.check);
+      }
+      bigEnough(app);
+      const colourOf = (line) =>
+        flatten(app.all().find((n) => n.type === "Text" && app.nameOf(n) === line).props.style).color;
+      assert.equal(colourOf(w.title), MINT.text);
+      assert.equal(colourOf("1. Question 1"), MINT.text);
+      const portraits = app.all().filter((n) => n.type === "BuddyPortrait");
+      assert.ok(portraits.length > 0 && portraits.every((p) => p.props.buddy === buddies.elephant));
+      await app.close();
+    });
+
+for (const grades of ["young", "senior"])
+  test(`Soft Mint, ${grades}: the topic's page offers the questions with a button as large as the others`, async () => {
+    stored.clear();
+    const offer = { title: "Op jou eie: Afronding", action: "Kom ons probeer" };
+    const topic = { id: "t1", title: "Afronding" };
+    const base = { version: 1, showsDraft: false };
+    const subject = { code: "MATH", name: "Wiskunde" };
+    const replies = {
+      subjects: { ...base, subjects: [subject] },
+      subject: { ...base, subject, terms: [{ number: 1, topics: [topic] }] },
+      topic: { ...base, topic, objectives: [], activities: { practice: true }, fresh: offer },
+    };
+    const api = new Proxy({}, { get: (_, name) => async () => replies[name] ?? new Promise(() => {}) });
+    const app = await render(
+      React.createElement(SketchLook.Provider, { value: grades },
+        React.createElement(LiveLearningCentre, {
+          api, token: "child", buddy: buddies.lion, onExpired() {},
+          profile: { gradeNumber: 5, language: "af", nickname: "Neo", avatarKey: "lion" },
+          start: { subject: "MATH", topic: "t1" },
+        }),
+      ),
+    );
+    await app.layout();
+    const nameOf = app.buttons().map((b) => app.nameOf(b));
+    assert.ok(nameOf.includes(`${offer.action}: ${offer.title}`), nameOf.join("|"));
+    const high = (name) =>
+      flatten(app.buttons().find((b) => app.nameOf(b) === name).props.style).minHeight;
+    assert.equal(high(`${offer.action}: ${offer.title}`), high("Begin oefening"));
     await app.close();
   });

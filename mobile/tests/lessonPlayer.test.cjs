@@ -730,3 +730,71 @@ test("after a wrong answer: the answer, and the steps of the child's own questio
   assert.ok(!app.all().some((n) => n.type === "Modal"));
   await app.close();
 });
+
+test("who shows the example: the child's own animal all the way, and with the intelligent home off the lion first", async () => {
+  const { SketchLook } = loadScreen("SketchParts.js");
+  const faces = (app) =>
+    app.all().filter((n) => n.type === "BuddyPortrait").map((n) => Object.keys(buddies).find((k) => buddies[k] === n.props.buddy));
+  const hands = lessonOf([step(pic(PICTURES.jumps), { say: "Jump back." }), step(null, { say: "Start at 9." })]);
+  const words = { ...wordLesson, ways: [[{ say: "Ask: is it cold?", count: "", show: ["ice"] }, { say: "Now you. Ask it.", count: "", show: ["Which is hot?"] }]] };
+  for (const look of ["young", "middle", false])
+    for (const own of ["fox", "rhino"])
+      for (const [Lesson, lesson] of [[HandsOnLesson, hands], [WordLesson, words]]) {
+        const app = await render(
+          React.createElement(SketchLook.Provider, { value: look },
+            React.createElement(Lesson, { lesson, own: "9 − 2 = □", buddy: buddies[own], lang: 0, onClose() {} })),
+        );
+        assert.deepEqual(faces(app), [look ? own : "lion"], `${look} ${own}: the example`);
+        assert.ok(!app.text().includes("Now you"));
+        await app.tap("Next");
+        assert.deepEqual(faces(app), [own], `${look} ${own}: the child's turn`);
+        // It is the words that say whose turn it is.
+        assert.ok(app.text().includes("Now you"));
+        await app.close();
+      }
+});
+
+test("a main button that cannot be used yet: one look everywhere, and a screen reader hears it", async () => {
+  const { SketchLook, InkButton, OFF, OFF_TEXT } = loadScreen("SketchParts.js");
+  const { Action } = loadScreen("LiveCheckup.js");
+  const { Question } = loadScreen("LivePractice.js");
+  const h = React.createElement;
+  const question = { question: number, lang: 0, busy: false, buddy: buddies.fox, onAnswer() {}, onExample() {} };
+  const pages = {
+    "PIN page": [h(InkButton, { label: "Go", disabled: true }), "Go"],
+    "check-up": [h(Action, { label: "Go", primary: true, disabled: true }), "Go"],
+    "practice test": [h(Question, question), "Check answer"],
+    "practice desk": [h(Question, { ...question, assisted: true, mathsDesk: true, board: { history: [] }, onBoard() {} }), "Check answer"],
+  };
+  for (const [page, [screen, name]] of Object.entries(pages)) {
+    const app = await render(h(SketchLook.Provider, { value: "middle" }, screen));
+    const button = app.all().find((n) => n.props?.accessibilityRole === "button" && (app.nameOf(n) ?? "").includes(name));
+    assert.ok(button, page);
+    const style = flatten(typeof button.props.style === "function" ? button.props.style({ pressed: false }) : button.props.style);
+    assert.equal(style.backgroundColor, OFF.backgroundColor, page);
+    assert.equal(style.opacity ?? 1, 1, `${page}: the words do not fade`);
+    const label = app.all().find((n) => n.type === "Text" && app.nameOf(n) === name);
+    assert.equal(flatten(label.props.style).color, OFF_TEXT.color, page);
+    assert.equal(button.props.accessibilityState?.disabled, true, page);
+    await app.close();
+  }
+  const light = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+  };
+  assert.ok(light(OFF.backgroundColor) / light(OFF_TEXT.color) >= 4.5);
+});
+
+test("a question this phone cannot show: its message stands on the white sheet, as the questions do", async () => {
+  const { SketchLook } = loadScreen("SketchParts.js");
+  const { Question } = loadScreen("LivePractice.js");
+  const h = React.createElement;
+  for (const look of ["middle", false]) {
+    const app = await render(h(SketchLook.Provider, { value: look },
+      h(Question, { question: { ...number, type: "hologram" }, lang: 0, busy: false, buddy: buddies.fox, onAnswer() {} })));
+    assert.match(app.text(), /Your progress is saved/);
+    const white = app.all().some((n) => n.type === "View" && flatten(n.props.style ?? {}).backgroundColor === "#fff");
+    assert.equal(white, !!look);
+    await app.close();
+  }
+});

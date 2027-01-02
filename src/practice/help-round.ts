@@ -19,7 +19,7 @@ import type { HelpWay } from "@/learning/planner/plan";
 import type { Learner } from "@/diagnosis/checkup";
 import { HOW_TO_KINDS } from "./how-to";
 import { LEVELS } from "./levels";
-import { kindOf, kindsMissed, startWithLesson } from "./lesson-first";
+import { kindsMissed, askedSkill, startWithLesson } from "./lesson-first";
 import type { Rng } from "./numbers";
 import {
   isPuzzle,
@@ -154,7 +154,7 @@ export async function startHelpRound(
   const from = way === "smaller" ? m.easier : m.questions;
   const { missed = [] } = opts;
   const wrong = kindsMissed(missed, m.all, m.subject, learner)
-    .map((k) => from.filter((q) => kindOf(q, m.subject, learner) === k))
+    .map((k) => from.filter((q) => askedSkill(q, m.subject, learner) === k))
     .find((qs) => qs.some((q) => m.teach(q) > 0));
   const best = way === "second_way" ? 2 : Math.max(1, ...(wrong ?? from).map(m.teach));
   // Another way of what was explained: a second way about another kind of sum is not one. Where

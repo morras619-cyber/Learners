@@ -3,6 +3,7 @@ import { askedQuestions } from "./bank";
 import { lessonsFor, textOf } from "./choose";
 import { askedSide, wordKind, type Ask } from "./kinds";
 import { ENG_KINDS, engAsk } from "./kinds-eng";
+import { moreAsk } from "./kinds-eng-more";
 import { LESSONS_EN } from "./lessons-en";
 import { ENG_SOUND_LESSONS } from "./lessons-eng-sounds-en";
 import { ENG_WORD_LESSONS } from "./lessons-eng-words-en";
@@ -292,7 +293,9 @@ describe("askedSide", () => {
 
   it("says nothing about English after Grade 3", () => {
     for (const q of all.filter((x) => x.subject.startsWith("ENG")))
-      if (askedSide(q) !== null) expect(`${q.language} ${q.grade}`).toMatch(/^en [123]$/);
+      // kinds-eng-more.ts has sides for every grade.
+      if (askedSide(q) !== null && moreAsk(q)?.kind !== wordKind(q))
+        expect(`${q.language} ${q.grade}`).toMatch(/^en [123]$/);
   });
 });
 
@@ -304,8 +307,8 @@ describe("the questions that replaced a wrong one keep a lesson", () => {
   );
   it.each([
     ["ENGFAL-G2-T1-02-33-Q2v2", "My shoes are wet. I ___ in the puddle."],
-    ["ENGHL-G1-T4-04-05-Q2v2", "We visit Gogo ___. (every week, last week)"],
-    ["ENGHL-G3-T1-04-06-Q3v2", "We visit Gogo ___. (every week, last week)"],
+    ["ENGHL-G1-T4-04-05-Q2v2", "We visit Gogo ___. (every month, last month)"],
+    ["ENGHL-G3-T1-04-06-Q3v2", "We visit Gogo ___. (every month, last month)"],
     ["ENGHL-G5-T3-04-02-Q1v2", "Next month Gogo ___ a new stove."],
     ["ENGHL-G5-T3-04-02-Q6v2", "These days our neighbour ___ two stray cats."],
     ["ENGHL-G7-T1-04-01-Q6v2", "These days our neighbour ___ two stray cats."],

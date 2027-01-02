@@ -9,6 +9,7 @@ import { AccessibilityInfo, Animated, Pressable, StyleSheet, View, useWindowDime
 import { Ionicons } from "@expo/vector-icons";
 import { useLearningMotion } from "./LearningMotion";
 import LessonFrame, { LessonButton, Say, Steps } from "./sceneParts/LessonFrame";
+import { useSketch } from "./SketchParts";
 import OwnQuestion from "./sceneParts/OwnPicture";
 import ReadToMe from "./ReadToMe";
 import Picture, { saysItself, spotsInPicture } from "./sceneParts/Picture";
@@ -107,6 +108,7 @@ export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, la
     heard.current = words;
   }, [frame, words]);
 
+  const ownShows = !!useSketch();
   if (!now) return null;
   const { step, todo, last, mine, itself, show, keys } = now;
   const w = lesson.words;
@@ -176,8 +178,9 @@ export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, la
               band={band}
               lookAgain={now.wrong}
               turn={turn}
-              // One character: the lion shows, and at "Now you" the child's own animal takes over.
-              buddy={mine ? buddy : undefined}
+              // The child's own animal shows, all the way ("Now you" says so in words). With the
+              // intelligent home off: the lion shows, and the child's own takes over at "Now you".
+              buddy={mine || ownShows ? buddy : undefined}
             />
             <ReadToMe text={now.say} path={readOf(lesson.reads, now.say)} audio={audio} lang={lang} />
           </View>

@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade6.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-288 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+294 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33e: Afrikaans Eerste Addisionele Taal Grade 6, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2983,6 +2983,98 @@ The gap is shown as `___`.
 | Mix-up if a: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
 | Mix-up if c: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
 | Mix-up if d: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G6-T2-04-04-Q9: Word bank
+
+|                               | Afrikaans                                                                                                                                    |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Die meisie ___ tas oop is, soek haar pen.                                                                                                    |
+| Option a                      | wat                                                                                                                                          |
+| Option b ✔                    | wie se                                                                                                                                       |
+| Option c                      | waar                                                                                                                                         |
+| Answer                        | wie se                                                                                                                                       |
+| Hint                          | Aan wie behoort die tas? Soek die woord wat dit wys.                                                                                         |
+| Why (after answering)         | Die tas behoort aan die meisie. 'Wie se' wys dit.                                                                                            |
+| Mix-up if a: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
+| Mix-up if c: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G6-T2-04-04-Q10: Word bank
+
+|                               | Afrikaans                                                                                                                                    |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Die bus ___ na Kimberley ry, is blou.                                                                                                        |
+| Option a                      | waar                                                                                                                                         |
+| Option b                      | hy                                                                                                                                           |
+| Option c ✔                    | wat                                                                                                                                          |
+| Answer                        | wat                                                                                                                                          |
+| Hint                          | Die gaping wys terug na 'die bus'. Is die bus die een wat iets doen?                                                                         |
+| Why (after answering)         | 'Wat' wys terug na die bus self. Die bus ry.                                                                                                 |
+| Mix-up if a: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G6-T2-04-04-Q11: Word bank
+
+|                               | Afrikaans                                                                                                                                    |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Die vriend vir ___ Anele wag, is laat.                                                                                                       |
+| Option a ✔                    | wie                                                                                                                                          |
+| Option b                      | waar                                                                                                                                         |
+| Option c                      | hy                                                                                                                                           |
+| Answer                        | wie                                                                                                                                          |
+| Hint                          | Kyk na die klein woord net voor die gaping. Gaan dit oor 'n mens of 'n plek?                                                                 |
+| Why (after answering)         | Ná 'vir' gebruik ons 'wie' as ons van 'n mens praat.                                                                                         |
+| Mix-up if b: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G6-T2-04-04-Q12: Word bank
+
+|                               | Afrikaans                                                                                                                                    |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Die voël ___ in die dak nes maak, sing elke oggend.                                                                                          |
+| Option a                      | watter                                                                                                                                       |
+| Option b ✔                    | wat                                                                                                                                          |
+| Option c                      | hy                                                                                                                                           |
+| Answer                        | wat                                                                                                                                          |
+| Hint                          | Ons kies nie tussen voëls nie. Ons sê net meer oor hierdie een.                                                                              |
+| Why (after answering)         | 'Wat' wys terug na die voël self. 'Watter' vra vir 'n keuse.                                                                                 |
+| Mix-up if a: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G6-T2-04-04-Q13: Word bank
+
+|                               | Afrikaans                                                                                                                                    |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Die tannie by ___ ons eiers koop, het baie hoenders.                                                                                         |
+| Option a                      | sy                                                                                                                                           |
+| Option b                      | watter                                                                                                                                       |
+| Option c ✔                    | wie                                                                                                                                          |
+| Answer                        | wie                                                                                                                                          |
+| Hint                          | Die klein woord 'by' staan voor die gaping. Gaan dit oor 'n mens?                                                                            |
+| Why (after answering)         | Ná 'by' gebruik ons 'wie' as ons van 'n mens praat.                                                                                          |
+| Mix-up if b: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G6-T2-04-04-Q14: Word bank
+
+|                               | Afrikaans                                                                                                                                    |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Die seun ___ fiets 'n pap band het, stap skool toe.                                                                                          |
+| Option a ✔                    | wie se                                                                                                                                       |
+| Option b                      | wat                                                                                                                                          |
+| Option c                      | waar                                                                                                                                         |
+| Answer                        | wie se                                                                                                                                       |
+| Hint                          | Stap die fiets skool toe, of die seun? Hoe hoort die fiets by hom?                                                                           |
+| Why (after answering)         | Die fiets behoort aan die seun. 'Wie se' wys dit.                                                                                            |
+| Mix-up if b: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
+| Mix-up if c: PRONOUN_QW_MIXED | Kies 'n vraende of betreklike voornaamwoord wat nie pas nie (wie: 'n persoon, wat: 'n ding, watter: 'n keuse, wie se: aan wie iets behoort). |
 
 The gap is shown as `___`.
 

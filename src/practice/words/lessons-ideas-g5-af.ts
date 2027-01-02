@@ -69,21 +69,20 @@ export const G5_IDEAS_AF: WordLesson[] = [
     "idea-bones-move",
     "Hou jou knie reguit en probeer 'n trappie klim. Hoekom is dit so moeilik?",
     tell(
-      "'n Been in jou geraamte is styf. Dit kan nie buig of vanself beweeg nie.",
-      "Gewrig: die plek waar twee bene bymekaarkom en kan draai",
-      "Spier: sit aan die bene vas en trek aan hulle",
+      "Die bene in jou geraamte is hard. Tog kan jy klim en skop. Twee dinge help.",
+      "Gewrig: soos die skarnier van 'n deur",
+      "Spier: soos 'n tou wat trek",
     ),
     tryOut("Wat gebeur as jy 'n trappie klim?", [
       card(
         "Spiere trek, en jy buig by die knie.",
         true,
-        "Elke been in jou geraamte bly reguit. Net die plek tussen twee bene buig.",
+        "Ja. Die knie werk soos die skarnier van 'n deur.",
       ),
-      card("Die dybeen self buig.", false, "Die dybeen is styf. As dit so buig, sal dit breek."),
       card(
         "Die bene in jou geraamte druk hulself op.",
         false,
-        "'n Been kan nie self trek of druk nie. Wat sit daaraan vas?",
+        "Probeer dit met twee stokke op die grond. Staan hulle op?",
       ),
     ]),
     tell("Nou jy. Wat trek hier, en by watter plek buig dit?"),
@@ -158,7 +157,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
     tell(
       "Gaan terug na die begin en vra: wie het die eerste kos gemaak?",
       "'n Akkerboom maak sy eie kos met lig van die Son.",
-      "'n Dier kan dit nie doen nie, en kom dus nooit eerste nie.",
+      "Kan 'n eekhoring dit doen? Kan 'n arend?",
     ),
     tell("Nou jy. Sê by elke pyltjie: word geëet deur. Watter kant toe gaan die kos?"),
   ),

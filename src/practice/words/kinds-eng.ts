@@ -357,7 +357,7 @@ function mark(q: Ask): Found {
   if (/^what does .*\p{L}'s \p{L}+ mean\?$/u.test(p)) return { kind: "belong-s", ask: "mean" };
   const bare = (s: string) => low(s).replace(/[' .]/g, "");
   // The same words, written with the mark in another place.
-  if (q.options.some((o) => bare(o).slice(0, 4) !== bare(right).slice(0, 4))) return null;
+  if (q.options.some((o) => bare(o).slice(0, 3) !== bare(right).slice(0, 3))) return null;
   if (q.format === "word_bank" && SHORTS.test(right))
     return right === "won't" ? null : { kind: "short-not", ask: "write" };
   const owner = right

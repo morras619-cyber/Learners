@@ -4,11 +4,13 @@ import { Ionicons } from "@expo/vector-icons";
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
+import { topicLook, useLook } from "./mintLook";
 
 const icons = { quick: "flash-outline", memory: "refresh-outline", mastery: "star-outline" };
 
 /** One extra way to practise: an open choice, never a clock, a count or a lock (#67 gap 13). */
 export default function ChallengeCard({ kind, title, about, disabled, onPress }) {
+  const s = useLook(styles, looks);
   return (
     <Pressable
       accessibilityRole="button"
@@ -16,19 +18,19 @@ export default function ChallengeCard({ kind, title, about, disabled, onPress })
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={s.card}
+      style={s.challenge}
     >
       <Ionicons name={icons[kind]} size={28} color={WRAGGIES.teal} />
       <View style={s.copy}>
-        <Text style={s.title}>{title}</Text>
-        <Text style={s.about}>{about}</Text>
+        <Text style={s.name}>{title}</Text>
+        <Text style={s.body}>{about}</Text>
       </View>
       <Ionicons name="chevron-forward" size={21} color={WRAGGIES.teal} />
     </Pressable>
   );
 }
-const s = StyleSheet.create({
-  card: {
+const styles = StyleSheet.create({
+  challenge: {
     minHeight: 64,
     flexDirection: "row",
     alignItems: "center",
@@ -40,11 +42,12 @@ const s = StyleSheet.create({
     backgroundColor: "#FFFCF6",
   },
   copy: { flex: 1, minWidth: 0 },
-  title: { fontFamily: DISPLAY_BOLD, fontSize: 18, color: WRAGGIES.teal },
-  about: {
+  name: { fontFamily: DISPLAY_BOLD, fontSize: 18, color: WRAGGIES.teal },
+  body: {
     fontFamily: "NunitoSans_400Regular",
     fontSize: 15,
     lineHeight: 21,
     color: WRAGGIES.ink,
   },
 });
+const looks = topicLook(styles);
