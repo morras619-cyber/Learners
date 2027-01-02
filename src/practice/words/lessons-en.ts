@@ -35,6 +35,7 @@ import { USAGE_LESSONS_EN } from "./lessons-usage-en";
 import { TEXT_LESSONS_EN } from "./lessons-texts-en";
 import { YOUNG_LESSONS_EN } from "./lessons-young-en";
 import { ENG_SOUND_LESSONS } from "./lessons-eng-sounds-en";
+import { ENG_MORE_LESSONS } from "./lessons-eng-more-en";
 import { ENG_WORD_LESSONS, STORY_AGAIN } from "./lessons-eng-words-en";
 import { READING_LESSONS_EN } from "./lessons-reading-en";
 import { SECOND_WAYS_EN } from "./lessons-second-en";
@@ -1973,5 +1974,6 @@ export const LESSONS_EN: WordLesson[] = withSecondWays(SECOND_WAYS_EN, [
   ...OWN_IDEAS_EN,
   ...ENG_SOUND_LESSONS,
   ...ENG_WORD_LESSONS,
+  ...ENG_MORE_LESSONS,
   ...SUB_LESSONS_EN,
 ]);
