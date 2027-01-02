@@ -16,20 +16,21 @@ check of a child for whom another part was hard. It does not say that the object
 | Only where the same lesson answers every question of the skill                            | 318   | 305                |
 | Also without what the second review named (below)                                         | 304   | 293                |
 | Also without what the third review named (below)                                          | 233   | 226                |
-| **Now:** every sum named by the way its own lesson works (below)                          | 479   | 455                |
+| Every sum named by the way its own lesson works (below)                                   | 479   | 455                |
+| **Now:** no sum without work, no easy pass, never easier than the help (below)            | 465   | 362                |
 
 The four kinds: number-neighbours, add-subtract-within, lcm-hcf, squares-cubes. The five:
 fraction-decimal-percent, data-summary, ratio-rate, decimal-calc, solid-properties.
 
 | Grade | Objectives | Alone at first | Alone before the last step | Alone now | Later before the last step | Later now |
 | ----- | ---------- | -------------- | -------------------------- | --------- | -------------------------- | --------- |
-| 1     | 202        | 191            | 98                         | 150       | 96                         | 146       |
-| 2     | 199        | 177            | 48                         | 134       | 48                         | 129       |
-| 3     | 203        | 176            | 33                         | 120       | 33                         | 111       |
-| 4     | 56         | 37             | 13                         | 22        | 13                         | 21        |
-| 5     | 50         | 35             | 10                         | 17        | 10                         | 16        |
-| 6     | 63         | 49             | 19                         | 24        | 18                         | 23        |
-| 7     | 40         | 36             | 12                         | 12        | 8                          | 9         |
+| 1     | 202        | 191            | 150                        | 150       | 146                        | 112       |
+| 2     | 199        | 177            | 134                        | 132       | 129                        | 107       |
+| 3     | 203        | 176            | 120                        | 116       | 111                        | 84        |
+| 4     | 56         | 37             | 22                         | 19        | 21                         | 18        |
+| 5     | 50         | 35             | 17                         | 14        | 16                         | 12        |
+| 6     | 63         | 49             | 24                         | 22        | 23                         | 20        |
+| 7     | 40         | 36             | 12                         | 12        | 9                          | 9         |
 
 **Taken out after the second review:** naming shapes, solids, parts of a circle and kinds of angle (a
 lesson on one name does not teach the others); questions with only two answers (one of two can be a
@@ -49,8 +50,24 @@ back counting on and back, neighbours, small sums, adding, taking away, dividing
 of comparing numbers. Too few new sums of one name at the child's level: no check. Short cuts are no
 skill and are not asked in a check any more. Each name is checked only by AI; no teacher has judged it.
 
-Of the checks that STARTED, 91% of those alone (427 of 469) asked the part that was hard for the
-child, and 79% of the later ones (352 of 444): more parts of a topic now share one skill, and five
+**Why it fell after the fourth review** (alone 479 to 465, later 455 to 362). No rule for passing changed.
+
+- A sum with nothing to work out starts no check and is not asked: 70 ÷ 70, 8 × 1, 16 □ 16, the 7 in 57,
+  10 less than 10. Two kinds are only that, and are off the list: adding 0, and multiplying by 1.
+- One little rule ("always <", "say the first number again") is right in at most 3 of the 5 questions
+  alone and in 1 of the 3 later ones, so it never passes (`src/practice/easy-answers.ts`). That is most
+  of the fall: comparing two numbers has only two answers left, so three later questions always repeat
+  one. Of the parts that were checked alone and not later, 61 ask comparing and 32 ask neighbours (one
+  part can ask both). Small sets, such as the shaded fractions, have too few different answers as well.
+- No check is easier than the question the child was helped with. Too few new ones there: no check.
+- Percentages are five skills by their steps (half, half twice, a half and a quarter, one tenth, tenths),
+  and dividing with a remainder is two (one step from the tables, or tens of groups first).
+
+A lesson whose own first question needs no work (1 × 7) starts no check either. In this count that is
+chance: it was played once, and another run can differ by a few.
+
+Of the checks that STARTED, 92% of those alone (402 of 437) asked the part that was hard for the
+child, and 80% of the later ones (277 of 345): more parts of a topic now share one skill, and five
 questions, or three, cannot ask them all. A hard part for which no check came is not in these
 percentages.
 
