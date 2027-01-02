@@ -12,6 +12,7 @@
 import type { DoStep } from "../how-to/act";
 import type { Words } from "../how-to/kit";
 import { primeFactorsSolved } from "./prime-factors";
+import { primeParts, type Parts } from "./prime-parts";
 
 /** The finished question, as the child saw it, with its answer. */
 export type Finished = { prompt: string; answer: string };
@@ -30,3 +31,18 @@ export const SOLVED_KINDS = Object.keys(SOLVERS);
 
 export const ownSolution = (key: string, q: Finished, words: Words): Solution | null =>
   Object.hasOwn(SOLVERS, key) ? SOLVERS[key](q, words) : null;
+
+/** "Which part is confusing?": a short lesson for each part, where a kind has them. */
+const PARTS: Record<string, typeof primeParts> = { "prime-factors": primeParts };
+
+/**
+ * `solved`: what ownSolution gave for the same question. `waiting`: the numbers of the fresh question
+ * and of every question still to come in the round, which no lesson may use.
+ */
+export const solutionParts = (
+  key: string,
+  q: Finished,
+  words: Words,
+  solved: Solution,
+  waiting: number[],
+): Parts | null => (Object.hasOwn(PARTS, key) ? PARTS[key](q, words, solved, waiting) : null);
