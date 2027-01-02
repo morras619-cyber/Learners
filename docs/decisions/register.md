@@ -1921,3 +1921,12 @@ they are next relied on.
 - **Look only.** The Brain, marking, evidence, curriculum, parent dashboard and games stay as they are, and so do the routes, the six destinations and each child's own buddy. Touch targets stay at least 48px.
 - Built in stages behind `INTELLIGENT_HOME`. The Sketchbook version stays in the history, so that the way back is to undo the change.
 - It comes to the founder as its own approval before it reaches the shared preview. Production is a separate decision.
+
+### FD-0134 · Soft Mint on the shared preview: approved
+
+**Date:** 2 January 2027. **Issue:** #66.
+
+- **Founder:** "Approved. Merge Soft Mint version c61a956 into integration and deploy it to our shared private preview, keeping content version 21db37e0 unchanged."
+- **Conditions:** "Preserve all existing learner progress, educational functionality and parent dashboard features." "Both educational pilots and the shared learning step must remain disabled." "Production remains untouched. No additional expenditure is authorised."
+- **Next:** "Continue the additional teaching expansion and shared learning step independently."
+- **Done, 2 January 2027:** merged as `690be18` (#187), the same files as `c61a956`. Read back from the live database: content `21db37e0…`, 40 migrations, 23,767 stored questions, nothing to import, no conflicts. Recovery point: `deeaaff`, same content version.
