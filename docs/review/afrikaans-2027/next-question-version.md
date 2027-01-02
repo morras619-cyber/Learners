@@ -36,3 +36,10 @@ Checked against the files:
 - **AFRHL-G5-T1-04-02-Q8:** "watermeloen" is not Afrikaans; "waatlemoen" has three syllables, so nothing is right. Use "televisie".
 - **AFRHL-G2-T2-05-11-Q2:** every option spells "gunstelingdier" wrongly (the marking itself is fair).
 Reported by the reader, still to be checked: AFRHL-G7-T4-04-02-Q1 and Q8 (two right options), and the teacher rows.
+
+## Grade 7 Natural Sciences, EMS and Creative Arts (q-ns7-ems-arts.jsonl, 231 lines)
+Reader's report, not yet checked line by line. No wrong answer key and no double right answer reported.
+- Answer visible in the question: NS T2-03-07-Q3 ("stortingsterrein"), NS T4-01-02-Q2 ("Son ... ___energie"), NS T4-01-01-Q3 (teacher).
+- Hint says five, four options are right: NS T1-01-05-Q1 (English too).
+- Danger of a wrong movement: Dance T2-02-01-Q1 "die lug stamp".
+- The two patterns that matter most, here and in science: ", so" with normal word order, and "Watter is ...?" for "which are". Rewrite by hand, never find-and-replace.
