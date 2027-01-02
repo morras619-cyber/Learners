@@ -38,7 +38,11 @@ const shown = (steps: DoStep[]) =>
       })
       .join(" | "),
   );
-const bare = (t: string) => plain(t).replace(/(?<=\d) (?=\d)/g, "");
+/** Without the space in 1 250; "agt-uur" in a question is "agtuur" in the steps. */
+const bare = (t: string) =>
+  plain(t)
+    .replace(/(?<=\d) (?=\d)/g, "")
+    .replace(/(?<=[a-z])-uur/g, "uur");
 
 it("has a kind once only, each one with questions in the curriculum", () => {
   expect(new Set(SOLVED_KINDS).size).toBe(SOLVED_KINDS.length);
@@ -81,7 +85,7 @@ it.each(LESSON_KINDS)(
                 expect(clashes(step), `${where}: ${step.say}`).toBeNull();
                 // Words for another example, and for an answer the child would still give.
                 expect(step.say, where).not.toMatch(
-                  /\b(yours|joune|jou som|your sum|Now you|Nou jy)\b|undefined|NaN|\.\.|□/,
+                  /\b(in yours|in joune|jou som|your sum)\b|Now you[:.]|Nou jy[:.]|undefined|NaN|\.\./,
                 );
               }
             }

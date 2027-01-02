@@ -162,6 +162,7 @@ export const ownSolutionEn = {
     oneOf,
     filled: (sum: S) => `Now it says: ${sum}.`,
     sameFirst: (n: S) => `Both numbers are ${n}. Start on one of them.`,
+    asChoice: (answer: S) => `Among the choices that is: ${answer}.`,
     lookAt: (n: S) => `Look at ${n}.`,
     rewrite: (n: S, unit: S) => `We write ${n} in ${unit}.`,
     oneTen: "Look only at the bundle. 1 ten makes 10.",

@@ -420,7 +420,7 @@ describe("the worked solution of the child's own number", () => {
         }
   });
 
-  it("makes nothing up: another answer, a prime, a number too big or another kind gets no solution", () => {
+  it("makes nothing up: another answer, a prime, a number too big or the words of another kind get no solution", () => {
     const m = messagesFor("en");
     const at = { grade: 7, m, h: howToMessagesFor("en") };
     const q = (n: number, answer: string) => ({ prompt: m.mq.primeFactorsOf(String(n)), answer });
@@ -429,7 +429,7 @@ describe("the worked solution of the child's own number", () => {
     expect(ownSolution(KIND, q(1002, "2 × 3 × 167"), at)).toBeNull();
     expect(ownSolution("lcm-hcf", q(278, "2 × 139"), at)).toBeNull();
     expect(ownSolution("constructor", q(278, "2 × 139"), at)).toBeNull();
-    expect(SOLVED_KINDS).toEqual([KIND]);
+    expect(SOLVED_KINDS).toContain(KIND);
   });
 
   it("the line under the answer no longer only says that it is prime", () => {

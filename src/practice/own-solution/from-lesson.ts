@@ -214,6 +214,10 @@ export function fromLesson(kind: string, q: Finished, words: Words): Solution | 
     const whole = plain(q.prompt.split("\n").at(-1)!);
     const filled = whole.replace(/[□?]/, nice(q.answer));
     const sum = sumIn(q.prompt);
+    // "2½ hours" on the clock is "2 and a half hours" among the choices: say it in their words too.
+    const has = (text: string) => bareOf(text).toLowerCase().replaceAll("-", "");
+    if (q.choices && !has(shownIn(steps)).includes(has(q.answer)))
+      return [...steps, say(t.asChoice(q.answer), line(q.answer))];
     if (sum) {
       const answer = numbersIn(q.answer)[0];
       if (grade <= 3 || (sum.op === "×" && sum.b === 0))

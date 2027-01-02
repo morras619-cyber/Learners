@@ -357,7 +357,8 @@ describe("after “Show me the answer” with a whole worked solution (own-solut
   );
 
   it("not for another kind, not with draft content off, not in a round without hints, and not for another child", async () => {
-    const other = await wrongFirst("lcm-hcf");
+    // A kind without a worked solution of its own question.
+    const other = await wrongFirst("powers-mixed");
     expect(await helpFairly(db, other.kid.id, other.up, { drafts: true })).toMatchObject({
       outcome: "shown",
       help: null,

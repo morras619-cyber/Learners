@@ -139,6 +139,7 @@ export const ownSolutionAf: OwnSolutionMessages = {
     oneOf,
     filled: (sum) => `Nou staan daar: ${sum}.`,
     sameFirst: (n) => `Albei getalle is ${n}. Begin op een van hulle.`,
+    asChoice: (answer) => `By die keuses is dit: ${answer}.`,
     lookAt: (n) => `Kyk na ${n}.`,
     rewrite: (n, unit) => `Ons skryf ${n} in ${unit}.`,
     oneTen: "Kyk net na die bondel. 1 tien maak 10.",

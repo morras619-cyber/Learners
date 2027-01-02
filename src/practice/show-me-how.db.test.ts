@@ -273,8 +273,9 @@ describe("why the answer is right (src/practice/why)", () => {
   const told = (h: Hold, shown: Parameters<typeof ownQuestionSteps>[3], drafts = true) =>
     ownQuestionSteps(db, h.child.id, { sessionId: h.id, index: 0 }, shown, { drafts });
 
+  // A kind without a worked solution of its own question (../own-solution).
   it("after a right answer: the reason with the child's own numbers; drafts off: as stored", async () => {
-    const h = await roundWith("order-of-operations", 6);
+    const h = await roundWith("powers-mixed", 7);
     const answer = await scriptedAnswer(db, h.id, 0, true);
     const r = await submitAnswer(db, h.child.id, { sessionId: h.id, index: 0, answer });
     if (!r.ok) throw new Error(r.reason);
@@ -288,6 +289,22 @@ describe("why the answer is right (src/practice/why)", () => {
     expect(await told(h, r, false)).toBe(r);
     const other = await makeChild(5, "Sam");
     expect(await told({ ...h, child: other }, r)).toBe(r);
+    expect(JSON.stringify(await planOf(h.id))).toBe(before);
+  });
+
+  it("a kind with a worked solution: the reason stays under the answer, the steps work it out", async () => {
+    const h = await roundWith("order-of-operations", 6);
+    const answer = await scriptedAnswer(db, h.id, 0, true);
+    const r = await submitAnswer(db, h.child.id, { sessionId: h.id, index: 0, answer });
+    if (!r.ok) throw new Error(r.reason);
+    const before = JSON.stringify(await planOf(h.id));
+    const now = await told(h, r);
+    expect(now.workedStep).toContain(r.correctAnswer);
+    expect(now.solved).toBe(true);
+    expect(now.tutor!.length).toBeGreaterThan(1);
+    expect(now.tutor!.map((s) => s.say).join(" ")).not.toBe(now.workedStep);
+    expect(now.correctAnswer).toBe(r.correctAnswer);
+    expect(await told(h, r, false)).toBe(r);
     expect(JSON.stringify(await planOf(h.id))).toBe(before);
   });
 
