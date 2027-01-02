@@ -34,6 +34,7 @@ import {
   Taped,
   DashedButton,
 } from "./SketchParts";
+const { welcomeSink } = require("./mascotGrounding.cjs");
 const logo = require("./assets/sketch/wraggies-logo.webp");
 
 /** `home`: the server's page (sketchHome.cjs), null while it is asked for the first time.
@@ -71,8 +72,8 @@ export default function SketchHome({
   const full = low ? 30 : width >= 1040 ? 50 : roomy ? 44 : senior || width <= 370 ? 31 : 36;
   // A long name gets smaller letters, so it stays in one piece beside the buddy (as on the website).
   const longest = Math.max(1, ...(home?.greeting ?? "").split(/\s+/).map((x) => x.length));
-  const room = width - (roomy ? 320 : 200);
-  const greeting = Math.min(full, Math.max(22, room / (longest * 0.57)));
+  const room = width - (roomy ? 320 : width <= 370 ? 170 : 200);
+  const greeting = Math.min(full, Math.max(17, room / (longest * 0.57)));
 
   const invitation = () => {
     if (failed)
@@ -199,7 +200,7 @@ export default function SketchHome({
                 style={{
                   width: buddyHeight,
                   height: buddyHeight,
-                  marginBottom: -2,
+                  marginBottom: -welcomeSink(home.avatar, buddyHeight),
                   marginTop: low ? -24 : 0,
                   marginRight: low ? "17%" : width >= 1040 ? "10%" : roomy ? "6%" : 5,
                 }}

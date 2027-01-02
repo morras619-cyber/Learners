@@ -10,7 +10,7 @@ import LiveLearner from "./LiveLearner";
 import { LiveConnection } from "./liveConnection";
 import { BrandHero } from "./BrandLogo";
 import { buddies } from "./mascotAssets";
-import SketchAccess from "./SketchAccess";
+import SketchAccess, { QuietStart } from "./SketchAccess";
 const { studyInCalendar, intelligentHome } = require("./model.cjs");
 const { pinMessage } = require("./pinWords.cjs");
 const { createMobileApi } = require("./mobileApi.cjs");
@@ -34,7 +34,11 @@ export default function MobileAccess({
     [child, H] = useState(null),
     [profile, F] = useState(null),
     [busy, B] = useState(false),
-    [error, E] = useState("");
+    [error, E] = useState(""),
+    // The server has answered at least once since the app opened: only then is its look known.
+    [answered, A] = useState(false),
+    // The language "Who is learning?" goes back to after one child's PIN page.
+    [pickerLang, setPickerLang] = useState(false);
   // The session token lives only in memory: the ref is for the async handlers, and this copy is
   // what the screen renders from (React does not re-render when a ref changes).
   const [sessionToken, setSessionToken] = useState(null);
@@ -91,6 +95,7 @@ export default function MobileAccess({
       const list = await api.children(device.current);
       if (active.current) {
         studyInCalendar(list.studyInCalendar === true);
+        A(true);
         K(list.children);
         S("children");
       }
@@ -132,6 +137,7 @@ export default function MobileAccess({
     setSessionToken(null);
     F(null);
     P("");
+    if (intelligentHome()) L(pickerLang);
     S("restore");
     run(refreshChildren);
   };
@@ -155,7 +161,11 @@ export default function MobileAccess({
       try {
         r = await api.login(device.current, child.id, pin);
       } catch (e) {
-        if (e.message === "unauthorized") await resetDevice();
+        if (e.message === "unauthorized") {
+          // The linking page speaks the picker's language again, not this child's.
+          if (intelligentHome()) L(pickerLang);
+          await resetDevice();
+        }
         if (e.message === "wrong_pin" && Number.isInteger(e.triesLeft))
           throw Error("wrong_pin:" + e.triesLeft, { cause: e });
         if (e.message === "locked" && Number.isInteger(e.waitMinutes))
@@ -190,6 +200,7 @@ export default function MobileAccess({
       setSessionToken(null);
       F(null);
       P("");
+      if (intelligentHome()) L(pickerLang);
       S("restore");
       await forgetHints();
       try {
@@ -205,7 +216,7 @@ export default function MobileAccess({
   };
   if (stage === "profile" && profile && sessionToken) {
     return (
-      <LiveConnection 
+      <LiveConnection
         value={{
           api,
           token: sessionToken,
@@ -241,12 +252,19 @@ export default function MobileAccess({
     H(c);
     P("");
     E("");
+    setPickerLang(lang);
+    // The child's own language, as on the website's PIN page.
+    if (intelligentHome()) L(c.language === "af");
     S("pin");
   };
   const toChildren = () => {
+    if (intelligentHome()) L(pickerLang);
     P("");
     S("children");
   };
+  // Nothing is stored about the look, so until the server answers the page is plain paper.
+  if (api && stage === "restore" && (!answered || intelligentHome()))
+    return <QuietStart {...{ lang, busy, problem, onClose }} onRetry={restore} />;
   // The one learner look while the server's intelligent home is on; the same steps and words.
   if (intelligentHome())
     return (
@@ -256,7 +274,6 @@ export default function MobileAccess({
         onLang={() => L(!lang)}
         onCode={C}
         onPin={P}
-        onRetry={restore}
         onLink={link}
         onChoose={choose}
         onSignIn={login}
@@ -311,12 +328,7 @@ export default function MobileAccess({
               <>
                 <Text style={s.body}>{t("Who is learning?", "Wie leer?")}</Text>
                 {children.map((c) => (
-                  <Pressable
-                    key={c.id}
-                    disabled={busy}
-                    onPress={() => choose(c)}
-                    style={s.child}
-                  >
+                  <Pressable key={c.id} disabled={busy} onPress={() => choose(c)} style={s.child}>
                     <Image source={buddies[c.avatarKey] || buddies.lion} style={s.logo} />
                     <Text style={s.label}>{c.nickname}</Text>
                   </Pressable>

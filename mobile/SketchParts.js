@@ -114,6 +114,10 @@ export function Taped({ children, compact = false, style }) {
   );
 }
 
+/** A main button that cannot be used yet, the same on every page: pale and flat, words still readable. */
+export const OFF = { borderColor: MINT.mint2, backgroundColor: MINT.mint2 };
+export const OFF_TEXT = { color: INK_SOFT };
+
 /** The buttons: "go" is the one main action, "other" an equally clear plain choice. */
 export function InkButton({
   label,
@@ -124,6 +128,7 @@ export function InkButton({
   arrow = false,
 }) {
   const big = useSketch() === "young";
+  const { fontScale } = useWindowDimensions();
   return (
     <Pressable
       accessibilityRole="button"
@@ -134,14 +139,23 @@ export function InkButton({
       style={({ pressed }) => [
         s.button,
         big && { minHeight: 64 },
+        // Very large text: two buttons go under each other, so no word leaves its button.
+        fontScale > 1.3 && { flexBasis: 116 * fontScale },
         other ? s.other : s.go,
         pressed && s.sunk,
-        disabled && { opacity: 0.5 },
+        disabled && (other ? { opacity: 0.5 } : OFF),
       ]}
     >
-      <Text style={[s.buttonText, big && { fontSize: 22 }, !other && { color: "#fff" }]}>
+      <Text
+        style={[
+          s.buttonText,
+          big && { fontSize: 22 },
+          !other && { color: "#fff" },
+          !other && disabled && OFF_TEXT,
+        ]}
+      >
         {label}
-        {arrow ? " →" : ""}
+        {arrow ? "\u00a0→" : ""}
       </Text>
     </Pressable>
   );
@@ -214,12 +228,13 @@ export const DestinationPicture = ({ index, size = 36 }) => (
   </Svg>
 );
 
-/** Pinned notes: two to a row on a phone, three where there is room. */
-export function NoteGrid({ children }) {
+/** Pinned notes: two to a row on a phone, three where there is room. `centre`: a row that is not
+ *  full stands in the middle ("Who is learning?"). */
+export function NoteGrid({ children, centre = false }) {
   const { width, fontScale } = useWindowDimensions();
   const columns = columnsFor(width, fontScale);
   return (
-    <View style={s.grid}>
+    <View style={[s.grid, centre && { justifyContent: "center" }]}>
       {React.Children.toArray(children).map((child, i) => (
         <View
           key={child.key ?? i}

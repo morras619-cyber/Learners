@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
-import LiveCheckup, { Action, s } from "./LiveCheckup";
+import LiveCheckup, { Action, useStyles } from "./LiveCheckup";
 import LiveLesson from "./LiveLesson";
 import LivePractice from "./LivePractice";
 import LiveSession from "./LiveSession";
@@ -34,6 +34,7 @@ export default function LiveTutor({
   onExpired,
   onOpenPractice,
 }) {
+  const s = useStyles();
   const t = (en, af) => (lang ? af : en);
   const [next, setNext] = useState(null);
   const [open, setOpen] = useState(null);
@@ -253,7 +254,7 @@ export default function LiveTutor({
     <View style={s.root}>
       <View style={s.card}>
         <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
-        <Text style={s.heading}>{t("What's next", "Wat volg")}</Text>
+        <Text style={s.title}>{t("What's next", "Wat volg")}</Text>
         <Text style={s.body}>{words.status}</Text>
         {next.showsDraft && (
           <Text style={s.notice}>

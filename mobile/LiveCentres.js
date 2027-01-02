@@ -1,6 +1,6 @@
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
-import LiveCheckup, { Action, s } from "./LiveCheckup";
+import LiveCheckup, { Action, useStyles } from "./LiveCheckup";
 import LivePractice from "./LivePractice";
 import LiveSession from "./LiveSession";
 import LiveTest from "./LiveTest";
@@ -35,8 +35,9 @@ const LOAD = {
 export const LIVE_CENTRES = Object.keys(LOAD);
 
 /** Today's session from the one study plan: topics to practise, a test or the quick check. */
-const StudyTopic = ({ topic, subjectCode, w, busy, act }) =>
-  topic.practise ? (
+const StudyTopic = ({ topic, subjectCode, w, busy, act }) => {
+  const s = useStyles();
+  return topic.practise ? (
     <Action
       // What the planner has for this topic now (a lesson, a fresh check), as on the website.
       label={[topic.title, topic.step?.title, topic.general && w.plan.general]
@@ -52,14 +53,16 @@ const StudyTopic = ({ topic, subjectCode, w, busy, act }) =>
       {topic.reads ? w.plan.read : w.study.book}: {topic.title}
     </Text>
   );
+};
 
 function Study({ data, w, busy, act }) {
+  const s = useStyles();
   const study = data.study;
   if (!study) return null;
   const when = whenWords(study.testDay, data.today, w);
   return (
     <View style={s.card}>
-      <Text accessibilityRole="header" style={s.heading}>
+      <Text accessibilityRole="header" style={s.title}>
         {w.study.title}
       </Text>
       {study.kind === "test_day" ? (
@@ -149,6 +152,7 @@ const ToLearn = ({ w, busy, act }) => (
 );
 
 function CalendarEvent({ event, w, busy, act }) {
+  const s = useStyles();
   const times = [event.startTime, event.endTime].filter(Boolean).join(" – ");
   return (
     <View style={s.stack}>
@@ -182,16 +186,19 @@ function CalendarEvent({ event, w, busy, act }) {
 }
 
 /** Suggested study is always labelled, apart from the dates a grown-up recorded. */
-const Suggested = ({ day, w }) =>
-  day.suggested.map((x, i) => (
+const Suggested = ({ day, w }) => {
+  const s = useStyles();
+  return day.suggested.map((x, i) => (
     <Text key={i} style={s.body}>
       {w.plan.suggested}: {x.subjectName}
       {" · "}
       {x.kind === "review" ? w.plan.goOver : x.topics.join(", ")}
     </Text>
   ));
+};
 
 function Calendar({ data, w, lang, busy, act }) {
+  const s = useStyles();
   // Today's session belongs to this week, as on the website.
   const thisWeek = data.days.some((d) => d.day === data.today);
   // As on the website: what is coming up is said once, then only the days with something on (and
@@ -260,13 +267,17 @@ function Calendar({ data, w, lang, busy, act }) {
   );
 }
 
-const Heading = ({ children }) => (
-  <Text accessibilityRole="header" style={s.heading}>
-    {children}
-  </Text>
-);
+const Heading = ({ children }) => {
+  const s = useStyles();
+  return (
+    <Text accessibilityRole="header" style={s.title}>
+      {children}
+    </Text>
+  );
+};
 
 function Exams({ data, w, lang, busy, act }) {
+  const s = useStyles();
   const e = w.exams;
   return (
     <>
@@ -350,6 +361,7 @@ const SIGN = { alone: "★", learning: "✎", unknown: "?" };
 
 /** My Progress: what the child can do alone, is learning, and what we do not know. Never a score. */
 function Progress({ data, w, busy, act, refused }) {
+  const s = useStyles();
   return (
     <>
       {!!data.did && (
@@ -405,6 +417,7 @@ function Progress({ data, w, busy, act, refused }) {
  * "nothing here yet" says it.
  */
 function PracticeExams({ data, w, busy, act }) {
+  const s = useStyles();
   if (!data.exams || !data.terms.length) return null;
   const x = w.exam;
   return (
@@ -429,6 +442,7 @@ function PracticeExams({ data, w, busy, act }) {
  * nothing, and "Not now" is always there. Without a `page` the server has no such exam now.
  */
 function ExamStart({ exam, subjectName, w, busy, act }) {
+  const s = useStyles();
   const x = w.exam;
   const { code, term, title, page } = exam;
   const paper = page?.paper;
@@ -510,11 +524,12 @@ function ExamStart({ exam, subjectName, w, busy, act }) {
 
 /** One subject: tick topics for a practice test, or practise one of them. Always the child's choice. */
 function ExamSubject({ data, chosen, setChosen, w, busy, act, refused }) {
+  const s = useStyles();
   const e = w.exams;
   const topics = data.terms.flatMap((term) => term.topics);
   return (
     <View style={s.card}>
-      <Text accessibilityRole="header" style={s.heading}>
+      <Text accessibilityRole="header" style={s.title}>
         {data.subject.name}
       </Text>
       {!topics.length ? (
@@ -562,6 +577,7 @@ function ExamSubject({ data, chosen, setChosen, w, busy, act, refused }) {
  * own card; with nothing inside, that card says "Not connected yet." (the feature is switched off).
  */
 export default function LiveCentre({ page, connection, lang, intro }) {
+  const s = useStyles();
   const { api, token, profile, buddy, onExpired } = connection;
   const t = (en, af) => (lang ? af : en);
   const w = WORDS[lang ? 1 : 0];

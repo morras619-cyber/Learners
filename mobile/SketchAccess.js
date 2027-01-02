@@ -2,7 +2,16 @@
 // (src/app/kids/page.tsx, [childId], link). Only how it looks: MobileAccess.js holds every step,
 // the connection, the PIN rules and the words' meaning.
 import React from "react";
-import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  ActivityIndicator,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DISPLAY_SEMIBOLD } from "./displayTypography";
 import { buddies } from "./mascotAssets";
@@ -19,7 +28,36 @@ import {
   DashedButton,
 } from "./SketchParts";
 const { MINT } = require("./softMint.cjs");
+const { PIN } = require("./pinWords.cjs");
 const logo = require("./assets/sketch/wraggies-logo.webp");
+
+/** While the phone asks who may learn on it: quiet paper, and a way on when there is no connection. */
+export function QuietStart({ lang, busy, problem, onRetry, onClose }) {
+  const t = (en, af) => (lang ? af : en);
+  return (
+    <View style={s.quiet}>
+      {busy || !problem ? (
+        <ActivityIndicator color={INK} accessibilityLabel={t("Loading", "Laai")} />
+      ) : (
+        <View style={[s.sheet, { gap: 18 }]}>
+          <Text accessibilityRole="alert" style={[s.body, { textAlign: "center" }]}>
+            {problem}
+          </Text>
+          <View style={s.buttons}>
+            <InkButton label={t("Retry connection", "Probeer weer koppel")} onPress={onRetry} />
+            {onClose && (
+              <InkButton
+                other
+                label={t("Connection settings", "Verbindinginstellings")}
+                onPress={onClose}
+              />
+            )}
+          </View>
+        </View>
+      )}
+    </View>
+  );
+}
 
 export default function SketchAccess({
   lang,
@@ -34,7 +72,6 @@ export default function SketchAccess({
   onLang,
   onCode,
   onPin,
-  onRetry,
   onLink,
   onChoose,
   onSignIn,
@@ -43,6 +80,11 @@ export default function SketchAccess({
 }) {
   const t = (en, af) => (lang ? af : en);
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const pinWords = PIN[lang ? 1 : 0];
+  // A long name gets smaller letters, so it stays in one piece beside the buddy.
+  const longest = Math.max(...pinWords.hi(child?.nickname ?? "").split(/\s+/).map((x) => x.length));
+  const hello = Math.min(31, Math.max(17, (Math.min(width, 800) - 134) / (longest * 0.57)));
   const says = !!problem && (
     <Text accessibilityRole="alert" style={s.body}>
       {problem}
@@ -75,7 +117,7 @@ export default function SketchAccess({
       <>
         {title(t("Who is learning?", "Wie leer?"))}
         <View style={s.profiles}>
-          <NoteGrid>
+          <NoteGrid centre>
             {children.map((c, i) => (
               <StickyNote
                 key={c.id}
@@ -112,12 +154,19 @@ export default function SketchAccess({
               style={{ width: 62, height: 62 }}
             />
           </View>
-          <Text accessibilityRole="header" style={[s.title, { flexShrink: 1 }]}>
-            {child.nickname}
+          <Text
+            accessibilityRole="header"
+            style={[
+              s.title,
+              { flexShrink: 1, fontSize: hello, lineHeight: Math.round(hello * 1.16) },
+            ]}
+          >
+            {pinWords.hi(child.nickname)}
           </Text>
         </View>
         {sheet(
           <>
+            <Text style={[s.body, { textAlign: "center" }]}>{pinWords.type}</Text>
             <TextInput
               style={[s.input, { letterSpacing: 12 }]}
               value={pin}
@@ -153,7 +202,7 @@ export default function SketchAccess({
                 "Die gedeelde voorskoubediener is nog nie gekoppel nie. Geen rekeningbesonderhede word versamel nie.",
               )}
             </Text>
-          ) : stage === "link" ? (
+          ) : (
             <>
               <Text style={s.body}>
                 {t("Ask your parent for a linking code.", "Vra jou ouer vir ’n koppelkode.")}
@@ -172,19 +221,6 @@ export default function SketchAccess({
                   label={t("Connect", "Koppel")}
                   onPress={onLink}
                   disabled={busy || !code.trim()}
-                />
-              </View>
-            </>
-          ) : (
-            <>
-              {busy && (
-                <ActivityIndicator color={INK} accessibilityLabel={t("Loading", "Laai")} />
-              )}
-              <View style={s.buttons}>
-                <InkButton
-                  label={t("Retry connection", "Probeer weer koppel")}
-                  onPress={onRetry}
-                  disabled={busy}
                 />
               </View>
             </>
@@ -234,6 +270,13 @@ export default function SketchAccess({
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: PAPER },
+  quiet: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 20,
+    backgroundColor: PAPER,
+  },
   page: { width: "100%", maxWidth: 800, alignSelf: "center", gap: 18 },
   top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   title: {
