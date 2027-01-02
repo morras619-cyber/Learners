@@ -14,6 +14,7 @@ import { Bracket, Joined, LessonClock, Parts, Stars } from "./LessonPics";
 import { ScenePicture } from "./Tutor";
 import { DrawnPicture } from "./TutorDraws";
 import { Check } from "./icons";
+import { usePracticeLook } from "./practice-look";
 import { FractionText } from "./ui";
 
 /** The one place to tap now, and what a listening child hears there. */
@@ -1365,6 +1366,7 @@ export function AnswerKeys({
   onPick: (i: number) => void;
   label: string;
 }) {
+  const look = usePracticeLook();
   // "1 197 000" three times next to each other: smaller letters, so that no button leaves the screen.
   const long = Math.max(...options.map((x) => x.length)) * options.length;
   // Words may take two lines; numbers may not.
@@ -1390,13 +1392,11 @@ export function AnswerKeys({
             data-act="key"
             disabled={gone || right !== null}
             onClick={() => onPick(i)}
-            className={`relative flex min-h-16 min-w-0 flex-1 basis-0 items-center justify-center gap-0.5 rounded-[20px] bg-white px-1 font-extrabold [@media(max-height:600px)]:min-h-12 ${text} text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 transition active:translate-y-0.5 ${
-              right === i ? "ring-green-500" : "ring-[#8b80e8]"
-            } ${gone ? "opacity-35" : ""}`}
+            className={`relative flex min-h-16 min-w-0 flex-1 basis-0 items-center justify-center gap-0.5 px-1 font-extrabold [@media(max-height:600px)]:min-h-12 ${text} ${look.key} ${look.keyRing(right === i)} ${gone ? "opacity-35" : ""}`}
           >
             {right === i && (
               <Check
-                className={`h-6 w-6 shrink-0 text-green-600 ${tight ? "absolute -top-2 -left-1 rounded-full bg-white" : ""}`}
+                className={`h-6 w-6 shrink-0 ${look.keySign} ${tight ? "absolute -top-2 -left-1 rounded-full bg-white" : ""}`}
               />
             )}
             <FractionText text={option} />

@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { check } from "./a11y";
 import {
+  doubleText,
   freshVisitor,
   logIn,
   seesStudyPlan,
@@ -102,7 +103,7 @@ async function expectQuietBuddy(page: Page) {
   expect(moving, "the buddy beside the question does not move").toBe(0);
 }
 
-/** The Sketchbook home is the whole page: subjects open from the Learn & Practise note. */
+/** The home is the whole page: subjects open from the Learn & Practise note. */
 async function openSubject(page: Page, name: RegExp) {
   // The first note (Learn & Practise / Leer en oefen) opens the subject list.
   await page.locator("#destinations").click();
@@ -173,6 +174,184 @@ test.describe("switch on", () => {
     for (const d of "0000") await page.getByRole("button", { name: d, exact: true }).click();
     await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toBeVisible();
     await whole("after a wrong PIN");
+    // A phone on its side: every key, the words beside them, and nothing to scroll.
+    for (const [width, height] of [
+      [844, 390],
+      [568, 320],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await whole(`on its side, ${width}x${height}`);
+      await expect(page.getByText("Not quite. Try again.")).toBeInViewport({ ratio: 1 });
+      for (const key of await page.getByRole("button", { name: /^(\d|Delete.*)$/ }).all()) {
+        const box = (await key.boundingBox())!;
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48);
+      }
+    }
+  });
+
+  test("a device that is not linked yet has two buttons of an ordinary height", async ({
+    page,
+  }) => {
+    await page.goto("/kids");
+    for (const name of [/I have a code/, "Parent log in"]) {
+      const button = page.getByRole("link", { name }).filter({ visible: true });
+      await expect(button).toBeVisible();
+      const { height } = (await button.boundingBox())!;
+      expect(height).toBeGreaterThanOrEqual(48);
+      expect(height).toBeLessThan(90);
+    }
+  });
+
+  test("a page that is not there: the new look, and never the lion", async ({ page }) => {
+    await childAtHome(page, "ihomelost", "2");
+    const lions: string[] = [];
+    page.on("request", (r) => {
+      if (/lion-(head|full)/.test(r.url())) lions.push(r.url());
+    });
+    await page.goto("/kids/home");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("[data-learner-look]")).toHaveCount(1);
+    await page.goto("/kids/topics/no-such-topic");
+    const lost = page.getByTestId("kids-error-screen").filter({ visible: true });
+    await expect(lost.getByRole("heading")).toHaveText("We can't find that page");
+    await expect(lost.getByTestId("mascot")).toHaveCount(0);
+    await page.waitForLoadState("networkidle");
+    // An address that no page answers at all: the same page, in the child's own language.
+    const answer = await page.goto("/kids/nope/nope/x");
+    expect(answer!.status()).toBe(404);
+    await expect(lost.getByRole("heading")).toHaveText("We can't find that page");
+    await expect(lost.getByRole("link", { name: "Go home" })).toHaveAttribute("href", "/kids/home");
+    await page.waitForLoadState("networkidle");
+    expect(lions).toEqual([]);
+  });
+
+  test("with text twice as large, the top line and the buttons keep their words apart", async ({
+    page,
+  }) => {
+    await childAtHome(page, "ihometop", "7", true);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("/kids/subjects/MATH");
+    const back = page.getByRole("link", { name: /Terug/ }).filter({ visible: true });
+    await expect(back).toBeVisible();
+    await doubleText(page);
+    if (process.env.DEVICE_SHOTS)
+      await page.screenshot({ path: `${process.env.DEVICE_SHOTS}/x2-top.png` });
+    const edges = await back.evaluate((el) =>
+      [...el.parentElement!.children].map((x) => {
+        const { left, right } = x.getBoundingClientRect();
+        return { left, right };
+      }),
+    );
+    expect(edges).toHaveLength(3);
+    for (const [i, e] of edges.entries()) {
+      expect(e.right).toBeGreaterThan(e.left);
+      if (i) expect(e.left).toBeGreaterThanOrEqual(edges[i - 1].right);
+    }
+    expect(edges[2].right).toBeLessThanOrEqual(320);
+
+    for (const path of ["/kids/calendar", "/kids/homework"]) {
+      await page.goto(path);
+      await expect(page.locator("main h1").filter({ visible: true })).toBeVisible();
+      await page.evaluate(() => {
+        for (const fold of document.querySelectorAll("main details")) fold.setAttribute("open", "");
+      });
+      await doubleText(page);
+      if (process.env.DEVICE_SHOTS)
+        await page.screenshot({
+          path: `${process.env.DEVICE_SHOTS}/x2${path.replace(/\W+/g, "-")}.png`,
+          fullPage: true,
+        });
+      const wide = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>("main nav a, main button")]
+          .filter((el) => el.checkVisibility() && el.scrollWidth > el.clientWidth + 1)
+          .map((el) => el.innerText),
+      );
+      expect(wide, path).toEqual([]);
+    }
+  });
+
+  test("the buddy at the top of a page stands on a real card, and no card is empty", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await childAtHome(page, "ihomestand", "4");
+    await page.goto("/kids/subjects/MATH");
+    const topic = page.locator('main ul a[href^="/kids/topics/"]').first();
+    await expect(topic).toBeVisible();
+    for (const path of [
+      "/kids/subjects/MATH",
+      "/kids/subjects/LS",
+      (await topic.getAttribute("href"))!,
+      "/kids/calendar",
+      "week", // The link to next week, a page with other cards.
+      "/kids/progress",
+      "/kids/homework",
+    ]) {
+      if (path === "week") {
+        await page.locator('nav a[href*="week="]').last().click();
+        await expect(page).toHaveURL(/week=/);
+        await expect(page.getByRole("heading", { name: /^Week of/ })).toBeVisible();
+      } else await page.goto(path);
+      const head = page.locator("main header").filter({ visible: true });
+      await expect(head.getByRole("heading", { level: 1 })).toBeVisible();
+      for (const size of [
+        { width: 390, height: 844 },
+        { width: 1440, height: 900 },
+      ]) {
+        await page.setViewportSize(size);
+        const found = () =>
+          head.evaluate((header) => {
+            const white = "rgb(255, 255, 255)";
+            const cards = [...header.closest("main")!.querySelectorAll<HTMLElement>("*")].filter(
+              (el) => {
+                const s = getComputedStyle(el);
+                return (
+                  el.checkVisibility() &&
+                  el.offsetWidth > 100 &&
+                  (s.backgroundColor === white ||
+                    (parseFloat(s.borderBottomWidth) >= 3 && s.borderBottomColor === white))
+                );
+              },
+            );
+            const has = (el: HTMLElement) =>
+              /\S/.test(el.innerText) || el.matches("input") || !!el.querySelector("input");
+            const buddy = header.querySelector("img")?.getBoundingClientRect();
+            return {
+              empty: cards.filter((el) => !has(el)).length,
+              stands:
+                !buddy ||
+                cards.some(
+                  (el) =>
+                    !header.contains(el) &&
+                    has(el) &&
+                    Math.abs(el.getBoundingClientRect().top - buddy.bottom) < 2,
+                ),
+            };
+          });
+        // Waits while the card is still settling into its place.
+        await expect.poll(found, `${path} ${size.width}px`).toEqual({ empty: 0, stands: true });
+      }
+    }
+  });
+
+  test("with text twice as large, no word of the invitation is cut off", async ({ page }) => {
+    await childAtHome(page, "ihomebig", "2");
+    const card = page.locator("[data-board]").filter({ visible: true });
+    await expect(card.getByTestId("invited-subject")).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await doubleText(page);
+    const wider = await card.evaluate((el) => {
+      const edge = el.getBoundingClientRect().right;
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const out: string[] = [];
+      while (walk.nextNode()) {
+        const range = document.createRange();
+        range.selectNodeContents(walk.currentNode);
+        if (range.getBoundingClientRect().right > edge) out.push(walk.currentNode.textContent!);
+      }
+      return out;
+    });
+    expect(wider).toEqual([]);
   });
 
   test("Learn from another page opens the subject list at once", async ({ page }) => {
@@ -899,7 +1078,7 @@ test.describe("switch on", () => {
     await expect(page.getByText(/\d+ topics? you chose/).first()).toBeVisible();
   });
 
-  test("the child picker and PIN in the Sketchbook look; the PIN rules are unchanged (SK-5)", async ({
+  test("the child picker and PIN in the one learner look; the PIN rules are unchanged (SK-5)", async ({
     page,
   }) => {
     test.setTimeout(150_000);
@@ -963,8 +1142,44 @@ test.describe("switch on", () => {
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
     expect(wide, "the PIN screen fits 390 px").toBe(false);
-    for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
-    await expect(page).toHaveURL(/\/kids\/home/);
+
+    // Each child's own buddy, there and back: at once after signing in, on another page and back,
+    // and after a reload, in English and Afrikaans, with nothing of the other child left.
+    const children = {
+      Lindi: { hi: "Hi Lindi!", buddy: "Elephant", art: "elephant", out: "Log out" },
+      Pieter: { hi: "Hallo Pieter!", buddy: "Zebra", art: "zebra", out: "Teken uit" },
+    };
+    for (const name of ["Lindi", "Pieter", "Lindi"] as const) {
+      const me = children[name];
+      const other = children[name === "Lindi" ? "Pieter" : "Lindi"];
+      if (!page.url().includes("/kids/")) await page.getByRole("link", { name }).click();
+      await expect(page.getByRole("heading", { name: me.hi, level: 1 })).toBeVisible();
+      for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
+      const onlyMine = async () => {
+        await expect(page).toHaveURL(/\/kids\/home/);
+        await expect(page.getByRole("heading", { name: me.hi, level: 1 })).toBeVisible();
+        const buddies = page.locator('img[src*="/mascots/"]').filter({ visible: true });
+        await expect(buddies).toHaveCount(1);
+        await expect(buddies).toHaveAttribute("src", `/mascots/${me.art}-welcoming.webp`);
+        const drawn = await buddies.evaluate(async (img: HTMLImageElement) => {
+          await img.decode();
+          return img.naturalWidth;
+        });
+        expect(drawn).toBeGreaterThan(0);
+        const words = await page.locator("main, body").first().innerText();
+        expect(words).not.toContain(other.hi);
+        expect(words).not.toContain(other.buddy);
+      };
+      await onlyMine();
+      await page.goto("/kids/progress");
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await page.goto("/kids/home");
+      await onlyMine();
+      await page.reload();
+      await onlyMine();
+      await page.getByRole("button", { name: me.out }).click();
+      await expect(page).toHaveURL(/\/kids$/);
+    }
   });
 
   test("a parent opens how it is going and the week, in English and Afrikaans (#67 gap 15)", async ({
@@ -1193,6 +1408,17 @@ test.describe("switch off (default server)", () => {
     ])
       await expect(home.getByText(name).first()).toBeVisible();
     await expect(page.getByText("Your XP")).toBeVisible();
+    await expect(page.locator("[data-learner-look]")).toHaveCount(0);
+    // An address that no page answers: the same page as anywhere else, as before.
+    const answer = await page.goto("/kids/nope/nope/x");
+    expect(answer!.status()).toBe(404);
+    const words = await page.locator("main").filter({ visible: true }).innerText();
+    await expect(page.locator("[data-learner-look]")).toHaveCount(0);
+    await page.goto("/nope/nope/x");
+    await expect(page.locator("main").filter({ visible: true })).toHaveText(words, {
+      useInnerText: true,
+    });
+    await page.goto("/kids/home");
     await expect(page.getByText("Learn & Practise")).toHaveCount(0);
     await expect(home.getByRole("link", { name: "Something else: see all choices" })).toHaveCount(
       0,

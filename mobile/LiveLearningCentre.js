@@ -16,6 +16,7 @@ import SubjectOverview from "./SubjectOverview";
 import SketchSubject from "./SketchSubject";
 import { DashedButton, NoteGrid, PageTitle, StickyNote, SubjectPicture, useSketch } from "./SketchParts";
 import ChallengeCard from "./ChallengeCard";
+import { topicLook, useLook } from "./mintLook";
 const { CHALLENGES, subjectChallenges, masteryState } = require("./challengeWords.cjs");
 const { invitationNow } = require("./sketchHome.cjs");
 const { offeredStep, topicWork, WORDS: TUTOR } = require("./tutorFlow.cjs");
@@ -44,6 +45,7 @@ export default function LiveLearningCentre({
   start: openAt,
 }) {
   const sketch = useSketch();
+  const s = useLook(styles, looks);
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
   const layout = usePageLayout();
@@ -506,7 +508,7 @@ export default function LiveLearningCentre({
               </>
             ) : topic ? (
               <View style={s.panel}>
-                <Text style={s.label}>{t("What you will learn", "Wat jy sal leer")}</Text>
+                <Text style={s.heading}>{t("What you will learn", "Wat jy sal leer")}</Text>
                 {(data.objectives || []).map((o) => (
                   <View key={o.id}>
                     <Text accessibilityLanguage={o.afrikaans ? "af-ZA" : "en-ZA"} style={s.body}>
@@ -527,7 +529,7 @@ export default function LiveLearningCentre({
                 )}
                 {currentDiagnostic && (
                   <View style={s.diagnostic}>
-                    <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
+                    <Text style={s.heading}>{t("Learning check-up", "Leerkontrole")}</Text>
                     <Text style={s.body}>
                       {t(
                         "Try a few questions on your own. It helps us choose what to learn next.",
@@ -557,7 +559,7 @@ export default function LiveLearningCentre({
                     )}
                     {work.steps.length > 0 && (
                       <View style={s.diagnostic} testID="next-steps">
-                        <Text style={s.label}>{words.steps.title}</Text>
+                        <Text style={s.heading}>{words.steps.title}</Text>
                         {work.limit && !currentDiagnostic.checkup.doneToday && (
                           <Text style={s.body}>{work.limit}</Text>
                         )}
@@ -566,7 +568,7 @@ export default function LiveLearningCentre({
                     )}
                     {work.journeys.length > 0 && (
                       <View style={s.diagnostic} testID="journey-cards">
-                        <Text style={s.label}>{words.card.title}</Text>
+                        <Text style={s.heading}>{words.card.title}</Text>
                         {work.journeys.map(cardOf)}
                       </View>
                     )}
@@ -643,7 +645,7 @@ export default function LiveLearningCentre({
               </View>
             ) : term ? (
               <View style={s.panel}>
-                <Text style={s.label}>{t("Topics", "Onderwerpe")}</Text>
+                <Text style={s.heading}>{t("Topics", "Onderwerpe")}</Text>
                 {(data.terms?.find((x) => x.number === term)?.topics || []).map((x) => (
                   <React.Fragment key={x.id}>
                     {row(
@@ -662,7 +664,13 @@ export default function LiveLearningCentre({
     </View>
   );
 }
-const s = StyleSheet.create({
+const label = {
+  fontSize: 16,
+  fontFamily: DISPLAY_SEMIBOLD,
+  color: WRAGGIES.ink,
+  textAlign: "center",
+};
+const styles = StyleSheet.create({
   root: { gap: 12 },
   diagnostic: { gap: 10, padding: 12, borderRadius: 14, backgroundColor: "#E7F1ED" },
   subjectHeading: {
@@ -671,12 +679,8 @@ const s = StyleSheet.create({
     color: WRAGGIES.ink,
     textAlign: "center",
   },
-  label: {
-    fontSize: 16,
-    fontFamily: DISPLAY_SEMIBOLD,
-    color: WRAGGIES.ink,
-    textAlign: "center",
-  },
+  heading: label,
+  label,
   body: { fontSize: 15, lineHeight: 22, color: "#526D67" },
   notice: { padding: 10, borderRadius: 14, backgroundColor: "#FFF0CC" },
   panel: { padding: 16, borderRadius: 20, backgroundColor: "white", gap: 12 },
@@ -689,3 +693,4 @@ const s = StyleSheet.create({
     backgroundColor: "#F2F4EF",
   },
 });
+const looks = topicLook(styles);

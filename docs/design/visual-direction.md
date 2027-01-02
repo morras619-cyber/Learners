@@ -185,7 +185,16 @@ the 12-animal list above.
 - **Still open:** the founder's mock-ups of how the buddies fit on each screen (sizes and hat
   positions may change); picture rights for the ten (open question 133).
 
-## The Sketchbook look is the new standard (founder, 24 December 2026)
+## Soft Mint is the look of every learner screen (founder, 2 January 2027, FD-0133)
+
+Soft Mint replaces the Sketchbook look below on every learner screen, website and phone. The page
+structure, the sticky notes, the shared parts and the rules about one platform stay; the squared
+paper, hand-drawn lines and hand-drawn buddies go. Values live in one place per platform, and a test
+keeps them equal: `src/components/sketch/sketch.module.css` and `mobile/softMint.cjs`. Each child
+sees their own buddy in Astra's approved welcoming pose. Design references: #66. The parent area does
+not change. Not finished: screens are restyled in stages (#66).
+
+## The Sketchbook look (replaced on 2 January 2027; kept as history) (founder, 24 December 2026)
 
 The founder chose concept "D · Sketchbook" from the homepage concepts and approved it as
 **the standard style for every page**: "This is approved. This is the standard style we would need

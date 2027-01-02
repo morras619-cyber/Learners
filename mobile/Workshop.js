@@ -17,11 +17,14 @@ import { buddies } from "./mascotAssets";
 import BuddyPicker, { buddyName } from "./BuddyPicker";
 import BuddyPortrait from "./BuddyPortrait";
 import { Board, BoardLabel, Strip, PrimaryAction } from "./FractionsUI";
+import { INK, INK_SOFT, InkButton, TEXT, useSketch } from "./SketchParts";
 import { useLearningMotion } from "./LearningMotion";
 const { start, update } = require("./workshop.cjs");
+const { MINT } = require("./softMint.cjs");
 const scene = require("./assets/workshop/treehouse.webp");
 
 export default function WorkshopEntry({ lang, buddy }) {
+  const s = useStyles();
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -44,6 +47,7 @@ export default function WorkshopEntry({ lang, buddy }) {
   );
 }
 function Control({ label, onPress, disabled = false, children, style }) {
+  const s = useStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -58,6 +62,8 @@ function Control({ label, onPress, disabled = false, children, style }) {
   );
 }
 function Workshop({ lang, buddy, close }) {
+  const s = useStyles();
+  const sketch = useSketch();
   const [af, setAf] = useState(!!lang);
   const [id, setId] = useState(
     () => Object.keys(buddies).find((k) => buddies[k] === buddy) || "lion",
@@ -126,7 +132,7 @@ function Workshop({ lang, buddy, close }) {
   return (
     <Modal visible onRequestClose={back}>
       <SafeAreaProvider>
-        <SafeAreaView style={{ flex: 1, backgroundColor: "#FFF7E6" }}>
+        <SafeAreaView style={s.screen}>
           <View style={s.header}>
             <Control label={t("Back", "Terug")} onPress={back}>
               <Text style={s.light}>←</Text>
@@ -140,7 +146,7 @@ function Workshop({ lang, buddy, close }) {
           </View>
           <ScrollView
             key={String(picking)}
-            style={{ backgroundColor: "#fff7e6" }}
+            style={s.paper}
             contentContainerStyle={[
               s.page,
               layout.split && picking && { maxWidth: 940 },
@@ -267,7 +273,19 @@ function Workshop({ lang, buddy, close }) {
                     )}
                     <BoardLabel>{result}</BoardLabel>
                   </Board>
-                  <PrimaryAction label={action} onPress={() => send(done ? "restart" : "next")} />
+                  {sketch ? (
+                    <View style={s.row}>
+                      <InkButton
+                        label={action}
+                        onPress={() => send(done ? "restart" : "next")}
+                      />
+                    </View>
+                  ) : (
+                    <PrimaryAction
+                      label={action}
+                      onPress={() => send(done ? "restart" : "next")}
+                    />
+                  )}
                   <View style={s.row}>
                     {(phase !== "split" || half) && (
                       <Control
@@ -308,6 +326,8 @@ function Workshop({ lang, buddy, close }) {
 const bold = "NunitoSans_800ExtraBold";
 const row = { flexDirection: "row", alignItems: "center", justifyContent: "space-between" };
 const s = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: "#FFF7E6" },
+  paper: { backgroundColor: "#fff7e6" },
   entry: {
     minHeight: 98,
     ...row,
@@ -378,3 +398,39 @@ const s = StyleSheet.create({
     borderColor: "#735332",
   },
 });
+// The one look with the intelligent home on (Soft Mint): the page round the treehouse and the
+// strips. The pictures and the strips themselves stay the same.
+const words = { fontFamily: "NunitoSans_700Bold", color: INK_SOFT };
+const mint = {
+  ...s,
+  ...StyleSheet.create({
+    screen: { flex: 1, backgroundColor: MINT.mint1 },
+    paper: { backgroundColor: "#fff" },
+    entry: {
+      minHeight: 98,
+      ...row,
+      overflow: "hidden",
+      borderWidth: 1.5,
+      borderColor: MINT.edge,
+      borderRadius: 10,
+      backgroundColor: "#fff",
+    },
+    light: { color: TEXT, fontFamily: DISPLAY_SEMIBOLD, fontSize: 19 },
+    caption: { ...words, fontSize: 16 },
+    header: { ...row, paddingHorizontal: 10, backgroundColor: MINT.mint1 },
+    nav: { ...row, paddingHorizontal: 12, backgroundColor: MINT.mint1, flexWrap: "wrap" },
+    link: { ...s.link, fontSize: 16, color: INK },
+    place: { ...words, fontSize: 14, textAlign: "center" },
+    title: { ...s.title, color: TEXT },
+    copy: { ...s.copy, lineHeight: 24, color: TEXT },
+    note: { ...words, fontSize: 14, textAlign: "center" },
+    step: {
+      borderWidth: 1.5,
+      borderColor: MINT.edge,
+      borderRadius: 10,
+      backgroundColor: "#fff",
+      width: 54,
+    },
+  }),
+};
+const useStyles = () => (useSketch() ? mint : s);

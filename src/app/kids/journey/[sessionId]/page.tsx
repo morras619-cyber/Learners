@@ -41,6 +41,7 @@ import {
   SketchFinish,
   type StepTone,
 } from "@/components/sketch/Teaching";
+import mint from "@/components/kids/mint.module.css";
 import sk from "@/components/sketch/sketch.module.css";
 import type { SittingMode } from "@/learning/engine/sitting";
 
@@ -164,7 +165,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
           data-testid="journey-mode"
           data-mode={view.mode}
           data-tone={tone}
-          className="text-lg font-semibold text-zinc-700"
+          className={`text-lg font-semibold ${mint.words}`}
         >
           {j.mode[view.mode!]}
         </p>
@@ -174,9 +175,9 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
       <section
         data-testid="worked-example"
         aria-label={j.exampleTitle}
-        className={`${sk.example} text-xl`}
+        className={`${sk.example} ${mint.words} text-xl`}
       >
-        <p className="flex items-center gap-2 text-2xl font-extrabold text-[#2d2670]">
+        <p className="flex items-center gap-2 text-2xl font-extrabold">
           <BulbIcon className="h-7 w-7 shrink-0" /> {j.exampleTitle}
         </p>
         <p className="mt-2 font-semibold">
@@ -205,7 +206,11 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
           grades={gradeGroup(learner.gradeNumber)}
         >
           <div lang={htmlLang(learner.language)} className="contents">
-            {view.showsDraft && <PrototypeBanner language={language} />}
+            {view.showsDraft && (
+              <div className={mint.notice}>
+                <PrototypeBanner language={language} />
+              </div>
+            )}
             <SketchActivityTop
               closeHref={topicHref}
               closeLabel={m.kids.close}
@@ -223,9 +228,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
             <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-4">
               {/* While answering only the question speaks; the lesson's name is for a grown-up
                   or a screen reader. */}
-              <h1
-                className={view.current ? "sr-only" : "w-full text-xl leading-snug font-extrabold"}
-              >
+              <h1 className={view.current ? "sr-only" : `w-full text-xl leading-snug ${mint.name}`}>
                 {j.title}
                 {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
               </h1>
@@ -254,15 +257,17 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
                 </Visit>
               ) : (
                 <>
-                  <SketchFinish
-                    title={notYet ? j.goodTry : m.kids.greatWork}
-                    lines={finishLines}
-                    buddy={<Buddy {...buddy} mood={notYet ? "idle" : "happy"} size="md" />}
-                  >
-                    <Link href={topicHref} className={sk.go}>
-                      {j.backToTopic}
-                    </Link>
-                  </SketchFinish>
+                  <div className={mint.finish}>
+                    <SketchFinish
+                      title={notYet ? j.goodTry : m.kids.greatWork}
+                      lines={finishLines}
+                      buddy={<Buddy {...buddy} mood={notYet ? "idle" : "happy"} size="md" />}
+                    >
+                      <Link href={topicHref} className={sk.go}>
+                        {j.backToTopic}
+                      </Link>
+                    </SketchFinish>
+                  </div>
                   {/* A grown-up's test control, kept out of the child's reward card. */}
                   {end && !end.finished && (
                     <PreviewDayButton returnTo={topicHref} language={language} />

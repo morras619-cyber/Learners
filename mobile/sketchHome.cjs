@@ -67,10 +67,10 @@ function invitationNow(d) {
   return d;
 }
 
-/** Notes to a row: two on a phone, one where big letters would not fit two. */
-function columnsFor(width, fontScale = 1, six = false) {
+/** Notes to a row: two on a phone, three from 730, one where big letters would not fit two. */
+function columnsFor(width, fontScale = 1) {
   if (width / fontScale < 240) return 1;
-  return width >= 960 ? (six ? 6 : 4) : width >= 600 ? 3 : 2;
+  return width >= 730 && fontScale <= 1.5 ? 3 : 2;
 }
 
 /** A long word ("Eksamensentrum") gets smaller letters, never a cut or a letter on its own line. */

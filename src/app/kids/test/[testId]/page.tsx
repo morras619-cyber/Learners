@@ -17,6 +17,7 @@ import {
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
 import { ModeTag, SketchActivityTop, SketchFinish } from "@/components/sketch/Teaching";
+import mint from "@/components/kids/mint.module.css";
 import sk from "@/components/sketch/sketch.module.css";
 import { childTopicName } from "@/lib/topic-name";
 import { learnerOptions, topicTitles } from "@/curriculum/browse";
@@ -84,7 +85,9 @@ function Finish({
   ...card
 }: ComponentProps<typeof FinishCard> & { sketch: boolean }) {
   return sketch ? (
-    <SketchFinish {...card} />
+    <div className={mint.finish}>
+      <SketchFinish {...card} />
+    </div>
   ) : (
     <FinishCard {...card} earnedLabel={earnedLabel} xpEarned={xpEarned} />
   );
@@ -99,15 +102,11 @@ function FoldedReview({ r, m, open }: { r: Result; m: Messages; open: string }) 
         <span className="flex flex-wrap justify-center gap-1.5 py-1" aria-hidden>
           {r.answers.map((a) => {
             const waiting = a.markedBy === "waiting";
-            const look = waiting
-              ? "border-amber-500 text-amber-800"
-              : a.correct
-                ? "border-green-600 bg-green-600 text-white"
-                : "border-brand-coral text-[#8a2f22]";
             return (
               <span
                 key={a.index}
-                className={`flex h-6 w-6 items-center justify-center rounded-full border-2 text-sm font-extrabold ${look}`}
+                className={`flex h-6 w-6 items-center justify-center rounded-full border-2 text-sm font-extrabold ${mint.mark}`}
+                data-sign={waiting ? "waiting" : a.correct ? "right" : "wrong"}
               >
                 {waiting ? "?" : a.correct ? <Check className="h-4 w-4" /> : a.index + 1}
               </span>
@@ -116,16 +115,19 @@ function FoldedReview({ r, m, open }: { r: Result; m: Messages; open: string }) 
         </span>
       </summary>
       <div className="mt-4">
-        <Review r={r} m={m} />
+        <Review r={r} m={m} sketch />
       </div>
     </details>
   );
 }
 
-function Review({ r, m }: { r: Result; m: Messages }) {
+function Review({ r, m, sketch = false }: { r: Result; m: Messages; sketch?: boolean }) {
   return (
     <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="your-answers">
-      <h2 id="your-answers" className="text-2xl font-extrabold text-[#1b2540]">
+      <h2
+        id="your-answers"
+        className={`text-2xl ${sketch ? mint.name : "font-extrabold text-[#1b2540]"}`}
+      >
         {m.test.yourAnswers}
       </h2>
       <ol className="flex flex-col gap-3">
@@ -142,11 +144,12 @@ function Review({ r, m }: { r: Result; m: Messages }) {
             <li
               key={a.index}
               data-result={state}
-              className={`rounded-[24px] bg-white p-4 text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${ring}`}
+              className={`p-4 text-xl ${sketch ? mint.result : `rounded-[24px] bg-white text-zinc-900 ring-2 ${SOFT_SHADOW} ${ring}`}`}
             >
               <p className="flex items-start gap-2 font-extrabold">
                 <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white ${dot}`}
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center ${sketch ? mint.sign : `rounded-full text-white ${dot}`}`}
+                  data-sign={state}
                   aria-hidden
                 >
                   {waiting ? "?" : a.correct ? <Check className="h-5 w-5" /> : "!"}
@@ -186,7 +189,7 @@ function Review({ r, m }: { r: Result; m: Messages }) {
                       {m.test.rightAnswer} <strong>{a.right}</strong>
                     </p>
                   )}
-                  <p className="mt-2 text-lg text-zinc-700">{a.workedStep}</p>
+                  <p className={`mt-2 text-lg ${sketch ? "" : "text-zinc-700"}`}>{a.workedStep}</p>
                 </>
               )}
             </li>
@@ -242,7 +245,11 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
     );
   const asking = !view.completed && !!view.current;
   // Every practice test: the test shape and questions are not teacher-reviewed yet.
-  const banner = <PrototypeBanner language={language} />;
+  const banner = (
+    <div className={sketch ? mint.notice : "contents"}>
+      <PrototypeBanner language={language} />
+    </div>
+  );
   const header = (
     <>
       {sketch && banner}
@@ -419,7 +426,10 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         buddy={<Buddy {...buddy} mood={short ? "idle" : "happy"} size="md" />}
       >
         {sketch && (
-          <div className="w-full text-left text-lg text-zinc-700" data-testid="went-well">
+          <div
+            className={`w-full text-left text-lg ${sketch ? mint.words : "text-zinc-700"}`}
+            data-testid="went-well"
+          >
             {good.length === 0 ? (
               w.finished
             ) : (
@@ -433,17 +443,23 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           </div>
         )}
         {met > 0 && (
-          <p className="w-full text-left text-lg text-zinc-700" data-testid="met-before">
+          <p
+            className={`w-full text-left text-lg ${sketch ? mint.words : "text-zinc-700"}`}
+            data-testid="met-before"
+          >
             {w.metBefore(met)}
           </p>
         )}
         {notAsked.length > 0 && (
-          <p className="w-full text-left text-lg text-zinc-700" data-testid="not-asked">
+          <p
+            className={`w-full text-left text-lg ${sketch ? mint.words : "text-zinc-700"}`}
+            data-testid="not-asked"
+          >
             <span className="font-bold">{w.notAsked}</span> {notAsked.join("; ")}. {w.useBook}
           </p>
         )}
         {r.onPaper.length > 0 && (
-          <div className="w-full text-left text-lg text-zinc-700">
+          <div className={`w-full text-left text-lg ${sketch ? mint.words : "text-zinc-700"}`}>
             <p className="font-bold">{r.exam ? x.onPaper : m.test.onPaper}</p>
             <ul className="list-disc pl-6">
               {r.onPaper.map((x) => (
@@ -455,7 +471,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
       </Finish>
       {!sketch && <Review r={r} m={m} />}
       {nextOn && (
-        <p className="w-full text-left text-xl text-zinc-700" data-testid="not-yet">
+        <p className={`w-full text-left text-xl ${mint.words}`} data-testid="not-yet">
           {w.notYet(childTopicName(learner)(titles.get(nextOn) ?? ""))}
         </p>
       )}

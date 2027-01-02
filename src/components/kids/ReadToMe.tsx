@@ -8,7 +8,9 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { readToMeMessagesFor } from "@/i18n/read-to-me";
+import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { clipUrl, type ReadPart } from "@/questions/read-aloud";
+import mint from "./mint.module.css";
 import { isBroken, reading, startReading, stopReading, subscribeReading } from "./read-player";
 
 export function ReadToMe({
@@ -24,6 +26,10 @@ export function ReadToMe({
   label?: string;
 }) {
   const words = readToMeMessagesFor(language);
+  // Not through practice-look.ts: that one needs ui.tsx, which needs this button.
+  const look = useQuestionLook()
+    ? mint.small
+    : "rounded-full bg-white text-[#2d2670] ring-2 ring-[#8b80e8]/60 active:scale-95";
   const url = clipUrl(language === "af" ? "af" : "en", text, part);
   const now = useSyncExternalStore(subscribeReading, reading, () => null);
   const broken = useSyncExternalStore(
@@ -44,7 +50,7 @@ export function ReadToMe({
       // Several lines on one screen can each have a button: a listening child hears which is which.
       aria-label={`${name}: ${text}`}
       onClick={() => (on ? stopReading(url) : startReading(url))}
-      className="flex min-h-12 items-center gap-2 self-start rounded-full bg-white px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 active:scale-95"
+      className={`flex min-h-12 items-center gap-2 self-start px-4 text-xl font-extrabold ${look}`}
     >
       <svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0" aria-hidden focusable="false">
         {on ? (

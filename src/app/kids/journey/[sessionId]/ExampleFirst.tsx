@@ -27,7 +27,7 @@ export function ExampleFirst({
   return (
     <>
       {example}
-      <button type="button" className={sk.check} onClick={() => setReady(true)}>
+      <button type="button" className={`${sk.check} mx-auto`} onClick={() => setReady(true)}>
         {questionCalmFor(language).nowYou}
       </button>
     </>

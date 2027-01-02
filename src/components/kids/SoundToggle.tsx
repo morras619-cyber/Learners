@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { messagesFor } from "@/i18n";
+import { usePracticeLook } from "./practice-look";
 import { playRight, setSoundsOn, soundsOn, subscribeSounds } from "./sounds";
 
 function SpeakerIcon({ on }: { on: boolean }) {
@@ -26,6 +27,7 @@ function SpeakerIcon({ on }: { on: boolean }) {
 /** Switch the optional sounds on or off (remembered on this phone only; off at first). */
 export function SoundToggle({ language }: { language: string }) {
   const t = messagesFor(language).kids;
+  const look = usePracticeLook();
   const on = useSyncExternalStore(subscribeSounds, soundsOn, () => false);
   return (
     <button
@@ -35,9 +37,7 @@ export function SoundToggle({ language }: { language: string }) {
         setSoundsOn(!on);
         if (!on) playRight();
       }}
-      className={`flex min-h-12 items-center gap-2 rounded-full px-4 text-lg font-bold ring-1 transition active:scale-95 ${
-        on ? "bg-brand-teal ring-brand-teal text-white" : "bg-white text-zinc-600 ring-black/10"
-      }`}
+      className={`flex min-h-12 items-center gap-2 px-4 text-lg font-bold ${look.sound(on)}`}
     >
       <SpeakerIcon on={on} />
       {on ? t.soundsOn : t.soundsOff}

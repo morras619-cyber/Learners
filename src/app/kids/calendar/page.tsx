@@ -6,7 +6,7 @@ import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { planTopicName } from "@/lib/topic-name";
 import { PushButton } from "@/components/PushButton";
 import { BackButton, BTN_QUIET, TopBar } from "@/components/kids/ui";
-import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
+import { SketchHead, SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { wayToLearn } from "@/exams/centre";
 import { messagesFor } from "@/i18n";
@@ -36,6 +36,7 @@ import { isHoliday } from "@/lib/day-kind";
 import { schoolPeriodLine, shownDayKind, shownSchoolPeriod } from "@/lib/school-days";
 import { addDevicePhoneAction } from "../../account/notifications/actions";
 import { KidsPage } from "../KidsPage";
+import { KidsWaiting } from "../KidsWaiting";
 import { StudySession } from "../study/StudySession";
 import { EventCard, whenWords } from "./EventCard";
 
@@ -178,8 +179,11 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   // Grades 1 to 3 see what is coming; their week opens with a tap (and in any other week, where
   // it is all there is, it is simply shown).
   const behindTap = sketch && grades === "young" && monday === thisMonday;
-  const weekBody = (
-    <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="week">
+  // In the new look the heading of the first section stands in the page's head, beside the buddy,
+  // so that the buddy stands on that section's first card.
+  const weekOnly = sketch && monday !== thisMonday;
+  const weekHead = (
+    <>
       <h2 id="week" className={behindTap || nothingAtAll ? "sr-only" : h2}>
         {heading(monday === thisMonday ? c.thisWeek : c.weekOf(formatDay(monday, lang)))}
       </h2>
@@ -188,14 +192,30 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           {schoolPeriodLine(period, learner.language)}
         </p>
       )}
+    </>
+  );
+  const studyHead = (
+    <h2 id="todays-study" className={h2}>
+      {heading(m.study.title)}
+    </h2>
+  );
+  const soonHead = (
+    <h2 id="coming-up" className={h2}>
+      {heading(c.comingUp)}
+    </h2>
+  );
+  const studyFirst = !!(study && sessionOffers && session);
+  const weekBody = (
+    <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="week">
+      {!weekOnly && weekHead}
       {emptyWeek && !nothingAtAll && (
-        <p className={sk.free} data-testid="empty-week">
+        <p className={weekOnly ? sk.card : sk.free} data-testid="empty-week">
           {cp.emptyWeek}
         </p>
       )}
       <ol className="flex flex-col gap-3">
         {(emptyWeek ? [] : listed).map(({ day, onDay, planned, holiday }) => (
-          <li key={day} className="flex flex-col gap-2">
+          <li key={day} className={sketch ? sk.day : "flex flex-col gap-2"}>
             <h3
               className={
                 sketch
@@ -243,7 +263,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
       {!session && listed.some((d) => d.planned.length > 0) && (
         <p className={sk.free}>{cp.missedDay}</p>
       )}
-      <nav className="grid w-full grid-cols-2 gap-3">
+      <nav className={sketch ? sk.weeks : "grid w-full grid-cols-2 gap-3"}>
         {monday > addDays(thisMonday, -7) ? (
           <Link href={`/kids/calendar?week=${addDays(monday, -7)}`} className={quiet}>
             {c.prevWeek}
@@ -260,7 +280,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
     </section>
   );
   const weekSection = behindTap ? (
-    <details className={sk.more} data-testid="my-week">
+    <details className={sk.term} data-testid="my-week">
       <summary>{w.seeWeek}</summary>
       {weekBody}
     </details>
@@ -273,7 +293,13 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
       {sketch ? (
         <>
           <SketchTop href="/kids/home" label={m.kids.back} draft={draft} />
-          <h1 className={sk.title}>{c.title}</h1>
+          {/* A week with nothing to list has no card for the buddy to stand on. */}
+          <SketchHead
+            title={c.title}
+            avatar={weekOnly && !emptyWeek && listed.length === 0 ? undefined : learner.avatarKey}
+          >
+            {weekOnly ? weekHead : studyFirst ? studyHead : soonHead}
+          </SketchHead>
         </>
       ) : (
         <TopBar back={<BackButton href="/kids/home" label={m.kids.back} />}>
@@ -291,9 +317,6 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           aria-labelledby="todays-study"
           data-testid="calendar-study"
         >
-          <h2 id="todays-study" className={h2}>
-            {heading(m.study.title)}
-          </h2>
           <StudySession
             data={study}
             offers={sessionOffers}
@@ -309,23 +332,25 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
 
       {monday === thisMonday && (
         <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="coming-up">
-          <h2 id="coming-up" className={h2}>
-            {heading(c.comingUp)}
-          </h2>
+          {(!sketch || studyFirst) && soonHead}
           {soon.length === 0 ? (
-            <>
-              <p className={sketch ? sk.free : "text-xl font-semibold text-zinc-600"}>
-                {c.nothing}
-              </p>
-              {nothingAtAll && (
-                <>
-                  <p className={sk.free}>{w.grownUpAdds}</p>
-                  <Link href="/kids/home#subjects" className={sk.go}>
-                    {homeMessagesFor(learner.language).destinations.learn}
-                  </Link>
-                </>
-              )}
-            </>
+            sketch ? (
+              <div className={sk.taped}>
+                <p className={sk.tapedLine}>{c.nothing}</p>
+                {nothingAtAll && (
+                  <>
+                    <p className={sk.about}>{w.grownUpAdds}</p>
+                    <p className={sk.choices}>
+                      <Link href="/kids/home#subjects" className={sk.go}>
+                        {homeMessagesFor(learner.language).destinations.learn}
+                      </Link>
+                    </p>
+                  </>
+                )}
+              </div>
+            ) : (
+              <p className="text-xl font-semibold text-zinc-600">{c.nothing}</p>
+            )
           ) : (
             <ul className="flex flex-col gap-3">
               {comingUp.map((e) => (
@@ -356,7 +381,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           aria-labelledby="reminder"
           data-testid="calendar-reminder"
         >
-          <h2 id="reminder" className="text-xl font-bold">
+          <h2 id="reminder" className={sk.cardTitle}>
             {m.kids.notify.title}
           </h2>
           <PushButton
@@ -375,7 +400,7 @@ export default function KidsCalendarPage({ searchParams }: PageProps<"/kids/cale
   // The frame (the Sketchbook look or the old one) is chosen per request, inside the streamed
   // part, so the prebuilt page shell never depends on the switch.
   return (
-    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+    <Suspense fallback={<KidsWaiting />}>
       <ChildCalendar searchParams={searchParams as Promise<{ week?: string }>} />
     </Suspense>
   );

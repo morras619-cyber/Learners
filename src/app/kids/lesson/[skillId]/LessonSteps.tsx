@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import mint from "@/components/kids/mint.module.css";
 import sk from "@/components/sketch/sketch.module.css";
 import { messagesFor } from "@/i18n";
 import type { LessonScreen } from "@/diagnosis/import";
@@ -58,23 +59,25 @@ export function LessonSteps({
   if (teacher)
     return (
       <div className="flex w-full flex-col gap-5">
-        <ProgressBar
-          done={i + 1}
-          total={steps.length}
-          text={dx.lessonOf(i + 1, steps.length)}
-          label={m.kids.progress}
-        />
-        <h1 className="text-3xl leading-tight font-black">
+        <div className={mint.progress}>
+          <ProgressBar
+            done={i + 1}
+            total={steps.length}
+            text={dx.lessonOf(i + 1, steps.length)}
+            label={m.kids.progress}
+          />
+        </div>
+        <h1 className={`text-3xl leading-tight ${mint.name}`}>
           {title}
           {explanation === 2 && (
-            <span className="block text-lg font-bold text-zinc-600">{dx.learnOtherWay}</span>
+            <span className={`block text-lg font-bold ${mint.soft}`}>{dx.learnOtherWay}</span>
           )}
         </h1>
         {/* The buddy explains; the picture gets a big board (beside it on a computer). */}
         <div className={`${sk.lesson} ${step.visual ? sk.lessonWide : ""}`}>
           <div className={sk.teacher}>
             {teacher}
-            <p className={sk.speech} data-testid="lesson-step">
+            <p className={`${sk.speech} ${mint.words}`} data-testid="lesson-step">
               <FractionText text={step.text} />
             </p>
           </div>
@@ -88,12 +91,17 @@ export function LessonSteps({
         <div className="mx-auto w-full max-w-xl">
           {last ? (
             <form action={finish}>
-              <button type="submit" className={sk.check}>
+              <button type="submit" className={`${sk.check} mx-auto flex!`}>
                 <Check className="h-7 w-7" /> {dx.lessonDone}
               </button>
             </form>
           ) : (
-            <button type="button" autoFocus onClick={() => setI(i + 1)} className={sk.check}>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setI(i + 1)}
+              className={`${sk.check} mx-auto flex!`}
+            >
               {dx.lessonNext} <ArrowRight className="h-7 w-7" />
             </button>
           )}
