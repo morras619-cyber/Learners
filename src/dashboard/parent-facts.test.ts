@@ -88,9 +88,9 @@ describe("facts for a parent while nothing is shown alone yet", () => {
       ],
       [
         "af",
-        "Vandag: 20 vrae oor Time, 16 oor Mass (toets-jouself) en nog 1 onderwerp.",
-        "Nie dadelik reg nie, tot dusver: Time (18 van 20 vrae; 7 daarna reg ná hulp), Mass (1 van 16).",
-        "Lesse tot dusver oopgemaak: Time (2 keer), Mass (1 keer).",
+        "Vandag: 20 vrae oor Time, 16 oor Mass (kort toets) en nog 1 onderwerp.",
+        "Tot nou toe nie met die eerste probeerslag reg nie: Time (18 van 20 vrae; 7 daarna reg ná hulp), Mass (1 van 16).",
+        "Lesse tot nou toe oopgemaak: Time (2 keer), Mass (1 keer).",
       ],
     ] as const) {
       const c = calmWords(language);
@@ -116,7 +116,7 @@ describe("facts for a parent while nothing is shown alone yet", () => {
       expect(c.rightFirst([{ ...at, of: 12 }])).toBe(
         language === "en"
           ? "So far, right at first: Time (12 of 12 questions)."
-          : "Tot dusver dadelik reg: Time (12 van 12 vrae).",
+          : "Tot nou toe met die eerste probeerslag reg: Time (12 van 12 vrae).",
       );
       expect([c.noneAlone("needs", 1, false), c.noneAlone("learning", 2, true)]).toEqual(
         language === "en"
@@ -125,8 +125,8 @@ describe("facts for a parent while nothing is shown alone yet", () => {
               "Not sure of any skill alone yet; 2 skills getting there.",
             ]
           : [
-              "Nog nie seker van enige onderwerp alleen nie; 1 onderwerp het nog onderrig nodig.",
-              "Nog nie seker van enige vaardigheid alleen nie; 2 vaardighede op pad.",
+              "Ons weet nog nie watter onderwerpe sonder hulp lukt nie; 1 onderwerp het nog onderrig nodig.",
+              "Ons weet nog nie watter vaardighede sonder hulp lukt nie; 2 vaardighede is op pad.",
             ],
       );
       expect(said.join(" ")).not.toMatch(FORBIDDEN);

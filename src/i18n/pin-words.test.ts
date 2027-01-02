@@ -47,7 +47,7 @@ describe.each([
     for (const text of own) {
       expect(text).toMatch(
         i
-          ? /^'n Ruk lank gesluit ná te veel verkeerde PIN's\. .*nou oop/
+          ? /^Die verkeerde PIN is te veel keer ingetik, dus is dit 'n ruk lank gesluit\. U kan dit nou .*oopmaak/
           : /^Closed for a while after too many wrong PINs\. .*[Oo]pen it now/,
       );
       expect(text).not.toMatch(/new PIN|nuwe PIN/);

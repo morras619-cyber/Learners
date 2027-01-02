@@ -531,7 +531,9 @@ describe("what is not known, and books", () => {
       expect(card!.topics.some((x) => /made-up/.test(x.title))).toBe(false);
       const about = card!.about.join(" ");
       expect(about).toContain("A made-up book");
-      expect(about).toMatch(language === "en" ? /cannot check it/ : /kan dit nie nagaan nie/);
+      expect(about).toMatch(
+        language === "en" ? /cannot check it/ : /kan nie nagaan hoe dit gaan nie/,
+      );
     }
   });
 

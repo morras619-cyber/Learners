@@ -116,7 +116,7 @@ describe("the parts of a topic in words", () => {
       expect(s.means).toBe(
         language === "en"
           ? "Neo has shown this without help. A later check will show whether it stays."
-          : "Neo het dit sonder hulp gewys. 'n Latere kontrole sal wys of dit bly.",
+          : "Neo het dit sonder hulp gewys. Ons vra dit later weer, om te sien of dit bly.",
       );
       expect(s.means).not.toMatch(FORBIDDEN);
       expect(s.lines.length).toBeGreaterThan(0);

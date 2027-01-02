@@ -593,7 +593,7 @@ test("written answers: the button promises to show which, because marking is on 
     if (lang) await app.tap(WORDS[0].own.otherLanguage);
     await app.tap(w.progress.open("Neo"));
     assert.ok(!app.text().includes(w.progress.you.checkLink));
-    await app.tap(["See which answers", "Sien watter antwoorde"][lang]);
+    await app.tap(["See which answers", "Kyk watter antwoorde dit is"][lang]);
     assert.ok(app.text().includes(w.parent.tests.title));
     await app.close();
   }

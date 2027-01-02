@@ -132,7 +132,7 @@ describe.each([
     expect(k.seen).toContain("explanation_worked");
     const { af } = await pages(k);
     expect(af).toContain("Gewone breuke");
-    expect(af).toContain("Ná die les het Ana die volgende paar vrae alleen reg gehad.");
+    expect(af).toContain("Ná die les het Ana die volgende paar vrae sonder hulp reg beantwoord.");
     expect(af.includes("Opdatering van Wraggies")).toBe(b51);
   });
 
@@ -149,7 +149,7 @@ describe.each([
       (s) => s.filter((x) => x === "remembered").length === 2,
     );
     expect(kept.seen).toContain("remembered");
-    expect((await pages(kept)).af).toContain("kon Cleo dit steeds sonder hulp doen.");
+    expect((await pages(kept)).af).toContain("kon Cleo dit nog steeds sonder hulp doen.");
   });
 
   it("forgotten at the later check", async () => {

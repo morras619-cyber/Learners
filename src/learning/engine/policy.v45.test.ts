@@ -467,7 +467,7 @@ describe("v4.5 parent lines: observed, taught, first sign, lasting", () => {
     expect(s.observed).toMatch(/^Gesien op 1 Mrt/);
     expect(s.taught).toMatch(/^Onderrig gegee op 1 Mrt/);
     expect(s.initial).toMatch(/^Eerste teken van verbetering/);
-    expect(s.lasting).toMatch(/^Blywende begrip: nog nie/);
+    expect(s.lasting).toMatch(/^Of dit bly, weet ons nog nie\./);
   });
 
   it("older journeys (v4.4 and earlier) get no such lines", () => {

@@ -138,7 +138,7 @@ describe.each(["en", "af"] as const)("the parent's pages (%s)", (language) => {
     const { group } = progressWords(language);
     const report = seen(await page(f.childId));
     expect(report).toMatch(
-      language === "af" ? /toets-jouself gedoen: 6 vrae/ : /check-up on .*: 6 questions/,
+      language === "af" ? /kort toets gedoen: 6 vrae/ : /check-up on .*: 6 questions/,
     );
     expect(report).toContain(group.unknown);
     expect(report).toContain(language === "af" ? "Volgende:" : "Next:");
@@ -147,7 +147,7 @@ describe.each(["en", "af"] as const)("the parent's pages (%s)", (language) => {
     // Told once, with the check-up they were in; not also as "6 questions in Mathematics".
     expect(answer).toMatch(
       language === "af"
-        ? /: 6 vrae oor Gewone breuke \(toets-jouself\)\./
+        ? /: 6 vrae oor Gewone breuke \(kort toets\)\./
         : /: 6 questions on Common fractions \(check-up\)\./,
     );
     expect(answer.match(/6 (questions (on|in)|vrae (oor|in))/g)).toHaveLength(1);

@@ -433,7 +433,7 @@ describe("fresh papers", () => {
     state.language = "af";
     const af = await parentPage(f.childId, id);
     state.language = undefined;
-    expect(part(af, "met-before")).toMatch(/^\d+ van hierdie vrae was nie vir Lindi nuut nie/);
+    expect(part(af, "met-before")).toMatch(/^Lindi het \d+ van hierdie vrae al voorheen gesien/);
     const own = parentWords("af").report;
     for (const w of [own.perTopic, own.every, "Lindi se antwoord:"]) expect(af).toContain(w);
     for (const w of ["Marks per topic", "Every answer", "right answer:", "Delete this"])

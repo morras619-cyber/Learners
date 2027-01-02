@@ -931,7 +931,7 @@ describe("Nothing the records do not support (independent review, 25 December 20
       ];
       const page = both({ p: { ...p, language, subjects } });
       expect(page).not.toMatch(/several days|verskeie dae/i);
-      expect(page).toMatch(/not right yet, so it needs|nog nie reg nie, so dit/);
+      expect(page).toMatch(/not right yet, so it needs|nog nie reg nie, dus het dit/);
     }
   });
 

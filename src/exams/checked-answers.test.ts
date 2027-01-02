@@ -56,7 +56,7 @@ describe("the lines around waiting answers (review C5)", () => {
     expect(en.marks(0, 0, 1)).toBe("No marks yet (1 answer still to check)");
     expect(en.marks(3, 5, 2)).toBe("3 out of 5 (2 answers still to check)");
     expect(en.marks(3, 5, 0)).toBe("3 out of 5");
-    expect(af.marks(0, 0, 2)).toBe("Nog geen punte nie (2 antwoorde moet nog nagegaan word)");
+    expect(af.marks(0, 0, 2)).toBe("Nog geen punte nie (2 antwoorde moet nog nagesien word)");
   });
   it("one mark is '1 mark'", () => {
     expect(parentWords("en").report.waiting(1, 1)).toMatch(/\(worth 1 mark, not/);

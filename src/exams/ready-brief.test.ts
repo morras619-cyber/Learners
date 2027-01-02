@@ -123,7 +123,7 @@ describe("how ready, in a few short lines", () => {
     );
     expect(text(en, "needs")).toBe("Fractions: Adding (harder questions).");
     const af = readyBrief([topic("a", "Breuke", "nearly")], items, "af");
-    expect(text(af, "well")).toContain("tot dusver makliker vrae");
+    expect(text(af, "well")).toContain("tot nou toe makliker vrae");
   });
 
   it("nothing known: only that, and no praise or worry is made up", () => {

@@ -503,8 +503,10 @@ const rightAfter = (xs: Practised[]) => {
   if (n === 0) return null;
   return expect.stringMatching(
     n === 1
-      ? /^(Then right after help: once|Daarna reg ná hulp: een keer)\.$/
-      : new RegExp(`^(Then right after help: ${n} times|Daarna reg ná hulp: ${n} keer)\\.$`),
+      ? /^(Then right after help: once|Ná hulp is dit een keer wel reg beantwoord)\.$/
+      : new RegExp(
+          `^(Then right after help: ${n} times|Ná hulp is dit ${n} keer wel reg beantwoord)\\.$`,
+        ),
   );
 };
 const count = (xs: { right: boolean }[]) => ({
