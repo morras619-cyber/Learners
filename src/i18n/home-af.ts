@@ -64,7 +64,7 @@ export const homeAf: HomeMessages = {
       learn: "Elke vak",
       exams: "Maak gereed vir toetse",
       world: "Speel en leer",
-      soon: "Kom binnekort",
+      soon: "Binnekort",
     },
   },
   withHelpNow: "Jy het hulp met hierdie een gekry",

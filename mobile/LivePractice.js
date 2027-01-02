@@ -193,7 +193,7 @@ export function Question({
       <View style={!reading && s.sheet}><Text style={s.body}>
         {t(
           "This question needs a visual or interaction not yet available on this phone. Your progress is saved.",
-          "Hierdie vraag benodig 'n prent of interaksie wat nog nie op hierdie foon beskikbaar is nie. Jou vordering is gestoor.",
+          "Hierdie vraag het 'n deel wat nog nie op hierdie foon werk nie. Jou vordering is gestoor.",
         )}
       </Text></View>
     );
@@ -318,7 +318,7 @@ export function Question({
       )}
       {multi || format === "match" ? (
         <Button
-          label={t("Clear", "Maak skoon")}
+          label={t("Clear", "Begin weer")}
           disabled={busy}
           onPress={() => {
             setKeys([]);
@@ -370,12 +370,12 @@ export function Question({
           style={({pressed}) => [s.check, (busy || encoded === null) && s.inactive, pressed && {opacity:0.8}]}
         >
           <Text style={[s.buttonText,busy || encoded === null ? s.inactiveText : {color:"white"}]}>
-            {t("Check answer","Kontroleer antwoord")}
+            {t("Check answer","Kontroleer my antwoord")}
           </Text>
         </Pressable>
       ) : !reading && (
         <Button
-          label={submitLabel || t("Check answer", "Kontroleer antwoord")}
+          label={submitLabel || t("Check answer", "Kontroleer my antwoord")}
           variant="primary"
           disabled={busy || encoded === null}
           onPress={() => onAnswer(encoded, hint)}
@@ -436,7 +436,7 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
       <Text style={s.heading}>
         {finishTitle(view, lang) ||
           (roundNotYet(view) && TUTOR[lang ? 1 : 0].goodTry) ||
-          t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
+          t("Well done! Round complete.", "Mooi so! Die rondte is klaar.")}
       </Text>
       {!!view.lengthNote && <Text style={s.body}>{view.lengthNote}</Text>}
       {(end?.lines || []).map((line) => (
@@ -466,7 +466,7 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
           )}
         </>
       ) : (
-        <Button variant="primary" label={t("Finish", "Voltooi")} onPress={onClose} />
+        <Button variant="primary" label={t("Finish", "Klaar")} onPress={onClose} />
       )}
       {carryOn && !equal && (
         <>
@@ -760,7 +760,7 @@ export default function LivePractice({
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t("Leave practice", "Verlaat oefening")}
+          accessibilityLabel={t("Leave practice", "Maak oefening toe")}
           disabled={busy}
           onPress={onClose}
           style={[s.close, readingShown && s.readingClose, illustrated && s.illustratedClose]}
@@ -829,10 +829,10 @@ export default function LivePractice({
           <Text accessibilityRole="alert" style={s.body}>
             {t(
               "Could not continue. Reload your saved round.",
-              "Kon nie voortgaan nie. Herlaai jou gestoorde rondte.",
+              "Ons kon nie verder gaan nie. Jou rondte is gestoor. Maak dit weer oop.",
             )}
           </Text>
-          <Button label={t("Reload round", "Herlaai rondte")} onPress={refresh} disabled={busy} />
+          <Button label={t("Reload round", "Maak rondte weer oop")} onPress={refresh} disabled={busy} />
         </View>
       )}
       {!ready && !error && <ActivityIndicator color={WRAGGIES.teal} />}

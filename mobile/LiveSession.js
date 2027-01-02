@@ -156,7 +156,7 @@ export default function LiveSession({
           <Text accessibilityRole="alert" style={s.body}>
             {t(
               "Could not continue. Your work is saved.",
-              "Kon nie voortgaan nie. Jou werk is gestoor.",
+              "Ons kon nie verder gaan nie. Jou werk is gestoor.",
             )}
           </Text>
           <Action label={t("Try again", "Probeer weer")} disabled={busy} onPress={refresh} />

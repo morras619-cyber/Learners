@@ -198,16 +198,16 @@ if (typeof module === "object") {
   }
   function problem() {
     plain(t("The shop is not open yet", "Die winkel is nog nie oop nie"),
-      "<p>" + t("We could not reach Learners. Check the connection and try again.", "Ons kon nie Learners bereik nie. Kyk na die verbinding en probeer weer.") + "</p>",
+      "<p>" + t("We could not reach Learners. Check the connection and try again.", "Ons kon nie by Wraggies uitkom nie. Kyk of die internet werk en probeer weer.") + "</p>",
       btn("pz-retry", t("Try again", "Probeer weer"), "gold"));
   }
   function finish() {
     const check = view.check || { kind: "none" };
     const done = t("You served all " + view.total + " customers!", "Jy het al " + view.total + " klante bedien!");
     if (check.kind === "offered" || check.kind === "started")
-      return plain(t("Great cooking!", "Lekker gekook!"), "<p>" + done + "</p><p>" +
+      return plain(t("Great cooking!", "Lekker gebak!"), "<p>" + done + "</p><p>" +
         t("Ready for a quick check? Five questions, on your own. Do well and your order stars are doubled.",
-          "Gereed vir ’n vinnige toets? Vyf vrae, op jou eie. Doen goed en jou bestelsterre word verdubbel.") + "</p>",
+          "Gereed vir ’n vinnige toets? Vyf vrae, op jou eie. As dit goed gaan, kry jy dubbel soveel bestelsterre.") + "</p>",
         btn("pz-check", t("Start the check", "Begin die toets"), "gold") + btn("pz-again", t("Play again", "Speel weer")));
     if (check.kind === "practice")
       return plain(t("Well done!", "Mooi so!"), "<p>" + done + "</p><p>" +
@@ -234,7 +234,7 @@ if (typeof module === "object") {
     Promise.resolve(pending).then(answered).then(() => call("served", { slot: link.slot })).then(reply => {
       if (reply.status !== 200) {
         link.served = false;
-        $("work").querySelector(".panel")?.insertAdjacentHTML("beforeend", '<p class="grad">' + t("Stars will be added when the connection is back.", "Sterre word bygevoeg wanneer die verbinding terug is.") + "</p>");
+        $("work").querySelector(".panel")?.insertAdjacentHTML("beforeend", '<p class="grad">' + t("Stars will be added when the connection is back.", "Jou sterre kom by wanneer die verbinding terug is.") + "</p>");
         return;
       }
       link.award = reply.body.result ? reply.body.result.stars : 0;
@@ -295,7 +295,7 @@ if (typeof module === "object") {
   shop = function() {
     const label = t(["Classic", "Lavender café", "Coral kitchen", "Winter lights", "Spring garden"], ["Klassiek", "Laventelkafee", "Koraalkombuis", "Winterliggies", "Lentetuin"]);
     show(t("Decorate", "Versier") + " " + icon(5) + starNumber(s.stars), "<p>" +
-      t("Your stars unlock new styles. Stars are never spent.", "Jou sterre sluit nuwe style oop. Sterre word nooit bestee nie.") + "</p>" +
+      t("Your stars unlock new styles. Stars are never spent.", "Jou sterre sluit nuwe style oop. Jy gee nooit sterre weg nie.") + "</p>" +
       view.skins.map((k, i) => btn("buy", '<b class="sample ' + k.key + '"></b>' + label[i] + (s.skin === k.key ? svg("yes") : k.unlocked ? t("Use", "Kies") : icon(5) + k.needs), "skin", k.key)).join(""));
   };
   render = function() {
@@ -317,7 +317,7 @@ if (typeof module === "object") {
       const order = card();
       $("work").querySelector(".mf-baking")?.remove();
       $("work").insertAdjacentHTML("beforeend", '<div class="mf-baking mf-baking-centre"><div class="mf-baking-heading">' +
-        t("Your correct answer", "Jou korrekte antwoord") + '</div><div class="mf-baking-row"><span class="mf-check">✓</span><span class="mf-equation">' +
+        t("Your correct answer", "Jou regte antwoord") + '</div><div class="mf-baking-row"><span class="mf-check">✓</span><span class="mf-equation">' +
         word(order.choices.find(x => x.id === order.answerId)?.label) + "</span></div></div>");
     }
     if (gate()) showCard();
@@ -344,18 +344,18 @@ if (typeof module === "object") {
         busy = true;
         return call("answer", { slot: s.link.slot, choiceId: value }).then(reply => {
           done();
-          if (reply.status !== 200) return showCard(t("Connection lost. Try again.", "Verbinding verloor. Probeer weer."));
+          if (reply.status !== 200) return showCard(t("Connection lost. Try again.", "Die verbinding is weg. Probeer weer."));
           sync(reply.body);
           const r = reply.body.result || {};
           if (r.correct) { sound(530, true); return showCard(); }
-          showCard(t("Not quite. Try again!", "Nog nie heeltemal reg nie. Probeer weer!"), r);
+          showCard(t("Not quite. Try again!", "Nie heeltemal nie. Probeer weer!"), r);
         });
       }
       if (action === "pz-help" && current()) {
         busy = true;
         return call("help", { slot: s.link.slot }).then(reply => {
           done();
-          if (reply.status !== 200) return showCard(t("Connection lost. Try again.", "Verbinding verloor. Probeer weer."));
+          if (reply.status !== 200) return showCard(t("Connection lost. Try again.", "Die verbinding is weg. Probeer weer."));
           sync(reply.body);
           showCard("", reply.body.result || null);
         });

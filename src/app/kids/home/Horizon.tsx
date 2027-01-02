@@ -445,7 +445,7 @@ export function Horizon({
             <h2 id="centre-name">{labels[notice]}</h2>
             <p>{le2?.notReady ?? t("Not connected yet.", "Nog nie gekoppel nie.")}</p>
             <form method="dialog">
-              <button>{le2?.close ?? t("Close", "Sluit")}</button>
+              <button>{le2?.close ?? t("Close", "Maak toe")}</button>
             </form>
           </dialog>
         </>

@@ -65,7 +65,7 @@ export default function PracticeSubjectGrid({ subjects, art, lang, onOpen }) {
         {subjects.length ? (
           <SubjectCarousel subjects={subjects} art={art} lang={lang} onOpen={onOpen} />
         ) : (
-          <Text style={s.empty}>{t("No subjects available.", "Geen vakke beskikbaar nie.")}</Text>
+          <Text style={s.empty}>{t("No subjects available.", "Hier is nog geen vakke nie.")}</Text>
         )}
       </>
     );
@@ -109,7 +109,7 @@ export default function PracticeSubjectGrid({ subjects, art, lang, onOpen }) {
         </View>
       )}
       {!tiles.length && (
-        <Text style={s.empty}>{t("No subjects available.", "Geen vakke beskikbaar nie.")}</Text>
+        <Text style={s.empty}>{t("No subjects available.", "Hier is nog geen vakke nie.")}</Text>
       )}
     </View>
   );

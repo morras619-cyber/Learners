@@ -119,7 +119,7 @@ export function readWithChildNote(
   const name = fal === "en" ? "English" : "Afrikaans";
   if (language === "af") {
     const inAf = fal === "en" ? "Engels" : "Afrikaans";
-    return `${nickname} begin nou eers ${inAf} leer. Lees asseblief die vrae van ${inAf} Eerste Addisionele Taal saam met ${nickname} totdat die toep dit hardop kan lees.`;
+    return `${nickname} begin nou eers ${inAf} leer. Lees asseblief die vrae van ${inAf} Eerste Addisionele Taal saam met ${nickname} totdat Wraggies dit hardop kan lees.`;
   }
   return `${nickname} is just starting to learn ${name}. Please read the ${name} First Additional Language questions with ${nickname} until the app can read them aloud.`;
 }

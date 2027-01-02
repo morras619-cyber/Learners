@@ -111,7 +111,7 @@ export default function SubjectOverview({
               {key === "math"
                 ? t(
                     "Build strong maths skills step by step.",
-                    "Bou sterk wiskundevaardighede stap vir stap.",
+                    "Word stap vir stap sterker in wiskunde.",
                   )
                 : t("Discover and learn step by step.", "Ontdek en leer stap vir stap.")}
             </Text>
@@ -158,7 +158,7 @@ export default function SubjectOverview({
           </View>
         )}
         <Text accessibilityRole="header" style={s.section}>
-          {t("Explore your curriculum", "Verken jou kurrikulum")}
+          {t("Explore your curriculum", "Kyk wat jy gaan leer")}
         </Text>
         <View style={s.grid}>
           {terms.map((term) => {
@@ -199,7 +199,7 @@ export default function SubjectOverview({
           })}
         </View>
         {!terms.length && (
-          <Text style={s.intro}>{t("No terms available.", "Geen kwartale beskikbaar nie.")}</Text>
+          <Text style={s.intro}>{t("No terms available.", "Hier is nog geen kwartale nie.")}</Text>
         )}
         {resume && (
           <Pressable
@@ -233,7 +233,7 @@ export default function SubjectOverview({
         )}
         {startError && (
           <Text accessibilityRole="alert" style={s.intro}>
-            {t("Could not open the round. Try again.", "Kon nie die rondte oopmaak nie. Probeer weer.")}
+            {t("Could not open the round. Try again.", "Ons kon nie die rondte oopmaak nie. Probeer weer.")}
           </Text>
         )}
       </View>

@@ -44,7 +44,7 @@ export function QuietStart({ lang, busy, problem, onRetry, onClose }) {
             {problem}
           </Text>
           <View style={s.buttons}>
-            <InkButton label={t("Retry connection", "Probeer weer koppel")} onPress={onRetry} />
+            <InkButton label={t("Retry connection", "Probeer weer om te koppel")} onPress={onRetry} />
             {onClose && (
               <InkButton
                 other

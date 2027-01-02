@@ -38,7 +38,7 @@ export default function WorkshopEntry({ lang, buddy }) {
         <View style={{ flex: 1, padding: 10 }}>
           <Text style={s.light}>{lang ? "Boomhuiswerkswinkel" : "Treehouse workshop"}</Text>
           <Text style={s.caption}>
-            {lang ? "Gelykwaardige breuke  ›" : "Equivalent fractions  ›"}
+            {lang ? "Ekwivalente breuke  ›" : "Equivalent fractions  ›"}
           </Text>
         </View>
       </Pressable>
@@ -82,7 +82,7 @@ function Workshop({ lang, buddy, close }) {
   if (done) {
     copy = t(
       "You matched the lengths! Each quarter contains two eighths. Three quarters contain six eighths.",
-      "Die lengtes is gelyk! Elke kwart bevat twee agtstes. Drie kwarte bevat ses agtstes.",
+      "Die lengtes is gelyk! In elke kwart pas twee agtstes. In drie kwarte pas ses agtstes.",
     );
     result = "3/4 = 6/8";
     action = t("Explore again", "Verken weer");
@@ -214,7 +214,7 @@ function Workshop({ lang, buddy, close }) {
                   <Text accessibilityRole="header" style={s.title}>
                     {work
                       ? t("Match the gold length", "Maak die lengtes gelyk")
-                      : t("Equivalent fractions", "Gelykwaardige breuke")}
+                      : t("Equivalent fractions", "Ekwivalente breuke")}
                   </Text>
                   <Text accessibilityLiveRegion="polite" style={s.copy}>
                     {copy}
@@ -232,7 +232,7 @@ function Workshop({ lang, buddy, close }) {
                                 label={
                                   i
                                     ? t("Add one eighth", "Voeg een agtste by")
-                                    : t("Remove one eighth", "Verwyder een agtste")
+                                    : t("Remove one eighth", "Neem een agtste weg")
                                 }
                                 disabled={done || eighths === (i ? 8 : 0)}
                                 style={s.step}
@@ -259,7 +259,7 @@ function Workshop({ lang, buddy, close }) {
                               accessibilityLabel={t(
                                 (cut ? "Already split the " : "Split the ") + key + " half",
                                 (i ? "Roomkleurige helfte" : "Goue helfte") +
-                                  (cut ? " reeds verdeel" : " in twee deel"),
+                                  (cut ? " al verdeel" : " in twee deel"),
                               )}
                               style={{ flex: 1 }}
                               onPress={() => send(key)}
@@ -289,7 +289,7 @@ function Workshop({ lang, buddy, close }) {
                   <View style={s.row}>
                     {(phase !== "split" || half) && (
                       <Control
-                        label={t("Start over", "Begin oor")}
+                        label={t("Start over", "Begin weer")}
                         onPress={() => send("restart")}
                       />
                     )}

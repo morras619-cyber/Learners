@@ -7,7 +7,7 @@ import type { JourneyMessages } from "./journey-en";
 export const journeyAf: JourneyMessages = {
   title: "Kom ons leer dit saam",
   start: "Kom ons leer dit",
-  resume: "Gaan aan",
+  resume: "Gaan voort",
   ready: "Vandag se leerwerk",
   earlierFirst: "Eers iets wat hiermee help.",
   waitTomorrow: "Klaar vir vandag. Kom môre terug.",
@@ -30,7 +30,7 @@ export const journeyAf: JourneyMessages = {
   sittingDone: "Klaar vir vandag. Mooi so!",
   // Review B6 (Afrikaans AI-checked only: for a first-language reviewer).
   improvedAlone: (date: string) =>
-    `Jy het dié op jou eie gedoen. Ons kyk weer op ${date} of dit bly.`,
+    `Jy het dit op jou eie gedoen. Op ${date} kyk ons of jy dit nog onthou.`,
   goodTry: "Mooi probeer!",
   // v4.5: nog 'n sessie kan vandag begin, na 'n blaaskans (nooit verplig nie).
   carryOnToday: "Neem 'n blaaskans as jy wil. Jy kan vandag verder werk.",

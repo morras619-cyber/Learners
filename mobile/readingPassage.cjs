@@ -144,12 +144,12 @@ const CHROME = {
   questionTab: ["Question", "Vraag"],
   questionBadge: ["Comprehension question", "Begripsvraag"],
   goToQuestion: ["Go to question", "Gaan na die vraag"],
-  readAgain: ["Read the passage again", "Lees weer die leesstuk"],
+  readAgain: ["Read the passage again", "Lees die leesstuk weer"],
   readAgainNote: [
     "You can go back to the passage whenever you want to look again.",
     "Jy kan teruggaan na die leesstuk as jy weer wil kyk.",
   ],
-  confirm: ["Confirm answer", "Bevestig antwoord"],
+  confirm: ["Confirm answer", "Bevestig my antwoord"],
   pictureNote: ["Picture description", "Beskrywing van die prent"],
 };
 const chrome = (lang) =>

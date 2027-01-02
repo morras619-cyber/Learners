@@ -159,7 +159,7 @@ test("finish words match the website: on your own, good try, another way", () =>
   assert.deepEqual(lines.slice(1), ["You answered 4 questions today."]);
   assert.match(
     endLines(alone, 1)[0],
-    /^Jy het dié op jou eie gedoen\. Ons kyk weer op [Mm]aandag,? 0?8 Maart of dit bly\.$/,
+    /^Jy het dit op jou eie gedoen\. Op [Mm]aandag,? 0?8 Maart kyk ons of jy dit nog onthou\.$/,
   );
 
   const other = finished({

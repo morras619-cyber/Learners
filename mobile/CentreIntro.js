@@ -45,7 +45,7 @@ function Card({ centre, lang, children, calendar = false, live = false }) {
       ? t("Not connected yet.", "Nog nie gekoppel nie.")
       : t(
           "This centre is a preview. Its full functionality is not connected yet.",
-          "Hierdie sentrum is ’n voorskou. Die volle funksies is nog nie gekoppel nie.",
+          "Hierdie sentrum is nog net ’n voorskou. Alles werk nog nie hier nie.",
         );
   // The website's page: a title on the paper, and the page itself.
   if (sketch)

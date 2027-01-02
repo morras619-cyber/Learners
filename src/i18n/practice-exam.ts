@@ -91,7 +91,7 @@ export type PracticeExamMessages = typeof en;
 const af: PracticeExamMessages = {
   name: ({ term, controlled }) =>
     controlled
-      ? `Oefening vir ${term === 2 ? "die Junie-" : term === 4 ? "die jaareinde-" : `die kwartaal ${term}-`}kontroletoets`
+      ? `Oefening vir ${term === 2 ? "die Junie-" : term === 4 ? "die jaareinde-" : `die Kwartaal ${term}-`}kontroletoets`
       : term === 2
         ? "Junie-oefeneksamen"
         : term === 4
@@ -101,8 +101,8 @@ const af: PracticeExamMessages = {
     terms.length === 4
       ? "Vrae uit die hele jaar se werk"
       : terms.length === 1
-        ? `Vrae uit die werk van kwartaal ${terms[0]}`
-        : `Vrae uit die werk van kwartaal ${terms.slice(0, -1).join(", ")} en ${terms.at(-1)}`,
+        ? `Vrae uit die werk van Kwartaal ${terms[0]}`
+        : `Vrae uit die werk van Kwartaal ${terms.slice(0, -1).join(", ")} en ${terms.at(-1)}`,
   heading: "Oefenvraestelle",
   onlyIfYouWant: "Net as jy wil. Dit is langer as ’n toets oor een onderwerp.",
   questions: (n) => (n === 1 ? "1 vraag" : `${n} vrae`),
@@ -124,10 +124,10 @@ const af: PracticeExamMessages = {
   leftOut: "’n Deel van die werk is vir eers uitgelaat.",
   notEveryTopic: "Nie elke onderwerp is in hierdie vraestel nie.",
   missing: "Ons het nog geen vrae vir:",
-  missingTopics: "Hierdie onderwerpe het nog geen vrae in die toep nie:",
+  missingTopics: "Wraggies het nog geen vrae oor hierdie onderwerpe nie:",
   otherTerms: "Nie deel van hierdie werk nie:",
   open: "Maak die oefenvraestel oop",
-  carryOn: (n, of) => `Gaan aan: ${n} van ${of} beantwoord`,
+  carryOn: (n, of) => `Gaan voort: ${n} van ${of} beantwoord`,
   startNew: "Of maak ’n nuwe een oop",
   notNow: "Nie nou nie",
   none: "Hierdie oefenvraestel is nie nou hier nie. Jy kan steeds onderwerpe kies.",

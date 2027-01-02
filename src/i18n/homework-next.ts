@@ -24,7 +24,7 @@ const af: HomeworkNextMessages = {
   aloneNote: "Hierdie keer eers geen voorbeeld nie. Probeer net. Ons hou nie telling nie.",
   showOne: "Wys my een soos dit",
   didAlone: "Jy het ’n nuwe een uitgewerk, hierdie keer sonder ’n voorbeeld.",
-  wayOn: "Jy kan ook nou dít doen:",
+  wayOn: "Jy kan nou ook dít doen:",
   topics: "Kyk na my Wiskunde-onderwerpe",
   open: "Gaan na wat ek oop het",
   home: "Gaan na my bladsy",

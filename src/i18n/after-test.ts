@@ -21,16 +21,16 @@ const en = {
 };
 export type AfterTestMessages = typeof en;
 const af: AfterTestMessages = {
-  allRight: "Jy het alles reg gehad oor:",
-  someRight: "Jy het party reg gehad oor:",
+  allRight: "Al jou antwoorde was reg oor:",
+  someRight: "Party van jou antwoorde was reg oor:",
   finished: "Jy het die hele toets sonder wenke gedoen.",
   notYet: (topic) =>
-    `Nog nie alles was reg oor ${topic} nie. Dit is normaal. Een toets wys nie alles nie.`,
+    `Jou antwoorde oor ${topic} was nog nie almal reg nie. Dit is normaal. Een toets wys nie alles nie.`,
   metBefore: (n) =>
     n === 1
       ? "Jy het 1 van hierdie vrae al voorheen gesien."
       : `Jy het ${n} van hierdie vrae al voorheen gesien.`,
-  notAsked: "Hierdie toets het geen vrae gehad nie oor:",
+  notAsked: "Hieroor was daar geen vrae in die toets nie:",
   useBook: "Kyk daarna in jou skoolboek.",
   seeAnswers: "Kyk na my antwoorde",
 };

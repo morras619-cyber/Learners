@@ -211,7 +211,7 @@ export default function MobileAccess({
       await refreshChildren(api);
     });
   const messages = {
-    bad_code: t("Invalid or expired code.", "Ongeldige of verstreke kode."),
+    bad_code: t("Invalid or expired code.", "Dié kode is verkeerd of werk nie meer nie."),
     busy: t("Try again later.", "Probeer later weer."),
   };
   if (stage === "profile" && profile && sessionToken) {
@@ -247,7 +247,7 @@ export default function MobileAccess({
       )
         ? error
         : null) ||
-      t("Could not connect. Please try again.", "Kon nie koppel nie. Probeer weer."));
+      t("Could not connect. Please try again.", "Ons kon nie koppel nie. Probeer weer."));
   const choose = (c) => {
     H(c);
     P("");
@@ -300,7 +300,7 @@ export default function MobileAccess({
               </Text>
             ) : stage === "restore" ? (
               <ActionButton
-                label={t("Retry connection", "Probeer weer koppel")}
+                label={t("Retry connection", "Probeer weer om te koppel")}
                 onPress={restore}
                 disabled={busy}
               />

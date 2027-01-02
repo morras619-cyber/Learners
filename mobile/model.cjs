@@ -14,7 +14,7 @@ const centres = [
     "Exam Centre",
     "Eksamensentrum",
     "Prepare for your next school test.",
-    "Berei voor vir jou volgende skooltoets.",
+    "Maak jou gereed vir jou volgende skooltoets.",
     "#FFF0CE",
   ],
   [
@@ -41,7 +41,7 @@ const centres = [
     "Study plan",
     "Studieplan",
     "Organise your learning time.",
-    "Organiseer jou leertyd.",
+    "Beplan jou leertyd.",
     "#E2EFF9",
   ],
   // My Progress (LE2.14) in place of the clubhouse. The id stays "club": the home's layout uses it.

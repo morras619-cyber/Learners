@@ -150,7 +150,7 @@ const WORDS = [
       warmUp: "'n Vinnige opwarming, as jy wil:",
     },
     plan: {
-      suggested: "Voorgestelde studie",
+      suggested: "Voorgestelde leerwerk",
       goOver: "Gaan deur al die onderwerpe",
       holiday: "Vakansie",
       andThis: "En dit ook:",
@@ -201,7 +201,7 @@ const WORDS = [
     },
     exams: {
       comingUp: "Toetse wat kom",
-      carryOn: "Gaan aan",
+      carryOn: "Gaan voort",
       answered: (n, of) => `${n} van ${of} beantwoord`,
       choose: "Maak gereed vir enige vak",
       yourChoice: "Jy kies die onderwerpe. Vra jou onderwyser waaroor jou regte toets gaan.",
@@ -211,7 +211,7 @@ const WORDS = [
       startTest: "Begin ’n oefentoets",
       nothingHere: "Nog geen oefentoets hier nie. Jy kan steeds hierdie vak leer en oefen.",
       notNow: "Kies nou eers ander onderwerpe.",
-      done: "Klaar met hierdie oefentoetse",
+      done: "Oefentoetse wat klaar is",
     },
     exam: {
       heading: "Oefenvraestelle",

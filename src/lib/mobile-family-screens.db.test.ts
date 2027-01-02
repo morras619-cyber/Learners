@@ -470,7 +470,7 @@ async function round(k: Kid) {
         expect(app.text()).not.toMatch(/You got \d|Jy het \d+ uit/);
         if (v.end) expect(app.text()).toContain(w.answered(total));
       }
-      return tap([v.end?.stop, say(k, "Finish", "Voltooi")].find((x) => x && canTap(x))!);
+      return tap([v.end?.stop, say(k, "Finish", "Klaar")].find((x) => x && canTap(x))!);
     }
     // The round says what it is about in the child's own language, not in official capitals.
     expect(onScreen()).toContain(await topicName(k, v.topic.id));
@@ -487,7 +487,7 @@ async function round(k: Kid) {
       : await scriptedAnswer(db, id, v.index, right);
     if (q.type === "multiple_choice") await tap(q.choices[Number(answer)]);
     else await app.type(say(k, "Your answer", "Jou antwoord"), answer);
-    await tap(say(k, "Check answer", "Kontroleer antwoord"));
+    await tap(say(k, "Check answer", "Kontroleer my antwoord"));
     const said = replyOf(/^practice\/[0-9a-f-]{36}\/(answer|help)$/)!.body;
     if (!said.help) expect(app.text().includes(say(k, "Well done!", "Mooi so!"))).toBe(right);
   }
@@ -774,10 +774,10 @@ async function opensEnglish(k: Kid) {
   reads(k, { inEnglish: true });
   await tap(named(k)(lesson.title));
   reads(k, { inEnglish: true, work: lesson.objectives });
-  await tap("Begin oefening");
+  await tap("Begin oefen");
   reads(k, { inEnglish: true });
   k.pages.english = { text: app.text(), buttons: names() };
-  await tap("Verlaat oefening");
+  await tap("Maak oefening toe");
   await goHome(k);
 }
 
@@ -842,7 +842,7 @@ describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
     const { text, buttons } = Mieke.pages.english;
     expect(text).toMatch(ENGLISH);
     expect(text).toContain("Prototipe");
-    expect(buttons).toContain("Verlaat oefening");
+    expect(buttons).toContain("Maak oefening toe");
   });
 });
 

@@ -452,7 +452,7 @@ export default function LiveLearningCentre({
         {error ? (
           <View style={s.panel}>
             <Text accessibilityRole="alert" style={s.body}>
-              {t("Could not load the curriculum.", "Kon nie die kurrikulum laai nie.")}
+              {t("Could not load the curriculum.", "Ons kon nie jou onderwerpe laai nie.")}
             </Text>
             {button(t("Try again", "Probeer weer"), () => {
               E(null);
@@ -519,7 +519,7 @@ export default function LiveLearningCentre({
                 ))}
                 {!data.objectives?.length && (
                   <Text style={s.body}>
-                    {t("No objectives available.", "Geen leerdoelwitte beskikbaar nie.")}
+                    {t("No objectives available.", "Hier is nog geen leerdoele nie.")}
                   </Text>
                 )}
                 {changed && (
@@ -529,7 +529,7 @@ export default function LiveLearningCentre({
                 )}
                 {currentDiagnostic && (
                   <View style={s.diagnostic}>
-                    <Text style={s.heading}>{t("Learning check-up", "Leerkontrole")}</Text>
+                    <Text style={s.heading}>{t("Learning check-up", "Toets-jouself")}</Text>
                     <Text style={s.body}>
                       {t(
                         "Try a few questions on your own. It helps us choose what to learn next.",
@@ -552,8 +552,8 @@ export default function LiveLearningCentre({
                       >
                         <Text style={s.label}>
                           {currentDiagnostic.checkup.unfinished
-                            ? t("Carry on check-up", "Gaan voort met kontrole")
-                            : t("Start check-up", "Begin kontrole")}
+                            ? t("Carry on check-up", "Gaan aan met die toets-jouself")
+                            : t("Start check-up", "Begin die toets-jouself")}
                         </Text>
                       </Pressable>
                     )}
@@ -577,7 +577,7 @@ export default function LiveLearningCentre({
                 {currentDiagnosticError && (
                   <View style={s.diagnostic}>
                     <Text accessibilityRole="alert" style={s.body}>
-                      {t("Could not load the check-up.", "Kon nie die kontrole laai nie.")}
+                      {t("Could not load the check-up.", "Ons kon nie die toets-jouself laai nie.")}
                     </Text>
                     {button(t("Try again", "Probeer weer"), () => R((n) => n + 1))}
                   </View>
@@ -597,7 +597,7 @@ export default function LiveLearningCentre({
                     <Text style={s.label}>
                       {starting
                         ? t("Opening…", "Maak oop…")
-                        : t("Start practice", "Begin oefening")}
+                        : t("Start practice", "Begin oefen")}
                     </Text>
                   </Pressable>
                 )}
@@ -638,7 +638,7 @@ export default function LiveLearningCentre({
                   <Text accessibilityRole="alert" style={s.body}>
                     {t(
                       "Could not open the round. Try again or return to your subjects to carry on.",
-                      "Kon nie die rondte oopmaak nie. Probeer weer of keer terug na jou vakke om voort te gaan.",
+                      "Ons kon nie die rondte oopmaak nie. Probeer weer, of gaan terug na jou vakke en begin daar.",
                     )}
                   </Text>
                 )}

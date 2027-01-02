@@ -512,7 +512,7 @@ for (const [lang, code] of LANGS) {
   });
   for (const [right, title] of [
     [0, ["Good try!", "Mooi probeer!"]],
-    [9, ["Well done! Round complete.", "Mooi so! Rondte voltooi."]],
+    [9, ["Well done! Round complete.", "Mooi so! Die rondte is klaar."]],
   ])
     test(`the end of a round (${code}), ${right} of 10 right: "${title[0]}"`, async () => {
       const { app } = await openApp(lang, { practice: async () => ended(right) });

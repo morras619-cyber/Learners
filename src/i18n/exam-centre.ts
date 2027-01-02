@@ -26,7 +26,7 @@ export type ExamCentreMessages = typeof en;
 const af: ExamCentreMessages = {
   title: "Eksamensentrum",
   comingUp: "Toetse wat kom",
-  carryOn: "Gaan aan",
+  carryOn: "Gaan voort",
   answered: (n, of) => `${n} van ${of} beantwoord`,
   choose: "Maak gereed vir enige vak",
   yourChoice: "Jy kies die onderwerpe. Vra jou onderwyser waaroor jou regte toets gaan.",
@@ -37,7 +37,7 @@ const af: ExamCentreMessages = {
   nothingHere: "Nog geen oefentoets hier nie. Jy kan steeds hierdie vak leer en oefen.",
   toSubject: "Leer en oefen",
   notNow: "Kies nou eers ander onderwerpe.",
-  done: "Klaar met hierdie oefentoetse",
+  done: "Oefentoetse wat klaar is",
   back: "Terug na die Eksamensentrum",
   next: "Wat nou?",
   orChoose: "Of kies iets anders",

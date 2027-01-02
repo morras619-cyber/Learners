@@ -94,7 +94,7 @@ export function Question({ question, lang, busy, submit, notSure = true, ruledOu
               ))}
           </View>
           <Action
-            label={t("Delete last character", "Vee laaste karakter uit")}
+            label={t("Delete last character", "Vee die laaste teken uit")}
             disabled={busy}
             onPress={() => setValue((old) => old.slice(0, -1))}
           />
@@ -243,14 +243,14 @@ export default function LiveCheckup({
       <View style={s.top}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t("Leave check-up", "Verlaat kontrole")}
+          accessibilityLabel={t("Leave check-up", "Maak toets-jouself toe")}
           disabled={busy}
           onPress={onClose}
           style={s.close}
         >
           <Ionicons name="close" size={27} color={WRAGGIES.teal} />
         </Pressable>
-        <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
+        <Text style={s.label}>{t("Learning check-up", "Toets-jouself")}</Text>
       </View>
       {view?.showsDraft && (
         <Text style={s.notice}>
@@ -270,11 +270,11 @@ export default function LiveCheckup({
           <Text accessibilityRole="alert" style={s.body}>
             {t(
               "Could not continue. Reload your saved check-up.",
-              "Kon nie voortgaan nie. Herlaai jou gestoorde kontrole.",
+              "Ons kon nie verder gaan nie. Jou antwoorde is gestoor. Maak die toets-jouself weer oop.",
             )}
           </Text>
           <Action
-            label={t("Reload check-up", "Herlaai kontrole")}
+            label={t("Reload check-up", "Maak weer oop")}
             disabled={busy}
             onPress={refresh}
           />

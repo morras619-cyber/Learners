@@ -123,24 +123,24 @@ describe("the parent's sentence", () => {
         ...over,
       });
     expect(say({ rehearsal: "2027-03-10" })).toBe(
-      "Breuke het nog werk nodig: nog 2 kort sessies is voor Vrydag beplan, en die kleedrepetisie is op Woensdag.",
+      "Breuke het nog werk nodig: nog 2 kort sessies is voor Vrydag beplan, en die laaste oefentoets is op Woensdag.",
     );
     expect(say({ sessions: new Map(), testDay: "2027-03-09" })).toBe(
       "Breuke het nog werk nodig: daar is geen studiedae voor môre daarvoor oor nie.",
     );
-    expect(say({ rehearsal: today })).toMatch(/en die kleedrepetisie is vandag\.$/);
-    expect(say({ rehearsal: "2027-03-09" })).toMatch(/en die kleedrepetisie is môre\.$/);
+    expect(say({ rehearsal: today })).toMatch(/en die laaste oefentoets is vandag\.$/);
+    expect(say({ rehearsal: "2027-03-09" })).toMatch(/en die laaste oefentoets is môre\.$/);
     expect(say({ topics: [topic("a", "not_started")] })).toBe(
       "Een onderwerp is nog nie geoefen nie, en daar is geen studiedae daarvoor oor nie.",
     );
     expect(say({ topics: [topic("a", "ready")] })).toBe(
-      "Elke onderwerp lyk gereed; kort opknappings hou dit so.",
+      "Elke onderwerp lyk gereed; 'n bietjie herhaling hou dit so.",
     );
     expect(say({ topics: [topic("a", "nearly")] })).toBe(
-      "Oefening gaan voor Vrydag met elke onderwerp voort.",
+      "Voor Vrydag word elke onderwerp nog geoefen.",
     );
     expect(say({ topics: [{ ...topic("a", "nearly"), resting: true }] })).toBe(
-      "a rus vir eers, so niks word daarvoor beplan nie.",
+      "a rus vir eers, dus is daar niks daarvoor beplan nie.",
     );
     expect(say({ testDay: today })).toMatch(/^Die toets is vandag/);
   });

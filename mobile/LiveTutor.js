@@ -164,7 +164,7 @@ export default function LiveTutor({
           <Text accessibilityRole="alert" style={s.body}>
             {t(
               "Could not connect. Your work is saved.",
-              "Kon nie koppel nie. Jou werk is gestoor.",
+              "Ons kon nie koppel nie. Jou werk is gestoor.",
             )}
           </Text>
           <Action
@@ -254,7 +254,7 @@ export default function LiveTutor({
     <View style={s.root}>
       <View style={s.card}>
         <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
-        <Text style={s.title}>{t("What's next", "Wat volg")}</Text>
+        <Text style={s.title}>{t("What's next", "Wat kom")}</Text>
         <Text style={s.body}>{words.status}</Text>
         {next.showsDraft && (
           <Text style={s.notice}>

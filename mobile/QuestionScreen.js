@@ -83,12 +83,12 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
     ? null
     : state.checked
       ? state.selected === item.correct
-        ? t("Brilliant work!", "Puik gedoen!")
+        ? t("Brilliant work!", "Puik werk!")
         : t("Almost! Let me help you.", "Amper! Laat ek jou help.")
       : request === "unsure"
         ? t(
             "That’s okay! Let’s figure it out together.",
-            "Dis reg! Kom ons vind saam die antwoord.",
+            "Dis nie erg nie! Kom ons kry saam die antwoord.",
           )
         : request === "show"
           ? t("Watch how we split each piece.", "Kyk hoe ons elke deel verdeel.")
@@ -151,7 +151,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
         <View style={s.progress}>
           <Text style={s.white}>
             {state.done
-              ? t("Complete", "Voltooi")
+              ? t("Complete", "Klaar")
               : t("Question", "Vraag") + " " + (state.index + 1) + " / " + items.length}
           </Text>
           <View style={s.dots}>
@@ -244,7 +244,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
                   )}
                   {!message && (
                     <Text style={[s.bubble, s.question]}>
-                      {t("Equivalent fractions", "Gelykwaardige breuke")}
+                      {t("Equivalent fractions", "Ekwivalente breuke")}
                     </Text>
                   )}
                 </View>
@@ -259,14 +259,14 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
               </Text>
               {state.done ? (
                 <>
-                  <Text style={s.question}>{t("Activity complete!", "Aktiwiteit voltooi!")}</Text>
+                  <Text style={s.question}>{t("Activity complete!", "Aktiwiteit klaar!")}</Text>
                   <BuddyPortrait
                     buddy={buddy}
                     excited
                     style={{ width: 130, height: 150, alignSelf: "center" }}
                   />
                   <Text style={s.body}>
-                    {t("You explored equivalent fractions.", "Jy het gelykwaardige breuke verken.")}
+                    {t("You explored equivalent fractions.", "Jy het ekwivalente breuke verken.")}
                   </Text>
                   <ActionButton
                     label={t("Try again", "Probeer weer")}
@@ -290,7 +290,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
                     lang={lang}
                     buddy={buddy}
                     prompt={
-                      t("Which fraction is equivalent to", "Watter breuk is gelykwaardig aan") +
+                      t("Which fraction is equivalent to", "Watter breuk is ekwivalent aan") +
                       " " +
                       item.base +
                       "?"
@@ -339,7 +339,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
                           />
                           <Text style={s.question}>
                             {state.selected === item.correct
-                              ? t("Well done!", "Mooi gedoen!")
+                              ? t("Well done!", "Mooi so!")
                               : t("Let’s work it out together", "Kom ons werk dit saam uit")}
                           </Text>
                         </>
@@ -400,7 +400,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
               label={
                 state.checked
                   ? t("Continue", "Gaan voort")
-                  : t("Check answer", "Kontroleer antwoord")
+                  : t("Check answer", "Kontroleer my antwoord")
               }
               icon={state.checked ? "arrow-forward" : "checkmark"}
               onPress={() => send(state.checked ? "next" : "check")}

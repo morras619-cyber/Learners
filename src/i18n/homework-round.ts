@@ -44,7 +44,7 @@ const en = {
 export type RoundWords = typeof en;
 
 const af: RoundWords = {
-  places: "Kyk na die plekke. Elke plek is 10 keer soveel werd as die plek regs van hom.",
+  places: "Kyk na die plekke. Elke plek is 10 keer soveel werd as die plek regs daarvan.",
   takeOut: "Haal eers die tiene, honderde of duisende uit.",
   smallFirst: "Maal nou die klein getalle.",
   thenTimes: (ten, zeros) =>
@@ -62,7 +62,8 @@ const af: RoundWords = {
   isMany: (n, many, count, zeros) =>
     `${many} ${(count === 1 ? ["tien", "honderd", "duisend"] : ["tiene", "honderde", "duisende"])[zeros - 1]} is ${n}.`,
   why: {
-    biggerParts: (by) => `Sit elke ${by} dele saam. Daar is minder dele, maar ewe veel is gekleur.`,
+    biggerParts: (by) =>
+      `Sit elke ${by} dele saam. Daar is minder dele, maar ewe veel is ingekleur.`,
     layer: (sum) => `Dink aan blokkies van 1 by 1 by 1. Een laag het ${sum} blokkies.`,
     layers: (n, sum) => `Die boks is ${n} lae hoog: ${sum}.`,
     factor: "'n Faktor deel 'n getal sonder dat iets oorbly.",

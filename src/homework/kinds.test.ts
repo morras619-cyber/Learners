@@ -677,7 +677,7 @@ describe("one list for a grown-up and for the screens", () => {
     expect(lines("en", 3)).toContain("Changing weeks into days");
     for (const [l, few, all] of [
       ["en", /units of time/i, "Changing units of time into smaller ones, like hours into minutes"],
-      ["af", /eenhede van tyd/i, "Eenhede van tyd na kleiner eenhede herlei, soos ure na minute"],
+      ["af", /eenhede van tyd/i, "Eenhede van tyd na kleiner eenhede omskakel, soos ure na minute"],
     ] as const) {
       expect(lines(l, 3).join()).not.toMatch(few);
       expect(lines(l, 4)).toContain(all);

@@ -35,7 +35,7 @@ async function Panel({ searchParams }: { searchParams: Promise<{ code?: string |
             phone&quot;.
           </p>
           <p className="text-lg" lang="af">
-            Jou grootmens sien die kode op hulle foon, onder &quot;Link a child&apos;s phone&quot;.
+            Jou grootmens kan die kode in Wraggies sien, onder “Koppel &apos;n kind se foon”.
           </p>
           <LinkForm code={filled} sketch />
         </div>
@@ -56,7 +56,7 @@ async function Panel({ searchParams }: { searchParams: Promise<{ code?: string |
         Your grown-up can see the code on their phone, under &quot;Link a child&apos;s phone&quot;.
       </p>
       <p className="text-lg text-zinc-600" lang="af">
-        Jou grootmens sien die kode op hulle foon, onder &quot;Link a child&apos;s phone&quot;.
+        Jou grootmens kan die kode in Wraggies sien, onder “Koppel &apos;n kind se foon”.
       </p>
       <LinkForm code={filled} />
     </KidsPage>

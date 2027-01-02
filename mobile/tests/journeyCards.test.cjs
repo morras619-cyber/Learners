@@ -114,7 +114,7 @@ for (const [lang, code] of LANGS) {
     await app.tap(["Back", "Terug"][lang]);
     await app.tap("Heelgetalle");
     assert.ok(!app.text().includes(MORE[lang]));
-    await app.tap(["Start practice", "Begin oefening"][lang]);
+    await app.tap(["Start practice", "Begin oefen"][lang]);
     assert.deepEqual(
       calls.find(([n]) => n === "startPractice"),
       ["startPractice", "t2"],

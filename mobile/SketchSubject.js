@@ -116,7 +116,7 @@ export default function SketchSubject({
         <View style={s.carryOn}>
           <InkButton
             other
-            label={`${t("Carry on", "Gaan aan")}: ${resume.topic.title}`}
+            label={`${t("Carry on", "Gaan voort")}: ${resume.topic.title}`}
             onPress={() => onOpen(resume.sessionId)}
           />
         </View>
@@ -125,7 +125,7 @@ export default function SketchSubject({
         <Text accessibilityRole="alert" style={s.about}>
           {t(
             "Could not open the round. Try again.",
-            "Kon nie die rondte oopmaak nie. Probeer weer.",
+            "Ons kon nie die rondte oopmaak nie. Probeer weer.",
           )}
         </Text>
       )}

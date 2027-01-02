@@ -34,7 +34,7 @@ const SAID = [
     subject: "Wiskunde",
     title: "Jaareinde-oefeneksamen",
     covers: "Vrae uit die hele jaar se werk",
-    carryOn: "Gaan aan: 1 van 2 beantwoord",
+    carryOn: "Gaan voort: 1 van 2 beantwoord",
     lines: [
       "Nie elke onderwerp is in hierdie vraestel nie.",
       "Ons het nog geen vrae vir: Deel C.",

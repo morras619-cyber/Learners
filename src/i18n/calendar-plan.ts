@@ -25,7 +25,7 @@ const en = {
 };
 export type CalendarPlanMessages = typeof en;
 const af: CalendarPlanMessages = {
-  suggested: "Voorgestelde studie",
+  suggested: "Voorgestelde leerwerk",
   goOver: "Gaan deur al die onderwerpe",
   holiday: "Vakansie",
   emptyWeek: "Niks hierdie week nie.",

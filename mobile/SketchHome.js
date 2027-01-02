@@ -82,7 +82,7 @@ export default function SketchHome({
           <Text style={s.about}>
             {t(
               "We can't open your page now. Your work is saved.",
-              "Ons kan nie nou jou bladsy oopmaak nie. Jou werk is gestoor.",
+              "Ons kan nie jou bladsy nou oopmaak nie. Jou werk is gestoor.",
             )}
           </Text>
           <View style={s.choices}>

@@ -88,8 +88,8 @@ function tutorWords(data, lang) {
     case "checkup":
       if (n.resume)
         return {
-          status: t("Carry on where you left off.", "Gaan aan waar jy opgehou het."),
-          label: t("Carry on", "Gaan aan"),
+          status: t("Carry on where you left off.", "Gaan voort waar jy opgehou het."),
+          label: t("Carry on", "Gaan voort"),
           go: true,
         };
       return {
@@ -97,7 +97,7 @@ function tutorWords(data, lang) {
           n.why === "discover"
             ? t(
                 "Let's find out what you already know about fractions.",
-                "Kom ons kyk wat jy reeds van breuke weet.",
+                "Kom ons kyk wat jy al van breuke weet.",
               )
             : n.why === "look_back"
               ? t(
@@ -122,11 +122,11 @@ function tutorWords(data, lang) {
           n.why === "memory_check"
             ? t("Time to remember: ", "Tyd om te onthou: ") + skill
             : n.why === "carry_on"
-              ? t("Carry on: ", "Gaan aan: ") + skill
+              ? t("Carry on: ", "Gaan voort: ") + skill
               : n.why === "teach"
                 ? t("Let's learn this together: ", "Kom ons leer dit saam: ") + skill
                 : t("Today's learning: ", "Vandag se leerwerk: ") + skill,
-        label: n.why === "carry_on" ? t("Carry on", "Gaan aan") : start,
+        label: n.why === "carry_on" ? t("Carry on", "Gaan voort") : start,
         go: true,
       };
     case "step": {
@@ -253,7 +253,7 @@ const WORDS = [
     card: {
       title: "Kom ons leer dit saam",
       start: "Kom ons leer dit",
-      resume: "Gaan aan",
+      resume: "Gaan voort",
       ready: "Vandag se leerwerk",
       practiseMore: "Oefen nog",
       waitTomorrow: "Klaar vir vandag. Kom môre terug.",
@@ -309,7 +309,7 @@ const WORDS = [
     waitOn: (d) => `Volgende keer: ${d}`,
     memoryOn: (d) => `Op ${d} kyk ons wat jy onthou.`,
     greatWork: "Puik werk!",
-    improvedAlone: (d) => `Jy het dié op jou eie gedoen. Ons kyk weer op ${d} of dit bly.`,
+    improvedAlone: (d) => `Jy het dit op jou eie gedoen. Op ${d} kyk ons of jy dit nog onthou.`,
     goodTry: "Mooi probeer!",
     anotherWayOn: (d) => `Volgende keer (${d}): 'n ander manier.`,
     notYetDone: "Klaar vir vandag. Dankie dat jy probeer het!",

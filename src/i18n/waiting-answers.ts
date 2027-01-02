@@ -18,7 +18,7 @@ const af: WaitingWords = {
   noneChecked: "Nog geen punte nie",
   restsOn: "Dit gebruik net antwoorde wat klaar nagegaan is, ten minste 2 oor 'n onderwerp.",
   notKnown: (topics) =>
-    `Ons kan nog nie sê nie oor: ${topics}. Te min antwoorde is nagegaan. Gaan asseblief die antwoorde na wat wag.`,
+    `Ons kan nog niks sê oor ${topics} nie. Te min antwoorde is nagegaan. Gaan asseblief die antwoorde na wat nog wag.`,
 };
 export const waitingWords = (language: string): WaitingWords =>
   language.startsWith("af") ? af : en;

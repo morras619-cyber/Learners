@@ -173,7 +173,7 @@ function hints(q) {
       h("Make equal groups.", "Maak ewe groot groepe."),
       h(
         "Share the whole amount equally. Check that each group gets the same amount.",
-        "Verdeel die hele hoeveelheid gelykop. Maak seker elke groep kry ewe veel.",
+        "Verdeel die hele hoeveelheid gelykop. Kyk dat elke groep ewe veel kry.",
       ),
     ];
   if (k === "unit" || k === "nonunit")
@@ -449,7 +449,7 @@ function hints(q) {
           : "Make sure the parts have the same size.",
         k === "mixed"
           ? "Werk met die heelgetalle en breukdele."
-          : "Maak seker die dele is ewe groot.",
+          : "Kyk dat die dele ewe groot is.",
       ),
       h(
         k === "mixed"

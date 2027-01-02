@@ -76,8 +76,8 @@ const en = {
 export type HomeworkMessages = typeof en;
 const af: HomeworkMessages = {
   title: "Huiswerkhulp",
-  ask: "Tik een som uit jou huiswerk",
-  note: "Werk vir somme",
+  ask: "Tik een som uit jou huiswerk in",
+  note: "Hulp met somme",
   of: "van",
   extraKeys: "Tekens",
   read: "Kyk na my som",
@@ -85,18 +85,19 @@ const af: HomeworkMessages = {
   yes: "Ja, help my",
   no: "Nee, verander dit",
   problem: {
-    empty: "Tik eers jou som.",
+    empty: "Tik eers jou som in.",
     not_maths: "Ek kan net ’n som lees, soos 24 + 13. Kyk weer daarna.",
-    answer_typed: "Los die antwoord uit. Tik net die som.",
-    one_step_only: "Ek kan met één stap op ’n slag help. Watter stap kom eerste? Tik daardie een.",
-    slash: "Is dit ’n breuk of ’n deelsom? Gebruik ÷ om te deel, of tik die hele breuksom.",
+    answer_typed: "Los die antwoord uit. Tik net die som in.",
+    one_step_only:
+      "Ek kan met één stap op ’n slag help. Watter stap kom eerste? Tik daardie een in.",
+    slash: "Is dit ’n breuk of ’n deelsom? Gebruik ÷ om te deel, of tik die hele breuksom in.",
     comma:
       "Ek weet nie of daardie komma vir duisende of ’n desimaal is nie. Gebruik ’n spasie vir duisende.",
     zero: "Ons kan nie deur 0 deel nie. Kyk weer na jou som.",
     below_zero: "Dit gaan onder 0. Kyk weer na jou som.",
     too_big: "Daardie som is te groot vir my. Vra jou onderwyser of ’n grootmens.",
     not_yet: "Ek kan nog nie met hierdie soort som help nie. Vra jou onderwyser of ’n grootmens.",
-    too_many_steps: "Dis ’n lang som. Tik ’n deel met twee of drie stappe.",
+    too_many_steps: "Dis ’n lang som. Tik ’n deel met twee of drie stappe in.",
     part_missing: "Iets kort, of ek kan nie ’n getal lees nie. Kyk weer na elke deel.",
     find_mismatch:
       "Daardie twee pas nie bymekaar nie. Lees weer jou woordsom, of vra ’n grootmens.",
@@ -127,7 +128,7 @@ const af: HomeworkMessages = {
     left_over: "Amper! Kyk na wat oorbly.",
     order: "Nog nie. Watter deel kom eerste? Kyk na die hakies, en na × en ÷.",
     opposite: "Nog nie. Sit jou getal in die vraag. Is dit waar?",
-    nearer: "Nog nie. Aan watter ronde getal is dit nader?",
+    nearer: "Nog nie. Watter ronde getal is die naaste daaraan?",
     times_itself: "Nog nie. Die klein getal sê hoeveel keer jy die groot een moet skryf.",
     minus: "Die getal is reg. Kyk nou na die teken: is dit onder 0?",
     further: "Ja, dit is ewe veel. Kan jy bo en onder nog ’n keer deel?",

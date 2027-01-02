@@ -393,7 +393,7 @@ function share(rng: Rng, p: P, level: number, grade: number): Build {
         )
       : W(
           `${people} groups of ${each} make ${total}, so each friend gets ${each === 1 && !money ? "1 slice" : `${each} ${thing.en}`}.`,
-          `${people} groepe van ${each} maak ${total}, so elke maat kry ${each === 1 && !money ? "1 skyf" : `${each} ${thing.af}`}.`,
+          `${people} groepe van ${each} maak ${total}, dus kry elke maat ${each === 1 && !money ? "1 skyf" : `${each} ${thing.af}`}.`,
         ),
   };
 }
@@ -497,7 +497,10 @@ function balance(rng: Rng, p: P, level: number): Build {
       .filter((x) => x > 0)
       .map(rand),
     hints: [
-      W("Money comes in, so the till gets more.", "Geld kom in, so die kasregister kry meer."),
+      W(
+        "Money comes in, so the till gets more.",
+        "Geld kom in, dus is daar meer in die kasregister.",
+      ),
       W(
         `Add R${sold} to R${start}: first the tens, then the ones.`,
         `Tel R${sold} by R${start}: eers die tiene, dan die ene.`,
@@ -787,7 +790,7 @@ function compareBuild(a: Frac, b: Frac, bigger: Frac, mode: string, n: number): 
   return {
     prompt: W(
       `The customer wants the bigger part of a pizza with pepperoni: ${fracText(a)} or ${fracText(b)}. Which is more pizza?`,
-      `Die klant wil die groter deel van ’n pizza met pepperoni hê: ${fracText(a)} of ${fracText(b)}. Watter is meer pizza?`,
+      `Die klant wil die groter deel van ’n pizza met pepperoni hê: ${fracText(a)} of ${fracText(b)}. Watter een is meer pizza?`,
     ),
     kitchen: toppedOrder(n, [
       { topping: PEPPERONI, filled: slicesOf(bigger, n), part: onPizza(bigger) },
@@ -806,13 +809,13 @@ function compareBuild(a: Frac, b: Frac, bigger: Frac, mode: string, n: number): 
         : mode === "same"
           ? W(
               "The slices are the same size, so compare how many slices.",
-              "Die skywe is ewe groot, so vergelyk hoeveel skywe.",
+              "Die skywe is ewe groot. Vergelyk dus hoeveel skywe daar is.",
             )
           : W(
               `Write ${fracText(a)} with ${b.d} as the bottom number.`,
               `Skryf ${fracText(a)} met ${b.d} as die onderste getal.`,
             ),
-      W("Picture both parts on the same size pizza.", "Sien albei dele op ewe groot pizzas."),
+      W("Picture both parts on the same size pizza.", "Dink aan albei dele op ewe groot pizzas."),
     ],
     solution:
       mode === "related"
@@ -910,7 +913,7 @@ function addSubOnce(
         )
       : W(
           `There are ${aText} ${many.en} left. A customer takes ${bText} ${many.en}. How much is left now?`,
-          `Daar is ${aText} ${many.af} oor. ’n Klant vat ${bText} ${many.af}. Hoeveel is nou oor?`,
+          `Daar is ${aText} ${many.af} oor. ’n Klant neem ${bText} ${many.af}. Hoeveel is nou oor?`,
         )
     : op === "+"
       ? W(
@@ -940,7 +943,7 @@ function addSubOnce(
       d1 === d2
         ? W(
             "The slices are the same size, so keep the bottom number the same.",
-            "Die skywe is ewe groot, so hou die onderste getal dieselfde.",
+            "Die skywe is ewe groot, dus bly die onderste getal dieselfde.",
           )
         : W(
             `First give both parts the same bottom number: ${L}.`,
@@ -1019,7 +1022,7 @@ function percentOf(rng: Rng, p: P, level: number, final: boolean): Build {
       W(`${pct}% means ${pct} out of every 100.`, `${pct}% beteken ${pct} uit elke 100.`),
       W(
         `Find 10% of R${cost} first (R${cost / 10}), then build ${pct}%.`,
-        `Kry eers 10% van R${cost} (R${cost / 10}), en bou dan ${pct}%.`,
+        `Kry eers 10% van R${cost} (R${cost / 10}), en werk dan ${pct}% uit.`,
       ),
     ],
     solution: final
@@ -1167,7 +1170,7 @@ function rate(rng: Rng, p: P, level: number): Build {
       kitchen: plainOrder(PEPPERONI, unit, { quantity: m }),
       prompt: W(
         `${k} pizzas cost R${given}. At the same price each, what do ${m} pizzas cost?`,
-        `${k} pizzas kos R${given}. Teen dieselfde prys elk, wat kos ${m} pizzas?`,
+        `${k} pizzas kos R${given}. Hoeveel kos ${m} pizzas teen dieselfde prys?`,
       ),
       answer: rand(answer),
       wrong: [given + (m - k) * 10, answer + unit, answer - unit, given + m]

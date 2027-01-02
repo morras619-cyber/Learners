@@ -142,7 +142,7 @@ test("interface words exist in English and Afrikaans", () => {
   assert.equal(af.readingTab, "Leesstuk");
   assert.equal(af.questionTab, "Vraag");
   assert.equal(af.goToQuestion, "Gaan na die vraag");
-  assert.equal(af.confirm, "Bevestig antwoord");
+  assert.equal(af.confirm, "Bevestig my antwoord");
   assert.equal(en.readingTab, "Reading");
   assert.equal(en.confirm, "Confirm answer");
   for (const words of [en, af]) for (const w of Object.values(words)) assert.ok(w.trim());

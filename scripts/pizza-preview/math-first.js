@@ -82,7 +82,7 @@ if (typeof module === "object") {
       '<div class="mf-customer">'+kid(s.order.customer)+'<h2>'+t(names[s.order.customer]+"’s order",names[s.order.customer]+" se bestelling")+'</h2></div>'+
       '<div class="mf-topping">'+foodIcon(row.id)+item(row.id)+'</div>'+
       '<p class="mf-context">'+context.request+' '+context.count+'</p><p class="mf-prompt">'+context.prompt+'</p>'+equation(row,feedback ? g.answers[index] : undefined)+
-      (feedback ? application(row,g.answers[index])+'<p class="mf-correct" role="status">✓ '+t("Correct!","Korrek!")+'</p>'+
+      (feedback ? application(row,g.answers[index])+'<p class="mf-correct" role="status">✓ '+t("Correct!","Reg!")+'</p>'+
         btn("mf-next",g.answers.length===rows().length ? t("Start making pizza","Begin pizza maak") : t("Next calculation","Volgende som"),"gold")
       : '<div class="mf-choices">'+choices.map(value=>btn("mf-answer",right(row,value)+(mode(row)==="sum"?"":'<small>'+t(value===1?"slice":"slices",value===1?"skyf":"skywe")+'</small>'),"mf-choice",value)).join("")+'</div>'+
         '<p class="mf-status" role="status">'+message+'</p>'+btn("mf-hint",t("I need a hint","Ek het ’n wenk nodig"),"mf-help-button")+explanation)+'</div>';
@@ -94,8 +94,8 @@ if (typeof module === "object") {
     const g = s.mathsFirst;
     if (s.phase !== "oven" || !g?.acknowledged || g.key !== mathsFirstKey(s)) return;
     $("work").querySelector(".mf-baking")?.remove();
-    $("work").insertAdjacentHTML("beforeend", '<div class="mf-baking mf-baking-centre" aria-label="'+t("Your correct calculations","Jou korrekte somme")+'">'+
-      '<div class="mf-baking-heading">'+t("Your correct answer","Jou korrekte antwoord")+'</div>'+
+    $("work").insertAdjacentHTML("beforeend", '<div class="mf-baking mf-baking-centre" aria-label="'+t("Your correct calculations","Jou regte somme")+'">'+
+      '<div class="mf-baking-heading">'+t("Your correct answer","Jou regte antwoord")+'</div>'+
       rows().map((row,i)=>'<div class="mf-baking-result"><div class="mf-baking-row"><span class="mf-check">✓</span>'+equation(row,g.answers[i])+'</div>'+application(row,g.answers[i])+'</div>').join("")+'</div>');
     $("actions").innerHTML = "";
   }
@@ -114,7 +114,7 @@ if (typeof module === "object") {
       const g = gate();
       if(action === "mf-answer" && !g.feedback) {
         const target = Pizza.target(rows()[g.answers.length],s.order.n);
-        if (value !== target) { showMathFirst(t("Not quite. Try again!", "Nog nie heeltemal reg nie. Probeer weer!")); return; }
+        if (value !== target) { showMathFirst(t("Not quite. Try again!", "Nie heeltemal nie. Probeer weer!")); return; }
         g.answers.push(value); g.feedback = true; save(); sound(530,true); showMathFirst(); return;
       }
       if(action === "mf-hint" && !g.feedback) { showMathFirst("",true); return; }

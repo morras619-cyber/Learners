@@ -46,7 +46,7 @@ const MATHS: [official: RegExp, names: Names][] = [
     /^(space (and|&) shape|ruimte en vorm)/,
     { en: "Space and shape", af: "Ruimte en vorm" },
   ],
-  [/^capacity(, volume| \/ volume)/, { en: "How much it holds", af: "Hoeveel dit hou" }],
+  [/^capacity(, volume| \/ volume)/, { en: "How much it holds", af: "Hoeveel dit kan hou" }],
   [/^length, mass, capacity/, { en: "Measuring", af: "Meet" }],
   [/^time: passing of time/, { en: "Time goes by", af: "Tyd gaan verby" }],
 ];

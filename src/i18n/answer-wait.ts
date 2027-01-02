@@ -10,7 +10,7 @@ const en = {
 };
 const af: typeof en = {
   wait: "Net 'n oomblik...",
-  lost: "Die internet het 'n oomblik gestop. Moenie bekommer nie. Tik weer om dit te stuur.",
+  lost: "Die internet was 'n oomblik weg. Moenie jou bekommer nie. Tik weer om dit te stuur.",
 };
 
 export const answerWaitFor = (language: string) => (toLanguage(language) === "af" ? af : en);

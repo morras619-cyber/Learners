@@ -1368,7 +1368,7 @@ test.describe("Homework Helper (LE6)", () => {
   }) => {
     const email = await childAtHome(page, "ihomeworkaf", "6", true);
     await page.goto("/kids/homework");
-    await page.getByLabel("Tik een som uit jou huiswerk").fill("345 + 267");
+    await page.getByLabel("Tik een som uit jou huiswerk in").fill("345 + 267");
     await page.getByRole("button", { name: "Kyk na my som" }).click();
     await page.getByRole("button", { name: "Ja, help my" }).click();
     await expect(page.getByText("Een soos joune")).toBeVisible();

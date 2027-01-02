@@ -35,7 +35,7 @@ export const ownSolutionAf: OwnSolutionMessages = {
     over: (sum, rest) => `${sum}, en ${rest} bly oor`,
     oneNot: (p, over) => `Probeer ${p}: ${over}. Dus pas ${p} nie.`,
     twoNot: (p, over, q, over2) =>
-      `Probeer ${p}: ${over}. Probeer ${q}: ${over2}. Dus pas ${p} en ${q} nie.`,
+      `Probeer ${p}: ${over}. Probeer ${q}: ${over2}. Dus pas nie een van die twee nie.`,
     still: (ps, n, sum) =>
       `As ${of(ps)} in ${n} pas, pas dit ook in ${sum}. Ons het gesien dit pas nie.`,
 

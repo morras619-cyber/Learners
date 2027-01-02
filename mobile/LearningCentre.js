@@ -81,7 +81,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
         )}
         <View style={s.notice}>
           <Text style={s.body}>
-            {t("Preview • sample content only.", "Voorskou • slegs voorbeeldinhoud.")}
+            {t("Preview • sample content only.", "Voorskou • net voorbeelde.")}
           </Text>
         </View>
       </View>
@@ -118,16 +118,16 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
                 <Text style={s.body}>
                   {t(
                     "Lessons, worked examples and progress will be supplied by the learning system.",
-                    "Lesse, uitgewerkte voorbeelde en vordering sal deur die leerstelsel verskaf word.",
+                    "Jou lesse, uitgewerkte voorbeelde en vordering kom later hier.",
                   )}
                 </Text>
                 {topic.id === "sample-fractions" && (
                   <>
-                    {action(t("Learn equivalent fractions", "Leer gelykwaardige breuke"), () =>
+                    {action(t("Learn equivalent fractions", "Leer ekwivalente breuke"), () =>
                       setLesson(true),
                     )}
                     {action(
-                      t("Try sample fractions activity", "Probeer voorbeeldaktiwiteit oor breuke"),
+                      t("Try sample fractions activity", "Probeer ’n voorbeeld oor breuke"),
                       onSample,
                     )}
                   </>
@@ -153,7 +153,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
                   <Text style={s.body}>
                     {t(
                       "Topics will appear when the curriculum is connected.",
-                      "Onderwerpe sal verskyn wanneer die kurrikulum gekoppel is.",
+                      "Jou onderwerpe kom hier wanneer die kurrikulum gekoppel is.",
                     )}
                   </Text>
                 )}
@@ -165,11 +165,11 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
                   <Text style={s.body}>
                     {t(
                       "Your real recommendations will appear here after connecting your account.",
-                      "Jou werklike aanbevelings sal hier verskyn nadat jou rekening gekoppel is.",
+                      "Wanneer jou rekening gekoppel is, sien jy hier wat jy volgende kan leer.",
                     )}
                   </Text>
                 </View>
-                <Text style={s.label}>{t("Explore your curriculum", "Verken jou kurrikulum")}</Text>
+                <Text style={s.label}>{t("Explore your curriculum", "Kyk wat jy gaan leer")}</Text>
                 <View style={s.grid}>
                   {[1, 2, 3, 4].map((n) => (
                     <Pressable
@@ -195,8 +195,8 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
                   <Text style={s.label}>{t("More ways to learn", "Meer maniere om te leer")}</Text>
                   {[
                     [t("Quick Challenge", "Vinnige uitdaging"), "flash-outline"],
-                    [t("Memory Challenge", "Geheue-uitdaging"), "bulb-outline"],
-                    [t("Mastery Challenge", "Bemeesteringsuitdaging"), "trophy-outline"],
+                    [t("Memory Challenge", "Onthou-uitdaging"), "bulb-outline"],
+                    [t("Mastery Challenge", "Meesteruitdaging"), "trophy-outline"],
                     [t("Classroom topics", "Klasonderwerpe"), "school-outline"],
                   ].map(([label, icon]) => (
                     <View key={icon} style={s.row}>

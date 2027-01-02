@@ -28,7 +28,7 @@ export const STAR_WORDS: [string, string][] = [
   ["+(s.orderAssisted?' · ½ ★':'')", ""],
   // Before the no-hints check.
   [" Do well and your order stars are doubled.", ""],
-  [" Doen goed en jou bestelsterre word verdubbel.", ""],
+  [" As dit goed gaan, kry jy dubbel soveel bestelsterre.", ""],
   // After the check: how it really went, which the server says apart from any bonus.
   [
     '(check.bonus ? "<p>" + icon(5) + " +" + check.bonus + t(" bonus stars!", " bonussterre!") + "</p>"',
@@ -40,7 +40,7 @@ export const STAR_WORDS: [string, string][] = [
   ],
   // When the connection drops.
   ["Stars will be added when the connection is back.", "There is no connection just now."],
-  ["Sterre word bygevoeg wanneer die verbinding terug is.", "Daar is nou geen verbinding nie."],
+  ["Jou sterre kom by wanneer die verbinding terug is.", "Daar is nou geen verbinding nie."],
 ];
 
 export const withoutStars = (html: string) =>

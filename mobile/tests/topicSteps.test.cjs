@@ -103,7 +103,7 @@ for (const [lang, code] of [
   [1, "af"],
 ]) {
   const w = WORDS[lang];
-  const start = ["Start practice", "Begin oefening"][lang];
+  const start = ["Start practice", "Begin oefen"][lang];
 
   test(`the lesson opens, is finished, and the page asks again what comes next (${code})`, async () => {
     const { app, asked } = await topicPage(lang, {

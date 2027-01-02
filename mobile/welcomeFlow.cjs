@@ -69,11 +69,11 @@ const WORDS = [
     ],
     tourTitle: "Kom ek wys jou rond",
     byeReady:
-      "Jy kan so lank rondkyk as wat jy wil. Ek hoop om jou môre weer te sien. Ek sal iets vir jou gereed hê!",
-    byeLater: "Jy kan so lank rondkyk as wat jy wil. Ek hoop om jou môre weer te sien!",
+      "Jy kan so lank rondkyk as wat jy wil. Ek hoop ek sien jou môre weer. Ek sal iets vir jou gereed hê!",
+    byeLater: "Jy kan so lank rondkyk as wat jy wil. Ek hoop ek sien jou môre weer!",
     lookAround: "Kyk rond",
     tryAgain: "Probeer weer",
-    failed: "Kon nie koppel nie. Probeer weer oor ’n oomblik.",
+    failed: "Ons kon nie koppel nie. Probeer oor ’n oomblik weer.",
   },
 ];
 

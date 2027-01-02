@@ -192,7 +192,7 @@ function planSentenceAf({ today, testDay, topics: all, sessions, rehearsal }: Se
     );
   const planned = (ts: ReadyTopic[]) => ts.reduce((s, t) => s + (sessions.get(t.id) ?? 0), 0);
   const rests = resting.length
-    ? `${names(resting)} rus vir eers, so niks word daarvoor beplan nie.`
+    ? `${names(resting)} rus vir eers, dus is daar niks daarvoor beplan nie.`
     : "";
   if (topics.length === 0 && rests) return rests;
   const work = topics.filter((t) => t.readiness === "needs_work");
@@ -209,8 +209,8 @@ function planSentenceAf({ today, testDay, topics: all, sessions, rehearsal }: Se
     const n = planned(notYet);
     first =
       n > 0
-        ? `${n} kort ${n === 1 ? "sessie" : "sessies"} is beplan vir die onderwerpe waaroor ons nog nie kan oordeel nie`
-        : `Dit is te vroeg om oor ${notYet.length === 1 ? "een onderwerp" : `${notYet.length} onderwerpe`} te oordeel, en daar is geen studiedae daarvoor oor nie`;
+        ? `${n} kort ${n === 1 ? "sessie" : "sessies"} is beplan vir die onderwerpe waaroor ons nog te min weet`
+        : `Dit is nog te vroeg om oor ${notYet.length === 1 ? "een onderwerp" : `${notYet.length} onderwerpe`} te oordeel, en daar is geen studiedae daarvoor oor nie`;
   } else if (notYet.length > 0) {
     const n = planned(notYet);
     first =
@@ -218,12 +218,12 @@ function planSentenceAf({ today, testDay, topics: all, sessions, rehearsal }: Se
         ? `${n} kort ${n === 1 ? "sessie" : "sessies"} is beplan vir die onderwerpe wat nog nie geoefen is nie`
         : `${notYet.length === 1 ? "Een onderwerp is" : `${notYet.length} onderwerpe is`} nog nie geoefen nie, en daar is geen studiedae daarvoor oor nie`;
   } else if (topics.length > 0 && topics.every((t) => t.readiness === "ready")) {
-    first = "Elke onderwerp lyk gereed; kort opknappings hou dit so";
+    first = "Elke onderwerp lyk gereed; 'n bietjie herhaling hou dit so";
   } else {
-    first = `Oefening gaan voor ${when} met elke onderwerp voort`;
+    first = `Voor ${when} word elke onderwerp nog geoefen`;
   }
   const last = rehearsal
-    ? `, en die kleedrepetisie is ${rehearsal === today ? "vandag" : dayName(rehearsal, today, "af").replace(/^(?!môre)/, "op ")}`
+    ? `, en die laaste oefentoets is ${rehearsal === today ? "vandag" : dayName(rehearsal, today, "af").replace(/^(?!môre)/, "op ")}`
     : "";
   return `${first}${last}.${rests && ` ${rests}`}`;
 }
