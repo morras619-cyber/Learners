@@ -6,7 +6,6 @@
  * Also the exact correction proposed for the two Afrikaans questions with a wrong key.
  * Nothing here puts a question back: a teacher and the founder decide that. Made-up children only.
  */
-import { readFileSync } from "node:fs";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({ db: undefined as unknown }));
@@ -38,7 +37,8 @@ import {
 } from "@/practice/session";
 import { markAnswer, markKey } from "@/questions/formats";
 import { WRITTEN_DB_TYPES } from "@/questions/written";
-import { parseQuestionFile, readQuestionFile } from "@/questions/import";
+import { readQuestionFile } from "@/questions/import";
+import { addReplacedHeld, replacedHeld } from "./__fixtures__/held-replaced";
 import { ALSO_HELD, HELD_QUESTIONS } from "./held-content";
 
 const db = testDb();
@@ -48,6 +48,7 @@ const opts = { allowDraftContent: true };
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
+  await addReplacedHeld(db);
 }, 600_000);
 afterEach(async () => {
   vi.unstubAllEnvs();
@@ -336,39 +337,35 @@ describe("other doors (#114)", () => {
   });
 });
 
-describe("the proposed correction (not in use)", () => {
-  const { questions } = JSON.parse(
-    readFileSync("docs/review/holds/afrikaans-capitals-proposal.json", "utf8"),
-  ) as { questions: { id: string }[] };
+describe("the correction (FD-0142, for a new content version)", () => {
   const files = ["data/questions/afrhl/grade4.json", "data/questions/afrhl/grade7.json"];
-  const now = files.flatMap((f) => readQuestionFile(f).questions);
-  /** Read as part of its own file, with every check of the import. */
-  const proposed = files.flatMap((f) => {
-    const file = JSON.parse(readFileSync(f, "utf8")) as { questions: { id: string }[] };
-    const all = file.questions.map((q) => questions.find((x) => x.id === q.id) ?? q);
-    return parseQuestionFile({ ...file, questions: all }).questions.filter((q) =>
-      questions.some((x) => x.id === q.id),
-    );
-  });
+  const bank = files.map((f) => readQuestionFile(f));
+  const old = replacedHeld();
+  const pairs = bank.flatMap((f) =>
+    f.superseded.flatMap((s) => {
+      const was = old.find((q) => q.id === s.id);
+      return was ? [{ was, now: f.questions.find((q) => q.id === s.by)! }] : [];
+    }),
+  );
 
-  it("is about exactly the two questions with a wrong key, and both stay held", () => {
-    const ids = proposed.map((q) => q.id).sort();
+  it("replaces exactly the two questions with a wrong key, and both stay held", () => {
+    const ids = pairs.map((p) => p.was.id).sort();
     expect(ids).toEqual(ALSO_HELD.map((h) => h.key).sort());
     for (const id of ids) expect(HELD_QUESTIONS.has(id)).toBe(true);
+    for (const p of pairs) expect(p.now.objective).toBe(p.was.objective);
   });
 
-  it("is a sound question whose key is the proposed answer (the spelling itself is for a teacher)", () => {
+  it("marks days and months with a capital letter right, and no longer teaches the false rule", () => {
     const right: Record<string, string> = {
       "AFRHL-G4-T1-04-03-Q3": "a,b,c",
       "AFRHL-G7-T2-04-04-Q4": "a,b,c,d",
     };
-    for (const q of proposed) {
-      expect(markAnswer(markKey(q), right[q.id]).status).toBe("right");
-      // The key that is stored now is the wrong one.
-      const old = now.find((x) => x.id === q.id)!;
-      expect(markAnswer(markKey(old), right[q.id]).status).toBe("wrong");
-      expect(markAnswer(markKey(q), "a,b").status).toBe("wrong");
-      expect(JSON.stringify(q)).not.toMatch(/nie 'n hoofletter nie|klein letter/);
+    for (const { was, now } of pairs) {
+      expect(markAnswer(markKey(now), right[was.id]).status).toBe("right");
+      // The old key was the wrong one.
+      expect(markAnswer(markKey(was), right[was.id]).status).toBe("wrong");
+      expect(markAnswer(markKey(now), "a,b").status).toBe("wrong");
+      expect(JSON.stringify(now)).not.toMatch(/nie 'n hoofletter nie|klein letter/);
     }
   });
 });

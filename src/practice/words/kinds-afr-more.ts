@@ -61,6 +61,8 @@ function older(q: Ask, p: string, right: string): Found {
   }
   if (/verskeie verwante betekenisse/.test(right)) return { kind: "sound-twins", ask: "name" };
   if (/\boksimoro(n|ne)\b/.test(p)) return { kind: "clash-pair", ask: "clash" };
+  if (/^haal .* agtervoegsels? van '\p{L}+' af\. watter woord bly oor\?$/u.test(p))
+    return { kind: "stem-word", ask: "peel" };
   if (/\b(basisvorm|stamwoord)\b/.test(p) && !/\b(infinitief|werkwoord|naam)\b/.test(p))
     return { kind: "stem-word", ask: "peel" };
   // ---- one word, with or without a hyphen

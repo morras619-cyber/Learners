@@ -68,7 +68,7 @@ function plural(q: Ask, { p, o, right, gap }: Parts): string | null {
 // ---- when
 const PAST = /^(\p{L}+ )*het( \p{L}+)* ge\p{L}+\.?$/u;
 const ASKS_TIME =
-  /\b(verlede|teenwoordige|toekomende) tyd\b|\bteenwoordig:|\b(gebeur|het) (nou|later|reeds|al|gister)\b.*(gebeur)?|\b(gaan|moet) nog gebeur\b|^nou of (later|verby)\?$|^wat doen die \p{L}+ nou\?$|^pas die (sin|dele) (by die tyd|saam)\.$|\bvertel van gister\b/u;
+  /\b(verlede|teenwoordige|toekomende) tyd\b|\bteenwoordig:|\b(gebeur|het) (nou|later|reeds|al|gister)\b.*(gebeur)?|\b(gaan|moet) nog gebeur\b|^nou of (later|verby)\?$|^wat doen die \p{L}+ nou\?$|^pas die (sin|dele) (by die tyd|saam)\.$|\bvertel van (gister|môre)|\bwat nou gebeur\b/u;
 /** Verbs without ge-, and was, is, had: another rule. */
 const NO_GE = /\b(ver(trek|koop|loor|tel)|besoek|begin|onthou|was|is|wees|kon|wou|moes)\b/;
 function tense(q: Ask, { p, o, right, wrong, gap }: Parts): string | null {

@@ -144,8 +144,8 @@ const FOUND: Record<string, string> = {
 };
 const TIMES: [string, RegExp][] = [
   ["past", /\bverlede tyd\b|\b(al|reeds|gister) gebeur\b|\bvan gister\b/],
-  ["future", /\btoekomende tyd\b|\bgebeur later\b|\bnog gebeur\b/],
-  ["present", /\bteenwoordig(e tyd)?\b|\bnou\?$/],
+  ["future", /\btoekomende tyd\b|\bgebeur later\b|\bnog gebeur\b|\bvertel van môre/],
+  ["present", /\bteenwoordig(e tyd)?\b|\bnou( gebeur)?\?$/],
 ];
 /** "Lebo het ___." asks for the word itself. */
 const MORE: Record<string, string | undefined> = { meer: "more", minder: "less" };

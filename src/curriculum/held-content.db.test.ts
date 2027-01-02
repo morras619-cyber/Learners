@@ -46,6 +46,7 @@ import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { hasPracticeQuestions, startPractice } from "@/practice/session";
+import { addReplacedHeld } from "./__fixtures__/held-replaced";
 import { HELD_LESSONS, HELD_QUESTIONS } from "./held-content";
 
 const db = testDb();
@@ -55,6 +56,7 @@ const opts = { allowDraftContent: true };
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
+  await addReplacedHeld(db);
 }, 600_000);
 beforeEach(() => {
   for (const [k, v] of stopSwitches) vi.stubEnv(k, v);

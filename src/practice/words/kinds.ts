@@ -182,7 +182,7 @@ const WORD_ORDER =
 const ABOUT_THE_TEXT =
   /['"‘“”’«].+['"’”]|\b(writer|author|poet|poem|cartoon(ist)?|advert|poster|cover|stanza|verse|lines?|rhymes?|heading|title|caption|word|words|sentence|text|message|lesson|mean|means|purpose|audience|tone|figure|narrator|frame|panel|picture|graph|kind of|type of|skrywer|digter|gedig|spotprent|tekenaar|advertensie|plakkaat|omslag|strofe|vers|reëls?|rym|opskrif|titel|byskrif|woord|woorde|betekenisse?|fotograaf|foto|geteken|photo\w*|drawn|sin|sinne|teks|boodskap|les|beteken|doel|gehoor|toon|beeldspraak|verteller|raam|raampie|prent|grafiek|soort|tipe)\b/i;
 const ASKS_A_FACT =
-  /^(who|where|when|what (colour|time|day|did|does|do|is|are|was|were|must|happened)|which (animal|day|bird|fruit|pet|child|town|city|colour)|how (many|much|long|old|often)|wie|waar|wanneer|wat (doen|het|is|was|eet|sien|maak|soek|kry|verkoop|moet|gebeur)|watter (kleur|dag|dier|vrug|stad|dorp|kind)|hoeveel|hoe (laat|oud|lank|gereeld))\b/i;
+  /^(?:vir (?=wie)|sedert (?=wanneer)|jy wil \p{L}+\. )?(who|where|when|what (colour|time|day|did|does|do|is|are|was|were|must|happened)|which (animal|day|bird|fruit|pet|child|town|city|colour)|how (many|much|long|old|often)|wie|waar|wanneer|wat (doen|het|is|was|eet|sien|maak|soek|kry|verkoop|moet|gebeur)|watter (kleur|dag|dier|vrug|stad|dorp|kind)|hoeveel|hoe (laat|oud|lank|gereeld))\b/iu;
 /** Thinking beyond the words: feelings, reasons, guesses. */
 const BEYOND =
   /\b(feel|feels|felt|think|thinks|probably|might|if|next|best|mostly|main|mainly|show|shows|tell|tells|why|learn|same|different|voel|dink|dalk|waarskynlik|as|volgende|beste|hoofsaaklik|hoof\w*|wys|sê|hoekom|waarom|leer|dieselfde|anders)\b/i;

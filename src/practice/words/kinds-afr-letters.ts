@@ -121,7 +121,7 @@ function blend(p: string, q: Ask): string | null {
     : null;
 }
 const INSIDE =
-  /^(watter woordjie is in \p{L}+\?|watter twee woord(jies|e) is in \p{L}+\?|watter twee het die woordjie \p{L}+\?|\p{L}+ het die woordjie \p{L}+ in\.)$/u;
+  /^(watter woordjie is in \p{L}+\?|watter twee woord(jies|e) is in \p{L}+\?|watter twee het die woordjie \p{L}+\?|in watter twee woorde staan \p{L}+\?|\p{L}+ het die woordjie \p{L}+ in\.)$/u;
 
 /** Words whose longer form lets you hear the last letter: honde, brode, planete. */
 const LONGER =

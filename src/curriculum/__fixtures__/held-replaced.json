@@ -1,0 +1,40 @@
+{
+  "note": "The two questions with the false rule about capital letters, as children had them. Replaced in the question files (FD-0142), but every database that had them keeps them with the answers given. For tests only.",
+  "questions": [
+    {
+      "id": "AFRHL-G4-T1-04-03-Q3",
+      "objective": "AFRHL-G4-T1-04-03",
+      "format": "choose_all",
+      "af": {
+        "prompt": "Kies AL die woorde wat met 'n hoofletter moet begin.",
+        "options": {
+          "a": "thabo",
+          "b": "johannesburg",
+          "c": "maandag",
+          "d": "hond"
+        },
+        "hint": "Name van mense en plekke kry 'n hoofletter.",
+        "why": "Thabo en Johannesburg is eiename. In Afrikaans kry die dae van die week nie 'n hoofletter nie."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "AFRHL-G7-T2-04-04-Q4",
+      "objective": "AFRHL-G7-T2-04-04",
+      "format": "choose_all",
+      "af": {
+        "prompt": "Kies AL die woorde wat altyd met 'n hoofletter geskryf word.",
+        "options": {
+          "a": "Sipho",
+          "b": "Durban",
+          "c": "maandag",
+          "d": "desember",
+          "e": "rivier"
+        },
+        "hint": "Watter woorde is die naam van een bepaalde persoon of plek? Dink ook aan die reël vir dae en maande in Afrikaans.",
+        "why": "Sipho en Durban is eiename en kry hoofletters. In Afrikaans skryf ons dae en maande (maandag, desember) met 'n klein letter."
+      },
+      "answer": ["a", "b"]
+    }
+  ]
+}

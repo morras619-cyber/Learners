@@ -340,7 +340,7 @@ function byTerm(q: Ask): LanguageAsk | null {
       ? null
       : /\b(simple|enkelvoudige) (sentence|sin)\b/.exec(bare)
         ? "simple"
-        : /\b(compound|saamgestelde) (sentence|sin)s?\b/.exec(bare)
+        : /\b(compound|saamgestelde) (sentence|sin)s?\b|\bbestaan uit twee hoofsinne\b/.exec(bare)
           ? "compound"
           : /\b(complex|komplekse) (sentence|sin)\b/.exec(bare)
             ? "complex"

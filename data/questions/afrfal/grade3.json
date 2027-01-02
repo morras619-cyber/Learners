@@ -13687,7 +13687,7 @@
       "objective": "AFRFAL-G3-T3-06-01",
       "format": "choose_all",
       "af": {
-        "prompt": "Wat gebeur alles nou?",
+        "prompt": "Watter sinne sê wat nou gebeur?",
         "options": {
           "a": "Die blare val.",
           "b": "Die wind het gewaai.",
@@ -15121,7 +15121,7 @@
       "af": {
         "prompt": "Ons trek stapskoene aan en ___ ver.",
         "options": { "a": "stap", "b": "slaap", "c": "skryf" },
-        "hint": "Wat doen ons met stapskoene aan?",
+        "hint": "Lees die sin. Watter woord pas?",
         "why": "Met stapskoene aan stap ons ver."
       },
       "answer": "a"
