@@ -80,7 +80,7 @@ export const ownSolutionEn = {
       `Check by multiplying back: ${sum}. If you split in another order, you get the same primes.`,
 
     // The second way: what a prime is, with rows of tiles
-    tiles12: "12 tiles make 2 full rows of 6, or 3 full rows of 4. So 12 is not prime.",
+    tiles12: "Another way: tiles. 12 tiles make full rows of 6, and of 4. So 12 is not prime.",
     tiles7: "7 tiles make one full row. Rows of 2 to 6 leave tiles over. So 7 is prime.",
     left: (n: S) => `${n} left over`,
     primesLike: (ps: S) => `Primes: ${ps} ...`,

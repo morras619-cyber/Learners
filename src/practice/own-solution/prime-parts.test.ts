@@ -4,15 +4,17 @@
  * other code. Whether a child finds them clear only a teacher can say.
  */
 import "@/practice/fair-draw";
+import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
+import { phoneLesson } from "@/lib/mobile-lesson";
 import { actsFor, asksIn, maxActs, maxScreens, screensOf, type DoStep } from "../how-to/act";
 import { LANGS, ROWS, plain, seen, type Lang } from "../how-to/test-lessons";
 import { countWords } from "../how-to/words";
 import { valueOf } from "../maths/kit";
 import { seededRng } from "../numbers";
-import { onePart, ownSolution, partChoices, solutionParts } from ".";
+import { ownSolution, solutionParts } from ".";
 import type { LessonPart, Parts } from "./prime-parts";
 
 const KIND = "prime-factors";
@@ -378,6 +380,11 @@ function faults(n: number, lang: Lang): string[] {
   if (big * small !== F || big <= small) bad("all the pairs", every);
   if (between.filter((d) => F % d !== 0).join() !== not.join()) bad("all the pairs", every);
   if (factorsOf(F).some((d) => d > small && d < big)) bad("a pair is missing", every);
+  // While the child taps one of two other numbers, the cards of the question are not there.
+  const open = factor.steps[1].before!;
+  if (open.kind !== "drawn" || open.parts.length !== 1) bad("cards beside the answers");
+  for (const s of factor.steps.slice(1, 3))
+    if (onBoard(s).some((x) => !x.includes("×"))) bad("cards beside the pairs", every);
   for (const d of factorsOf(F).filter((x) => x > 1 && x * x < F))
     if (!onBoard(factor.steps[2]).includes(`${d} × ${F / d} = ${F}`))
       bad("not on the board", every);
@@ -537,22 +544,26 @@ describe("which part is confusing?", () => {
           });
   });
 
-  it("the labels can go first, and one lesson when the child taps it", () => {
-    const { parts } = asked(278, "af");
-    const choices = partChoices(parts);
-    expect(choices).toEqual({
-      title: "Watter deel is verwarrend?",
-      backTo: "Terug na 278",
-      items: [
-        { key: "prime", label: "Wat 'n priemgetal is" },
-        { key: "factors", label: "Hoe om faktore te vind" },
-        { key: "divide", label: "Hoe om te deel, en wat oorbly" },
-        { key: "stop", label: "Wanneer om op te hou" },
-        { key: "unsure", label: "Ek is nie seker nie" },
-      ],
-    });
-    expect(KEYS.map((key) => onePart(parts, key))).toEqual(lessonsIn(parts));
-    for (const key of ["unsure", "constructor", ""]) expect(onePart(parts, key)).toBeNull();
+  it("the names of the parts, in the child's language", () => {
+    expect(asked(278, "af").parts.items.map(({ key, label }) => [key, label])).toEqual([
+      ["prime", "Wat 'n priemgetal is"],
+      ["factors", "Hoe om faktore te vind"],
+      ["divide", "Hoe om te deel, en wat oorbly"],
+      ["stop", "Wanneer om op te hou toets"],
+      ["unsure", "Ek is nie seker nie"],
+    ]);
+  });
+
+  it("the four parts go along with every solution, so they stay light: under 8 KB gzip", () => {
+    const size = (x: unknown) => gzipSync(JSON.stringify(x)).length;
+    for (const lang of ["en", "af"] as const)
+      for (const n of [36, 121, 278, 858, 899]) {
+        const { solved, parts } = asked(n, lang);
+        const handsOn = { grade: 7, ask: false };
+        const { steps, another } = solved;
+        const lesson = phoneLesson({ prompt: null, steps, another, handsOn, parts }, lang);
+        for (const x of [parts, lesson.parts]) expect(size(x), `${n} ${lang}`).toBeLessThan(8192);
+      }
   });
 
   it("not sure: the other way of the same question; no second copy of it is made", () => {

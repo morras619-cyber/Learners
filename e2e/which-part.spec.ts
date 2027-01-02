@@ -3,10 +3,11 @@
  * (src/practice/own-parts.ts): a child gives up on 278 or 121, goes on to the step where the other
  * way is offered, and opens every one of the five choices. Each part is one short lesson with one
  * thing to try, a second way, and a last step about the child's own number that goes back to the
- * right step. Leaving at any moment comes back to the solution; without internet the solution stays.
+ * right step. Leaving at any moment comes back to the solution. All of it came with the answer, so it
+ * works without internet.
  */
 import { execFileSync } from "node:child_process";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Route } from "@playwright/test";
 import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 import type { Round } from "./seed-question-rounds";
 
@@ -25,7 +26,6 @@ const CASES = [
     answer: "2 × 139",
     title: "Which part is confusing?",
     backTo: "Back to 278",
-    later: "It did not open yet. Tap it again.",
     // The step of the first way that each part comes back to, counted from 1.
     back: { prime: 10, factors: 4, divide: 6, stop: 9 },
   },
@@ -35,12 +35,12 @@ const CASES = [
     answer: "11 × 11",
     title: "Watter deel is verwarrend?",
     backTo: "Terug na 121",
-    later: "Dit het nog nie oopgemaak nie. Tik weer daarop.",
     back: { prime: 8, factors: 7, divide: 4, stop: 9 },
   },
 ] as const;
 const KEYS = ["prime", "factors", "divide", "stop", "unsure"] as const;
 const OTHER = /another way|ander manier/i;
+const FIRST = /first way|eerste manier/i;
 
 async function roundFor(page: Page, n: number, af: boolean) {
   await freshVisitor(page);
@@ -74,7 +74,7 @@ async function roundFor(page: Page, n: number, af: boolean) {
   return (JSON.parse(out.trim().split("\n").pop()!) as Round[])[0].sessionId;
 }
 
-for (const { n, af, answer, title, backTo, later, back } of CASES)
+for (const { n, af, answer, title, backTo, back } of CASES)
   test(`${n}, ${af ? "Afrikaans" : "English"}: every part, and always back to the solution`, async ({
     page,
   }) => {
@@ -121,6 +121,9 @@ for (const { n, af, answer, title, backTo, later, back } of CASES)
         else await solution.getByRole("button", { name: /^(Back|Terug)$/ }).click();
       }
       throw new Error(`no step ${i}`);
+    };
+    const toEnd = async () => {
+      while (await next.isVisible()) await next.click();
     };
     const openList = async () => {
       await whichPart.click();
@@ -181,26 +184,21 @@ for (const { n, af, answer, title, backTo, later, back } of CASES)
     await measure("step 3");
     await shot("solution-step3");
 
-    // Without internet: a friendly line, and the solution and the choices stay.
     await openList();
     await expect(list.getByRole("button")).toHaveCount(KEYS.length + 1);
     await expect(list.getByText(title)).toBeFocused();
     await expect(list).toHaveAccessibleName(title);
+    // One clear way back under the choices, and no second cross beside the one of the round.
+    await expect(list.getByRole("button").last()).toHaveText(backTo);
     await measure("choices");
     await shot("choices");
-    const offline = (route: {
-      request: () => { method: () => string };
-      abort: () => void;
-      continue: () => void;
-    }) => (route.request().method() === "POST" ? route.abort() : route.continue());
-    await page.route("**/kids/practice/**", offline);
-    await list.getByTestId("part-prime").click();
-    await expect(list.getByTestId("part-wait")).toHaveText(later);
-    await expect(list.getByTestId("part-wait")).toBeInViewport({ ratio: 1 });
-    await measure("choices without internet");
-    await shot("choices-no-internet");
-    await expect(lesson).toHaveCount(0);
-    await page.unroute("**/kids/practice/**", offline);
+    // From here the connection is gone: whatever the page asks for does not come. Nothing is asked.
+    const asked: string[] = [];
+    const cut = (route: Route) => {
+      asked.push(route.request().url());
+      return route.abort();
+    };
+    await page.route("**/*", cut);
     // Away with the keyboard: back at the button, at the same step.
     await page.keyboard.press("Escape");
     await expect(list).toHaveCount(0);
@@ -210,7 +208,8 @@ for (const { n, af, answer, title, backTo, later, back } of CASES)
     const kept = () => page.evaluate(() => JSON.stringify([sessionStorage, localStorage]));
     const before = await kept();
     for (const key of ["prime", "factors", "divide", "stop"] as const) {
-      await goTo(3);
+      // From the last step, so that the part can go back to its own step.
+      await toEnd();
       await openList();
       await list.getByTestId(`part-${key}`).click();
       await expect(lesson).toBeVisible();
@@ -227,7 +226,16 @@ for (const { n, af, answer, title, backTo, later, back } of CASES)
       await expect(step).toHaveText(new RegExp(`\\D${back[key]} (of|van) `));
       await expect(whichPart).toBeFocused();
       await measure(`back from ${key}`);
+      await shot(`back-from-${key}`);
     }
+
+    // From an earlier step the child stays there: nothing that was not seen yet is jumped over.
+    await goTo(3);
+    await openList();
+    await list.getByTestId("part-prime").click();
+    await walk("prime-early", false);
+    await lesson.getByRole("button", { name: backTo }).click();
+    await expect(step).toHaveText(/\D3 (of|van) /);
 
     // Nothing kept in the browser either: no lesson counts as "taught".
     expect(await kept()).toBe(before);
@@ -246,8 +254,12 @@ for (const { n, af, answer, title, backTo, later, back } of CASES)
     await list.getByTestId("part-unsure").click();
     await expect(step).toHaveText(/\D1 (of|van) /);
     await expect(solution.getByTestId("solution-says")).toBeFocused();
+    await expect(solution.getByTestId("solution-says")).toContainText(/Another way|Ander manier/);
+    await expect(whichPart).toBeVisible();
+    await expect(solution.getByRole("button", { name: FIRST })).toBeVisible();
+    await measure("second way, step 1");
     await shot("unsure-first");
-    while (await next.isVisible()) await next.click();
+    await toEnd();
     await shot("unsure-last");
     await expect(whichPart).toBeVisible();
     // From this way a part comes back to this way.
@@ -257,11 +269,25 @@ for (const { n, af, answer, title, backTo, later, back } of CASES)
     await walk("stop-from-tiles", false);
     await lesson.getByRole("button", { name: backTo }).click();
     await expect(step).toHaveText(new RegExp(`(of|van) ${end}$`));
-    while (await next.isVisible()) await next.click();
+    await toEnd();
     await openList();
     await list.getByTestId("part-unsure").click();
     await expect(step).not.toHaveText(new RegExp(`(of|van) ${end}$`));
-    while (await next.isVisible()) await next.click();
+    // The keyboard goes to the step when its button goes away: the other way, and back to step 1.
+    await goTo(3);
+    await solution.getByRole("button", { name: OTHER }).click();
+    await expect(solution.getByTestId("solution-says")).toBeFocused();
+    await solution.getByRole("button", { name: FIRST }).click();
+    await expect(solution.getByTestId("solution-says")).toBeFocused();
+    await next.click();
+    await solution.getByRole("button", { name: /^(Back|Terug)$/ }).click();
+    await expect(solution.getByTestId("solution-says")).toBeFocused();
+    // A double tap on the last "Next step" does not leave the solution.
+    const steps = Number((await step.textContent())!.match(/(\d+)$/)![1]);
+    await goTo(steps - 1);
+    await next.dblclick();
+    await expect(solution.getByTestId("try-new")).toBeFocused();
+    await expect(step).toHaveText(new RegExp(`\\D${steps} (of|van) `));
     await expect(whichPart).toBeVisible();
     await measure("last step");
     await shot("solution-last");
@@ -283,10 +309,117 @@ for (const { n, af, answer, title, backTo, later, back } of CASES)
     await close.click();
     await page.setViewportSize({ width: 375, height: 553 });
 
+    // All of it played without the internet, and nothing was asked for. Then it comes back.
+    expect(asked).toEqual([]);
+    await page.unroute("**/*", cut);
+    await page.waitForTimeout(400);
+
     // And on with the round, as before: one new question, with no number of it said here.
     await solution.getByTestId("try-new").click();
     await expect(solution).toHaveCount(0);
     await expect(page.getByTestId("prompt")).not.toContainText(String(n));
     await expect(page.getByTestId("right-answer")).toHaveCount(0);
+    await choices.first().click();
+    await expect(page.locator("[data-outcome]")).toBeVisible({ timeout: 8_000 });
     expect(wrong).toEqual([]);
+  });
+
+/** Sideways only: with big letters a child scrolls down, but never to the side. */
+const sideways = (page: Page) =>
+  page.evaluate(() => {
+    const out: string[] = [];
+    if (document.documentElement.scrollWidth > innerWidth) out.push("too wide");
+    const box = document.querySelector("[data-testid=tutor-do], [data-testid=own-solution]")!;
+    const inside = document.querySelector("[data-testid=tutor-do]") ?? box;
+    const seen: { name: string; r: DOMRect; row: Element | null }[] = [];
+    for (const b of inside.querySelectorAll("button")) {
+      // The words themselves, which can run out of their button.
+      const range = document.createRange();
+      range.selectNodeContents(b);
+      const words = b.textContent ? range.getBoundingClientRect() : b.getBoundingClientRect();
+      const r = b.getBoundingClientRect();
+      const name = b.textContent || b.ariaLabel || "";
+      if (Math.min(r.left, words.left) < -1 || Math.max(r.right, words.right) > innerWidth + 1)
+        out.push(`off the side: ${name}`);
+      for (const s of seen)
+        // In one row: a long lesson may scroll behind the buttons that stay at the bottom.
+        if (
+          s.row === b.parentElement &&
+          words.left < s.r.right - 1 &&
+          s.r.left < words.right - 1 &&
+          words.top < s.r.bottom - 1 &&
+          s.r.top < words.bottom - 1
+        )
+          out.push(`over each other: ${s.name} / ${name}`);
+      seen.push({ name, r: words, row: b.parentElement });
+    }
+    return out;
+  });
+
+for (const { n, af, answer, backTo } of CASES)
+  test(`${n}, ${af ? "Afrikaans" : "English"}: after a second mistake, with big letters, and on other screens`, async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
+    const sessionId = await roundFor(page, n, af);
+    const shot = async (name: string) => {
+      if (process.env.SHOTS)
+        await page.screenshot({
+          path: `${process.env.SHOTS}/${n}-${af ? "af" : "en"}-${name}.png`,
+        });
+    };
+    const solution = page.getByTestId("own-solution");
+    const next = solution.getByTestId("solution-next");
+    const lesson = page.getByTestId("tutor-do");
+    await page.goto(`/kids/practice/${sessionId}`);
+    const choices = page.getByTestId("choices").filter({ visible: true }).getByRole("button");
+    await expect(choices.first()).toBeVisible();
+    const texts = (await choices.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
+    const misses = texts.flatMap((t, k) => (t === answer ? [] : [k]));
+    await choices.nth(misses[0]).click();
+    await expect(page.getByTestId("show-answer").filter({ visible: true })).toBeVisible();
+    await choices.nth(misses[1]).click();
+    await expect(solution.getByTestId("right-answer")).toContainText(answer);
+    await shot("second-mistake");
+    await next.click();
+    await next.click();
+    const letters = (size: string) =>
+      page.evaluate((s) => void (document.documentElement.style.fontSize = s), size);
+    const faults: string[] = [];
+    const look = async (name: string) => {
+      for (const x of await sideways(page)) faults.push(`${name}: ${x}`);
+      await shot(name);
+    };
+    for (const [name, width, height, size] of [
+      ["320-wide", 320, 568, ""],
+      ["letters-200", 375, 553, "200%"],
+      ["side", 667, 375, ""],
+      ["tablet", 768, 1024, ""],
+      ["desktop", 1280, 800, ""],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await letters(size);
+      await solution.getByTestId("which-part").scrollIntoViewIfNeeded();
+      await look(`${name}-step3`);
+      await solution.getByRole("button", { name: OTHER }).click();
+      await look(`${name}-second-way`);
+      await solution.getByRole("button", { name: FIRST }).click();
+      await next.click();
+      await next.click();
+      await solution.getByTestId("which-part").click();
+      await look(`${name}-choices`);
+      await solution.getByTestId("part-stop").click();
+      await expect(lesson).toBeVisible();
+      const end = lesson.getByRole("button", { name: backTo });
+      for (let k = 0; k < 12 && !(await end.isVisible()); k++) {
+        const showMe = lesson.getByTestId("act-show-me");
+        if (await showMe.isVisible()) await showMe.click();
+        await lesson.getByRole("button", { name: /^(Next|Volgende)$/ }).click();
+      }
+      await look(`${name}-part-last`);
+      await end.click();
+      await expect(lesson).toHaveCount(0);
+      await expect(solution.getByTestId("solution-step")).toHaveText(/\D3 (of|van) /);
+    }
+    expect(faults).toEqual([]);
   });

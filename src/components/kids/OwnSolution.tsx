@@ -7,24 +7,22 @@
  * has to be read to the end. Only for kinds with such a solution; the others keep the short why.
  *
  * From where the other way is offered, "Which part is confusing?" is there too: five things to choose
- * from, in the place of the step. One of them is the other way; the rest are short lessons that the
- * server makes when they are tapped (own-parts.ts), and that come back to the right step here.
+ * from, in the place of the step. One of them is the other way; the rest are short lessons that came
+ * along with the solution (own-parts.ts), and that go back to the right step here.
  *
- * Nothing here is stored or marked: looking is not an answer, and not a lesson on record. Only which
- * part to fetch is sent.
+ * Nothing here is stored or marked: looking is not an answer, and not a lesson on record. Nothing
+ * is sent either, so all of it works without internet.
  */
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
-import { answerWaitFor } from "@/i18n/answer-wait";
 import { questionCalmFor } from "@/i18n/question-calm";
 import { actsFor, endPicture, type DoStep } from "@/practice/how-to/act";
-import type { PartLesson } from "@/practice/own-parts";
-import type { PartChoices } from "@/practice/own-solution";
+import type { LessonPart, Parts } from "@/practice/own-solution";
 import { placeShortOf } from "@/practice/place-names";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { FitPicture } from "./FitPicture";
-import { ArrowLeft, Close } from "./icons";
+import { ArrowLeft } from "./icons";
 import { describePic } from "./lesson-words";
 import { usePracticeLook } from "./practice-look";
 import { ReadToMe } from "./ReadToMe";
@@ -40,12 +38,11 @@ export type Solved = {
   wayFrom?: number;
   onesHeading?: string;
   grade: number;
-  parts?: PartChoices;
+  parts?: Parts;
 };
 
-/** After this long the child may hear that it did not open; if it still comes, it opens. */
-const SLOW_MS = 1000;
-const LATE_MS = 10_000;
+/** A quick second tap on "Next step" must not land on the way out that came in its place. */
+const REST_MS = 350;
 
 type Props = Solved & {
   /** "Here is how.", or what happened with the last try. */
@@ -58,8 +55,6 @@ type Props = Solved & {
   /** This question is over ("shown", "twin_wrong" or "wrong"); left out: a new one waits. */
   ended?: string;
   buddy: TutorBuddy;
-  /** Fetches one part as a lesson; `second`: the child came from the second way. */
-  onPart: (key: string, second: boolean) => Promise<PartLesson | null>;
 };
 
 export function OwnSolution(props: Props) {
@@ -79,11 +74,10 @@ export function OwnSolution(props: Props) {
   const pic = endPicture(step, acts[i]);
   const empty = pic.kind === "lines" && pic.lines.length === 0;
   const last = i === steps.length - 1;
-  const otherWay = ways.length > 1 && (last || (!second && i >= (wayFrom ?? Infinity)));
-  const link =
-    otherWay && parts && !last
-      ? "min-h-12 min-w-0 flex-1 text-base leading-tight font-bold"
-      : "min-h-12 px-1 text-lg leading-tight font-bold";
+  const otherWay = ways.length > 1 && (last || second || i >= (wayFrom ?? Infinity));
+  const link = `min-h-12 leading-tight font-bold ${otherWay ? "flex-1" : "px-1"} ${
+    otherWay && parts && !last ? "text-base" : "text-lg"
+  }`;
   const headings = [...placeShortOf(m)];
   if (onesHeading) headings[0] = onesHeading;
 
@@ -101,58 +95,50 @@ export function OwnSolution(props: Props) {
     const { top, bottom } = el.getBoundingClientRect();
     if (top < 0 || bottom > window.innerHeight) el.scrollIntoView({ block: "start" });
   }, [i, second, choosing]);
-  function go(to: number, way = second) {
+  /** `focus`: the button that was tapped goes away, so the keyboard goes to the step. */
+  function go(to: number, way = second, focus = way !== second || to === 0) {
     setSecond(way);
     setI(to);
+    if (focus) setBack((b) => ({ n: b.n + 1, toStep: true }));
   }
 
-  const [lesson, setLesson] = useState<PartLesson | null>(null);
-  const [wait, setWait] = useState<"" | "slow" | "late">("");
-  // A part that comes in after the child went on to something else stays closed.
-  const asked = useRef(0);
-  const timers = useRef<number[]>([]);
+  const [lesson, setLesson] = useState<LessonPart | null>(null);
+  // Its last step is about the child's own number, in the way the child came from.
+  const home = lesson && (second ? lesson.back.another : lesson.back.steps);
   const choices = useRef<HTMLParagraphElement>(null);
   const partButton = useRef<HTMLButtonElement>(null);
   const says = useRef<HTMLParagraphElement>(null);
-  const [back, setBack] = useState(0);
-  const still = () => {
-    timers.current.forEach((t) => window.clearTimeout(t));
-    timers.current = [];
-    setWait("");
+  const [back, setBack] = useState({ n: 0, toStep: false });
+  // What is on the screen now, since when: the way out does nothing for a moment after a change.
+  const since = useRef(-Infinity);
+  const here = `${second}-${i}-${choosing}-${!!lesson}`;
+  const was = useRef(here);
+  useLayoutEffect(() => {
+    if (was.current !== here) since.current = performance.now();
+    was.current = here;
+  }, [here]);
+  const out = () => {
+    if (performance.now() - since.current >= REST_MS) onLeave();
   };
-  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
   useEffect(() => {
     if (choosing) choices.current?.focus({ preventScroll: true });
   }, [choosing]);
   // Back in the solution: at the button where the child left it, else at the step.
   useEffect(() => {
-    if (back) (partButton.current ?? says.current)?.focus({ preventScroll: true });
+    if (!back.n) return;
+    const to = back.toStep ? says.current : (partButton.current ?? says.current);
+    to?.focus({ preventScroll: true });
   }, [back]);
-  function toSolution(to = i, way = second) {
-    asked.current++;
-    still();
+  function toSolution(to = i) {
     setChoosing(false);
     setLesson(null);
-    go(to, way);
-    setBack((n) => n + 1);
+    go(to, second, false);
+    setBack((b) => ({ n: b.n + 1, toStep: false }));
   }
-  async function open(key: string) {
-    if (key === "unsure") return toSolution(0, !second);
-    const mine = ++asked.current;
-    still();
-    timers.current = [
-      window.setTimeout(() => setWait("slow"), SLOW_MS),
-      window.setTimeout(() => setWait("late"), LATE_MS),
-    ];
-    // Whatever goes wrong, the solution stays as it is and the part can be tapped again.
-    const found = await props.onPart(key, second).catch((e) => {
-      console.warn("Part not opened", e);
-      return null;
-    });
-    if (mine !== asked.current) return;
-    still();
-    if (found) setLesson(found);
-    else setWait("late");
+  function pick(item: Parts["items"][number]) {
+    if ("steps" in item) return setLesson(item);
+    toSolution();
+    go(0, !second);
   }
 
   return (
@@ -173,17 +159,7 @@ export function OwnSolution(props: Props) {
           </span>
         </p>
         {choosing && parts ? (
-          <PartList
-            parts={parts}
-            heading={choices}
-            wait={
-              wait === "slow"
-                ? answerWaitFor(language).wait
-                : wait && questionCalmFor(language).partLater
-            }
-            onPick={open}
-            onClose={() => toSolution()}
-          />
+          <PartList parts={parts} heading={choices} onPick={pick} onClose={() => toSolution()} />
         ) : (
           <>
             <div className="flex h-2 gap-1" aria-hidden>
@@ -245,13 +221,13 @@ export function OwnSolution(props: Props) {
             <button
               type="button"
               data-testid={last ? leaveId : "solution-next"}
-              onClick={() => (last ? onLeave() : go(i + 1))}
+              onClick={() => (last ? out() : go(i + 1))}
               className={`${look?.next ?? part.main} min-h-12! min-w-0 flex-1`}
             >
               {last ? leave : questionCalmFor(language).nextStep}
             </button>
           </div>
-          <div className="flex items-center justify-around gap-1">
+          <div className="flex flex-wrap items-center justify-around gap-2">
             {otherWay && (
               <button
                 type="button"
@@ -276,7 +252,7 @@ export function OwnSolution(props: Props) {
               <button
                 type="button"
                 data-testid={leaveId}
-                onClick={onLeave}
+                onClick={out}
                 className={`${link} ${part.link}`}
               >
                 {leave}
@@ -285,15 +261,20 @@ export function OwnSolution(props: Props) {
           </div>
         </>
       )}
-      {lesson && (
+      {lesson && home && parts && (
         <TutorDo
-          {...lesson}
-          handsOn={{ grade: lesson.grade, ask: true }}
+          heading={lesson.label}
+          prompt={lesson.prompt}
+          steps={[...lesson.steps, home.bridge]}
+          another={lesson.another && [...lesson.another, home.bridge]}
+          wayFrom={lesson.steps.length - 1}
+          handsOn={{ grade, ask: true }}
           example
           buddy={props.buddy}
           language={language}
           onClose={() => toSolution()}
-          finish={{ label: lesson.backTo, go: () => toSolution(lesson.at) }}
+          // Never past steps that the child has not seen yet.
+          finish={{ label: parts.backTo, go: () => toSolution(Math.min(i, home.at)) }}
         />
       )}
     </section>
@@ -304,14 +285,12 @@ export function OwnSolution(props: Props) {
 function PartList({
   parts,
   heading,
-  wait,
   onPick,
   onClose,
 }: {
-  parts: PartChoices;
+  parts: Parts;
   heading: RefObject<HTMLParagraphElement | null>;
-  wait: string;
-  onPick: (key: string) => void;
+  onPick: (item: Parts["items"][number]) => void;
   onClose: () => void;
 }) {
   const look = usePracticeLook();
@@ -323,45 +302,33 @@ function PartList({
       onKeyDown={(e) => e.key === "Escape" && onClose()}
       className="flex flex-col gap-2"
     >
-      <div className="flex items-center gap-2">
-        <p
-          id="which-part"
-          ref={heading}
-          tabIndex={-1}
-          className={
-            wait ? "sr-only" : "min-w-0 flex-1 text-xl leading-snug font-extrabold outline-none"
-          }
-        >
-          {parts.title}
-        </p>
-        {/* In the place of the title, so that no choice moves away from under a finger. */}
-        <div role="status" className={wait ? "min-w-0 flex-1" : "sr-only"}>
-          {wait && (
-            <p data-testid="part-wait" className="text-base leading-tight font-semibold">
-              {wait}
-            </p>
-          )}
-        </div>
+      <p
+        id="which-part"
+        ref={heading}
+        tabIndex={-1}
+        className="text-xl leading-snug font-extrabold outline-none"
+      >
+        {parts.title}
+      </p>
+      {parts.items.map((x) => (
         <button
+          key={x.key}
           type="button"
-          onClick={onClose}
-          aria-label={parts.backTo}
-          className={`flex h-12 w-12 shrink-0 items-center justify-center ${look.close}`}
-        >
-          <Close className="h-6 w-6" />
-        </button>
-      </div>
-      {parts.items.map(({ key, label }) => (
-        <button
-          key={key}
-          type="button"
-          data-testid={`part-${key}`}
-          onClick={() => onPick(key)}
+          data-testid={`part-${x.key}`}
+          onClick={() => onPick(x)}
           className={`${look.quiet} min-h-12! text-lg! leading-tight`}
         >
-          {label}
+          {x.label}
         </button>
       ))}
+      <button
+        type="button"
+        data-testid="part-back"
+        onClick={onClose}
+        className={`${look.main} min-h-12! text-lg! leading-tight`}
+      >
+        {parts.backTo}
+      </button>
     </div>
   );
 }

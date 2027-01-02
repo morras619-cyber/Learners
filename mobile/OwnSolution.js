@@ -4,10 +4,10 @@
  * button goes on step by step, the answer stays in sight, and the way out is there at every step.
  * The steps are the same `lesson` the server sends for HandsOnLesson (contract document 02), marked
  * `solved`. Beside "another way" is "Which part is confusing?" (`lesson.parts`): five choices in the
- * place of the step, and the part as a lesson that comes back to the right step here. Only which part
- * to fetch is sent; nothing here is stored or marked.
+ * place of the step, and the part as a lesson that comes back to the right step here. The parts
+ * came with the solution: nothing is sent, stored or marked, and all of it works without internet.
  */
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo, ScrollView, View, useWindowDimensions } from "react-native";
 import { LessonButton, Say, Steps } from "./sceneParts/LessonFrame";
 import HandsOnLesson from "./HandsOnLesson";
@@ -24,55 +24,30 @@ export const solvedLesson = (value) => (value?.lesson?.solved ? playable(value.l
 const s = { card: { backgroundColor: "white", borderRadius: 18, padding: 14, gap: 10 } };
 const looks = practiceLook(s);
 
-/** After this long the child hears that it is slow, and then that it did not open; if it comes, it opens. */
-const SLOW_MS = 1000;
-const LATE_MS = 10000;
+/** A quick second tap on "Next step" must not land on the way out that came in its place. */
+const REST_MS = 350;
 
-/** The choices, and the part that was fetched. Whatever goes wrong, the solution stays as it is. */
-function useParts({ lesson, onPart, way, i, go }) {
-  const [choosing, setChoosing] = useState(false);
-  const [wait, setWait] = useState("");
-  const [part, setPart] = useState(null);
-  const asked = useRef(0);
-  const timers = useRef([]);
-  const quiet = () => {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
-  };
-  useEffect(() => quiet, []);
-  const back = (to) => {
-    asked.current += 1;
-    quiet();
-    setWait("");
-    setChoosing(false);
-    setPart(null);
-    go(to);
-  };
-  const open = async (key) => {
-    // "I'm not sure": the other way through the same question.
-    if (key === "unsure") return back({ way: 1 - way, i: 0 });
-    const mine = (asked.current += 1);
-    quiet();
-    setWait("");
-    timers.current = [setTimeout(() => setWait("slow"), SLOW_MS), setTimeout(() => setWait("late"), LATE_MS)];
-    const found = await Promise.resolve().then(() => onPart(key, way === 1)).catch(() => null);
-    // The child went on to something else in the meantime.
-    if (mine !== asked.current) return;
-    quiet();
-    const good = found?.version === 1 && playable(found.lesson) && lesson.ways[way][found.at];
-    setWait(good ? "" : "late");
-    if (good) setPart(found);
-  };
-  return {
-    choosing, wait, part, open,
-    choose: () => setChoosing(true),
-    close: () => back({ way, i }),
-    done: () => back({ way, i: part.at }),
-  };
+/** One choice as a lesson to play, for a child in `way` of the solution; null when this app cannot. */
+function partOf(lesson, item, way) {
+  const back = item?.back?.[way];
+  if (!Array.isArray(item?.ways) || !Array.isArray(back?.steps) || !lesson.ways[way][back.at]) return null;
+  const { band, headings, reads, words, parts } = lesson;
+  const good = playable({
+    band, headings, reads, heading: item.label, prompt: item.prompt, yours: false, wayFrom: item.wayFrom,
+    ways: item.ways.map((steps, k) => (Array.isArray(steps) ? [...steps, back.steps[k]] : null)),
+    words: { ...words, done: parts.backTo },
+  });
+  return good && { lesson: good, at: back.at };
 }
+/** The choices that can be played here; none when the server sent no parts. */
+const choicesIn = (lesson, way) => {
+  const items = Array.isArray(lesson.parts?.items) ? lesson.parts.items : [];
+  const good = items.filter((x) => x?.key === "unsure" || partOf(lesson, x, way));
+  return good.some((x) => x.key !== "unsure") ? good : [];
+};
 
 /** The five choices in the place of the step: big to tap, and one tap back to the solution. */
-function PartList({ parts, wait, lang, onPick, onClose }) {
+function PartList({ title: heading, items, backTo, onPick, onClose }) {
   const title = useRef(null);
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -80,38 +55,44 @@ function PartList({ parts, wait, lang, onPick, onClose }) {
     }, 120);
     return () => clearTimeout(timer);
   }, []);
-  const line = wait === "slow"
-    ? (lang ? "Net ’n oomblik..." : "One moment...")
-    : lang ? "Dit het nog nie oopgemaak nie. Tik weer daarop, of gaan terug." : "It did not open yet. Tap it again, or go back.";
   return (
     <View style={{ gap: 8 }}>
-      {/* One place of two lines, so that no choice moves away from under a finger. */}
-      <View ref={title} accessible accessibilityRole={wait ? "text" : "header"} accessibilityLiveRegion="polite"
-        accessibilityLabel={wait ? line : parts.title} style={{ minHeight: 48, justifyContent: "center" }}>
-        <Words text={wait ? line : parts.title} size={wait ? 17 : 20} />
+      <View ref={title} accessible accessibilityRole="header" accessibilityLabel={heading}>
+        <Words text={heading} size={20} />
       </View>
-      {parts.items.map(({ key, label }) => (
+      {items.map(({ key, label }) => (
         <View key={key} style={{ flexDirection: "row" }}>
           <LessonButton label={label} onPress={() => onPick(key)} />
         </View>
       ))}
       <View style={{ flexDirection: "row" }}>
-        <LessonButton main label={parts.backTo} onPress={onClose} />
+        <LessonButton main label={backTo} onPress={onClose} />
       </View>
     </View>
   );
 }
 
 /**
- * `leave`: the words on the way out ("Try a new one"); `own`: the question; `inside`: the page is as
- * high as the screen, so the steps scroll here and the buttons stay in sight.
+ * `happened`: what happened with the last try, said once; `leave`: the words on the
+ * way out ("Try a new one"); `own`: the question; `inside`: the page is as high as the screen, so the steps scroll here and the buttons stay in sight.
  */
-export default function OwnSolution({ lesson, title, own, answer, leave, onLeave, onPart, buddy, lang, audio, inside }) {
+export default function OwnSolution({ lesson, title, happened, own, answer, leave, onLeave, buddy, lang, audio, inside }) {
   const look = useLook(s, looks);
   const { height } = useWindowDimensions();
   const [{ way, i }, go] = useState({ way: 0, i: 0 });
   const [room, setRoom] = useState(300);
-  const { choosing, wait, part, open, choose, close, done } = useParts({ lesson, onPart, way, i, go });
+  const [choosing, setChoosing] = useState(false);
+  const [part, setPart] = useState(null);
+  const items = useMemo(() => choicesIn(lesson, way), [lesson, way]);
+  const back = (to) => {
+    setChoosing(false);
+    setPart(null);
+    go(to);
+  };
+  const close = () => back({ way, i });
+  // "I'm not sure": the other way through the same question.
+  const pick = (key) =>
+    key === "unsure" ? back({ way: 1 - way, i: 0 }) : setPart(partOf(lesson, items.find((x) => x.key === key), way));
   const scroll = useRef(null);
   const answerAt = useRef(0);
   const [seen, setSeen] = useState(0);
@@ -120,12 +101,24 @@ export default function OwnSolution({ lesson, title, own, answer, leave, onLeave
   useEffect(() => {
     if (way || i || choosing) scroll.current?.scrollTo?.({ y: answerAt.current, animated: false });
   }, [way, i, choosing]);
+  // What is on the screen now, since when: the way out does nothing for a moment after a change.
+  const since = useRef(-Infinity);
+  const here = `${way}-${i}-${choosing}-${!!part}`;
+  const was = useRef(here);
+  useLayoutEffect(() => {
+    if (was.current !== here) since.current = performance.now();
+    was.current = here;
+  }, [here]);
+  const out = () => {
+    if (performance.now() - since.current >= REST_MS) onLeave();
+  };
   const steps = lesson.ways[way];
   const step = steps[i];
   const last = i === steps.length - 1;
   const w = lesson.words;
   const longest = Math.max(...lesson.ways.flat().map((x) => x.say.length));
-  const otherWay = lesson.ways.length > 1 && (last || (!way && i >= (lesson.wayFrom ?? Infinity)));
+  const otherWay = lesson.ways.length > 1 && (last || way === 1 || i >= (lesson.wayFrom ?? Infinity));
+  const withParts = otherWay && items.length > 0;
   // The picture gets the room that the answer and the words leave. Without a page of its own: the same
   // height at every step, so that the page does not jump.
   const left = inside && seen ? seen - words : height - 390;
@@ -134,12 +127,13 @@ export default function OwnSolution({ lesson, title, own, answer, leave, onLeave
     <View style={[look.card, { gap: 8, paddingVertical: 10 }, inside && { flex: 1 }]}>
       <ScrollView ref={scroll} onLayout={(e) => setSeen(e.nativeEvent.layout.height)} style={inside && { flex: 1 }} contentContainerStyle={{ gap: 8 }}>
         {!!own && <Words text={own} size={18} />}
+        {!!happened && !way && !i && !choosing && <Words text={happened} size={18} />}
         <View accessible accessibilityRole="header" accessibilityLabel={`${title} ${answer}`}
           onLayout={(e) => { answerAt.current = e.nativeEvent.layout.y; }}>
           <Words text={`${title} ${answer}`} size={18} />
         </View>
         {choosing ? (
-          <PartList parts={lesson.parts} wait={wait} lang={lang} onPick={open} onClose={close} />
+          <PartList title={lesson.parts.title} backTo={lesson.parts.backTo} items={items} onPick={pick} onClose={close} />
         ) : (<>
         <Steps i={i} n={steps.length} count={step.count} />
         <Say text={step.say} longest={longest} band={lesson.band} turn={`${way}-${i}`} portrait={false} />
@@ -163,24 +157,27 @@ export default function OwnSolution({ lesson, title, own, answer, leave, onLeave
       <View style={{ flexDirection: "row", gap: 10 }}>
         {i > 0 && <LessonButton narrow icon="arrow-back" label={w.back} onPress={() => go({ way, i: i - 1 })} />}
         {last ? (
-          <LessonButton main label={leave} onPress={onLeave} />
+          <LessonButton main label={leave} onPress={out} />
         ) : (
           <LessonButton main label={lang ? "Volgende stap" : "Next step"} onPress={() => go({ way, i: i + 1 })} />
         )}
       </View>
-      {otherWay && !!onPart && Array.isArray(lesson.parts?.items) && (
-        <View style={{ flexDirection: "row" }}>
-          <LessonButton label={lesson.parts.title} onPress={choose} />
-        </View>
-      )}
       {(otherWay || !last) && (
         <View style={{ flexDirection: "row", gap: 10 }}>
           {otherWay && <LessonButton label={way ? w.firstWay : w.anotherWay} onPress={() => go({ way: 1 - way, i: 0 })} />}
-          {!last && <LessonButton label={leave} onPress={onLeave} />}
+          {withParts && <LessonButton label={lesson.parts.title} onPress={() => setChoosing(true)} />}
+          {!withParts && !last && <LessonButton label={leave} onPress={out} />}
+        </View>
+      )}
+      {withParts && !last && (
+        <View style={{ flexDirection: "row" }}>
+          <LessonButton label={leave} onPress={out} />
         </View>
       )}
       </>)}
-      {!!part && <HandsOnLesson lesson={part.lesson} buddy={buddy} lang={lang} audio={audio} onClose={close} onDone={done} />}
+      {!!part && <HandsOnLesson lesson={part.lesson} buddy={buddy} lang={lang} audio={audio} onClose={close}
+        // Never past steps that the child has not seen yet.
+        onDone={() => back({ way, i: Math.min(i, part.at) })} />}
     </View>
   );
 }

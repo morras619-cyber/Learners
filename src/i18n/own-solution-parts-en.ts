@@ -15,7 +15,7 @@ export const ownSolutionPartsEn = {
       prime: "What a prime number is",
       factors: "Finding factors",
       divide: "Dividing, and what is left over",
-      stop: "When to stop",
+      stop: "When to stop testing",
       unsure: "I'm not sure",
     },
     back: (n: S) => `Back to ${n}`,

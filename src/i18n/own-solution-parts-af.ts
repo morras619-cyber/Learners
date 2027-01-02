@@ -11,7 +11,7 @@ export const ownSolutionPartsAf: OwnSolutionPartsMessages = {
       prime: "Wat 'n priemgetal is",
       factors: "Hoe om faktore te vind",
       divide: "Hoe om te deel, en wat oorbly",
-      stop: "Wanneer om op te hou",
+      stop: "Wanneer om op te hou toets",
       unsure: "Ek is nie seker nie",
     },
     back: (n) => `Terug na ${n}`,

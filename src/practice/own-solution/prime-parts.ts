@@ -164,14 +164,18 @@ function factorLesson(x: HowTo, v: Spoken): Lesson {
   const missing = upTo(2, n / a - 1).filter((d) => d > 1 && n % d !== 0);
   const drawing = found.draw as Drawn;
   const all = drawing.lit - 1;
+  // The child taps another number here (2 × 9 = 18), so the cards of the question wait.
+  const sums = drawing.parts.filter((p) => p.is === "text" && p.t.includes("×"));
+  const bare = (lit: number): Drawn => ({ ...drawing, parts: sums, lit });
+  const open = text([170, 78], `${f(dividers(n)[1])} × □ = ${f(n)}`, 26);
   return {
     prompt: x.prompt,
     steps: [
       again(first, v.lookForPairs(f(n), times(1, n))),
-      pair,
+      { ...pair, draw: bare(1), before: { ...bare(0), parts: [open] } },
       show(
         v.allPairs(missing.map(f), f(n / a), `${f(a)} × ${f(n / a)}`),
-        { ...drawing, lit: all },
+        bare(all),
         // With one pair only there is nothing new to tap for.
         all > 1 ? { tap: found.tap } : {},
       ),

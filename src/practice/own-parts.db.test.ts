@@ -1,6 +1,6 @@
 /**
- * "Which part is confusing?" against the test database, through the phone's route and the website's
- * own functions. What must hold: it reads only, every table stays as it was; it is there only once
+ * "Which part is confusing?" against the test database: the parts that go along with the worked
+ * solution, as the website makes them and as the phone gets them. What must hold: it reads only, every table stays as it was; it is there only once
  * the answer may be seen, for this child, in a round with help; and it says nothing about a
  * question that still comes.
  */
@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({
   db: undefined as unknown,
   drafts: true,
-  learner: {} as unknown,
+  calm: true,
 }));
 vi.mock("@/db/client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/db/client")>()),
@@ -17,14 +17,11 @@ vi.mock("@/db/client", async (importOriginal) => ({
 }));
 vi.mock("@/lib/config", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/config")>();
-  return { ...real, getConfig: () => ({ ...real.getConfig(), allowDraftContent: state.drafts }) };
+  const more = () => ({ allowDraftContent: state.drafts, intelligentHome: state.calm });
+  return { ...real, getConfig: () => ({ ...real.getConfig(), ...more() }) };
 });
-// The website's own door; who is signed in is checked there and tested with it.
-vi.mock("@/lib/child-session", () => ({ requireChild: async () => ({ learner: state.learner }) }));
-
-import { partAction } from "@/app/kids/practice/actions";
 import { POST as helpRoute } from "@/app/api/mobile/v1/practice/[sessionId]/help/route";
-import { POST as partRoute } from "@/app/api/mobile/v1/practice/[sessionId]/part/route";
+import { GET as viewRoute } from "@/app/api/mobile/v1/practice/[sessionId]/route";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import type { Prisma } from "@/generated/prisma/client";
@@ -32,7 +29,8 @@ import { messagesFor } from "@/i18n";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild } from "@/lib/learners";
-import { partLesson, stillToCome } from "./own-parts";
+import { stillToCome } from "./own-parts";
+import type { LessonPart, Parts } from "./own-solution";
 import { helpFairly } from "./fair-twin";
 import { numbersIn } from "./how-to/kit";
 import { seededRng } from "./numbers";
@@ -142,195 +140,199 @@ async function everything() {
   }
   return out;
 }
-const ask = (token: string | null, id: string, body: unknown) =>
-  partRoute(
-    new Request("https://example.test", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        ...(token && { authorization: `Bearer ${token}` }),
-      },
-      body: JSON.stringify(body),
-    }),
-    { params: Promise.resolve({ sessionId: id }) },
-  );
+/** The worked solution with its parts, as the website's page and actions ask for it. */
+const solution = <T extends { correctAnswer: string; workedStep: string; tutor: never }>(
+  childId: string,
+  at: { sessionId: string; index: number },
+  shown: T | unknown,
+) => ownQuestionSteps(db, childId, at, shown as T, { drafts: state.drafts, parts: true });
+const context = (id: string) => ({ params: Promise.resolve({ sessionId: id }) });
+const bearer = (token: string) => ({ authorization: `Bearer ${token}` });
+/** What the phone gets when it opens the round. */
+const opened = async (child: Child, id: string) => {
+  const headers = bearer(child.token);
+  const res = await viewRoute(new Request("https://example.test", { headers }), context(id));
+  return { status: res.status, body: await res.json() };
+};
+const helpOnPhone = async (child: Child, id: string, body: unknown) => {
+  const headers = { "content-type": "application/json", ...bearer(child.token) };
+  const init = { method: "POST", headers, body: JSON.stringify(body) };
+  return (await helpRoute(new Request("https://example.test", init), context(id))).json();
+};
+const lessonsIn = (parts: Parts) => parts.items.filter((x): x is LessonPart => "steps" in x);
+type PhoneItem = {
+  key: string;
+  ways: { say: string }[][];
+  back: { at: number; steps: unknown[] }[];
+};
 
 describe("which part is confusing?", () => {
   it.each([
     [278, "2 × 139", "en", "Which part is confusing?", "Back to 278"],
     [121, "11 × 11", "af", "Watter deel is verwarrend?", "Terug na 121"],
   ] as const)(
-    "%i: the choices come with the solution, one lesson on a tap, and nothing is written",
+    "%i: every part comes with the solution, on website and phone, and nothing is written",
     async (n, answer, language, title, backTo) => {
       const [child] = await family(language);
       const { id, at } = await primeRound(child, n, answer);
-      state.learner = child;
       const shown = await giveUp(child, at);
       const before = await everything();
       expect(Object.keys(before).length).toBeGreaterThan(30);
-      const own = await ownQuestionSteps(db, child.id, at, shown, { drafts: true });
+      const own = await solution(child.id, at, shown);
       expect(own.parts).toMatchObject({ title, backTo });
       expect(own.parts!.items.map((x) => x.key)).toEqual([...KEYS, "unsure"]);
-      // Labels only: no lesson goes along before it is asked for.
-      expect(JSON.stringify(own.parts).length).toBeLessThan(400);
-      for (const second of [false, true])
-        for (const part of KEYS) {
-          const res = await ask(child.token, id, { index: 0, part, second });
-          expect(res.status).toBe(200);
-          const { lesson, at: to, version, ...rest } = await res.json();
-          expect({ version, rest }).toEqual({ version: 1, rest: {} });
-          const label = own.parts!.items.find((x) => x.key === part)!.label;
-          expect(lesson).toMatchObject({ heading: label, yours: false, words: { done: backTo } });
-          // One thing to answer, in the first way only; the bridge last in both.
-          const picks = lesson.ways.map(
-            (w: { act?: { kind: string } }[]) => w.filter((s) => s.act?.kind === "pick").length,
-          );
-          expect(picks).toEqual([1, 0]);
-          const way = second ? own.another! : own.tutor!;
-          expect(way[to]).toBeDefined();
-          for (const w of lesson.ways) expect(plain(w.at(-1).say)).toContain(String(n));
-          // The website gets the same lesson and the same way back.
-          const web = (await partAction({ ...at, part, second }))!;
-          expect(web).toMatchObject({ heading: label, prompt: lesson.prompt, at: to, backTo });
-          expect(web.steps.map((s) => s.say)).toEqual(
-            lesson.ways[0].map((s: { say: string }) => s.say),
-          );
-        }
-      expect((await ask(child.token, id, { index: 0, part: "unsure" })).status).toBe(400);
+      const phone = (await opened(child, id)).body.help.first.lesson;
+      expect(phone.parts).toMatchObject({ title, backTo });
+      expect(phone.parts.items).toHaveLength(5);
+      for (const part of lessonsIn(own.parts!)) {
+        const { at: first, bridge } = part.back.steps;
+        const { at: second, bridge: other } = part.back.another;
+        // The step to go back to is there, in both ways; the last step is about the own number.
+        expect([own.tutor![first], own.another![second]]).not.toContain(undefined);
+        for (const b of [bridge, other]) expect(plain(b.say)).toContain(String(n));
+        const item = phone.parts.items.find((x: PhoneItem) => x.key === part.key) as PhoneItem;
+        expect(item.ways.map((w) => w.map((s) => s.say))).toEqual(
+          [part.steps, part.another!].map((w) => w.map((s) => s.say)),
+        );
+        expect(item.back).toMatchObject([
+          { at: first, steps: [{ say: bridge.say }, { say: bridge.say }] },
+          { at: second, steps: [{ say: other.say }, { say: other.say }] },
+        ]);
+        // One thing to answer, in the first way only.
+        const picks = item.ways.map(
+          (w) => w.filter((s) => "act" in s && plain(s.act).includes('"kind":"pick"')).length,
+        );
+        expect(picks).toEqual([1, 0]);
+      }
       expect(await everything()).toEqual(before);
     },
   );
 
-  it("nobody else, and not with drafts off: nothing at all", async () => {
+  it("nobody else, not with drafts off, and not with the look that shows no solution", async () => {
     const [child, sibling] = await family("en", 2);
     const [stranger] = await family();
     const { id, at } = await primeRound(child, 278, "2 × 139");
     const shown = await giveUp(child, at);
     const before = await everything();
-    const body = { index: 0, part: "stop" };
     for (const other of [sibling, stranger]) {
-      const res = await ask(other.token, id, body);
-      expect([res.status, await res.json()]).toEqual([404, { error: "not_available" }]);
-      state.learner = other;
-      expect(await partAction({ ...at, part: "stop", second: false })).toBeNull();
-      const own = await ownQuestionSteps(db, other.id, at, shown, { drafts: true });
-      expect(own).not.toHaveProperty("parts");
+      expect(await solution(other.id, at, shown)).not.toHaveProperty("parts");
+      expect((await opened(other, id)).status).toBe(404);
     }
-    expect((await ask(null, id, body)).status).toBe(401);
-    for (const wrong of [
-      { index: 0 },
-      { ...body, part: "x" },
-      { ...body, n: 1 },
-      { ...body, index: -1 },
-    ])
-      expect((await ask(child.token, id, wrong)).status).toBe(400);
-    expect((await ask(child.token, "x", body)).status).toBe(404);
-    for (const index of [1, 100])
-      expect((await ask(child.token, id, { ...body, index })).status).toBe(404);
-    state.drafts = false;
-    try {
-      expect((await ask(child.token, id, body)).status).toBe(404);
-    } finally {
-      state.drafts = true;
+    const phone = async () => (await opened(child, id)).body.help.first.lesson?.parts;
+    expect(await phone()).toBeDefined();
+    const only = await ownQuestionSteps(db, child.id, at, shown, { drafts: true });
+    expect(only.solved).toBe(true);
+    expect(only).not.toHaveProperty("parts");
+    for (const off of ["drafts", "calm"] as const) {
+      state[off] = false;
+      try {
+        expect(await phone()).toBeUndefined();
+        if (off === "drafts")
+          expect(await solution(child.id, at, shown)).not.toHaveProperty("parts");
+      } finally {
+        state[off] = true;
+      }
     }
-    expect((await ask(child.token, id, body)).status).toBe(200);
     expect(await everything()).toEqual(before);
   });
 
-  it("only while the worked solution is on the screen: not before, not after a right answer, not later", async () => {
+  it("only with the solution that is on the screen: not before, and not later", async () => {
     const [child] = await family();
     const { id, at } = await primeRound(child, 278, "2 × 139");
-    const status = async (index = 0) =>
-      (await ask(child.token, id, { index, part: "stop" })).status;
-    expect(await status()).toBe(404); // not answered yet
-    await submitAnswer(db, child.id, { ...at, answer: "0" });
-    expect(await status()).toBe(404); // the same question once more: the answer is a secret
+    const secret = async () =>
+      expect(plain((await opened(child, id)).body)).not.toMatch(/Which part|2 × 139 =/);
+    await secret(); // not answered yet
+    const wrong = await submitAnswer(db, child.id, { ...at, answer: "0" });
+    await secret(); // the same question once more
+    // Even when somebody asks for it with the answer in hand: still trying.
+    const inHand = { ...(wrong as object), correctAnswer: "2 × 139", workedStep: "x", tutor: null };
+    expect(await solution(child.id, at, inHand)).not.toHaveProperty("parts");
     const up = await submitHelp(db, child.id, { ...at, step: "again", answer: "2" });
     if (!up.ok || up.help?.step !== "twin") throw new Error("no second question");
-    expect(await status()).toBe(200);
+    expect(await solution(child.id, at, up.explained)).toHaveProperty("parts");
     // The second question ends: from then on only that one is explained.
     const last = await submitHelp(db, child.id, { ...at, step: "twin", gaveUp: true });
     if (!last.ok) throw new Error(last.reason);
-    const own = await ownQuestionSteps(db, child.id, at, last.explained, { drafts: true });
+    const own = await solution(child.id, at, last.explained);
     const n = plain(own.parts!.backTo).match(/\d+/)![0];
     expect(n).not.toBe("278");
-    const res = await ask(child.token, id, { index: 0, part: "stop" });
-    expect(plain((await res.json()).lesson.ways[0].at(-1).say)).toContain(n);
+    for (const part of lessonsIn(own.parts!))
+      expect(plain(part.back.steps.bridge.say)).toContain(n);
     // On to the next question: over.
     await submitAnswer(db, child.id, { sessionId: id, index: 1, answer: "0" });
-    expect(await status()).toBe(404);
+    expect(await solution(child.id, at, last.explained)).not.toHaveProperty("parts");
   });
 
   it("not after a right answer, alone or after help, and not in a round without hints", async () => {
     const [child] = await family();
-    const body = { index: 0, part: "stop" };
     const first = await primeRound(child, 278, "2 × 139");
     const right = await submitAnswer(db, child.id, { ...first.at, answer: "1" });
     if (!right.ok || !right.correct) throw new Error("not right");
-    const own = await ownQuestionSteps(db, child.id, first.at, right, { drafts: true });
+    const own = await solution(child.id, first.at, right);
     expect(own.solved).toBe(true);
     expect(own).not.toHaveProperty("parts");
-    expect((await ask(child.token, first.id, body)).status).toBe(404);
 
     const helped = await primeRound(child, 278, "2 × 139");
     await submitAnswer(db, child.id, { ...helped.at, answer: "0" });
     const got = await submitHelp(db, child.id, { ...helped.at, step: "again", answer: "1" });
-    expect(got).toMatchObject({ ok: true, outcome: "got_it" });
-    expect((await ask(child.token, helped.id, body)).status).toBe(404);
+    if (!got.ok || got.outcome !== "got_it") throw new Error("not right after help");
+    expect(await solution(child.id, helped.at, got.explained)).not.toHaveProperty("parts");
 
     for (const change of ["noHints", "checkup"] as const) {
       const { id, at } = await primeRound(child, 278, "2 × 139");
-      await giveUp(child, at);
-      expect((await ask(child.token, id, body)).status).toBe(200);
+      const shown = await giveUp(child, at);
+      expect(await solution(child.id, at, shown)).toHaveProperty("parts");
       const plan = await planOf(id);
-      expect(plan.pending?.step).toBe("twin");
       if (change === "noHints") await savePlan(id, { ...plan, noHints: true });
       else await db.practiceSession.update({ where: { id }, data: { kind: "checkup" } });
-      expect((await ask(child.token, id, body)).status).toBe(404);
+      expect(await solution(child.id, at, shown)).not.toHaveProperty("parts");
+      expect(plain((await opened(child, id)).body)).not.toContain("Which part");
     }
   });
 
-  it("real rounds: no lesson works out a number that still comes, nor says which ones those are", async () => {
+  it("real rounds: no part works out a number that still comes, nor says which ones those are", async () => {
     const [child] = await family();
     const missing: Record<string, number> = {};
     const faults: string[] = [];
     let seed = 1;
-    const rounds = 40;
-    for (let r = 0; r < rounds; r++) {
-      const round = await primeRound(child, [278, 121, 42, 36][r % 4], "2 × 139", seed);
-      seed = round.seed + 1;
-      const plan0 = await planOf(round.id);
+    for (let r = 0; r < 40; r++) {
       const [n, answer] = [
         [278, "2 × 139"],
         [121, "11 × 11"],
         [42, "2 × 3 × 7"],
         [36, "2 × 2 × 3 × 3"],
       ][r % 4] as [number, string];
-      for (const v of plan0.items[0].variants!)
-        Object.assign(v, { answer, choices: ["1", answer, `1 × ${n}`] });
-      await savePlan(round.id, plan0);
-      await giveUp(child, round.at);
+      const round = await primeRound(child, n, answer, seed);
+      seed = round.seed + 1;
+      const shown = await giveUp(child, round.at);
       const plan = await planOf(round.id);
       expect(plan.pending?.twin?.prompt).toBeTruthy();
       const waiting = stillToCome(plan, 0);
       expect(waiting).toEqual(expect.arrayContaining(numbersIn(plan.pending!.twin!.prompt!)));
-      for (const part of KEYS) {
-        const x = await partLesson(
-          db,
-          child.id,
-          round.at,
-          { part, second: false },
-          { drafts: true },
-        );
+      const { parts } = await solution(child.id, round.at, shown);
+      expect(Object.keys(parts!).sort()).toEqual(["backTo", "items", "title"]);
+      for (const key of KEYS) {
+        const x = lessonsIn(parts!).find((p) => p.key === key);
         if (!x) {
-          missing[part] = (missing[part] ?? 0) + 1;
+          missing[key] = (missing[key] ?? 0) + 1;
           continue;
         }
-        const about = numbersIn(x.prompt).filter((k) => waiting.includes(k));
-        if (about.length) faults.push(`${n} ${part}: about ${about}`);
-        expect(Object.keys(x).sort()).toEqual(
-          ["another", "at", "backTo", "grade", "heading", "prompt", "steps", "wayFrom"].sort(),
-        );
+        expect(Object.keys(x).sort()).toEqual([
+          "another",
+          "back",
+          "key",
+          "label",
+          "prompt",
+          "steps",
+        ]);
+        // What the lesson is about, and every sum it works out. The last step is the own question's.
+        const says = [...x.steps, ...x.another!].map((s) => plain(s.say));
+        const made = says.flatMap((t) => [
+          ...[...t.matchAll(/= (\d+)(?! [×+−÷])/g)].map((y) => Number(y[1])),
+          ...[...t.matchAll(/(?<![×+−] )\b(\d+) [=÷]/g)].map((y) => Number(y[1])),
+        ]);
+        const bad = [...numbersIn(x.prompt), ...made].filter((k) => waiting.includes(k));
+        if (bad.length) faults.push(`${n} ${key}: ${bad}`);
       }
     }
     expect(faults).toEqual([]);
@@ -340,20 +342,16 @@ describe("which part is confusing?", () => {
     expect(prime).toBeLessThanOrEqual(4);
   });
 
-  it("the help reply carries the choices for the phone, and no lesson", async () => {
+  it("the phone's help reply carries the parts once: with the solution that it shows", async () => {
     const [child] = await family();
     const { id, at } = await primeRound(child, 278, "2 × 139");
     await submitAnswer(db, child.id, { ...at, answer: "0" });
-    const res = await helpRoute(
-      new Request("https://example.test", {
-        method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${child.token}` },
-        body: JSON.stringify({ index: 0, step: "again", gaveUp: true }),
-      }),
-      { params: Promise.resolve({ sessionId: id }) },
-    );
-    const { explained, help } = await res.json();
-    expect(explained.lesson.parts.items).toHaveLength(5);
-    expect(help.first.lesson.parts).toEqual(explained.lesson.parts);
+    const up = await helpOnPhone(child, id, { index: 0, step: "again", gaveUp: true });
+    expect(up.help.first.lesson.parts.items).toHaveLength(5);
+    expect(up.explained.lesson.solved).toBe(true);
+    expect(up.explained.lesson).not.toHaveProperty("parts");
+    const over = await helpOnPhone(child, id, { index: 0, step: "twin", gaveUp: true });
+    expect(over.help).toBeNull();
+    expect(over.explained.lesson.parts.items.at(-1).key).toBe("unsure");
   });
 });

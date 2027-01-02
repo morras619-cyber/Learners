@@ -136,9 +136,6 @@ function createMobileApi(base, fetcher = fetch) {
       call("/practice/" + encodeURIComponent(id) + "/help", token, body),
     examplePractice: (token, id) =>
       call("/practice/" + encodeURIComponent(id) + "/example", token, {}),
-    // One part of the worked solution as a lesson ("Which part is confusing?"). Keeps nothing.
-    partPractice: (token, id, body) =>
-      call("/practice/" + encodeURIComponent(id) + "/part", token, body),
     boardPractice: (token, id, body) =>
       call("/practice/" + encodeURIComponent(id) + "/board", token, body),
     next: (token) => call("/next", token),

@@ -89,7 +89,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
             learner.id,
             { sessionId, index: view.index },
             view.help.first,
-            { drafts: getConfig().allowDraftContent },
+            { drafts: getConfig().allowDraftContent, parts: getConfig().intelligentHome },
           ),
         }
       : view.help;

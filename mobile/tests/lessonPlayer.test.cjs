@@ -740,7 +740,7 @@ const openCalm = (api) => {
 };
 const SOLVED = lessonOf([], { prompt: null, yours: false, solved: true, wayFrom: 1, ways: [
   [step(pic(PICTURES.jumps), { say: "First my own 12." }), step(pic(PICTURES.dots), { say: "Then halve it." }), step(pic(PICTURES.bar), { say: "Check: 2 × 6 = 12." })],
-  [step(pic(PICTURES.dots), { say: "Rows of tiles." })],
+  [step(pic(PICTURES.dots), { say: "Rows of tiles." }), step(pic(PICTURES.bar), { say: "So 2 × 6." })],
 ] });
 const hard = { prompt: "Write 12 as a product", type: "multiple_choice", choices: ["a 2 × 6", "b 3 × 5", "c 4 × 4"], visual: null };
 const fresh = { ...hard, prompt: "Write 18 as a product", choices: ["d 2 × 9", "e 3 × 5", "f 4 × 4"] };
@@ -766,7 +766,7 @@ test("give up on a worked-out kind: the answer with the first step at once, step
   // Before giving up: neither the answer as an answer, nor a step.
   assert.ok(!app.text().includes("First my own 12.") && !app.text().includes("The right answer"));
   await app.tap("Show me the answer");
-  for (const words of ["The right answer", "2 × 6", "First my own 12.", "Write 12 as a product"]) assert.ok(app.text().includes(words), words);
+  for (const words of ["Here's how it works.", "The right answer", "2 × 6", "First my own 12.", "Write 12 as a product"]) assert.ok(app.text().includes(words), words);
   noModal(app);
   // The new question waits; the way to it is there at the first step already.
   assert.ok(!app.text().includes("Write 18 as a product"));
@@ -791,7 +791,8 @@ test("give up on a worked-out kind: the answer with the first step at once, step
   await app.tap("e 3 × 5");
   await app.tap("Check answer");
   assert.deepEqual(sent[1], { index: 0, step: "twin", answer: "1" });
-  // Wrong again: this one worked out in the same way, and then on.
+  // Wrong again: what happened, this one worked out in the same way, and then on.
+  assert.ok(app.text().includes("Not right yet. Let's keep practising it."));
   assert.ok(app.text().includes("First my own 12.") && offered(app, "Next question"));
   await app.close();
 });
@@ -803,37 +804,44 @@ test("no new question to give: the answer and its first step, and on with the ro
   });
   await app.tap("Show me the answer");
   assert.ok(app.text().includes("First my own 12.") && !app.text().includes("Short why."));
+  assert.ok(app.text().includes("Here's the answer. Let's keep practising it."));
   assert.ok(offered(app, "Next question") && !offered(app, "Try a new one"));
   noModal(app);
   await app.close();
 });
 
 // ---------- "Which part is confusing?" ----------
-const PARTS = { title: "Which part is confusing?", backTo: "Back to 12", items: [
-  { key: "prime", label: "What a prime number is" }, { key: "factors", label: "Finding factors" },
-  { key: "divide", label: "Dividing" }, { key: "stop", label: "When to stop" }, { key: "unsure", label: "I'm not sure" },
-] };
 const pickStep = step(pic(PICTURES.dots), { say: "So there are two.", act: {
   kind: "pick", ask: "number", say: "How many factors does 19 have?", before: pic(PICTURES.dots), right: 1, spots: false, goOn: false,
   options: [{ text: "one", reply: "19 fits too." }, { text: "two" }, { text: "three", reply: "Only two fit." }],
 } });
-const PART = lessonOf([], { heading: "What a prime number is", prompt: "Which one is prime: 27 or 19?", yours: false, wayFrom: 0,
-  words: { ...EN.words, done: "On to your 12" }, ways: [
-    [pickStep, step(pic(PICTURES.bar), { say: "For 12, 3 is prime." })],
-    [step(pic(PICTURES.jumps), { say: "List the factors." }), step(pic(PICTURES.bar), { say: "For 12, 3 is prime." })],
-  ] });
-/** The child gave up on 12; `partPractice` is what the test gives. */
-const atSolution = (partPractice, parts = PARTS) => {
+const last = (n) => step(pic(PICTURES.bar), { say: `For 12, ${n}.` });
+/** As the server sends it: the steps once, and the last step for each way the child can come from. */
+const partAt = (key, label, at, steps = pickStep) => ({
+  key, label, prompt: "Which one is prime: 27 or 19?", wayFrom: 0,
+  ways: [[steps], [step(pic(PICTURES.jumps), { say: "List the factors." })]],
+  back: [
+    { at, steps: [last("3 is prime"), last("3 is prime")] },
+    { at: 0, steps: [last("one row"), last("one row")] },
+  ],
+});
+const PARTS = { title: "Which part is confusing?", backTo: "On to your 12", items: [
+  partAt("prime", "What a prime number is", 2), partAt("factors", "Finding factors", 1),
+  partAt("divide", "Dividing", 2), partAt("stop", "When to stop testing", 2), { key: "unsure", label: "I'm not sure" },
+] };
+/** The child gave up on 12. Nothing that is done with a part may ask the server anything. */
+const atSolution = (parts = PARTS) => {
   const first = { ...gaveUp, lesson: { ...SOLVED, ...(parts && { parts }) } };
   const never = (name) => async () => assert.fail(`${name} was called`);
+  let calls = 0;
   return openCalm({
-    practice: async () => view(hard, { help: { step: "twin", first, twin: fresh } }),
-    partPractice, answerPractice: never("answer"), helpPractice: never("help"), examplePractice: never("example"),
+    practice: async () => (calls++ ? assert.fail("practice was called again") : view(hard, { help: { step: "twin", first, twin: fresh } })),
+    answerPractice: never("answer"), helpPractice: never("help"), examplePractice: never("example"),
   });
 };
 
 test("which part is confusing: offered with the other way, five choices, and one tap back", async () => {
-  const app = await atSolution(async () => assert.fail("nothing was chosen"));
+  const app = await atSolution();
   assert.ok(!offered(app, PARTS.title)); // the first step: nothing to be confused by yet
   await app.tap("Next step");
   assert.ok(offered(app, PARTS.title));
@@ -854,75 +862,85 @@ test("which part is confusing: offered with the other way, five choices, and one
 });
 
 test("a part is played: one thing to try, and it ends at the right step of the solution", async () => {
-  const sent = [];
-  const app = await atSolution(async (...args) => {
-    sent.push(args);
-    return { version: 1, lesson: PART, at: 2 };
-  });
+  const app = await atSolution();
+  const play = async (name, end) => {
+    await app.tap(PARTS.title);
+    await app.tap(name);
+    assert.ok(app.text().includes("How many factors does 19 have?"));
+    await app.tap("three");
+    assert.ok(app.text().includes("Only two fit."));
+    await app.tap("two");
+    await app.tap("Next");
+    assert.ok(app.text().includes(end));
+    // The list behind the lesson has a button with the same words: this is the lesson's own.
+    const done = app.buttons().filter((b) => app.nameOf(b) === "On to your 12");
+    assert.equal(done.length, 2);
+    later += 400;
+    done[1].props.onPress();
+    await wait(20);
+    noModal(app);
+  };
+  // The part belongs to step 3, but this child is at step 2: nothing is jumped over.
   await app.tap("Next step");
-  await app.tap(PARTS.title);
-  await app.tap("What a prime number is");
-  assert.deepEqual(sent, [["child", "p1", { index: 0, part: "prime", second: false }]]);
-  assert.ok(app.text().includes("How many factors does 19 have?"));
-  await app.tap("three");
-  assert.ok(app.text().includes("Only two fit."));
-  await app.tap("two");
-  await app.tap("Next");
-  assert.ok(app.text().includes("For 12, 3 is prime."));
-  await app.tap("On to your 12");
-  noModal(app);
+  await play("What a prime number is", "For 12, 3 is prime.");
+  assert.ok(app.text().includes("Then halve it.") && !app.text().includes("Check: 2 × 6"));
+  await app.tap("Next step");
+  await play("What a prime number is", "For 12, 3 is prime.");
   assert.ok(app.text().includes("Check: 2 × 6 = 12.") && !app.text().includes("Write 18"));
+  await play("Finding factors", "For 12, 3 is prime.");
+  assert.ok(app.text().includes("Then halve it."));
   // Closed half-way: back where the child was in the solution, never out of the round.
   await app.tap(PARTS.title);
-  await app.tap("What a prime number is");
+  await app.tap("Dividing");
   await app.tap("Close");
   noModal(app);
-  assert.ok(app.text().includes("Check: 2 × 6 = 12."));
-  // From the second way, the server is told so.
+  assert.ok(app.text().includes("Then halve it."));
+  // From the second way: the last step of that way, and back to that way.
   await app.tap(EN.wordLesson.anotherWay);
-  await app.tap(PARTS.title);
-  await app.tap("When to stop");
-  assert.deepEqual(sent.at(-1)[2], { index: 0, part: "stop", second: true });
+  await app.tap("Next step");
+  await play("When to stop testing", "For 12, one row.");
+  assert.ok(app.text().includes("Rows of tiles."));
   await app.close();
 });
 
-test("poor mobile data: a part that does not come leaves the solution as it was, and can be tapped again", async () => {
-  const replies = [
-    () => Promise.reject(Error("network")),
-    () => ({ version: 1, lesson: { ways: [] }, at: 0 }),
-    () => ({ version: 1, lesson: PART, at: 9 }),
-    () => ({ version: 1, lesson: PART, at: 1 }),
-  ];
-  const app = await atSolution(async () => replies.shift()());
-  await app.tap("Next step");
-  await app.tap(PARTS.title);
-  for (let k = 0; k < 3; k++) {
-    await app.tap("What a prime number is");
-    assert.ok(app.text().includes("It did not open yet.") && offered(app, "When to stop"));
-    noModal(app);
-    assert.ok(!app.text().includes("Could not continue."));
+test("a server that sends no parts, or parts this app cannot play: the solution as it was", async () => {
+  const labels = { ...PARTS, items: PARTS.items.map(({ key, label }) => ({ key, label })) };
+  for (const parts of [null, {}, { title: "Which part is confusing?" }, labels]) {
+    const app = await atSolution(parts);
+    await app.tap("Next step");
+    assert.ok(offered(app, EN.wordLesson.anotherWay) && !offered(app, PARTS.title));
+    await app.close();
   }
-  await app.tap("What a prime number is");
-  assert.ok(app.text().includes("How many factors does 19 have?"));
+  // One part that cannot be played is left out; the others stay.
+  const some = { ...PARTS, items: [{ ...PARTS.items[0], ways: [[{}]] }, ...PARTS.items.slice(1)] };
+  const app = await atSolution(some);
+  await app.tap("Next step");
+  await app.tap(PARTS.title);
+  assert.ok(!offered(app, "What a prime number is") && offered(app, "Finding factors"));
   await app.close();
-  // A reply that comes after the child went back to the steps opens nothing.
-  let late;
-  const slow = await atSolution(() => new Promise((done) => (late = done)));
-  await slow.tap("Next step");
-  await slow.tap(PARTS.title);
-  await slow.tap("When to stop");
-  await slow.tap(PARTS.backTo);
-  late({ version: 1, lesson: PART, at: 2 });
-  await wait(20);
-  noModal(slow);
-  assert.ok(slow.text().includes("Then halve it."));
-  await slow.close();
 });
 
-test("a server that does not send the choices: the solution as it was", async () => {
-  const app = await atSolution(async () => assert.fail("no choices"), null);
+test("a quick double tap on Next step stays in the solution; the way out works a moment later", async () => {
+  const app = await atSolution();
   await app.tap("Next step");
-  assert.ok(offered(app, EN.wordLesson.anotherWay) && !offered(app, PARTS.title));
+  await app.tap("Next step");
+  await app.quick("Try a new one");
+  assert.ok(app.text().includes("Check: 2 × 6 = 12.") && !app.text().includes("Write 18"));
+  const out = app.buttons().find((b) => app.nameOf(b) === "Try a new one");
+  assert.ok(!out.props.disabled && !out.props.accessibilityState?.disabled);
+  await app.tap("Try a new one");
+  assert.ok(app.text().includes("Write 18 as a product"));
+  await app.close();
+});
+
+test("the second way: both links at every step, in the same order as on the website", async () => {
+  const app = await atSolution();
+  const links = () => app.buttons().map(app.nameOf).filter((x) => [EN.wordLesson.anotherWay, "Back to the first way", PARTS.title, "Try a new one"].includes(x));
+  await app.tap("Next step");
+  assert.deepEqual(links(), [EN.wordLesson.anotherWay, PARTS.title, "Try a new one"]);
+  await app.tap(EN.wordLesson.anotherWay);
+  assert.ok(app.text().includes("Rows of tiles.") && !app.text().includes("Here's how it works."));
+  assert.deepEqual(links(), ["Back to the first way", PARTS.title, "Try a new one"]);
   await app.close();
 });
 

@@ -34,14 +34,6 @@ const cases = [
   ["helpPractice", [child, id, help], "POST", "/practice/" + id + "/help", child, help],
   ["examplePractice", [child, id], "POST", "/practice/" + id + "/example", child, {}],
   [
-    "partPractice",
-    [child, id, { index: 0, part: "stop", second: true }],
-    "POST",
-    "/practice/" + id + "/part",
-    child,
-    { index: 0, part: "stop", second: true },
-  ],
-  [
     "boardPractice",
     [child, id, { index: 0, marks: ["q1", "q2"], next: 0 }],
     "POST",

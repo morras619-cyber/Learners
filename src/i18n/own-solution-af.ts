@@ -70,7 +70,8 @@ export const ownSolutionAf: OwnSolutionMessages = {
     checkOrder: (sum) =>
       `Kontroleer: maal die priemfaktore met mekaar. ${sum}. 'n Ander volgorde van verdeel gee dieselfde priemgetalle.`,
 
-    tiles12: "12 teëls maak 2 vol rye van 6, of 3 rye van 4. 12 is dus nie 'n priemgetal nie.",
+    tiles12:
+      "'n Ander manier: teëls. 12 maak vol rye van 6, en van 4. 12 is dus nie 'n priemgetal nie.",
     tiles7: "7 teëls maak een vol ry. Rye van 2 tot 6 laat teëls oor. 7 is dus 'n priemgetal.",
     left: (n) => `${n} bly oor`,
     primesLike: (ps) => `Priemgetalle: ${ps} ...`,

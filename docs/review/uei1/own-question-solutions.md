@@ -32,11 +32,15 @@ over"). Of these 97 kinds without own steps, 87 have a lesson, but it works **an
 - After "Show me the answer" one new question of the same kind follows, to try alone, on website and
   phone. Before, only a second wrong answer brought one. It is stored as a try after help, so it never
   counts as the child's own work, and nothing follows it. Every other kind stays as it was.
-- **"Which part is confusing?"** stands beside "Show me another way" and on the last step. Five
-  choices: what a prime number is, finding factors, dividing and what is left over, when to stop, and
+- **"Which part is confusing?"** stands beside "Show me another way", at every step of the second way,
+  and on the last step. Five choices: what a prime number is, finding factors, dividing and what is
+  left over, when to stop testing, and
   "I'm not sure", which opens the other way. Each of the first four is one short lesson with another
   number, one thing to try, a second way, and a last step about the child's own number. Then it goes
-  back to the step of the solution where that part is used. Nothing is stored or marked.
+  back to the step of the solution where that part is used, or to where the child was if that is
+  earlier. Nothing is stored or marked. The four lessons come along with the worked solution, so they
+  open at once and without internet, and they hold up nothing. Together they add about 6 KB
+  compressed to one answer (website 62 KB before compression, phone 90 KB); a test keeps them under 8 KB.
 - The examples avoid the child's own number and every number still to come in the round. In a mixed
   round with very many numbers no example may be left for "What a prime number is"; then that choice
   is not there (at most 4 in 40 in the test).
@@ -124,7 +128,7 @@ decision on where per-question steps are stored, because `data/` is under the co
 ## For a first-language Afrikaans reader
 
 - "Watter deel is verwarrend?", "Hoe om faktore te vind", "Hoe om te deel, en wat oorbly", "Wanneer om
-  op te hou", "Terug na 121", and "Dit het nog nie oopgemaak nie. Tik weer daarop."
+  op te hou toets", and "Terug na 121".
 - "pas" for fits; "maat" and "Maats maal jy om 139 te kry"; "tak" for the end of the tree.
 - "Elke getal van 2 tot 12 bestaan uit getoetste priemgetalle. Nie een pas nie." (shortened to stay
   within 20 words).

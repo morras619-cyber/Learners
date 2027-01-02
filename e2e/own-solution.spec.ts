@@ -19,6 +19,8 @@ test.use({
 });
 
 const OTHER = /another way|ander manier/i;
+const FIRST = /first way|eerste manier/i;
+const PART = /Which part is confusing|Watter deel is verwarrend/;
 const CHILDREN = [
   {
     grade: 7,
@@ -136,10 +138,13 @@ for (const { grade, af, asks } of CHILDREN)
           await measure(`${second ? 2 : 1}-${i}`);
           // The way out is there at every step.
           await expect(leave).toBeVisible();
-          // The other way can be asked for from the first test on, not only at the end.
-          await expect(solution.getByRole("button", { name: OTHER })).toHaveCount(
-            !second && i >= 3 ? 1 : 0,
-          );
+          // The other way can be asked for from the first test on, not only at the end. In the
+          // second way it used to wait for the last step; now the way back and "Which part is
+          // confusing?" are there at every step, so a child who is lost in it is never shut in.
+          for (const name of [second ? FIRST : OTHER, PART])
+            await expect(solution.getByRole("button", { name })).toHaveCount(
+              second || i >= 3 ? 1 : 0,
+            );
           if (!(await next.isVisible())) break;
           await next.click();
         }
@@ -159,6 +164,8 @@ for (const { grade, af, asks } of CHILDREN)
         await expect(solution.getByTestId("right-answer")).toContainText(answer);
         await expect(step).toHaveText(/\D1 (of|van) /);
       }
+      // A tap straight after "Next step" does not leave the solution.
+      await page.waitForTimeout(400);
       // One new one, to try alone; skipping the steps is as good a way to it.
       await leave.click();
       await expect(solution).toHaveCount(0);

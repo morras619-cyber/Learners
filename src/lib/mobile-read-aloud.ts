@@ -24,13 +24,16 @@ export function readsFor(language: string, texts: (string | undefined)[], part: 
 
 /** Every line the phone can say in a lesson: never an answer to choose, never the question. */
 export const lessonLines = (lesson: PhoneLesson) =>
-  lesson.ways
-    .flat()
-    .flatMap((step) => [
-      step.say,
-      step.act?.say,
-      ...(step.act?.kind === "pick" ? step.act.options.map((o) => o.reply) : []),
-    ]);
+  [
+    ...lesson.ways.flat(),
+    ...(lesson.parts?.items ?? []).flatMap((x) =>
+      "ways" in x ? [...x.ways.flat(), ...x.back.flatMap((b) => b.steps)] : [],
+    ),
+  ].flatMap((step) => [
+    step.say,
+    step.act?.say,
+    ...(step.act?.kind === "pick" ? step.act.options.map((o) => o.reply) : []),
+  ]);
 
 export const wordLessonLines = (lesson: PhoneWordLesson) =>
   lesson.ways.flat().flatMap(({ say, act }) => {

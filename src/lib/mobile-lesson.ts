@@ -24,7 +24,7 @@ import {
   type DoStep,
   type Pic,
 } from "@/practice/how-to/act";
-import type { PartChoices } from "@/practice/own-solution";
+import type { LessonPart, Parts } from "@/practice/own-solution";
 import { placeShortOf } from "@/practice/place-names";
 import type { StepView, WordLessonView } from "@/practice/words/open";
 
@@ -99,9 +99,29 @@ export type PhoneLesson = {
   wayFrom?: number;
   /** A worked solution: the app shows its first step at once, with the answer (no tap first). */
   solved?: true;
-  /** "Which part is confusing?": the choices beside "another way" (POST part gives the lesson). */
-  parts?: PartChoices;
+  /** "Which part is confusing?": the choices beside "another way", each with its lesson. */
+  parts?: PhoneParts;
   words: LessonWords & Record<"you" | "showMe" | "choose" | "open", string>;
+};
+/** One part as a lesson, without what it shares with the solution: the words, band and headings. */
+export type PhonePart = {
+  key: string;
+  label: string;
+  prompt: string;
+  ways: PhoneStep[][];
+  wayFrom: number;
+  /**
+   * For each way of the solution the child can come from: the step to go back to, and the last
+   * step of the lesson, about the child's own number, for each way of the lesson.
+   */
+  back: { at: number; steps: PhoneStep[] }[];
+};
+export type PhoneParts = {
+  title: string;
+  /** What the last button of a part says. */
+  backTo: string;
+  /** Without a lesson ("I'm not sure"): the other way through the solution. */
+  items: (PhonePart | { key: string; label: string })[];
 };
 export type PhoneWordLesson = {
   band: Band;
@@ -144,9 +164,7 @@ export function phoneLesson(
     finished?: boolean;
     wayFrom?: number;
     solved?: true;
-    parts?: PartChoices;
-    /** What the last button says, instead of "I'm ready!". */
-    done?: string;
+    parts?: Parts;
   },
   language: string,
 ): PhoneLesson {
@@ -220,15 +238,45 @@ export function phoneLesson(
     ways: [way(x.steps, false), ...(x.another?.length ? [way(x.another, true)] : [])],
     ...(x.another?.length && x.wayFrom !== undefined && { wayFrom: x.wayFrom }),
     ...(x.solved && { solved: true as const }),
-    ...(x.parts && { parts: x.parts }),
+    ...(x.parts && { parts: phoneParts(x.parts, grade, language) }),
     words: {
       ...ui,
-      ...(x.done && { done: x.done }),
       you: words.you,
       showMe: words.showMe,
       choose: words.choose,
       open: questionCalmFor(language).showSteps,
     },
+  };
+}
+
+function phoneParts(parts: Parts, grade: number, language: string): PhoneParts {
+  const item = ({ key, label, prompt, steps, another, back }: LessonPart): PhonePart => {
+    const from = [back.steps, back.another].map(({ at, bridge }) => {
+      const { ways } = phoneLesson(
+        {
+          prompt,
+          steps: [...steps, bridge],
+          ...(another && { another: [...another, bridge] }),
+          finished: true,
+          handsOn: { grade, ask: true },
+        },
+        language,
+      );
+      return { at, ways };
+    });
+    return {
+      key,
+      label,
+      prompt,
+      ways: from[0].ways.map((way) => way.slice(0, -1)),
+      wayFrom: steps.length - 1,
+      back: from.map(({ at, ways }) => ({ at, steps: ways.map((way) => way.at(-1)!) })),
+    };
+  };
+  return {
+    title: parts.title,
+    backTo: parts.backTo,
+    items: parts.items.map((x) => ("steps" in x ? item(x) : { key: x.key, label: x.label })),
   };
 }
 

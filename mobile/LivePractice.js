@@ -691,8 +691,16 @@ export default function LivePractice({
   const ended = feedback && !feedback.help ? feedback.explained || feedback : null;
   const wentRight = feedback?.correct === true || ["got_it", "twin_right"].includes(feedback?.outcome);
   const solvedLast = ended && !wentRight ? solved(ended) : null;
-  /** "Which part is confusing?": that part as a lesson. Not `run`: a lost reply leaves the solution as it is. */
-  const onPart = (part, second) => api.partPractice(token, sessionId, { index: view.index, part, second });
+  const shownWords = TUTOR[lang ? 1 : 0];
+  /** What happened with the last try: the same words as on the website. */
+  const happened = () => {
+    if (feedback.outcome === "shown") return shownWords.shown;
+    if (feedback.outcome) return shownWords.twinWrong;
+    const kind = lang ? ["Mooi probeer!", "Amper!", "Goeie poging!", "Hou aan!"] : ["Nice try!", "Almost!", "Good effort!", "Keep going!"];
+    // "Almost" says too much when there are two answers only.
+    const fits = question?.choices?.length === 2 ? kind.filter((_, k) => k !== 1) : kind;
+    return fits[view.index % fits.length];
+  };
   const reading = question
     ? readingLayout(question, {
         allowDrama: view.noHints === false && !view.help,
@@ -846,8 +854,9 @@ export default function LivePractice({
           {!!view.lengthNote && !solving && <Text style={s.lengthNote}>{view.lengthNote}</Text>}
           {explaining && !ended && (
             <OwnSolution inside={!!solvingHeight} lesson={solvedFirst} title={t("The right answer:", "Die regte antwoord:")}
+              happened={t("Here's how it works.", "Só werk dit.")}
               own={view.current?.prompt} answer={view.help.first.correctAnswer} lang={lang} audio={api.audio}
-              onPart={onPart} buddy={buddy}
+              buddy={buddy}
               leave={t("Try a new one", "Probeer ’n nuwe een")} onLeave={() => setTrying(true)} />
           )}
           {view.noHints === false && !example && view.help?.step === "twin" && !solvedFirst && (
@@ -894,10 +903,10 @@ export default function LivePractice({
             </View>
           )}
           {solvedLast ? (
-            <OwnSolution inside={!!solvingHeight} lesson={solvedLast} title={t("The right answer:", "Die regte antwoord:")}
+            <OwnSolution inside={!!solvingHeight} lesson={solvedLast} title={t("The right answer:", "Die regte antwoord:")} happened={happened()}
               own={question?.prompt} answer={ended.correctAnswer} lang={lang} audio={api.audio}
-              onPart={onPart} buddy={buddy}
-              leave={feedback.finished ? t("Continue", "Gaan voort") : t("Next question", "Volgende vraag")} onLeave={refresh} />
+              buddy={buddy}
+              leave={feedback.finished ? t("See my results", "Sien my uitslae") : t("Next question", "Volgende vraag")} onLeave={refresh} />
           ) : feedback && !feedback.help ? (
             <View style={s.card}>
               <BuddyPortrait buddy={buddy} excited={feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome)}

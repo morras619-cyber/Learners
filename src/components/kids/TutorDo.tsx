@@ -456,7 +456,7 @@ export function TutorDo(props: Props) {
 
           {/* Always in sight: a long step scrolls behind the buttons. */}
           <div
-            className={`sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 px-3 pt-1 pb-3 [@media(max-height:600px)]:pb-2 ${look.foot}`}
+            className={`sticky bottom-0 z-10 -mx-3 mt-auto flex ${props.finish && last && !doing ? "flex-wrap" : ""} gap-3 px-3 pt-1 pb-3 [@media(max-height:600px)]:pb-2 ${look.foot}`}
           >
             {last && !doing ? (
               <>
@@ -473,7 +473,7 @@ export function TutorDo(props: Props) {
                   onClick={() =>
                     props.finish ? props.finish.go() : onClose(mine ? step.say : undefined)
                   }
-                  className={`${look.done} ${SHORT_BUTTON} relative flex-1 px-2! whitespace-nowrap`}
+                  className={`${look.done} ${SHORT_BUTTON} relative flex-1 px-2! ${props.finish ? "" : "whitespace-nowrap"}`}
                 >
                   {young && <Hand />}
                   {props.finish?.label ?? ui.done}

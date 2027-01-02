@@ -21,8 +21,6 @@ type QuestionCalmMessages = {
   /** After a first mistake, above the first move of the lesson. */
   notQuite: string;
   seeExample: string;
-  /** A part of the worked solution that did not open (slow or no connection). */
-  partLater: string;
 };
 
 const en: QuestionCalmMessages = {
@@ -36,7 +34,6 @@ const en: QuestionCalmMessages = {
   nowYou: "Now I'll try",
   notQuite: "Not quite.",
   seeExample: "See the example",
-  partLater: "It did not open yet. Tap it again.",
 };
 
 const af: QuestionCalmMessages = {
@@ -50,7 +47,6 @@ const af: QuestionCalmMessages = {
   nowYou: "Nou probeer ek",
   notQuite: "Nie heeltemal nie.",
   seeExample: "Kyk na die voorbeeld",
-  partLater: "Dit het nog nie oopgemaak nie. Tik weer daarop.",
 };
 
 export const questionCalmFor = (language: string) => (language.startsWith("af") ? af : en);

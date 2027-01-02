@@ -18,7 +18,7 @@ import { orderOwn } from "./how-to/order";
 import type { Level } from "./levels";
 import type { Rng } from "./numbers";
 import { partsNow } from "./own-parts";
-import { ownSolution, partChoices, type PartChoices } from "./own-solution";
+import { ownSolution, type Parts } from "./own-solution";
 import { safeMove } from "./safe-move";
 import { tutorExample } from "./session";
 import type { Step } from "./tutor";
@@ -208,8 +208,8 @@ export type OwnSteps = {
   another?: Step[];
   wayFrom?: number;
   solved?: true;
-  /** "Which part is confusing?": what there is to choose from, never a lesson (own-parts.ts). */
-  parts?: PartChoices;
+  /** "Which part is confusing?": the short lessons to choose from (own-parts.ts). */
+  parts?: Parts;
 };
 
 /** The question that was just explained: the child's own, or the second one made after help. */
@@ -278,7 +278,8 @@ export async function ownQuestionSteps<T extends HasTutor>(
   learnerId: string,
   at: { sessionId: string; index: number },
   shown: T,
-  opts: { drafts: boolean },
+  /** `parts`: this solution opens by itself on the screen, so its parts go along. */
+  opts: { drafts: boolean; parts?: boolean },
 ): Promise<T & OwnSteps> {
   if (!opts.drafts || !shown.workedStep) return shown;
   const s = await db.practiceSession.findFirst({
@@ -309,19 +310,16 @@ export async function ownQuestionSteps<T extends HasTutor>(
         )
       : null;
   const told = why ? { ...shown, workedStep: why.workedStep } : shown;
+  const words = { grade, m, h: howToMessagesFor(plan?.language) };
+  const q = prompt && answer !== undefined ? { prompt, answer: String(answer) } : null;
   const solved =
-    done && prompt && answer !== undefined && s?.kind === "practice" && !plan?.noHints
-      ? ownSolution(
-          done.key,
-          { prompt, answer: String(answer) },
-          { grade, m, h: howToMessagesFor(plan?.language) },
-        )
-      : null;
-  if (solved) {
+    done && q && s?.kind === "practice" && !plan?.noHints ? ownSolution(done.key, q, words) : null;
+  if (done && q && solved) {
     const { steps, another, wayFrom } = solved;
     // Only after a question that ended without the right answer, and only for the one on the screen.
-    const found = await partsNow(db, learnerId, at, opts);
-    const parts = found && found.q.prompt === prompt ? partChoices(found.parts) : null;
+    const parts = opts.parts
+      ? await partsNow(db, learnerId, at, { key: done.key, q, words, solved })
+      : null;
     return {
       ...told,
       tutor: steps,
