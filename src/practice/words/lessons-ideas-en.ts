@@ -4,6 +4,7 @@
  */
 import { card, inOrder, mixed, tell, tryOut, type WordLesson } from "./lesson";
 import type { IdeaKind } from "./ideas";
+import { usualLesson } from "./kinds-sub";
 import { G4_IDEAS_EN } from "./lessons-ideas-g4-en";
 import { G5_IDEAS_EN } from "./lessons-ideas-g5-en";
 import { G5_LATER_IDEAS_EN } from "./lessons-ideas-g5b-en";
@@ -18,7 +19,7 @@ const idea = (kind: IdeaKind, prompt: string, ...steps: WordLesson["steps"]): Wo
   steps,
 });
 
-export const IDEA_LESSONS_EN: WordLesson[] = mixed([
+const lessons = mixed([
   idea(
     "idea-classify",
     "Is a bat a bird or a mammal?",
@@ -510,3 +511,8 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
   ...G7_LATER_IDEAS_EN,
   ...MORE_IDEAS_EN,
 ]);
+/** Next to a question with a lesson of its own (lessons-ideas-own-en.ts), the usual one steps aside. */
+export const IDEA_LESSONS_EN: WordLesson[] = lessons.map((l) => ({
+  ...l,
+  when: l.when ?? usualLesson,
+}));

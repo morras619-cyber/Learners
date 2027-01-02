@@ -113,6 +113,7 @@ const money: WordLesson[] = [
   {
     kind: "sub-money-way",
     band: "4-7",
+    when: usualLesson,
     prompt: "A bicycle shop: what does each amount of money do?",
     steps: [
       tell(

@@ -26,6 +26,7 @@ import {
 import type { PictureWord } from "@/questions/pictures";
 import { GRAMMAR_LESSONS_EN } from "./lessons-grammar-en";
 import { IDEA_LESSONS_EN } from "./lessons-ideas-en";
+import { OWN_IDEAS_EN } from "./lessons-ideas-own-en";
 import { COMPREHENSION_LESSONS_EN } from "./lessons-comprehension-en";
 import { GAP_LESSONS_EN } from "./lessons-gaps-en";
 import { SCAN_LESSONS_EN } from "./lessons-scan-en";
@@ -1969,6 +1970,7 @@ export const LESSONS_EN: WordLesson[] = withSecondWays(SECOND_WAYS_EN, [
   ...TEXT_LESSONS_EN,
   ...YOUNG_LESSONS_EN,
   ...IDEA_LESSONS_EN,
+  ...OWN_IDEAS_EN,
   ...ENG_SOUND_LESSONS,
   ...ENG_WORD_LESSONS,
   ...SUB_LESSONS_EN,

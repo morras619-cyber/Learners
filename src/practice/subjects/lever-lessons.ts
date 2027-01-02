@@ -180,8 +180,13 @@ export function leverLesson(lang: Lang, o: LeverOptions): SubjectLesson {
   };
 }
 
-/** The tool to do alone: never one of the class that the child's own question asks for. */
-export function leverClassLesson(lang: Lang, alone: "broom" | "suitcase"): SubjectLesson {
+/**
+ * The tool to do alone: never one of the class that the child's own question asks for. "count" is for
+ * a question with the names of the classes as its options: there the lesson only numbers the first
+ * two and leaves the third to the child.
+ */
+export type LeverAlone = "broom" | "suitcase" | "count";
+export function leverClassLesson(lang: Lang, alone: LeverAlone): SubjectLesson {
   const all = (lang === "af" ? AF : EN).lever;
   const w = all.kinds;
   const tool = (name: ToolName, named: LeverPart[] = CLASSES): ToolScene => ({
@@ -190,6 +195,7 @@ export function leverClassLesson(lang: Lang, alone: "broom" | "suitcase"): Subje
     names: all.names,
     named,
   });
+  const counted = alone === "count" ? w.count : undefined;
   const middle = (name: "press" | "tongs") => ({
     ask: w[name].ask,
     scene: tool(name, []),
@@ -201,7 +207,7 @@ export function leverClassLesson(lang: Lang, alone: "broom" | "suitcase"): Subje
         reply: p === MIDDLE[name] ? "" : w[name].at[p],
       })),
     },
-    say: w[name].yes,
+    say: counted?.[name] ?? w[name].yes,
     after: tool(name),
   });
   const build = (places: BuildScene["places"], more: Partial<BuildScene> = {}): BuildScene => ({
@@ -210,6 +216,7 @@ export function leverClassLesson(lang: Lang, alone: "broom" | "suitcase"): Subje
     places,
     ...more,
   });
+  const own = alone === "count" ? "suitcase" : alone;
   const third: LeverPart[] = ["pivot", "effort", "load"];
   const second: LeverPart[] = ["pivot", "load", "effort"];
   const LOAD = 4;
@@ -249,32 +256,32 @@ export function leverClassLesson(lang: Lang, alone: "broom" | "suitcase"): Subje
           frames: CLASSES.map((p, i) => ({
             tap: p,
             scene: tool("crowbar", CLASSES.slice(0, i + 1)),
-            say: w.found[p],
+            say: (p === "effort" && counted?.crowbar) || w.found[p],
           })),
         },
       },
       middle("press"),
       middle("tongs"),
       {
-        ask: w[alone].ask,
-        scene: tool(alone, []),
+        ask: counted?.ask ?? w[own].ask,
+        scene: tool(own, []),
         do: {
           kind: "pick",
-          right: CLASSES.indexOf(MIDDLE[alone]),
+          right: CLASSES.indexOf(MIDDLE[own]),
           options: CLASSES.map((p) => ({
-            text: w.classes[p],
-            reply: p === MIDDLE[alone] ? "" : w.then[p],
+            text: counted ? w.the[p] : w.classes[p],
+            reply: p === MIDDLE[own] ? "" : (counted?.at ?? w.then)[p],
           })),
         },
-        say: w[alone].yes,
-        after: tool(alone),
+        say: w[own].yes,
+        after: tool(own),
         alone: true,
       },
       { ask: w.yours },
     ],
     another: [
       {
-        ask: w.build,
+        ask: counted?.build ?? w.build,
         scene: build([null, null, null]),
         do: {
           kind: "spots",

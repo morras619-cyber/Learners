@@ -269,6 +269,42 @@ const helperVerb: WordLesson[] = [
       tell("Nou jy. Watter woord koppel iets aan wat dit is, of hoe dit is?"),
     ],
   },
+  {
+    kind: "helper-verb",
+    band: "4-7",
+    prompt: "'Pa skop die bal.' 'Pa bly kalm.' Wat doen die twee werkwoorde?",
+    // Vir die vrae wat die les hierbo sou weggee: hierdie een noem nie die term of daardie woord nie.
+    when: (q) => asks("link")(q) && ["is", "koppelwerkwoord"].includes(q.right[0]),
+    steps: [
+      tell(
+        "Party werkwoorde noem 'n aksie. Ander is net 'n brug.",
+        "Pa [skop] die bal.",
+        "Pa — [bly] — kalm",
+      ),
+      tryOut("Wat vertel 'kalm' vir ons in 'Pa bly kalm'?", [
+        card("hoe Pa voel", true, "Ja. En 'bly' is die brug tussen 'Pa' en 'kalm'."),
+        card("wat Pa skop", false, "In hierdie sin skop niemand nie. Lees dit weer."),
+      ]),
+      keep("Die melk word suur.", "Watter woord is hier die brug?", [
+        card("word", true, "Ja. Dit staan tussen die melk en hoe dit proe."),
+        card("suur", false, "Dit beskryf die melk. Wat bring die twee bymekaar?"),
+        card("melk", false, "Dit is die ding waaroor die sin gaan."),
+      ]),
+      tell("Nou jy. Is daar 'n aksie, of net 'n brug tussen twee stukke?"),
+    ],
+    another: [
+      tell("Nog 'n manier: probeer die teken = in die plek van die werkwoord."),
+      tryOut("'Die pad raak glad.' Kan jy skryf: die pad = glad?", [
+        card("ja", true, "Ja. 'Glad' gaan oor dieselfde pad. Die werkwoord voeg hulle net saam."),
+        card("nee", false, "Waaroor gaan 'glad'? Is dit nie dieselfde pad nie?"),
+      ]),
+      tryOut("'Sara gooi 'n klip.' Kan jy skryf: Sara = 'n klip?", [
+        card("nee", true, "Reg. Sara en die klip bly twee dinge. 'Gooi' is 'n aksie."),
+        card("ja", false, "Dan is Sara van klip gemaak! Wat doen sy?"),
+      ]),
+      tell("Nou jy. Waar pas die = in jou sin? Watter werk doen die woord op daardie plek?"),
+    ],
+  },
 ];
 
 // ---- wat iemand gesê het
