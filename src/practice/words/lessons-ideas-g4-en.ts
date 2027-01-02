@@ -68,9 +68,8 @@ export const G4_IDEAS_EN: WordLesson[] = [
     "You eat a carrot, a piece of sugar cane and some spinach. Which part of the plant is each?",
     tell(
       "Ask where the part sits and what it does.",
-      "takes up water from the soil",
-      "holds the plant up",
-      "catches the sunlight",
+      "Where does it sit?",
+      "What would the plant miss without it?",
     ),
     tryOut("You pull a carrot out of the soil. What did it do there?", [
       card(

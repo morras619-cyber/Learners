@@ -264,10 +264,8 @@ export const G7_LATER_IDEAS_EN: WordLesson[] = [
     "idea-shore",
     "On a harbour wall, limpets live in one strip only. Why there?",
     tell(
-      "Twice a day the sea rises up the wall and sinks again.",
-      "Top of the wall: always dry",
-      "Middle strip: under water, then dry",
-      "Bottom: always under water",
+      "Twice a day the sea rises up the wall and sinks again. Which part is wet, and how often?",
+      "top · middle strip · bottom",
     ),
     tryOut("What does the rising sea give the limpets?", [
       card(

@@ -208,11 +208,11 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       "Gemaak soos: 'n harde dop / pale en stokke",
       "Vir wie, en is dit groot genoeg?",
     ),
-    tryOut("Jy staan voor 'n hondehok met 'n sinkdak. Wat skryf jy op reël 1?", [
-      card("'n mens", true, "Ja. Geen hond kan saag en kap nie. Mensgemaak."),
-      card("'n dier", false, "Wie het die hamer vasgehou? Die hond bly net daar."),
+    tryOut("Jy staan voor 'n varkhok met 'n sinkdak. Wat skryf jy op reël 1?", [
+      card("'n mens", true, "Ja. Geen vark kan saag en kap nie. Mensgemaak."),
+      card("'n dier", false, "Wie het die hamer vasgehou? Die vark bly net daar."),
     ]),
-    tryOut("Sou 'n koei in daardie hok kon slaap? Wat skryf jy op reël 3?", [
+    tryOut("Sou 'n koei in daardie varkhok kon slaap? Wat skryf jy op reël 3?", [
       card("Nee, heeltemal te klein", true, "Ja. Elke dier het 'n grootte nodig wat pas."),
       card("Ja, dit het 'n dak", false, "Probeer die koei daarin stoot. Wat sit vas?"),
     ]),

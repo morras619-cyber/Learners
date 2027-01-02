@@ -619,9 +619,9 @@ const art: WordLesson[] = [
         "What is its outside edge? → shape",
         "Which red, blue or green is it? → colour",
       ),
-      tryOut("The rope looks hairy. Which question did you answer?", [
+      tryOut("The rope looks prickly. Which question did you answer?", [
         card("What is it like to touch?", true, "Yes. That is the texture."),
-        card("How light is it?", false, "Hairy says nothing about light. Touch it in your mind."),
+        card("How light is it?", false, "Prickly says nothing about light. Touch it in your mind."),
       ]),
       tryOut("The rope goes round in a long curl. Which question is that?", [
         card("Where does it run?", true, "Yes. Your finger can follow the line."),
@@ -638,7 +638,7 @@ const art: WordLesson[] = [
       tell("Another way: close your eyes. A friend tells you about artworks."),
       tryOut("'It gets darker and darker to one side.' What is your friend telling you?", [
         card("light and dark: value", true, "Yes. You can see the shadow in your mind."),
-        card("rough or smooth: texture", false, "Your friend did not touch anything."),
+        card("what you can touch: texture", false, "Your friend did not touch anything."),
       ]),
       tryOut("'It has a front, a side and a top, like a box.' What is that?", [
         card("full, not flat: form", true, "Yes. A shape cut from paper is thin: it has no side."),
@@ -667,7 +667,7 @@ const art: WordLesson[] = [
       ]),
       tryOut("So a quaver is half a beat. How many beats are a minim and two quavers?", [
         card("three beats", true, "Yes. 2 + ½ + ½ = 3. Clap it."),
-        card("four beats", false, "Two quavers are one beat together. Add again."),
+        card("four beats", false, "Work out ½ + ½ first. Then add the minim."),
       ]),
       tell(
         "A dot adds half of the note itself.",
@@ -739,7 +739,7 @@ const shared = (band: WordLesson["band"]): WordLesson[] => [
       tell(
         "Ask: what is spoilt now?",
         "what we breathe → air",
-        "rivers and the sea → water",
+        "dams and the sea → water",
         "the ground → land",
         "peace and quiet → noise",
       ),
@@ -748,7 +748,7 @@ const shared = (band: WordLesson["band"]): WordLesson[] => [
         card("the ground", false, "Nothing lies on the ground. What do people hear?"),
       ]),
       tryOut("Somebody lets paraffin run into a dam. What is spoilt?", [
-        card("what fish swim in", true, "Yes. That is water pollution."),
+        card("what fish swim in", true, "Yes. So the water is dirty."),
         card("what we breathe", false, "Where does the paraffin go? Look in the dam."),
       ]),
       tell("Now your question. What is clean first, and dirty after that?"),
@@ -837,8 +837,8 @@ const older: WordLesson[] = [
       ]),
       tell(
         "Some things are not used up, but spoilt. That harms the next user as well.",
-        "dirty, bare or broken → abuse",
-        "little, clean and looked after → careful use",
+        "dirty, bare or broken → harm",
+        "little, clean and looked after → care",
       ),
       tell("Now your question. Will there be enough, and will it be clean, in years to come?"),
     ],
@@ -1073,8 +1073,8 @@ const young: WordLesson[] = [
       tell(
         "Ask two things. Is it a scrap that rots? Is it clean?",
         "kitchen and garden scraps that rot → compost heap",
-        "clean paper, glass, tin or plastic → recycle",
-        "used or dirty paper, and all the rest → normal bin",
+        "clean, and a factory can use it → recycle",
+        "used or dirty, and all the rest → normal bin",
       ),
       tryOut("A pumpkin skin. Is it a scrap that rots?", [
         card("yes", true, "Yes. So it can rot and feed the soil."),

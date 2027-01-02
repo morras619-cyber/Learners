@@ -133,7 +133,7 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
     tell(
       "And these lead somewhere else again.",
       "Phone me when ... → the moment to do it",
-      "I save money so that ... → what I hope to reach",
+      "I whisper so that ... → what I hope to reach",
       "He went swimming although ... → what could have stopped him",
     ),
     tell("Now you. Read up to the gap with each word. What must come next?"),
@@ -380,11 +380,13 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
     tell("Now you. Which one is hotter? That is your full jar. When will it stop?"),
   ],
   "Does a pencil pull on you?": [
-    tryOut("Another way: go to Mars. There is almost no air, but a dropped stone falls. Why?", [
-      card("The air pushes it down.", false, "There is almost no air on Mars."),
-      card("Mars pulls it.", true, "Yes. Mars has mass, so it pulls."),
-      card("Nothing pulls it.", false, "Then it would just stay where you let go."),
-    ]),
+    tryOut(
+      "Another way: go to Mars. There is almost no air, but a stone falls. What is there to pull it?",
+      [
+        card("Mars itself", true, "Yes. Mars has mass, so it pulls."),
+        card("nothing", false, "Then it would just stay where you let go."),
+      ],
+    ),
     tell(
       "The stone falls more slowly there than here.",
       "Mars: less mass, a weaker pull",

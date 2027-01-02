@@ -306,15 +306,11 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     "idea-energy-change",
     "Jy klap jou hande en hou dan op. Waarheen het die energie gegaan?",
     tell(
-      "Energie kom nie uit niks nie, en dit verdwyn nie. Volg dit dus.",
+      "Volg die energie: waar was dit eers, en waar is dit daarna?",
       "kos → hande wat beweeg → ?",
     ),
     tryOut("Jou hande beweeg nie meer nie. Waar is hul energie nou?", [
-      card(
-        "in die klank en in warm hande",
-        true,
-        "Dit is oorgedra en het van vorm verander. Niks daarvan het verlore gegaan nie.",
-      ),
+      card("in die klank en in warm hande", true, "Ja. Jy hoor dit, en jy voel dit in jou hande."),
       card("nêrens nie: dit is op", false, "Dit is nie weg nie. Luister, en voel jou hande."),
       card(
         "nog in my hande wat beweeg",
@@ -489,16 +485,8 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       "Die gras ... ?",
     ),
     tryOut("Waar het die gras sy energie gekry?", [
-      card(
-        "van sonlig",
-        true,
-        "Gras gebruik lig van die Son om sy eie voedsel te maak. Die energie het dus in die Son begin.",
-      ),
-      card(
-        "uit die grond",
-        false,
-        "Wortels neem water en minerale op. Die energie kom nie daarvandaan nie.",
-      ),
+      card("van sonlig", true, "Gras gebruik lig van die Son om sy eie voedsel te maak."),
+      card("van sy wortels", false, "Wortels neem water en minerale op, nie energie nie."),
       card("van die haas", false, "Die haas eet die gras. Dit gee vir die gras geen energie nie."),
     ]),
     tell("Nou jy. Gaan stap vir stap terug. Wie het die eerste voedsel gemaak, en waarmee?"),

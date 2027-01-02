@@ -14,7 +14,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
   {
     kind: "sub-then-now",
     band,
-    prompt: "Ouma grew up on a farm without electricity. How did she keep the milk cool?",
+    prompt: "Ouma grew up on a farm without power. How did she keep the milk cool?",
     steps: [
       tell(
         "First mark the time. Then test every answer with two questions.",
@@ -22,7 +22,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         "2  Does it fit these people and this place?",
       ),
       see(
-        ["Ouma's farm: no electricity · a deep well · a shady tree"],
+        ["Ouma's farm: no power · a deep well · a shady tree"],
         "Could she put the milk in a fridge?",
         [
           card("No, it would not work", true, "Yes. A fridge needs power, and the farm had none."),
@@ -51,10 +51,10 @@ export const SUB_THIRD_EN: WordLesson[] = [
         "Another way: you check a film about the past. Nothing may be in it that does not belong.",
       ),
       see(
-        ["baskets · a donkey · a plastic bag · clay pots"],
+        ["baskets · a donkey · a shopping trolley · clay pots"],
         "The film shows a market 300 years ago. What must come out of the picture?",
         [
-          card("the plastic bag", true, "Yes. Plastic came much later."),
+          card("the shopping trolley", true, "Yes. Nobody had made one yet."),
           card("the clay pots", false, "People made those long before that. Look again."),
         ],
       ),
@@ -258,7 +258,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
     ],
     another: [
       tell(
-        "Another way: build a museum with four tables and a door.",
+        "Another way: sort everything in a room with four tables and a door.",
         "table 1: things to hold · table 2: pictures",
         "table 3: words to read · table 4: a voice that tells",
         "the door: go out and see how people live today",
@@ -271,7 +271,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("on table 3", true, "Yes. Somebody wrote it, and you can read it."),
         card("out of the door", false, "These names are from 1920. What is on the paper?"),
       ]),
-      tell("Now carry what is in your question into the museum. Where does it go, and why there?"),
+      tell("Now carry what is in your question into the room. Where does it go, and why there?"),
     ],
   },
   {
@@ -337,7 +337,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("more children came", true, "Yes. What you find tells you how life changed."),
         card("everybody left", false, "Who would build rooms for nobody?"),
       ]),
-      tell("Both can be true at the same time. The children change, and the bell goes on ringing."),
+      tell("Both can be true at the same time. New children come, and the bell goes on ringing."),
       tell(
         "Now make two lines for your question: earlier and later. What is new, and what goes on?",
       ),
@@ -826,7 +826,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
     band,
     prompt: "Themba makes a hat for his baby sister. What comes first, and what comes after that?",
     steps: [
-      tell("Designing is a journey with stops.", "find out → plan → make → test → show"),
+      tell("From idea to product is a journey with stops.", "find out → plan → make → test → show"),
       inOrder("Tap the steps of Themba's journey in the right order.", [
         card("measure her head", true, "Yes. First find out what is needed."),
         card("draw the hat", true, "Yes. Now there is a plan.", "He does not know the size yet."),
@@ -1135,8 +1135,8 @@ export const SUB_THIRD_EN: WordLesson[] = [
     steps: [
       tell(
         "Ask two things.",
-        "Who makes or does it? The producer.",
-        "Who buys and uses it? The consumer.",
+        "Who makes or does it? To produce is to make.",
+        "Who buys and uses it? To consume is to use up.",
       ),
       tryOut("Gogo sews curtains to sell. Today she buys thread. Which one is she today?", [
         card(
@@ -1147,11 +1147,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("the one who sells", false, "That was yesterday. What is she doing in the shop?"),
       ]),
       tryOut("Mr Adams takes your dog for a walk. What can you put in your bag afterwards?", [
-        card(
-          "nothing, it was work",
-          true,
-          "Yes. Work for somebody is a service. A thing is a good.",
-        ),
+        card("nothing, it was work", true, "Yes. You paid for work. You carry nothing home."),
         card("the walk", false, "It happened, and then it was over. What did you pay for?"),
       ]),
       tell("Now ask about your question: who makes or does, who uses? Can it go in a bag?"),
@@ -1232,8 +1228,8 @@ export const SUB_THIRD_EN: WordLesson[] = [
     steps: [
       tell(
         "Draw one arrow in and one arrow out.",
-        "in: maize, a pot, somebody who works → inputs",
-        "out: what they sell → output",
+        "in: maize, a pot, somebody who works",
+        "out: what they sell",
       ),
       tryOut("On which arrow does the pot belong?", [
         card("the arrow in", true, "Yes. They use it to make popcorn. They do not sell it."),
@@ -1283,7 +1279,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         ["customers paid R120", "lemons R40 · cups R20 · taxi R10"],
         "How much is left for Lindi?",
         [
-          card("R50", true, "Yes. 120 − 40 − 20 − 10 = 50. That is her profit."),
+          card("R50", true, "Yes. 120 − 40 − 20 − 10 = 50. She may keep that."),
           card("R120", false, "She still has to pay for the lemons, the cups and the taxi."),
         ],
       ),
@@ -1312,7 +1308,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
       tryOut(
         "Next week the first jar is empty, and one bill is still lying there. What happened?",
         [
-          card("it cost more than came in", true, "Yes. That is a loss."),
+          card("it cost more than came in", true, "Yes. More went out than came in."),
           card(
             "there was too much money",
             false,

@@ -1350,15 +1350,15 @@ const stories: WordLesson[] = [
         "[1860]  →  1994  →  2010",
       ),
       inOrder("Geen jaartalle nie? Wat het mense eerste gebruik? Tik daarop.", [
-        card("'n ossewa", true, "Ja. Daar is geen enjin nie. Diere trek dit."),
+        card("'n houtvuur", true, "Ja. Hierop het mense eerste gekook."),
         card(
-          "'n stoomtrein",
+          "'n koolstoof",
           true,
-          "Ja. Nou is daar 'n enjin, maar dit loop met steenkool.",
-          "Dit het 'n enjin. Wat het mense voor enjins gebruik?",
+          "Ja. Nou is daar 'n stoof, maar dit brand steenkool.",
+          "Dit kom uit 'n fabriek. Waarop het mense voor dit gekook?",
         ),
         card(
-          "'n straalvliegtuig",
+          "'n mikrogolfoond",
           true,
           "Ja. Dit is die nuutste.",
           "Dit is baie nuwer. Wat het lank daarvoor gekom?",

@@ -269,10 +269,8 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
     "idea-shore",
     "Teen 'n hawemuur leef klipmossels net in een strook. Hoekom daar?",
     tell(
-      "Twee keer per dag styg die see teen die muur op en sak weer.",
-      "Bo teen die muur: altyd droog",
-      "Middelste strook: onder water, dan droog",
-      "Onder: altyd onder water",
+      "Twee keer per dag styg die see teen die muur op en sak weer. Watter deel is nat, hoe dikwels?",
+      "bo · middelste strook · onder",
     ),
     tryOut("Wat gee die stygende see vir die klipmossels?", [
       card(

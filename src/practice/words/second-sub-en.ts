@@ -185,11 +185,11 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       "Made like: a hard cover / poles and sticks",
       "For whom, and is it big enough?",
     ),
-    tryOut("You stand in front of a dog kennel with a tin roof. What goes on line 1?", [
-      card("a person", true, "Yes. No dog can saw and hammer. Human-made."),
-      card("an animal", false, "Who held the hammer? The dog only lives there."),
+    tryOut("You stand in front of a pigsty with a tin roof. What goes on line 1?", [
+      card("a person", true, "Yes. No pig can saw and hammer. Made by a person."),
+      card("an animal", false, "Who held the hammer? The pig only lives there."),
     ]),
-    tryOut("Could a cow sleep in that kennel? What goes on line 3?", [
+    tryOut("Could a cow sleep in that pigsty? What goes on line 3?", [
       card("No, far too small", true, "Yes. Each animal needs a size that fits."),
       card("Yes, it has a roof", false, "Try to push the cow in. What gets stuck?"),
     ]),

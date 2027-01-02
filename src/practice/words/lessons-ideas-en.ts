@@ -288,14 +288,14 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     "idea-energy-change",
     "You clap your hands and then stop. Where did the energy go?",
     tell(
-      "Energy does not come from nothing, and it does not vanish. So follow it.",
+      "Follow the energy: where was it first, and where is it afterwards?",
       "food → moving hands → ?",
     ),
     tryOut("Your hands have stopped. Where is their energy now?", [
       card(
         "in the sound and in warm hands",
         true,
-        "It was passed on and changed form. None of it was lost.",
+        "Yes. You hear it, and you feel it in your hands.",
       ),
       card("nowhere: it was used up", false, "It is not gone. Listen, and feel your hands."),
       card(
@@ -460,16 +460,8 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       "The grass ... ?",
     ),
     tryOut("Where did the grass get its energy?", [
-      card(
-        "from sunlight",
-        true,
-        "Grass uses light from the Sun to make its own food. So the energy began in the Sun.",
-      ),
-      card(
-        "from the soil",
-        false,
-        "Roots take in water and minerals. The energy does not come from there.",
-      ),
+      card("from sunlight", true, "Grass uses light from the Sun to make its own food."),
+      card("from its roots", false, "Roots take in water and minerals, not energy."),
       card("from the hare", false, "The hare eats the grass. It gives the grass no energy."),
     ]),
     tell("Now you. Go back step by step. Who made the first food, and with what?"),

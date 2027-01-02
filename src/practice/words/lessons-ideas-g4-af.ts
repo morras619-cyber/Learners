@@ -65,9 +65,8 @@ export const G4_IDEAS_AF: WordLesson[] = [
     "Jy eet 'n patat, 'n stuk suikerriet en spinasie. Watter deel van die plant is elkeen?",
     tell(
       "Vra waar die deel sit en wat dit doen.",
-      "neem water uit die grond op",
-      "hou die plant regop",
-      "vang die sonlig",
+      "Waar sit dit?",
+      "Wat sou die plant daarsonder kortkom?",
     ),
     tryOut("Jy grawe 'n patat uit die grond. Wat het dit daar gedoen?", [
       card(

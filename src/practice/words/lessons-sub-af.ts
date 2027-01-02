@@ -635,9 +635,13 @@ const kuns: WordLesson[] = [
         "Hoe lyk sy buiterand? → vorm",
         "Watter rooi, blou of groen is dit? → kleur",
       ),
-      tryOut("Die tou lyk harig. Watter vraag het jy beantwoord?", [
+      tryOut("Die tou lyk stekelrig. Watter vraag het jy beantwoord?", [
         card("Hoe voel dit?", true, "Ja. Dit is die tekstuur."),
-        card("Hoe lig is dit?", false, "Harig sê niks van lig nie. Raak in jou gedagtes daaraan."),
+        card(
+          "Hoe lig is dit?",
+          false,
+          "Stekelrig sê niks van lig nie. Raak in jou gedagtes daaraan.",
+        ),
       ]),
       tryOut("Die tou loop in 'n lang krul. Watter vraag is dit?", [
         card("Waar loop dit?", true, "Ja. Jou vinger kan die lyn volg."),
@@ -654,7 +658,7 @@ const kuns: WordLesson[] = [
       tell("Nog 'n manier: maak jou oë toe. 'n Maat vertel jou van kunswerke."),
       tryOut("'Dit word al hoe donkerder na een kant toe.' Wat vertel jou maat vir jou?", [
         card("lig en donker: toonwaarde", true, "Ja. Jy sien die skadu in jou gedagtes."),
-        card("grof of glad: tekstuur", false, "Jou maat het nie aan iets geraak nie."),
+        card("wat jy kan voel: tekstuur", false, "Jou maat het nie aan iets geraak nie."),
       ]),
       tryOut("'Dit het 'n voorkant, 'n sykant en 'n bokant, soos 'n boks.' Wat is dit?", [
         card(
@@ -683,7 +687,7 @@ const kuns: WordLesson[] = [
       ]),
       tryOut("'n Agstenoot is dan 'n halwe slag. Hoeveel slae is 'n halfnoot en twee agstenote?", [
         card("drie slae", true, "Ja. 2 + ½ + ½ = 3. Klap dit."),
-        card("vier slae", false, "Twee agstenote is saam een slag. Tel weer bymekaar."),
+        card("vier slae", false, "Werk eers ½ + ½ uit. Tel dan die halfnoot by."),
       ]),
       tell(
         "'n Punt tel die helfte van die noot self by.",
@@ -755,7 +759,7 @@ const gedeel = (band: WordLesson["band"]): WordLesson[] => [
       tell(
         "Vra: wat is nou bederf?",
         "wat ons inasem → lug",
-        "riviere en die see → water",
+        "damme en die see → water",
         "die grond → land",
         "rus en stilte → geraas",
       ),
@@ -764,7 +768,7 @@ const gedeel = (band: WordLesson["band"]): WordLesson[] => [
         card("die grond", false, "Niks lê op die grond nie. Wat hoor mense?"),
       ]),
       tryOut("Iemand laat paraffien in 'n dam loop. Wat is bederf?", [
-        card("waarin visse swem", true, "Ja. Dit is waterbesoedeling."),
+        card("waarin visse swem", true, "Ja. Die water is dus vuil."),
         card("wat ons inasem", false, "Waarheen gaan die paraffien? Kyk in die dam."),
       ]),
       tell("Nou jou vraag. Wat is eers skoon, en daarna vuil?"),
@@ -861,8 +865,8 @@ const ouer: WordLesson[] = [
       ]),
       tell(
         "Party dinge raak nie op nie, maar word bederf. Dit tref die volgende mens ook.",
-        "vuil, kaal of stukkend → misbruik",
-        "min, skoon en versorg → versigtige gebruik",
+        "vuil, kaal of stukkend → skade",
+        "min, skoon en versorg → sorg",
       ),
       tell("Nou jou vraag. Sal daar later nog genoeg wees, en sal dit skoon wees?"),
     ],
@@ -1101,8 +1105,8 @@ const jonk: WordLesson[] = [
       tell(
         "Vra twee dinge. Is dit afval wat vrot? Is dit skoon?",
         "kombuis- en tuinafval wat vrot → komposhoop",
-        "skoon papier, glas, blik of plastiek → herwin",
-        "gebruikte of vuil papier, en al die res → gewone asblik",
+        "skoon, en 'n fabriek kan dit gebruik → herwin",
+        "gebruik of vuil, en al die res → gewone asblik",
       ),
       tryOut("'n Pampoenskil. Is dit afval wat vrot?", [
         card("ja", true, "Ja. Dit kan dus vrot en die grond voed."),

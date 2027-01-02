@@ -889,14 +889,14 @@ const find: WordLesson[] = [
     first: tell("The question says where. So I look for a place.", "[Where] does she fly it?"),
     look: [
       card("Zanele has a red kite.", false, "This tells what she has. I see no place."),
-      card("She flies it at the beach.", true, "At the beach. That is a place. Here it is!"),
+      card("She flies it by the bridge.", true, "By the bridge. That is a place. Here it is!"),
       card("Her dog runs after it.", false, "This is about the dog. I see no place."),
     ],
-    check: tell("Check: where does she fly it? At the beach. It fits.", "at the [beach]"),
+    check: tell("Check: where does she fly it? By the bridge. It fits.", "by the [bridge]"),
     keys: "Where does she [fly] her [kite]?",
     again: [
       card("Zanele has a red kite.", false, "'Kite' is here, but 'fly' is not. Read on."),
-      card("She flies it at the beach.", true, "Flies is like fly. The answer is close by."),
+      card("She flies it by the bridge.", true, "Flies is like fly. The answer is close by."),
       card("Her dog runs after it.", false, "No fly and no kite here."),
     ],
   }),
@@ -1470,15 +1470,15 @@ const stories: WordLesson[] = [
         "[1860]  →  1994  →  2010",
       ),
       inOrder("No years? Which one did people use first? Tap it.", [
-        card("an ox wagon", true, "Yes. There is no engine. Animals pull it."),
+        card("a wood fire", true, "Yes. People cooked on this first."),
         card(
-          "a steam train",
+          "a coal stove",
           true,
-          "Yes. Now there is an engine, but it runs on coal.",
-          "It has an engine. What did people use before engines?",
+          "Yes. Now there is a stove, but it burns coal.",
+          "It comes from a factory. What did people cook on before that?",
         ),
         card(
-          "a jet plane",
+          "a microwave oven",
           true,
           "Yes. This is the newest.",
           "This one is much newer. What came long before it?",

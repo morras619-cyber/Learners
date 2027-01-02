@@ -376,11 +376,6 @@ export const ATTACHED: Record<string, Attached> = {
     own: "broom",
     read: { en: "c678f93a6c07a4d6", af: "9984c6d4aefcaffd" },
   },
-  "TECH-G7-T1-02-02-Q5": {
-    kind: "leverClass",
-    own: "suitcase",
-    read: { en: "0727a464cca5dfcf", af: "5d14fd867c04a88c" },
-  },
 
   // Life and living: who eats whom, and where the energy goes.
   "NST-G5-T1-04-03-Q2": { kind: "food", read: { en: "d541f5a02e5c660c", af: "1a003cf8eb3610fd" } },
