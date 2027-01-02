@@ -196,10 +196,10 @@ export const whyAf: WhyMessages = {
   shortNearly: (h) => `Die kort wyser is amper by ${h}.`,
   soTime: (t) => `Dit is dus ${t}.`,
   hoursOn: (from, list) => `Begin by ${from}. Tel elke uur wat verbygaan: ${list}.`,
-  noFullHour: "Geen vol uur gaan verby nie. Dit is net 'n halfuur.",
+  noFullHour: "Geen volle uur gaan verby nie. Dit is net 'n halfuur.",
   soLong: (length) => `Dit maak ${length}.`,
   toHour: (a, b, n) => `Van ${a} tot ${b} is ${n} minute.`,
-  fullHours: (a, b, sum) => `Van ${a} tot ${b} is vol ure: ${sum} minute.`,
+  fullHours: (a, b, sum) => `Van ${a} tot ${b} is volle ure: ${sum} minute.`,
   allMinutes: (sum) => `Al die minute saam: ${sum}.`,
   unitOne: {
     seconds: "sekonde",
@@ -267,7 +267,7 @@ export const whyAf: WhyMessages = {
     centre: "Dit is een punt, nie 'n lyn nie. Elke punt op die rand is ewe ver daarvan.",
     radius: "Dit stop by die middelpunt. Dit is dus die helfte van 'n middellyn.",
     diameter: "Van die middelpunt af is dit na elke kant 'n radius.",
-    circumference: "Gaan een keer met jou vinger om die rand: dit is dit.",
+    circumference: "Gaan een keer met jou vinger om die rand: dit is die omtrek.",
     chord: "'n Middellyn gaan wel deur die middelpunt.",
   },
   otherLines: {
@@ -302,7 +302,7 @@ export const whyAf: WhyMessages = {
   asDecimal: (k, x) => `${k} ${k === "1" ? "honderdste" : "honderdstes"} is ${x}.`,
   asPercent: (k, p) => `${k} uit 100 is ${p}.`,
   cutHundred: (n, d, each, all) =>
-    `Sny die hele in 100 stukke. Elke deel kry 100 ÷ ${d} = ${each}. ${n === "1" ? "" : `${n} dele: ${n} × ${each} = ${all}. `}Dus is ${n}/${d} = ${all}/100.`,
+    `Sny die geheel in 100 stukke. Elke deel kry 100 ÷ ${d} = ${each}. ${n === "1" ? "" : `${n} dele: ${n} × ${each} = ${all}. `}Dus is ${n}/${d} = ${all}/100.`,
   percentIs: (p, fr) => `${p} is ${p.replace("%", "")} uit 100: ${fr}.`,
   inHundredths: (x, fr) => `${x} is ${fr.split("/")[0]} honderdstes: ${fr}.`,
   onePart: (d, sum) => `Verdeel die bedrag in ${d} gelyke dele: ${sum}.`,

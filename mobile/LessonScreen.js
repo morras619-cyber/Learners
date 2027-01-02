@@ -50,7 +50,7 @@ export default function LessonScreen({ lang, buddy, onClose }) {
         <View style={s.board}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={t("Back to topic", "Terug na onderwerp")}
+            accessibilityLabel={t("Back to topic", "Terug na die onderwerp")}
             onPress={onClose}
             style={s.back}
           >
@@ -110,7 +110,7 @@ export default function LessonScreen({ lang, buddy, onClose }) {
         )}
         {done ? (
           <>
-            <Text style={s.title}>{t("Lesson finished!", "Les voltooi!")}</Text>
+            <Text style={s.title}>{t("Lesson finished!", "Jy is klaar met die les!")}</Text>
             <Text style={s.body}>
               {t(
                 "You have seen the explanation. This does not yet show that you can do it on your own.",
@@ -124,7 +124,7 @@ export default function LessonScreen({ lang, buddy, onClose }) {
                 () => change(other),
                 true,
               )}
-            {button(t("Back to topic", "Terug na onderwerp"), onClose, true)}
+            {button(t("Back to topic", "Terug na die onderwerp"), onClose, true)}
           </>
         ) : (
           <>
@@ -148,7 +148,7 @@ export default function LessonScreen({ lang, buddy, onClose }) {
             )}
             {button(
               index === lesson.steps.length - 1
-                ? t("Finish lesson", "Voltooi les")
+                ? t("Finish lesson", "Maak die les klaar")
                 : t("Next step", "Volgende stap"),
               () => (index === lesson.steps.length - 1 ? D(true) : I(index + 1)),
             )}

@@ -37,7 +37,7 @@ export const beginAf: BeginMessages = {
   goRoundCorners: "Sit jou vinger op een hoek. Gaan om die vorm en tel elke hoek een keer.",
   groupsAgain: "Tel een groep of ry op 'n slag by. Stop as niks oor is nie.",
   nextStage: "Doen dit totdat jy by die stap is waarna die vraag vra. Tel dan alles.",
-  mode: "Kyk na elke getal. Watter een sien jy meer as die ander?",
+  mode: "Kyk na elke getal. Watter een sien jy die meeste?",
   median:
     "Sit hulle eers in volgorde. Trek dan aan elke kant een dood, totdat die middelste oorbly.",
   mean: "Verdeel die totaal dan gelykop tussen al die getalle.",
@@ -142,7 +142,7 @@ export const beginAf: BeginMessages = {
     "Die driehoek bedek die helfte van daardie reghoek. Bereken eers die reghoek en neem dan die helfte.",
   ],
   volume: [
-    "Volume sê hoeveel klein kubusse die boks vol maak. Pak die onderste laag: lengte × breedte.",
+    "Volume sê hoeveel klein kubusse in die boks pas. Pak die onderste laag: lengte × breedte.",
     "Die hoogte sê hoeveel lae daar is. Tel die kubusse in al die lae.",
   ],
   prism: {

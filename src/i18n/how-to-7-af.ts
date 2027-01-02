@@ -1,12 +1,13 @@
 /** The same draft words in Afrikaans (see how-to-7-en.ts). AI-written; needs a first-language teacher. */
+import { inThe } from "./how-to-2-af";
 import type { HowTo7Messages } from "./how-to-7-en";
 
 export const howTo7Af: HowTo7Messages = {
   countOn: {
     every: (step, up) =>
       up
-        ? `Tel vorentoe in ${step}'e. Elke sprong is ${step} meer.`
-        : `Tel agteruit in ${step}'e. Elke sprong is ${step} minder.`,
+        ? `Tel vorentoe in ${inThe(step)}. Elke sprong is ${step} meer.`
+        : `Tel agteruit in ${inThe(step)}. Elke sprong is ${step} minder.`,
     jumpTo: (nums) => `Spring saam: ${nums}.`,
     ask: "Nog een sprong. Waar land jy?",
     land: (d, c) => `Ná ${c} kom ${d}.`,
@@ -141,8 +142,8 @@ export const howTo7Af: HowTo7Messages = {
     odd: (n) => `1 het nie 'n maat nie. Dus is ${n} onewe.`,
     yours: "Nou jy. Maak pare van jou eenhede. Bly een oor, of nie?",
     altTwos: "Die syfers 0 tot 9 in 'n ry, met spronge van 2.",
-    twos: "Nog 'n manier: tel in 2'e. Die getalle waarop jy land, is ewe.",
-    tapTwos: "Tik om in 2'e te spring.",
+    twos: "Nog 'n manier: tel in 2's. Die getalle waarop jy land, is ewe.",
+    tapTwos: "Tik om in 2's te spring.",
     lands: "Ons land op 0, 2, 4, 6 en 8. Ná 10 kom dieselfde eenhede weer.",
     askLand: (n, d) => `${n} eindig op ${d}. Wat doen ons by die ${d}?`,
     landOn: "Land daarop",
@@ -156,8 +157,8 @@ export const howTo7Af: HowTo7Messages = {
   round: {
     alt: (a, b) => `'n Getallelyn van ${a} tot ${b}.`,
     pair: (a, b) => `${a} en ${b}`,
-    askBetween: (n, unit) => `Tel in ${unit}'e: tussen watter twee getalle lê ${n}?`,
-    otherStep: (unit) => `Daardie twee is nie langs mekaar as jy in ${unit}'e tel nie.`,
+    askBetween: (n, unit) => `Tel in ${inThe(unit)}: tussen watter twee getalle lê ${n}?`,
+    otherStep: (unit) => `Daardie twee is nie langs mekaar as jy in ${inThe(unit)} tel nie.`,
     notBetween: (n) => `${n} lê nie tussen daardie twee nie.`,
     between: (n, a, b) => `${n} lê tussen ${a} en ${b}. Dit moet na een van hulle toe gaan.`,
     tapHalf: "Tik om die middel te merk.",
@@ -184,7 +185,7 @@ export const howTo7Af: HowTo7Messages = {
       `${d} ${places}: halfpad of meer. 9 en nog 1 is 10: skryf 0 en tel 1 ${next} by.`,
     tapZeros: "Tik om die syfers daarna te verander.",
     zeros: (ans) => `Alles daarna word 0. Ons kry ${ans}.`,
-    countIn: (unit, nums) => `Tel in ${unit}'e daar naby: ${nums}.`,
+    countIn: (unit, nums) => `Tel in ${inThe(unit)} daar naby: ${nums}.`,
     tapDot: (n) => `Tik om ${n} te kry.`,
     landsOn: (n) => `Ons land presies op ${n}. Dit is klaar daar, dus bly dit ${n}.`,
     yoursRound: "Nou jy. Tel in dieselfde treë. Land jy op jou getal, of gaan jy daar verby?",
@@ -334,7 +335,7 @@ export const howTo7Af: HowTo7Messages = {
     yours: (big, small) => `Nou jy. Hoeveel ${small} is in 1 ${big}? Spring van daar af verder.`,
     times: (one, sum) => `Nog 'n manier: ${one}. Ons werk dus ${sum} uit.`,
     yoursTimes: "Nou jy. Moet jou getal groter of kleiner word? Hoeveel plekke skuif die syfers?",
-    altBar: (one, d) => `'n Balk van ${one}, in ${d} gelyke dele gesny.`,
+    altBar: (one, d) => `'n Staaf van ${one}, in ${d} gelyke dele gesny.`,
     apart: (amount, whole, part) => `${amount} is ${whole} en ${part}.`,
     onlyPart: (part, one) => `Ons het ${part} van ${one} nodig.`,
     cut: (d, sum, small) => `Sny dit in ${d} gelyke dele. Elke deel is ${sum} ${small}.`,

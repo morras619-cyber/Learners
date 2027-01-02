@@ -8,7 +8,7 @@ const EN: Record<HelpSpan, string> = { week: "this week", month: "this month", s
 const AF: Record<HelpSpan, string> = {
   week: "hierdie week",
   month: "hierdie maand",
-  soFar: "tot dusver",
+  soFar: "tot nou toe",
 };
 /** Lessons started from a check-up or the topic page: also only that they were opened. */
 export function openedLessons(

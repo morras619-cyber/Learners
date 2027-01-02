@@ -119,7 +119,7 @@ function Scene({ buddy, value, open, t, width, ready }) {
       )}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t("Open chalkboard", "Maak skryfbord oop")}
+        accessibilityLabel={t("Open chalkboard", "Maak die skryfbord oop")}
         accessibilityValue={{ text: value }}
         style={s.board}
         onPress={open}
@@ -152,7 +152,7 @@ function SlimScene({ buddy, value, open, t, ready }) {
       )}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t("Open chalkboard", "Maak skryfbord oop")}
+        accessibilityLabel={t("Open chalkboard", "Maak die skryfbord oop")}
         accessibilityValue={{ text: value }}
         style={({ pressed }) => [s.slimBoard, pressed && { opacity: 0.85 }]}
         onPress={open}
@@ -198,7 +198,7 @@ function Editor({ state, write, close, maths, t, prompt, buddy, lang }) {
             />
             <Tool
               icon="trash-outline"
-              label={t("Clear board", "Vee bord skoon")}
+              label={t("Clear board", "Vee die bord skoon")}
               onPress={() => write("")}
             />
             <Tool label={numbers ? "ABC" : "123"} onPress={() => setNumbers(!numbers)} />
@@ -430,7 +430,7 @@ export default function PracticeDesk({
           <Text style={s.tip}>
             {t(
               "Tap numbers and maths words. Tap again to unmark.",
-              "Tik getalle en wiskundewoorde. Tik weer om te ontmerk.",
+              "Tik op getalle en wiskundewoorde. Tik weer om die merk weg te vat.",
             )}
           </Text>
         )}

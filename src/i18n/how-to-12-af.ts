@@ -1,4 +1,5 @@
 /** The twelfth set of draft "how to" words in Afrikaans (Grades 4 to 7). AI-written, AI-checked only. */
+import { inThe } from "./how-to-2-af";
 import type { HowTo12Messages } from "./how-to-12-en";
 
 export const howTo12Af: HowTo12Messages = {
@@ -24,7 +25,7 @@ export const howTo12Af: HowTo12Messages = {
       "Maak 'n tabel vir joune. Met hoeveel styg die prys vir elke pen? Gaan aan tot jy genoeg penne het.",
   },
   ratio: {
-    altBar: (n) => `'n Balk in ${n} gelyke dele, in twee kleure.`,
+    altBar: (n) => `'n Staaf in ${n} gelyke dele, in twee kleure.`,
     start: (ratio, a, x, b, y) =>
       `${ratio} beteken: ${x} dele vir ${a} en ${y} dele vir ${b}. Al die dele is ewe groot.`,
     askParts: "Hoeveel gelyke dele is daar altesaam?",
@@ -191,10 +192,10 @@ export const howTo12Af: HowTo12Messages = {
     restPower: (one, two) => `Dan die klein 2: ${one}. Dan die −: ${two}.`,
   },
   multiple: {
-    altRow: (d) => `Ons tel in ${d}'s, een blok vir elke getal wat ons sê.`,
-    start: (d) => `Veelvoude van ${d} is die getalle wat ons sê as ons in ${d}'s tel.`,
-    tapCount: (d) => `Tik om in ${d}'s aan te tel.`,
-    count: (d, all) => `Ons tel in ${d}'s: ${all}.`,
+    altRow: (d) => `Ons tel in ${inThe(d)}, een blok vir elke getal wat ons sê.`,
+    start: (d) => `Veelvoude van ${d} is die getalle wat ons sê as ons in ${inThe(d)} tel.`,
+    tapCount: (d) => `Tik om in ${inThe(d)} aan te tel.`,
+    count: (d, all) => `Ons tel in ${inThe(d)}: ${all}.`,
     askSaid: "Watter getal op die kaartjies het ons gesê?",
     sameDigit: (n, low, high) =>
       `Ons het ${low} gesê en toe ${high}. Ons het oor ${n} gespring. Die laaste syfer alleen besluit nie.`,

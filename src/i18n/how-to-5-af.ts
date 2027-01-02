@@ -275,7 +275,7 @@ export const howTo5Af: HowTo5Messages = {
     yoursToDecimal: "Hoeveel kolomme van 10 het joune? Dit is die tiendes, reg ná die komma.",
     money: "'n Ander manier: dink aan 1 rand. Dit is 100 sent.",
     tapCents: "Tik om dit in sent te verander, en terug.",
-    centsOf: (h) => `Soveel van 'n rand is ${h} sent. Persent tel sente uit 100.`,
+    centsOf: (h) => `Soveel van 'n rand is ${h} sent. Persent tel die sent uit elke 100.`,
     percentOfRand: (h) => `Van elke 100 sent vat ons ${h}. Dit is ${h} sent.`,
     randWhole: (d, short) =>
       short
@@ -292,7 +292,7 @@ export const howTo5Af: HowTo5Messages = {
     altLayers: (n) => `'n Vierkant wat rand vir rand groei tot elke sy ${n} is.`,
     altCube: (n) => `Lae van ${n} by ${n} blokke bo-op mekaar. Lae bygesit: {n}.`,
     altTries: "Getalle wat een vir een probeer word.",
-    altWork: "Die som, een lyn op 'n slag.",
+    altWork: "Die som, een reël op 'n slag.",
     squareName: (n) =>
       `Die klein 2 sê: gebruik ${n} twee keer in 'n vermenigvuldigsom. Dit maak 'n vierkant.`,
     askSmall: (n, small) => `Watter som beteken ${n}${small}?`,
@@ -333,7 +333,7 @@ export const howTo5Af: HowTo5Messages = {
     layers: (n, nn, sum) => `Een laag het ${nn} blokke. Met ${n} lae: ${sum}.`,
     yoursCube: "Hoeveel blokke lê in een laag van joune? En hoeveel lae is daar?",
     twoSteps: (sum) => `'n Ander manier: doen ${sum} stap vir stap, nie alles gelyk nie.`,
-    tapLines: "Tik om dit lyn vir lyn te doen.",
+    tapLines: "Tik om dit reël vir reël te doen.",
     inSteps: (nn, tens, ones) =>
       `Eers die vierkant: ${nn}. Breek ${nn} dan op in ${tens} en ${ones}.`,
     inStepsSmall: (nn, n) => `Eers die vierkant: ${nn}. Dan nog een keer maal ${n}.`,
@@ -358,7 +358,7 @@ export const howTo5Af: HowTo5Messages = {
   primes: {
     altTree: (n) =>
       `'n Boom wat ${n} in faktore verdeel. Priemgetalle is in 'n geel sirkel. Verdeel: {n}.`,
-    altLadder: (n) => `${n} deur priemgetalle gedeel, lyn vir lyn.`,
+    altLadder: (n) => `${n} deur priemgetalle gedeel, reël vir reël.`,
     split: (n) =>
       `'n Priemgetal het net 1 en homself as faktore. Ons verdeel ${n} tot net priemgetalle oor is.`,
     tapSplit: "Tik om 'n getal in twee faktore te verdeel.",

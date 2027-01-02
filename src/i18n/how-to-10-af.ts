@@ -17,7 +17,7 @@ export const howTo10Af: HowTo10Messages = {
       line: "Dit gaan aan albei kante vir altyd aan.",
     },
     names: (segment, ray, line) =>
-      `Elke soort het sy naam: ${segment}, ${ray} en ${line}. Vergelyk die kolletjies en pyltjies.`,
+      `Elke soort het sy eie naam: ${segment}, ${ray} en ${line}. Vergelyk die kolletjies en pyltjies.`,
     askName: "Watter een van die drie lyk soos ons s'n?",
     so: (name) => `Ons s'n is dus 'n ${name}.`,
     yoursOne: "Nou jy. Kyk na albei kante. Waar stop dit, en waar gaan dit aan?",
@@ -26,7 +26,7 @@ export const howTo10Af: HowTo10Messages = {
     draw: (segment) => `Nog 'n manier: teken hulle. Begin hier en stop daar: 'n ${segment}.`,
     tapOn: "Tik om aan te gaan sonder om te stop.",
     goOn: (ray, line) =>
-      `Moenie aan die een kant stop nie: 'n ${ray}. Moenie aan enige kant stop nie: 'n ${line}.`,
+      `Stop net aan een kant: 'n ${ray}. Stop aan geen kant nie: 'n ${line}.`,
     askRuler: "Watter een kan 'n liniaal van punt tot punt meet?",
     first: "Die eerste",
     second: "Die tweede",
@@ -69,7 +69,7 @@ export const howTo10Af: HowTo10Messages = {
   data: {
     altBars: (list) => `Stawe so hoog soos die getalle: ${list}.`,
     altCards: (list) => `Kaartjies met die getalle ${list}.`,
-    share: "Die gemiddeld is wat elkeen sou kry as ons alles gelyk verdeel.",
+    share: "Die gemiddelde is wat elkeen sou kry as ons alles gelyk verdeel.",
     tapAdd: "Tik om alles bymekaar te sit.",
     all: (sum) => `Eers alles bymekaar: ${sum}.`,
     askParts: (total) => `In hoeveel gelyke dele verdeel ons ${total}?`,
@@ -85,7 +85,7 @@ export const howTo10Af: HowTo10Messages = {
       `Lyn by ${at}: ${over} bo die lyn, maar ${under} oop onder die lyn. Dit pas nie.`,
     even: (over, under) => `Bo die lyn: ${over}. Oop onder die lyn: ${under}. Dit pas.`,
     tapLevel: "Tik om die boonste stukke in die gapings te sit.",
-    levelled: (mean) => `Nou is almal ewe hoog: ${mean}. Dit is die gemiddeld.`,
+    levelled: (mean) => `Nou is almal ewe hoog: ${mean}. Dit is die gemiddelde.`,
     yoursLevel: "Nou jy. Raai 'n hoogte. Is daar soveel bo die lyn as wat onder die lyn oop is?",
 
     middle: "Die mediaan is die middelste getal, maar net as hulle in volgorde staan.",
@@ -136,7 +136,7 @@ export const howTo10Af: HowTo10Messages = {
     altLine: (low, high) => `'n Getallelyn met ${low} en ${high} gemerk.`,
     jump: "Nog 'n manier: spring op 'n getallelyn. Elke getal van die lys lê êrens daarop.",
     askStart: "Ons spring vorentoe. Waar begin ons?",
-    zero: "Niks van ons lys lê daar nie. Begin waar die getalle begin.",
+    zero: "Geen getal uit ons lys lê daar nie. Begin waar die getalle begin.",
     topFirst: "Dit is waar die getalle ophou. Ons spring vorentoe.",
     start: (low) => `By die kleinste getal: ${low}. Ons stop by die grootste.`,
     tapJump: "Tik om te spring.",
@@ -185,7 +185,7 @@ export const howTo10Af: HowTo10Messages = {
     askFaces: "Ons sien 3 vlakke. Is dit al die vlakke?",
     lookFaces: "Loop in jou gedagtes om die boks. Wat is agter, en wat is onder?",
     behind: "Nee. Teenoor elke vlak wat ons sien, is daar nog een net soos hy.",
-    tapPair: "Tik om die vlakke neer te lê, twee op 'n slag.",
+    tapPair: "Tik om die vlakke plat neer te sit, twee op 'n slag.",
     pairs: "Die vlakke kom in 3 pare. Die twee van 'n paar is ewe groot.",
     cubePairs: (sum) => `'n Kubus het 6 gelyke vlakke. Elkeen is ${sum} cm².`,
     frontBack: "voor, agter",

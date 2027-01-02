@@ -159,7 +159,7 @@ const af: DoItMessages = {
     differ: "Begin links. Tik op die eerste syfers wat verskil.",
     find: "Tel verder. Tik op jou volgende getal.",
     bar: "Tik op sy staaf.",
-    near: (n) => `Naaste aan watter een is ${n}? Tik daarop.`,
+    near: (n) => `Aan watter een is ${n} die naaste? Tik daarop.`,
   },
   tapIt: "Tik daarop.",
 
@@ -176,7 +176,7 @@ const af: DoItMessages = {
     tooMany: (n, m) => `Kontroleer: ${n} = ${m}. Dit is te veel.`,
     tooFew: (n, m) => `Kontroleer: ${n} = ${m}. Dit is nog nie genoeg nie.`,
     order: () => "Kyk na die tekens. Doen × en ÷ voor + en −.",
-    bottoms: () => "Die stukke bly ewe groot. Die onderste getal bly dus.",
+    bottoms: () => "Die stukke bly ewe groot. Die onderste getal bly dus dieselfde.",
     skipped: (n) => `Sê dit stadig. Wat kom ná ${n}?`,
     same: (n) => `Albei het ${n} hier. Gaan een plek na regs.`,
     later: () => "Begin links. Soek die eerste verskil.",

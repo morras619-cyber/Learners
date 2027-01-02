@@ -9,7 +9,7 @@ export const howTo9Af: HowTo9Messages = {
     or: (question, a, b) => `${question.replace(/\?$/, ":")} ${a} of ${b}?`,
     altSame: (a, b) => `${a} as blokke, en ${b} daaronder.`,
     start: (big, small) =>
-      `Een maat is in ${big} en ${small}, die ander net in ${small}. Ons skryf eers albei in ${small}.`,
+      `Een hoeveelheid is in ${big} en ${small}, die ander net in ${small}. Ons skryf eers albei in ${small}.`,
     tapOpen: (big, small) => `Tik om 1 ${big} in ${small} te skryf.`,
     opened: (one, all) => (one === all ? `${one}.` : `${one}. Dus is ${all}.`),
     askAll: (a, small) => `Hoeveel ${small} is daar in ${a}?`,
@@ -45,7 +45,7 @@ export const howTo9Af: HowTo9Messages = {
     // "4 cm 2 mm is langer", on its own.
     wins: (k, x) => wins(k, x).replace(/^is (.+) (\p{L}+)$/u, "$1 is $2"),
     yoursLine: (big, small) =>
-      `Nou jy. Hoeveel volle ${big} is daar in die maat met net ${small}? Vergelyk dit eerste.`,
+      `Nou jy. Hoeveel volle ${big} is daar in die hoeveelheid met net ${small}? Vergelyk dit eerste.`,
   },
 
   flow: {

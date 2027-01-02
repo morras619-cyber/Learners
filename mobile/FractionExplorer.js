@@ -161,7 +161,7 @@ export default function FractionExplorer({ visual, lang, method, index, free = f
         </>
       )}
       <Text style={s.note}>
-        {t("Exploration only • not a test", "Slegs verkenning • nie ’n toets nie")}
+        {t("Exploration only • not a test", "Net om te verken • nie ’n toets nie")}
       </Text>
     </View>
   );

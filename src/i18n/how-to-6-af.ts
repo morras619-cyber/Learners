@@ -165,7 +165,7 @@ export const howTo6Af: HowTo6Messages = {
     rest: (r, d) => `${r} is minder as ${d}. Dus bly ${r} oor. Dit is die res.`,
     groups: (sum, whole) => `Tel die groepe: ${sum}. Dus is ${whole}.`,
     oneChunk: (whole) => `Dus is ${whole}.`,
-    yours: "Hoeveel tiene groepe pas in jou getal? Haal hulle af. Hoeveel groepe pas dan nog?",
+    yours: "Pas 10, 20 of meer groepe in jou getal? Haal hulle af. Hoeveel groepe pas dan nog?",
     yoursSmall: "Hoeveel groepe pas in jou getal? Probeer 'n paar. Moenie verbygaan nie.",
     yoursRest: "Haal soveel groepe uit as wat jy kan. Wat is te min vir nog 'n groep?",
 
@@ -252,7 +252,7 @@ export const howTo6Af: HowTo6Messages = {
     wholes: (sum, answer) => `Dan die heles: ${sum}. Dit is dus ${answer}.`,
     so: (sum) => `Dus is ${sum}.`,
     yoursTake:
-      "Sny jou stukke ewe groot. Is daar genoeg om weg te neem? Indien nie, sny 1 hele op.",
+      "Sny jou stukke ewe groot. Is daar genoeg om weg te neem? Nee? Sny dan 1 hele op.",
     yoursAdd: "Sny jou stukke ewe groot. Tel dan op. Is daar genoeg vir nog 1 hele?",
 
     altLine: (x, y) => `'n Getallelyn met spronge van ${x} tot by ${y}.`,

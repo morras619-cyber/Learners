@@ -6,7 +6,7 @@ export const howTo8Af: HowTo8Messages = {
     altBlocks: (a, b) => `'n Ry blokke van ${a}. Daaronder 'n ry blokke van ${b}.`,
     start: (a, b) =>
       `Bo lê blokke van ${a}, onder lê blokke van ${b}. Albei rye begin saam. Waar sal albei saam eindig?`,
-    tapLay: "Tik om die blokke te lê.",
+    tapLay: "Tik om die blokke neer te sit.",
     laid: (a, as, b, bs) =>
       `Die blokke van ${a} eindig by ${as}. Die blokke van ${b} eindig by ${bs}. Dit is die veelvoude.`,
     askMeet: "Waar eindig albei rye die eerste keer saam?",
@@ -200,7 +200,7 @@ export const howTo8Af: HowTo8Messages = {
     whole: (w, big, used, rest) =>
       `${w} ${big} is vol: daarvoor is ${used} gebruik. Nou bly ${rest} oor vir die laaste blok.`,
     askPart: (rest, big) => `Hoeveel van 1 ${big} is ${rest}?`,
-    tooMuch: (big) => `Dit is meer as 1 ${big}. Die laaste blok is nie eers vol nie.`,
+    tooMuch: (big) => `Dit is meer as 1 ${big}. Die laaste blok is nie eens vol nie.`,
     tooLittle: (tenth) => `Dit is minder as een deel, en een deel is ${tenth}.`,
     tenths: (tenth, t, dec) => `Een deel is ${tenth}. ${t} van die 10 dele is vol: ${dec}.`,
     tenthsMore: (t, dec, more, hundredths, big, all) =>
@@ -210,7 +210,7 @@ export const howTo8Af: HowTo8Messages = {
     fullParts: (n, amount) => `Dit is ${n} vol dele: ${amount}.`,
     together: (sum, big) => `${sum}. Die getal is kleiner, want 1 ${big} is 'n groot eenheid.`,
     yours:
-      "Nou jy. Hoeveel heles? Hoeveel tiendes? En honderdstes? Is daar geen nie, is dié plek 0.",
+      "Nou jy. Hoeveel heles? Hoeveel tiendes? En honderdstes? Is daar nie een nie? Skryf 0 op daardie plek.",
     altTable: (n) => `'n Plekwaardetabel met ${n}.`,
     table: (per, big, K) =>
       `'n Ander manier: ${per} maak 1 ${big}. Ons deel dus deur ${K}. Skryf die getal in die tabel.`,

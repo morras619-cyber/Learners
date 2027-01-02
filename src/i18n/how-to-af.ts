@@ -175,7 +175,7 @@ export const howToAf: HowToMessages = {
     sameAmount: (x, y) => `Dus is ${x} net soveel soos ${y}, net kleiner gesny.`,
     addPieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} en ${y} maak ${t}.`,
     takePieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} min ${y} is ${t}.`,
-    yoursCut: "Nou jy. Is die stukke ewe groot? Indien nie, sny tot hulle ewe groot is.",
+    yoursCut: "Nou jy. Is die stukke ewe groot? Nee? Sny dan tot hulle ewe groot is.",
     lists: (p, ps, q, qs, d) =>
       `Tel in ${p}'${p === "2" ? "s" : "e"}: ${ps}. Tel in ${q}'e: ${qs}. Albei kom by ${d} uit.`,
     times: (from, to, k) =>

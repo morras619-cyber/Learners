@@ -21,7 +21,7 @@ export const howTo4Af: HowTo4Messages = {
     altRound: (lo, hi) => `'n Getallelyn van ${lo} tot ${hi} in tien klein treë. Treë: {n}.`,
     altCut: (n) => `Die getal ${n}, syfer vir syfer.`,
 
-    sizeFirst: "Vra eers: omtrent hoe groot is die antwoord? Gebruik maklike getalle daar naby.",
+    sizeFirst: "Vra eers: omtrent hoe groot is die antwoord? Gebruik maklike getalle wat naby is.",
     about: (sum) => `${sum}. Omtrent hoe groot is die antwoord?`,
     tenTooBig: "Dit is tien keer te groot. Werk die maklike som weer uit.",
     tenTooSmall: "Dit is tien keer te klein. Werk die maklike som weer uit.",
@@ -53,7 +53,7 @@ export const howTo4Af: HowTo4Messages = {
     addJumps: (sum) => `Al die spronge saam is die antwoord: ${sum}.`,
     yoursGap: "Begin by jou kleiner getal. Spring tot by die groter een. Tel jou spronge bymekaar.",
 
-    places: "Kyk na die plekke. Elke plek is 10 keer soveel werd as die plek regs van hom.",
+    places: "Kyk na die plekke. Elke plek is 10 keer soveel werd as die plek regs daarvan.",
     tapLeft: "Tik om die syfers na links te skuif.",
     tapRight: "Tik om die syfers na regs te skuif.",
     moveLeft: (places, k) =>

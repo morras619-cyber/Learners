@@ -275,7 +275,7 @@ export const howTo2Af: HowTo2Messages = {
     landmarks: "By 3: 15 minute. By 6: 30. By 9: 45.",
     near: (at, mark) => `Die lang wyser is naby ${at}: ${mark} minute.`,
     nearHour: "Die wyser is naby 12. Heeltemal om is 60 minute.",
-    on: (run) => `Die wyser is verby dit. Tel aan: ${run}.`,
+    on: (run) => `Die wyser is daar verby. Tel aan: ${run}.`,
     back: (run) => `Die wyser is nog nie daar nie. Tel terug: ${run}.`,
     yoursLandmark: "Nou jy. Naby watter getal is die lang wyser?",
 
@@ -284,7 +284,7 @@ export const howTo2Af: HowTo2Messages = {
     again: (k, t) => `Weer om. Tel ${k}. Nou is dit ${t}.`,
     halfMore: (t) => `Nou net halfpad om. Dit is ${t}. Stop.`,
     total: (rounds, half, length) =>
-      half && rounds ? `Halwe draai is 'n halfuur: ${length}.` : `Elke draai is 'n uur: ${length}.`,
+      half && rounds ? `Die halwe draai is 'n halfuur: ${length}.` : `Elke draai is 'n uur: ${length}.`,
     yoursRounds: "Nou jou partytjie. Tel die volle draaie.",
     line: "Teken 'n lyn met ure. Merk begin en einde.",
     startMark: "begin",
@@ -300,9 +300,9 @@ export const howTo2Af: HowTo2Messages = {
   measure: {
     twoParts: (a, b) => `Ons ken twee hoeveelhede: ${a} en ${b}.`,
     join: {
-      length: "Ons sit hulle punt aan punt. Ons tel dus bymekaar.",
-      mass: "Ons weeg albei saam. Ons tel dus bymekaar.",
-      capacity: "Ons gooi albei bymekaar. Ons tel dus bymekaar.",
+      length: "Ons sit hulle punt aan punt. Ons tel hulle dus bymekaar.",
+      mass: "Ons weeg albei saam. Ons tel hulle dus bymekaar.",
+      capacity: "Ons gooi albei bymekaar. Ons tel hulle dus op.",
     },
     byPlace: (sums) => `Tel een deel op 'n slag by: ${sums}.`,
     addIt: (sum) => `Tel hulle bymekaar: ${sum}.`,
@@ -315,7 +315,7 @@ export const howTo2Af: HowTo2Messages = {
       mass: (a) => `Dink aan 'n skaal. Begin by ${a}.`,
       capacity: (a) => `Dink aan 'n maatbeker. Begin by ${a}.`,
     },
-    bigger: (a) => `Begin by die meeste: ${a}. Die totaal bly dieselfde.`,
+    bigger: (a) => `Begin by die groter een: ${a}. Die totaal bly dieselfde.`,
     moveOn: (b, parts) => `Ons moet ${b} verder gaan.${parts ? ` Dit is ${parts}.` : ""}`,
     moveOnes: (b) => `Gaan ${b} verder, een op 'n slag.`,
     landed: (ans) => `Jy stop by ${ans}. Dit is die hele hoeveelheid.`,
@@ -430,7 +430,7 @@ export const howTo2Af: HowTo2Messages = {
     pay: (sum) => `Sit dus die pryse bymekaar: ${sum}.`,
     parts: (sums, sum) => `Sit die pryse in dele bymekaar: ${sums}. Dan ${sum}.`,
     total: (t) => `Jy betaal altesaam R${t}.`,
-    yoursTotal: "Nou jy. Wat is die twee pryse? Tel bymekaar.",
+    yoursTotal: "Nou jy. Wat is die twee pryse? Tel hulle bymekaar.",
     start: (a) => `Begin by R${a}, die groter prys. Die totaal bly dieselfde.`,
     onward: (b, parts) =>
       `Die ander prys is R${b}.${parts ? ` Dit is ${parts}.` : ""} Spring verder.`,
@@ -501,7 +501,7 @@ export const howTo2Af: HowTo2Messages = {
     rows: (a, x, b, y) => `Werk albei rye uit. ${a}: ${x}. ${b}: ${y}.`,
     everyRow: (run) => `Altesaam beteken elke kind. Werk dus elke ry uit: ${run}.`,
     allPictures: (sum) => `Tel al die prentjies in die grafiek: ${sum}.`,
-    yoursRows: "Nou jou grafiek. Werk elke ry uit. Tel dan bymekaar.",
+    yoursRows: "Nou jou grafiek. Werk elke ry uit. Tel dan alles bymekaar.",
     yoursPictures: "Nou jou grafiek. Tel al die prentjies. Wat is een prentjie werd?",
     colours: (a, b) => `Twee kleure. Die sleutel sê: blou is ${a} en geel is ${b}.`,
     colour: (g, x, blue) =>
@@ -549,14 +549,14 @@ export const howTo2Af: HowTo2Messages = {
   minutes: {
     meet: (a, hour, n) =>
       `Die lyn tel minute. Gaan eers tot by die volgende volle uur. ${a} tot ${hour}: ${n} minute.`,
-    hours: (a, b, k, sum) => `Dan die vol ure. ${a} tot ${b}: ${k}. ${sum}.`,
+    hours: (a, b, k, sum) => `Dan die volle ure. ${a} tot ${b}: ${k}. ${sum}.`,
     startFull: (a, b, k, sum) =>
-      `Die lyn tel minute. Eers die vol ure. ${a} tot ${b}: ${k}. ${sum}.`,
+      `Die lyn tel minute. Eers die volle ure. ${a} tot ${b}: ${k}. ${sum}.`,
     rest: (a, b, n) => `Dan die laaste stukkie. ${a} tot ${b}: ${n} minute.`,
     add: (sum) => `Elke stuk is deel van die les. Tel hulle bymekaar: ${sum}.`,
     justHours: "Daar bly niks oor nie. Dit is dus die hele les.",
     yoursPieces: "Nou jou les. Hoeveel minute is dit tot by die volgende volle uur?",
-    yoursFull: "Nou jou les. Hoeveel vol ure is daar eers? Wat bly daarna oor?",
+    yoursFull: "Nou jou les. Hoeveel volle ure is daar eers? Wat bly daarna oor?",
     sameHour: "Die uur is dieselfde by albei tye. Net die minute verander dus.",
     minuteJump: (a, b, n) => `Gaan van ${a} minute tot ${b} minute. Dit is ${n} minute.`,
     yoursSame: "Nou jou les. Is die uur dieselfde? Kyk dan net na die minute.",
