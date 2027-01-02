@@ -527,7 +527,10 @@
         "prompt": "Skryf in die lydende vorm: \"Die jakkals vang die hoender.\"",
         "model": "Die hoender word deur die jakkals gevang.",
         "points": ["Die hoender word deur die jakkals gevang."],
-        "accept": ["Die hoender word deur die jakkals gevang."]
+        "accept": [
+          "Die hoender word deur die jakkals gevang.",
+          "Die hoender word gevang deur die jakkals."
+        ]
       },
       "pointsEn": ["Die hoender word deur die jakkals gevang. (passive voice)"]
     },
@@ -556,7 +559,7 @@
         "prompt": "Skryf een woord vir: iemand wat in 'n toneelstuk speel.",
         "model": "akteur",
         "points": ["Skryf “akteur”"],
-        "accept": ["akteur", "aktrise", "speler"]
+        "accept": ["akteur", "aktrise", "speler", "toneelspeler", "toneelspeelster"]
       },
       "pointsEn": ["Writes “akteur”"]
     },

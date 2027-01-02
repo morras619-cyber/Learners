@@ -318,7 +318,10 @@
           "bedrieg",
           "iemand kul",
           "om iemand te kul",
-          "kul"
+          "kul",
+          "mislei",
+          "iemand mislei",
+          "om iemand te mislei"
         ]
       },
       "pointsEn": ["To fool / deceive someone"]
@@ -333,7 +336,7 @@
         "prompt": "Gee die teenoorgestelde (antoniem) van “vriendelik”.",
         "model": "onvriendelik",
         "points": ["onvriendelik"],
-        "accept": ["onvriendelik", "ongeskik", "nors", "kwaai"]
+        "accept": ["onvriendelik", "ongeskik", "nors", "kwaai", "stuurs", "onbeskof"]
       },
       "pointsEn": ["onvriendelik (unfriendly)"]
     },
@@ -381,7 +384,7 @@
         "prompt": "Hoeveel is die lidmaatskapgeld per maand?",
         "model": "R50",
         "points": ["R50"],
-        "accept": ["R50", "R50 per maand", "50", "R 50", "vyftig rand"]
+        "accept": ["R50", "R50 per maand", "50", "R 50", "vyftig rand", "R50,00", "50 rand"]
       },
       "pointsEn": ["R50"]
     },

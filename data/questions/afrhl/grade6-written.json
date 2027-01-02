@@ -384,7 +384,7 @@
         "prompt": "Skryf in die toekomende tyd: \"Ek bak piesangbrood.\"",
         "model": "Ek sal piesangbrood bak.",
         "points": ["Ek sal piesangbrood bak."],
-        "accept": ["Ek sal piesangbrood bak."]
+        "accept": ["Ek sal piesangbrood bak.", "Ek gaan piesangbrood bak."]
       },
       "pointsEn": ["Ek sal piesangbrood bak. (future tense: \"sal\", verb at the end)"]
     },
@@ -489,7 +489,10 @@
         "prompt": "Skryf in die lydende vorm: \"Die arend vang die meerkat.\"",
         "model": "Die meerkat word deur die arend gevang.",
         "points": ["Die meerkat word deur die arend gevang."],
-        "accept": ["Die meerkat word deur die arend gevang."]
+        "accept": [
+          "Die meerkat word deur die arend gevang.",
+          "Die meerkat word gevang deur die arend."
+        ]
       },
       "pointsEn": [
         "Die meerkat word deur die arend gevang. (passive voice: \"word ... deur ... gevang\")"
