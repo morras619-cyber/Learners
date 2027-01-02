@@ -56,10 +56,15 @@ async function main() {
     /** Answers the whole test: wrong at these positions; the rest right. */
     const sit = async (testId: string, wrong: readonly number[], from: Date) => {
       const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
-      const { items } = readPlan(plan);
+      const { items, language } = readPlan(plan);
       let at = from;
       for (let i = 0; i < items.length; i++) {
-        const answer = await scriptedTestAnswer(db, testId, i, !wrong.includes(i));
+        const scripted = await scriptedTestAnswer(db, testId, i, !wrong.includes(i));
+        // On an Afrikaans paper the made-up child writes Afrikaans.
+        const answer =
+          language === "af" && scripted === "My answer in my own words."
+            ? "My antwoord in my eie woorde."
+            : scripted;
         at = new Date(at.getTime() + 40_000);
         await submitTestAnswer(db, child.id, { testId, index: i, answer, timeTakenMs: 40_000 }, at);
       }

@@ -217,7 +217,7 @@ describe("a dress rehearsal", () => {
     expect(markedByParent(10, 10, "en")).toBe("A parent marked everything counted here.");
     for (const [language, words] of [
       ["en", "a parent marked answers worth"],
-      ["af", "&#x27;n ouer het antwoorde wat"],
+      ["af", "punte kom van antwoorde wat &#x27;n ouer self nagesien het"],
     ] as const) {
       const page = (full: boolean) =>
         renderToStaticMarkup(

@@ -166,6 +166,10 @@ const EN = {
 };
 export type DashboardWords = typeof EN;
 
+/** " en 2 ander onderwerpe", behind the topics that are named. */
+const andOthers = (n: number) =>
+  n > 0 ? ` en ${n} ander ${n === 1 ? "onderwerp" : "onderwerpe"}` : "";
+
 const AF: DashboardWords = {
   pageTitle: "Oueroorsig",
   nav: ["Oorsig", "Leervordering", "Toetse en eksamens", "Kalender", "Verslae"],
@@ -246,12 +250,10 @@ const AF: DashboardWords = {
     "Die onderwerpe wat u gesin op die kalender gekies het. Maak by die skool seker dat dit reg is.",
   preparation: "Voorbereiding en volgende stap",
   prepare: {
-    needs: (x, more) =>
-      `Dit het eers nog onderrig nodig: ${x}${more > 0 ? ` en nog ${more}` : ""}.`,
-    learning: (x, more) =>
-      `Op pad, maar nog nie alleen gewys nie: ${x}${more > 0 ? ` en nog ${more}` : ""}.`,
+    needs: (x, more) => `Dit het eers nog onderrig nodig: ${x}${andOthers(more)}.`,
+    learning: (x, more) => `Op pad, maar nog nie alleen gewys nie: ${x}${andOthers(more)}.`,
     unknown: (x, more) =>
-      `Ons weet nog nie hoe dit gaan met ${x}${more > 0 ? ` en nog ${more}` : ""} nie. 'n Paar vrae sal dit wys.`,
+      `Ons weet nog nie hoe dit gaan met ${x}${andOthers(more)} nie. 'n Paar vrae sal dit wys.`,
     alone: "Elke gekose onderwerp is alleen gewys. 'n Kort terugkyk hou dit vars.",
     part: "Wat van die gekose onderwerpe geoefen is, is alleen gewys. Daar kan nog dele wees wat ons nie gesien het nie.",
     none: "Kies die onderwerpe, dan kan Wraggies help voorberei.",
@@ -275,7 +277,7 @@ const AF: DashboardWords = {
       : calendarTitle
         ? `Oefentoets vir: ${calendarTitle}`
         : "Oefentoets",
-  finishedAbout: (names, more) => `Oor: ${names}${more > 0 ? ` en nog ${more}` : ""}.`,
+  finishedAbout: (names, more) => `Oor: ${names}${andOthers(more)}.`,
   finishedMarks: (marks, of) => `${marks} uit ${of} punte`,
   finishedSoFar: (marks, of) => `${marks} uit ${of} punte tot dusver`,
   finishedUnmarked: "Nog geen punte nie",

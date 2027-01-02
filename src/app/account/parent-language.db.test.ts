@@ -232,6 +232,22 @@ describe("The parent's own pages in the parent's language", () => {
     },
   );
 
+  it("a stored title like 'Maths test' is in the parent's language on every page; the field keeps it", async () => {
+    const { title } = await db.calendarEvent.findUniqueOrThrow({ where: { id: eventId } });
+    await db.calendarEvent.update({ where: { id: eventId }, data: { title: "Maths test" } });
+    try {
+      switchTo(true, "af");
+      for (const p of ["home", "calendar", "ready", "plan", "tests"])
+        expect(await PAGES[p](), p).not.toContain("Maths test");
+      expect(await PAGES.calendar()).toContain("Wiskundetoets");
+      expect(await PAGES.edit()).toContain('value="Maths test"');
+      switchTo(true);
+      expect(await PAGES.calendar()).toContain("Maths test");
+    } finally {
+      await db.calendarEvent.update({ where: { id: eventId }, data: { title } });
+    }
+  });
+
   it("calendar: no school dates until they are switched on; then the term or the holiday, in both languages (LE5.04, LE5.18)", async () => {
     try {
       for (const [language, term, holiday, official] of [

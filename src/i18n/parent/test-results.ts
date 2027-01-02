@@ -22,8 +22,6 @@ type Words = {
   onlyMissed: string;
   showAll: string;
   onlyMissedOn: string;
-  /** Above one of the marking points where the page's own language stands first. */
-  englishPoint: string;
   memo: string;
   /** Why the questions are in the other language than the page. */
   questionsIn: (n: string, languageSubject: boolean) => string;
@@ -47,13 +45,12 @@ const en: Words = {
   question: (n, state) => `Question ${n}: ${state}`,
   glance: "Question by question",
   tapOne: "Choose a question to see its answer.",
-  correct: "Right answer",
+  correct: "Right answer:",
   how: "How to work it out",
   marks: (got, of) => `${got} out of ${of} ${of === 1 ? "mark" : "marks"}`,
   onlyMissed: "Show only what was not fully right",
   showAll: "Show every answer",
   onlyMissedOn: "Only the answers that were not fully right are shown here.",
-  englishPoint: "In English:",
   memo: "Marking guide (draft, not yet checked by a teacher)",
   questionsIn: (n, languageSubject) =>
     languageSubject
@@ -78,13 +75,12 @@ const af: Words = {
   question: (n, state) => `Vraag ${n}: ${state}`,
   glance: "Vraag vir vraag",
   tapOne: "Kies 'n vraag om die antwoord te sien.",
-  correct: "Regte antwoord",
+  correct: "Regte antwoord:",
   how: "Hoe om dit uit te werk",
   marks: (got, of) => `${got} uit ${of} ${of === 1 ? "punt" : "punte"}`,
   onlyMissed: "Wys net wat nie heeltemal reg was nie",
   showAll: "Wys elke antwoord",
   onlyMissedOn: "Net die antwoorde wat nie heeltemal reg was nie, word hier gewys.",
-  englishPoint: "In Engels:",
   memo: "Nasienriglyn (konsep, nog nie deur 'n onderwyser nagegaan nie)",
   questionsIn: (n, languageSubject) =>
     languageSubject

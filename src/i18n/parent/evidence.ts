@@ -94,7 +94,7 @@ export const markedByParent = (marks: number, of: number, language: ParentLangua
       ? "'n Ouer het alles wat hier tel, self nagesien."
       : "A parent marked everything counted here."
     : language === "af"
-      ? `'n Ouer het self die antwoorde nagesien wat ${marks} van hierdie ${of} punte tel.`
+      ? `${marks} van hierdie ${of} punte kom van antwoorde wat 'n ouer self nagesien het.`
       : `A parent marked answers worth ${marks} of these ${of} marks.`;
 
 /** Answers that are in none of the numbers beside this line. */

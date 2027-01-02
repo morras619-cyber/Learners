@@ -84,7 +84,7 @@ function TappedAnswer({
   return (
     <>
       <div className="flex flex-col gap-2 sm:flex-row">
-        <AnswerBox label={t.answer(name).replace(/:$/, "")} state={state} lang={lang}>
+        <AnswerBox label={t.answer(name)} state={state} lang={lang}>
           {a.given}
         </AnswerBox>
         {state !== "right" && (
@@ -114,8 +114,8 @@ function TappedAnswer({
 
 /**
  * A written answer (Stage 46): the child's answer, the marking guide (model answer and the
- * points, one mark each, in the page's language where there is one, with the English original
- * under it) and tick boxes. Ticking the points and saving gives the marks; a mark the app gave can
+ * points, one mark each, in the language of the paper; an English page also has them in English)
+ * and tick boxes. Ticking the points and saving gives the marks; a mark the app gave can
  * be changed the same way. The guide is open while the answer waits; else it is one tap away.
  */
 function WrittenCheck({
@@ -148,7 +148,7 @@ function WrittenCheck({
       {memo.format === "on_paper" ? (
         <p className="text-base">{t.wroteOnPaper(name)}</p>
       ) : (
-        <AnswerBox label={t.answer(name).replace(/:$/, "")} state={state} lang={lang}>
+        <AnswerBox label={t.answer(name)} state={state} lang={lang}>
           {a.given}
         </AnswerBox>
       )}
@@ -169,7 +169,7 @@ function WrittenCheck({
       )}
       <details open={waiting} className="rounded-xl border border-zinc-300 bg-zinc-50 px-3">
         <summary className="flex min-h-12 cursor-pointer items-center gap-2 py-2 text-base font-semibold">
-          <span className="min-w-0 flex-1">{ownPoints ? r.memo : t.memo}</span>
+          <span className="min-w-0 flex-1">{r.memo}</span>
           <span aria-hidden="true">▾</span>
         </summary>
         <div className="flex flex-col gap-2 pb-3 text-base">
@@ -198,23 +198,12 @@ function WrittenCheck({
                     className="h-6 w-6 shrink-0"
                   />
                   <span>
-                    {/* The page's own language first; the other one stays under it. */}
-                    {ownPoints && language === "af" ? (
-                      <>
+                    {/* An English page says the point in English too, where the paper is in Afrikaans. */}
+                    {language === "af" ? <span lang={lang}>{memo.points[i]}</span> : point}
+                    {language === "en" && ownPoints && (
+                      <span lang="af" className="block text-sm text-zinc-600">
                         {memo.points[i]}
-                        <span className="block text-sm text-zinc-600">
-                          {r.englishPoint} <span lang="en-ZA">{point}</span>
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        {language === "af" ? <span lang="en-ZA">{point}</span> : point}
-                        {ownPoints && (
-                          <span lang="af" className="block text-sm text-zinc-600">
-                            {memo.points[i]}
-                          </span>
-                        )}
-                      </>
+                      </span>
                     )}
                   </span>
                 </label>
@@ -268,6 +257,7 @@ async function Report({
   const states = new Map(r.answers.map((a) => [a.index, answerState(a)]));
   const all = Array.from({ length: test.total }, (_, i) => states.get(i) ?? "none");
   const missed = r.answers.filter((a) => ["wrong", "partly"].includes(answerState(a)));
+  const someMissed = missed.length > 0 && missed.length < r.answers.length;
   const filtered = show === "missed" && missed.length > 0;
   const shownAnswers = filtered ? missed : r.answers;
   const here = `/account/children/${child.id}/tests/${test.id}`;
@@ -377,6 +367,15 @@ async function Report({
               ))}
             </ol>
             <p className="text-sm text-zinc-700">{rw.tapOne}</p>
+            {/* A plain link to the same page, so it works without JavaScript too. */}
+            {someMissed && (
+              <Link
+                href={filtered ? `${here}#answers` : `${here}?show=missed#answers`}
+                className="border-brand-teal text-brand-teal flex min-h-12 items-center justify-center rounded-xl border bg-white px-4 py-2 text-center text-base font-semibold sm:self-start"
+              >
+                {filtered ? rw.showAll : rw.onlyMissed}
+              </Link>
+            )}
           </nav>
           <div className="flex flex-col gap-2 border-t border-zinc-200 pt-4 text-sm text-zinc-700">
             <p className="text-base">
@@ -606,7 +605,7 @@ async function Report({
             <h2 id="answers" className="scroll-mt-4 text-xl font-bold">
               {t.every}
             </h2>
-            {missed.length > 0 && missed.length < r.answers.length && (
+            {someMissed && (
               <Link
                 href={filtered ? `${here}#answers` : `${here}?show=missed#answers`}
                 className="flex min-h-12 items-center text-base font-semibold text-blue-700 underline underline-offset-4"
