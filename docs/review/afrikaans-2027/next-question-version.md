@@ -60,3 +60,8 @@ Reader's report, not yet checked line by line. No wrong answer key and no double
 - Social Sciences: the 10 missing accepted answers and 5 meaning faults are in `society-first-report.md`; "heelhartig" for generous (SSH-G5-T2-01-03-Q7) needs its three changes together.
 - Curriculum wording (q-curriculum.jsonl): 13 official Afrikaans lines say something different from the English, the worst NST-G6-T4-01-05 (moons give off their own light). Compare with the printed page: a copying slip is corrected, printed wording is a founder decision.
 - Grades 1 to 3 language plans: 321 findings are words broken by the narrow printed columns. Copying fault, one careful scripted pass.
+
+## The 13 official lines: printed that way (checked 2 January 2027)
+Compared by script and on the page pictures with the KABV PDFs from www.education.gov.za: all 13 are faithful copies. The faults are in the printed Afrikaans curriculum, not ours. The pages and both wordings: `q-curriculum.jsonl`.
+- The questions were searched for the same faults: the Moon, the seven life processes and sepals are taught correctly; the other searched wordings (insect bites, crawling, court hearing, sperm, pattern in liquids) do not occur in them. Lessons: only the Moon, sepals and life processes were searched; nothing wrong found.
+- **Open question 634 (founder, to be added to `docs/open-questions.md` at the join):** may the app show a corrected Afrikaans line, with the printed wording kept beside its source? Recommended for the five that state wrong science: NST-G6-T4-01-05, NST-G6-T2-01-02, NS-G7-T1-01-04, NS-G7-T1-03-02, NS-G7-T1-03-22. The corrected wording needs an Afrikaans teacher. Until then nothing changes.
