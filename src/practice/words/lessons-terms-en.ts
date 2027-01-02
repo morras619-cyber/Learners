@@ -160,7 +160,7 @@ export const TERM_LESSONS_EN: WordLesson[] = mixed([
     kind: "picture-plan",
     band,
     when: asks("ideas"),
-    prompt: "You want to show how a seed becomes a flower. What do you draw?",
+    prompt: "Which drawing shows best how a seed becomes a flower?",
     steps: [
       tell(
         "Ask first what the drawing must show.",

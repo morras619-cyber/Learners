@@ -69,6 +69,13 @@ const FEW_ANSWERS: WordKind[] = [
   "sound-box",
   "stand-in",
   "more-less",
+  "the-one",
+  "be-ing",
+  "step-word",
+  "sound-count",
+  "noun-kind",
+  "pronoun-kind",
+  "speaker-trick",
   // The name of the group follows from the clue in the question, not from the lesson alone.
   "idea-seed-leaves",
   "idea-seed-place",

@@ -11,6 +11,7 @@
 import { scanAsk } from "./kinds-scan";
 import { youngAsk } from "./kinds-young";
 import { engAsk, engSide } from "./kinds-eng";
+import { moreAsk, moreSide } from "./kinds-eng-more";
 import { afrAsk, afrSide } from "./kinds-afr";
 import { textAsk } from "./kinds-texts";
 import { LANGUAGE_SUBJECTS, type Format } from "@/questions/formats";
@@ -337,8 +338,9 @@ export function wordKind(q: Ask): WordKind | null {
   if (!Object.hasOwn(LANGUAGE_SUBJECTS, q.subject))
     return (known === null || known === "clue" ? subjectKind(q) : null) ?? known;
   if (known) return known;
-  if (q.grade < 4) return youngAsk(q)?.kind ?? engAsk(q)?.kind ?? afrAsk(q)?.kind ?? null;
-  return languageKind(q) ?? textAsk(q) ?? scanAsk(q) ?? afrAsk(q)?.kind ?? null;
+  const more = moreAsk(q)?.kind;
+  if (q.grade < 4) return youngAsk(q)?.kind ?? engAsk(q)?.kind ?? more ?? afrAsk(q)?.kind ?? null;
+  return languageKind(q) ?? textAsk(q) ?? scanAsk(q) ?? more ?? afrAsk(q)?.kind ?? null;
 }
 
 /**
@@ -350,7 +352,7 @@ export function askedSide(q: Ask): string | null {
   const kind = wordKind(q);
   if (!kind) return null;
   const afrikaans = afrAsk(q)?.kind === kind ? afrSide(q) : null;
-  return engSide(q, kind) ?? afrikaans ?? subjectSide(q);
+  return engSide(q, kind) ?? moreSide(q, kind) ?? afrikaans ?? subjectSide(q);
 }
 
 function taskKind(q: Ask): WordKind | null {
