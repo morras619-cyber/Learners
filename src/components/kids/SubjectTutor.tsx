@@ -36,22 +36,23 @@ const KEY_OLD = "active:translate-y-0.5 disabled:active:translate-y-0";
 /**
  * A phone on its side (at most 430 px high): the window is wider, and what there is to choose stands
  * beside the picture instead of under it, so every answer is in sight together with the picture.
- * On every other screen nothing of this applies.
+ * On every other screen nothing of this applies. The width is in text sizes (540 px at the usual size):
+ * with large text there is no room for two columns, and the answers stay under the picture.
  */
-const SIDE_WINDOW = "[@media((max-height:430px)_and_(min-width:540px))]:max-w-2xl";
+const SIDE_WINDOW = "[@media((max-height:430px)_and_(min-width:33.75rem))]:max-w-2xl";
 const SIDE_BY_SIDE =
-  "[@media((max-height:430px)_and_(min-width:540px))]:grid [@media((max-height:430px)_and_(min-width:540px))]:flex-1 [@media((max-height:430px)_and_(min-width:540px))]:grid-cols-2 [@media((max-height:430px)_and_(min-width:540px))]:grid-rows-[1fr_auto] [@media((max-height:430px)_and_(min-width:540px))]:gap-x-2";
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:grid [@media((max-height:430px)_and_(min-width:33.75rem))]:flex-1 [@media((max-height:430px)_and_(min-width:33.75rem))]:grid-cols-2 [@media((max-height:430px)_and_(min-width:33.75rem))]:grid-rows-[1fr_auto] [@media((max-height:430px)_and_(min-width:33.75rem))]:gap-x-2";
 const SIDE_ANSWERS =
-  "[@media((max-height:430px)_and_(min-width:540px))]:col-start-2 [@media((max-height:430px)_and_(min-width:540px))]:row-span-2 [@media((max-height:430px)_and_(min-width:540px))]:row-start-1 [@media((max-height:430px)_and_(min-width:540px))]:content-start";
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:col-start-2 [@media((max-height:430px)_and_(min-width:33.75rem))]:row-span-2 [@media((max-height:430px)_and_(min-width:33.75rem))]:row-start-1 [@media((max-height:430px)_and_(min-width:33.75rem))]:content-start";
 
 const SIDE_WORDS =
-  "[@media((max-height:430px)_and_(min-width:540px))]:min-w-0 [@media((max-height:430px)_and_(min-width:540px))]:flex-1";
-const SIDE_BAR = "[@media((max-height:430px)_and_(min-width:540px))]:flex-none";
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:min-w-0 [@media((max-height:430px)_and_(min-width:33.75rem))]:flex-1";
+const SIDE_BAR = "[@media((max-height:430px)_and_(min-width:33.75rem))]:flex-none";
 /** Then the part of the lesson stands before the words, not above them. */
 const SIDE_LINE =
-  "[@media((max-height:430px)_and_(min-width:540px))]:flex [@media((max-height:430px)_and_(min-width:540px))]:items-center [@media((max-height:430px)_and_(min-width:540px))]:gap-3";
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:flex [@media((max-height:430px)_and_(min-width:33.75rem))]:items-center [@media((max-height:430px)_and_(min-width:33.75rem))]:gap-3";
 const SIDE_PART =
-  "[@media((max-height:430px)_and_(min-width:540px))]:w-36 [@media((max-height:430px)_and_(min-width:540px))]:shrink-0 [@media((max-height:430px)_and_(min-width:540px))]:flex-col [@media((max-height:430px)_and_(min-width:540px))]:items-stretch [@media((max-height:430px)_and_(min-width:540px))]:gap-1";
+  "[@media((max-height:430px)_and_(min-width:33.75rem))]:w-36 [@media((max-height:430px)_and_(min-width:33.75rem))]:shrink-0 [@media((max-height:430px)_and_(min-width:33.75rem))]:flex-col [@media((max-height:430px)_and_(min-width:33.75rem))]:items-stretch [@media((max-height:430px)_and_(min-width:33.75rem))]:gap-1";
 
 type Subject = NonNullable<WordLessonView["subject"]>;
 type Walked = { at: string; trail: string[] };
@@ -368,7 +369,7 @@ export function SubjectTutor({
                         else if (act?.kind === "pick" && k === act.right) finish();
                         else no(String(k), o.reply);
                       }}
-                      className={`${key} text-lg max-[350px]:text-base [@media((max-height:430px)_and_(min-width:540px))]:text-base ${
+                      className={`${key} text-lg max-[350px]:text-base [@media((max-height:430px)_and_(min-width:33.75rem))]:text-base ${
                         short && options.length === 3 && k === 2 ? "col-span-2" : ""
                       } ${
                         right
