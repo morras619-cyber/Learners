@@ -21,7 +21,7 @@ Note: Grade 7 Creative Arts: Music (Stage 38e). Theory only (Stage 38 flag 4: mu
 | Option d (place 5)    | Semiquaver                                                                                 | Sestiendenoot                                                                                        |
 | Option e (place 4)    | Quaver                                                                                     | Agstenoot                                                                                            |
 | Answer                | Semibreve → Minim → Crotchet → Quaver → Semiquaver                                         | Heelnoot → Halfnoot → Kwartnoot → Agstenoot → Sestiendenoot                                          |
-| Hint                  | Each note is half as long as the one before.                                               | Elke noot is half so lank as die een voor dit.                                                       |
+| Hint                  | Each note is half as long as the one before.                                               | Elke noot is half so lank as die vorige een.                                                         |
 | Why (after answering) | Semibreve, minim, crotchet, quaver, semiquaver: each lasts half as long as the one before. | Heelnoot, halfnoot, kwartnoot, agstenoot, sestiendenoot: elkeen duur half so lank as die vorige een. |
 
 ### CAMUSIC-G7-T1-01-01-Q2: Match
@@ -79,7 +79,7 @@ The gap is shown as `___`.
 | Option d                      | F                                                                                            | F                                                                                          |
 | Answer                        | A                                                                                            | A                                                                                          |
 | Hint                          | Count the spaces only, starting at the bottom.                                               | Tel net die spasies, van onder af.                                                         |
-| Why (after answering)         | The treble clef spaces from the bottom are F, A, C, E, so the second space is A.             | Die diskantsleutel se spasies van onder af is F, A, C, E, so die tweede spasie is A.       |
+| Why (after answering)         | The treble clef spaces from the bottom are F, A, C, E, so the second space is A.             | Die diskantsleutel se spasies van onder af is F, A, C, E, dus is die tweede spasie A.      |
 | Mix-up if a: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly.           | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.                 |
 | Mix-up if c: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly.           | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.                 |
 | Mix-up if d: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly.           | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.                 |
@@ -95,26 +95,26 @@ The gap is shown as `___`.
 | Option d                        | 3                                                                                                           | 3                                                                                                                 |
 | Answer                          | 5                                                                                                           | 5                                                                                                                 |
 | Hint                            | Give each note its own number of beats, then add them.                                                      | Gee elke noot sy eie getal slae, en tel dit dan bymekaar.                                                         |
-| Why (after answering)           | Quaver = half a beat, so two quavers = 1 beat. Each minim = 2 beats. 1 + 2 + 2 = 5 beats.                   | Agstenoot = 'n halwe slag, so twee agstenote = 1 slag. Elke halfnoot = 2 slae. 1 + 2 + 2 = 5 slae.                |
+| Why (after answering)           | Quaver = half a beat, so two quavers = 1 beat. Each minim = 2 beats. 1 + 2 + 2 = 5 beats.                   | Agstenoot = 'n halwe slag. Twee agstenote = 1 slag. Elke halfnoot = 2 slae. 1 + 2 + 2 = 5 slae.                   |
 | Mix-up if a: MUSIC_COUNTS_NOTES | Counts how many notes there are instead of adding up how many beats they last.                              | Tel hoeveel note daar is in plaas daarvan om bymekaar te tel hoeveel slae hulle duur.                             |
 | Mix-up if c: MUSIC_NOTE_VALUE   | Mixes up how long note values last (for example a minim and a crotchet).                                    | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).                                       |
 | Mix-up if d: MUSIC_NOTE_VALUE   | Mixes up how long note values last (for example a minim and a crotchet).                                    | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).                                       |
 
 ### CAMUSIC-G7-T1-01-01-Q7: Choose one
 
-|                               | English                                                                            | Afrikaans                                                                          |
-| ----------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Question                      | Which note sits on the top line of the treble clef?                                | Watter noot sit op die boonste lyn van die diskantsleutel?                         |
-| Option a                      | E                                                                                  | E                                                                                  |
-| Option b                      | A                                                                                  | A                                                                                  |
-| Option c ✔                    | F                                                                                  | F                                                                                  |
-| Option d                      | D                                                                                  | D                                                                                  |
-| Answer                        | F                                                                                  | F                                                                                  |
-| Hint                          | Say the line notes from the bottom up and stop at the fifth.                       | Sê die lynnote van onder na bo en stop by die vyfde.                               |
-| Why (after answering)         | The treble clef lines from the bottom are E, G, B, D, F, so the top line is F.     | Die diskantsleutel se lyne van onder af is E, G, B, D, F, so die boonste lyn is F. |
-| Mix-up if a: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.         |
-| Mix-up if b: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                    | Verwar die lettername van die diskantsleutel en die bassleutel.                    |
-| Mix-up if d: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.         |
+|                               | English                                                                            | Afrikaans                                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Question                      | Which note sits on the top line of the treble clef?                                | Watter noot sit op die boonste lyn van die diskantsleutel?                          |
+| Option a                      | E                                                                                  | E                                                                                   |
+| Option b                      | A                                                                                  | A                                                                                   |
+| Option c ✔                    | F                                                                                  | F                                                                                   |
+| Option d                      | D                                                                                  | D                                                                                   |
+| Answer                        | F                                                                                  | F                                                                                   |
+| Hint                          | Say the line notes from the bottom up and stop at the fifth.                       | Sê die lynnote van onder na bo en stop by die vyfde.                                |
+| Why (after answering)         | The treble clef lines from the bottom are E, G, B, D, F, so the top line is F.     | Die diskantsleutel se lyne van onder af is E, G, B, D, F, dus is die boonste lyn F. |
+| Mix-up if a: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.          |
+| Mix-up if b: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                    | Verwar die lettername van die diskantsleutel en die bassleutel.                     |
+| Mix-up if d: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.          |
 
 ### CAMUSIC-G7-T1-01-01-Q8: True or false
 
@@ -178,7 +178,7 @@ The gap is shown as `___`.
 | Question              | A march is usually in duple or quadruple time, to match marching feet. | 'n Mars is gewoonlik in tweeslag- of vierslagmaat, om by marsjerende voete te pas. |
 | Answer                | True                                                                   | Waar                                                                               |
 | Hint                  | Left, right, left, right.                                              | Links, regs, links, regs.                                                          |
-| Why (after answering) | Marching steps come in twos, so marches use duple or quadruple time.   | Marspassies kom in tweës, so marse gebruik twee- of vierslagmaat.                  |
+| Why (after answering) | Marching steps come in twos, so marches use duple or quadruple time.   | Marspassies kom in tweës, dus gebruik marse twee- of vierslagmaat.                 |
 
 ### CAMUSIC-G7-T1-03-01-Q5: Choose one
 
@@ -212,19 +212,19 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T1-03-01-Q7: Choose one
 
-|                                 | English                                                                                          | Afrikaans                                                                                                    |
-| ------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Question                        | While music plays, the class follows a simple score. What should their eyes do?                  | Terwyl musiek speel, volg die klas 'n eenvoudige partituur. Wat moet hulle oë doen?                          |
-| Option a ✔                      | Move along the music from left to right, in time with the sound                                  | Van links na regs langs die musiek beweeg, in tyd met die klank                                              |
-| Option b                        | Start at the right-hand end and read towards the left                                            | By die regterkant begin en na links lees                                                                     |
-| Option c                        | Stay on the first bar until the music has stopped                                                | Op die eerste maat bly totdat die musiek stop                                                                |
-| Option d                        | Look only at the last line on the page                                                           | Net na die laaste reël op die bladsy kyk                                                                     |
-| Answer                          | Move along the music from left to right, in time with the sound                                  | Van links na regs langs die musiek beweeg, in tyd met die klank                                              |
-| Hint                            | Music is written in the same direction as words on a page.                                       | Musiek word in dieselfde rigting as woorde op 'n bladsy geskryf.                                             |
-| Why (after answering)           | A score is read from left to right, so the eyes move along the music in time with what is heard. | 'n Partituur word van links na regs gelees, so die oë beweeg met die musiek saam in tyd met wat gehoor word. |
-| Mix-up if b: MUSIC_SCORE_FOLLOW | Does not yet follow a score from left to right, in time with the music.                          | Volg nog nie 'n partituur van links na regs, in tyd met die musiek, nie.                                     |
-| Mix-up if c: MUSIC_SCORE_FOLLOW | Does not yet follow a score from left to right, in time with the music.                          | Volg nog nie 'n partituur van links na regs, in tyd met die musiek, nie.                                     |
-| Mix-up if d: MUSIC_SCORE_FOLLOW | Does not yet follow a score from left to right, in time with the music.                          | Volg nog nie 'n partituur van links na regs, in tyd met die musiek, nie.                                     |
+|                                 | English                                                                                          | Afrikaans                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Question                        | While music plays, the class follows a simple score. What should their eyes do?                  | Terwyl musiek speel, volg die klas 'n eenvoudige partituur. Wat moet hulle oë doen?                           |
+| Option a ✔                      | Move along the music from left to right, in time with the sound                                  | Van links na regs langs die musiek beweeg, in tyd met die klank                                               |
+| Option b                        | Start at the right-hand end and read towards the left                                            | By die regterkant begin en na links lees                                                                      |
+| Option c                        | Stay on the first bar until the music has stopped                                                | Op die eerste maat bly totdat die musiek stop                                                                 |
+| Option d                        | Look only at the last line on the page                                                           | Net na die laaste reël op die bladsy kyk                                                                      |
+| Answer                          | Move along the music from left to right, in time with the sound                                  | Van links na regs langs die musiek beweeg, in tyd met die klank                                               |
+| Hint                            | Music is written in the same direction as words on a page.                                       | Musiek word in dieselfde rigting as woorde op 'n bladsy geskryf.                                              |
+| Why (after answering)           | A score is read from left to right, so the eyes move along the music in time with what is heard. | 'n Partituur word van links na regs gelees, dus beweeg die oë met die musiek saam in tyd met wat gehoor word. |
+| Mix-up if b: MUSIC_SCORE_FOLLOW | Does not yet follow a score from left to right, in time with the music.                          | Volg nog nie 'n partituur van links na regs, in tyd met die musiek, nie.                                      |
+| Mix-up if c: MUSIC_SCORE_FOLLOW | Does not yet follow a score from left to right, in time with the music.                          | Volg nog nie 'n partituur van links na regs, in tyd met die musiek, nie.                                      |
+| Mix-up if d: MUSIC_SCORE_FOLLOW | Does not yet follow a score from left to right, in time with the music.                          | Volg nog nie 'n partituur van links na regs, in tyd met die musiek, nie.                                      |
 
 ### CAMUSIC-G7-T1-03-01-Q8: Choose all that apply
 
@@ -313,13 +313,13 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T2-01-01-Q6: True or false
 
-|                                | English                                                                                                 | Afrikaans                                                                                                   |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Question                       | A dotted minim lasts longer than a semibreve.                                                           | 'n Gepunteerde halfnoot duur langer as 'n heelnoot.                                                         |
-| Answer                         | False                                                                                                   | Onwaar                                                                                                      |
-| Hint                           | Work out the dotted minim first, then compare it with 4 beats.                                          | Werk eers die gepunteerde halfnoot uit, en vergelyk dit dan met 4 slae.                                     |
-| Why (after answering)          | False. A dotted minim lasts 2 + 1 = 3 beats, and a semibreve lasts 4 beats, so the semibreve is longer. | Onwaar. 'n Gepunteerde halfnoot duur 2 + 1 = 3 slae, en 'n heelnoot duur 4 slae, so die heelnoot is langer. |
-| Mix-up if true: MUSIC_DOT_RULE | Does not yet apply the dot rule: a dot adds half the note's value.                                      | Pas nog nie die puntreël toe nie: 'n punt tel die helfte van die noot se waarde by.                         |
+|                                | English                                                                                                 | Afrikaans                                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                       | A dotted minim lasts longer than a semibreve.                                                           | 'n Gepunteerde halfnoot duur langer as 'n heelnoot.                                                          |
+| Answer                         | False                                                                                                   | Onwaar                                                                                                       |
+| Hint                           | Work out the dotted minim first, then compare it with 4 beats.                                          | Werk eers die gepunteerde halfnoot uit, en vergelyk dit dan met 4 slae.                                      |
+| Why (after answering)          | False. A dotted minim lasts 2 + 1 = 3 beats, and a semibreve lasts 4 beats, so the semibreve is longer. | Onwaar. 'n Gepunteerde halfnoot duur 2 + 1 = 3 slae, en 'n heelnoot duur 4 slae, dus is die heelnoot langer. |
+| Mix-up if true: MUSIC_DOT_RULE | Does not yet apply the dot rule: a dot adds half the note's value.                                      | Pas nog nie die puntreël toe nie: 'n punt tel die helfte van die noot se waarde by.                          |
 
 ### CAMUSIC-G7-T2-01-01-Q7: Choose one
 
@@ -450,17 +450,17 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T2-01-03-Q8: Choose all that apply
 
-|                       | English                                                                                                         | Afrikaans                                                                                                          |
-| --------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Question              | A learner describes the dynamics of a song. Which words could she use?                                          | 'n Leerder beskryf die dinamiek van 'n lied. Watter woorde kan sy gebruik?                                         |
-| Option a ✔            | Soft                                                                                                            | Sag                                                                                                                |
-| Option b ✔            | Louder                                                                                                          | Harder                                                                                                             |
-| Option c ✔            | Very loud                                                                                                       | Baie hard                                                                                                          |
-| Option d              | Faster                                                                                                          | Vinniger                                                                                                           |
-| Option e              | Higher                                                                                                          | Hoër                                                                                                               |
-| Answer                | Soft, Louder, Very loud                                                                                         | Sag, Harder, Baie hard                                                                                             |
-| Hint                  | Dynamics are about volume.                                                                                      | Dinamiek gaan oor volume.                                                                                          |
-| Why (after answering) | Soft, louder and very loud all describe volume, so they describe dynamics. Faster is tempo and higher is pitch. | Sag, harder en baie hard beskryf almal volume, so hulle beskryf dinamiek. Vinniger is tempo en hoër is toonhoogte. |
+|                       | English                                                                                                         | Afrikaans                                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Question              | A learner describes the dynamics of a song. Which words could she use?                                          | 'n Leerder beskryf die dinamiek van 'n lied. Watter woorde kan sy gebruik?                                          |
+| Option a ✔            | Soft                                                                                                            | Sag                                                                                                                 |
+| Option b ✔            | Louder                                                                                                          | Harder                                                                                                              |
+| Option c ✔            | Very loud                                                                                                       | Baie hard                                                                                                           |
+| Option d              | Faster                                                                                                          | Vinniger                                                                                                            |
+| Option e              | Higher                                                                                                          | Hoër                                                                                                                |
+| Answer                | Soft, Louder, Very loud                                                                                         | Sag, Harder, Baie hard                                                                                              |
+| Hint                  | Dynamics are about volume.                                                                                      | Dinamiek gaan oor volume.                                                                                           |
+| Why (after answering) | Soft, louder and very loud all describe volume, so they describe dynamics. Faster is tempo and higher is pitch. | Sag, harder en baie hard beskryf almal volume, dus beskryf hulle dinamiek. Vinniger is tempo en hoër is toonhoogte. |
 
 ## CAMUSIC-G7-T3-01-01
 
@@ -516,35 +516,35 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T3-01-01-Q5: Choose one
 
-|                               | English                                                                            | Afrikaans                                                                         |
-| ----------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Question                      | Which note sits in the top space of the bass clef?                                 | Watter noot sit in die boonste spasie van die bassleutel?                         |
-| Option a                      | E                                                                                  | E                                                                                 |
-| Option b ✔                    | G                                                                                  | G                                                                                 |
-| Option c                      | A                                                                                  | A                                                                                 |
-| Option d                      | F                                                                                  | F                                                                                 |
-| Answer                        | G                                                                                  | G                                                                                 |
-| Hint                          | Say the bass clef spaces from the bottom up.                                       | Sê die bassleutel se spasies van onder na bo.                                     |
-| Why (after answering)         | The bass clef spaces from the bottom are A, C, E, G, so the top space is G.        | Die bassleutel se spasies van onder af is A, C, E, G, so die boonste spasie is G. |
-| Mix-up if a: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                    | Verwar die lettername van die diskantsleutel en die bassleutel.                   |
-| Mix-up if c: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.        |
-| Mix-up if d: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.        |
+|                               | English                                                                            | Afrikaans                                                                          |
+| ----------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Question                      | Which note sits in the top space of the bass clef?                                 | Watter noot sit in die boonste spasie van die bassleutel?                          |
+| Option a                      | E                                                                                  | E                                                                                  |
+| Option b ✔                    | G                                                                                  | G                                                                                  |
+| Option c                      | A                                                                                  | A                                                                                  |
+| Option d                      | F                                                                                  | F                                                                                  |
+| Answer                        | G                                                                                  | G                                                                                  |
+| Hint                          | Say the bass clef spaces from the bottom up.                                       | Sê die bassleutel se spasies van onder na bo.                                      |
+| Why (after answering)         | The bass clef spaces from the bottom are A, C, E, G, so the top space is G.        | Die bassleutel se spasies van onder af is A, C, E, G, dus is die boonste spasie G. |
+| Mix-up if a: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                    | Verwar die lettername van die diskantsleutel en die bassleutel.                    |
+| Mix-up if c: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.         |
+| Mix-up if d: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.         |
 
 ### CAMUSIC-G7-T3-01-01-Q6: Choose one
 
-|                               | English                                                                                                                    | Afrikaans                                                                                                                        |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Question                      | A note sits on the middle (third) line of the bass clef. What is its letter name?                                          | 'n Noot sit op die middelste (derde) lyn van die bassleutel. Wat is sy letternaam?                                               |
-| Option a                      | B                                                                                                                          | B                                                                                                                                |
-| Option b ✔                    | D                                                                                                                          | D                                                                                                                                |
-| Option c                      | F                                                                                                                          | F                                                                                                                                |
-| Option d                      | C                                                                                                                          | C                                                                                                                                |
-| Answer                        | D                                                                                                                          | D                                                                                                                                |
-| Hint                          | Count the lines only, from the bottom, in the bass clef.                                                                   | Tel net die lyne, van onder af, in die bassleutel.                                                                               |
-| Why (after answering)         | The bass clef lines from the bottom are G, B, D, F, A, so the middle line is D. (In the treble clef the middle line is B.) | Die bassleutel se lyne van onder af is G, B, D, F, A, so die middelste lyn is D. (In die diskantsleutel is die middelste lyn B.) |
-| Mix-up if a: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                                                            | Verwar die lettername van die diskantsleutel en die bassleutel.                                                                  |
-| Mix-up if c: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly.                                         | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.                                                       |
-| Mix-up if d: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly.                                         | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.                                                       |
+|                               | English                                                                                                                    | Afrikaans                                                                                                                         |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | A note sits on the middle (third) line of the bass clef. What is its letter name?                                          | 'n Noot sit op die middelste (derde) lyn van die bassleutel. Wat is sy letternaam?                                                |
+| Option a                      | B                                                                                                                          | B                                                                                                                                 |
+| Option b ✔                    | D                                                                                                                          | D                                                                                                                                 |
+| Option c                      | F                                                                                                                          | F                                                                                                                                 |
+| Option d                      | C                                                                                                                          | C                                                                                                                                 |
+| Answer                        | D                                                                                                                          | D                                                                                                                                 |
+| Hint                          | Count the lines only, from the bottom, in the bass clef.                                                                   | Tel net die lyne, van onder af, in die bassleutel.                                                                                |
+| Why (after answering)         | The bass clef lines from the bottom are G, B, D, F, A, so the middle line is D. (In the treble clef the middle line is B.) | Die bassleutel se lyne van onder af is G, B, D, F, A, dus is die middelste lyn D. (In die diskantsleutel is die middelste lyn B.) |
+| Mix-up if a: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                                                            | Verwar die lettername van die diskantsleutel en die bassleutel.                                                                   |
+| Mix-up if c: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly.                                         | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.                                                        |
+| Mix-up if d: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly.                                         | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.                                                        |
 
 ### CAMUSIC-G7-T3-01-01-Q7: Choose one
 
@@ -600,7 +600,7 @@ The gap is shown as `___`.
 
 |                       | English                                                                       | Afrikaans                                                                        |
 | --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Question              | Which describe a polyrhythm?                                                  | Watter beskryf 'n poliritme?                                                     |
+| Question              | Which describe a polyrhythm?                                                  | Watter van hierdie beskryf 'n poliritme?                                         |
 | Option a              | Everyone claps exactly the same                                               | Almal klap presies dieselfde                                                     |
 | Option b ✔            | Layers of rhythm                                                              | Gelaagde ritmes                                                                  |
 | Option c ✔            | Different patterns at once                                                    | Verskillende patrone gelyktydig                                                  |
@@ -611,19 +611,19 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T3-01-03-Q4: Choose one
 
-|                               | English                                                                     | Afrikaans                                                                   |
-| ----------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Question                      | How many quavers last as long as one semibreve?                             | Hoeveel agstenote duur so lank soos een heelnoot?                           |
-| Option a                      | 4                                                                           | 4                                                                           |
-| Option b ✔                    | 8                                                                           | 8                                                                           |
-| Option c                      | 16                                                                          | 16                                                                          |
-| Option d                      | 2                                                                           | 2                                                                           |
-| Answer                        | 8                                                                           | 8                                                                           |
-| Hint                          | A semibreve lasts 4 crotchet beats. How many quavers fit in one beat?       | 'n Heelnoot duur 4 kwartnootslae. Hoeveel agstenote pas in een slag?        |
-| Why (after answering)         | A semibreve = 4 beats, and each beat holds 2 quavers, so 4 × 2 = 8 quavers. | 'n Heelnoot = 4 slae, en elke slag hou 2 agstenote, so 4 × 2 = 8 agstenote. |
-| Mix-up if a: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).    | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot). |
-| Mix-up if c: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).    | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot). |
-| Mix-up if d: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).    | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot). |
+|                               | English                                                                     | Afrikaans                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Question                      | How many quavers last as long as one semibreve?                             | Hoeveel agstenote duur so lank soos een heelnoot?                                |
+| Option a                      | 4                                                                           | 4                                                                                |
+| Option b ✔                    | 8                                                                           | 8                                                                                |
+| Option c                      | 16                                                                          | 16                                                                               |
+| Option d                      | 2                                                                           | 2                                                                                |
+| Answer                        | 8                                                                           | 8                                                                                |
+| Hint                          | A semibreve lasts 4 crotchet beats. How many quavers fit in one beat?       | 'n Heelnoot duur 4 kwartnootslae. Hoeveel agstenote pas in een slag?             |
+| Why (after answering)         | A semibreve = 4 beats, and each beat holds 2 quavers, so 4 × 2 = 8 quavers. | 'n Heelnoot = 4 slae, en elke slag hou 2 agstenote. Dit gee 4 × 2 = 8 agstenote. |
+| Mix-up if a: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).    | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).      |
+| Mix-up if c: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).    | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).      |
+| Mix-up if d: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).    | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).      |
 
 ### CAMUSIC-G7-T3-01-03-Q5: Choose one
 
@@ -665,7 +665,7 @@ The gap is shown as `___`.
 | Question                          | To play a polyrhythm well, each group has to keep its own pattern steady and not slip into the other group's pattern. | Om 'n poliritme goed te speel, moet elke groep sy eie patroon vas hou en nie in die ander groep se patroon ingly nie. |
 | Answer                            | True                                                                                                                  | Waar                                                                                                                  |
 | Hint                              | What happens to the layers if everyone ends up clapping the same thing?                                               | Wat gebeur met die lae as almal uiteindelik dieselfde ding klap?                                                      |
-| Why (after answering)             | True. A polyrhythm needs different rhythms at the same time, so each group must hold its own pattern.                 | Waar. 'n Poliritme het verskillende ritmes gelyktydig nodig, so elke groep moet sy eie patroon hou.                   |
+| Why (after answering)             | True. A polyrhythm needs different rhythms at the same time, so each group must hold its own pattern.                 | Waar. 'n Poliritme het verskillende ritmes gelyktydig nodig, dus moet elke groep sy eie patroon hou.                  |
 | Mix-up if false: MUSIC_POLYRHYTHM | Thinks a polyrhythm is one rhythm, or everyone playing the same pattern.                                              | Dink 'n poliritme is een ritme, of almal wat dieselfde patroon speel.                                                 |
 
 ### CAMUSIC-G7-T3-01-03-Q8: Best explanation
@@ -739,19 +739,19 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T3-01-04-Q5: Choose one
 
-|                                   | English                                                                                                                   | Afrikaans                                                                                                                      |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Question                          | A graphic score shows a row of small dots that get closer and closer together. What does it most likely tell the players? | 'n Grafiese partituur wys 'n ry klein kolletjies wat al hoe nader aan mekaar kom. Wat sê dit waarskynlik vir die spelers?      |
-| Option a ✔                        | Play short sounds that get faster and faster                                                                              | Speel kort klanke wat al hoe vinniger word                                                                                     |
-| Option b                          | Play one long, smooth sound                                                                                               | Speel een lang, gladde klank                                                                                                   |
-| Option c                          | Stop playing and stay silent                                                                                              | Hou op speel en bly stil                                                                                                       |
-| Option d                          | Play lower and lower notes until the very end                                                                             | Speel al hoe laer note tot heel aan die einde                                                                                  |
-| Answer                            | Play short sounds that get faster and faster                                                                              | Speel kort klanke wat al hoe vinniger word                                                                                     |
-| Hint                              | The score is read from left to right, like time passing.                                                                  | Die partituur word van links na regs gelees, soos tyd wat verbygaan.                                                           |
-| Why (after answering)             | Short dots are short sounds, and dots closer together mean the sounds come sooner after each other, so they get faster.   | Kort kolletjies is kort klanke, en kolletjies nader aan mekaar beteken die klanke kom gouer na mekaar, so hulle word vinniger. |
-| Mix-up if b: MUSIC_GRAPHIC_SCORE  | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                      | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                                      |
-| Mix-up if c: MUSIC_GRAPHIC_SCORE  | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                      | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                                      |
-| Mix-up if d: MUSIC_PITCH_DURATION | Mixes up pitch (high or low) with duration (long or short) or speed.                                                      | Verwar toonhoogte (hoog of laag) met duur (lank of kort) of spoed.                                                             |
+|                                   | English                                                                                                                   | Afrikaans                                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Question                          | A graphic score shows a row of small dots that get closer and closer together. What does it most likely tell the players? | 'n Grafiese partituur wys 'n ry klein kolletjies wat al hoe nader aan mekaar kom. Wat sê dit waarskynlik vir die spelers?       |
+| Option a ✔                        | Play short sounds that get faster and faster                                                                              | Speel kort klanke wat al hoe vinniger word                                                                                      |
+| Option b                          | Play one long, smooth sound                                                                                               | Speel een lang, gladde klank                                                                                                    |
+| Option c                          | Stop playing and stay silent                                                                                              | Hou op speel en bly stil                                                                                                        |
+| Option d                          | Play lower and lower notes until the very end                                                                             | Speel al hoe laer note tot heel aan die einde                                                                                   |
+| Answer                            | Play short sounds that get faster and faster                                                                              | Speel kort klanke wat al hoe vinniger word                                                                                      |
+| Hint                              | The score is read from left to right, like time passing.                                                                  | Die partituur word van links na regs gelees, soos tyd wat verbygaan.                                                            |
+| Why (after answering)             | Short dots are short sounds, and dots closer together mean the sounds come sooner after each other, so they get faster.   | Kort kolletjies is kort klanke, en kolletjies nader aan mekaar beteken die klanke kom gouer na mekaar, dus word hulle vinniger. |
+| Mix-up if b: MUSIC_GRAPHIC_SCORE  | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                      | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                                       |
+| Mix-up if c: MUSIC_GRAPHIC_SCORE  | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                      | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                                       |
+| Mix-up if d: MUSIC_PITCH_DURATION | Mixes up pitch (high or low) with duration (long or short) or speed.                                                      | Verwar toonhoogte (hoog of laag) met duur (lank of kort) of spoed.                                                              |
 
 ### CAMUSIC-G7-T3-01-04-Q6: Put in order
 
@@ -768,13 +768,13 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T3-01-04-Q7: True or false
 
-|                                      | English                                                                                                             | Afrikaans                                                                                                                 |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Question                             | Two groups can play the same graphic score in slightly different ways, because players interpret the symbols.       | Twee groepe kan dieselfde grafiese partituur effens verskillend speel, omdat spelers die simbole vertolk.                 |
-| Answer                               | True                                                                                                                | Waar                                                                                                                      |
-| Hint                                 | Is a drawn symbol as exact as a note on a staff?                                                                    | Is 'n getekende simbool so presies soos 'n noot op 'n notebalk?                                                           |
-| Why (after answering)                | True. Graphic score symbols are open to interpretation, so two groups may play the same score a little differently. | Waar. Grafiese partituursimbole kan verskillend vertolk word, so twee groepe kan dieselfde partituur effens anders speel. |
-| Mix-up if false: MUSIC_GRAPHIC_SCORE | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                                 |
+|                                      | English                                                                                                             | Afrikaans                                                                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question                             | Two groups can play the same graphic score in slightly different ways, because players interpret the symbols.       | Twee groepe kan dieselfde grafiese partituur effens verskillend speel, omdat spelers die simbole vertolk.                  |
+| Answer                               | True                                                                                                                | Waar                                                                                                                       |
+| Hint                                 | Is a drawn symbol as exact as a note on a staff?                                                                    | Is 'n getekende simbool so presies soos 'n noot op 'n notebalk?                                                            |
+| Why (after answering)                | True. Graphic score symbols are open to interpretation, so two groups may play the same score a little differently. | Waar. Grafiese partituursimbole kan verskillend vertolk word, dus kan twee groepe dieselfde partituur effens anders speel. |
+| Mix-up if false: MUSIC_GRAPHIC_SCORE | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                                  |
 
 ### CAMUSIC-G7-T3-01-04-Q8: Choose one
 
@@ -787,7 +787,7 @@ The gap is shown as `___`.
 | Option d                          | Which clef the music uses                                                                                                              | Watter sleutel die musiek gebruik                                                                                                              |
 | Answer                            | Which instrument plays the sound                                                                                                       | Watter instrument die klank speel                                                                                                              |
 | Hint                              | Read the key above the score again.                                                                                                    | Lees weer die verklaring bo die partituur.                                                                                                     |
-| Why (after answering)             | In this score the key links each colour to an instrument, so the colour shows which instrument plays.                                  | In hierdie partituur koppel die verklaring elke kleur aan 'n instrument, so die kleur wys watter instrument speel.                             |
+| Why (after answering)             | In this score the key links each colour to an instrument, so the colour shows which instrument plays.                                  | In hierdie partituur koppel die verklaring elke kleur aan 'n instrument, dus wys die kleur watter instrument speel.                            |
 | Mix-up if a: MUSIC_GRAPHIC_SCORE  | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                                   | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                                                      |
 | Mix-up if c: MUSIC_PITCH_DURATION | Mixes up pitch (high or low) with duration (long or short) or speed.                                                                   | Verwar toonhoogte (hoog of laag) met duur (lank of kort) of spoed.                                                                             |
 | Mix-up if d: MUSIC_CLEF_MIXUP     | Mixes up the letter names of the treble clef and the bass clef.                                                                        | Verwar die lettername van die diskantsleutel en die bassleutel.                                                                                |
@@ -1102,19 +1102,19 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T4-01-03-Q6: Choose one
 
-|                                | English                                                                             | Afrikaans                                                                    |
-| ------------------------------ | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Question                       | Counting 'do' as the first note, which is the third note of the tonic sol-fa scale? | As 'do' die eerste noot is, watter is die derde noot van die solfa-toonleer? |
-| Option a                       | re                                                                                  | re                                                                           |
-| Option b ✔                     | mi                                                                                  | mi                                                                           |
-| Option c                       | fa                                                                                  | fa                                                                           |
-| Option d                       | so                                                                                  | so                                                                           |
-| Answer                         | mi                                                                                  | mi                                                                           |
-| Hint                           | Do, re, ...                                                                         | Do, re, ...                                                                  |
-| Why (after answering)          | Do (1), re (2), mi (3).                                                             | Do (1), re (2), mi (3).                                                      |
-| Mix-up if a: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes.                              | Ken nog nie die volgorde van die solfa-note nie.                             |
-| Mix-up if c: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes.                              | Ken nog nie die volgorde van die solfa-note nie.                             |
-| Mix-up if d: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes.                              | Ken nog nie die volgorde van die solfa-note nie.                             |
+|                                | English                                                                             | Afrikaans                                                                 |
+| ------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Question                       | Counting 'do' as the first note, which is the third note of the tonic sol-fa scale? | As 'do' die eerste noot is, wat is die derde noot van die solfa-toonleer? |
+| Option a                       | re                                                                                  | re                                                                        |
+| Option b ✔                     | mi                                                                                  | mi                                                                        |
+| Option c                       | fa                                                                                  | fa                                                                        |
+| Option d                       | so                                                                                  | so                                                                        |
+| Answer                         | mi                                                                                  | mi                                                                        |
+| Hint                           | Do, re, ...                                                                         | Do, re, ...                                                               |
+| Why (after answering)          | Do (1), re (2), mi (3).                                                             | Do (1), re (2), mi (3).                                                   |
+| Mix-up if a: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes.                              | Ken nog nie die volgorde van die solfa-note nie.                          |
+| Mix-up if c: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes.                              | Ken nog nie die volgorde van die solfa-note nie.                          |
+| Mix-up if d: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes.                              | Ken nog nie die volgorde van die solfa-note nie.                          |
 
 ### CAMUSIC-G7-T4-01-03-Q7: Choose all that apply
 
@@ -1248,7 +1248,7 @@ The gap is shown as `___`.
 
 |                       | English                                                                                                             | Afrikaans                                                                                                                 |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Question              | Which can be used in a graphic score?                                                                               | Watter kan in 'n grafiese partituur gebruik word?                                                                         |
+| Question              | Which can be used in a graphic score?                                                                               | Watter van hierdie kan in 'n grafiese partituur gebruik word?                                                             |
 | Option a ✔            | Pictures                                                                                                            | Prente                                                                                                                    |
 | Option b ✔            | Lines and shapes                                                                                                    | Lyne en vorms                                                                                                             |
 | Option c ✔            | Colours                                                                                                             | Kleure                                                                                                                    |

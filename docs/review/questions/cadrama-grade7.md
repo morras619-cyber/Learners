@@ -146,7 +146,7 @@ Note: Grade 7 Creative Arts: Drama (Stage 38e). Theory only (Stage 38 flag 4: mu
 
 |                       | English                                                                                   | Afrikaans                                                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Question              | Which make a tableau clear for the audience?                                              | Watter maak 'n tableau duidelik vir die gehoor?                                                      |
+| Question              | Which make a tableau clear for the audience?                                              | Watter van hierdie maak 'n tableau duidelik vir die gehoor?                                          |
 | Option a ✔            | Clear facial expressions                                                                  | Duidelike gesigsuitdrukkings                                                                         |
 | Option b              | Everyone standing in one straight line with backs turned                                  | Almal in een reguit lyn met hul rûe gedraai                                                          |
 | Option c ✔            | Different levels: high, middle, low                                                       | Verskillende vlakke: hoog, middel, laag                                                              |
@@ -222,7 +222,7 @@ Note: Grade 7 Creative Arts: Drama (Stage 38e). Theory only (Stage 38 flag 4: mu
 | Question                               | When a group changes from one tableau to the next, the change can show the audience that time has passed in the story. | Wanneer 'n groep van een tableau na die volgende verander, kan die verandering vir die gehoor wys dat tyd in die storie verbygegaan het. |
 | Answer                                 | True                                                                                                                   | Waar                                                                                                                                     |
 | Hint                                   | Think of two frozen pictures from different moments.                                                                   | Dink aan twee gevriesde prente van verskillende oomblikke.                                                                               |
-| Why (after answering)                  | True. Each tableau is a different moment, so moving to a new one can show that time has moved on.                      | Waar. Elke tableau is 'n ander oomblik, so om na 'n nuwe een te skuif, kan wys dat tyd verbygegaan het.                                  |
+| Why (after answering)                  | True. Each tableau is a different moment, so moving to a new one can show that time has moved on.                      | Waar. Elke tableau is 'n ander oomblik, dus kan dit wys dat tyd verbygegaan het wanneer julle na 'n nuwe een skuif.                      |
 | Mix-up if false: DRAMA_TABLEAU_READING | Reads a tableau only as a picture of bodies, not for the moment or meaning it shows.                                   | Lees 'n tableau net as 'n prent van liggame, nie vir die oomblik of betekenis wat dit wys nie.                                           |
 
 ## CADRAMA-G7-T1-01-04
@@ -443,13 +443,13 @@ Note: Grade 7 Creative Arts: Drama (Stage 38e). Theory only (Stage 38 flag 4: mu
 
 ### CADRAMA-G7-T1-01-05-Q8: True or false
 
-|                                    | English                                                                                                                                       | Afrikaans                                                                                                                                  |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Question                           | A character who starts a scene sitting on the floor and ends it standing on a box can show that the character is gaining confidence or power. | 'n Karakter wat 'n toneel op die vloer sittend begin en dit op 'n kissie staande eindig, kan wys dat die karakter selfvertroue of mag kry. |
-| Answer                             | True                                                                                                                                          | Waar                                                                                                                                       |
-| Hint                               | Think about what moving from low to high can suggest.                                                                                         | Dink aan wat dit kan beteken om van laag na hoog te beweeg.                                                                                |
-| Why (after answering)              | True. Changing levels during a scene can show a change in the character, such as growing confidence or power.                                 | Waar. Om vlakke tydens 'n toneel te verander, kan 'n verandering in die karakter wys, soos groeiende selfvertroue of mag.                  |
-| Mix-up if false: DRAMA_SPACE_TERMS | Mixes up how actors use stage space: levels, proximity, focus points and where the audience sits.                                             | Verwar hoe akteurs die verhoogruimte gebruik: vlakke, nabyheid, fokuspunte en waar die gehoor sit.                                         |
+|                                    | English                                                                                                                                       | Afrikaans                                                                                                                                           |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                           | A character who starts a scene sitting on the floor and ends it standing on a box can show that the character is gaining confidence or power. | 'n Karakter wat aan die begin van 'n toneel op die vloer sit en aan die einde op 'n kissie staan, kan wys dat die karakter selfvertroue of mag kry. |
+| Answer                             | True                                                                                                                                          | Waar                                                                                                                                                |
+| Hint                               | Think about what moving from low to high can suggest.                                                                                         | Dink aan wat dit kan beteken om van laag na hoog te beweeg.                                                                                         |
+| Why (after answering)              | True. Changing levels during a scene can show a change in the character, such as growing confidence or power.                                 | Waar. Om vlakke tydens 'n toneel te verander, kan 'n verandering in die karakter wys, soos groeiende selfvertroue of mag.                           |
+| Mix-up if false: DRAMA_SPACE_TERMS | Mixes up how actors use stage space: levels, proximity, focus points and where the audience sits.                                             | Verwar hoe akteurs die verhoogruimte gebruik: vlakke, nabyheid, fokuspunte en waar die gehoor sit.                                                  |
 
 ## CADRAMA-G7-T1-02-01
 
@@ -474,7 +474,7 @@ Note: Grade 7 Creative Arts: Drama (Stage 38e). Theory only (Stage 38 flag 4: mu
 
 |                       | English                                                              | Afrikaans                                                           |
 | --------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Question              | Which are performing careers?                                        | Watter is uitvoerende beroepe?                                      |
+| Question              | Which are performing careers?                                        | Watter van hierdie is uitvoerende beroepe?                          |
 | Option a ✔            | Actor                                                                | Akteur                                                              |
 | Option b ✔            | Singer                                                               | Sanger                                                              |
 | Option c              | Accountant                                                           | Rekenmeester                                                        |
@@ -728,7 +728,7 @@ Note: Grade 7 Creative Arts: Drama (Stage 38e). Theory only (Stage 38 flag 4: mu
 | Option d                         | script                                                                                                          | teks                                                                                                       |
 | Answer                           | space                                                                                                           | ruimte                                                                                                     |
 | Hint                             | Each drama element answers a different question about a performance.                                            | Elke drama-element beantwoord 'n ander vraag oor 'n opvoering.                                             |
-| Why (after answering)            | The hall is where the performance happens, so it is the space.                                                  | Die saal is waar die opvoering plaasvind, so dit is die ruimte.                                            |
+| Why (after answering)            | The hall is where the performance happens, so it is the space.                                                  | Die saal is waar die opvoering plaasvind, dus is dit die ruimte.                                           |
 | Mix-up if a: DRAMA_ELEMENT_MIXUP | Mixes up story elements such as character, setting, time, conflict and moral.                                   | Verwar storie-elemente soos karakter, agtergrond, tyd, konflik en sedeles.                                 |
 | Mix-up if c: DRAMA_ELEMENT_MIXUP | Mixes up story elements such as character, setting, time, conflict and moral.                                   | Verwar storie-elemente soos karakter, agtergrond, tyd, konflik en sedeles.                                 |
 | Mix-up if d: DRAMA_ELEMENT_MIXUP | Mixes up story elements such as character, setting, time, conflict and moral.                                   | Verwar storie-elemente soos karakter, agtergrond, tyd, konflik en sedeles.                                 |
@@ -765,27 +765,27 @@ Note: Grade 7 Creative Arts: Drama (Stage 38e). Theory only (Stage 38 flag 4: mu
 
 ### CADRAMA-G7-T3-01-02-Q7: True or false
 
-|                                      | English                                                                                                       | Afrikaans                                                                                                                              |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                             | In an improvised drama, the actors make up much of what they say and do, instead of learning a full script.   | In 'n geïmproviseerde drama maak die akteurs baie van wat hulle sê en doen self op, in plaas daarvan om 'n volledige teks te leer.     |
-| Answer                               | True                                                                                                          | Waar                                                                                                                                   |
-| Hint                                 | Think about what 'improvise' means.                                                                           | Dink aan wat 'improviseer' beteken.                                                                                                    |
-| Why (after answering)                | True. To improvise is to make it up as you go, so improvised drama does not start from a full written script. | Waar. Om te improviseer is om dit op te maak terwyl jy aangaan, so geïmproviseerde drama begin nie met 'n volledige geskrewe teks nie. |
-| Mix-up if false: DRAMA_ELEMENT_MIXUP | Mixes up story elements such as character, setting, time, conflict and moral.                                 | Verwar storie-elemente soos karakter, agtergrond, tyd, konflik en sedeles.                                                             |
+|                                      | English                                                                                                       | Afrikaans                                                                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                             | In an improvised drama, the actors make up much of what they say and do, instead of learning a full script.   | In 'n geïmproviseerde drama maak die akteurs baie van wat hulle sê en doen self op, in plaas daarvan om 'n volledige teks te leer.      |
+| Answer                               | True                                                                                                          | Waar                                                                                                                                    |
+| Hint                                 | Think about what 'improvise' means.                                                                           | Dink aan wat 'improviseer' beteken.                                                                                                     |
+| Why (after answering)                | True. To improvise is to make it up as you go, so improvised drama does not start from a full written script. | Waar. Om te improviseer is om dit op te maak terwyl jy aangaan, dus begin geïmproviseerde drama nie met 'n volledige geskrewe teks nie. |
+| Mix-up if false: DRAMA_ELEMENT_MIXUP | Mixes up story elements such as character, setting, time, conflict and moral.                                 | Verwar storie-elemente soos karakter, agtergrond, tyd, konflik en sedeles.                                                              |
 
 ### CADRAMA-G7-T3-01-02-Q8: Best explanation
 
-|                                  | English                                                                                                                           | Afrikaans                                                                                                                           |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Question                         | Why do actors in an improvised drama need to stay aware of the audience?                                                          | Hoekom moet akteurs in 'n geïmproviseerde drama bewus bly van die gehoor?                                                           |
-| Option a ✔                       | So they can be seen and heard, and can react to the audience                                                                      | Sodat hulle gesien en gehoor word, en op die gehoor kan reageer                                                                     |
-| Option b                         | Because the audience writes the script for the actors                                                                             | Omdat die gehoor die teks vir die akteurs skryf                                                                                     |
-| Option c                         | Because the audience must join the actors on stage in every drama                                                                 | Omdat die gehoor by elke drama saam met die akteurs op die verhoog moet kom                                                         |
-| Answer                           | So they can be seen and heard, and can react to the audience                                                                      | Sodat hulle gesien en gehoor word, en op die gehoor kan reageer                                                                     |
-| Hint                             | Think about seeing, hearing and reacting.                                                                                         | Dink aan sien, hoor en reageer.                                                                                                     |
-| Why (after answering)            | Actors need the audience to see and hear them, and they adjust to how the audience responds, for example by pausing for laughter. | Akteurs het nodig dat die gehoor hulle sien en hoor, en hulle pas aan by hoe die gehoor reageer, byvoorbeeld deur vir gelag te wag. |
-| Mix-up if b: DRAMA_ELEMENT_MIXUP | Mixes up story elements such as character, setting, time, conflict and moral.                                                     | Verwar storie-elemente soos karakter, agtergrond, tyd, konflik en sedeles.                                                          |
-| Mix-up if c: DRAMA_AUDIENCE_LINK | Does not yet see how actors and audience affect each other during a performance.                                                  | Sien nog nie hoe akteurs en gehoor mekaar tydens 'n opvoering beïnvloed nie.                                                        |
+|                                  | English                                                                                                                           | Afrikaans                                                                                                                          |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | Why do actors in an improvised drama need to stay aware of the audience?                                                          | Hoekom moet akteurs in 'n geïmproviseerde drama bewus bly van die gehoor?                                                          |
+| Option a ✔                       | So they can be seen and heard, and can react to the audience                                                                      | Sodat hulle gesien en gehoor word, en op die gehoor kan reageer                                                                    |
+| Option b                         | Because the audience writes the script for the actors                                                                             | Omdat die gehoor die teks vir die akteurs skryf                                                                                    |
+| Option c                         | Because the audience must join the actors on stage in every drama                                                                 | Omdat die gehoor by elke drama saam met die akteurs op die verhoog moet kom                                                        |
+| Answer                           | So they can be seen and heard, and can react to the audience                                                                      | Sodat hulle gesien en gehoor word, en op die gehoor kan reageer                                                                    |
+| Hint                             | Think about seeing, hearing and reacting.                                                                                         | Dink aan sien, hoor en reageer.                                                                                                    |
+| Why (after answering)            | Actors need the audience to see and hear them, and they adjust to how the audience responds, for example by pausing for laughter. | Die gehoor moet die akteurs kan sien en hoor, en die akteurs pas aan by hoe die gehoor reageer, byvoorbeeld deur vir gelag te wag. |
+| Mix-up if b: DRAMA_ELEMENT_MIXUP | Mixes up story elements such as character, setting, time, conflict and moral.                                                     | Verwar storie-elemente soos karakter, agtergrond, tyd, konflik en sedeles.                                                         |
+| Mix-up if c: DRAMA_AUDIENCE_LINK | Does not yet see how actors and audience affect each other during a performance.                                                  | Sien nog nie hoe akteurs en gehoor mekaar tydens 'n opvoering beïnvloed nie.                                                       |
 
 ## CADRAMA-G7-T3-01-03
 
@@ -923,7 +923,7 @@ The gap is shown as `___`.
 
 |                       | English                                                                    | Afrikaans                                                                |
 | --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Question              | Which are special effects?                                                 | Watter is spesiale effekte?                                              |
+| Question              | Which are special effects?                                                 | Watter van hierdie is spesiale effekte?                                  |
 | Option a ✔            | Thunder sound                                                              | Donderklank                                                              |
 | Option b ✔            | Smoke from a smoke machine                                                 | Rook uit 'n rookmasjien                                                  |
 | Option c              | An actor's name                                                            | 'n Akteur se naam                                                        |
@@ -1029,16 +1029,16 @@ The gap is shown as `___`.
 
 ### CADRAMA-G7-T3-01-05-Q2: Choose all that apply
 
-|                       | English                                                  | Afrikaans                                                   |
-| --------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
-| Question              | Which can be added to an improvised drama?               | Watter kan by 'n geïmproviseerde drama gevoeg word?         |
-| Option a ✔            | Music or accompaniment                                   | Musiek of begeleiding                                       |
-| Option b ✔            | Movement or choreography                                 | Beweging of choreografie                                    |
-| Option c ✔            | Chants                                                   | Dreunsange                                                  |
-| Option d              | A maths test                                             | 'n Wiskundetoets                                            |
-| Answer                | Music or accompaniment, Movement or choreography, Chants | Musiek of begeleiding, Beweging of choreografie, Dreunsange |
-| Hint                  | What helps tell the story on stage?                      | Wat help om die storie op die verhoog te vertel?            |
-| Why (after answering) | Music, movement and chants make a drama richer.          | Musiek, beweging en spreekkore maak 'n drama ryker.         |
+|                       | English                                                  | Afrikaans                                                       |
+| --------------------- | -------------------------------------------------------- | --------------------------------------------------------------- |
+| Question              | Which can be added to an improvised drama?               | Watter van hierdie kan by 'n geïmproviseerde drama gevoeg word? |
+| Option a ✔            | Music or accompaniment                                   | Musiek of begeleiding                                           |
+| Option b ✔            | Movement or choreography                                 | Beweging of choreografie                                        |
+| Option c ✔            | Chants                                                   | Dreunsange                                                      |
+| Option d              | A maths test                                             | 'n Wiskundetoets                                                |
+| Answer                | Music or accompaniment, Movement or choreography, Chants | Musiek of begeleiding, Beweging of choreografie, Dreunsange     |
+| Hint                  | What helps tell the story on stage?                      | Wat help om die storie op die verhoog te vertel?                |
+| Why (after answering) | Music, movement and chants make a drama richer.          | Musiek, beweging en dreunsange maak 'n drama ryker.             |
 
 ### CADRAMA-G7-T3-01-05-Q3: True or false
 
@@ -1584,16 +1584,16 @@ The gap is shown as `___`.
 
 ### CADRAMA-G7-T4-01-04-Q1: Choose all that apply
 
-|                       | English                                                             | Afrikaans                                                         |
-| --------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Question              | Which are ways actors show a character with the body?               | Watter is maniere waarop akteurs 'n karakter met die liggaam wys? |
-| Option a ✔            | Facial expression                                                   | Gesigsuitdrukking                                                 |
-| Option b ✔            | Body language                                                       | Lyftaal                                                           |
-| Option c ✔            | Eye contact                                                         | Oogkontak                                                         |
-| Option d              | The programme's price                                               | Die program se prys                                               |
-| Answer                | Facial expression, Body language, Eye contact                       | Gesigsuitdrukking, Lyftaal, Oogkontak                             |
-| Hint                  | What can the audience see?                                          | Wat kan die gehoor sien?                                          |
-| Why (after answering) | Body language, faces and eye contact are physical characterisation. | Lyftaal, gesigte en oogkontak is fisiese karakterisering.         |
+|                       | English                                                             | Afrikaans                                                                     |
+| --------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Question              | Which are ways actors show a character with the body?               | Watter van hierdie is maniere waarop akteurs 'n karakter met die liggaam wys? |
+| Option a ✔            | Facial expression                                                   | Gesigsuitdrukking                                                             |
+| Option b ✔            | Body language                                                       | Lyftaal                                                                       |
+| Option c ✔            | Eye contact                                                         | Oogkontak                                                                     |
+| Option d              | The programme's price                                               | Die program se prys                                                           |
+| Answer                | Facial expression, Body language, Eye contact                       | Gesigsuitdrukking, Lyftaal, Oogkontak                                         |
+| Hint                  | What can the audience see?                                          | Wat kan die gehoor sien?                                                      |
+| Why (after answering) | Body language, faces and eye contact are physical characterisation. | Lyftaal, gesigte en oogkontak is fisiese karakterisering.                     |
 
 ### CADRAMA-G7-T4-01-04-Q2: Match
 
@@ -1668,7 +1668,7 @@ The gap is shown as `___`.
 
 |                       | English                                                                                                                      | Afrikaans                                                                                                                     |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Question              | Which help a storyteller keep the audience involved?                                                                         | Watter help 'n verteller om die gehoor betrokke te hou?                                                                       |
+| Question              | Which help a storyteller keep the audience involved?                                                                         | Watter van hierdie help 'n verteller om die gehoor betrokke te hou?                                                           |
 | Option a ✔            | Looking at different parts of the audience                                                                                   | Na verskillende dele van die gehoor kyk                                                                                       |
 | Option b ✔            | Using gestures that match the words                                                                                          | Gebare gebruik wat by die woorde pas                                                                                          |
 | Option c              | Turning their back for most of the story                                                                                     | Die grootste deel van die storie met die rug na die gehoor staan                                                              |
