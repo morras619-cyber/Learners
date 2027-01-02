@@ -71,6 +71,11 @@ per issue; whoever changes an item updates its labels. Register:
   version of Wraggies.
 - **`main`** is the public production application. Nothing is promoted to `main` or publicly
   deployed without the founder's release authorisation.
+- **Vercel deploys `integration` and `main` only** (founder, 1 January 2027, FD-0132, permanent). Every
+  other branch: no deployment, full GitHub checks. Push freely, but before pushing to an old branch
+  make sure it has `integration`'s `vercel.json`. A testing branch is deployed only with the
+  founder's explicit approval. Approved updates go first; never pay to get past a limit. Details:
+  `docs/deployment-safety.md`, section 12.
 - No history rewriting, no force-push, no branch deletion without separate founder approval.
 - Workflow: **Define → Develop → Verify → Correct → Review → Integrate → Experience → Close.** A
   feature is complete only when it is integrated, verified and reachable through normal app
