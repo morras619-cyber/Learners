@@ -24,7 +24,7 @@ founder's view is `docs/founder/dashboard.md`; record every new founder decision
 
 The roadmap in `PROJECT_STATUS.md` and the approved LE1 to LE9 programme (#67) and improved Brain
 (#51). The 18 December freeze list is replaced (FD-0092): new games and photo homework stay
-paused, redesigns beyond the approved Sketchbook look stay out of scope. Unchanged: one existing
+paused, redesigns beyond the approved Soft Mint look (FD-0133) stay out of scope. Unchanged: one existing
 Brain (no competing learner profile, evidence system or engine), no paid runtime AI, and
 simulations are never proof of learning.
 
