@@ -1971,3 +1971,16 @@ they are next relied on.
 - **Founder:** "ChatGPT has independently approved commit 544b7d68995b92628b273f080c9cbe7cadfba037. I approve merging and deploying this exact version to our private integration preview. […] Keep both pilots and the shared learning step disabled. Production must remain untouched. Please avoid reopening previously accepted work unless a genuine regression or significant educational issue is discovered."
 - **Also asked:** preserve the recovery point, verify the website and shared database afterwards, send the website link and a fresh Expo Go link, and continue the diagnostic teaching work (IDT), the step-by-step teaching, the usability corrections and the shared learning step with ChatGPT.
 - **Scope:** private preview only. Content version `d9332ea8…` unchanged, no migration. Recovery point `0647958be78a17e39678bd17f490a97fcda53230`.
+
+### FD-0139 · Parent Dashboard: fully Afrikaans, clearer right and wrong, more attractive results
+
+- **Date:** 2 January 2027. **Issue:** #190.
+- **Status:** Requested. The founder approves the proposal before anything is deployed.
+- **Founder, after testing the Afrikaans Parent Dashboard:** no English on Afrikaans parent screens ("words like Maths test should not appear in English"); "check marks for correct answers", "cross marks for wrong answers"; "more polished and parent-friendly" result cards, hierarchy, colour and spacing; "do not rely only on colour. Use icons plus text". "Bring me a proposed improvement for approval before deploying it."
+- **Not changed by this:** marks, evidence rules, thresholds or stored data.
+
+### FD-0140 · Afrikaans language quality across the whole of Wraggies
+
+- **Date:** 2 January 2027.
+- **Status:** Requested and authorised as a review and improvement. Deployment, and any new content version, still need the founder's approval.
+- **Founder:** "conduct a comprehensive review of the Afrikaans wording throughout Wraggies, not just the Parent Dashboard. Avoid unnatural terminology such as “die toep”. Use “Wraggies” wherever appropriate. The Afrikaans must sound natural, professional and familiar to South African parents and learners, rather than like directly translated English. Review grammar, spelling, sentence structure, educational terminology and consistency across the website and mobile app. Use age-appropriate Afrikaans for learners and professional, accessible Afrikaans for parents. This should be a comprehensive language-quality improvement, not simply a correction of the examples I identified. Preserve the intended educational meaning and marking safeguards."
