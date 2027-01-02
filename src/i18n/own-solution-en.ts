@@ -8,6 +8,42 @@ const list = (xs: S[], last: S) =>
 const and = (xs: S[]) => list(xs, "and");
 const or = (xs: S[]) => list(xs, "or");
 
+/** "{n} rows" in a lesson, where there is only one of them. */
+const ONE: Record<string, string> = {
+  rows: "row",
+  groups: "group",
+  parts: "part",
+  boxes: "box",
+  jumps: "jump",
+  tens: "ten",
+  ones: "one",
+  units: "unit",
+  hundreds: "hundred",
+  thousands: "thousand",
+  children: "child",
+  packs: "pack",
+  bags: "bag",
+  rounds: "round",
+  pieces: "piece",
+  steps: "step",
+  times: "time",
+};
+const MANY = new RegExp(
+  `(?<![\\d,/][ \\u00a0\\u2009]?)1 ((?:equal |full |more |whole )?)(${Object.keys(ONE).join("|")})\\b( are| fall)?`,
+  "g",
+);
+const oneOf = (t: string): string =>
+  t
+    .replace(
+      MANY,
+      (_, kind: string, word: string, verb?: string) =>
+        `1 ${kind}${ONE[word]}${verb ? { " are": " is", " fall": " falls" }[verb] : ""}`,
+    )
+    .replace(/([Tt])here are 1 (?=equal group|hundred:)/g, "$1here is 1 ")
+    .replace(/(?<![\d,][ \u00a0\u2009]?)1 are left/g, "1 is left")
+    .replace(/(?<![\d,][ \u00a0\u2009]?)1 go in/g, "1 goes in")
+    .replace(/(?<![\d,][ \u00a0\u2009]?)(1 group of \d+) make/g, "$1 makes");
+
 export const ownSolutionEn = {
   primes: {
     // What is asked
@@ -120,6 +156,24 @@ export const ownSolutionEn = {
     fitsMeans: "fits = nothing left over",
     endsIn: (d: S) => `ends in ${d}`,
     miss: (ps: S) => `Do not fit: ${ps}`,
+  },
+  /** A lesson of the kind, with the child's own numbers (own-solution/from-lesson.ts). */
+  lesson: {
+    oneOf,
+    filled: (sum: S) => `Now it says: ${sum}.`,
+    sameFirst: (n: S) => `Both numbers are ${n}. Start on one of them.`,
+    oneTen: "Look only at the bundle. 1 ten makes 10.",
+    squarePair: (sum: S, a: S) => `${sum}. So ${a} is a factor.`,
+    so: (sum: S) => `So ${sum}.`,
+    soCheck: (sum: S, back: S, first: S) =>
+      `So ${sum}. Check: ${back}. That is the ${first} we started with.`,
+    simpler: (k: S, sum: S) => `Divide the top and the bottom by ${k}: ${sum}.`,
+    lookAtBoth: "Put the two numbers under each other, and compare them.",
+    sameCount: (n: S) => `Count to ${n}, and count to ${n} again. You stop at the same number.`,
+    sameDigits: "Go from left to right. In every place the two digits are the same.",
+    // A new question or the next one follows, so this must not read as if the child stops here.
+    bothWays: (a: S) =>
+      `Both ways give ${a}. You can also look at this with a grown-up or your teacher.`,
   },
 };
 export type OwnSolutionMessages = typeof ownSolutionEn;

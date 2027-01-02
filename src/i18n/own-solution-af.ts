@@ -6,6 +6,32 @@ const list = (xs: string[], last: string) =>
 const en = (xs: string[]) => list(xs, "en");
 const of = (xs: string[]) => list(xs, "of");
 
+/** "{n} rye" in 'n les, waar daar net een is. */
+const EEN: Record<string, string> = {
+  rye: "ry",
+  groepe: "groep",
+  dele: "deel",
+  bokse: "boks",
+  spronge: "sprong",
+  tiene: "tien",
+  ene: "een",
+  eenhede: "eenheid",
+  honderde: "honderd",
+  duisende: "duisend",
+  kinders: "kind",
+  pakke: "pak",
+  sakkies: "sakkie",
+  rondes: "ronde",
+  stukke: "stuk",
+  treë: "tree",
+};
+const BAIE = new RegExp(
+  `(?<![\\d,/][ \\u00a0\\u2009]?)1 ((?:gelyke |vol |heel )?)(${Object.keys(EEN).join("|")})(?![\\p{L}])`,
+  "gu",
+);
+const oneOf = (t: string): string =>
+  t.replace(BAIE, (_, kind: string, word: string) => `1 ${kind}${EEN[word]}`);
+
 export const ownSolutionAf: OwnSolutionMessages = {
   primes: {
     asked: (n) =>
@@ -108,5 +134,21 @@ export const ownSolutionAf: OwnSolutionMessages = {
     fitsMeans: "pas = niks bly oor nie",
     endsIn: (d) => `eindig op ${d}`,
     miss: (ps) => `Pas nie: ${ps}`,
+  },
+  lesson: {
+    oneOf,
+    filled: (sum) => `Nou staan daar: ${sum}.`,
+    sameFirst: (n) => `Albei getalle is ${n}. Begin op een van hulle.`,
+    oneTen: "Kyk net na die bondel. 1 tien maak 10.",
+    squarePair: (sum, a) => `${sum}. Dus is ${a} 'n faktor.`,
+    so: (sum) => `Dus is ${sum}.`,
+    soCheck: (sum, back, first) =>
+      `Dus is ${sum}. Toets: ${back}. Dit is die ${first} waarmee ons begin het.`,
+    simpler: (k, sum) => `Deel die boonste en die onderste getal deur ${k}: ${sum}.`,
+    lookAtBoth: "Sit die twee getalle onder mekaar, en vergelyk hulle.",
+    sameCount: (n) => `Tel tot ${n}, en tel weer tot ${n}. Jy stop by dieselfde getal.`,
+    sameDigits: "Gaan van links na regs. In elke plek is die twee syfers dieselfde.",
+    bothWays: (a) =>
+      `Albei maniere gee ${a}. Jy kan ook saam met 'n grootmens of jou onderwyser hierna kyk.`,
   },
 };

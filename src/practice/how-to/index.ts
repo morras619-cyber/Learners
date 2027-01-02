@@ -240,6 +240,17 @@ const spelled = (x: HowTo): HowTo =>
     JSON.stringify(x).replace(/(een|vier|vyf|ses|agt|tien|elf|twaalf)-uur/gi, "$1uur"),
   ) as HowTo;
 
+/**
+ * The same lesson with the child's own numbers, for when the question is finished. Each way without
+ * its last step ("Now you"), which only makes sense for another example. Null where the maker cannot
+ * take these numbers. Whether it is right and can be read is checked by own-solution/from-lesson.ts.
+ */
+export function howToOwn(templateKey: string, s: Omit<Setting, "exact">): HowTo | null {
+  const x = Object.hasOwn(DRAFTS, templateKey) ? DRAFTS[templateKey]({ ...s, exact: true }) : null;
+  const way = (steps: DoStep[]) => calm(withSums(steps).slice(0, -1));
+  return x && spelled({ ...x, steps: way(x.steps), another: way(x.another) });
+}
+
 /** The draft lesson for this kind of question, or null: then the template's own lesson is used. */
 export function howToLesson(templateKey: string, s: Setting): HowTo | null {
   const make = Object.hasOwn(DRAFTS, templateKey) ? DRAFTS[templateKey] : null;

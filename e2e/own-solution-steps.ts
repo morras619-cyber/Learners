@@ -61,6 +61,7 @@ export const faultsOn = (solution: Locator): Promise<string[]> =>
           const box = d.querySelector("[data-testid=solution-scene]")?.getBoundingClientRect();
           // A step with only words has no picture.
           for (const t of box ? d.querySelectorAll("[data-testid=solution-scene] text") : []) {
+            if (!t.textContent) continue;
             const r = t.getBoundingClientRect();
             const past = [box!.left - r.left, box!.top - r.top, r.right - box!.right];
             if (Math.max(...past, r.bottom - box!.bottom) > 5)

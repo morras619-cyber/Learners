@@ -289,6 +289,7 @@ export async function ownQuestionSteps<T extends HasTutor>(
     where: { id: slot.questionId },
     select: {
       templateKey: true,
+      params: true,
       objective: { select: { topic: { select: { grade: { select: { number: true } } } } } },
     },
   });
@@ -306,14 +307,23 @@ export async function ownQuestionSteps<T extends HasTutor>(
         )
       : null;
   const told = why ? { ...shown, workedStep: why.workedStep } : shown;
+  const h = howToMessagesFor(plan?.language);
   const solved =
     done && prompt && answer !== undefined && s?.kind === "practice" && !plan?.noHints
       ? ownSolution(
           done.key,
-          { prompt, answer: String(answer) },
-          { grade, m, h: howToMessagesFor(plan?.language) },
+          {
+            prompt,
+            answer: String(answer),
+            choices: done.q.choices,
+            visual: done.q.visual,
+            says: done.q.facts?.kind === "steps" ? done.q.facts.steps.map((x) => x.say) : [],
+            params: question.params,
+          },
+          { grade, m, h },
         )
       : null;
+  const ones = grade <= 3 ? { onesHeading: h.onesLetter } : {};
   if (solved) {
     const { steps, another, wayFrom } = solved;
     return {
@@ -323,6 +333,7 @@ export async function ownQuestionSteps<T extends HasTutor>(
       wayFrom,
       handsOn: { grade, ask: false },
       solved: true,
+      ...ones,
     };
   }
   if (!told.tutor) return told;
@@ -333,8 +344,7 @@ export async function ownQuestionSteps<T extends HasTutor>(
     handsOn: { grade, ask: false },
   };
   if (question.templateKey !== "order-numbers") return acting;
-  const h = howToMessagesFor(plan?.language);
   const inOrder = orderOwn(numbersIn(shown.correctAnswer), { grade, m, h });
   if (!inOrder) return acting;
-  return { ...acting, tutor: inOrder, ...(grade <= 3 ? { onesHeading: h.onesLetter } : {}) };
+  return { ...acting, tutor: inOrder, ...ones };
 }

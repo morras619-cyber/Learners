@@ -24,6 +24,11 @@ export type Setting = {
   rng: Rng;
   m: Messages;
   h: HowToMessages;
+  /**
+   * The question is finished, and this is its worked solution: the maker uses the child's own numbers
+   * and no others (src/practice/own-solution/from-lesson.ts). Never set while the answer is a secret.
+   */
+  exact?: boolean;
 };
 /** The child's grade and words: enough to say something about their own question. */
 export type Words = Pick<Setting, "grade" | "m" | "h">;
@@ -110,4 +115,7 @@ export function search<T>(make: () => T | null, tries = 400): T | null {
   }
   return null;
 }
+/** The numbers of the lesson: the child's own for a worked solution, else drawn ones that fit. */
+export const ownOr = <T>(s: Setting, own: () => T | null, drawn: () => T | null): T | null =>
+  s.exact ? own() : search(drawn);
 export { f };
