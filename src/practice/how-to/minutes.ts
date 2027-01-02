@@ -6,7 +6,7 @@
  */
 import { randomInt } from "../numbers";
 import type { Scene } from "../tutor";
-import { f, say, search } from "./kit";
+import { f, say, search, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { drawn, openJumps, point, words2, yours } from "./kit-2";
 import type { DoStep } from "./act";
@@ -37,23 +37,27 @@ export function howToTimeInterval(s: Setting): HowTo | null {
       Math.min(1, Math.floor((b - a) / 60)),
     ].join();
   const own = shape(times[0], times[1]);
-  const found = search(() => {
-    const a = 5 * randomInt(s.rng, 84, 120); // 07:00 to 10:00
-    const b = a + 5 * randomInt(s.rng, 1, 35);
-    const full = Math.ceil(a / 60) * 60;
-    const said = [b - a, full - a, b % 60, a % 60, (b - a) % 60, ((b - a) % 60) / 5];
-    const k = 60 * Math.max(0, Math.floor(b / 60) - full / 60);
-    const stops = [k, k + full - a, 60 * Math.floor((b - a) / 60)];
-    return b <= 12 * 60 + 55 &&
-      b - a >= 10 &&
-      // One full hour says 60 in every example with a full hour in it: shorter, past the hour.
-      (mine === 60
-        ? b - a < 60 && b % 60 > 0 && shape(a, b).startsWith("false,false,false,false")
-        : shape(a, b) === own) &&
-      ![...said, ...stops].includes(mine)
-      ? { a, b }
-      : null;
-  });
+  const found = ownOr(
+    s,
+    () => ({ a: times[0], b: times[1] }),
+    () => {
+      const a = 5 * randomInt(s.rng, 84, 120); // 07:00 to 10:00
+      const b = a + 5 * randomInt(s.rng, 1, 35);
+      const full = Math.ceil(a / 60) * 60;
+      const said = [b - a, full - a, b % 60, a % 60, (b - a) % 60, ((b - a) % 60) / 5];
+      const k = 60 * Math.max(0, Math.floor(b / 60) - full / 60);
+      const stops = [k, k + full - a, 60 * Math.floor((b - a) / 60)];
+      return b <= 12 * 60 + 55 &&
+        b - a >= 10 &&
+        // One full hour says 60 in every example with a full hour in it: shorter, past the hour.
+        (mine === 60
+          ? b - a < 60 && b % 60 > 0 && shape(a, b).startsWith("false,false,false,false")
+          : shape(a, b) === own) &&
+        ![...said, ...stops].includes(mine)
+        ? { a, b }
+        : null;
+    },
+  );
   if (!found) return null;
   const { a, b } = found;
   const long = b - a;

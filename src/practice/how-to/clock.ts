@@ -7,7 +7,7 @@
 import { pick, randomInt } from "../numbers";
 import type { Scene } from "../tutor";
 import type { DoStep, Pic } from "./act";
-import { f, line, say, search, upTo } from "./kit";
+import { f, line, say, search, upTo, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { drawn, point, ruler, words2, yours } from "./kit-2";
 
@@ -45,10 +45,12 @@ export function readTime(s: Setting): (Time & { digits: boolean }) | null {
 function withWords(s: Setting, own: Time & { digits: boolean }): HowTo {
   const w = words2(s).clock;
   const t: Time = {
-    h: pick(
-      s.rng,
-      upTo(1, 11).filter((h) => h !== own.h),
-    ),
+    h: s.exact
+      ? own.h
+      : pick(
+          s.rng,
+          upTo(1, 11).filter((h) => h !== own.h),
+        ),
     min: own.min,
   };
   const [h, next] = [f(t.h), f(hour12(t.h + 1))];
@@ -88,16 +90,20 @@ export function howToReadClock(s: Setting): HowTo | null {
   const right = own.min % 15 === 0;
   const late = own.min >= 35;
   const single = own.min % 5 !== 0;
-  const t = search(() => {
-    if (right) {
-      const [h, min] = [randomInt(s.rng, 1, 11), pick(s.rng, [15, 30, 45])];
-      return h !== own.h && min !== own.min ? { h, min } : null;
-    }
-    const five = 5 * (late ? randomInt(s.rng, 7, 11) : randomInt(s.rng, 1, 5));
-    const min = five + (single ? randomInt(s.rng, 2, 4) : 0);
-    const h = randomInt(s.rng, 1, 11);
-    return h !== own.h && min !== own.min && min % 15 !== 0 ? { h, min } : null;
-  });
+  const t = ownOr(
+    s,
+    (): Time => own,
+    () => {
+      if (right) {
+        const [h, min] = [randomInt(s.rng, 1, 11), pick(s.rng, [15, 30, 45])];
+        return h !== own.h && min !== own.min ? { h, min } : null;
+      }
+      const five = 5 * (late ? randomInt(s.rng, 7, 11) : randomInt(s.rng, 1, 5));
+      const min = five + (single ? randomInt(s.rng, 2, 4) : 0);
+      const h = randomInt(s.rng, 1, 11);
+      return h !== own.h && min !== own.min && min % 15 !== 0 ? { h, min } : null;
+    },
+  );
   if (!t) return null;
   const [h, next] = [f(t.h), f(hour12(t.h + 1))];
   const five = Math.floor(t.min / 5) * 5;
@@ -181,14 +187,21 @@ export function howToTimePassed(s: Setting): HowTo | null {
   const said = (x: number) => q.clockWords(time(x).h, time(x).min);
   const crosses = own.start < 26 && own.start + own.length >= 26;
   // The same halves as the child's party; 1 to 3 full rounds, more than half an hour.
-  const picked = search(() => {
-    const full = randomInt(s.rng, own.length % 2 ? 1 : 2, 3);
-    const length = 2 * full + (own.length % 2);
-    const start = 2 * randomInt(s.rng, 1, 12) + (own.start % 2);
-    const ok =
-      length !== own.length && start !== own.start && start + length >= 26 === crosses && full > 0;
-    return ok ? { start, length } : null;
-  });
+  const picked = ownOr(
+    s,
+    () => own,
+    () => {
+      const full = randomInt(s.rng, own.length % 2 ? 1 : 2, 3);
+      const length = 2 * full + (own.length % 2);
+      const start = 2 * randomInt(s.rng, 1, 12) + (own.start % 2);
+      const ok =
+        length !== own.length &&
+        start !== own.start &&
+        start + length >= 26 === crosses &&
+        full > 0;
+      return ok ? { start, length } : null;
+    },
+  );
   if (!picked) return null;
   const { start, length } = picked;
   const full = Math.floor(length / 2);

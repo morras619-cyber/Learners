@@ -22,7 +22,7 @@ import {
   type Part,
   type P,
 } from "./draw";
-import { numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
+import { numbersIn, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { words4 } from "./kit-4";
 
@@ -83,7 +83,9 @@ export function howToFractionOf(s: Setting): HowTo | null {
   const ownWhole = numbersIn(own.prompt).at(-1)!;
   const max = p.max ?? 40;
   const small = ownWhole / ownD <= 10 || p.words;
-  const found = search(() => {
+  const ownParts = () =>
+    ownWhole > 0 && ownWhole % ownD === 0 ? { n: ownN, d: ownD, one: ownWhole / ownD } : null;
+  const found = ownOr(s, ownParts, () => {
     const d = pick(
       rng,
       list.filter((x) => x <= 8 && (ownN === 1 || x > 2)),
@@ -161,23 +163,27 @@ export function howToFractionOf(s: Setting): HowTo | null {
       prompt: m.mq.fractionOfNumber(name, W),
       answer: String(n * one),
       steps,
-      another: [
-        show(w.deal(W, D), deal),
-        show(w.dealt(O, unit), upToLit(deal, one), { tap: w.tapDeal }),
-        show(
-          n > 1
-            ? w.groups(
-                N,
-                `${upTo(1, n)
-                  .map(() => O)
-                  .join(" + ")} = ${A}`,
-              )
-            : w.oneGroup(O),
-          upToLit(deal, one + 1),
-          { tap: w.tapRing(N) },
-        ),
-        show(w.yoursDeal),
-      ],
+      // A box holds six, one under the other, and the pile four rows of twelve.
+      another:
+        one > 6 || whole > 48
+          ? []
+          : [
+              show(w.deal(W, D), deal),
+              show(w.dealt(O, unit), upToLit(deal, one), { tap: w.tapDeal }),
+              show(
+                n > 1
+                  ? w.groups(
+                      N,
+                      `${upTo(1, n)
+                        .map(() => O)
+                        .join(" + ")} = ${A}`,
+                    )
+                  : w.oneGroup(O),
+                upToLit(deal, one + 1),
+                { tap: w.tapRing(N) },
+              ),
+              show(w.yoursDeal),
+            ],
     };
   }
   // An easy amount in every part first; then share what is left.
@@ -209,24 +215,27 @@ export function howToFractionOf(s: Setting): HowTo | null {
     prompt: m.mq.fractionOfNumber(name, W),
     answer: String(n * one),
     steps,
-    another: [
-      show(w.easyFirst(D), easy),
-      show(
-        w.easyDone(f(tens), `${D} × ${f(tens)} = ${f(d * tens)}`, f(rest), f(ones)),
-        upToLit(easy, 2),
-        {
-          tap: w.tapEasy,
-        },
-      ),
-      show(
-        n > 1
-          ? w.easyTake(N, `${f(n * tens)} + ${f(n * ones)} = ${A}`)
-          : w.easyOne(`${f(tens)} + ${f(ones)} = ${A}`),
-        upToLit(easy, 3),
-        { tap: w.tapEasyTake(N) },
-      ),
-      show(w.yoursEasy),
-    ],
+    // 20 in every part is easy already: nothing is left to share.
+    another: !ones
+      ? []
+      : [
+          show(w.easyFirst(D), easy),
+          show(
+            w.easyDone(f(tens), `${D} × ${f(tens)} = ${f(d * tens)}`, f(rest), f(ones)),
+            upToLit(easy, 2),
+            {
+              tap: w.tapEasy,
+            },
+          ),
+          show(
+            n > 1
+              ? w.easyTake(N, `${f(n * tens)} + ${f(n * ones)} = ${A}`)
+              : w.easyOne(`${f(tens)} + ${f(ones)} = ${A}`),
+            upToLit(easy, 3),
+            { tap: w.tapEasyTake(N) },
+          ),
+          show(w.yoursEasy),
+        ],
   };
 }
 
@@ -240,7 +249,21 @@ export function howToEquivalent(s: Setting): HowTo | null {
   if (!x && !p.words) return null;
   const topAsked = !x || x[3] === "□";
   const list = p.words ? [2, 3, 4] : listOf(s).filter((d) => d <= 8);
-  const found = search(() => {
+  const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  const inWords = (n: number, d: number, k: number) =>
+    m.mq.fillBox(`${capital(m.mq.fractionName(n, d))} = □ ${m.mq.fractionPlural(d * k)}`);
+  const ownParts = () => {
+    const all = x
+      ? [{ n: +x[1], d: +x[2], k: topAsked ? +x[4] / +x[2] : +x[3] / +x[1] }]
+      : list.flatMap((d) => upTo(1, d - 1).map((n) => ({ n, d, k: 2 })));
+    return (
+      all.find(
+        ({ n, d, k }) =>
+          Number.isInteger(k) && k > 1 && d * k <= 36 && (x || own.prompt === inWords(n, d, k)),
+      ) ?? null
+    );
+  };
+  const found = ownOr(s, ownParts, () => {
     const d = pick(rng, list);
     const n = randomInt(rng, 1, d - 1);
     const k = p.words ? 2 : randomInt(rng, 2, Math.min(5, Math.max(3, p.maxFactor ?? 4)));
@@ -260,7 +283,6 @@ export function howToEquivalent(s: Setting): HowTo | null {
   const [a, b] = p.words
     ? [m.mq.fractionName(n, d), m.mq.fractionName(n * k, d * k)]
     : [fr(n, d), fr(n * k, d * k)];
-  const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   const equal = capital(`${a} = ${b}`);
   const kind = p.words ? m.mq.fractionPlural(d * k) : "";
 
@@ -434,7 +456,13 @@ export function howToCompareFractions(s: Setting): HowTo | null {
   const units = !same && mine.every(([n]) => n === 1);
   const half = (a: Frac, b: Frac) => (size(a) - 0.5) * (size(b) - 0.5) <= 0 && size(a) !== size(b);
   const list = listOf(s).filter((d) => d <= 12);
-  const found = search((): [Frac, Frac] | null => {
+  const ownPair = (): [Frac, Frac] | null => {
+    // The bigger parts stand on top: they are the ones that are cut.
+    const [a, b] = same || units ? mine : [...mine].sort((p, q) => p[1] - q[1]);
+    const fits = same || units || b[1] % a[1] === 0;
+    return fits && size(a) !== size(b) ? [a, b] : null;
+  };
+  const found = ownOr(s, ownPair, (): [Frac, Frac] | null => {
     const d1 = pick(rng, list);
     let pair: [Frac, Frac];
     if (same) {
@@ -703,7 +731,9 @@ function timesWhole(s: Setting, [ownK, ownN, ownD]: number[]): HowTo | null {
       return null;
     return { n, d, k, t };
   };
-  const found = search(make(true)) ?? search(make(false));
+  const found = s.exact
+    ? { n: ownN, d: ownD, k: ownK, t: ownK * ownN }
+    : (search(make(true)) ?? search(make(false)));
   if (!found) return null;
   const { n, d, k, t } = found;
   const [N, K, T] = [n, k, t].map(f);
@@ -791,12 +821,16 @@ function partOfPart(s: Setting, [ownA, ownB, ownC, ownE]: number[]): HowTo | nul
   const w = words4(s).times;
   const list = listOf(s).filter((d) => d <= 6);
   const simpler = gcd(ownA * ownC, ownB * ownE) > 1;
-  const found = search(() => {
-    const [b, e] = [pick(rng, list), pick(rng, list)];
-    const [a, c] = [randomInt(rng, 1, b - 1), randomInt(rng, 1, e - 1)];
-    if (b * e > 24 || b === e || a * c === 1 || fr(a, b) === fr(ownA, ownB)) return null;
-    return gcd(a * c, b * e) > 1 === simpler ? { a, b, c, e } : null;
-  });
+  const found = ownOr(
+    s,
+    () => ({ a: ownA, b: ownB, c: ownC, e: ownE }),
+    () => {
+      const [b, e] = [pick(rng, list), pick(rng, list)];
+      const [a, c] = [randomInt(rng, 1, b - 1), randomInt(rng, 1, e - 1)];
+      if (b * e > 24 || b === e || a * c === 1 || fr(a, b) === fr(ownA, ownB)) return null;
+      return gcd(a * c, b * e) > 1 === simpler ? { a, b, c, e } : null;
+    },
+  );
   if (!found) return null;
   const { a, b, c, e } = found;
   const [A, B, C, E] = [a, b, c, e].map(f);
@@ -882,14 +916,20 @@ function partOfPart(s: Setting, [ownA, ownB, ownC, ownE]: number[]): HowTo | nul
       ...(simple ? [show(simple, upToLit(grid, 1 + a))] : []),
       show(w.yoursPart),
     ],
-    another: [
-      show(w.onePiece(second, fr(1, e), B), strip),
-      show(w.howSmall(`${E} × ${B} = ${f(all)}`, fr(1, all)), upToLit(strip, 1), { tap: w.tapCut }),
-      show(w.fromEach(C, A, `${C} × ${A} = ${f(taken)}`, done), upToLit(strip, 1 + c), {
-        tap: w.tapFrom(A),
-      }),
-      ...(simple ? [show(simple, upToLit(strip, 1 + c))] : []),
-      show(w.yoursPiece),
-    ],
+    // More than 40 pieces in one strip cannot be told apart.
+    another:
+      all > 40
+        ? []
+        : [
+            show(w.onePiece(second, fr(1, e), B), strip),
+            show(w.howSmall(`${E} × ${B} = ${f(all)}`, fr(1, all)), upToLit(strip, 1), {
+              tap: w.tapCut,
+            }),
+            show(w.fromEach(C, A, `${C} × ${A} = ${f(taken)}`, done), upToLit(strip, 1 + c), {
+              tap: w.tapFrom(A),
+            }),
+            ...(simple ? [show(simple, upToLit(strip, 1 + c))] : []),
+            show(w.yoursPiece),
+          ],
   };
 }

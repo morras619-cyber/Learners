@@ -20,6 +20,7 @@ import {
   tok,
   track,
   upTo,
+  ownOr,
 } from "./kit";
 import type { DoStep } from "./act";
 import type { HowTo, Setting } from "./kit";
@@ -41,42 +42,46 @@ function pickPair(s: Setting, own: number[]): { lo: number; hi: number } | null 
   const [low, high] = [Math.min(...own), Math.max(...own)];
   const max = biggest(s.params, 10);
   const { rng } = s;
-  return search(() => {
-    let lo: number;
-    let hi: number;
-    if (high <= 10) {
-      hi = randomInt(rng, 4, Math.min(7, max));
-      lo = randomInt(rng, 2, hi - 1);
-    } else {
-      const long = Math.min(4, digits(high));
-      const from = 10 ** (long - 1);
-      if (digits(low) < digits(high)) {
-        hi = randomInt(rng, from, Math.min(max, high <= 20 ? 19 : 4 * from - 1));
-        lo = randomInt(rng, Math.max(2, (from / 10) * 4), from - 1);
-        // The smaller one has the bigger digits: the trap "9 is more than 1".
-        if (Number(String(lo)[0]) <= Number(String(hi)[0])) return null;
+  return ownOr(
+    s,
+    () => (low < high ? { lo: low, hi: high } : null),
+    () => {
+      let lo: number;
+      let hi: number;
+      if (high <= 10) {
+        hi = randomInt(rng, 4, Math.min(7, max));
+        lo = randomInt(rng, 2, hi - 1);
       } else {
-        // Different in the child's own place; the places after it point the other way.
-        const at = low === high ? long - 1 : Math.min(sameFromLeft(low, high), long - 1);
-        const same = Array.from({ length: at }, (_, i) =>
-          high <= 20 && i === 0 ? 1 : randomInt(rng, 1, 9),
-        );
-        const d = randomInt(rng, 1, 5);
-        // Up to 400 (or 40) the first digits cannot lie three apart: 185 and 312.
-        const e = randomInt(rng, at === 0 && max < 6 * from ? d + 1 : d + 3, 9);
-        const rest = long - at - 1;
-        const build = (x: number, a: number, b: number) =>
-          Number(
-            [...same, x, ...Array.from({ length: rest }, () => randomInt(rng, a, b))].join(""),
+        const long = Math.min(4, digits(high));
+        const from = 10 ** (long - 1);
+        if (digits(low) < digits(high)) {
+          hi = randomInt(rng, from, Math.min(max, high <= 20 ? 19 : 4 * from - 1));
+          lo = randomInt(rng, Math.max(2, (from / 10) * 4), from - 1);
+          // The smaller one has the bigger digits: the trap "9 is more than 1".
+          if (Number(String(lo)[0]) <= Number(String(hi)[0])) return null;
+        } else {
+          // Different in the child's own place; the places after it point the other way.
+          const at = low === high ? long - 1 : Math.min(sameFromLeft(low, high), long - 1);
+          const same = Array.from({ length: at }, (_, i) =>
+            high <= 20 && i === 0 ? 1 : randomInt(rng, 1, 9),
           );
-        lo = build(d, 6, 9);
-        hi = build(e, 1, 4);
+          const d = randomInt(rng, 1, 5);
+          // Up to 400 (or 40) the first digits cannot lie three apart: 185 and 312.
+          const e = randomInt(rng, at === 0 && max < 6 * from ? d + 1 : d + 3, 9);
+          const rest = long - at - 1;
+          const build = (x: number, a: number, b: number) =>
+            Number(
+              [...same, x, ...Array.from({ length: rest }, () => randomInt(rng, a, b))].join(""),
+            );
+          lo = build(d, 6, 9);
+          hi = build(e, 1, 4);
+        }
       }
-    }
-    return hi <= max && lo < hi && !(own.includes(lo) && own.includes(hi)) && hi !== high
-      ? { lo, hi }
-      : null;
-  });
+      return hi <= max && lo < hi && !(own.includes(lo) && own.includes(hi)) && hi !== high
+        ? { lo, hi }
+        : null;
+    },
+  );
 }
 
 /** "Which number is bigger?" with two numbers in a picture: the same lesson, both ways again. */
@@ -103,7 +108,7 @@ export function howToCompare(s: Setting): HowTo | null {
   const picked = pickPair(s, own);
   if (!picked) return null;
   const { lo, hi } = picked;
-  const [a, b] = shuffle(s.rng, [lo, hi]);
+  const [a, b] = s.exact ? own : shuffle(s.rng, [lo, hi]);
   const both = [a, b];
   const signs = !s.own.prompt.includes("____");
   const { more, less } = s.m.mq.compareWord;
@@ -119,9 +124,10 @@ export function howToCompare(s: Setting): HowTo | null {
           [tok(`${f(lo)} is ${less} ${f(hi)}`)],
         ),
       );
+  const ownAnswer = signs ? (a > b ? ">" : "<") : a > b ? more : less;
   const out = (steps: DoStep[], another: DoStep[]): HowTo => ({
     prompt: c.prompt(f(a), f(b)),
-    answer: `${f(hi)} > ${f(lo)}`,
+    answer: s.exact ? ownAnswer : `${f(hi)} > ${f(lo)}`,
     steps,
     another,
   });
@@ -133,7 +139,8 @@ export function howToCompare(s: Setting): HowTo | null {
     before,
     ...ask(s.rng, question, f(hi), [[f(lo), tip]]),
   });
-  const all = upTo(0, hi);
+  // Only numbers up to 20 are counted out.
+  const all = upTo(0, Math.min(hi, 100));
   const count: DoStep[] = [
     say(c.countUp(f(a), f(b)), track(all, [])),
     decide(

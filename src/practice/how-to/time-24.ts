@@ -9,7 +9,7 @@
 import { randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { W, arrow, disc, drawn, open, text, type P, type Part } from "./draw";
-import { search, upTo, type HowTo, type Setting } from "./kit";
+import { search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words7 } from "./kit-7";
@@ -30,19 +30,23 @@ export function howToTime24(s: Setting): HowTo | null {
     ? upTo(0, 23).find((h) => s.own.prompt === mq.to24(twelve(h, Number(mm))))!
     : Number(hh);
   const part = partOf(own);
-  const t = search(() => {
-    const h =
-      part === "midnight"
-        ? 0
-        : part === "noon"
-          ? 12
-          : part === "morning"
-            ? randomInt(s.rng, own < 10 ? 2 : 10, own < 10 ? 9 : 11)
-            : randomInt(s.rng, 13, 23);
-    const mi = 5 * randomInt(s.rng, 1, 11);
-    // At 10 and 11 in the morning there is no other hour with the same number of digits.
-    return mi !== Number(mm) && (h !== own || part !== "later") ? { h, mi } : null;
-  });
+  const t = ownOr(
+    s,
+    () => ({ h: own, mi: Number(mm) }),
+    () => {
+      const h =
+        part === "midnight"
+          ? 0
+          : part === "noon"
+            ? 12
+            : part === "morning"
+              ? randomInt(s.rng, own < 10 ? 2 : 10, own < 10 ? 9 : 11)
+              : randomInt(s.rng, 13, 23);
+      const mi = 5 * randomInt(s.rng, 1, 11);
+      // At 10 and 11 in the morning there is no other hour with the same number of digits.
+      return mi !== Number(mm) && (h !== own || part !== "later") ? { h, mi } : null;
+    },
+  );
   if (!t) return null;
   const { h, mi } = t;
   const w = words7(s).time24;

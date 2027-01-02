@@ -9,7 +9,7 @@ import { randomInt } from "../numbers";
 import { placeShortOf } from "../place-names";
 import type { DoStep } from "./act";
 import { W, arrow, box, disc, drawn, open, ringBox, text, type P, type Part } from "./draw";
-import { f, numbersIn, placeNames, search, upTo, type HowTo, type Setting } from "./kit";
+import { f, numbersIn, placeNames, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { digits, likeNumber, stepOn, words6 } from "./kit-6";
 import { words7 } from "./kit-7";
@@ -32,16 +32,22 @@ export function howToRound(s: Setting): HowTo | null {
           (randomInt(s.rng, 1, 8) * 10 ** String(tops).length + tops) * unit +
           (own % unit === half ? half : randomInt(s.rng, half, unit - 1))
       : null;
-  const n = search(() => {
-    if (longer) return longer();
-    const x = likeNumber(s, own);
-    // Exactly in the middle only when the child's number is; the rest is any number.
-    const y =
-      own % unit === half ? x - (x % unit) + half : x - (x % unit) + randomInt(s.rng, 1, unit - 1);
-    return y !== own && shape(y) === shape(own) && String(y).length === String(own).length
-      ? y
-      : null;
-  });
+  const n = ownOr(
+    s,
+    () => own,
+    () => {
+      if (longer) return longer();
+      const x = likeNumber(s, own);
+      // Exactly in the middle only when the child's number is; the rest is any number.
+      const y =
+        own % unit === half
+          ? x - (x % unit) + half
+          : x - (x % unit) + randomInt(s.rng, 1, unit - 1);
+      return y !== own && shape(y) === shape(own) && String(y).length === String(own).length
+        ? y
+        : null;
+    },
+  );
   if (n === null) return null;
   const w = words7(s).round;
   const low = n - (n % unit);
@@ -100,6 +106,8 @@ export function howToRound(s: Setting): HowTo | null {
   const tenth = unit / 10;
   const near = tenth >= 1 ? n - (n % tenth || 0) : n;
   const steps: DoStep[] = [
+    // The question of the child: to the nearest what? The lesson says it in its own question.
+    ...(s.exact ? [go(w.countIn(f(unit), w.pair(f(low), f(high))), 0)] : []),
     go(w.between(f(n), f(low), f(high)), 0, {
       ...ask(s.rng, w.askBetween(f(n), f(unit)), w.pair(f(low), f(high)), [
         tenth > 1 && near > low
@@ -186,10 +194,11 @@ export function howToRound(s: Setting): HowTo | null {
 /** 70 to the nearest 10: there is nothing to round. */
 function alreadyRound(s: Setting, own: number, unit: number): HowTo | null {
   const w = words7(s).round;
-  const n = search(() => {
+  const like = () => {
     const x = Math.ceil(likeNumber(s, own) / unit) * unit;
     return x !== own && String(x).length === String(own).length ? x : null;
-  }, 40);
+  };
+  const n = s.exact ? own : search(like, 40);
   if (n === null) return null;
   const x = (v: number) => W / 2 + ((v - n) / unit) * 100;
   const go = stepOn(

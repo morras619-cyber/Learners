@@ -32,11 +32,19 @@ function wholesRuler(from: number, to: number, d: number, stops: Mixed[]): Scene
   };
 }
 
+/** The child's own two numbers with their answer, when nothing is left to simplify. */
+function ownMixed([a, b]: [Mixed, Mixed], add: boolean, over: boolean) {
+  const d = a.d;
+  const n = (add ? a.n + b.n : a.n - b.n) + (over ? (add ? -d : d) : 0);
+  const w = (add ? a.w + b.w : a.w - b.w) + (over ? (add ? 1 : -1) : 0);
+  return n < 1 || n >= d || w < 0 || gcd(n, d) !== 1 ? null : { a, b, answer: { w, n, d } };
+}
+
 /** Mixed numbers where nothing is opened or swapped: 4 2/5 − 1 1/5. Wholes and pieces apart. */
 export function mixedLesson(s: Setting, own: [Mixed, Mixed], add: boolean): HowTo | null {
   const { fraction: h, wholes: w } = s.h;
   const { fractionPlural: many, fractionPartName: one } = s.m.mq;
-  const picked = search(() => {
+  const like = () => {
     const d = pick(s.rng, [3, 4, 5, 6, 8]);
     const [n1, n2] = [randomInt(s.rng, 1, d - 1), randomInt(s.rng, 1, d - 1)];
     const w2 = own[1].w > 0 ? randomInt(s.rng, 1, 2) : 0;
@@ -48,7 +56,8 @@ export function mixedLesson(s: Setting, own: [Mixed, Mixed], add: boolean): HowT
     if ([s.own.answer, ...(s.own.choices ?? [])].some((c) => c.replace(/ /g, "\u00a0") === shown))
       return null;
     return { a: { w: w1, n: n1, d }, b: { w: w2, n: n2, d }, answer };
-  }, 1500);
+  };
+  const picked = s.exact ? ownMixed(own, add, false) : search(like, 1500);
   if (!picked) return null;
   const { a, b, answer } = picked;
   const d = a.d;
@@ -57,7 +66,8 @@ export function mixedLesson(s: Setting, own: [Mixed, Mixed], add: boolean): HowT
   const sum = `${mix(a)} ${op} ${mix(b)}`;
   const wholeSum = `${f(a.w)} ${op} ${f(b.w)} = ${f(answer.w)}`;
   const on: Mixed = { ...a, w: answer.w };
-  const [from, to] = [0, Math.max(a.w, answer.w) + 1];
+  // The child's own wholes can be far from 0: then the line starts near them.
+  const [from, to] = [s.exact ? Math.min(a.w, answer.w) : 0, Math.max(a.w, answer.w) + 1];
   const ruler = (...stops: Mixed[]) => wholesRuler(from, to, d, stops);
   const yours = (text: string) => say(text, line(s.own.prompt));
   return {
@@ -94,7 +104,7 @@ export function wholesLesson(s: Setting, own: [Mixed, Mixed], add: boolean): How
   const h = s.h.wholes;
   const mixed = own.some((x) => x.w > 0);
   const { fractionPlural: many, fractionPartName: one } = s.m.mq;
-  const picked = search(() => {
+  const like = () => {
     const d = pick(s.rng, [3, 4, 5, 6, 8]);
     const [n1, n2] = [randomInt(s.rng, 1, d - 1), randomInt(s.rng, 1, d - 1)];
     const w2 = own[1].w > 0 ? randomInt(s.rng, 1, 2) : 0;
@@ -107,7 +117,8 @@ export function wholesLesson(s: Setting, own: [Mixed, Mixed], add: boolean): How
     if ([s.own.answer, ...(s.own.choices ?? [])].some((c) => c.replace(/ /g, "\u00a0") === shown))
       return null;
     return { a: { w: w1, n: n1, d }, b: { w: w2, n: n2, d }, answer };
-  }, 1500);
+  };
+  const picked = s.exact ? ownMixed(own, add, true) : search(like, 1500);
   if (!picked) return null;
   const { a, b, answer } = picked;
   const d = a.d;
@@ -160,6 +171,7 @@ export function wholesLesson(s: Setting, own: [Mixed, Mixed], add: boolean): How
   const first: Mixed = { w: b.w + 1, n: 0, d };
   const second: Mixed = { w: a.w, n: 0, d };
   const between = a.w - b.w - 1;
+  const jumpSum = [`${gap}/${d}`, ...(between > 0 ? [f(between)] : []), `${a.n}/${d}`].join(" + ");
   const steps: Step[] = [
     say(h.notEnough(pieces(b.n), pieces(a.n), a.n === 1), line(sum)),
     say(h.openWhole(pieces(d), pieces(open)), strips(d, a.n)),
@@ -177,12 +189,11 @@ export function wholesLesson(s: Setting, own: [Mixed, Mixed], add: boolean): How
     another: [
       say(h.upFrom(mix(b), mix(a)), ruler(b)),
       say(h.toWhole(pieces(gap), f(first.w)), ruler(b, first)),
-      say(h.onWholes(f(between), between === 1, f(second.w)), ruler(first, second)),
+      ...(between > 0
+        ? [say(h.onWholes(f(between), between === 1, f(second.w)), ruler(first, second))]
+        : []),
       say(h.lastJump(pieces(a.n), mix(a)), ruler(second, a)),
-      say(
-        h.jumpsMake(`${gap}/${d} + ${f(between)} + ${a.n}/${d} = ${mix(answer)}`),
-        line(`${gap}/${d} + ${f(between)} + ${a.n}/${d} = ${mix(answer)}`),
-      ),
+      say(h.jumpsMake(`${jumpSum} = ${mix(answer)}`), line(`${jumpSum} = ${mix(answer)}`)),
       yours(h.yoursUp),
     ],
   };

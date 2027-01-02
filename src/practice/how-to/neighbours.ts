@@ -4,7 +4,7 @@
  */
 import { randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
-import { biggest, f, jumps, line, list, say, search, sticks, track, upTo } from "./kit";
+import { biggest, f, jumps, line, list, say, search, sticks, track, upTo, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 
 type Ask = "after" | "before" | "between" | "more" | "less";
@@ -27,6 +27,8 @@ function readAsk(s: Setting, max: number): { ask: Ask; n: number; k: number } | 
 
 /** The same thing with sticks: put some with it, or take some away. */
 function withSticks(s: Setting, n: number, k: number, answer: number): Step[] {
+  // Nobody makes 360 out of 36 bundles.
+  if (Math.max(n, answer) > 99) return [];
   const h = s.h.near;
   const parts = (x: number) => h.tensOnes(Math.floor(x / 10), x % 10);
   const start = say(h.make(f(n), parts(n)), sticks(n));
@@ -99,10 +101,11 @@ export function howToNeighbours(s: Setting): HowTo | null {
     return ok ? { n, a } : null;
   };
   const ownPasses = passes(ask === "between" ? own.n - 1 : own.n, ownAnswer);
-  const picked = search(find(true)) ?? (pastHundred ? null : search(find(false)));
+  const other = () => search(find(true)) ?? (pastHundred ? null : search(find(false)));
+  const picked = s.exact ? { n: own.n, a: ownAnswer } : other();
   if (!picked) return null;
   const { n, a } = picked;
-  const mine = Number(s.own.answer);
+  const mine = s.exact ? -1 : Number(s.own.answer);
   /** Numbers next to each other around n, stopping before the child's own answer. */
   const around = (down: number, up: number): number[] => {
     let [from, to] = [n, n];

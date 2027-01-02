@@ -8,7 +8,7 @@ import { pick, randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { W, arrow, box, disc, drawn, open, path, text, type P, type Part } from "./draw";
 import { mix, type Mixed } from "./fractions-wholes";
-import { cap, f, search, type HowTo, type Setting } from "./kit";
+import { cap, f, search, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { stepOn, words6 } from "./kit-6";
 import { under } from "./under";
@@ -59,7 +59,16 @@ export function howToMixedUnlike(s: Setting, own: [Mixed, Mixed], add: boolean):
   const parts = p.n / p.d + (add ? 1 : -1) * (q.n / q.d);
   const crosses = add ? parts > 1 - 1e-9 : parts < 1e-9;
   const wholeLeft = p.w - q.w - (crosses ? 1 : 0) > 0;
-  const x = search<Sum>(() => {
+  const ownSum = (): Sum | null => {
+    const d = (p.d * q.d) / gcd(p.d, q.d);
+    const [x, y] = [(p.n * d) / p.d, (q.n * d) / q.d];
+    const n = (add ? x + y : x - y) + (crosses ? (add ? -d : d) : 0);
+    const w = p.w + (add ? q.w : -q.w) + (crosses ? (add ? 1 : -1) : 0);
+    // Nothing left to simplify, and pieces that have a name.
+    if (n <= 0 || n >= d || w < 0 || gcd(n, d) > 1 || !words6(s).unlike.piece[d]) return null;
+    return { a: p, b: q, d, x, y, crosses, out: { w, n, d } };
+  };
+  const drawnSum = (): Sum | null => {
     const pair = pick(s.rng, related ? RELATED : OTHER);
     const [d1, d2] = randomInt(s.rng, 0, 1) ? pair : [pair[1], pair[0]];
     const d = (d1 * d2) / gcd(d1, d2);
@@ -85,12 +94,15 @@ export function howToMixedUnlike(s: Setting, own: [Mixed, Mixed], add: boolean):
     )
       return null;
     return { a, b, d, x: t1, y: t2, crosses, out };
-  }, 3000);
+  };
+  const x = s.exact ? ownSum() : search(drawnSum, 3000);
   if (!x) return null;
+  // Five whole bars fit next to each other.
+  const fits = (add ? Math.max(x.out.w, x.a.w + x.b.w) : x.a.w) <= 5;
   return {
     prompt: `${mix(x.a)} ${add ? "+" : "−"} ${mix(x.b)} = ?`,
     answer: mix(x.out),
-    steps: apart(s, x, add),
+    steps: fits ? apart(s, x, add) : [],
     another: crosses && !add ? countUp(s, x) : inPieces(s, x, add),
   };
 }

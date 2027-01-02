@@ -23,21 +23,31 @@ export function howToAfterComma(s: Setting): HowTo | null {
   const places = own[2].length;
   const w = words13(s).comma;
   // Every digit once: "the 4" is then one digit. No 0, for the second way writes zeros.
-  const all = shuffle(s.rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 2 + places);
+  const all = s.exact
+    ? [...own[1], ...own[2]].map(Number)
+    : shuffle(s.rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 2 + places);
+  /** How many digits stand in front of the comma. */
+  const front = s.exact ? own[1].length : 2;
   const units = Number(all.join(""));
-  const dgt = all[2 + at];
-  if (own[2][at] === String(dgt)) return null;
+  const dgt = all[front + at];
+  if (!s.exact && own[2][at] === String(dgt)) return null;
   const value = (p: number) => shortDecimal(dgt * 10 ** (places - 1 - p), places);
   const [number, D, answer] = [decimal(units, places), f(dgt), value(at)];
-  const zeros = `${all.map((x, i) => (i === 2 + at ? x : 0)).join("")}`.replace(/^(\d\d)/, "$1,");
+  const zeros = `${all.map((x, i) => (i === front + at ? x : 0)).join("")}`.replace(
+    new RegExp(`^(\\d{${front}})`),
+    "$1,",
+  );
   const named = upTo(0, Math.max(1, places - 1)).map((p) => mq.decimalPlace(p));
   const order = named.join(", ");
 
-  const col = 58;
+  const col = Math.min(58, 320 / all.length);
   const left = 170 - (all.length * col + 16) / 2;
-  const x = (i: number) => left + (i + 0.5) * col + (i > 1 ? 16 : 0);
-  const comma = left + 2 * col + 8;
-  const heads = ["10", "1", "1/10", "1/100", "1/1000"].slice(0, all.length);
+  const x = (i: number) => left + (i + 0.5) * col + (i >= front ? 16 : 0);
+  const comma = left + front * col + 8;
+  const heads = [
+    ...upTo(1, front).map((i) => String(10 ** (front - i))),
+    ...["1/10", "1/100", "1/1000"].slice(0, places),
+  ];
   const n = all.length;
   const columns = stepOn(
     drawn(
@@ -48,7 +58,7 @@ export function howToAfterComma(s: Setting): HowTo | null {
         ...all.map((_, i) => box("pale", x(i) - col / 2 + 3, 54, col - 6, 56)),
         text([comma, 96], ",", 40),
         ...all.map((digit, i): Part => text([x(i), 82], f(digit), 34, { from: i + 1 })),
-        ringBox(x(2 + at) - col / 2, 48, col, 68, { from: n + 1 }),
+        ringBox(x(front + at) - col / 2, 48, col, 68, { from: n + 1 }),
       ],
       { taps: upTo(0, n).map((i): P => [x(Math.min(i, n - 1)), 82]) },
     ),
@@ -60,7 +70,7 @@ export function howToAfterComma(s: Setting): HowTo | null {
       [
         text([comma, 54], ",", 44),
         ...all.flatMap((digit, i): Part[] =>
-          i === 2 + at
+          i === front + at
             ? [text([x(i), 40], f(digit), 40, { ink: "lit" })]
             : [
                 text([x(i), 40], f(digit), 40, { to: 0 }),

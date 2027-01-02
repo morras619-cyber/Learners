@@ -21,10 +21,11 @@ const MAX_WORDS = 20;
 const MAX_STEPS = 10;
 
 const plain = (t: string) => t.replace(/[\u00a0\u2009]/g, " ");
-/** "1 250" and "1250" are the same answer. */
+/** "1 250" and "1250" are the same answer, and so are "agt-uur" and "agtuur" (the right spelling). */
 const bareOf = (t: string) =>
   plain(t)
     .replace(/(?<=\d) (?=\d)/g, "")
+    .replace(/(?<=[a-z])-uur$/, "uur")
     .trim();
 export const sameAnswer = (a: string, b: string) => bareOf(a) === bareOf(b);
 
@@ -145,7 +146,14 @@ const BACK: Record<string, string> = { "+": "−", "−": "+", "×": "÷", "÷":
 
 /** Everything a way says and shows. */
 const shownIn = (steps: DoStep[]) =>
-  steps.flatMap((s) => [s.say, JSON.stringify(s.scene), ...printedIn(pictureOf(s))]).join(" | ");
+  steps
+    .flatMap((s) => {
+      const pic = pictureOf(s);
+      // The times under a line of minutes.
+      const under = pic.kind === "jumps" ? (pic.notes ?? []) : [];
+      return [s.say, JSON.stringify(s.scene), ...printedIn(pic), ...under];
+    })
+    .join(" | ");
 
 export function fromLesson(kind: string, q: Finished, words: Words): Solution | null {
   const { grade, m, h } = words;
@@ -174,7 +182,7 @@ export function fromLesson(kind: string, q: Finished, words: Words): Solution | 
   const second = good[1];
   return {
     steps: first,
-    ...(second && { another: [...second, say(t.bothWays(nice(q.answer)), line(nice(q.answer)))] }),
+    ...(second && { another: [...second, say(t.bothWays(nice(x.answer)), line(nice(x.answer)))] }),
   };
 
   /** The whole sum at the end, and a check the other way round where the question is one sum. */

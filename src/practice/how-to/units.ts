@@ -10,7 +10,18 @@ import { UNITS } from "@/homework/kinds";
 import { pick, randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { W, box, drawn, text, type P, type Part } from "./draw";
-import { f, jumps, line, numbersIn, say, search, upTo, type HowTo, type Setting } from "./kit";
+import {
+  f,
+  jumps,
+  line,
+  numbersIn,
+  say,
+  search,
+  upTo,
+  type HowTo,
+  type Setting,
+  ownOr,
+} from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words7 } from "./kit-7";
@@ -42,20 +53,25 @@ export function howToUnits(s: Setting): HowTo | null {
   const k = down ? own.whole : own.whole / per;
   if (!Number.isInteger(k)) return null;
   const { big, small } = unit;
-  const made = search(() => {
-    const x =
-      k < 10
-        ? randomInt(s.rng, 2, 6)
-        : k % 10 === 0
-          ? 10 * randomInt(s.rng, 2, 9)
-          : randomInt(s.rng, 11, k > 20 ? 99 : 19);
-    return x === k || (k >= 10 && k % 10 !== 0 && x % 10 === 0) ? null : x;
-  });
+  const made = ownOr(
+    s,
+    () => k,
+    () => {
+      const x =
+        k < 10
+          ? randomInt(s.rng, 2, 6)
+          : k % 10 === 0
+            ? 10 * randomInt(s.rng, 2, 9)
+            : randomInt(s.rng, 11, k > 20 ? 99 : 19);
+      return x === k || (k >= 10 && k % 10 !== 0 && x % 10 === 0) ? null : x;
+    },
+  );
   if (made === null) return null;
   const w = words7(s).units;
   const bigs = (n: number) => `${f(n)} ${big}`;
   const smalls = (n: number) => `${f(n)} ${small}`;
-  const stops = made <= 6 ? upTo(0, made) : [0, 10, made];
+  const few = made <= 10;
+  const stops = made <= 6 ? upTo(0, made) : few ? [0, 1, made] : [0, 10, made];
   const both = (shown: number): DoStep["draw"] => ({
     ...(jumps(stops, shown, true) as Extract<ReturnType<typeof jumps>, { kind: "jumps" }>),
     notes: stops.map((n, i) => (i <= shown ? f(n * per) : "")),
@@ -75,11 +91,9 @@ export function howToUnits(s: Setting): HowTo | null {
     answer: f(down ? made * per : made),
     steps: [
       // Ten jumps at once: then the first one is only written down.
-      made <= 6
-        ? picture(w.one(bigs(1), smalls(per)), 1)
-        : say(w.one(bigs(1), smalls(per)), line(one)),
+      few ? picture(w.one(bigs(1), smalls(per)), 1) : say(w.one(bigs(1), smalls(per)), line(one)),
       picture(
-        made <= 6
+        few
           ? w.onTo(bigs(made), smalls(made * per))
           : w.tenFirst(bigs(10), smalls(10 * per), bigs(made), smalls(made * per)),
         last,
@@ -109,17 +123,21 @@ function withPart(
   const fits = allowed.filter((q) => per % q === 0);
   const halving = fits.filter((q) => q % 5 > 0 && (own.n > 1 || q !== own.d));
   const from = own.d % 4 === 0 && halving.length ? halving : fits;
-  const x = search(() => {
-    const d = pick(s.rng, from);
-    const n = own.n === 1 ? 1 : randomInt(s.rng, 2, Math.max(2, d - 1));
-    const whole = own.whole
-      ? randomInt(s.rng, own.whole < 10 ? 2 : 10, own.whole < 10 ? 9 : 19)
-      : 0;
-    const y = { whole, n, d };
-    return n < d && simple(n, d) && !(n === own.n && d === own.d) && total(y) !== total(own)
-      ? y
-      : null;
-  });
+  const x = ownOr(
+    s,
+    () => own,
+    () => {
+      const d = pick(s.rng, from);
+      const n = own.n === 1 ? 1 : randomInt(s.rng, 2, Math.max(2, d - 1));
+      const whole = own.whole
+        ? randomInt(s.rng, own.whole < 10 ? 2 : 10, own.whole < 10 ? 9 : 19)
+        : 0;
+      const y = { whole, n, d };
+      return n < d && simple(n, d) && !(n === own.n && d === own.d) && total(y) !== total(own)
+        ? y
+        : null;
+    },
+  );
   if (!x) return null;
   const { whole, n, d } = x;
   const each = per / d;

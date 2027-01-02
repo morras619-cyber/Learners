@@ -7,7 +7,7 @@
 import { asksHcf } from "@/i18n/kabv-terms";
 import { formatNumber as f, pick, randomInt } from "../numbers";
 import { box, drawn, open, ringBox, text, upToLit, type Drawn, type Part } from "./draw";
-import { numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
+import { numbersIn, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words8 } from "./kit-8";
@@ -109,7 +109,10 @@ function lowest(s: Setting): HowTo | null {
   const mine = numbersIn(s.own.prompt);
   // 6 and 18: the bigger number is a multiple of the smaller one, as in the child's own question.
   const inside = isInside(mine);
-  const picked = search(() => {
+  const [low1, high1] = [Math.min(...mine), Math.max(...mine)];
+  const ownLow = Number(s.own.answer.replace(/\D/g, ""));
+  const ownPair = () => (low1 < high1 ? { a: low1, b: high1, low: ownLow } : null);
+  const picked = ownOr(s, ownPair, () => {
     const g = randomInt(s.rng, inside ? 4 : 2, inside ? 12 : 6);
     const [x, y] = pick(s.rng, inside ? INSIDE : APART);
     return g * x * y <= 72 ? { a: g * x, b: g * y, low: g * x * y } : null;
@@ -154,18 +157,21 @@ function lowest(s: Setting): HowTo | null {
     ),
     show(long ? w.yoursLong : w.yoursLcm),
   ];
-  const byPrimes = [
-    at(w.apart(`${A} = ${times(c.pa)}`, `${B} = ${times(c.pb)}`), 0),
-    at(w.matched(times(c.both)), 1, { tap: w.tapMatch }),
-    at(w.lcmIs(`${times(c.all)} = ${L}`), 2, {
-      before: upToLit(c.d, 1),
-      ...ask(s.rng, w.askLcm, times(c.all), [
-        [times([...c.all, ...c.both].sort((p, q) => p - q)), w.sharedTwice],
-        [times(c.both), w.onlyShared],
-      ]),
-    }),
-    show(w.yoursPrimesLcm),
-  ];
+  // Nothing is shared by 4 and 9: then there is nothing to match.
+  const byPrimes = !c.both.length
+    ? []
+    : [
+        at(w.apart(`${A} = ${times(c.pa)}`, `${B} = ${times(c.pb)}`), 0),
+        at(w.matched(times(c.both)), 1, { tap: w.tapMatch }),
+        at(w.lcmIs(`${times(c.all)} = ${L}`), 2, {
+          before: upToLit(c.d, 1),
+          ...ask(s.rng, w.askLcm, times(c.all), [
+            [times([...c.all, ...c.both].sort((p, q) => p - q)), w.sharedTwice],
+            [times(c.both), w.onlyShared],
+          ]),
+        }),
+        show(w.yoursPrimesLcm),
+      ];
   return {
     prompt: s.m.mq.lcmOf(A, B),
     answer: L,
@@ -201,8 +207,12 @@ function ribbons(a: number, b: number, small: number, big: number, alt: string):
 
 function highest(s: Setting): HowTo | null {
   const w = words8(s).common;
-  const inside = isInside(numbersIn(s.own.prompt));
-  const picked = search(() => {
+  const mine = numbersIn(s.own.prompt).sort((p, q) => p - q);
+  const inside = isInside(mine);
+  const ownH = Number(s.own.answer);
+  const ownPair = () =>
+    ownH > 1 && mine[0] < mine[1] ? { h: ownH, a: mine[0], b: mine[1] } : null;
+  const picked = ownOr(s, ownPair, () => {
     const h = pick(s.rng, [4, 6, 8, 9, 10, 12]);
     const [x, y] = pick(s.rng, inside ? INSIDE : APART);
     return h * y <= 60 ? { h, a: h * x, b: h * y } : null;
@@ -212,10 +222,11 @@ function highest(s: Setting): HowTo | null {
   const small = primesOf(h)[0];
   const [A, B, H, P] = [a, b, h, small].map(f);
   // Longer, but it fits into one of the two only.
-  const wrong = pick(
-    s.rng,
-    upTo(h + 1, inside ? b : a).filter((q) => (a % q === 0) !== (b % q === 0)),
-  );
+  const wrong =
+    pick(
+      s.rng,
+      upTo(h + 1, inside ? b : a).filter((q) => (a % q === 0) !== (b % q === 0)),
+    ) ?? h + 1;
   const [one, other] = a % wrong === 0 ? [a, b] : [b, a];
   const fits = (n: number, p: number) => `${f(n)} ÷ ${f(p)} = ${f(n / p)}`;
   const on = stepOn(ribbons(a, b, small, h, w.altRibbons(`${A} cm`, `${B} cm`)));
@@ -226,7 +237,8 @@ function highest(s: Setting): HowTo | null {
     answer: H,
     steps: [
       on(w.ribbons(A, B), 0),
-      on(w.cut(P, fits(a, small), fits(b, small)), 2, { tap: w.tapCut(P) }),
+      // A prime number has no smaller pieces to try first.
+      ...(small < h ? [on(w.cut(P, fits(a, small), fits(b, small)), 2, { tap: w.tapCut(P) })] : []),
       on(w.longest(H, fits(a, h), fits(b, h)), 3, {
         ...ask(s.rng, w.askLongest, `${H} cm`, [
           [`${P} cm`, w.longerFits(P)],

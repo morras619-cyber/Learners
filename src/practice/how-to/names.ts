@@ -20,6 +20,7 @@ import {
   tok,
   track,
   upTo,
+  ownOr,
 } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { blocks, bundles, chart, digitsOf, partsOf, point, starRows, words2, yours } from "./kit-2";
@@ -44,10 +45,14 @@ export function howToNames(s: Setting): HowTo | null {
   const { toWords } = own;
   const parts = (n: number) => place.parts(digitsOf(n).h, digitsOf(n).t, digitsOf(n).o);
   const pickN = (ok: (n: number) => boolean, from: number, to: number) =>
-    search(() => {
-      const n = randomInt(s.rng, from, Math.min(max, to));
-      return n !== own.n && ok(n) ? n : null;
-    });
+    ownOr(
+      s,
+      () => own.n,
+      () => {
+        const n = randomInt(s.rng, from, Math.min(max, to));
+        return n !== own.n && ok(n) ? n : null;
+      },
+    );
   const out = (n: number, steps: Step[], another: Step[]): HowTo => ({
     prompt: toWords ? s.m.mq.nameOf(f(n)) : s.m.mq.numberFor(name(n)),
     answer: toWords ? name(n) : f(n),

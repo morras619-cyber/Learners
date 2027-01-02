@@ -7,7 +7,7 @@
 import { pick } from "../numbers";
 import type { Scene } from "../tutor";
 import { gcd } from "@/diagnosis/fractions";
-import { f, numbersIn, say, search, upTo } from "./kit";
+import { f, numbersIn, say, search, upTo, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { drawn as onTop, point, words2, yours } from "./kit-2";
 import { box, drawn, open, text, upToLit } from "./draw";
@@ -45,7 +45,9 @@ export function howToPercent(s: Setting): HowTo | null {
   const mine = Number(s.own.answer);
   const [n, d] = [p / gcd(p, 100), 100 / gcd(p, 100)];
   const at = (pc: number, amount: number) => (amount * pc) / 100;
-  const amount = search(() => {
+  const ownWhole = () =>
+    [100 / d, ...path.via].every((v) => Number.isInteger(at(v, ownAmount))) ? ownAmount : null;
+  const amount = ownOr(s, ownWhole, () => {
     const x = path.unit * pick(s.rng, upTo(2, Math.max(4, Math.floor(200 / path.unit))));
     const part = at(p, x);
     const seen = [x, part, x / d, x + part, x - part, ...path.via.map((v) => at(v, x))];

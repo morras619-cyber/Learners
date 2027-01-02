@@ -7,7 +7,7 @@
 import { shortDecimal } from "../maths/kit";
 import { formatNumber as f, randomInt } from "../numbers";
 import { box, drawn, open, text, upToLit, type Part } from "./draw";
-import { search, upTo, type HowTo, type Setting } from "./kit";
+import { search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { words4 } from "./kit-4";
 import { stepOn } from "./kit-6";
@@ -35,7 +35,9 @@ export function howToUnitComma(s: Setting): HowTo | null {
   // 1 060 g is 1,06 kg, not 1,6: a rest that does not fill one tenth gets an example like it.
   const none = long && /,0/.test(s.own.answer);
   const mine = Number(own[1].replace(/ /g, ""));
-  const n = search(() => {
+  const ownSize = () =>
+    mine > per && mine % per > 0 && mine % (long ? tenth / 10 : tenth) === 0 ? mine : null;
+  const n = ownOr(s, ownSize, () => {
     const x =
       randomInt(s.rng, 1, 3) * per +
       (none ? 0 : randomInt(s.rng, 2, 9) * tenth) +
@@ -136,37 +138,44 @@ export function howToUnitComma(s: Setting): HowTo | null {
   return {
     prompt: s.m.mq.convertTo(units(n), big),
     answer,
-    steps: [
-      on(w.start(big, units(per)), 0),
-      on(w.whole(f(whole), big, units(whole * per), units(rest)), whole, { tap: w.tapFill }),
-      on(
-        none
-          ? w.noTenth(units(rest), hundredths, big, dec)
-          : more
-            ? w.tenthsMore(f(full), bigs(full * tenth), units(more), hundredths, big, dec)
-            : w.tenths(units(tenth), f(full), dec),
-        whole + 1,
-        {
-          before: upToLit(boxes, whole),
-          ...ask(
-            s.rng,
-            w.askPart(units(rest), big),
-            dec,
-            none
-              ? [
-                  [bigs(rest, places - 1), w.fullParts(f(rest / (tenth / 10)), units(rest * 10))],
-                  [bigs(rest, places - 2), w.tooMuch(big)],
-                ]
-              : [
-                  [bigs(rest, places - 1), w.tooMuch(big)],
-                  [bigs(rest, places + 1), w.tooLittle(units(tenth))],
-                ],
-          ),
-        },
-      ),
-      on(w.together(`${f(whole)} ${big} + ${dec} = ${answer}`, big), whole + 1),
-      show(w.yours),
-    ],
+    // More than four boxes get too small to read.
+    steps:
+      whole > 3
+        ? []
+        : [
+            on(w.start(big, units(per)), 0),
+            on(w.whole(f(whole), big, units(whole * per), units(rest)), whole, { tap: w.tapFill }),
+            on(
+              none
+                ? w.noTenth(units(rest), hundredths, big, dec)
+                : more
+                  ? w.tenthsMore(f(full), bigs(full * tenth), units(more), hundredths, big, dec)
+                  : w.tenths(units(tenth), f(full), dec),
+              whole + 1,
+              {
+                before: upToLit(boxes, whole),
+                ...ask(
+                  s.rng,
+                  w.askPart(units(rest), big),
+                  dec,
+                  none
+                    ? [
+                        [
+                          bigs(rest, places - 1),
+                          w.fullParts(f(rest / (tenth / 10)), units(rest * 10)),
+                        ],
+                        [bigs(rest, places - 2), w.tooMuch(big)],
+                      ]
+                    : [
+                        [bigs(rest, places - 1), w.tooMuch(big)],
+                        [bigs(rest, places + 1), w.tooLittle(units(tenth))],
+                      ],
+                ),
+              },
+            ),
+            on(w.together(`${f(whole)} ${big} + ${dec} = ${answer}`, big), whole + 1),
+            show(w.yours),
+          ],
     another: [
       move(w.table(units(per), big, f(per)), 0),
       // Why to the right: a bigger unit, so fewer of them.

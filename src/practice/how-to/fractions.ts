@@ -5,7 +5,7 @@
  */
 import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
-import { cap, f, line, lines, say, search, ticks, tok } from "./kit";
+import { cap, f, line, lines, say, search, ticks, tok, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { mix, mixedLesson, wholesLesson } from "./fractions-wholes";
 import { howToMixedUnlike } from "./mixed-unlike";
@@ -41,7 +41,16 @@ export function howToFractions(s: Setting): HowTo | null {
   // Grade 4 adds thirds to eighths only: no tenths in the example.
   const known = (s.params as { denominators?: number[] } | null)?.denominators;
   const sizes = s.grade === 4 && known ? NAMED.filter((d) => known.includes(d)) : NAMED;
-  const picked = search(() => {
+  const ownSum = () => {
+    const [a, b] = own.map(({ n, d }): Fr => ({ n, d }));
+    const d = (a.d * b.d) / gcd(a.d, b.d);
+    const [x, y] = [(a.n * d) / a.d, (b.n * d) / b.d];
+    const n = add ? x + y : x - y;
+    // Nothing left to simplify, and pieces that can still be seen.
+    if (n <= 0 || n === d || gcd(n, d) !== 1 || d > 24) return null;
+    return { a, b, x: { n: x, d }, y: { n: y, d }, answer: { n, d } };
+  };
+  const drawnSum = () => {
     let a: Fr, b: Fr;
     if (same) {
       const d = pick(rng, sizes);
@@ -77,7 +86,8 @@ export function howToFractions(s: Setting): HowTo | null {
       return null;
     if (wr(a) === wr(own[0]) && wr(b) === wr(own[1])) return null;
     return { a, b, x: { n: x, d }, y: { n: y, d }, answer };
-  }, 2000);
+  };
+  const picked = s.exact ? ownSum() : search(drawnSum, 2000);
   if (!picked) return null;
   const { a, b, x, y, answer } = picked;
   const d = answer.d;

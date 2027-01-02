@@ -2,7 +2,7 @@
 import { formatNumber as f, randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { box, disc, drawn, open, text, upToLit, type Part, type P } from "./draw";
-import { search, upTo, type HowTo, type Setting } from "./kit";
+import { search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { words4 } from "./kit-4";
 import { words5 } from "./kit-5";
@@ -23,7 +23,13 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
   // 0,5 and 0,45: the shorter one is bigger. That is where children go wrong most.
   // But not always, or "shorter is bigger" is what a child learns: about as often the longer one.
   const shortWins = rng() < 0.5;
-  const found = search(() => {
+  const wholes = own.choices!.map((c) => c.split(",")[0]);
+  const ownPair = () => {
+    const [a, b] = tails;
+    if (mine < 0 || !a || !b || wholes[0] !== wholes[1]) return null;
+    return { a, b, at: mine, bigA: Number(`0.${a}`) > Number(`0.${b}`) };
+  };
+  const found = ownOr(s, ownPair, () => {
     const tail = (n: number) =>
       upTo(1, n)
         .map((i) => randomInt(rng, i === n ? 1 : 0, 9))
@@ -44,7 +50,7 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
   });
   if (!found) return null;
   const { a, b, at, bigA } = found;
-  const whole = ownWhole > 9 ? randomInt(rng, 12, 98) : randomInt(rng, 1, 9);
+  const whole = s.exact ? ownWhole : ownWhole > 9 ? randomInt(rng, 12, 98) : randomInt(rng, 1, 9);
   const [A, B] = [written(whole, a), written(whole, b)];
   const [big, small] = bigA ? [a, b] : [b, a];
   const digit = (t: string) => t[at] ?? "0";

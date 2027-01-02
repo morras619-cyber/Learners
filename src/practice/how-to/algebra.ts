@@ -11,7 +11,7 @@
 import { formatNumber as f, pick, randomInt } from "../numbers";
 import { power } from "../maths/kit";
 import { box, count, disc, drawn, open, path, ringBox, text, type P } from "./draw";
-import { numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
+import { numbersIn, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words12 } from "./kit-12";
@@ -33,17 +33,21 @@ export function howToExponents(s: Setting): HowTo | null {
 
 /** "Write 3 × 3 × 3 × 3 in exponent form." */
 function writeShort(s: Setting, ownBase: number, ownExp: number): HowTo | null {
-  const made = search(() => {
-    const e = Math.min(5, Math.max(3, ownExp + randomInt(s.rng, -1, 1)));
-    const b = randomInt(s.rng, 3, 9);
-    return b === e || b === ownBase ? null : { b, e };
-  });
+  const made = ownOr(
+    s,
+    () => ({ b: ownBase, e: ownExp }),
+    () => {
+      const e = Math.min(5, Math.max(3, ownExp + randomInt(s.rng, -1, 1)));
+      const b = randomInt(s.rng, 3, 9);
+      return b === e || b === ownBase ? null : { b, e };
+    },
+  );
   if (!made) return null;
   const { b, e } = made;
   const w = words12(s).exponent;
   const [B, E] = [f(b), f(e)];
   const answer = power(B, e);
-  const gap = 64;
+  const gap = e > 5 ? 330 / e : 64;
   const x = (i: number) => 170 + (i - (e - 1) / 2) * gap;
   const row = stepOn(
     drawn(
@@ -108,9 +112,11 @@ function writeShort(s: Setting, ownBase: number, ownExp: number): HowTo | null {
 
 /** "2⁵ = ?" */
 function workOut(s: Setting, ownBase: number, ownExp: number): HowTo | null {
+  if (ownExp < 2) return null;
   const kind = Math.min(ownExp, 4);
-  const [b, e] =
-    kind === 2
+  const [b, e] = s.exact
+    ? [ownBase, ownExp]
+    : kind === 2
       ? [
           pick(
             s.rng,
@@ -164,7 +170,8 @@ function workOut(s: Setting, ownBase: number, ownExp: number): HowTo | null {
     prompt: `${p} = ?`,
     answer: V,
     steps,
-    another: e === 4 ? inPairs(s, b) : tree(s, b, e),
+    // More than 36 friends in one row cannot be told apart.
+    another: e === 4 ? inPairs(s, b) : v > 36 ? [] : tree(s, b, e),
   };
 }
 
@@ -280,8 +287,12 @@ function inPairs(s: Setting, b: number) {
 export function howToSubstitute(s: Setting): HowTo | null {
   const own = plain(s.own.prompt);
   const square = own.includes("²");
-  const [ownX] = numbersIn(own);
-  const made = search(() => {
+  const [ownX, ...ownRest] = numbersIn(own);
+  const ownThree = () => {
+    const [a, b] = square ? [2, ownRest[0]] : ownRest;
+    return a && b !== undefined ? { x: ownX, a, b } : null;
+  };
+  const made = ownOr(s, ownThree, () => {
     const x = randomInt(s.rng, 3, square ? 6 : 7);
     const a = randomInt(s.rng, 2, 5);
     const b = randomInt(s.rng, 2, 9);
@@ -311,6 +322,8 @@ export function howToSubstitute(s: Setting): HowTo | null {
       { taps: y.map((h): P => [170, h]) },
     ),
   );
+  /** Nine loose ones and six bags fit in the picture. */
+  const fits = b <= 9 && (square || a <= 6);
   const joined = square ? `${X}² + ${N}` : `${A}${X} + ${N}`;
   const another = [
     lines(w.swap(X), 0),
@@ -355,17 +368,19 @@ export function howToSubstitute(s: Setting): HowTo | null {
     return {
       prompt,
       answer: T,
-      steps: [
-        pic(w.square, 0),
-        pic(w.squareIs(X, `${product} = ${F}`), 1, {
-          ...ask(s.rng, w.askSquare(term, X), product, [
-            [`${X} × 2`, w.notDouble(X)],
-            [`${X} + 2`, w.notTwo],
-          ]),
-        }),
-        pic(w.loose(N, loose), 2, { tap: w.tapLoose }),
-        show(w.yoursSquare),
-      ],
+      steps: !fits
+        ? []
+        : [
+            pic(w.square, 0),
+            pic(w.squareIs(X, `${product} = ${F}`), 1, {
+              ...ask(s.rng, w.askSquare(term, X), product, [
+                [`${X} × 2`, w.notDouble(X)],
+                [`${X} + 2`, w.notTwo],
+              ]),
+            }),
+            pic(w.loose(N, loose), 2, { tap: w.tapLoose }),
+            show(w.yoursSquare),
+          ],
       another,
     };
   }
@@ -403,15 +418,17 @@ export function howToSubstitute(s: Setting): HowTo | null {
   return {
     prompt,
     answer: T,
-    steps: [
-      bags(w.bags(term, A), 0),
-      bags(w.meansTimes(`${A}\u00a0×\u00a0x`), 1, {
-        ...ask(s.rng, w.askTerm(term), `${A} × x`, [[`${A} + x`, w.notPlus(term)]]),
-      }),
-      bags(w.filled(X, `${product} = ${F}`), 2, { tap: w.tapFill(X) }),
-      bags(w.loose(N, loose), 3, { tap: w.tapLoose }),
-      show(w.yours),
-    ],
+    steps: !fits
+      ? []
+      : [
+          bags(w.bags(term, A), 0),
+          bags(w.meansTimes(`${A}\u00a0×\u00a0x`), 1, {
+            ...ask(s.rng, w.askTerm(term), `${A} × x`, [[`${A} + x`, w.notPlus(term)]]),
+          }),
+          bags(w.filled(X, `${product} = ${F}`), 2, { tap: w.tapFill(X) }),
+          bags(w.loose(N, loose), 3, { tap: w.tapLoose }),
+          show(w.yours),
+        ],
     another,
   };
 }

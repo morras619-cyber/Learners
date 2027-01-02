@@ -9,7 +9,18 @@
 import { randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { W, disc, drawn, open, ringBox, text, type Part } from "./draw";
-import { biggest, f, line, numbersIn, say, search, upTo, type HowTo, type Setting } from "./kit";
+import {
+  biggest,
+  f,
+  line,
+  numbersIn,
+  say,
+  search,
+  upTo,
+  type HowTo,
+  type Setting,
+  ownOr,
+} from "./kit";
 import { ask, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words7 } from "./kit-7";
@@ -34,7 +45,11 @@ export function howToOperations(s: Setting): HowTo | null {
   /** The long number of the child's sum; the others are at most 12. */
   const [ownA] = form === "c×(a+b)" ? [nums[1]] : [nums[0]];
   const max = biggest(s.params, 100);
-  const made = search(() => {
+  const ownThree = () => {
+    const [a, b, c] = form === "c×(a+b)" ? [nums[1], nums[2], nums[0]] : nums;
+    return { a, b, c };
+  };
+  const made = ownOr(s, ownThree, () => {
     const a =
       ownA < 10 ? randomInt(s.rng, 3, 9) : randomInt(s.rng, 11, Math.min(Math.max(20, ownA), max));
     const [b, c] = [randomInt(s.rng, 3, 9), randomInt(s.rng, 3, 9)];
@@ -82,7 +97,7 @@ export function howToOperations(s: Setting): HowTo | null {
               (a + b) * c,
               `${f(c)} × ${f(a)}`,
             ];
-  if (firstValue < 2 || answer < 2 || (form === "a×b−c" && b <= c)) return null;
+  if (!s.exact && (firstValue < 2 || answer < 2 || (form === "a×b−c" && b <= c))) return null;
   const w = words7(s).ops;
   const firstSum = `${first} = ${f(firstValue)}`;
   const shortSum = `${short} = ${f(answer)}`;

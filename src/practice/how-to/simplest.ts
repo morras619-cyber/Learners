@@ -9,13 +9,18 @@
 import { formatNumber as f, pick, randomInt } from "../numbers";
 import { arrow, box, drawn, open, text, type Part } from "./draw";
 import { gcd } from "@/diagnosis/fractions";
-import { search, upTo, type HowTo, type Setting } from "./kit";
+import { search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words13 } from "./kit-13";
 
 export function howToSimplest(s: Setting): HowTo | null {
-  const made = search(() => {
+  const ownParts = () => {
+    const [top, bottom] = (/(\d+)\/(\d+)/.exec(s.own.prompt) ?? []).slice(1).map(Number);
+    const k = gcd(top, bottom);
+    return k > 1 && top < bottom ? { n: top / k, d: bottom / k, k } : null;
+  };
+  const made = ownOr(s, ownParts, () => {
     const [d, k] = [randomInt(s.rng, 3, 6), pick(s.rng, [4, 6])];
     const n = randomInt(s.rng, 2, d - 1);
     return gcd(n, d) === 1 && d * k <= 24 && `${n}/${d}` !== s.own.answer ? { n, d, k } : null;
@@ -96,21 +101,31 @@ export function howToSimplest(s: Setting): HowTo | null {
   return {
     prompt: s.m.mq.simplest(`${top}/${bottom}`),
     answer,
-    steps: [
-      bar(w.start(T, B), 0),
-      bar(w.found(K, T, B), 0, { ...ask(s.rng, w.askBig(T, B), K, wrong) }),
-      bar(w.joined(`${T} ÷ ${K} = ${f(n)}`, `${B} ÷ ${K} = ${f(d)}`, answer), 1, {
-        tap: w.tapJoin(K),
-      }),
-      show(w.yours),
-    ],
-    another: [
-      chain(w.even(T, B), 0),
-      chain(w.half(`${T} ÷ 2 = ${f(hn)}`, `${B} ÷ 2 = ${f(hd)}`, half), 1, { tap: w.tapHalf }),
-      chain(w.done(f(q), `${half} = ${answer}`), 2, {
-        ...askEither(w.askDone(half), [w.yes, w.no], 1, w.stillFits(f(q), f(hn), f(hd))),
-      }),
-      show(w.yoursSteps),
-    ],
+    // More than 40 parts in one bar cannot be told apart.
+    steps:
+      bottom > 40
+        ? []
+        : [
+            bar(w.start(T, B), 0),
+            bar(w.found(K, T, B), 0, { ...ask(s.rng, w.askBig(T, B), K, wrong) }),
+            bar(w.joined(`${T} ÷ ${K} = ${f(n)}`, `${B} ÷ ${K} = ${f(d)}`, answer), 1, {
+              tap: w.tapJoin(K),
+            }),
+            show(w.yours),
+          ],
+    // Halving first, and still not done: only for 4, 6, 8 and so on.
+    another:
+      k % 2 || k < 4
+        ? []
+        : [
+            chain(w.even(T, B), 0),
+            chain(w.half(`${T} ÷ 2 = ${f(hn)}`, `${B} ÷ 2 = ${f(hd)}`, half), 1, {
+              tap: w.tapHalf,
+            }),
+            chain(w.done(f(q), `${half} = ${answer}`), 2, {
+              ...askEither(w.askDone(half), [w.yes, w.no], 1, w.stillFits(f(q), f(hn), f(hd))),
+            }),
+            show(w.yoursSteps),
+          ],
   };
 }
