@@ -187,7 +187,7 @@ const YOUNG: WordLesson[] = [
     ],
     another: [
       see(
-        ["hande saam: en     twee hande uit: of", "stop-hand: maar     wys terug: want"],
+        ["hande saam: en | twee hande uit: of", "stop-hand: maar | wys terug: want"],
         "Nog 'n manier: gebruik jou hande. 'Sy wil slaap, ___ die hond blaf.'",
         [
           card("hande saam", false, "Die hond help haar nie slaap nie."),
@@ -209,8 +209,8 @@ const WORDS: WordLesson[] = [
       tell(
         "So 'n woord se naam bestaan uit dele. Kyk wat hulle beteken.",
         "homo-: dieselfde",
-        "-foon: net die klank is dieselfde",
-        "-niem: die hele naam is dieselfde, ook die spelling",
+        "-foon: net die klank",
+        "-niem: die hele naam, klank en spelling",
       ),
       see(["Ek was siek.", "Ek was my hande."], "Wat is dieselfde by hierdie twee?", [
         card(
@@ -226,11 +226,11 @@ const WORDS: WordLesson[] = [
         card("Ja", true, "Albei is 'n opening. Een woord het nou meer as een betekenis."),
       ]),
       tell(
-        "Nou jy. Is net die klank dieselfde, of ook die spelling? Watter naamdele pas daarby?",
+        "Nou jy. Is net die klank dieselfde, of ook die spelling? Is die betekenisse familie? Watter naamdele pas?",
         "homo-: dieselfde",
-        "-foon: net die klank is dieselfde",
-        "-niem: die hele naam is dieselfde, ook die spelling",
-        "poli-: baie",
+        "-foon: net die klank",
+        "-niem: die hele naam, klank en spelling",
+        "poli-: baie | -semie: betekenis",
       ),
     ],
     another: [
@@ -246,9 +246,9 @@ const WORDS: WordLesson[] = [
       tell(
         "Nou jy. Skryf jou woord se inskrywing. Watter keuse vertel wat jy sien?",
         "homo-: dieselfde",
-        "-foon: net die klank is dieselfde",
-        "-niem: die hele naam is dieselfde, ook die spelling",
-        "poli-: baie",
+        "-foon: net die klank",
+        "-niem: die hele naam, klank en spelling",
+        "poli-: baie | -semie: betekenis",
       ),
     ],
   },
@@ -340,7 +340,7 @@ const WORDS: WordLesson[] = [
         card("baar", false, "Dit is die plakstukkie, nie die woord self nie."),
       ]),
       tell(
-        "Haal die stukke een vir een af. Stop as die woord nie meer by die betekenis pas nie.",
+        "Haal stukke af solank die woord nog by die betekenis pas.",
         "Soms verander die spelling:",
         "loper → loop",
         "visser → vis",
@@ -379,12 +379,16 @@ const WORDS: WordLesson[] = [
         "Weskus is een woord: 'n kus is nie self 'n pleknaam nie",
       ),
       tell(
-        "Nou jy. Watter twee dele sien jy? Bots daar klinkers? Staan 'n windrigting voor 'n pleknaam?",
+        "Nou jy. Watter dele sien jy? Bots daar klinkers? Staan 'n windrigting voor 'n pleknaam, soos Europa of die Kaap?",
       ),
     ],
     another: [
       tryOut("'n Ander manier: soek 'n windrigting. Watter pleknaam het een?", [
-        card("Kaapstad", false, "'Kaap' is nie 'n windrigting nie. Dit is een woord."),
+        card(
+          "Kaapstad",
+          false,
+          "'Kaap' is 'n pleknaam, nie 'n windrigting nie. Kaapstad is een woord.",
+        ),
         card("Oos-Londen", true, "'Oos' is 'n windrigting. Hierdie pleknaam kry 'n koppelteken."),
       ]),
       tell(

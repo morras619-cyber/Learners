@@ -73,7 +73,7 @@ describe("corrections after the first independent read (2 January 2027)", () => 
   });
   it("homofoon is kept apart from homoniem: only the sound, or the spelling too", () => {
     expect(text("sound-twins", "siek")).toMatch(/net die klank/);
-    expect(text("sound-twins", "siek")).toMatch(/ook die spelling/);
+    expect(text("sound-twins", "siek")).toMatch(/-niem: die hele naam, klank en spelling/);
   });
   it("one joining word fits each example", () => {
     expect(text("joining")).not.toMatch(/hy kom nie/);

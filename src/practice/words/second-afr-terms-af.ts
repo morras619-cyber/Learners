@@ -379,7 +379,7 @@ const wordWork: Record<string, WordStep[]> = {
       card("Hulle vlieg saam.", true, "'Swerm' pas by diere wat so saam vlieg."),
     ]),
     tell(
-      "Nou jy. Hoe beweeg jou groep saam? Beweeg dit nie, dink hoe jy dit vashou.",
+      "Nou jy. Hoe beweeg jou groep saam? As dit nie beweeg nie, dink hoe jy dit vashou.",
       "vlieg, loop, swem, hang, vaar of werk saam",
     ),
   ],
@@ -389,7 +389,7 @@ const wordWork: Record<string, WordStep[]> = {
       card("Hulle vaar saam.", false, "Net bote vaar. Dink aan hulle op 'n berg."),
     ]),
     tell(
-      "Nou jy. Hoe beweeg jou groep saam? Beweeg dit nie, dink hoe jy dit vashou.",
+      "Nou jy. Hoe beweeg jou groep saam? As dit nie beweeg nie, dink hoe jy dit vashou.",
       "vlieg, loop, swem, hang, vaar of werk saam",
     ),
   ],
