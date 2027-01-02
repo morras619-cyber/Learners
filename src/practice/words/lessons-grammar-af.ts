@@ -585,7 +585,7 @@ const smallForm: WordLesson[] = [
   small(
     "pie",
     "raam",
-    ["r[aa][m]", "Lang klank en dan m: pie"],
+    ["r[aa][m]", "Lang klank en dan m: pie (ook arm, besem)"],
     [
       card("raampie", true, "Jou lippe is ná die m al toe. Dan kom 'pie' vanself."),
       card("raamtjie", false, "Sê dit hardop. Ná die m bly jou lippe toe, en jy hoor 'n p."),
@@ -611,7 +611,11 @@ const smallForm: WordLesson[] = [
     [
       card("lepeltjie", true, "Le-pel eindig sag. Dan kom net 'tjie' by."),
       card("lepelletjie", false, "'Etjie' kom ná 'n kort klank wat jy hard sê, soos in 'kam'."),
-      card("lepelkie", false, "Dit klink dalk so, maar ná -el, -en of -er skryf ons 'tjie'."),
+      card(
+        "lepelkie",
+        false,
+        "Dit klink dalk so, maar ná 'n sagte -el, -en of -er skryf ons 'tjie'.",
+      ),
     ],
     "Nou jy. Eindig jou woord sag, of is die klank voor l, n of r lank? Dan kom 'tjie' by.",
   ),

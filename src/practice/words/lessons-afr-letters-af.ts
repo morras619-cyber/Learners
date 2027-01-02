@@ -480,9 +480,9 @@ const boxes: WordLesson[] = [
     ],
     another: [
       tell(`Nog 'n manier: haal elke keer die eerste klank af.`, peel.join(" → ")),
-      tryOut("Hoeveel stukke het ek gesê totdat niks oorbly nie?", [
+      tryOut("Tel die stukke op die bord. Hoeveel stukke het ek gesê?", [
         card("5", false, "Tel weer op die bord. Dit is te veel."),
-        card(right, true, "Net soveel stukke as klanke."),
+        card(right, true, "Daar is net soveel stukke as klanke."),
       ]),
       tell("Nou jy. Haal telkens die eerste klank af. Hoeveel keer kan jy dit doen?"),
     ],
@@ -863,7 +863,7 @@ const spelling: WordLesson[] = [
     when: asksAfr("spell-length", "one-end"),
     steps: [
       tell(
-        "Kort klank: een klinker. Hoor jy een klank aan die einde? Skryf net een medeklinker.",
+        "Kort klank, soos in bus? Skryf een klinker. Een klank aan die einde? Skryf een medeklinker.",
         "b[u][s]",
       ),
       tryOut("Watter een is reg geskryf?", [
@@ -872,7 +872,7 @@ const spelling: WordLesson[] = [
         card("buus", false, "Twee u's maak die klank lank."),
       ]),
       tell(
-        "Nou jy. Kort klank? Een klinker. Een klank aan die einde? Net een medeklinker.",
+        "Nou jy. Klink dit kort, soos bus? Een klinker. Een klank aan die einde? Een medeklinker.",
         "Kyk ook na die laaste klank: maak die woord langer.",
       ),
     ],
@@ -883,7 +883,7 @@ const spelling: WordLesson[] = [
         card("in die middel", true, "Ja, tussen twee klinkers. In bus is daar net een."),
       ]),
       tell(
-        "Nou jy. Twee eenderse medeklinkers heel agter? Nee. Twee klinkers? Net as die klank lank is.",
+        "Nou jy. Twee eenderse medeklinkers heel agter? Nee. Twee eenderse klinkers? Net by 'n lang klank.",
         "Kyk ook na die laaste klank: maak die woord langer.",
       ),
     ],
@@ -991,7 +991,7 @@ const spelling: WordLesson[] = [
         card("set", false, "Dit eindig op t, 'n medeklinker. Dit is geslote."),
       ]),
       tell(
-        "Dit help met spelling: lank en oop, een klinker. Kort, dikwels twee medeklinkers.",
+        "Dit help met spelling: lank en oop, gewoonlik een klinker. Kort, dikwels twee medeklinkers.",
         "ro-se",
         "ro[k]-[k]e",
       ),

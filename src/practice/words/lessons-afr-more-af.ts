@@ -53,7 +53,7 @@ const YOUNG: WordLesson[] = [
         "Die kat drink ___.",
         "stukke: lk, a, m, e",
       ),
-      inOrder("Ek sê melk stadig. Tik die stukke wat jy hoor.", [
+      inOrder("Ek sê melk stadig. Tik op die stukke wat jy hoor.", [
         card("m", true, "Melk begin met m."),
         card("e", true, "Ná die m hoor ek e.", "Dit is die middel. Wat hoor jy heel eerste?"),
         card("lk", true, "Melk eindig met lk. Die a bly oor.", "Dit is die einde. Begin voor."),
@@ -87,7 +87,11 @@ const YOUNG: WordLesson[] = [
         card("syne", true, "Niks kom agter syne nie. Dit staan alleen."),
         card("sy", false, "Sy wil nog 'n ding hê: sy bal."),
       ]),
-      tell("Party kry 'n klein stertjie: s'n.", "Dit is [julle] bal.", "Die bal is [julle s'n]."),
+      tell(
+        "Party woorde kry 'n klein stertjie: s'n.",
+        "Dit is [julle] bal.",
+        "Die bal is [julle s'n].",
+      ),
       tell("Nou jy. Aan wie behoort dit? Kom daar nog 'n ding agter jou woord?"),
     ],
     another: [
@@ -220,7 +224,13 @@ const WORDS: WordLesson[] = [
         ),
         card("wat die woord beteken", false, "Siek wees en skoonmaak is nie dieselfde nie."),
       ]),
-      tell("Hier is nog naamdele.", "poli-: baie", "-semie: betekenis", "sin-: saam", "ant-: teen"),
+      tell(
+        "Hier is nog naamdele.",
+        "poli-: baie",
+        "-semie: betekenis",
+        "sin-: saam (twee woorde)",
+        "ant-: teen (twee woorde)",
+      ),
       see(["my mond", "die mond van die rivier"], "En hierdie twee? Is die betekenisse familie?", [
         card("Nee", false, "Dink aan die vorm. Wat is altwee?"),
         card("Ja", true, "Albei is 'n opening. Een woord het nou meer as een betekenis."),
@@ -392,7 +402,7 @@ const WORDS: WordLesson[] = [
         card("Oos-Londen", true, "'Oos' is 'n windrigting. Hierdie pleknaam kry 'n koppelteken."),
       ]),
       tell(
-        "Nou jy. Staan 'n windrigting voor 'n pleknaam? Anders skryf jy die dele aanmekaar. Lees dit maklik?",
+        "Nou jy. Staan 'n windrigting voor 'n pleknaam? So nie, skryf die dele aanmekaar. Kan jy dit maklik lees?",
       ),
     ],
   },
@@ -603,17 +613,20 @@ const FORMS: WordLesson[] = [
       tell("Nou jy. Watter voegwoord sien jy? Wat maak dit met die werkwoord?"),
     ],
     another: [
-      inOrder("'n Ander manier: lê papiertjies neer. 'Sy lag omdat ...' Tik die res in volgorde.", [
-        card("Pa", true, "Eers die een oor wie dit gaan."),
-        card("gister", true, "Dan kom die tyd.", "Oor wie gaan dit? Begin daar."),
-        card("gedans", true, "Dan wat hy gedoen het.", "Nog nie. Wie? En wanneer?"),
-        card(
-          "het",
-          true,
-          "Ná 'omdat' bly 'het' vir laaste.",
-          "'Omdat' stuur hierdie een agtertoe.",
-        ),
-      ]),
+      inOrder(
+        "'n Ander manier: lê papiertjies neer. 'Sy lag omdat ...' Tik in volgorde op die res.",
+        [
+          card("Pa", true, "Eers die een oor wie dit gaan."),
+          card("gister", true, "Dan kom die tyd.", "Oor wie gaan dit? Begin daar."),
+          card("gedans", true, "Dan wat hy gedoen het.", "Nog nie. Wie? En wanneer?"),
+          card(
+            "het",
+            true,
+            "Ná 'omdat' bly 'het' vir laaste.",
+            "'Omdat' stuur hierdie een agtertoe.",
+          ),
+        ],
+      ),
       tell(
         "Nou jy. Lê jou sin met papiertjies. Watter voegwoord lê jy neer?",
         "en, maar, want: niks skuif nie",

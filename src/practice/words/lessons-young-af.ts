@@ -159,7 +159,7 @@ const abc: WordLesson[] = [
         "h[o]ut   h[a]nd   h[e]k",
         ALPHABET,
       ),
-      inOrder("Tik hulle in volgorde van die tweede letter.", [
+      inOrder("Tik op elkeen, in volgorde van die tweede letter.", [
         card("hand", true, "A is die eerste letter van die alfabet."),
         card("hek", true, "Dan kom e. Hek is volgende.", "E kom ná a. Soek eers a."),
         card("hout", true, "O kom laaste van die drie.", "O kom later as a en e."),

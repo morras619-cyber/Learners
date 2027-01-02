@@ -191,7 +191,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
   "Waar of onwaar? Die Sondagbus vertrek om ses.": [
     see(BUS, "Nog 'n manier: maak 'n vraag daarvan. Hoe laat vertrek die Sondagbus?", [
       card("om ses", false, "Dit is die bus in die week. Lees ook die tweede sin."),
-      card("om sewe", true, "Ja. Ses-uur, en dan 'n uur later."),
+      card("om sewe", true, "Ja. Sesuur, en dan 'n uur later."),
       card("die teks sê nie", false, "Jy kan dit uitwerk: 'n uur later as ses."),
     ]),
     tryOut("Kyk nou weer na die stelling: 'om ses'. Is dit jou antwoord?", [
@@ -303,7 +303,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
       card("droog", true, "Ja. Albei toetse pas, dus is dit die teenoorgestelde."),
     ]),
     tell(
-      "Nou jy. Kan iets albei tegelyk wees? Skrap dit. Twee oor? Kies die een wat die verste weg is.",
+      "Nou jy. Kan iets albei tegelyk wees? Skrap dit. Twee oor? Kies die een wat die meeste verskil.",
     ),
   ],
   "Hierdie tou is ___ as daardie een.": [

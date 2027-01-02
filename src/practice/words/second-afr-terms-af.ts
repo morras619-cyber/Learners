@@ -235,7 +235,7 @@ const sentences: Record<string, WordStep[]> = {
 
 const wordWork: Record<string, WordStep[]> = {
   "Watter woord staan tussen 'melk' en 'mier' in die woordeboek?": [
-    inOrder("'n Ander manier: skryf die woorde onder mekaar. Tik hulle in volgorde.", [
+    inOrder("'n Ander manier: skryf die woorde onder mekaar. Tik in volgorde op elkeen.", [
       card("melk", true, "Me- kom voor mi-. En die l kom voor die r."),
       card("merk", true, "Ook me-, maar met r.", "Melk en merk begin eenders. L kom voor r."),
       card("mier", true, "Die i kom ná die e. Dit is laaste.", "Kyk na die tweede letter: e of i?"),
@@ -564,7 +564,7 @@ const style: Record<string, WordStep[]> = {
       "'n Ander manier: wees 'n inspekteur met 'n notaboek. Wat kan jy in die winkel nagaan?",
       [
         card("of dit soos Ouma s'n is", false, "Wie se ouma? Daar is niks om te meet nie."),
-        card("wat dit kos", true, "Ja. Die prys kan hy nagaan, en ook of dit 7-uur gebak is."),
+        card("wat dit kos", true, "Ja. Die prys kan jy nagaan, en ook of dit 7-uur gebak is."),
       ],
     ),
     tell("Nou jy. Wat kan die inspekteur nie meet nie? Watter woorde jaag 'n koper aan?"),

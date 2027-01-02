@@ -49,7 +49,12 @@ const times: WordLesson[] = [
         card("by gister", false, "Ons sê nie 'Gister sal Ma' nie."),
         card("by môre", true, "'Môre sal Ma die brood sny.' Dit klink reg."),
       ]),
-      tell("Nou jy. Pas gister? Of sien jy sal? Dan is dit môre. Anders is dit nou."),
+      tell(
+        "Nou jy. Pas gister? Sien jy sal? Of nie een van die twee nie?",
+        "gister pas: verby",
+        "sal: môre",
+        "nie een nie: nou",
+      ),
     ],
   },
   {
@@ -77,7 +82,12 @@ const times: WordLesson[] = [
         card("Gister", false, "Gister is verby. Sal is vir later."),
         card("Môre", true, "Môre kom nog. Dit pas by sal."),
       ]),
-      tell("Nou jy. Pas gister? Of sien jy sal? Dan is dit môre. Anders is dit nou."),
+      tell(
+        "Nou jy. Pas gister? Sien jy sal? Of nie een van die twee nie?",
+        "gister pas: verby",
+        "sal: môre",
+        "nie een nie: nou",
+      ),
     ],
   },
   {
@@ -100,12 +110,12 @@ const times: WordLesson[] = [
     ],
     another: [
       inOrder("Nog 'n manier: bou die sin vir gister. Tik in volgorde.", [
-        card("Ons", true, "Oor ons gaan dit."),
+        card("Ons", true, "Dit gaan oor ons."),
         card("het", true, "Het kom vroeg in die sin.", "Dit kom ná wie dit doen."),
         card("geklim.", true, "Die ge-woord kom heel laaste.", "Dit staan heel agter."),
         card("klim.", false, "Ná het kom die woord met ge-."),
       ]),
-      tell("Nou jy. Is albei dele daar: het en ge-? Een alleen is nie genoeg nie."),
+      tell("Nou jy. Is albei dele daar: het en ge-? Hier het jy albei nodig."),
     ],
   },
   {
@@ -123,12 +133,12 @@ const times: WordLesson[] = [
       tell("Nou jy. Haal het weg. Haal ge- weg. Moenie sal bysit nie."),
     ],
     another: [
-      tell("Nog 'n manier: dink jy doen dit nou. Wat sê jy?", "Kyk! Ek ..."),
+      tell("Nog 'n manier: maak of jy dit nou doen. Wat sê jy?", "Kyk! Ek ..."),
       tryOut("Jy is nou in die boom. Wat sê jy?", [
         card("Kyk! Ek het geklim.", false, "Dan is jy al klaar."),
         card("Kyk! Ek klim.", true, "Ja. Jy doen dit nou."),
       ]),
-      tell("Nou jy. Dink dit gebeur nou voor jou. Sê wat jy sien."),
+      tell("Nou jy. Maak of dit nou voor jou gebeur. Sê wat jy sien."),
     ],
   },
   {
@@ -177,7 +187,7 @@ const times: WordLesson[] = [
         ],
         "Elke aand ___ Pa kos.",
       ),
-      tell("Nou jy. Wanneer gebeur dit? Kies die werkwoord waar niks bygevoeg is nie."),
+      tell("Nou jy. Wanneer gebeur dit? Kies die werkwoord wat net so bly."),
     ],
     another: [
       tell("Nog 'n manier: soek het of sal in die sin.", "Elke aand ___ Pa kos."),
@@ -330,12 +340,12 @@ const littleWords: WordLesson[] = [
       tell("Nou jy. Soek 'n of die in elke sin. Watter woordjie sê enige een?"),
     ],
     another: [
-      tell("Nog 'n manier: dink jy moet dit gaan haal.", "Bring 'n lepel."),
+      tell("Nog 'n manier: maak of jy dit moet gaan haal.", "Bring 'n lepel."),
       tryOut("In die laai is baie lepels. Wat doen jy?", [
         card("Ek vra: watter een?", false, "Dit vra jy by: bring die lepel."),
         card("Ek vat enige een.", true, "Ja. Almal is goed."),
       ]),
-      tell("Nou jy. Dink jy is daar. Is enige een goed, of net daardie een?"),
+      tell("Nou jy. Maak of jy daar is. Is enige een goed, of net daardie een?"),
     ],
   },
   ...(
@@ -385,7 +395,7 @@ const littleWords: WordLesson[] = [
       tell("Nou jy. Een of meer? By een persoon, soek 'n leidraad soos haar of oupa."),
     ],
     another: [
-      tell("Nog 'n manier: dink hulle is hier. Wys met jou hand.", prompt),
+      tell("Nog 'n manier: sien die storie voor jou. Wys met jou hand.", prompt),
       tryOut(`Dit gaan oor ${who}. Waarheen wys jy?`, [
         card(elsewhere, false, notSo),
         card(points, true, `Ja. Daarvoor sê ons ${right.toLowerCase()}.`),
@@ -558,7 +568,7 @@ const littleWords: WordLesson[] = [
         card("5", false, "Ek tel verder om by 5 te kom. 5 is meer."),
         card("2", true, "As ek tel, kom 2 voor 5."),
       ]),
-      tell("Nou jy. Tel albei kante. Lees weer: vra hulle meer of minder?"),
+      tell("Nou jy. Tel albei kante. Lees weer die vraag: meer of minder?"),
     ],
   },
 ];
@@ -613,7 +623,7 @@ const lines: WordLesson[] = [
       tell("Nou jy. Watter sin begin met wat jy moet doen? Lees dit hardop."),
     ],
     another: [
-      tell("Nog 'n manier: dink 'n grootmens vra jou dit. Wat hoor jy?", "'Hang jou jas op.'"),
+      tell("Nog 'n manier: maak of 'n grootmens jou dit vra. Wat hoor jy?", "'Hang jou jas op.'"),
       tryOut("Kan jy doen wat die sin sê?", [
         card("Nee: 'Op jas jou hang.'", false, "Dit sê nie duidelik wat jy moet doen nie."),
         card("Ja: 'Hang jou jas op.'", true, "Ek weet wat om te doen."),
@@ -773,7 +783,7 @@ const built: WordLesson[] = [
         "Die laaste deel sê gewoonlik watter soort ding dit is.",
         "'n reënjas is 'n soort [jas]",
       ),
-      tell("Nou jy. Knip elke woord in twee. Is albei dele woorde op hul eie?"),
+      tell("Nou jy. Knip elke woord. Is albei dele woorde? Soms kom daar 'n s of e tussenin."),
     ],
     another: [
       tell("'n Ander manier: maak die woord los in 'n paar woorde.", "reënjas → 'n jas vir reën"),
@@ -851,7 +861,7 @@ const built: WordLesson[] = [
     when: asksAfr("built-word", "with-piece"),
     steps: [
       tell(
-        "'n Afleiding kry 'n voor- of agtervoegsel by. Daardie stukkie kan nie alleen staan nie.",
+        "'n Afleiding is 'n woord met 'n voor- of agtervoegsel. Daardie stukkie kan nie alleen staan nie.",
         "bang + [heid] → bangheid",
         "[on] + veilig → onveilig",
       ),

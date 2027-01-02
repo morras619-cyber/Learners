@@ -424,7 +424,7 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
         card("'n grappie", false, "Sonder 'n grappie kan sy steeds kom."),
       ],
     ),
-    tell("Nou jy. Haal elke ding in jou gedagtes uit die teks. Werk dit dan nog vir die leser?"),
+    tell("Nou jy. Laat elke ding op sy beurt weg. Werk die teks dan nog vir die leser?"),
   ],
   "'2 pasteie R30, 1 sap R12, totaal R42. Dankie!' Wat is dit?": [
     see(

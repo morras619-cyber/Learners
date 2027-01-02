@@ -1053,7 +1053,7 @@ const abc: WordLesson[] = [
         "g[e]ld",
         "g[l]as",
       ),
-      inOrder("Watter een kom eerste? Tik hulle in die regte volgorde.", [
+      inOrder("Watter een kom eerste? Tik in die regte volgorde op elkeen.", [
         card("geld", true, "Die e kom voor l en r. Hierdie een is dus eerste."),
         card(
           "glas",

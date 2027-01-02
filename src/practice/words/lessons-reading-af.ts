@@ -174,7 +174,7 @@ const purpose: WordLesson = {
   prompt: "Wat is die doel van die teks oor die weggeraakte kat?",
   steps: [
     tell(
-      "Lees dit. Wat wil die skrywer hê moet jy daarna doen?",
+      "Lees dit. Wat wil die skrywer hê jy moet daarna doen?",
       "WEG: grys kat met een wit poot.",
       "Het jy haar gesien? Bel mev. Naidoo.",
     ),
