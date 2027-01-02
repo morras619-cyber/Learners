@@ -1879,9 +1879,20 @@ they are next relied on.
 - **Carry on** with teaching across all subjects through the shared Brain. "Do not start another extensive audit or research programme." The approved preview is not delayed.
 - **Unchanged:** all existing approval requirements. New or replaced questions need the founder's approval of the exact content version.
 
+### FD-0130 · WhatsApp, if it is ever built, only receives
+
+- **Date:** 1 January 2027 (23:37 UTC; 2 January in South Africa)
+- **Decision:** the WhatsApp idea (#184) is approved as inbound only. Wraggies sends no WhatsApp
+  messages of any kind, not even within a free allowance. Confirming, clarifying, reminding and
+  linking an account happen inside Wraggies, and the manual and share or paste routes stay.
+- **Not authorised:** the idea stays deferred. No building, assignment, spending, account
+  registration or activation.
+- **Source:** #184, comment 8293737635, posted there as a founder decision; not given to Claude
+  in chat.
+
 ### FD-0131 · The next teaching update on the shared preview: approved
 
-**Date:** 1 January 2027. **Issue:** #6. (FD-0130 is the WhatsApp decision, recorded on a later branch.)
+**Date:** 1 January 2027. **Issue:** #6.
 
 - **Founder:** "Merge app version 9aee4b5078059413b8348bf900820793c7e8457f into integration and update the shared preview database to content version 21db37e0bfb1aeaadb81de6b249027cdeb066e57f1b2d6b19d06a464f62fa391."
 - **Before and after:** "Complete the pre-deployment checks, establish a recovery point, preserve existing learner answers, marks and progress, and verify the deployment afterwards."
