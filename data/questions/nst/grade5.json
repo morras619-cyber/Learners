@@ -13840,7 +13840,7 @@
           "c": "limestone",
           "d": "glass"
         },
-        "hint": "Three were named.",
+        "hint": "Three of these answers are right.",
         "why": "Shale, sandstone and limestone are sedimentary rocks."
       },
       "af": {
@@ -13851,7 +13851,7 @@
           "c": "kalksteen",
           "d": "glas"
         },
-        "hint": "Drie is genoem.",
+        "hint": "Drie van hierdie antwoorde is reg.",
         "why": "Skalie, sandsteen en kalksteen is sedimentêre gesteentes."
       },
       "answer": ["a", "b", "c"]
@@ -14233,7 +14233,7 @@
           "b": "shale",
           "c": "topsoil"
         },
-        "hint": "Two were named.",
+        "hint": "Two of these answers are right.",
         "why": "Sandstone and shale are used in buildings."
       },
       "af": {
@@ -14243,7 +14243,7 @@
           "b": "skalie",
           "c": "bogrond"
         },
-        "hint": "Twee is genoem.",
+        "hint": "Twee van hierdie antwoorde is reg.",
         "why": "Sandsteen en skalie word in geboue gebruik."
       },
       "answer": ["a", "b"]

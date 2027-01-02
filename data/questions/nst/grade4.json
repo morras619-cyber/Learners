@@ -6316,7 +6316,7 @@
           "c": "a Nama matjieshuis",
           "d": "a glass jar"
         },
-        "hint": "All the traditional homes named in class.",
+        "hint": "Three of these answers are right.",
         "why": "A Zulu uguqa, a Xhosa rontabile and a Nama matjieshuis all use a framework of struts such as branches. A glass jar is not a home."
       },
       "af": {
@@ -6327,7 +6327,7 @@
           "c": "'n Nama-matjieshuis",
           "d": "'n glasfles"
         },
-        "hint": "Al die tradisionele huise wat in die klas genoem is.",
+        "hint": "Drie van hierdie antwoorde is reg.",
         "why": "'n Zulu-uguqa, 'n Xhosa-rontabile en 'n Nama-matjieshuis gebruik almal 'n raamwerk van stutte soos takke. 'n Glasfles is nie 'n huis nie."
       },
       "answer": ["a", "b", "c"]

@@ -13582,7 +13582,7 @@
           "c": "switching off lights you are not using",
           "d": "leaving the heater on all night"
         },
-        "hint": "Two were named in class; one is a habit.",
+        "hint": "Two are things you can buy; one is a habit.",
         "why": "Energy-saving light bulbs, solar water heaters and switching off lights all save energy. Leaving the heater on all night uses more."
       },
       "af": {
@@ -13593,7 +13593,7 @@
           "c": "ligte afskakel wat jy nie gebruik nie",
           "d": "die verwarmer die hele nag aan los"
         },
-        "hint": "Twee is in die klas genoem; een is 'n gewoonte.",
+        "hint": "Twee is dinge wat jy kan koop; een is 'n gewoonte.",
         "why": "Energiebesparende gloeilampe, sonwaterverwarmers en ligte wat afgeskakel word, spaar almal energie. 'n Verwarmer wat die hele nag aan bly, gebruik meer."
       },
       "answer": ["a", "b", "c"]

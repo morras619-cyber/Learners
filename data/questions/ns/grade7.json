@@ -2843,7 +2843,7 @@
           "c": "reproduction",
           "d": "being alive"
         },
-        "hint": "Three were named.",
+        "hint": "How does a cow get food, move and have young? How does a tree?",
         "why": "Basic differences in movement, nutrition and reproduction distinguish plants from animals."
       },
       "af": {
@@ -2854,7 +2854,7 @@
           "c": "voortplanting",
           "d": "om te lewe"
         },
-        "hint": "Drie is genoem.",
+        "hint": "Hoe kry 'n koei voedsel, beweeg sy en kry sy kleintjies? En 'n boom?",
         "why": "Basiese verskille in beweging, voeding en voortplanting onderskei plante van diere."
       },
       "answer": ["a", "b", "c"]
@@ -5114,7 +5114,7 @@
           "d": "seeds",
           "e": "whether they are alive"
         },
-        "hint": "Many parts were named.",
+        "hint": "They differ in many parts, from below the ground to the top.",
         "why": "Monocots and dicots differ in their roots, stems, leaves, flowers, fruits and seeds."
       },
       "af": {
@@ -5126,7 +5126,7 @@
           "d": "sade",
           "e": "of hulle lewe"
         },
-        "hint": "Baie dele is genoem.",
+        "hint": "Hulle verskil in baie dele, van onder die grond tot heel bo.",
         "why": "Eensaadlobbiges en tweesaadlobbiges verskil in hul wortels, stamme, blare, blomme, vrugte en sade."
       },
       "answer": ["a", "b", "c", "d"]
@@ -5538,7 +5538,7 @@
           "c": "ovary",
           "d": "stamen"
         },
-        "hint": "Three were named.",
+        "hint": "Three of these answers are right.",
         "why": "The stigma, style and ovary are the female parts. The stamen is male."
       },
       "af": {
@@ -5549,7 +5549,7 @@
           "c": "vrugbeginsel",
           "d": "meeldraad"
         },
-        "hint": "Drie is genoem.",
+        "hint": "Drie van hierdie antwoorde is reg.",
         "why": "Die stempel, styl en vrugbeginsel is die vroulike dele. Die meeldraad is manlik."
       },
       "answer": ["a", "b", "c"]
@@ -8583,23 +8583,23 @@
       "objective": "NS-G7-T1-04-05",
       "format": "choose_all",
       "en": {
-        "prompt": "Which of these inherited characteristics were named? Tap all of them.",
+        "prompt": "Which of these are inherited characteristics? Tap all of them.",
         "options": {
           "a": "height",
           "b": "tongue-rolling",
           "c": "riding a bicycle"
         },
-        "hint": "Two examples.",
+        "hint": "Two of these answers are right.",
         "why": "Height and tongue-rolling are inherited characteristics. Being able to ride a bicycle is learned."
       },
       "af": {
-        "prompt": "Watter van hierdie oorgeërfde eienskappe is genoem? Tik almal.",
+        "prompt": "Watter van hierdie is oorgeërfde eienskappe? Tik almal.",
         "options": {
           "a": "lengte",
           "b": "tongrol",
           "c": "fietsry"
         },
-        "hint": "Twee voorbeelde.",
+        "hint": "Twee van hierdie antwoorde is reg.",
         "why": "Lengte en tongrol is oorgeërfde eienskappe. Om fiets te kan ry, word aangeleer."
       },
       "answer": ["a", "b"]
@@ -9432,7 +9432,7 @@
           "d": "a position on the table",
           "e": "a colour code"
         },
-        "hint": "Four things were named.",
+        "hint": "Four of these answers are right.",
         "why": "Each element has its own name, symbol, atomic number and position on the Periodic Table."
       },
       "af": {
@@ -9444,7 +9444,7 @@
           "d": "'n posisie op die tabel",
           "e": "'n kleurkode"
         },
-        "hint": "Vier dinge is genoem.",
+        "hint": "Vier van hierdie antwoorde is reg.",
         "why": "Elke element het sy eie naam, simbool, atoomgetal en posisie op die Periodieke Tabel."
       },
       "answer": ["a", "b", "c", "d"]
@@ -10728,7 +10728,7 @@
           "c": "texture",
           "d": "the day of the week"
         },
-        "hint": "Three were named.",
+        "hint": "Think of someone choosing cloth for a shirt.",
         "why": "Cost, colour and texture are also taken into account."
       },
       "af": {
@@ -10739,7 +10739,7 @@
           "c": "tekstuur",
           "d": "die dag van die week"
         },
-        "hint": "Drie is genoem.",
+        "hint": "Dink aan iemand wat materiaal vir 'n hemp kies.",
         "why": "Koste, kleur en tekstuur word ook in ag geneem."
       },
       "answer": ["a", "b", "c"]
@@ -12242,7 +12242,7 @@
           "c": "glass jars",
           "d": "used tissues"
         },
-        "hint": "Three were named.",
+        "hint": "Three of these answers are right.",
         "why": "Metals, plastics and glass are suitable for recycling. Used tissues are not."
       },
       "af": {
@@ -12253,7 +12253,7 @@
           "c": "glasflesse",
           "d": "gebruikte snesies"
         },
-        "hint": "Drie is genoem.",
+        "hint": "Drie van hierdie antwoorde is reg.",
         "why": "Metale, plastiek en glas is geskik vir herwinning. Gebruikte snesies nie."
       },
       "answer": ["a", "b", "c"]
@@ -12680,7 +12680,7 @@
           "d": "wasted land for landfills",
           "e": "cleaner rivers"
         },
-        "hint": "Many were named.",
+        "hint": "Four of these answers are right.",
         "why": "Poor waste management pollutes water and soil, causes health hazards, blocks drains and wastes land and valuable materials."
       },
       "af": {
@@ -12692,7 +12692,7 @@
           "d": "grond wat vir stortingsterreine gemors word",
           "e": "skoner riviere"
         },
-        "hint": "Baie is genoem.",
+        "hint": "Vier van hierdie antwoorde is reg.",
         "why": "Gebrekkige afvalbestuur besoedel water en grond, veroorsaak gesondheidsgevare, verstop dreine en mors grond en waardevolle materiale."
       },
       "answer": ["a", "b", "c", "d"]
@@ -20015,7 +20015,7 @@
           "c": "jerseys and blankets",
           "d": "the bottom of a frying pan"
         },
-        "hint": "Three examples were named.",
+        "hint": "Where do we want to keep heat in or out?",
         "why": "Insulators are used in cool boxes, in ceilings of buildings, and in clothing and blankets. Frying pans need good conductors."
       },
       "af": {
@@ -20026,7 +20026,7 @@
           "c": "truie en komberse",
           "d": "die bodem van 'n braaipan"
         },
-        "hint": "Drie voorbeelde is genoem.",
+        "hint": "Waar wil ons hitte binne of buite hou?",
         "why": "Isolators word in koelhouers, in plafonne van geboue, en in klere en komberse gebruik. Braaipanne het goeie geleiers nodig."
       },
       "answer": ["a", "b", "c"]
