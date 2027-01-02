@@ -451,7 +451,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 <dt className="text-zinc-700">{t.sessions}</dt>
                 <dd>{c.thisWeek.sessions}</dd>
                 <dt className="text-zinc-700">{t.time}</dt>
-                <dd>{formatMinutes(c.thisWeek.minutes)}</dd>
+                <dd>{formatMinutes(c.thisWeek.minutes, language)}</dd>
                 <dt className="text-zinc-700">{t.topics}</dt>
                 <dd>{c.thisWeek.topics}</dd>
               </dl>

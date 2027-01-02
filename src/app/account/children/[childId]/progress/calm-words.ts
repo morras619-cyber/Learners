@@ -338,7 +338,7 @@ export const shortYou = (you: YouCan, n: string, w: CalmWords) =>
         ? w.chat(n)
         : null;
 
-/** "4 Dec", "4 Des.": the short day of these pages, the same way in both languages. */
+/** "4 Dec", "4 Des": the short day of these pages, the same way in both languages. */
 export const shortDate = (d: Date, language: ParentLanguage) => {
   const day = pageWords(language).date(d);
   return day.replace(/^0/, "");

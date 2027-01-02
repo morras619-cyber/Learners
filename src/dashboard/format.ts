@@ -14,12 +14,14 @@ export function formatDay(d: Date, now: Date, language: Language = "en") {
   const w = parentWords(language);
   if (dayKey(d) === dayKey(now)) return w.today;
   if (dayKey(d) === dayKey(new Date(now.getTime() - 24 * 3600_000))) return w.yesterday;
-  return d.toLocaleDateString(language === "af" ? "af-ZA" : "en-ZA", {
+  const text = d.toLocaleDateString(language === "af" ? "af-ZA" : "en-ZA", {
     timeZone: TZ,
     weekday: "short",
     day: "numeric",
     month: "short",
   });
+  // "Do 24 Des", without full stops, as on every other parent page.
+  return language === "af" ? text.replaceAll(".", "") : text;
 }
 
 /** "4 March 2026", for a phone linked or used. */
@@ -35,7 +37,7 @@ export function formatLastActive(d: Date | null, now: Date, language: Language =
   return `${formatDay(d, now, language)}, ${formatTime(d)}`;
 }
 
-export function formatMinutes(minutes: number) {
-  if (minutes === 0) return "0 minutes";
+export function formatMinutes(minutes: number, language: Language = "en") {
+  if (language === "af") return minutes === 1 ? "1 minuut" : `${minutes} minute`;
   return minutes === 1 ? "1 minute" : `${minutes} minutes`;
 }

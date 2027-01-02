@@ -205,7 +205,7 @@ const CHECKS = {
 
 const MONTHS = [
   ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"],
-  ["Jan.", "Feb.", "Mrt.", "Apr.", "Mei", "Jun.", "Jul.", "Aug.", "Sep.", "Okt.", "Nov.", "Des."],
+  ["Jan", "Feb", "Mrt", "Apr", "Mei", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"],
 ];
 const dayNumber = (d) => Date.parse(d + "T00:00:00Z") / 86400000;
 /** "4 Mar" */

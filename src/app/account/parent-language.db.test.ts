@@ -213,7 +213,7 @@ describe("The parent's own pages in the parent's language", () => {
       "Panda",
       // The app's own name, in the header.
       "Wraggies",
-    ]).filter((x) => !/^Do\. \d+ \S+?(, \d\d:\d\d)?$/.test(x)); // "Do. 24 Des.", with or without a time: Donderdag
+    ]).filter((x) => !/^Do \d+ \S+?(, \d\d:\d\d)?$/.test(x)); // "Do 24 Des", with or without a time: Donderdag
 
     expect(
       leaks.filter((x) => !names.some((n) => x.includes(n)) && /[a-z]/i.test(x)).join("\n"),

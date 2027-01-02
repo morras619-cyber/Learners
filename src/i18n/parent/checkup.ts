@@ -119,7 +119,7 @@ const EN = {
 };
 export type CheckupWords = typeof EN;
 
-const MONTHS = "Jan. Feb. Mrt. Apr. Mei Jun. Jul. Aug. Sep. Okt. Nov. Des.".split(" ");
+const MONTHS = "Jan Feb Mrt Apr Mei Jun Jul Aug Sep Okt Nov Des".split(" ");
 const AF: CheckupWords = {
   word: {
     not_checked: "Nog nie getoets nie",
