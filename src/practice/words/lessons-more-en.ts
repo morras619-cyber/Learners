@@ -10,7 +10,7 @@ export const MORE_LESSONS_EN: WordLesson[] = [
     kind: "sub-food-jobs",
     band: "4-7",
     prompt:
-      "You build a house with bricks, but without a roof and without doors. Can you live in it?",
+      "You build a car with an engine, but without wheels and without brakes. Can you drive it?",
     steps: [
       tell(
         "A body needs more than one thing too. Food gives three kinds of help.",
@@ -23,13 +23,13 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         card("energy", false, "That is for running. What must be made on his knee?"),
       ]),
       tryOut(
-        "An astronaut packs only porridge for three months. He is never hungry. What is the trouble?",
+        "An astronaut packs only honey for three months. He is never hungry. What is the trouble?",
         [
-          card("he gets no energy", false, "Porridge is full of energy. What is there little of?"),
-          card("some jobs are not done", true, "Yes. Full is not the same as well fed."),
+          card("he gets no energy", false, "Honey is full of energy. What is there little of?"),
+          card("some jobs are not done", true, "Yes. One food cannot do every job."),
         ],
       ),
-      tell("Now your question. Which job does each food do? Is there a job that nothing does?"),
+      tell("Now your question. Which job does each food do? Is there a job that no food does?"),
     ],
     another: [
       tell("Another way: the foods on your plate are a soccer team."),
@@ -37,7 +37,7 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         card("nobody scores goals", true, "Yes. They do one job well, and the rest is not done."),
         card("nothing, they are all good", false, "Who runs forward with the ball?"),
       ]),
-      tryOut("Rice, potatoes and bread lie on one plate. Who is missing from this team?", [
+      tryOut("Three players in your food team all bring energy. Who is still missing?", [
         card("the ones that build and protect", true, "Yes. All three do mostly one job."),
         card(
           "the ones for running",
@@ -92,8 +92,8 @@ export const MORE_LESSONS_EN: WordLesson[] = [
     steps: [
       tell(
         "Germs are too small to see. What does their place do to them?",
-        "warm and wet → they become many, fast",
-        "cold → they become more slowly",
+        "warm and wet → they multiply fast",
+        "cold → they multiply slowly",
         "dry → they can hardly grow",
       ),
       tryOut("One germ becomes two, then four, then eight. What does one more warm hour do?", [
@@ -101,8 +101,8 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         card("it makes very many more", true, "Yes. So time counts, and not only the place."),
       ]),
       tryOut("Now the sandwich lies in an icy place. Are the germs dead?", [
-        card("no, they only grow slowly", true, "Yes. Cold gives you time, but not for ever."),
-        card("yes, cold kills them all", false, "Take it out into the warmth. What happens then?"),
+        card("no, cold does not kill them", true, "Yes. Cold gives you time, but not for ever."),
+        card("yes, cold kills them all", false, "Put it in a warm place again. What happens then?"),
       ]),
       tell("Now your question. How warm, how wet and how long? Can germs get to it?"),
     ],
@@ -116,7 +116,9 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         card("it runs fast", false, "Touch the noodles. Are they wet?"),
         card("it hardly moves", true, "Yes. Without water, germs can hardly grow."),
       ]),
-      tell("Now look at the clocks in your question. What makes one run, and what slows it down?"),
+      tell(
+        "Now look at the clocks in your question. What makes one run fast, and what slows it down?",
+      ),
     ],
   },
   {
@@ -169,7 +171,7 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         "uni → one",
         "solo → alone",
         "cumul → heaping up",
-        "anti → facing each other",
+        "anti → opposite each other",
       ),
       tryOut("Fifty people sound as if they had one mouth. Which part fits?", [
         card("uni", true, "Yes. Many people, but one sound."),
@@ -179,7 +181,7 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         card(
           "anti",
           false,
-          "Do they face each other and wait? Or do they come on top of each other?",
+          "Do they stand opposite each other and wait? Or do they come on top of each other?",
         ),
         card("cumul", true, "Yes. The sounds heap up, one on top of another."),
       ]),
@@ -241,10 +243,10 @@ export const MORE_LESSONS_EN: WordLesson[] = [
       tell(
         "A free animal goes and looks for what it needs. One that is shut in cannot.",
         "Is it thirsty, hungry or hot?",
-        "Is it tired, sore or ill?",
+        "Is it tired or ill? Is it in pain?",
         "Who must see to that?",
       ),
-      tryOut("The bowl in a parrot's cage has fallen over. What can the parrot do?", [
+      tryOut("The water bowl in a parrot's cage has fallen over. What can the parrot do?", [
         card("fly to the river", false, "Look at the door of the cage. Can it get out?"),
         card("only wait for somebody", true, "Yes. So somebody must look every day."),
       ]),
@@ -281,9 +283,9 @@ export const MORE_LESSONS_EN: WordLesson[] = [
     prompt: "You may borrow any book from the library. What must you do for the next child?",
     steps: [
       tell(
-        "A right and a duty are two sides of one thing.",
+        "A right and a duty (responsibility) belong together. But you never lose the right.",
         "my right → what I must get",
-        "my duty → what I do so that others get it too",
+        "my duty → what I do so that it works, for me and for others",
       ),
       tryOut("Children have the right to play. Somebody breaks the swing. Who loses something?", [
         card("every child who wants to swing", true, "Yes. So looking after the swing is a duty."),
@@ -294,16 +296,20 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         card("to let others finish speaking", true, "Yes. They have the same right as you."),
       ]),
       tell(
-        "Now your question. What does the child get there? Or what does the child do for others?",
+        "Now your question. What does the child get there? Or what does the child do so that it works?",
       ),
     ],
     another: [
-      tell("Another way: hold out your two hands. One gets, and the other gives."),
+      tell("Another way: hold out your two hands. One gets, and the other helps."),
       tryOut("In one hand lies the right to rest. What belongs in the other one?", [
-        card("being quiet when others sleep", true, "Yes. You get rest, and you give it too."),
+        card(
+          "being quiet when others sleep",
+          true,
+          "Yes. You get rest, and you help others to rest too.",
+        ),
         card("playing loud music at night", false, "How do the neighbours rest then?"),
       ]),
-      tell("Now your question. What lies in the hand that gets, and what in the hand that gives?"),
+      tell("Now your question. What lies in the hand that gets, and what in the hand that helps?"),
     ],
   },
   {
@@ -317,13 +323,17 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         "How can this person know it?",
         "Does this person want to sell me something?",
       ),
-      tryOut("One works at the weather office. The other one dreamt it. Who can know?", [
+      tryOut("One works at the weather office. The other one tossed a coin. Who can know?", [
         card(
           "the one at the weather office",
           true,
           "Yes. That one measures, and can show you how.",
         ),
-        card("the one who dreamt", false, "Can you check a dream? What did the other one do?"),
+        card(
+          "the one with the coin",
+          false,
+          "What does a coin know about clouds? What did the other one do?",
+        ),
       ]),
       tryOut(
         "'Our umbrellas keep you healthy!' says the umbrella shop. What do you think of first?",
@@ -336,7 +346,7 @@ export const MORE_LESSONS_EN: WordLesson[] = [
           card(
             "the shop wants to sell umbrellas",
             true,
-            "Yes. So ask somebody who earns nothing from it.",
+            "Yes. So ask somebody who does not sell umbrellas.",
           ),
         ],
       ),
@@ -354,25 +364,29 @@ export const MORE_LESSONS_EN: WordLesson[] = [
   {
     kind: "sub-finger-text",
     band: "4-7",
-    prompt: "'Jabu stepped into the dam. He walked home with one wet shoe.' Why was the shoe wet?",
+    prompt: "'Jabu stepped into a puddle. He walked home with one wet shoe.' Why was the shoe wet?",
     steps: [
       tell(
         "Read the question first. Then look for the answer in the text, and not only in your head.",
       ),
       tryOut("Which words in the text tell you why?", [
-        card("'stepped into the dam'", true, "Yes. Put your finger there: that is your proof."),
+        card("'stepped into a puddle'", true, "Yes. Put your finger there: that is your proof."),
         card("'walked home'", false, "That came later. What made the shoe wet?"),
       ]),
       tryOut("'Jabu's mother was angry.' Does the text say so?", [
         card("yes", false, "Put your finger on the words. Are they there?"),
-        card("no", true, "Yes, you may think it, but it does not stand there."),
+        card("no", true, "Right. You may think it, but the text does not say so."),
       ]),
       tell("Now your question. Put your finger on the words that give the answer."),
     ],
     another: [
       tell("Another way: draw the text as a small comic, one drawing for each sentence."),
       tryOut("You draw Jabu on his way home. What must be in your drawing?", [
-        card("one dry shoe and one wet one", true, "Yes. The text says it, so you draw it."),
+        card(
+          "one dry shoe and one wet one",
+          true,
+          "Yes. Only one shoe was wet, so the other one was dry.",
+        ),
         card("a red bicycle", false, "Who told you about a bicycle? Look at the text."),
       ]),
       tell("Now draw the text of your question. Which answer can you see in your drawings?"),
@@ -401,9 +415,9 @@ export const MORE_LESSONS_EN: WordLesson[] = [
     ],
     another: [
       tell("Another way: take away what the person does, and see what goes wrong."),
-      tryOut("At a stall, nobody counts the change any more. What goes wrong?", [
-        card("the stall gets too tidy", false, "Think of the tin with money. What happens there?"),
-        card("money goes missing", true, "Yes. So counting was an important skill."),
+      tryOut("At a stall, nobody locks the door at night any more. What goes wrong?", [
+        card("the stall gets too tidy", false, "Think of the things inside. Who can get at them?"),
+        card("things go missing", true, "Yes. So looking after things was an important skill."),
       ]),
       tell("Now take it away in your question. What goes wrong? So what was it good for?"),
     ],
@@ -489,7 +503,11 @@ export const MORE_LESSONS_EN: WordLesson[] = [
         card("the actors' names", false, "You hear waves. Where do you hear those?"),
       ]),
       tryOut("On the table stands a telephone with a dial and a cord. What does that clue say?", [
-        card("it is raining", false, "Would a phone tell you that? Who still has such a phone?"),
+        card(
+          "it is raining",
+          false,
+          "Would a phone tell you that? When did most people have such a phone?",
+        ),
         card("it is long ago", true, "Yes. One old thing takes us back in time."),
       ]),
       tell("Now your question. Which clues do you see or hear? What do they tell you?"),

@@ -65,7 +65,7 @@ const jonk: WordLesson[] = [
         "sweeftuig → breë, ligte vlerke",
       ),
       tryOut("Jy sit die stootfiets op 'n dam. Wat gebeur?", [
-        card("dit sink", true, "Ja. Klein wiele hou dit nie bo op water nie."),
+        card("dit sink", true, "Ja. Klein wiele kan dit nie laat dryf nie."),
         card("dit dryf", false, "Is dit plat en lig, soos 'n vlot?"),
       ]),
       tell("Nou jou vraag. Hoe is elkeen gemaak? Wie of wat pas daarin?"),
@@ -305,7 +305,7 @@ const jonk: WordLesson[] = [
     steps: [
       tell(
         "Kyk wat in die kos is.",
-        "mielie → baie goed daarin wat jou help groei",
+        "mielie → daar is baie in wat jou help groei",
         "suigstokkie → amper net suiker",
       ),
       tryOut("Fudge word met baie suiker gemaak. By watter een pas dit?", [
@@ -544,16 +544,20 @@ const albei = (band: WordLesson["band"]): WordLesson[] => [
   {
     kind: "sub-dirt-meets",
     band,
-    prompt: "Iemand gooi ou olie in 'n stroom. Wie kry dit volgende?",
+    prompt: "Iemand gooi ou kleurstof in 'n stroom. Wie kry dit volgende?",
     steps: [
       tell(
         "Vuilheid bly nie op een plek nie. Volg dit.",
-        "olie → stroom → 'n koei drink daar",
+        "kleurstof → stroom → 'n koei drink daar",
         "modder → skoene → die vloer → die baba se hande",
       ),
-      tryOut("Die stroom met die olie loop by die koeie verby. Wat drink hulle?", [
-        card("skoon water", false, "Waarheen is die olie? Volg die stroom."),
-        card("water met olie in", true, "Ja. Die koeie het niks gedoen nie, maar hulle kry dit."),
+      tryOut("Die stroom met die kleurstof loop by die koeie verby. Wat drink hulle?", [
+        card("skoon water", false, "Waarheen is die kleurstof? Volg die stroom."),
+        card(
+          "water met kleurstof in",
+          true,
+          "Ja. Die koeie het niks gedoen nie, maar hulle kry dit.",
+        ),
       ]),
       tell("Nou jou vraag. Waarheen gaan die vuilheid? Wie of wat kry dit?"),
     ],
@@ -588,7 +592,7 @@ const albei = (band: WordLesson["band"]): WordLesson[] => [
     ],
     another: [
       tell("Nog 'n manier: tel. Wat lê aan die einde in die vullis of die drein?"),
-      tryOut("'n Geskenk kry een vel papier, of drie. Watter een maak minder rommel?", [
+      tryOut("Jy draai 'n geskenk in een vel papier toe, of in drie. Wat maak minder rommel?", [
         card("drie velle", false, "Tel daarna die velle. Hoeveel lê daar?"),
         card("een vel", true, "Ja. Dit is dieselfde geskenk, met een vel om weg te gooi."),
       ]),
@@ -609,8 +613,8 @@ const ouer: WordLesson[] = [
         "Hoeveel, of hoe dikwels?",
         "Wanneer kyk ek of dit werk?",
       ),
-      tryOut("Watter sin oor skaak kan jy Saterdag afmerk?", [
-        card("Wees 'n skaakster.", false, "Hoe sou jy Saterdag weet? Wat sou jy afmerk?"),
+      tryOut("Watter sin oor skaak kan jy Woensdag afmerk?", [
+        card("Wees 'n skaakster.", false, "Hoe sou jy Woensdag weet? Wat sou jy afmerk?"),
         card("Speel hierdie week twee potte skaak.", true, "Ja. Jy kan tel: twee potte, of nie."),
       ]),
       tryOut("Zola skryf: 'Speel teen môre 500 potte.' Dit is duidelik. Wat is die probleem?", [
@@ -655,7 +659,7 @@ const ouer: WordLesson[] = [
       ]),
       tryOut("In 'n film val 'n blaar op 'n rivier wat kalm lyk. Dit is weg. Wat sê dit?", [
         card("die blaar kan swem", false, "'n Blaar beweeg nie vanself nie. Wat het dit beweeg?"),
-        card("die water beweeg vinnig", true, "Ja. Kalm lyk beteken nie dit is veilig nie."),
+        card("die water beweeg vinnig", true, "Ja. Al lyk dit kalm, is dit nie altyd veilig nie."),
       ]),
       tell("Nou jou vraag. Wat steek die water daar weg? Wie sou moeilikheid betyds sien?"),
     ],

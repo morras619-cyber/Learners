@@ -253,7 +253,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
       tell("Nog 'n manier: hou 'n vel deursigtige rooi plastiek voor jou oë."),
       tryOut("Jy kyk daardeur na die straat. Wat sien jy?", [
         card("elke kleur soos dit is", false, "Kyk weer. Wat doen die plastiek met die blou bus?"),
-        card("ligte rooi en donkerrooi", true, "Ja. Daar is nog lig en donker, maar een kleur."),
+        card("ligrooi en donkerrooi", true, "Ja. Daar is nog lig en donker, maar een kleur."),
       ]),
       tell("Nou kyk jy na jou vraag. Kan jy dit so deur een vel sien?"),
     ],
@@ -269,7 +269,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
       ),
       tryOut("'n Noot op 'n lyn is B. Watter letter is in die spasie net bokant hom?", [
         card("C", true, "Ja. Een tree op, een letter verder."),
-        card("E", false, "Dit is drie letters verder. Hoeveel treë op is die spasie?"),
+        card("E", false, "Dit is drie letters verder. Hoeveel treë hoër is die spasie?"),
       ]),
       tell(
         "Die teken aan die begin gee jou eerste letter.",
@@ -317,7 +317,9 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         card("hoeveel klanke saam?", false, "Daar is heeltyd een fluitjie. Wat doen dit?"),
         card("hoe hoog?", true, "Ja. Die klank klim."),
       ]),
-      tell("Nou jou vraag. Wat verander of word beskryf? Watter een van die vyf vra dit?"),
+      tell(
+        "Nou jou vraag. Wat verander of word beskryf? Watter een van die vyf vrae beantwoord dit?",
+      ),
     ],
     another: [
       tell("Nog 'n manier: wees self die orkes. Wat moet jou lyf doen om dit te verander?"),
@@ -367,7 +369,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         card(
           "op 1",
           true,
-          "Ja. Hulle ontmoet en gaan weer uitmekaar. Dieselfde ewe telling loop onder albei.",
+          "Ja. Hulle ontmoet en gaan weer uitmekaar. Dieselfde egalige telling loop onder albei.",
         ),
       ]),
       tell("Nou teken jy rye vir jou vraag. Hoeveel rye het jy nodig, en verskil hulle?"),
@@ -457,7 +459,7 @@ export const ARTS_LESSONS_AF: WordLesson[] = [
         "wat loop verkeerd?",
       ),
       tryOut("'Hoog op 'n berg.' Watter vraag beantwoord dit?", [
-        card("waar is dit?", true, "Ja. Jy ken die plek. 'Een winter' sê vir jou wanneer."),
+        card("waar is dit?", true, "Ja. Jy ken die plek. 'Een winter' sou vir jou sê wanneer."),
         card("wanneer is dit?", false, "Is 'n berg 'n dag of 'n seisoen? Lees dit weer."),
       ]),
       tryOut("'n Bok verloor haar klokkie. Watter vraag beantwoord dit?", [

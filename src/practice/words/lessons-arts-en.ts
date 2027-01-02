@@ -15,7 +15,7 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
         "One movement can change in three ways.",
         "space → where it goes, how high, how big",
         "time → how fast, how long, when",
-        "force → how hard or how softly",
+        "force (energy) → how hard your muscles work",
       ),
       tryOut("You lift your arm to the same height, but now it takes ten counts. What changed?", [
         card("the time", true, "Yes. Same road, same height, but it lasts longer."),
@@ -454,7 +454,7 @@ export const ARTS_LESSONS_EN: WordLesson[] = [
         "what goes wrong?",
       ),
       tryOut("'High on a mountain.' Which question does that answer?", [
-        card("where is it?", true, "Yes. You know the place. 'One winter' tells you when."),
+        card("where is it?", true, "Yes. You know the place. 'One winter' would tell you when."),
         card("when is it?", false, "Is a mountain a day or a season? Read it again."),
       ]),
       tryOut("'The goat lost her bell.' Which question does losing the bell answer?", [

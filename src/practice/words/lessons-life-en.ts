@@ -528,16 +528,16 @@ const both = (band: WordLesson["band"]): WordLesson[] => [
   {
     kind: "sub-dirt-meets",
     band,
-    prompt: "Somebody pours old oil into a stream. Who meets it next?",
+    prompt: "Somebody pours old dye into a stream. Who meets it next?",
     steps: [
       tell(
         "Dirt does not stay where it is. Follow it.",
-        "oil → stream → a cow drinks there",
+        "dye → stream → a cow drinks there",
         "mud → shoes → the floor → the baby's hands",
       ),
-      tryOut("The stream with the oil runs past the cows. What do they drink?", [
-        card("clean water", false, "Where did the oil go? Follow the stream."),
-        card("water with oil in it", true, "Yes. The cows did nothing, but the dirt got to them."),
+      tryOut("The stream with the dye runs past the cows. What do they drink?", [
+        card("clean water", false, "Where did the dye go? Follow the stream."),
+        card("water with dye in it", true, "Yes. The cows did nothing, but the dirt got to them."),
       ]),
       tell("Now your question. Where does the dirt go? Who or what does it meet?"),
     ],
@@ -593,8 +593,8 @@ const older: WordLesson[] = [
         "How much, or how often?",
         "When do I look whether it works?",
       ),
-      tryOut("Which sentence about chess can you tick off on Saturday?", [
-        card("Be a chess star.", false, "How would you know on Saturday? What would you tick?"),
+      tryOut("Which sentence about chess can you tick off on Wednesday?", [
+        card("Be a chess star.", false, "How would you know on Wednesday? What would you tick?"),
         card("Play two games this week.", true, "Yes. You can count: two games, or not."),
       ]),
       tryOut("Zola writes: 'Play 500 games by tomorrow.' It is clear. What is the trouble?", [

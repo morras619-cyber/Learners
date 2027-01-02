@@ -16,38 +16,34 @@ export const EMS_LESSONS_AF: WordLesson[] = [
         "Vra twee dinge oor elke feit.",
         "Is dit binne? → hy kan dit self verander",
         "Is dit buite? → dit gebeur rondom hom",
-        "Help dit hom, of maak dit dit vir hom moeilik?",
+        "Help dit hom, of skaad dit hom?",
       ),
       tryOut("Die kleremaker se naaimasjien breek kort-kort. Waar hoort dit?", [
         card("binne", true, "Ja. Dit is sy eie masjien, en hy kan dit laat regmaak."),
         card("buite", false, "Wie se masjien is dit? Wie kan iets daaraan doen?"),
       ]),
       tryOut("Die winter kom vroeg, en mense soek jasse. Wat is dit vir die kleremaker?", [
-        card(
-          "iets wat dit vir hom moeilik maak",
-          false,
-          "Wat doen mense as hulle jasse soek? Dink aan sy werk.",
-        ),
+        card("iets wat hom skaad", false, "Wat doen mense as hulle jasse soek? Dink aan sy werk."),
         card(
           "iets wat hom help",
           true,
           "Ja. En dit kom van buite: hy het nie die winter gemaak nie.",
         ),
       ]),
-      tell("Nou jou vraag. Binne of buite? Help dit, of maak dit dinge moeilik?"),
+      tell("Nou jou vraag. Binne of buite? Help dit, of skaad dit?"),
     ],
     another: [
       tell(
         "Nog 'n manier: teken vier blokke.",
-        "binne, help → S",
-        "binne, moeilik → W",
-        "buite, help → O",
-        "buite, moeilik → T",
+        "binne, help → S (sterkpunt)",
+        "binne, skaad → W (swakpunt)",
+        "buite, help → O (geleentheid)",
+        "buite, skaad → T (bedreiging)",
       ),
       tryOut("Die kleremaker werk vinnig en netjies. Watter blok?", [
         card("binne, help", true, "Ja. Dit is sy eie, en dit help hom. Dit gaan dus in blok S."),
         card(
-          "buite, moeilik",
+          "buite, skaad",
           false,
           "Daardie blok is vir moeilikheid van buite. Wie se hande werk so goed?",
         ),
@@ -71,9 +67,13 @@ export const EMS_LESSONS_AF: WordLesson[] = [
           true,
           "Ja. Petrol is dus 'n koste wat verander.",
         ),
-        card("dit bly dieselfde", false, "Vyf ritte, een tenk. Is dit genoeg?"),
+        card(
+          "dit bly dieselfde",
+          false,
+          "Vyf ritte is verder as een. Wat gebruik die enjin op pad?",
+        ),
       ]),
-      tryOut("Die naam is een keer op die deur geverf. Wat maak vyf ritte aan daardie koste?", [
+      tryOut("Die naam is een keer op die deur geverf. Wat doen vyf ritte aan daardie koste?", [
         card("dit word vyf keer soveel", false, "Kom die verwer ná elke rit terug?"),
         card("niks", true, "Ja. Dit is een keer betaal, al ry hy hoe baie."),
       ]),
@@ -100,18 +100,18 @@ export const EMS_LESSONS_AF: WordLesson[] = [
       tell(
         "Iemand wat 'n besigheid begin, doen drie dinge.",
         "sien raak wat mense kortkom",
-        "sit eie geld en eie werk in",
+        "sit geld en werk in",
         "kan iets wen, en kan ook verloor",
       ),
       tryOut(
-        "Nomsa maak vir 'n baas skoene skoon, vir R200 per dag. Vandag kom niemand nie. Wie verloor geld?",
+        "Nomsa maak vir 'n baas skoene skoon, elke dag vir dieselfde loon. Vandag kom niemand nie. Wie verloor geld?",
         [
-          card("Nomsa", false, "Sy kry haar R200. Wie betaal dit, sonder kliënte?"),
-          card("die baas", true, "Ja. Die baas het die kans gewaag, nie Nomsa nie."),
+          card("Nomsa", false, "Sy kry haar loon. Wie betaal dit, sonder kliënte?"),
+          card("die baas", true, "Ja. Die baas het 'n kans gewaag, nie Nomsa nie."),
         ],
       ),
       tryOut(
-        "Nomsa koop haar eie borsels en maak haar eie skoenstalletjie oop. Wie waag nou die kans?",
+        "Nomsa koop haar eie borsels en maak haar eie skoenstalletjie oop. Wie waag nou 'n kans?",
         [
           card("Nomsa", true, "Ja. Nou is dit haar plan, haar geld en haar wins."),
           card("haar ou baas", false, "Wie het vir die borsels betaal? Wie se stalletjie is dit?"),
@@ -148,14 +148,14 @@ export const EMS_LESSONS_AF: WordLesson[] = [
         card("'n leer", false, "Die leer gaan saam met haar huis toe. Waarvoor het jy betaal?"),
       ]),
       tryOut("Die tweede vrou kry tien lere van 'n fabriek. Wat doen sy met hulle?", [
-        card("sy bou hulle", false, "Hulle was al lere toe hulle kom. Het iets verander?"),
+        card("sy bou hulle", false, "Hulle was al lere toe hulle daar aankom. Het iets verander?"),
         card(
           "sy gee hulle aan soos hulle is",
           true,
           "Ja. Sy verdien omdat sy hulle vir meer verkoop.",
         ),
       ]),
-      tell("Nou jou vraag. Word iets gemaak, net verder verkoop, of vir iemand gedoen?"),
+      tell("Nou jou vraag. Word iets gemaak, net weer verkoop, of vir iemand gedoen?"),
     ],
     another: [
       tell("Nog 'n manier: laat die ding sy eie storie vertel."),
@@ -168,7 +168,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
             "Ja. 'n Plank het ingegaan, en 'n tafel het uitgekom.",
           ),
           card(
-            "dinge word net verder verkoop",
+            "dinge word net weer verkoop",
             false,
             "Dan sou dit gister ook al 'n tafel gewees het.",
           ),
@@ -183,16 +183,16 @@ export const EMS_LESSONS_AF: WordLesson[] = [
     kind: "sub-own-owe",
     band: "4-7",
     prompt:
-      "Lwazi het 'n kitaar en R50. Hy moet nog R30 vir sy tante teruggee. Wat is regtig syne?",
+      "Lwazi het 'n kitaar en R50. Hy moet nog vir sy tante R30 teruggee. Wat is regtig syne?",
     steps: [
       tell(
         "Twee woorde vir twee soorte dinge.",
         "bate → ek het dit, en dit is geld werd",
         "las → ek moet dit nog betaal",
       ),
-      tryOut("Die R30 vir sy tante: watter soort is dit?", [
-        card("'n las", true, "Ja. Hy het nou die geld, maar hy mag dit nie hou nie."),
-        card("'n bate", false, "Wie kry daardie R30 op die ou end?"),
+      tryOut("Wat hy nog vir sy tante moet gee: watter soort is dit?", [
+        card("'n las", true, "Ja. Dit is skuld. Hy moet dit nog betaal."),
+        card("'n bate", false, "Hou hy dit, of moet hy dit nog betaal?"),
       ]),
       tryOut("Hy gee vir sy tante haar R30. Wat is oor?", [
         card("die kitaar en R80", false, "Kry hy R30, of gee hy dit weg?"),
@@ -272,7 +272,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
         "elke maand kry 'n ander vriend die R500",
       ),
       tryOut("Sam is eerste en kry R500. Wat moet hy volgende maand doen?", [
-        card("weer R100 insit", true, "Ja. Anders kry die ander minder as hy."),
+        card("weer R100 insit", true, "Ja. As hy ophou, kry die ander minder as hy."),
         card("ophou, want hy het sy geld", false, "Wat kry die ander vier dan?"),
       ]),
       tryOut("Wie se geld het Sam gekry?", [
@@ -308,7 +308,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
         card("mense by die stalle", true, "Ja. Daar het almal wat kyk, dalk 'n hoed nodig."),
         card("mense by die swembad", false, "Wat het hulle nodig om te swem? Wie sit op 'n perd?"),
       ]),
-      tryOut("'n Advertensie in die hele land kos meer as jou vier hoede. Wat doen jy?", [
+      tryOut("'n Advertensie oor die hele land kos meer as jou vier hoede. Wat doen jy?", [
         card("ek betaal dit, want meer is beter", false, "Tel: wat het jy daarna oor?"),
         card("ek kies iets kleiner", true, "Ja. Jy het net vier mense nodig."),
       ]),
@@ -316,7 +316,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
     ],
     another: [
       tell("Nog 'n manier: wees een dag lank die kliënt, van die oggend tot die aand."),
-      tryOut("Jy is 'n bakker. Jy werk in die nag met jou hande in die deeg. Wat kan jou bereik?", [
+      tryOut("Jy is 'n bakker. Jy werk snags met jou hande in die deeg. Wat kan jou bereik?", [
         card("'n stem in die kamer", true, "Ja. Jou ore is vry, al is jou hande besig."),
         card("'n plakkaat in die straat", false, "Jy is binne, en dit is donker. Wat is nog vry?"),
       ]),
@@ -386,7 +386,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
       ]),
       tryOut("Die masjien gaan staan en die vloer word nat. Wat wys dit?", [
         card(
-          "dat was nooit nodig was nie",
+          "dat niemand skoon klere nodig het nie",
           false,
           "Die klere is nog vuil. Wat het die masjien nou nodig?",
         ),
@@ -411,7 +411,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
     kind: "sub-same-start",
     band: "4-7",
     prompt:
-      "Twee kinders hardloop 'n wedloop. Een moet tien treë agter begin. Is die wenner net vinniger?",
+      "Twee kinders hardloop 'n wedloop. Een moet tien treë verder agtertoe begin. Is die wenner regtig vinniger?",
     steps: [
       tell(
         "Kyk na die begin voordat jy na die wenner kyk. Nie almal in 'n land begin by dieselfde streep nie.",
@@ -430,7 +430,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
           card(
             "kinders in die dorp met boeke",
             true,
-            "Ja. Die ander is net so slim, maar hulle kry minder boeke.",
+            "Ja. Die ander is net so slim, maar hulle kry dikwels minder boeke.",
           ),
           card(
             "dit maak geen verskil nie",
@@ -439,7 +439,9 @@ export const EMS_LESSONS_AF: WordLesson[] = [
           ),
         ],
       ),
-      tell("Nou jou vraag. Trek dit die strepe uitmekaar, of bring dit hulle nader aan mekaar?"),
+      tell(
+        "Nou jou vraag. Trek dit die beginstrepe uitmekaar, of bring dit hulle nader aan mekaar?",
+      ),
     ],
     another: [
       tell("Nog 'n manier: dink aan twee lere teen 'n muur."),
@@ -453,7 +455,7 @@ export const EMS_LESSONS_AF: WordLesson[] = [
   {
     kind: "sub-close-or-far",
     band: "4-7",
-    prompt: "In een straat woon 900 mense. Op een plaas woon nege. Wat is op elke plek moeilik?",
+    prompt: "In een hoë gebou woon 900 mense. Op een plaas woon nege. Wat is op elke plek moeilik?",
     steps: [
       tell(
         "Vra hoe na aan mekaar mense woon.",
@@ -469,10 +471,10 @@ export const EMS_LESSONS_AF: WordLesson[] = [
         ),
       ]),
       tryOut("Almal wil op dieselfde tyd die hysbak gebruik. Waar sien jy dit?", [
-        card("op die plaas met nege mense", false, "Hoeveel sou daar wag?"),
-        card("in die straat met 900 mense", true, "Ja. Daar is meer mense as plek in die hysbak."),
+        card("op die plaas met nege mense", false, "Hoeveel mense sou daar wag?"),
+        card("in die gebou met 900 mense", true, "Ja. Daar is meer mense as plek in die hysbak."),
       ]),
-      tell("Nou jou vraag. Kom dit van te veel naby mekaar, of van te ver uitmekaar?"),
+      tell("Nou jou vraag. Kom dit van te veel mense naby mekaar, of van mense te ver uitmekaar?"),
     ],
     another: [
       tell(
@@ -504,17 +506,13 @@ export const EMS_LESSONS_AF: WordLesson[] = [
         "soos die kaart → vooraf: wat ek verwag",
         "soos die foto → agterna: wat gebeur het",
       ),
-      tryOut("'n Briefie sê: 'Betaal, R60, 4 Mei.' Wanneer is dit geskryf?", [
+      tryOut("'n Briefie sê: 'R60 is betaal, 4 Mei.' Wanneer is dit geskryf?", [
         card(
           "nadat die geld oorhandig is",
           true,
           "Ja. Dit is soos die foto: dit wys wat gebeur het.",
         ),
-        card(
-          "voordat iemand betaal het",
-          false,
-          "Kyk na die bedrag en die dag. Hoe weet die skrywer dit?",
-        ),
+        card("voordat iemand betaal het", false, "Kyk na die woorde 'is betaal'. Is dit al verby?"),
       ]),
       tryOut("'n Lys sê: 'Volgende week: verkoop 40 matte, koop wol.' Wanneer is dit geskryf?", [
         card(
@@ -537,7 +535,11 @@ export const EMS_LESSONS_AF: WordLesson[] = [
         "'het betaal', 'gister' → verby",
       ),
       tryOut("'Ek gaan twaalf stoele koop.' Hoeveel geld is al weg?", [
-        card("die prys van twaalf stoele", false, "Hoor die woord 'gaan'. Het dit al gebeur?"),
+        card(
+          "die prys van twaalf stoele",
+          false,
+          "Luister na die woord 'gaan'. Het dit al gebeur?",
+        ),
         card("nog niks", true, "Ja. Tot nou toe is dit net 'n plan."),
       ]),
       tell("Nou soek jy sulke woorde in jou vraag. Wat sê hulle vir jou oor die papier?"),

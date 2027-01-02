@@ -39,10 +39,10 @@ export const EMS_LESSONS_EN: WordLesson[] = [
     another: [
       tell(
         "Another way: draw four blocks.",
-        "inside, helps → S",
-        "inside, hurts → W",
-        "outside, helps → O",
-        "outside, hurts → T",
+        "inside, helps → S (strength)",
+        "inside, hurts → W (weakness)",
+        "outside, helps → O (opportunity)",
+        "outside, hurts → T (threat)",
       ),
       tryOut("The tailor works fast and neatly. Which block?", [
         card("inside, helps", true, "Yes. It is his own, and it helps him. So it goes in block S."),
@@ -67,7 +67,11 @@ export const EMS_LESSONS_EN: WordLesson[] = [
       ),
       tryOut("The petrol: what happens to it with every trip?", [
         card("more trips, more petrol to pay", true, "Yes. So petrol is a cost that changes."),
-        card("it stays the same", false, "Five trips, one tank. Is that enough?"),
+        card(
+          "it stays the same",
+          false,
+          "Five trips are further than one. What does the engine use on the way?",
+        ),
       ]),
       tryOut("The name is painted on the door once. What do five trips change about that cost?", [
         card(
@@ -101,13 +105,13 @@ export const EMS_LESSONS_EN: WordLesson[] = [
       tell(
         "Somebody who starts a business does three things.",
         "sees what people miss",
-        "puts in own money and own work",
+        "puts in money and work",
         "may gain, and may also lose",
       ),
       tryOut(
-        "Nomsa cleans shoes for a boss, for R200 a day. Nobody comes today. Who loses money?",
+        "Nomsa cleans shoes for a boss, for the same pay every day. Nobody comes today. Who loses money?",
         [
-          card("Nomsa", false, "She gets her R200. Who pays it, with no customers?"),
+          card("Nomsa", false, "She gets her pay. Who pays it, with no customers?"),
           card("the boss", true, "Yes. The boss took the chance, not Nomsa."),
         ],
       ),
@@ -186,9 +190,9 @@ export const EMS_LESSONS_EN: WordLesson[] = [
         "asset → I have it, and it is worth money",
         "liability → I must still pay it",
       ),
-      tryOut("The R30 for his aunt: which kind is that?", [
-        card("a liability", true, "Yes. He has the money now, but it is not his to keep."),
-        card("an asset", false, "Who gets that R30 in the end?"),
+      tryOut("What he must still give his aunt: which kind is that?", [
+        card("a liability", true, "Yes. It is a debt. He must still pay it."),
+        card("an asset", false, "Does he keep it, or must he still pay it?"),
       ]),
       tryOut("He gives his aunt her R30. What is left?", [
         card("the guitar and R80", false, "Does he get R30, or does he give it away?"),
@@ -446,7 +450,7 @@ export const EMS_LESSONS_EN: WordLesson[] = [
           card(
             "children in the town with books",
             true,
-            "Yes. The others are just as clever, but they get fewer books.",
+            "Yes. The others are just as clever, but they often get fewer books.",
           ),
           card(
             "it makes no difference",
@@ -471,7 +475,8 @@ export const EMS_LESSONS_EN: WordLesson[] = [
   {
     kind: "sub-close-or-far",
     band: "4-7",
-    prompt: "In one street live 900 people. On one farm live nine. What is hard in each place?",
+    prompt:
+      "In one tall building live 900 people. On one farm live nine. What is hard in each place?",
     steps: [
       tell(
         "Ask how close together people live.",
@@ -489,12 +494,14 @@ export const EMS_LESSONS_EN: WordLesson[] = [
       tryOut("Everybody wants to use the lift at the same time. Where do you see that?", [
         card("on the farm with nine people", false, "How many would be waiting there?"),
         card(
-          "in the street with 900 people",
+          "in the building with 900 people",
           true,
           "Yes. There are more people than places in the lift.",
         ),
       ]),
-      tell("Now your question. Does it come from too many close together, or from too far apart?"),
+      tell(
+        "Now your question. Does it come from too many people close together, or from people too far apart?",
+      ),
     ],
     another: [
       tell("Another way: a dot is a family, and a page is the land. Draw two pages."),
