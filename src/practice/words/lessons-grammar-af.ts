@@ -277,7 +277,7 @@ const helperVerb: WordLesson[] = [
     when: (q) => asks("link")(q) && ["is", "koppelwerkwoord"].includes(q.right[0]),
     steps: [
       tell(
-        "Party werkwoorde noem 'n aksie. Ander is net 'n brug.",
+        "Party werkwoorde noem 'n aksie. Party is 'n brug.",
         "Pa [skop] die bal.",
         "Pa — [bly] — kalm",
       ),

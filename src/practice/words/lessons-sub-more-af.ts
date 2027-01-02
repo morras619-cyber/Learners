@@ -368,7 +368,7 @@ export const SUB_MORE_AF: WordLesson[] = [
         card("nee, sy is vol verf", true, "Ja. Verf laat merke op haar."),
         card("ja, sy is skoon", false, "Kyk na haar gesig. Wat het die verf gedoen?"),
       ]),
-      tell("Nou bad jy die pop met elke ding in jou vraag. Watter een help haar?"),
+      tell("Nou bad jy die pop met elke ding in jou vraag. Help dit haar?"),
     ],
   },
   {
@@ -403,7 +403,7 @@ export const SUB_MORE_AF: WordLesson[] = [
         card("die mieliemeel", false, "Dink aan aandete. Wat gaan hulle eet?"),
       ]),
       tell("Oor wat op die lys bly, sê Ma: 'Dit is ons behoeftes.'"),
-      tell("Nou jou vraag. Bly dit hierdie maand op Ma se lys? Wat noem sy dit?"),
+      tell("Nou jou vraag. Bly dit hierdie maand op Ma se lys? Is dit een van haar behoeftes?"),
     ],
   },
   {

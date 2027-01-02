@@ -13,7 +13,7 @@ export const OWN_IDEAS_AF: WordLesson[] = [
     prompt: "Insekte, spinnekoppe, slakke: watter kenmerk hoort by watter groep?",
     steps: [
       tell(
-        "'n Mens sien nie 'n groepnaam voor jou nie. Een dier uit die groep is maklik.",
+        "'n Groepnaam is moeilik om voor jou te sien. Een dier uit die groep is maklik.",
         "insekte → dink aan 'n mier",
         "spinnekoppe → dink aan 'n reënspinnekop",
         "slakke → dink aan 'n tuinslak",
@@ -34,9 +34,9 @@ export const OWN_IDEAS_AF: WordLesson[] = [
     ],
     another: [
       tell("Nog 'n manier: 'n dier se buitekant het 'n werk. Vra waarvoor dit goed is."),
-      tryOut("'n Kewer het 'n harde, toe omhulsel. Hoe help dit in die warm son?", [
+      tryOut("'n Kewer het 'n harde, toe dop. Hoe help dit in die warm son?", [
         card("dit hou water binne", true, "Ja. Daarom kan 'n kewer leef waar dit droog is."),
-        card("dit laat water uit", false, "Dan droog die kewer uit. Is die omhulsel oop of toe?"),
+        card("dit laat water uit", false, "Dan droog die kewer uit. Is die dop oop of toe?"),
       ]),
       tryOut("'n Slak se lyf is sag en nat. Wanneer kom hy uit?", [
         card("ná die reën", true, "Ja. In die droë hitte sou hy sy water verloor."),
@@ -76,7 +76,7 @@ export const OWN_IDEAS_AF: WordLesson[] = [
         ),
         card("weg", false, "Niks het uit die koppie gegaan nie. Het jy bygesit of weggevat?"),
       ]),
-      tryOut("Hoe vind jy uit wat regtig in 'n drankie is?", [
+      tryOut("Hoe vind jy uit in watter groep 'n drankie hoort?", [
         card("toets dit met lakmoespapier", true, "Ja. Suiker kan nie die papier flous nie."),
         card(
           "vat 'n slukkie",
@@ -101,7 +101,7 @@ export const OWN_IDEAS_AF: WordLesson[] = [
         "'n gratis happie",
       ),
       tryOut("Jy staan agter 'n hoë muur. Watter plan bereik jou nog?", [
-        card("die rook van die braai", true, "Ja. Jou neus werk om 'n hoek ook."),
+        card("die rook van die braai", true, "Ja. Jou neus werk ook om 'n hoek."),
         card("die groot rooi vlag", false, "Kan jou oë deur die muur kyk?"),
       ]),
       tryOut("Jy was een keer daar. Watter plan maak jou bly dat jy gekom het?", [
@@ -156,7 +156,7 @@ export const OWN_IDEAS_AF: WordLesson[] = [
         card("nee, nooit weer nie", false, "Kyk na die gras ná 'n maand se reën. Wat sien jy?"),
       ]),
       tryOut("Ons pomp al die olie uit. Kan ons vir nuwe olie wag?", [
-        card("nee, veels te lank", true, "Ja. Vir ons is weg dan weg."),
+        card("nee, veels te lank", true, "Ja. As dit op is, is dit vir ons op."),
         card("ja, 'n paar jaar", false, "Kyk op die bord. Hoe lank neem olie?"),
       ]),
       tell("Nou jou vraag. Is elke ding meer soos die gras, of meer soos die olie?"),

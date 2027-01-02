@@ -673,7 +673,7 @@ export const AF: SubjectWords = {
         yes: "Ja. Die gewig van die tas is in die middel.",
       },
       count: {
-        crowbar: "Ja. Hier is die spil in die middel. Mense noem dit klas 1.",
+        crowbar: "Ja. Hier is die spil in die middel. Ons noem dit klas 1.",
         press: "Ja. Die knoffel is die las. Las in die middel: klas 2.",
         tongs: "Ja. Vingers druk in die middel. Is dit klas 1, klas 2 of 'n ander een?",
         ask: "'n Tas kantel op sy wiele as jy dit lig. Wat is hier in die middel?",
