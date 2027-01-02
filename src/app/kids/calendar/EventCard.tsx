@@ -89,17 +89,21 @@ export function EventCard({
         <IconTile tone={TONES[event.kind]}>
           <Icon className="h-9 w-9" />
         </IconTile>
-        <span className="flex flex-1 flex-col">
-          <span className="text-base font-semibold text-zinc-500">
+        <span className={sketch ? "flex min-w-0 flex-1 flex-col" : "flex flex-1 flex-col"}>
+          <span className={sketch ? sk.kicker : "text-base font-semibold text-zinc-500"}>
             {[c.kinds[event.kind], subjectName].filter(Boolean).join(" · ")}
           </span>
           <span
-            className={`text-xl font-extrabold text-[#1b2540] ${event.done ? "line-through" : ""}`}
+            className={
+              sketch
+                ? sk.eventTitle
+                : `text-xl font-extrabold text-[#1b2540] ${event.done ? "line-through" : ""}`
+            }
           >
             {event.title}
           </span>
           {(when || time) && (
-            <span className="text-base font-bold text-zinc-600">
+            <span className={sketch ? sk.kicker : "text-base font-bold text-zinc-600"}>
               {[when, time].filter(Boolean).join(" · ")}
             </span>
           )}

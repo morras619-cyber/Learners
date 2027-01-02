@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { SubjectIcon } from "@/components/kids/icons";
 import { distinctTitles } from "@/components/kids/title";
 import { childTopicName } from "@/lib/topic-name";
-import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
+import { SketchHead, SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import Link from "next/link";
@@ -20,6 +20,7 @@ import { childProgress, type ProgressState } from "@/practice/child-progress";
 import { topicsWithWork } from "@/practice/topics-with-work";
 import { restingInProgress } from "@/practice/progress-rests";
 import { whatIDid } from "@/practice/what-i-did";
+import { KidsWaiting } from "../KidsWaiting";
 
 export const metadata: Metadata = { title: "My Progress - Wraggies" };
 
@@ -57,14 +58,18 @@ async function Progress() {
           label={messagesFor(learner.language).kids.back}
           draft={draft}
         />
-        <h1 className={sk.title}>{p.title}</h1>
+        {/* The buddy stands on the first card; without one this page begins with a heading. */}
+        <SketchHead
+          title={p.title}
+          avatar={did || data.subjects.length === 0 ? learner.avatarKey : undefined}
+        />
         {did && (
           <section className={sk.taped} aria-labelledby="progress-did" data-testid="what-i-did">
-            <h2 id="progress-did" className="text-xl font-extrabold">
+            <h2 id="progress-did" className={sk.tapedLine}>
               {did.title}
             </h2>
             {did.lines.map((line) => (
-              <p key={line} className={sk.tapedLine}>
+              <p key={line} className={sk.about}>
                 {line}
               </p>
             ))}
@@ -138,7 +143,7 @@ async function Progress() {
                             {says}
                           </StickyNote>
                         ) : (
-                          <div className={sk.card}>{says}</div>
+                          <div className={sk.plainNote}>{says}</div>
                         )}
                       </li>
                     );
@@ -155,7 +160,7 @@ async function Progress() {
 
 export default function ProgressPage() {
   return (
-    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+    <Suspense fallback={<KidsWaiting />}>
       <Progress />
     </Suspense>
   );

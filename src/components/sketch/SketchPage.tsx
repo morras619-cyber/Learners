@@ -5,13 +5,16 @@
  * parts inside come from
  * sketch.module.css and StickyNote.
  */
+import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { messagesFor } from "@/i18n";
 import { homeMessagesFor } from "@/i18n/home";
 import type { Language } from "@/i18n/languages";
 import type { GradeGroup } from "@/lib/grade-group";
+import { buddyArt } from "./buddy-art";
+import { longestWord } from "./letters";
 import sk from "./sketch.module.css";
 
 export function SketchPage({
@@ -52,7 +55,10 @@ export function SketchPage({
   );
 }
 
-/** The top line of a page: Back, and the short "Prototype" word when it shows draft content. */
+/**
+ * The top line of a page: Back, the Wraggies logo in the middle where there is room, and the short
+ * "Prototype" word when the page shows draft content.
+ */
 export function SketchTop({
   href,
   label,
@@ -65,12 +71,72 @@ export function SketchTop({
   return (
     <div className={sk.top}>
       <SketchBack href={href} label={label} />
+      <Image
+        className={sk.topLogo}
+        src="/sketch/wraggies-logo.webp"
+        alt=""
+        width={320}
+        height={154}
+        unoptimized
+      />
       {draft && (
         <span className={sk.draftWord} role="note" aria-label={messagesFor(draft).prototype}>
           {homeMessagesFor(draft).sketch.prototype}
         </span>
       )}
     </div>
+  );
+}
+
+/**
+ * The head of a page: its name on the mint, with the child's own buddy standing behind the first
+ * white card below. So a white card comes straight after a head with a buddy: words that belong
+ * before that card (its heading) go in as `children`, beside the buddy. No card: no buddy.
+ * A page that is mostly a game leaves the buddy out too, so the game starts high.
+ */
+export function SketchHead({
+  title,
+  eyebrow,
+  icon,
+  avatar,
+  children,
+}: {
+  title: string;
+  /** What the page belongs to, above its name. */
+  eyebrow?: ReactNode;
+  /** The subject's picture. */
+  icon?: ReactNode;
+  /** The child's own buddy (`learner.avatarKey`). */
+  avatar?: string;
+  children?: ReactNode;
+}) {
+  const buddy = avatar ? buddyArt(avatar) : null;
+  return (
+    <header className={sk.head} data-buddy={buddy ? "" : undefined}>
+      <div className={sk.headWords}>
+        {eyebrow}
+        <h1 className={sk.title} style={{ "--letters": longestWord(title) } as CSSProperties}>
+          {icon && (
+            <span className={sk.titleIcon} aria-hidden="true">
+              {icon}
+            </span>
+          )}
+          <span>{title}</span>
+        </h1>
+        {children && <div className={sk.headMore}>{children}</div>}
+      </div>
+      {buddy && (
+        <Image
+          className={sk.headBuddy}
+          src={buddy.src}
+          alt=""
+          width={buddy.width}
+          height={buddy.height}
+          priority
+          unoptimized
+        />
+      )}
+    </header>
   );
 }
 

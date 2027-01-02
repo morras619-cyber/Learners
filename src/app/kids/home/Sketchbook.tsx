@@ -22,6 +22,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { buddyArt } from "@/components/sketch/buddy-art";
+import { longestWord } from "@/components/sketch/letters";
 import { NOTE_ICONS } from "@/components/sketch/note-icons";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
@@ -70,9 +71,6 @@ export type SketchbookProps = {
     close: string;
   };
 };
-
-/** How many letters the longest word has: a long name gets smaller letters, in the style sheet. */
-const longestWord = (words: string) => Math.max(...words.split(/\s+/).map((w) => w.length));
 
 /** Wraggies World is the fourth note: its games may not be there yet. */
 const WORLD = 3;
