@@ -199,15 +199,11 @@ const busy: WordLesson = {
       "Find the moment. Something is already going on then, and it is not finished yet.",
       "resting ... resting ... [I look up] ... resting",
     ),
-    tryOut(
-      "I looked up in the past. Which one fits?",
-      [
-        card("were resting", true, "They were in the middle of it when I looked up."),
-        card("are resting", false, "'Are' is for now. I looked up in the past."),
-        card("will be resting", false, "'Will be' is for later. This is over."),
-      ],
-      "When I looked up, two birds ___ on the roof.",
-    ),
+    tryOut("I looked up in the past. Two birds ___ on the roof. Which one fits?", [
+      card("were resting", true, "They were in the middle of it when I looked up."),
+      card("are resting", false, "'Are' is for now. I looked up in the past."),
+      card("will be resting", false, "'Will be' is for later. This is over."),
+    ]),
     tell(
       "The ending -ing says: still busy. The helper says when.",
       "now → am, is, are",

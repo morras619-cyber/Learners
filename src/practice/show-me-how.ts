@@ -17,6 +17,7 @@ import { numbersIn, type Setting } from "./how-to/kit";
 import { orderOwn } from "./how-to/order";
 import type { Level } from "./levels";
 import type { Rng } from "./numbers";
+import { ownSolution } from "./own-solution";
 import { safeMove } from "./safe-move";
 import { tutorExample } from "./session";
 import type { Step } from "./tutor";
@@ -199,6 +200,14 @@ export async function firstMoveFor(
 }
 
 type HasTutor = { correctAnswer: string; workedStep: string; tutor: Step[] | null };
+/** `solved`: the steps are a worked solution (own-solution); the answer comes with its first step. */
+export type OwnSteps = {
+  onesHeading?: string;
+  handsOn?: HandsOn;
+  another?: Step[];
+  wayFrom?: number;
+  solved?: true;
+};
 
 /** The question that was just explained: the child's own, or the second one made after help. */
 async function finishedQuestion(
@@ -256,8 +265,10 @@ async function finishedQuestion(
  * The steps for the child's OWN question, after it is finished and the answer is shown (after the
  * second mistake, for example). The line under the answer says why (src/practice/why), and so do the
  * steps that were only words; drawn steps stay. Numbers in order use the same method as the drafted
- * lesson. The child acts the steps out; nothing is asked, because the answer is on the screen
- * already. Nothing is stored or marked here.
+ * lesson. A kind with a worked solution (own-solution) gets that in place of the short "why", and a
+ * second way where there is one; also when the answer comes back after a lost reply. Not in a round
+ * without hints: there everything stays as it was. The child acts the steps out; nothing is asked,
+ * because the answer is on the screen already. Nothing is stored or marked here.
  */
 export async function ownQuestionSteps<T extends HasTutor>(
   db: Db,
@@ -265,11 +276,11 @@ export async function ownQuestionSteps<T extends HasTutor>(
   at: { sessionId: string; index: number },
   shown: T,
   opts: { drafts: boolean },
-): Promise<T & { onesHeading?: string; handsOn?: HandsOn }> {
+): Promise<T & OwnSteps> {
   if (!opts.drafts || !shown.workedStep) return shown;
   const s = await db.practiceSession.findFirst({
     where: { id: at.sessionId, learnerProfileId: learnerId },
-    select: { plan: true },
+    select: { plan: true, kind: true },
   });
   const plan = s?.plan as unknown as Plan | undefined;
   const slot = plan?.items[at.index];
@@ -295,6 +306,25 @@ export async function ownQuestionSteps<T extends HasTutor>(
         )
       : null;
   const told = why ? { ...shown, workedStep: why.workedStep } : shown;
+  const solved =
+    done && prompt && answer !== undefined && s?.kind === "practice" && !plan?.noHints
+      ? ownSolution(
+          done.key,
+          { prompt, answer: String(answer) },
+          { grade, m, h: howToMessagesFor(plan?.language) },
+        )
+      : null;
+  if (solved) {
+    const { steps, another, wayFrom } = solved;
+    return {
+      ...told,
+      tutor: steps,
+      another,
+      wayFrom,
+      handsOn: { grade, ask: false },
+      solved: true,
+    };
+  }
   if (!told.tutor) return told;
   const steps = why?.steps;
   const acting = {

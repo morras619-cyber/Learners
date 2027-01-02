@@ -33,7 +33,8 @@ import {
 } from "@/evidence/child";
 import { isOwn, type EvidenceClass } from "@/evidence/classes";
 import { checkedTestsForParent } from "@/exams/checked-answers";
-import { answersToCheck } from "@/exams/practice-test";
+import { answersToCheck, readPlan } from "@/exams/practice-test";
+import type { PaperNamed } from "@/i18n/practice-exam";
 import { classifyAnswers, type Level } from "@/learning/brain";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
@@ -58,7 +59,7 @@ import {
   type CheckupsDone,
 } from "./parent-activity";
 import { factsFor, mostlyNotRight, type Facts } from "./parent-facts";
-import { count, tally, workOf, type DayWork } from "./day-work";
+import { count, FINISHED_SHOWN, tally, workOf, type DayWork } from "./day-work";
 import { itemParts, type ItemParts } from "./parent-parts";
 import type { ItemPlan } from "@/i18n/parent/topic-says";
 
@@ -164,6 +165,28 @@ export type Journey = {
   status: string;
 };
 
+/** A finished practice test, practice exam or short check, whether or not the calendar knows it. */
+export type FinishedTest = {
+  id: string;
+  kind: "test" | "exam" | "check";
+  subject: string;
+  subjectName: string;
+  paper: PaperNamed | null;
+  /** The calendar test it was made for, if there is one. */
+  calendarTitle: string | null;
+  at: Date;
+  marks: number;
+  /** Checked answers only; what still waits for the parent is told apart. */
+  of: number;
+  waiting: number;
+  /** Of the answers: on questions the child had met before. */
+  metBefore: number;
+  byParent: number;
+  /** What its questions were about, in the parent's language; only for the latest few. */
+  topics: string[];
+  /** A practice exam: the terms its questions come from. */
+  terms: number[];
+};
 /**
  * One finished practice test: the child's own work, no hints. Results stand side by side and are
  * never joined or compared: which tests are alike enough waits for a teacher (open question 370).
@@ -385,6 +408,8 @@ export type ParentProgress = {
   journeys: Journey[];
   /** Finished practice tests, oldest first. */
   tests: TestResult[];
+  /** Everything finished on the test pages, the latest first, each told as what it is (#176). */
+  finished: FinishedTest[];
   next: Next;
   youCan: YouCan;
   /** What was done, in counts; null when no question was answered yet. */
@@ -547,6 +572,39 @@ export async function parentProgress(
     o.language,
   );
   const topicName = (id: string) => topicNames.get(id) ?? "";
+  // What the latest finished tests asked about. Named apart from the topics above: a test never
+  // makes a topic of its own on these pages.
+  const done = tested.tests
+    .flatMap((t) => (t.completedAt ? [{ ...t, completedAt: t.completedAt }] : []))
+    .sort((a, b) => b.completedAt.getTime() - a.completedAt.getTime());
+  const plans = await db.practiceTest.findMany({
+    where: {
+      learnerProfileId: child.id,
+      id: { in: done.slice(0, FINISHED_SHOWN).map((t) => t.id) },
+    },
+    select: { id: true, plan: true },
+  });
+  const termsOf = new Map(plans.map((t) => [t.id, readPlan(t.plan).paper?.covers ?? []]));
+  const askedAbout = new Map(
+    plans.map((t) => [t.id, [...new Set(readPlan(t.plan).items.map((i) => i.topicId))]]),
+  );
+  const askedTopics = await db.topic.findMany({
+    where: { id: { in: [...askedAbout.values()].flat() } },
+    select: {
+      id: true,
+      title: true,
+      status: true,
+      names: {
+        where: { language: "af", status: { in: visibleStatuses(o.allowDraftContent) } },
+        select: { title: true, status: true },
+      },
+    },
+  });
+  const askedNames = new Map(
+    askedTopics.map((t) => [t.id, nameOf((af ? t.names[0]?.title : null) ?? t.title)]),
+  );
+  const metBefore = (test: string) =>
+    evidence.filter((a) => a.kind === "test" && a.session === test && a.how === "supported").length;
   const skillName = (s: { code: string; name: string; childNameAf: string }) =>
     af ? skillNameAf(s.code, s.childNameAf) : s.name;
 
@@ -777,7 +835,7 @@ export async function parentProgress(
       progress.showsDraft ||
       lessons.length > 0 ||
       boxes.length > 0 ||
-      topics.some(
+      [...topics, ...askedTopics].some(
         (t) => t.status !== "approved" || (af && t.names[0] && t.names[0].status !== "approved"),
       ) ||
       nextSkill !== null,
@@ -820,6 +878,22 @@ export async function parentProgress(
       label: box.view.label,
       status: box.view.status,
     })),
+    finished: done.map((t) => ({
+      id: t.id,
+      kind: t.exam ? ("exam" as const) : t.kind === "full" ? ("test" as const) : t.kind,
+      subject: t.subject.code,
+      subjectName: t.subject.name,
+      paper: t.exam ?? null,
+      calendarTitle: t.calendarEvent?.title ?? null,
+      at: t.completedAt,
+      marks: t.marksAwarded,
+      of: t.marksChecked,
+      waiting: t.waitingCount,
+      metBefore: metBefore(t.id),
+      byParent: t.byParent,
+      terms: termsOf.get(t.id) ?? [],
+      topics: [...new Set((askedAbout.get(t.id) ?? []).flatMap((x) => askedNames.get(x) ?? []))],
+    })),
     // Full tests only: the short "Where are we?" check finds out where to start, it is no result.
     // A practice exam (LE4.02) is not set beside other tests: its paper is another kind of paper.
     tests: tested.tests
@@ -834,9 +908,7 @@ export async function parentProgress(
                 marks: t.marksAwarded,
                 of: t.marksChecked,
                 waiting: t.waitingCount,
-                metBefore: evidence.filter(
-                  (a) => a.kind === "test" && a.session === t.id && a.how === "supported",
-                ).length,
+                metBefore: metBefore(t.id),
                 byParent: t.byParent,
               },
             ]

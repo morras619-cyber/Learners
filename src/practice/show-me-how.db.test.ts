@@ -11,6 +11,7 @@ import { howToEn } from "@/i18n/how-to-en";
 import { messagesFor } from "@/i18n";
 import type { Prisma } from "@/generated/prisma/client";
 import { actsFor } from "./how-to/act";
+import { RIGHT_IN_A_ROW_TO_CLIMB } from "./levels";
 import { seededRng } from "./numbers";
 import {
   helpedResult,
@@ -358,5 +359,148 @@ describe("why the answer is right (src/practice/why)", () => {
     expect(ex.steps.length).toBeGreaterThan(0);
     expect(ex.steps.map((s) => s.say).join(" ")).not.toMatch(/\b1(st)?\b/);
     expect((await planOf(h.id)).exampleBefore).toEqual([0]);
+  });
+});
+
+describe("the worked solution of the child's own question (src/practice/own-solution)", () => {
+  /** A round whose first question asks for the prime factors of this number. */
+  async function primeRound(n: number, answer: string, grade = 7, language = "en") {
+    const { child, id } = await roundWith("prime-factors", grade, language);
+    const plan = await planOf(id);
+    const m = messagesFor(language);
+    const q = {
+      prompt: m.mq.primeFactorsOf(String(n)),
+      answer,
+      choices: [`${answer} × 2`, answer, `1 × ${n}`],
+      workedStep: m.mq.primeFactorsStep(String(n), answer),
+    };
+    for (const v of plan.items[0].variants!) Object.assign(v, q);
+    await db.practiceSession.update({
+      where: { id },
+      data: { plan: plan as unknown as Prisma.InputJsonValue },
+    });
+    return { child, id, at: { sessionId: id, index: 0 } };
+  }
+  /** Everything that is on record about this child and this round. */
+  const record = async (learnerProfileId: string, id: string) =>
+    JSON.stringify({
+      plan: await planOf(id),
+      attempts: await db.attempt.findMany({ where: { learnerProfileId } }),
+      tries: await db.helpTry.findMany({ where: { learnerProfileId } }),
+      mastery: await db.mastery.findMany({ where: { learnerProfileId } }),
+      xp: await db.xpLedger.findMany({ where: { learnerProfileId } }),
+      reviews: await db.practiceSession.findMany({ where: { learnerProfileId } }),
+    });
+
+  it.each([
+    [278, "2 × 139", 7, "en", "13 × 13 = 169 is already more than 139"],
+    [121, "11 × 11", 7, "af", "11 × 11 = 121, dus pas 11 presies"],
+    [36, "2 × 2 × 3 × 3", 6, "en", "9 is odd: 2 does not fit"],
+  ])(
+    "after “Show me the answer” for %i: every reason, two ways, and nothing counted",
+    async (n, answer, grade, lang, reason) => {
+      const { child, id, at } = await primeRound(n, answer, grade, lang);
+      const wrong = await submitAnswer(db, child.id, { ...at, answer: "0" });
+      if (!wrong.ok) throw new Error(wrong.reason);
+      // Still a secret: no steps and no answer, whoever asks.
+      const secret = await ownQuestionSteps(db, child.id, at, wrong, { drafts: true });
+      expect(secret).toBe(wrong);
+      expect(JSON.stringify(secret)).not.toContain(answer);
+      const up = await submitHelp(db, child.id, { ...at, step: "again", gaveUp: true });
+      if (!up.ok) throw new Error(up.reason);
+      const before = await record(child.id, id);
+      const now = await ownQuestionSteps(db, child.id, at, up.explained, { drafts: true });
+      const said = now.tutor!.map((s) => s.say.replace(/\u00a0/g, " ")).join("\n");
+      expect(said).toContain(reason);
+      expect(said).toContain(`${answer} = ${n}`);
+      expect(now.another!.length).toBeGreaterThan(3);
+      expect(now.wayFrom).toBe(2);
+      expect(now.solved).toBe(true);
+      expect(now.handsOn).toEqual({ grade, ask: false });
+      expect(now.correctAnswer).toBe(up.explained.correctAnswer);
+      // Looking at it changes nothing on record, and the question stays one the child gave up on.
+      expect(await record(child.id, id)).toBe(before);
+      const attempt = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+      expect(attempt.isCorrect).toBe(false);
+      const tries = await db.helpTry.findMany({ where: { attemptId: attempt.id } });
+      expect(tries).toMatchObject([{ step: "again", gaveUp: true, isCorrect: false }]);
+      // A lost reply that is asked for again: the same steps.
+      const again = await helpedResult(db, child.id, { ...at, step: "again", gaveUp: true });
+      if (!again.ok) throw new Error(again.reason);
+      expect(await ownQuestionSteps(db, child.id, at, again.explained, { drafts: true })).toEqual(
+        now,
+      );
+      // Drafts off, or another child: exactly as before.
+      const shown = up.explained;
+      expect(await ownQuestionSteps(db, child.id, at, shown, { drafts: false })).toBe(shown);
+      const other = await makeChild(grade, "Sam");
+      expect(await ownQuestionSteps(db, other.id, at, shown, { drafts: true })).toBe(shown);
+    },
+  );
+
+  it("not in a round without hints, and not in another kind of session: as it was there", async () => {
+    for (const change of ["noHints", "checkup"] as const) {
+      const { child, id, at } = await primeRound(278, "2 × 139");
+      const plan = await planOf(id);
+      if (change === "noHints") plan.noHints = true;
+      await db.practiceSession.update({
+        where: { id },
+        data: {
+          plan: plan as unknown as Prisma.InputJsonValue,
+          ...(change === "checkup" && { kind: "checkup" as const }),
+        },
+      });
+      const shown = { correctAnswer: "2 × 139", workedStep: "278 = 2 × 139.", tutor: [] };
+      const now = await ownQuestionSteps(db, child.id, at, shown, { drafts: true });
+      expect(now).not.toHaveProperty("another");
+      // So no step comes with the answer by itself.
+      expect(now).not.toHaveProperty("solved");
+      expect(now.tutor!.length).toBe(2); // the short "why"
+    }
+  });
+
+  it("the second question after help is solved with its own number", async () => {
+    const { child, at } = await primeRound(278, "2 × 139");
+    await submitAnswer(db, child.id, { ...at, answer: "0" });
+    const again = await submitHelp(db, child.id, { ...at, step: "again", answer: "2" });
+    if (!again.ok || again.help?.step !== "twin") throw new Error("no second question");
+    const first = await ownQuestionSteps(db, child.id, at, again.help.first, { drafts: true });
+    expect(first.tutor![0].say).toContain("278");
+    // The open one is not answered yet: nothing of it is in what the screen gets.
+    const open = JSON.stringify(again.help.twin);
+    const last = await submitHelp(db, child.id, { ...at, step: "twin", gaveUp: true });
+    if (!last.ok) throw new Error(last.reason);
+    expect(open).not.toContain("workedStep");
+    const now = await ownQuestionSteps(db, child.id, at, last.explained, { drafts: true });
+    const said = now.tutor!.map((s) => s.say.replace(/\u00a0/g, " ")).join("\n");
+    expect(said).toContain(last.explained.correctAnswer);
+    expect(said).not.toContain("278");
+  });
+
+  it("open question 632, as it is today: the steps opened after a right answer are not recorded", async () => {
+    const { child, id, at } = await primeRound(278, "2 × 139");
+    // Two more right answers in a row make the round harder.
+    const plan = await planOf(id);
+    plan.items = [0, 1, 2].map(() => structuredClone(plan.items[0]));
+    plan.items.forEach((x) => (x.level = 1));
+    Object.assign(plan, { level: { level: 1, streak: RIGHT_IN_A_ROW_TO_CLIMB - 2 } });
+    await db.practiceSession.update({
+      where: { id },
+      data: { plan: plan as unknown as Prisma.InputJsonValue },
+    });
+    const right = await submitAnswer(db, child.id, { ...at, answer: "1" });
+    if (!right.ok || !right.correct) throw new Error("not right");
+    const before = await record(child.id, id);
+    const steps = await ownQuestionSteps(db, child.id, at, right, { drafts: true });
+    expect(steps.tutor!.length).toBeGreaterThan(10);
+    // Nothing says that the child saw them ...
+    expect(await record(child.id, id)).toBe(before);
+    await submitAnswer(db, child.id, { sessionId: id, index: 1, answer: "1" });
+    // ... so the next answer of this kind counts as the child's own.
+    const next = await db.attempt.findFirstOrThrow({
+      where: { practiceSessionId: id, questionIndex: 1 },
+    });
+    expect(next).toMatchObject({ isCorrect: true, hintShown: false, exampleShown: false });
+    expect((await planOf(id)) as object).toMatchObject({ level: { level: 2 } });
   });
 });

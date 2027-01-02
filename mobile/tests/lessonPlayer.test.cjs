@@ -731,6 +731,96 @@ test("after a wrong answer: the answer, and the steps of the child's own questio
   await app.close();
 });
 
+/** A round with the one learner look, where a worked solution comes with the answer. */
+const openCalm = (api) => {
+  stored.clear();
+  const { SketchLook } = loadScreen("SketchParts.js");
+  const screen = React.createElement(LivePractice, { api, token: "child", sessionId: "p1", lang: 0, buddy: buddies.lion, onClose() {}, onExpired() {} });
+  return render(React.createElement(SketchLook.Provider, { value: "senior" }, screen));
+};
+const SOLVED = lessonOf([], { prompt: null, yours: false, solved: true, wayFrom: 1, ways: [
+  [step(pic(PICTURES.jumps), { say: "First my own 12." }), step(pic(PICTURES.dots), { say: "Then halve it." }), step(pic(PICTURES.bar), { say: "Check: 2 × 6 = 12." })],
+  [step(pic(PICTURES.dots), { say: "Rows of tiles." })],
+] });
+const hard = { prompt: "Write 12 as a product", type: "multiple_choice", choices: ["a 2 × 6", "b 3 × 5", "c 4 × 4"], visual: null };
+const fresh = { ...hard, prompt: "Write 18 as a product", choices: ["d 2 × 9", "e 3 × 5", "f 4 × 4"] };
+const again = { step: "again", ruledOut: ["1"], hint: null, canShowExample: false, given: null };
+const gaveUp = { correctAnswer: "2 × 6", workedStep: "Short why.", tutor: null, lesson: SOLVED };
+const noModal = (app) => assert.ok(!app.all().some((n) => n.type === "Modal"));
+const offered = (app, name) => app.buttons().some((b) => app.nameOf(b).includes(name));
+
+test("give up on a worked-out kind: the answer with the first step at once, step by step, then the new one", async () => {
+  const sent = [];
+  const twin = { step: "twin", first: gaveUp, twin: fresh };
+  let now = view(hard, { help: again });
+  const api = {
+    practice: async () => now,
+    helpPractice: async (_t, _id, body) => {
+      sent.push(body);
+      if (!body.gaveUp) return { version: 1, outcome: "twin_wrong", finished: false, help: null, explained: gaveUp };
+      now = view(hard, { help: twin });
+      return { version: 1, outcome: "shown", finished: false, help: twin, explained: gaveUp };
+    },
+  };
+  let app = await openCalm(api);
+  // Before giving up: neither the answer as an answer, nor a step.
+  assert.ok(!app.text().includes("First my own 12.") && !app.text().includes("The right answer"));
+  await app.tap("Show me the answer");
+  for (const words of ["The right answer", "2 × 6", "First my own 12.", "Write 12 as a product"]) assert.ok(app.text().includes(words), words);
+  noModal(app);
+  // The new question waits; the way to it is there at the first step already.
+  assert.ok(!app.text().includes("Write 18 as a product"));
+  assert.ok(offered(app, "Try a new one"));
+  assert.ok(!offered(app, "Show me the steps") && !offered(app, EN.wordLesson.anotherWay));
+  await app.tap("Next step");
+  assert.ok(app.text().includes("Then halve it.") && app.text().includes("The right answer"));
+  await app.tap(EN.wordLesson.anotherWay);
+  assert.ok(app.text().includes("Rows of tiles."));
+  await app.tap("Back to the first way");
+  await app.tap("Next step");
+  await app.tap("Back");
+  assert.ok(app.text().includes("First my own 12."));
+  await app.close();
+  // Opened again half-way: the same answer and first step, and nothing was sent for looking.
+  app = await openCalm(api);
+  assert.ok(app.text().includes("First my own 12.") && !app.text().includes("Write 18"));
+  assert.deepEqual(sent, [{ index: 0, step: "again", gaveUp: true }]);
+  // Skipping the steps: the new question stands alone, without the answer of the first.
+  await app.tap("Try a new one");
+  assert.ok(app.text().includes("Write 18 as a product") && !app.text().includes("First my own 12."));
+  await app.tap("e 3 × 5");
+  await app.tap("Check answer");
+  assert.deepEqual(sent[1], { index: 0, step: "twin", answer: "1" });
+  // Wrong again: this one worked out in the same way, and then on.
+  assert.ok(app.text().includes("First my own 12.") && offered(app, "Next question"));
+  await app.close();
+});
+
+test("no new question to give: the answer and its first step, and on with the round", async () => {
+  const app = await openCalm({
+    practice: async () => view(hard, { help: again }),
+    helpPractice: async () => ({ version: 1, outcome: "shown", finished: false, help: null, explained: gaveUp }),
+  });
+  await app.tap("Show me the answer");
+  assert.ok(app.text().includes("First my own 12.") && !app.text().includes("Short why."));
+  assert.ok(offered(app, "Next question") && !offered(app, "Try a new one"));
+  noModal(app);
+  await app.close();
+});
+
+test("right answers, rounds without help, and the look before: no steps by themselves", async () => {
+  for (const [opening, more, correct] of [[openCalm, {}, true], [openCalm, { noHints: true }, false], [open, {}, false]]) {
+    const app = await opening({
+      practice: async () => view(hard, more),
+      answerPractice: async () => ({ version: 1, correct, finished: false, help: null, ...gaveUp }),
+    });
+    await app.tap("a 2 × 6");
+    await app.tap("Check answer");
+    assert.ok(!app.text().includes("First my own 12."));
+    await app.close();
+  }
+});
+
 test("who shows the example: the child's own animal all the way, and with the intelligent home off the lion first", async () => {
   const { SketchLook } = loadScreen("SketchParts.js");
   const faces = (app) =>

@@ -2,7 +2,7 @@
  * The second question after help, with the real questions in the test database: always the same
  * idea, never the same one twice in a round, and an honest end when there is none. Made-up children.
  */
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { answerFairly, fairTwins, helpFairly } from "./fair-twin";
@@ -266,5 +266,115 @@ it("another child's round changes nothing and stays closed", async () => {
   expect(await submitAnswer(db, b.id, { ...at, answer: "a" })).toEqual({
     ok: false,
     reason: "not_found",
+  });
+});
+
+describe("after “Show me the answer” with a whole worked solution (own-solution)", () => {
+  /** A round of this kind of question only, whose first answer was wrong. */
+  async function wrongFirst(kind: string, more: object = {}) {
+    const kid = await db.learnerProfile.create({
+      data: { nickname: "Zola", gradeNumber: 7, avatarKey: "lion", pinHash: "x" },
+    });
+    const t = await db.topic.findFirstOrThrow({
+      where: {
+        grade: { number: 7 },
+        objectives: { some: { questions: { some: { templateKey: kind } } } },
+      },
+      select: { id: true },
+    });
+    for (let seed = 1; seed < 60; seed++) {
+      const id = (await startPractice(db, kid, t.id, {
+        allowDraftContent: true,
+        rng: seededRng(seed),
+      }))!;
+      const row = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+      const plan = row.plan as unknown as { items: { templateKey?: string }[] };
+      const one = plan.items.find((x) => x.templateKey === kind);
+      if (!one) {
+        await db.practiceSession.delete({ where: { id } });
+        continue;
+      }
+      await db.practiceSession.update({
+        where: { id },
+        data: { plan: { ...(row.plan as object), items: [one, one], ...more } as never },
+      });
+      await openRound(db, kid.id, id);
+      const at = { sessionId: id, index: 0 };
+      const first = (await practiceView(db, kid.id, id))!.current!.prompt;
+      await answerFairly(db, kid.id, { ...at, answer: await scriptedAnswer(db, id, 0, false) });
+      return { kid, id, first, up: { ...at, step: "again" as const, gaveUp: true } };
+    }
+    throw new Error(`no round with ${kind}`);
+  }
+  /** All that says what the child can do: first answers, labels per objective, level and XP. */
+  const evidence = async (learnerProfileId: string, id: string) => ({
+    attempts: await db.attempt.findMany({ where: { learnerProfileId } }),
+    mastery: await db.mastery.findMany({ where: { learnerProfileId } }),
+    xp: await db.xpLedger.findMany({ where: { learnerProfileId } }),
+    level: ((await planOf(id)) as unknown as { level?: unknown }).level,
+  });
+
+  it.each(["right", "wrong", "gives up"])(
+    "one new question follows, never counted as the child's own, and nothing after it (%s)",
+    async (end) => {
+      const { kid, id, first, up } = await wrongFirst("prime-factors");
+      const before = await evidence(kid.id, id);
+      const r = await helpFairly(db, kid.id, up, { drafts: true });
+      if (!r.ok || r.help?.step !== "twin") throw new Error("no second question");
+      expect(r).toMatchObject({ outcome: "shown", finished: false });
+      expect(r.help.twin.prompt).not.toBe(first);
+      expect(JSON.stringify(r.help.twin)).not.toMatch(/workedStep|"answer"/);
+      // The page opened again shows the same open step; the same tap again changes nothing.
+      expect((await practiceView(db, kid.id, id))!.help).toEqual(r.help);
+      expect(await helpFairly(db, kid.id, up, { drafts: true })).toMatchObject({
+        reason: "already_answered",
+      });
+      const next = (await scriptedHelpAnswer(db, id, end === "right"))!;
+      const done = await helpFairly(
+        db,
+        kid.id,
+        end === "gives up"
+          ? { ...up, step: "twin", gaveUp: true }
+          : { sessionId: id, ...next, gaveUp: undefined },
+        { drafts: true },
+      );
+      const outcome = { right: "twin_right", wrong: "twin_wrong", "gives up": "shown" }[end];
+      expect(done).toMatchObject({ ok: true, outcome, help: null });
+      expect((await planOf(id)).pending).toBeUndefined();
+      // Whatever happened: a try after help. What the child can do alone has not changed at all.
+      expect(await evidence(kid.id, id)).toEqual(before);
+      const tries = await db.helpTry.findMany({
+        where: { learnerProfileId: kid.id },
+        orderBy: { step: "asc" },
+      });
+      expect(tries.map((x) => [x.step, x.gaveUp, x.isCorrect])).toEqual([
+        ["again", true, false],
+        ["twin", end === "gives up", end === "right"],
+      ]);
+      // The round goes on with its own next question, and is not longer.
+      expect((await practiceView(db, kid.id, id))!).toMatchObject({ index: 1, total: 2 });
+    },
+  );
+
+  it("not for another kind, not with draft content off, not in a round without hints, and not for another child", async () => {
+    const other = await wrongFirst("lcm-hcf");
+    expect(await helpFairly(db, other.kid.id, other.up, { drafts: true })).toMatchObject({
+      outcome: "shown",
+      help: null,
+    });
+    const off = await wrongFirst("prime-factors");
+    expect(await helpFairly(db, other.kid.id, off.up, { drafts: true })).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+    expect(await helpFairly(db, off.kid.id, off.up)).toMatchObject({
+      outcome: "shown",
+      help: null,
+    });
+    const bare = await wrongFirst("prime-factors", { noHints: true });
+    expect(await helpFairly(db, bare.kid.id, bare.up, { drafts: true })).toMatchObject({
+      ok: false,
+    });
+    expect((await planOf(bare.id)).pending).toBeUndefined();
   });
 });

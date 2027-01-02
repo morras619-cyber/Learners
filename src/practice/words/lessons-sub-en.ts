@@ -4,6 +4,10 @@
  * are our own. A teacher must check each one.
  */
 import { usualLesson } from "./kinds-sub";
+import { ARTS_LESSONS_EN } from "./lessons-arts-en";
+import { EMS_LESSONS_EN } from "./lessons-ems-en";
+import { LIFE_LESSONS_EN } from "./lessons-life-en";
+import { MORE_LESSONS_EN } from "./lessons-more-en";
 import { SUB_MORE_EN } from "./lessons-sub-more-en";
 import { SUB_THIRD_EN } from "./lessons-sub-third-en";
 import { card, inOrder, mixed, tell, tryOut, type Card, type WordLesson } from "./lesson";
@@ -1159,4 +1163,8 @@ export const SUB_LESSONS_EN: WordLesson[] = mixed([
   ...young,
   ...SUB_MORE_EN,
   ...SUB_THIRD_EN,
+  ...LIFE_LESSONS_EN,
+  ...ARTS_LESSONS_EN,
+  ...EMS_LESSONS_EN,
+  ...MORE_LESSONS_EN,
 ]);

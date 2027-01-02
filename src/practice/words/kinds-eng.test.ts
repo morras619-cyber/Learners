@@ -3,6 +3,7 @@ import { askedQuestions } from "./bank";
 import { lessonsFor, textOf } from "./choose";
 import { askedSide, wordKind, type Ask } from "./kinds";
 import { ENG_KINDS, engAsk } from "./kinds-eng";
+import { moreAsk } from "./kinds-eng-more";
 import { LESSONS_EN } from "./lessons-en";
 import { ENG_SOUND_LESSONS } from "./lessons-eng-sounds-en";
 import { ENG_WORD_LESSONS } from "./lessons-eng-words-en";
@@ -292,7 +293,9 @@ describe("askedSide", () => {
 
   it("says nothing about English after Grade 3", () => {
     for (const q of all.filter((x) => x.subject.startsWith("ENG")))
-      if (askedSide(q) !== null) expect(`${q.language} ${q.grade}`).toMatch(/^en [123]$/);
+      // kinds-eng-more.ts has sides for every grade.
+      if (askedSide(q) !== null && moreAsk(q)?.kind !== wordKind(q))
+        expect(`${q.language} ${q.grade}`).toMatch(/^en [123]$/);
   });
 });
 

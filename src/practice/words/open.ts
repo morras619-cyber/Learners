@@ -128,12 +128,6 @@ async function current(db: Db, learnerId: string, sessionId: string) {
   return ask && topic ? { s, plan, index, ask, topic } : null;
 }
 
-/** The kind of a hand-written question (kinds.ts); null when no rule is sure. */
-export function wordKindOf(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
-  const ask = askOf({ questionId: "", ...item }, subject, grade);
-  return ask && wordKind(ask);
-}
-
 /**
  * The subject lessons this screen can show. `pictures`: it draws them (the website). Reading a map
  * is nothing without the map, so another screen does not get those.
@@ -147,6 +141,15 @@ const askUnasked = ({ authoredKey, ...item }: Unasked, subject: string, grade: n
   const ask = askOf({ questionId: "", ...item }, subject, grade);
   return ask && authoredKey ? { ...ask, id: authoredKey } : ask;
 };
+
+/**
+ * The kind of a hand-written question (kinds.ts); null when no rule is sure. With its
+ * `authoredKey`: the kinds about an idea or a subject (`idea-…`, `sub-…`) are found by it.
+ */
+export function wordKindOf(item: Unasked, subject: string, grade: number) {
+  const ask = askUnasked(item, subject, grade);
+  return ask && wordKind(ask);
+}
 
 /** The drawn lessons of a stored question, maps as well: what the website shows. */
 export function subjectLessonsOf(item: Unasked, subject: string, grade: number): SubjectLesson[] {

@@ -211,6 +211,8 @@ describe("a dress rehearsal", () => {
     ).not.toContain(said);
     const { tests } = await checkedTestsForParent(db, f.parentId, f.child.id);
     expect(tests[0].byParent).toBe(first.marks);
+    // The list of finished tests (#176) says it too, and leaves out the marks of an answer that waits.
+    expect(p.finished).toMatchObject([{ id: testId, waiting: 0, byParent: first.marks }]);
     // All of it marked by a parent reads as a sentence, not "10 of these 10 marks".
     expect(markedByParent(10, 10, "en")).toBe("A parent marked everything counted here.");
     for (const [language, words] of [
@@ -232,6 +234,21 @@ describe("a dress rehearsal", () => {
     const repeated = (await card(f, eventId)).topics[0];
     expect(repeated.readiness).toBe("too_early");
     expect(repeated.markedByParent).toBeUndefined();
+    // While an answer waits, its marks are not in the finished test's total (#176).
+    const next = await db.practiceTestAnswer.findFirstOrThrow({
+      where: { ...mine, questionIndex: { not: first.questionIndex } },
+    });
+    await db.practiceTestAnswer.updateMany({
+      where: { ...mine, questionIndex: next.questionIndex },
+      data: { markedBy: "waiting", marksAwarded: null, isCorrect: false },
+    });
+    const test = await db.practiceTest.update({ where: { id: testId }, data: { waitingCount: 1 } });
+    const waits = await parentProgress(db, f.parentId, f.child.id, {
+      ...opts,
+      language: "en",
+      teachingEngine: false,
+    });
+    expect(waits.finished).toMatchObject([{ waiting: 1, of: test.marksTotal - next.marks }]);
   });
 
   it("on new questions can show a topic is ready; the same questions met before cannot", async () => {

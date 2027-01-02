@@ -470,7 +470,11 @@ export const whyEn = {
 
   // Factors
   smallPrimes: (sums: S) => `Divide by the smallest prime that fits, again and again: ${sums}.`,
-  allPrimes: (last: S, product: S) => `${last} is prime, so stop. Together: ${product}.`,
+  /** `tried` and `square`: the primes that were tested, and the first one that is too big. */
+  allPrimes: (last: S, product: S, tried: S[], square: S) =>
+    tried.length > 1
+      ? `${last} is prime: ${tried.slice(0, -1).join(", ")} and ${tried.at(-1)} do not fit into it. We can stop there, because ${square} is more than ${last}. Together: ${product}.`
+      : `${last} is prime: only 1 and ${last} fit into it. Together: ${product}.`,
   factorsOf: (n: S, list: S) => `Factors of ${n}: ${list}.`,
   multiplesOf: (n: S, list: S) => `Multiples of ${n}: ${list}.`,
   inBothBiggest: (list: S, ans: S) => `In both lists: ${list}. The biggest is ${ans}.`,

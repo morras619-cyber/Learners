@@ -719,6 +719,29 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
     </section>
   );
 
+  const finished = (
+    <section className="panel" data-testid="finished">
+      <h2>{t.finished}</h2>
+      {data.finished.length === 0 && <p className="empty">{data.finishedNone}</p>}
+      {data.finished.map((x) => (
+        <Link key={x.id} className="row test" href={`${page}/tests/${x.id}`}>
+          <span className="stamp">
+            <small>{monthShort(x.day, language)}</small>
+            {Number(x.day.slice(8))}
+          </span>
+          <span>
+            <b>{x.title}</b>
+            <small>{x.result}</small>
+            {x.notes && <small>{x.notes}</small>}
+          </span>
+          <Icon name="chevron-right" size={18} />
+        </Link>
+      ))}
+      {data.finished.length > 0 && <p className="hint">{t.finishedNote}</p>}
+      {data.finished.length > 0 && pageLink(t.finishedAll, `${page}/tests`)}
+    </section>
+  );
+
   const step = (n: number) => {
     const d = new Date(`${month}-01T00:00:00Z`);
     d.setUTCMonth(d.getUTCMonth() + n);
@@ -1117,7 +1140,12 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
           {split(subjectRows, helping())}
         </>
       ),
-    tests: () => split(testRows, nextSteps),
+    tests: () => (
+      <>
+        {split(testRows, nextSteps)}
+        {finished}
+      </>
+    ),
     calendar: () => split(calendar, testRows),
     reports: () => report,
     account: () => account,

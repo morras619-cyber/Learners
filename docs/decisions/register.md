@@ -1941,3 +1941,33 @@ they are next relied on.
 - **Next:** "Continue expanding teaching coverage across all CAPS subjects and both languages. Continue developing the shared educational intelligence and its website and phone integration independently."
 - **Content report:** [2027-01-02-next-update.md](../review/content/2027-01-02-next-update.md). No reductions.
 - **Recovery point:** `690be18` with content `21db37e0…`.
+- **Done:** merged as `0647958` on 2 January 2027 and deployed to the shared preview only. Recorded checks: question import finished with nothing left to add, full CI green on the merge commit, `main` untouched (#6, comment 8304564721).
+
+### FD-0136 · Teach the reasoning, do not only show the answer
+
+**Date:** 2 January 2027. **Issue:** #6. **Source:** relayed by ChatGPT (comment 8304807967), not typed to Claude by the founder.
+
+- **Founder, as quoted there:** "The aim of our app is to genuinely help a kid understand. We have to walk step by step with the kid to ensure they fully understand."
+- **Direction, as relayed:** after "Show me the answer", or after the answer is shown following difficulty, the child can walk through a worked solution of that same question: what, how and why at each step. A bare answer, or only another example, is not enough. Still confused: a genuinely different explanation or the earlier idea, then a fresh question without help, and a later check under the existing rules.
+- **Keeps:** shown or helped work is never independent understanding; nothing is revealed during a test; for reading, the evidence in the text and not an invented rule; short explanations for simple recall; Soft Mint; one shared logic for website and phone, English and Afrikaans, Grades 1 to 7.
+- **Order:** prime factors first (including 121 and 278), then other mathematics, a language, a science and one other subject, before scaling.
+- **Not included:** no merge, deployment, pilot or shared-step activation, spending, real children or release.
+- **First slice:** [own-question-solutions.md](../review/uei1/own-question-solutions.md).
+
+### FD-0137 · Use the interactive diagnosis and teaching research (IDT1 to IDT8)
+
+**Date:** 2 January 2027. **Issue:** #6. **Source:** relayed by ChatGPT (comment 8307210349), not typed to Claude by the founder.
+
+- **Approved, as relayed:** Claude may read the private IDT1 to IDT8 research and build it into the existing work, in small steps. No competing engine and no copy of work already under way.
+- **First step:** complete the prime factor lesson: the worked solution, then a voluntary "which part is confusing?", teaching of that part, the way back to the question, practice, and the existing later checks.
+- **Keeps:** what the child picks is a request for help, never a diagnosis; no compulsory check before teaching; the numbers in the research are provisional and not approved rules.
+- **Not included:** no merge, deployment, production, pilot or shared-step activation, spending, schema change, real children or claim that it works for children.
+- **Research stays private:** nothing from it is published in this repository.
+
+### FD-0138 · Combined teaching update and the worked solution on the shared preview: approved
+
+- **Date:** 2 January 2027
+- **Status:** Approved
+- **Founder:** "ChatGPT has independently approved commit 544b7d68995b92628b273f080c9cbe7cadfba037. I approve merging and deploying this exact version to our private integration preview. […] Keep both pilots and the shared learning step disabled. Production must remain untouched. Please avoid reopening previously accepted work unless a genuine regression or significant educational issue is discovered."
+- **Also asked:** preserve the recovery point, verify the website and shared database afterwards, send the website link and a fresh Expo Go link, and continue the diagnostic teaching work (IDT), the step-by-step teaching, the usability corrections and the shared learning step with ChatGPT.
+- **Scope:** private preview only. Content version `d9332ea8…` unchanged, no migration. Recovery point `0647958be78a17e39678bd17f490a97fcda53230`.

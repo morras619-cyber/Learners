@@ -8,6 +8,7 @@ import { wordKind, type Ask, type WordKind } from "./kinds";
 import { afrAsk } from "./kinds-afr";
 import { IDEA_KINDS } from "./ideas";
 import { LANGUAGE_KINDS } from "./kinds-language";
+import { SOC_KINDS } from "./kinds-society";
 import { SUB_KINDS } from "./kinds-sub";
 import { soundOf, type Card, type WordLesson } from "./lesson";
 import { LESSONS_AF } from "./lessons-af";
@@ -69,6 +70,13 @@ const FEW_ANSWERS: WordKind[] = [
   "sound-box",
   "stand-in",
   "more-less",
+  "the-one",
+  "be-ing",
+  "step-word",
+  "sound-count",
+  "noun-kind",
+  "pronoun-kind",
+  "speaker-trick",
   // The name of the group follows from the clue in the question, not from the lesson alone.
   "idea-seed-leaves",
   "idea-seed-place",
@@ -100,6 +108,9 @@ const FEW_ANSWERS: WordKind[] = [
   "sub-colour-wheel",
   "sub-design-stage",
   "sub-push-pipe",
+  // Left or right, above or beside: the lesson is about those very words.
+  "soc-turn-body",
+  "soc-from-above",
 ];
 
 /**
@@ -124,7 +135,9 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   // "True" is not an answer that a lesson can show: its statement is another one.
   if (
     q.format === "true_false" &&
-    ([...LANGUAGE_KINDS, ...IDEA_KINDS, ...SUB_KINDS] as readonly string[]).includes(kind)
+    ([...LANGUAGE_KINDS, ...IDEA_KINDS, ...SUB_KINDS, ...SOC_KINDS] as readonly string[]).includes(
+      kind,
+    )
   )
     return false;
   if (FEW_ANSWERS.includes(kind)) return cards.some((c) => c.fits && right.includes(flat(c.text)));

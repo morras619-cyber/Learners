@@ -12,7 +12,13 @@ import { seededRng } from "../numbers";
 import { startPractice, submitAnswer, submitHelp, tapVariant } from "../session";
 import { MAPS } from "../subjects";
 import { ATTACHED } from "../subjects/attached";
-import { openWordLesson, subjectLessonsOf, wordLessonOffered, wordLessonsFor } from "./open";
+import {
+  openWordLesson,
+  subjectLessonsOf,
+  wordKindOf,
+  wordLessonOffered,
+  wordLessonsFor,
+} from "./open";
 
 const db = testDb();
 type Item = { tap?: TapView; mark?: MarkKey };
@@ -108,10 +114,37 @@ describe("openWordLesson", () => {
   });
 
   it("the second way comes first only after a wrong answer of that kind", async () => {
-    for (const right of [true, false]) {
-      const { child, id } = await wordRound();
+    // A lesson about an idea belongs to its question's key, so an earlier answer is read with it.
+    const aboutAnIdea = (
+      await db.question.findMany({
+        where: { source: "authored", objective: { topic: { subject: { code: "NS" } } } },
+        orderBy: { authoredKey: "asc" },
+      })
+    ).flatMap((q) => {
+      const { id: questionId, authoredKey, objectiveId } = q;
+      const item = {
+        questionId,
+        objectiveId,
+        authoredKey: authoredKey!,
+        ...tapVariant(authoredKey!, q.content, "en", seededRng(5)),
+      };
+      const fits =
+        item.tap?.format === "choose_one" &&
+        subjectLessonsOf(item, "NS", 7).length === 0 &&
+        wordKindOf(item, "NS", 7)?.startsWith("idea-") &&
+        wordLessonsFor(item, "NS", 7).some((l) => l.another?.length);
+      return fits ? [item] : [];
+    })[0];
+    for (const [right, idea] of [
+      [true, false],
+      [false, false],
+      [true, true],
+      [false, true],
+    ]) {
+      const { child, id } = await (idea ? wordRound("NS", 7) : wordRound());
       const plan = await planOf(id);
-      await store(id, { ...plan, items: [plan.items[0], plan.items[0]] });
+      const item = idea ? { ...plan.items[0], ...aboutAnIdea } : plan.items[0];
+      await store(id, { ...plan, items: [item, item] });
       let way: "lesson" | "second_way" | undefined;
       const says = async () => {
         const l = await openWordLesson(db, child.id, id, { drafts: true, rng: seededRng(5) });

@@ -10,6 +10,7 @@
 import type { Ask } from "./kinds";
 import { lettersAsk, plainAsk, soundAsked } from "./kinds-afr-letters";
 import { formsAsk } from "./kinds-afr-forms";
+import { moreAsk } from "./kinds-afr-more";
 
 /** Kinds of their own. The rules also use older kinds (plural-af, tense, rhyme and others). */
 export const AFR_KINDS = [
@@ -23,6 +24,18 @@ export const AFR_KINDS = [
   "stand-in",
   "more-less",
   "built-word",
+  // kinds-afr-more.ts
+  "gap-build",
+  "word-count",
+  "speech-marks",
+  "belongs",
+  "sound-twins",
+  "clash-pair",
+  "stem-word",
+  "hyphen",
+  "strong-form",
+  "reflex",
+  "word-job",
 ] as const;
 type Older =
   | "plural-af"
@@ -43,13 +56,17 @@ type Older =
   | "place-word"
   | "gap-word"
   | "main-idea"
-  | "read-find";
+  | "read-find"
+  | "abc"
+  | "adj-form"
+  | "joining"
+  | "passive";
 export type AfrKind = (typeof AFR_KINDS)[number] | Older;
 export type AfrAsk = { kind: AfrKind; ask: string };
 
 export function afrAsk(q: Ask): AfrAsk | null {
   if (q.language !== "af" || !/^AFR(HL|FAL)$/.test(q.subject)) return null;
-  return lettersAsk(q) ?? formsAsk(q);
+  return lettersAsk(q) ?? formsAsk(q) ?? moreAsk(q);
 }
 /** For a lesson's own condition: only the questions that ask this. */
 export const asksAfr =

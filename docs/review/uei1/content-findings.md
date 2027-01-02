@@ -63,17 +63,19 @@ on names. In FAL this can look like a grammar error.
 
 **A second answer is defensible** (read, from about 1,200 questions; not a full check):
 
-| Item                                        | Problem                                                                                                                     |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| ENGFAL-G3-T1-02-36-Q3                       | "Papa can ___ the broken chair": "donate" and "ignore" also fit                                                             |
-| ENGFAL-G3-T2-02-28-Q3                       | "kicked the ball into the ___": "crowd" also fits                                                                           |
-| ENGFAL-G2-T3-02-38-Q1                       | "We cook in the ___": "yard" is true for many families                                                                      |
-| ENGFAL-G2-T2-02-31-Q1                       | "I give my friend a big ___": "snack" and "secret" also fit                                                                 |
-| ENGHL-G4-T3-04-05-Q2, ENGFAL-G7-T4-04-03-Q2 | "The team / class ___": "are" is accepted in British-style English. ENGHL-G7-T2-04-03-Q2 already avoids this by adding "it" |
-| ENGHL-G6-T1-04-02-Q3                        | "Tomorrow we visit the museum" is acceptable for a plan                                                                     |
-| ENGHL-G3-T1-04-02-Q1                        | "Next, wash your hands. Then..." is possible                                                                                |
-| ENGHL-G7-T4-04-02-Q4, ENGFAL-G6-T3-04-05-Q1 | unchanged "will" can be correct in reported speech                                                                          |
-| ENGHL-G7-T3-04-01-Q8                        | option b differs only in where the full stop sits, a style choice                                                           |
+| Item                                        | Problem                                                                                                                                                       |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ENGFAL-G3-T1-02-36-Q3                       | "Papa can ___ the broken chair": "donate" and "ignore" also fit                                                                                               |
+| ENGFAL-G3-T2-02-28-Q3                       | "kicked the ball into the ___": "crowd" also fits                                                                                                             |
+| ENGFAL-G2-T3-02-38-Q1                       | "We cook in the ___": "yard" is true for many families                                                                                                        |
+| ENGFAL-G2-T2-02-31-Q1                       | "I give my friend a big ___": "snack" and "secret" also fit                                                                                                   |
+| ENGHL-G4-T3-04-05-Q2, ENGFAL-G7-T4-04-03-Q2 | "The team / class ___": "are" is accepted in British-style English. ENGHL-G7-T2-04-03-Q2 already avoids this by adding "it"                                   |
+| ENGHL-G6-T1-04-02-Q3                        | "Tomorrow we visit the museum" is acceptable for a plan                                                                                                       |
+| ENGHL-G3-T1-04-02-Q2                        | "We packed and drove all day. ___, we got to the sea": "Next" can also be defended (found 2 January 2027; joins the doubted list at the next content version) |
+| ENGHL-G2-T3-02-06-Q8                        | "Which word starts like scream?": "stream" also starts with s. Retire and replace with "Which word starts with scr?" (key scrap) at the next content version  |
+| ENGHL-G3-T1-04-02-Q1                        | "Next, wash your hands. Then..." is possible                                                                                                                  |
+| ENGHL-G7-T4-04-02-Q4, ENGFAL-G6-T3-04-05-Q1 | unchanged "will" can be correct in reported speech                                                                                                            |
+| ENGHL-G7-T3-04-01-Q8                        | option b differs only in where the full stop sits, a style choice                                                                                             |
 
 **Answer depends on guessing gender from a name.** ENGHL-G1-T3-04-06-Q1, Q2; G1-T4-04-02-Q1; G2-T3-04-09-Q1, Q2; G3-T3-04-04-Q6; ENGFAL-G3-T1-07-02-Q6, Q7; G3-T4-07-03-Q1, Q2; G3-T4-07-07-Q5; G4-T4-04-01-Q7. The bank already has the fix: "Lerato is a girl." (ENGFAL-G3-T4-07-03-Q7).
 

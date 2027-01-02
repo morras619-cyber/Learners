@@ -423,8 +423,11 @@ export const whyAf: WhyMessages = {
       ? "Die geld word net 1 jaar gespaar. Dit is dus al die rente."
       : `Dit kom elke jaar by. ${y} jaar: ${sum}.`,
 
-  smallPrimes: (sums) => `Deel oor en oor deur die kleinste priemgetal wat pas: ${sums}.`,
-  allPrimes: (last, product) => `${last} is 'n priemgetal. Hou dus op. Saam: ${product}.`,
+  smallPrimes: (sums) => `Deel aanhoudend deur die kleinste priemgetal wat pas: ${sums}.`,
+  allPrimes: (last, product, tried, square) =>
+    tried.length > 1
+      ? `${last} is 'n priemgetal: ${tried.slice(0, -1).join(", ")} en ${tried.at(-1)} pas nie daarin nie. Ons kan daar ophou, want ${square} is meer as ${last}. Saam: ${product}.`
+      : `${last} is 'n priemgetal: net 1 en ${last} pas daarin. Saam: ${product}.`,
   factorsOf: (n, list) => `Faktore van ${n}: ${list}.`,
   multiplesOf: (n, list) => `Veelvoude van ${n}: ${list}.`,
   inBothBiggest: (list, ans) => `In albei lyste: ${list}. Die grootste is ${ans}.`,

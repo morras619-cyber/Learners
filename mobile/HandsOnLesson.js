@@ -126,7 +126,8 @@ export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, la
     : undefined;
   const question = mine && own ? own : lesson.prompt ?? own;
   const turn = `${way}-${i}-${!!todo}-${state.tried.length}`;
-  const another = last && !todo && lesson.ways.length > 1;
+  // The worked solution of the child's own question offers the other way from `wayFrom` on.
+  const another = (last || (!way && i >= (lesson.wayFrom ?? Infinity))) && !todo && lesson.ways.length > 1;
   return (
     <LessonFrame
       band={band}
