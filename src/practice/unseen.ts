@@ -11,6 +11,7 @@ import type { Db } from "@/db/client";
 import { sameQuestionKey } from "@/exams/own-work";
 import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
+import { easyWays } from "./easy-answers";
 import { LEVELS, type Level } from "./levels";
 import { questionKey } from "./no-repeats";
 import { seededRng, shuffle, type Rng } from "./numbers";
@@ -67,6 +68,8 @@ export function unseenQuestions(
     language: unknown;
     level: Level;
     fits?: (q: PracticeQuestion, v: Variant) => boolean;
+    /** So many at most that one little rule gets right (easy-answers.ts); not given: no matter. */
+    most?: number;
     rng?: Rng;
   },
 ): Unseen[] | null {
@@ -75,13 +78,17 @@ export function unseenQuestions(
   const taken = new Set(met.keys);
   const onScreen = new Set<string>();
   const out: Unseen[] = [];
+  const easy = new Map<string, number>();
 
   function made(q: PracticeQuestion): Variant[] | null {
     const start = Math.floor(rng() * 1_000_000_000);
     for (let n = 0; n < DRAWS; n++) {
       const v = templateVariant(q.templateKey!, q.params, level, seededRng(start + n), m);
       if (ofTwo(v) || taken.has(keyOf(q, v)) || onScreen.has(questionKey(v))) continue;
+      const ways = easyWays(v);
+      if (ways.some((w) => (easy.get(w) ?? 0) >= (opts.most ?? Infinity))) continue;
       if (opts.fits && !opts.fits(q, v)) continue;
+      for (const w of ways) easy.set(w, (easy.get(w) ?? 0) + 1);
       taken.add(keyOf(q, v));
       onScreen.add(questionKey(v));
       return LEVELS.map(() => v);

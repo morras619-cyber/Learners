@@ -11,6 +11,7 @@
  * skill-kinds.test.ts holds every setting of the curriculum against the lessons really made for it.
  */
 import { getConfig } from "@/lib/config";
+import { EASY_KINDS, noWork } from "./easy-answers";
 import { methodName, methodOf, METHODS } from "./skill-methods";
 
 type Params = Record<string, unknown>;
@@ -40,7 +41,8 @@ const when =
  * name-shape, angle-type. Left out because most questions offer only two answers, and one of two can be a
  * guess (one-of-two.ts): odd-even, prime-composite, decimal-compare, compare-measures, name-lines with
  * pairs, integers (compare). Left out because the easier levels ask something else than the setting
- * says: table-rule with a far column.
+ * says: table-rule with a far column. Left out because one little rule ("say the number again") is
+ * always right (easy-answers.ts): add-zero, and number-properties with the zero or the one alone.
  */
 const MATH: Record<string, OneTask> = {
   // One task in every setting.
@@ -56,7 +58,6 @@ const MATH: Record<string, OneTask> = {
   "expand-number": true,
   "place-value": true,
   "round-off": true,
-  "add-zero": true,
   "missing-addend": true,
   multiply: true,
   "divide-remainder": true,
@@ -102,7 +103,7 @@ const MATH: Record<string, OneTask> = {
     const op = Array.isArray(p.ops) && p.ops.length === 1 ? p.ops[0] : null;
     return op === "×10" || op === "round" ? op : null;
   },
-  "number-properties": only("laws"),
+  "number-properties": when("distributive", "laws", ["distributive"]),
   "data-summary": only("stats"),
   "ratio-rate": when("rate", "kinds", ["rate"]),
 };
@@ -123,7 +124,7 @@ export const stepIsOn = (subject: string) => {
 export const hasMethods = (subject: string, kind: string) =>
   Object.hasOwn(ALLOWED_KINDS, subject) &&
   Object.hasOwn(ALLOWED_KINDS[subject], kind) &&
-  Object.hasOwn(METHODS, kind);
+  (Object.hasOwn(METHODS, kind) || Object.hasOwn(ASKS, kind) || EASY_KINDS.includes(kind));
 
 type Own = { prompt: string; answer: string };
 /** More or less than the last number of the question? */
@@ -132,11 +133,28 @@ const upOrDown = ({ prompt, answer }: Own) => {
   const change = Number(answer) - Number(numbers.at(-1));
   return change > 0 ? "up" : change < 0 ? "down" : null;
 };
-/** What this very sum asks, where one setting asks two things with the same way of working. */
+/** The easy percentages a lesson goes along (how-to/percent.ts, PATHS). */
+const PER_CENT: Record<string, string> = {
+  50: "half",
+  25: "half twice",
+  75: "half and a quarter",
+  10: "one tenth",
+  20: "tenths",
+  30: "tenths",
+  40: "tenths",
+};
+/**
+ * What this very sum asks, where the last line of its lesson does not say it: one setting asks two
+ * things with the same way of working, or the way differs in the middle (skill-middle.test.ts).
+ */
 const ASKS: Record<string, (own: Own) => string | null> = {
   "count-on": upOrDown,
   "number-neighbours": upOrDown,
   "add-subtract-within": ({ prompt }) => /[+−]/.exec(prompt)?.[0] ?? null,
+  // One step from the tables, or tens of groups first (how-to/divide.ts: as many steps as digits).
+  "divide-remainder": ({ answer }) =>
+    /^\d(?!\d|[ \u00a0]\d)/.test(answer) ? "one step" : "tens of groups",
+  "percent-of": ({ prompt }) => PER_CENT[/(\d+)%/.exec(prompt)?.[1] ?? ""] ?? null,
   "number-names": ({ answer }) => (/\d/.test(answer) ? "number" : "words"),
 };
 
@@ -170,7 +188,7 @@ export function taughtSkill(
 ) {
   const method = methodOf(kind, lesson);
   const asks = Object.hasOwn(ASKS, kind) ? ASKS[kind](own) : "";
-  if (method === null || method?.special || asks === null) return null;
+  if (method === null || method?.special || asks === null || noWork(kind, own)) return null;
   const side = [asks, method ? methodName(kind, method) : ""].filter(Boolean).join(", ");
   return skillName(subject, kind, { params, side });
 }

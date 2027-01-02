@@ -18,6 +18,7 @@ import { RULES, saDay } from "@/diagnosis/evidence";
 import { recheckOutcome, retentionDue, retentionOutcome } from "@/diagnosis/progression";
 import { BRAIN_RULES } from "@/learning/brain";
 import { daysBetween } from "@/lib/calendar";
+import type { Level } from "@/practice/levels";
 import { kindIn } from "@/practice/skill-kinds";
 import type { EvidenceAnswer } from "./child";
 import { afterABreak, isOwn } from "./classes";
@@ -68,6 +69,8 @@ export type LoopRound = {
        * was explained ends a break, whichever setting of the kind it was about.
        */
       about?: string | null;
+      /** The level of the question the lesson was about. */
+      level: Level;
       /** The lesson was really opened. */
       opened: boolean;
       /** The child's answers after it went well (planner/own-work.ts, `helpWentWell`). */
@@ -96,6 +99,8 @@ export type SkillPlace = {
   topicId: string;
   kind: string;
   state: SkillState;
+  /** The level of the question the child was helped with: no check after it is easier. */
+  level: Level;
   /** When this step was reached: the one that waited longest goes first. */
   since: Date;
   /** The parts of the topic the questions alone were about: the later ones ask the same. */
@@ -218,8 +223,11 @@ export function skillPlaces(input: {
     const { topicId, kind } = r;
     const before = places.get(keyOf(r));
     const put = (
-      p: Omit<SkillPlace, "topicId" | "kind" | "objectives"> & { objectives?: string[] },
-    ) => places.set(keyOf(r), { topicId, kind, objectives: [], ...p });
+      p: Omit<SkillPlace, "topicId" | "kind" | "objectives" | "level"> & { objectives?: string[] },
+    ) => {
+      const level = r.step === "help" ? r.level : before!.level;
+      places.set(keyOf(r), { topicId, kind, level, objectives: [], ...p });
+    };
     /** A check that did not go well enough: the way of the lesson before it is used. */
     const notEnough = () => {
       const w = ways.get(keyOf(r));

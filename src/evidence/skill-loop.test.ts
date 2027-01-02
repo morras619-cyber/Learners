@@ -45,7 +45,7 @@ function work(marked = true) {
     rounds,
     asked,
     help: (n: number, wentWell = true, offered = true, way = "lesson") => {
-      const r = { ...base, id: `help${n}`, at: on(n), step: "help" as const };
+      const r = { ...base, id: `help${n}`, at: on(n), step: "help" as const, level: 1 as const };
       rounds.push({ ...r, opened: true, way, wentWell, offered });
       asked(r.id, on(n), "11111", { how: "after_teaching" });
     },

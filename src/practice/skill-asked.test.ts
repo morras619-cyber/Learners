@@ -34,7 +34,7 @@ describe("the skill of one sum", () => {
   it("a setting with the tables only has one skill at every level", () => {
     const tables = made("multiply", { a: { min: 2, max: 9 }, b: { min: 2, max: 9 } });
     expect(onlySkill(tables)).toBe("multiply#tables");
-    expect(onlySkill(made("volume", {}))).toBeNull();
+    expect(onlySkill(made("perimeter", {}))).toBeNull();
   });
 
   it.each(KINDS)("%s: the name is the same for every lesson on the same sum", (kind) => {

@@ -46,7 +46,10 @@ export async function startLessonRound(
     // After a check alone that did not go well enough: the same skill again, in another way. Where
     // nothing is hard by itself, only that check says what the round is about (skill-check.ts).
     const other = await otherWayAbout(db, own, topicId, { ...rest, now });
-    const { objectives, missed } = (hard.objectives.size === 0 && other) || hard;
+    // Where something is hard, only the parts that check could ask: an easier part is no other way.
+    const both = new Set([...hard.objectives].filter((id) => other?.objectives.has(id)));
+    const { objectives, missed } =
+      both.size > 0 ? { ...hard, objectives: both } : (hard.objectives.size === 0 && other) || hard;
     const id = await startHelpRound(db, child, topicId, help.way, objectives, {
       ...rest,
       ...rests,

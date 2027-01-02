@@ -113,6 +113,26 @@ function skillAsked(
     : null;
 }
 
+/** The same for any answer of this child to these questions, by its question and its own id. */
+async function skillsHad(
+  db: Db,
+  child: Child,
+  questions: readonly PracticeQuestion[],
+  subject: (q: PracticeQuestion) => string,
+) {
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const sumBySum = questions.filter((q) => q.templateKey && hasMethods(subject(q), q.templateKey));
+  const had = await sumsHad(
+    db,
+    child.id,
+    sumBySum.map((q) => q.id),
+  );
+  return (questionId: string, attemptId = "") => {
+    const q = byId.get(questionId);
+    return q ? skillAsked(q, subject(q), child, had.get(attemptId)) : null;
+  };
+}
+
 type SumHad = { language: string | null; sum: Sum | null };
 /** The sums as they stood on the child's screen: in the round's own plan, with the picture. */
 async function sumsHad(db: Db, learnerId: string, questionIds: string[]) {
@@ -198,6 +218,7 @@ const asHelp = (r: Lesson, kind: string | null, about?: string | null): LoopRoun
   kind,
   about,
   step: "help",
+  level: r.level ?? LEVELS[0],
   opened: r.opened,
   way: r.used ?? r.way,
   wentWell: wentWellAlone(r),
@@ -233,7 +254,7 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
   if (topics.length === 0) return null;
   const ids = topics.map((t) => t.id);
   const mine = { learnerProfileId: child.id };
-  const [evidence, attempts, questions, held, checks] = await Promise.all([
+  const [evidence, attempts, questions, held, reached, checks] = await Promise.all([
     evidenceOf(db, child.id, ids),
     db.attempt.findMany({
       where: { ...mine, objective: { topicId: { in: ids } } },
@@ -244,6 +265,10 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
     }),
     questionsForTopics(db, child, ids, opts.allowDraftContent),
     heldObjectives(db, child, ids, now),
+    db.mastery.findMany({
+      where: { ...mine, objective: { topicId: { in: ids } } },
+      select: { objectiveId: true, difficultyLevel: true },
+    }),
     db.$queryRaw<
       { id: string; topicId: string; startedAt: Date; completedAt: Date | null; plan: unknown }[]
     >`
@@ -255,17 +280,8 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
   const subjectOf = new Map(topics.map((t) => [t.id, t.subject.code]));
   const subject = (q: PracticeQuestion) => subjectOf.get(q.objective.topicId)!;
   const byId = new Map(questions.map((q) => [q.id, q]));
-  const sumBySum = questions.filter((q) => q.templateKey && hasMethods(subject(q), q.templateKey));
-  const had = await sumsHad(
-    db,
-    child.id,
-    sumBySum.map((q) => q.id),
-  );
   const asked = new Map(attempts.map((a) => [a.id, a]));
-  const skillIn = (questionId: string, attemptId = "") => {
-    const q = byId.get(questionId);
-    return q ? skillAsked(q, subject(q), child, had.get(attemptId)) : null;
-  };
+  const skillIn = await skillsHad(db, child, questions, subject);
   const firsts = new Map(
     attempts.flatMap((a) => (a.questionIndex === 0 ? [[a.practiceSessionId, a.id]] : [])),
   );
@@ -308,7 +324,14 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
   /** Can this question ask the skill of this place? */
   const fits = (q: PracticeQuestion, p: { topicId: string; kind: string }, levels?: Level[]) =>
     q.objective.topicId === p.topicId && canAsk(q, p.kind, subject(q), child, levels);
-  return { now, topics, fits, subject, answers, rounds, askable, ordinary };
+  const own = new Map(reached.map((m) => [m.objectiveId, toLevel(m.difficultyLevel)]));
+  /** The level the child works at there; nothing done yet: the first. */
+  const worksAt = (q: PracticeQuestion) => own.get(q.objectiveId) ?? 1;
+  /** The levels at which this question may be in a check: what was helped with, or harder, and no
+   * harder than the child works there already. */
+  const levelsFor = (q: PracticeQuestion, p: SkillPlace) =>
+    LEVELS.filter((l) => l >= p.level && l <= worksAt(q) && fits(q, p, [l]));
+  return { now, topics, fits, subject, answers, rounds, askable, ordinary, levelsFor, worksAt };
 }
 type Found = NonNullable<Awaited<ReturnType<typeof read>>>;
 
@@ -325,6 +348,12 @@ async function lookedBackToday(db: Db, learnerId: string, now: Date, but?: strin
   return row !== null;
 }
 
+/** One little rule never gets enough of a check right to pass it (practice/easy-answers.ts). */
+const MOST_EASY: Record<CheckStep, number> = {
+  alone: RULES.recheck.passRight - 1,
+  later: RULES.retention.passRight - 1,
+};
+
 /** New questions for this check; null: too few are left, or its parts may not be asked today. */
 async function toAsk(
   db: Db,
@@ -336,7 +365,7 @@ async function toAsk(
 ): Promise<Unseen[] | null> {
   const ofTheKind = found.askable.filter(
     (q: PracticeQuestion) =>
-      found.fits(q, place) &&
+      found.levelsFor(q, place).length > 0 &&
       // The later questions are about what was seen alone: only there is the break known.
       (step === "alone" || place.objectives.includes(q.objectiveId)),
   );
@@ -346,26 +375,18 @@ async function toAsk(
     child.id,
     ofTheKind.map((q) => q.id),
   );
-  // The level a round on these parts starts at, or an easier one where the skill is asked only there,
-  // or else a harder one of a part where the child works at it already; never harder than that.
-  const reached = await db.mastery.findMany({
-    where: {
-      learnerProfileId: child.id,
-      objectiveId: { in: ofTheKind.map((q) => q.objectiveId) },
-    },
-    select: { objectiveId: true, difficultyLevel: true },
-  });
-  const own = new Map(reached.map((m) => [m.objectiveId, toLevel(m.difficultyLevel)]));
-  const at = (q: PracticeQuestion) => own.get(q.objectiveId) ?? 1;
-  const from = Math.min(...ofTheKind.map(at));
+  // The level a round on these parts starts at, or an easier one, but never easier than the question
+  // the child was helped with; or else a harder one of a part where the child works at it already.
+  const from = Math.min(...ofTheKind.map(found.worksAt));
   const easier = LEVELS.filter((l) => l <= from).reverse();
   for (const level of [...easier, ...LEVELS.filter((l) => l > from)]) {
     const questions = unseenQuestions(
-      ofTheKind.filter((q) => at(q) >= level && found.fits(q, place, [level])),
+      ofTheKind.filter((q) => found.levelsFor(q, place).includes(level)),
       met,
       CHECK_SIZE[step],
       {
         ...{ language: child.language, level, rng },
+        most: MOST_EASY[step],
         fits: (q, sum) =>
           !hasMethods(found.subject(q), q.templateKey!) ||
           skillOfSum(madeFor(q, found.subject(q), child), sum) === place.kind,
@@ -551,8 +572,13 @@ export async function withSkillSteps(
 
 /** The parts of the topic this kind of question is about. */
 const partsOf = (found: Found, p: SkillPlace) => [
-  ...new Set(found.askable.flatMap((q) => (found.fits(q, p) ? [q.objectiveId] : []))),
+  ...new Set(aboutPlace(found, p).map((q) => q.objectiveId)),
 ];
+/** The questions a check on it may ask; none any more: the ones that ask its skill at all. */
+const aboutPlace = (found: Found, p: SkillPlace) => {
+  const inCheck = found.askable.filter((q) => found.levelsFor(q, p).length > 0);
+  return inCheck.length > 0 ? inCheck : found.askable.filter((q) => found.fits(q, p));
+};
 
 /**
  * The other way after a check that did not go well enough: what the help round is about then, for
@@ -562,7 +588,7 @@ export async function otherWayAbout(db: Db, child: Child, topicId: string, opts:
   const found = skillStepOn(opts) && isId(topicId) ? await read(db, child, opts, topicId) : null;
   const p = found && (await otherWays(db, child, found, opts)).find((x) => !x.rests)?.place;
   if (!found || !p) return null;
-  const question = found.askable.find((q) => found.fits(q, p));
+  const question = aboutPlace(found, p)[0];
   return question
     ? { objectives: new Set(partsOf(found, p)), missed: [question.id], skill: p.kind }
     : null;
@@ -695,16 +721,28 @@ export async function skillCheckEnd(
   const { kind, step } = p.data.skillCheck;
   const rows = await db.attempt.findMany({
     where: { practiceSessionId: sessionId, learnerProfileId: child.id },
-    select: { id: true, shown: true },
+    select: { id: true, questionId: true, shown: true },
   });
-  const here = new Map(rows.map((r) => [r.id, r.shown]));
+  const here = new Map(rows.map((r) => [r.id, r]));
   const evidence = await evidenceOf(db, child.id, [s.topicId]);
   const marked = new Set(explainsAtEnd(s.plan) ? [sessionId] : []);
-  // The round asked this one kind only.
+  // What each sum asked is worked out as the step itself does it, so both count the same.
+  const topic = await db.topic.findUniqueOrThrow({
+    where: { id: s.topicId },
+    select: { subject: { select: { code: true } } },
+  });
+  const questions = await questionsForTopics(db, child, [s.topicId], getConfig().allowDraftContent);
+  const skillIn = await skillsHad(db, child, questions, () => topic.subject.code);
   const answers = forLoop(
     evidence,
     marked,
-    (a) => ({ about: here.has(a.id) ? kind : null, ofTwo: shownOfTwo(here.get(a.id)) }),
+    (a) => {
+      const row = here.get(a.id);
+      return {
+        about: row ? skillIn(row.questionId ?? "", a.id) : null,
+        ofTwo: shownOfTwo(row?.shown),
+      };
+    },
     (await helpTimes(db, child.id, [s.topicId])).after,
   );
   const rounds = (await lessonsOf(db, child.id, evidence)).map((r) => asHelp(r, null));

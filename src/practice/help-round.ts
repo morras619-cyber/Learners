@@ -48,8 +48,11 @@ type Opts = {
   skill?: string;
 };
 
-/** The extra fields of such a round's plan; the rest of the plan is session.ts's own. */
-type HelpPlan = { helpWay: HelpWay; secondWay?: true };
+/**
+ * The extra fields of such a round's plan; the rest of the plan is session.ts's own. `lessonLevel`: the
+ * level its first sum is really from (sumsOf).
+ */
+type HelpPlan = { helpWay: HelpWay; secondWay?: true; lessonLevel?: Level };
 
 const EASIEST = LEVELS[0];
 
@@ -205,15 +208,20 @@ export async function startHelpRound(
   };
   const { items, ...rest } = plan as Prisma.JsonObject & { items: Item[] };
   const same =
-    about.length > 0 ? sumsOf(items, opts.skill!, m.all, m.subject, learner, opts.rng) : items;
+    about.length > 0 ? sumsOf(items, opts.skill!, m.all, m.subject, learner, opts.rng) : null;
   await db.practiceSession.updateMany({
     where: mine,
-    data: { plan: { ...rest, items: same, ...extra } as unknown as Prisma.InputJsonValue },
+    data: {
+      plan: {
+        ...{ ...rest, items: same?.items ?? items, ...extra },
+        ...(same?.level && { lessonLevel: same.level }),
+      } as unknown as Prisma.InputJsonValue,
+    },
   });
   return id;
 }
 
-type Item = { questionId: string; variants?: Variant[] };
+type Item = { questionId: string; variants?: Variant[]; level?: Level };
 /** Draw this many times before saying that a level does not ask this skill. */
 const DRAWS = 60;
 
@@ -221,7 +229,7 @@ const DRAWS = 60;
  * A setting can ask more than one skill, by its numbers (skill-asked.ts). Here every question of the
  * setting gets numbers that ask this one: the lesson on the first, and the tries after it. A level
  * that never asks it keeps its own question, but the first takes the nearest easier one, or else the
- * nearest harder one: the lesson must be about this skill.
+ * nearest harder one: the lesson must be about this skill. `level`: the one that first sum is from.
  */
 function sumsOf(
   items: Item[],
@@ -230,11 +238,12 @@ function sumsOf(
   subject: string,
   learner: Learner,
   rng: Rng = Math.random,
-): Item[] {
+): { items: Item[]; level?: Level } {
   const byId = new Map(questions.map((q) => [q.id, q]));
   const m = messagesFor(toLanguage(learner.language));
   const taken = new Set<string>();
-  return items.map((item, i) => {
+  let from: Level | undefined;
+  const out = items.map((item, i) => {
     const q = byId.get(item.questionId);
     if (!q?.templateKey || !item.variants || !hasMethods(subject, q.templateKey)) return item;
     const made = madeFor(q, subject, learner);
@@ -246,14 +255,19 @@ function sumsOf(
       }
       return null;
     });
+    /** The level itself, or else the nearest easier one, or else the nearest harder one. */
     const nearest = (at: number) =>
-      drawn.slice(0, at).findLast((v) => v) ?? drawn.slice(at + 1).find((v) => v);
-    const variants = item.variants.map((own, at) => {
-      return drawn[at] ?? (i === 0 ? nearest(at) : null) ?? own;
-    });
+      [...LEVELS.keys()]
+        .filter((n) => drawn[n])
+        .sort((a, b) => +(a > at) - +(b > at) || Math.abs(a - at) - Math.abs(b - at))[0];
+    const variants = item.variants.map(
+      (own, at) => drawn[at] ?? (i === 0 ? drawn[nearest(at)] : null) ?? own,
+    );
+    if (i === 0) from = LEVELS[nearest(LEVELS.indexOf(item.level ?? EASIEST))];
     for (const v of variants) taken.add(v.prompt);
     return { ...item, variants };
   });
+  return { items: out, level: from };
 }
 
 /** This child's help rounds, oldest first (topicRounds below). */
@@ -311,10 +325,12 @@ export async function topicRounds(db: Db, learnerId: string, evidence?: readonly
       lookAgainOf?: string;
       exampleBefore?: number[];
       taughtSkill?: string;
-      items?: { questionId: string; objectiveId: string }[];
+      lessonLevel?: Level;
+      items?: { questionId: string; objectiveId: string; level?: Level }[];
     };
     const answers = bySession.get(id) ?? [];
     const unaided = answers.filter((a) => a.unaided);
+    const level = p.lessonLevel ?? p.items?.[0]?.level;
     return {
       id,
       topicId,
@@ -323,6 +339,8 @@ export async function topicRounds(db: Db, learnerId: string, evidence?: readonly
       used: wayShownIn(plan),
       /** The first question: the lesson was about its kind. */
       first: p.items?.[0]?.questionId,
+      /** The level of that question, where it has one: what the child was helped with. */
+      ...(level && { level }),
       /** The parts of the topic it asks. */
       asks: (p.items ?? []).map((i) => i.objectiveId),
       /** Offered by the planner, not the child's own "Show me first" or "Look again". */
