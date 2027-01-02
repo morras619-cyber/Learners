@@ -1984,3 +1984,10 @@ they are next relied on.
 - **Date:** 2 January 2027.
 - **Status:** Requested and authorised as a review and improvement. Deployment, and any new content version, still need the founder's approval.
 - **Founder:** "conduct a comprehensive review of the Afrikaans wording throughout Wraggies, not just the Parent Dashboard. Avoid unnatural terminology such as “die toep”. Use “Wraggies” wherever appropriate. The Afrikaans must sound natural, professional and familiar to South African parents and learners, rather than like directly translated English. Review grammar, spelling, sentence structure, educational terminology and consistency across the website and mobile app. Use age-appropriate Afrikaans for learners and professional, accessible Afrikaans for parents. This should be a comprehensive language-quality improvement, not simply a correction of the examples I identified. Preserve the intended educational meaning and marking safeguards."
+
+### FD-0141 · Correct Afrikaans is never penalised; the 13 official lines need approval one by one
+
+- **Date:** 2 January 2027.
+- **Status:** Instruction, in force. The 13 corrections are proposed, not approved: `docs/review/afrikaans-2027/official-lines-13.md` and #191.
+- **Founder:** asked for "the exact wording, source, grade, subject and proposed correction for each before we approve anything", and: "Claude should continue correcting these issues without interrupting the Parent Dashboard development. However, the Afrikaans review should cover both Home Language and First Additional Language across all seven grades, including questions, accepted answers, explanations, lessons and parent feedback. We cannot position Wraggies as a premium Afrikaans educational app if children are being penalised for using perfectly correct Afrikaans."
+- **What follows:** every Afrikaans Home Language and First Additional Language question, Grades 1 to 7, is checked for correct Afrikaans that would be marked wrong (`fair-marking.md`). Marks already given do not change without the founder.
