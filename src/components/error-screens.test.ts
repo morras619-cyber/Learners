@@ -11,6 +11,7 @@ import GlobalError from "@/app/global-error";
 import KidsError from "@/app/kids/error";
 import { KidsErrorScreen } from "./kids/KidsErrorScreen";
 import { errorCode } from "./ErrorScreen";
+import { SketchErrorScreen } from "./sketch/SketchErrorScreen";
 
 const secretError = () =>
   Object.assign(new Error("relation app.users failed for parent@example.com\n    at secret.ts:1"), {
@@ -74,6 +75,36 @@ describe("children's pages", () => {
     );
     expect(en).toContain("Go home");
     expect(en).not.toContain("Gaan huis toe");
+  });
+
+  it("Soft Mint: the child's own buddy, and nobody's when we do not know the child", () => {
+    const known = renderToStaticMarkup(
+      createElement(SketchErrorScreen, { kind: "not-found", lang: "af", avatar: "rhino" }),
+    );
+    expect(known).toContain("/mascots/rhino-welcoming.webp");
+    expect(known).toContain("Ons kan nie daardie bladsy kry nie");
+    const unknown = renderToStaticMarkup(
+      createElement(SketchErrorScreen, {
+        kind: "error",
+        lang: "both",
+        code: "123",
+        onRetry: noop,
+      }),
+    );
+    expect(unknown).not.toContain("/mascots/");
+    expect(known + unknown).not.toContain("lion");
+    for (const words of ["Go home / Gaan huis toe", "Try again / Probeer weer", "123"])
+      expect(unknown).toContain(words);
+    expect(unknown).toContain('href="/kids/home"');
+    expect(unknown.match(/<h1/g)).toHaveLength(1);
+  });
+
+  it("the lion of an unseen error page is not fetched", () => {
+    for (const html of [
+      renderToStaticMarkup(createElement(NotFound)),
+      renderToStaticMarkup(createElement(KidsErrorScreen, { kind: "not-found", lang: "en" })),
+    ])
+      expect(html).toMatch(/<img[^>]*loading="lazy"/);
   });
 
   it("has exactly one heading", () => {

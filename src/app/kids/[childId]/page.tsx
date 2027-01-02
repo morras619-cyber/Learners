@@ -3,19 +3,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { ErrorOnPreview } from "@/components/PreviewError";
 import { getLearnerDb } from "@/db/learner-db";
 import { getDeviceToken } from "@/lib/child-session";
 import { childForDevice, minutesLeft } from "@/lib/family-device";
 import { pinLoginAction } from "../actions";
 import { KidsPage } from "../KidsPage";
+import { KidsWaiting } from "../KidsWaiting";
 import { PinPad } from "./PinPad";
 import { htmlLang } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { Logo } from "@/components/kids/icons";
 import { getConfig } from "@/lib/config";
 import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import { longestWord } from "@/components/sketch/letters";
 import sk from "@/components/sketch/sketch.module.css";
 
 export const metadata: Metadata = { title: "Type your PIN - Wraggies" };
@@ -40,7 +42,12 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
             <span className={sk.pinAvatar} aria-hidden>
               <AnimalArt animal={child.avatarKey} px={62} />
             </span>
-            <h1 className={sk.title}>{t.hi(child.nickname)}</h1>
+            <h1
+              className={sk.title}
+              style={{ "--letters": longestWord(t.hi(child.nickname)) } as CSSProperties}
+            >
+              {t.hi(child.nickname)}
+            </h1>
           </div>
           <div className={sk.sheet}>
             <p className="text-lg font-bold">{t.typePin}</p>
@@ -96,7 +103,7 @@ async function Framed({ params }: { params: Promise<{ childId: string }> }) {
 export default function PinPage({ params }: PageProps<"/kids/[childId]">) {
   // The frame is chosen per request, inside the streamed part (see /kids/calendar).
   return (
-    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+    <Suspense fallback={<KidsWaiting />}>
       <Framed params={params} />
     </Suspense>
   );

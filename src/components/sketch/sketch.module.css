@@ -114,6 +114,7 @@
 
 /* The top line of a page: the Back button and, while there is draft content, one word. */
 .top {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -197,6 +198,188 @@
 .eyebrow svg {
   width: 28px;
   height: 28px;
+}
+
+/* The logo in the middle of the top line, where it fits between Back and "Prototype". */
+.topLogo {
+  position: absolute;
+  left: 50%;
+  width: auto;
+  height: 40px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/*
+ * The head of a page: its name on the mint and the child's own buddy beside it. The buddy's
+ * picture is cut straight at the bottom, so it stands behind the taped card that follows; where
+ * something else follows, it stands on a white edge of its own.
+ */
+.head {
+  --buddy: 108px;
+  --hello: clamp(25px, 7.2vw, 32px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* The buddy stands on the card below: no gap between them. */
+.head[data-buddy] {
+  min-height: 112px;
+  margin-bottom: -20px;
+}
+
+/* These pages keep to one column in the middle, also on a very wide screen. */
+.page:has(.head) > :global(.contents) > *,
+.page:has(.head) > .foot {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.headWords {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-self: center;
+  gap: 4px;
+  padding-block: 2px 14px;
+}
+
+/* The heading of the first card, beside the buddy. */
+.headMore {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.headMore .heading::after {
+  display: none;
+}
+
+/* A long word gets smaller letters, so it stays in one piece beside the buddy. */
+.headWords .title {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: clamp(
+    19px,
+    (min(100vw, 960px) - var(--buddy) - 46px) / (var(--letters, 1) * 0.57),
+    var(--hello)
+  );
+}
+
+.headWords .title > * {
+  max-width: 100%;
+}
+
+.headBuddy {
+  flex: none;
+  width: auto;
+  height: var(--buddy);
+  margin-right: 4px;
+}
+
+/* The mint reaches just past the head, and on a wider screen ends in a straight edge. */
+.paper:has(.head) {
+  --curves: 240px;
+}
+
+@media (max-width: 370px) {
+  .head {
+    --buddy: 88px;
+  }
+}
+
+@media (min-width: 500px) {
+  .head {
+    --hello: 36px;
+  }
+
+  .paper:has(.head) {
+    --curves: 250px;
+    --flat: var(--mint-1);
+  }
+
+  .headWords {
+    padding-left: 8px;
+  }
+
+  .headWords .title {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .headBuddy {
+    margin-right: 5%;
+  }
+}
+
+@media (min-width: 730px) and (min-height: 431px) {
+  .head {
+    --buddy: 156px;
+    --hello: 42px;
+  }
+
+  .paper:has(.head) {
+    --curves: 300px;
+  }
+
+  .topLogo {
+    height: 50px;
+  }
+}
+
+/* A phone on its side: the page's own work is in view without scrolling. */
+@media (max-height: 430px) and (orientation: landscape) {
+  .head {
+    --buddy: 84px;
+    --hello: 28px;
+  }
+
+  .head[data-buddy] {
+    min-height: 84px;
+    margin-top: -10px;
+  }
+
+  .paper:has(.head) {
+    --curves: 185px;
+  }
+}
+
+/* The error page: the child's buddy behind one card, in the middle of the screen. */
+.oops {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: auto;
+}
+
+.page > .oops {
+  max-width: 560px;
+}
+
+.oops img {
+  width: auto;
+  height: 150px;
+}
+
+.oops section {
+  width: 100%;
+}
+
+.oops .free {
+  margin-top: 16px;
+}
+
+@media (max-height: 430px) and (orientation: landscape) {
+  .oops img {
+    height: 96px;
+    margin-top: -50px;
+  }
 }
 
 /* A section heading with a fine line running to the edge of the page. */
@@ -293,10 +476,59 @@
   color: #fff;
 }
 
+/* Straight on the page, which is a tall column, they keep their own height. */
+.page > .go,
+.page > .other {
+  flex: none;
+}
+
+/*
+ * A main button that cannot be used yet, on every page and as on the phone: flat and pale, its
+ * words still easy to read, nothing faded. This is the one place for it.
+ */
+.go:is(:disabled, [aria-disabled="true"]),
+.check:is(:disabled, [aria-disabled="true"]) {
+  border-color: var(--mint-2);
+  background: var(--mint-2);
+  box-shadow: none;
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+/* Two equal choices stand beside each other where their words fit. */
+.choices > .go,
+.choices > .other {
+  width: auto;
+  flex: 1 1 130px;
+  /* Never narrower than the longest word, so with big text they go under each other. */
+  min-width: min-content;
+}
+
 .other {
   border-color: var(--edge);
   background: #fff;
   color: var(--ink);
+}
+
+/* The ways to begin on one card, one under the other, each as wide as the next. */
+.ways {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.ways p {
+  margin: 0;
+}
+
+.ways form > p {
+  margin-bottom: 10px;
+}
+
+.ways .go,
+.ways .other {
+  width: 100%;
 }
 
 /* A plain paper card for quieter things (notes for grown-ups, a status line). */
@@ -305,6 +537,49 @@
   background: #fff;
   padding: 14px 16px;
   box-shadow: 0 3px 12px rgba(33, 60, 53, 0.07);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* A name in a list of notes that leads nowhere now: a plain card, no pin, nothing to tap. */
+.plainNote {
+  composes: card;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: none;
+  border: 1px solid var(--line);
+  font-size: 15px;
+  overflow-wrap: break-word;
+}
+
+.plainNote strong {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 4.1vw, 20px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.plainNote small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* A game in its own locked frame, on a white card. */
+.gameFrame {
+  border-radius: 4px 4px 18px 4px;
+  background: #fff;
+  padding: 6px;
+  box-shadow: var(--card-shadow);
 }
 
 /* Pinned sticky notes. Put them in a .grid so each gets its tilt, pin colour and turn. */
@@ -601,12 +876,12 @@
     box-shadow: 0 9px 14px rgba(39, 53, 50, 0.16);
   }
 
-  .go:hover,
+  .go:hover:not(:disabled),
   .other:hover {
     translate: 0 -2px;
   }
 
-  .go:active,
+  .go:active:not(:disabled),
   .other:active,
   .back:active,
   .note:active {
@@ -781,6 +1056,19 @@
   cursor: pointer;
 }
 
+/* One quiet extra choice under a main button: words to tap. */
+.textButton {
+  min-height: 48px;
+  padding: 4px 6px;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
 /* The number keys and the typed answer: plain paper with an ink edge. */
 .key {
   display: flex;
@@ -799,6 +1087,17 @@
   background: #eef6f3;
 }
 
+/* A word on a key ("of", "van") keeps clear of its edges on a small phone. */
+.keyWord {
+  font-size: clamp(20px, 6.6vw, 30px);
+}
+
+/* A sign the child has chosen. */
+.key[aria-pressed="true"] {
+  border: 3px solid var(--ink);
+  background: #d5efea;
+}
+
 .answerInput {
   width: 100%;
   min-height: 64px;
@@ -813,7 +1112,7 @@
 }
 
 .answerInput::placeholder {
-  color: #6c8580;
+  color: var(--ink-soft);
 }
 
 .check {
@@ -822,9 +1121,27 @@
   font-size: 22px;
 }
 
-.check:disabled {
-  opacity: 0.5;
-  cursor: default;
+/* A sum to look at, large, on a pale board of its own. */
+.sum {
+  margin: 0;
+  border-radius: 10px;
+  background: #f1f8f5;
+  padding: 16px 12px;
+  text-align: center;
+  font-weight: 900;
+  overflow-wrap: break-word;
+  color: #1b2540;
+}
+
+/* A few words back to the child inside a card: what was wrong, or how it went. */
+.say {
+  margin: 0;
+  border-radius: 3px 3px 12px 3px;
+  background: #fff1c9;
+  padding: 12px 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 /* The close button at the top of a question screen. */
@@ -980,7 +1297,7 @@
 }
 
 /*
- * A dated event in My Calendar (SK-4): a plain paper card with a coloured edge for its kind.
+ * A dated event in My Calendar (SK-4): a plain white card with a coloured edge for its kind.
  * Recorded school dates are cards; suggested study is a taped note, so the two stay distinct
  * (LE5 section 2).
  */
@@ -988,38 +1305,105 @@
   composes: card;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  border-left-width: 8px;
+  gap: 12px;
+  border-left: 6px solid var(--bar, #63b9a6);
 }
 
 .event[data-tone="yellow"] {
-  border-left-color: #f2c94c;
+  --bar: var(--amber);
 }
 
 .event[data-tone="lavender"] {
-  border-left-color: #8b80e8;
-}
-
-.event[data-tone="mint"] {
-  border-left-color: #4fbf9f;
+  --bar: var(--lavender);
 }
 
 .event[data-tone="coral"] {
-  border-left-color: #e98270;
+  --bar: var(--coral);
 }
 
+/* Done: quieter, but its words stay just as readable. */
 .event[data-done] {
-  opacity: 0.7;
+  background: #f1f8f5;
+  box-shadow: none;
+}
+
+.eventTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.event[data-done] .eventTitle {
+  text-decoration: line-through;
+}
+
+/* With room to spare, what to do stands beside the event, not under it. */
+@media (min-width: 730px) {
+  .event {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .event > :first-child {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .event > :not(:first-child) {
+    width: auto;
+    flex: 0 1 300px;
+  }
+}
+
+/* The week before and the next week. */
+.weeks {
+  display: grid;
+  width: 100%;
+  max-width: 560px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* One day of the week on a white card; its events are parts of that card. */
+.day {
+  composes: card;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.day .event {
+  border-radius: 3px;
+  background: none;
+  padding: 2px 0 2px 12px;
+  box-shadow: none;
 }
 
 .dayHead {
-  margin: 6px 0 0;
-  font-size: 18px;
-  font-weight: 900;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
   color: var(--ink-soft);
 }
 
 .dayHead[data-today] {
+  color: var(--ink);
+}
+
+/* "Done for today": a quiet mint line with a tick. */
+.doneLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--mint-1);
+  padding: 14px 16px;
+  font-size: 18px;
+  font-weight: 800;
   color: var(--ink);
 }
 
@@ -1093,10 +1477,10 @@
   gap: 2px;
   margin: 0;
   padding: 12px 14px;
-  border: 2px dashed var(--edge);
-  border-radius: 4px 4px 14px 4px;
+  border: 1.5px dashed var(--edge);
+  border-radius: 10px;
   background: #fff;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
   text-align: left;
   color: var(--ink);
@@ -1170,6 +1554,10 @@
   max-width: 560px;
 }
 
+.sheet .go {
+  max-width: none;
+}
+
 .codeInput {
   composes: answerInput;
   font-size: clamp(22px, 7vw, 30px);
@@ -1210,6 +1598,30 @@
   box-shadow: var(--card-shadow);
 }
 
+.pinWho .title {
+  font-size: clamp(
+    17px,
+    (min(100vw, 560px) - 142px) / (var(--letters, 1) * 0.57),
+    clamp(28px, 8vw, 44px)
+  );
+}
+
+.pinPad {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pinKeys {
+  display: grid;
+  width: 100%;
+  max-width: 320px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .pinDot {
   width: 22px;
   height: 22px;
@@ -1230,31 +1642,78 @@
   opacity: 0.5;
 }
 
-/* The buddy beside its own invitation inside a subject: greeting, hook, then what it is. */
-.inviter {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+/* A phone on its side: who and what on the left, the whole pad on the right, nothing to scroll. */
+@media (max-height: 430px) and (orientation: landscape) {
+  .page:has(> .pinScreen) {
+    padding-block: 8px;
+  }
+
+  .page > .pinScreen {
+    display: grid;
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    grid-template-rows: auto;
+    align-content: start;
+    gap: 6px 24px;
+  }
+
+  .pinScreen > *,
+  .pinPad > * {
+    grid-column: 1;
+    justify-self: center;
+  }
+
+  .pinScreen > .top {
+    justify-self: start;
+  }
+
+  .pinScreen > .sheet,
+  .pinPad {
+    display: contents;
+  }
+
+  .pinScreen > .sheet::before {
+    display: none;
+  }
+
+  .sheet > p:first-child {
+    grid-column: 1;
+    justify-self: center;
+  }
+
+  .pinAvatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .pinAvatar img {
+    width: auto;
+    height: 46px;
+  }
+
+  .pinWho .title {
+    font-size: clamp(16px, (50vw - 130px) / (var(--letters, 1) * 0.57), 32px);
+  }
+
+  .pinPad > .pinKeys {
+    grid-column: 2;
+    grid-row: 1 / span 7;
+    align-self: start;
+    justify-self: stretch;
+    gap: 8px;
+    border-radius: 4px 4px 14px 4px;
+    background: #fff;
+    padding: 10px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .pinScreen .pinKey {
+    min-height: 48px;
+    font-size: 26px;
+  }
 }
 
-.inviter img {
-  flex: none;
-  width: auto;
-  height: 84px;
-}
-
-.inviter div {
-  min-width: 0;
-}
-
-.says {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink-soft);
-  overflow-wrap: break-word;
-}
-
+/* What the invitation on a taped card is about. */
 .about {
   margin: 8px 0 0;
   font-size: 18px;
@@ -1263,18 +1722,53 @@
   overflow-wrap: break-word;
 }
 
-/* One term of topics that opens with a tap (Grades 1-3). */
-.term {
-  border-top: 1px solid var(--line);
+/* Something on a white card that opens with a tap, its contents below it on the paper: a term of
+   topics, the week for the youngest. */
+.term > summary,
+.more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 16px;
+  cursor: pointer;
 }
 
 .term > summary {
-  min-height: 64px;
-  padding: 16px 4px;
+  border-radius: 4px 4px 14px 4px;
+  background: #fff;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
-  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(33, 60, 53, 0.07);
+}
+
+.term[open] > summary {
+  margin-bottom: 12px;
+}
+
+/* The arrow on the right: it points down once the card is open. */
+.term > summary::after,
+.more > summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border: solid var(--ink);
+  border-width: 2.5px 2.5px 0 0;
+  rotate: 45deg;
+}
+
+.term[open] > summary::after,
+.more[open] > summary::after {
+  rotate: 135deg;
+}
+
+.term > summary::-webkit-details-marker,
+.more > summary::-webkit-details-marker {
+  display: none;
 }
 
 /* The term stays a heading for screen readers, on one line with the small arrow. */
@@ -1300,17 +1794,16 @@
   font-size: 18px;
 }
 
+.paper[data-grades="young"] .check {
+  min-height: 64px;
+}
+
 .paper[data-grades="young"] .tapedLine {
   font-size: clamp(24px, 7.5vw, 34px);
 }
 
-.paper[data-grades="young"] .says,
 .paper[data-grades="young"] .about {
   font-size: 20px;
-}
-
-.paper[data-grades="young"] .inviter img {
-  height: 104px;
 }
 
 .paper[data-grades="young"] .note {
@@ -1344,16 +1837,12 @@
   display: none;
 }
 
-.paper[data-grades="senior"] .title {
+.paper[data-grades="senior"] .title:not(.head .title) {
   font-size: clamp(26px, 6vw, 36px);
 }
 
 .paper[data-grades="senior"] .tapedLine {
   font-size: clamp(20px, 5vw, 24px);
-}
-
-.paper[data-grades="senior"] .inviter img {
-  height: 64px;
 }
 
 .paper[data-grades="senior"] .grid {
@@ -1452,34 +1941,28 @@
 /* Something that opens with a tap and is not the page's own work (topics done in class only,
    what is in a paper, the week for the youngest). */
 .more {
-  border-top: 1px solid var(--line);
+  border-radius: 4px 4px 14px 4px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(33, 60, 53, 0.07);
+}
+
+/* On a card that is white already. */
+.taped .more {
+  background: #f1f8f5;
+  box-shadow: none;
 }
 
 .more > summary {
-  display: flex;
-  align-items: center;
-  min-height: 52px;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
-  cursor: pointer;
 }
 
-.more > summary::before {
-  content: "";
-  flex: none;
-  width: 0;
-  height: 0;
-  margin-right: 10px;
-  border-block: 6px solid transparent;
-  border-inline-start: 9px solid currentColor;
+.more > :not(summary) {
+  margin-inline: 16px;
 }
 
-.more[open] > summary::before {
-  rotate: 90deg;
-}
-
-.more > summary::-webkit-details-marker {
-  display: none;
+.more > :last-child:not(summary) {
+  margin-bottom: 14px;
 }
 
 .names {
@@ -1494,8 +1977,39 @@
 .rows {
   display: grid;
   margin: 0;
-  padding: 0 0 12px;
+  border-radius: 4px 4px 14px 4px;
+  background: #fff;
+  padding: 4px 16px 8px;
   list-style: none;
+  box-shadow: 0 3px 12px rgba(33, 60, 53, 0.07);
+}
+
+/* A short bar in the notes' colours beside each name. */
+.rows > li {
+  --bar: #63b9a6;
+}
+
+.rows > li:nth-child(4n + 2) {
+  --bar: var(--amber);
+}
+
+.rows > li:nth-child(4n + 3) {
+  --bar: var(--lavender);
+}
+
+.rows > li:nth-child(4n) {
+  --bar: var(--coral);
+}
+
+.rows a::before,
+.rows .row::before {
+  content: "";
+  flex: none;
+  align-self: stretch;
+  width: 5px;
+  margin-block: 5px;
+  border-radius: 4px;
+  background: var(--bar);
 }
 
 .rows a,
@@ -1568,7 +2082,8 @@
     font-size: 32px;
   }
 
-  .check {
+  .check,
+  .paper[data-grades="young"] .check {
     min-height: 54px;
   }
 

@@ -34,6 +34,8 @@ export function ErrorScreen({
         alt=""
         width={192}
         height={192}
+        // Every page carries this screen along unseen; the picture is fetched only when it shows.
+        loading="lazy"
         aria-hidden
         className="h-28 w-28 object-contain"
         data-testid="mascot"

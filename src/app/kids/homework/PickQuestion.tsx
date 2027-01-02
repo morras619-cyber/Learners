@@ -44,7 +44,7 @@ export function FormButtons({
   );
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className="text-xl font-bold">
+      <h2 id={id} className={sk.heading}>
         {k.pickTitle}
       </h2>
       <div className={`grid gap-3 ${shown.length > 1 ? "grid-cols-2" : ""}`}>
@@ -90,14 +90,10 @@ export function PickQuestion({
     <fieldset key={label} className="flex flex-col gap-2">
       <legend className="pb-2 text-lg font-bold">{label}</legend>
       {options.map((o) => (
-        <label
-          key={o.value}
-          className={`${sk.card} flex min-h-14 cursor-pointer items-center gap-3 text-lg font-bold`}
-        >
+        <label key={o.value} className={sk.pick}>
           <input
             type="radio"
             name={`${id}-${i}`}
-            className="size-6 shrink-0 accent-teal-800"
             checked={i < 0 ? picked.kind === o.value : picked.values[i] === o.value}
             onChange={() => {
               if (i >= 0) return set(i, o.value);
@@ -114,14 +110,14 @@ export function PickQuestion({
   const story = form.id === "story";
   return (
     <form
-      className="flex flex-col gap-4"
+      className={`${sk.taped} flex flex-col gap-4`}
       data-testid="homework-pick"
       onSubmit={(e) => {
         e.preventDefault();
         onLook();
       }}
     >
-      <h2 className="text-xl font-bold">{form.name}</h2>
+      <h2 className={sk.cardTitle}>{form.name}</h2>
       {form.pick &&
         choice(
           form.pick,
@@ -152,11 +148,7 @@ export function PickQuestion({
           )}
         </>
       )}
-      <p
-        role="status"
-        className={sorry ? `${sk.card} text-lg font-bold` : ""}
-        data-testid="homework-message"
-      >
+      <p role="status" className={sorry ? sk.say : "sr-only"} data-testid="homework-message">
         {sorry}
       </p>
       {kind && (

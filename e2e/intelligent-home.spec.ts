@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { check } from "./a11y";
 import {
+  doubleText,
   freshVisitor,
   logIn,
   seesStudyPlan,
@@ -173,6 +174,133 @@ test.describe("switch on", () => {
     for (const d of "0000") await page.getByRole("button", { name: d, exact: true }).click();
     await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toBeVisible();
     await whole("after a wrong PIN");
+    // A phone on its side: every key, the words beside them, and nothing to scroll.
+    for (const [width, height] of [
+      [844, 390],
+      [568, 320],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await whole(`on its side, ${width}x${height}`);
+      await expect(page.getByText("Not quite. Try again.")).toBeInViewport({ ratio: 1 });
+      for (const key of await page.getByRole("button", { name: /^(\d|Delete.*)$/ }).all()) {
+        const box = (await key.boundingBox())!;
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48);
+      }
+    }
+  });
+
+  test("a device that is not linked yet has two buttons of an ordinary height", async ({
+    page,
+  }) => {
+    await page.goto("/kids");
+    for (const name of [/I have a code/, "Parent log in"]) {
+      const button = page.getByRole("link", { name }).filter({ visible: true });
+      await expect(button).toBeVisible();
+      const { height } = (await button.boundingBox())!;
+      expect(height).toBeGreaterThanOrEqual(48);
+      expect(height).toBeLessThan(90);
+    }
+  });
+
+  test("a page that is not there: the new look, and never the lion", async ({ page }) => {
+    await childAtHome(page, "ihomelost", "2");
+    const lions: string[] = [];
+    page.on("request", (r) => {
+      if (/lion-(head|full)/.test(r.url())) lions.push(r.url());
+    });
+    await page.goto("/kids/home");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("[data-learner-look]")).toHaveCount(1);
+    await page.goto("/kids/topics/no-such-topic");
+    const lost = page.getByTestId("kids-error-screen").filter({ visible: true });
+    await expect(lost.getByRole("heading")).toHaveText("We can't find that page");
+    await expect(lost.getByTestId("mascot")).toHaveCount(0);
+    await page.waitForLoadState("networkidle");
+    expect(lions).toEqual([]);
+  });
+
+  test("the buddy at the top of a page stands on a real card, and no card is empty", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await childAtHome(page, "ihomestand", "4");
+    await page.goto("/kids/subjects/MATH");
+    const topic = page.locator('main ul a[href^="/kids/topics/"]').first();
+    await expect(topic).toBeVisible();
+    for (const path of [
+      "/kids/subjects/MATH",
+      "/kids/subjects/LS",
+      (await topic.getAttribute("href"))!,
+      "/kids/calendar",
+      "week", // The link to next week, a page with other cards.
+      "/kids/progress",
+      "/kids/homework",
+    ]) {
+      if (path === "week") {
+        await page.locator('nav a[href*="week="]').last().click();
+        await expect(page).toHaveURL(/week=/);
+        await expect(page.getByRole("heading", { name: /^Week of/ })).toBeVisible();
+      } else await page.goto(path);
+      const head = page.locator("main header").filter({ visible: true });
+      await expect(head.getByRole("heading", { level: 1 })).toBeVisible();
+      for (const size of [
+        { width: 390, height: 844 },
+        { width: 1440, height: 900 },
+      ]) {
+        await page.setViewportSize(size);
+        const found = () =>
+          head.evaluate((header) => {
+            const white = "rgb(255, 255, 255)";
+            const cards = [...header.closest("main")!.querySelectorAll<HTMLElement>("*")].filter(
+              (el) => {
+                const s = getComputedStyle(el);
+                return (
+                  el.checkVisibility() &&
+                  el.offsetWidth > 100 &&
+                  (s.backgroundColor === white ||
+                    (parseFloat(s.borderBottomWidth) >= 3 && s.borderBottomColor === white))
+                );
+              },
+            );
+            const has = (el: HTMLElement) =>
+              /\S/.test(el.innerText) || el.matches("input") || !!el.querySelector("input");
+            const buddy = header.querySelector("img")?.getBoundingClientRect();
+            return {
+              empty: cards.filter((el) => !has(el)).length,
+              stands:
+                !buddy ||
+                cards.some(
+                  (el) =>
+                    !header.contains(el) &&
+                    has(el) &&
+                    Math.abs(el.getBoundingClientRect().top - buddy.bottom) < 2,
+                ),
+            };
+          });
+        // Waits while the card is still settling into its place.
+        await expect.poll(found, `${path} ${size.width}px`).toEqual({ empty: 0, stands: true });
+      }
+    }
+  });
+
+  test("with text twice as large, no word of the invitation is cut off", async ({ page }) => {
+    await childAtHome(page, "ihomebig", "2");
+    const card = page.locator("[data-board]").filter({ visible: true });
+    await expect(card.getByTestId("invited-subject")).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await doubleText(page);
+    const wider = await card.evaluate((el) => {
+      const edge = el.getBoundingClientRect().right;
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const out: string[] = [];
+      while (walk.nextNode()) {
+        const range = document.createRange();
+        range.selectNodeContents(walk.currentNode);
+        if (range.getBoundingClientRect().right > edge) out.push(walk.currentNode.textContent!);
+      }
+      return out;
+    });
+    expect(wider).toEqual([]);
   });
 
   test("Learn from another page opens the subject list at once", async ({ page }) => {
@@ -1229,6 +1357,7 @@ test.describe("switch off (default server)", () => {
     ])
       await expect(home.getByText(name).first()).toBeVisible();
     await expect(page.getByText("Your XP")).toBeVisible();
+    await expect(page.locator("[data-learner-look]")).toHaveCount(0);
     await expect(page.getByText("Learn & Practise")).toHaveCount(0);
     await expect(home.getByRole("link", { name: "Something else: see all choices" })).toHaveCount(
       0,

@@ -44,6 +44,12 @@ describe("Soft Mint", () => {
     expect(drawing).toContain(`d='${CURVE_LINE}'`);
   });
 
+  it("the waiting page between two pages has the same paper, mint and words", () => {
+    const waiting = readFileSync("src/app/kids/KidsWaiting.module.css", "utf8");
+    for (const colour of waiting.match(/#[0-9a-f]{6}/g)!)
+      expect([MINT.paper, MINT.mint1, MINT.text]).toContain(colour);
+  });
+
   it("words have a contrast of at least 4.5 on the paper, the mint and every note", () => {
     const under = Object.keys(MINT).filter((k) => /^(paper|mint\d|note[A-Z].*)$/.test(k));
     expect(under).toHaveLength(10);
@@ -51,6 +57,15 @@ describe("Soft Mint", () => {
       for (const k of under)
         expect(contrast(MINT[words], MINT[k]), `${words} on ${k}`).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#ffffff", MINT.ink)).toBeGreaterThanOrEqual(4.5);
+    // The example in an empty box ("ABCDE-FGHJK") is words too.
+    expect(css).toMatch(/\.answerInput::placeholder \{\s*color: var\(--ink-soft\);/);
+    expect(contrast(MINT.inkSoft, "#ffffff")).toBeGreaterThanOrEqual(4.5);
+    // A main button that cannot be used yet is pale, never faded, and its words stay readable.
+    expect(css).toMatch(
+      /\.check:is\(:disabled, \[aria-disabled="true"\]\) \{\s*border-color: var\(--mint-2\);\s*background: var\(--mint-2\);\s*box-shadow: none;\s*color: var\(--ink-soft\);/,
+    );
+    expect(css).not.toMatch(/\.(go|check)[^{}]*disabled[^{}]*\{[^}]*opacity/);
+    expect(contrast(MINT.inkSoft, MINT.mint2)).toBeGreaterThanOrEqual(4.5);
     // What shows that something can be tapped or is in focus: 3 to 1.
     expect(contrast(MINT.edge, "#ffffff")).toBeGreaterThanOrEqual(3);
     for (const k of under) expect(contrast(MINT.focus, MINT[k]), k).toBeGreaterThanOrEqual(3);
