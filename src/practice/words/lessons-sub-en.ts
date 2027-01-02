@@ -604,7 +604,7 @@ const art: WordLesson[] = [
         card("the ducks are bigger", false, "Your hand changes no sizes. What did the hat do?"),
       ]),
       tryOut("Fold a drawing of a face down the middle. What do the halves do?", [
-        card("they match", true, "Yes. That is symmetry: the same on both sides."),
+        card("they match", true, "Yes. We call that symmetry."),
         card("they fight", false, "Look at the eyes: one on this side, one on that side."),
       ]),
       tell("Now change one thing in your question. What does the picture lose?"),
@@ -912,7 +912,7 @@ const young: WordLesson[] = [
     prompt: "Mia has a cold. How do the germs get to you?",
     steps: [
       tell(
-        "Germs are tiny. They ride along on hands and things.",
+        "Germs ride along on hands and things.",
         "hand → pencil → hand → mouth",
         "a cough or sneeze → the air → your nose",
         "So each one drinks from a cup of their own.",
@@ -930,7 +930,7 @@ const young: WordLesson[] = [
     another: [
       tell("Another way: play that germs are red paint. One finger is full of paint."),
       tryOut("You touch the door, your nose and your bread. Where is the paint?", [
-        card("on all three", true, "Yes. Germs do that too, but you cannot see it."),
+        card("on all three", true, "Yes. Germs do that too."),
         card("only on the door", false, "What else did your finger touch?"),
       ]),
       tryOut("You want no paint on your bread. What comes first?", [
@@ -1011,8 +1011,8 @@ const young: WordLesson[] = [
     steps: [
       tell("Be a plant doctor. Look at what each one gets, and what one does not get."),
       {
-        ...tryOut("One tin stands in a dark cupboard. What is missing there?", [
-          card("the Sun", true, "Yes. In the dark it grows weak and pale."),
+        ...tryOut("One tin stands in a cupboard. What is missing there?", [
+          card("the Sun", true, "Yes. No sun can get in there."),
           card("a friend", false, "A plant does not need company. What can it not get?"),
         ]),
         show: ["tin 1: at the window", "tin 2: in the cupboard"],
@@ -1031,7 +1031,7 @@ const young: WordLesson[] = [
       ]),
       tryOut("Your first leaf comes up. Where does it stretch to?", [
         card("up to the Sun", true, "Yes. With that it makes its food."),
-        card("into a box", false, "It is dark in there. A leaf cannot work in the dark."),
+        card("into a box", false, "The box is shut. Can the Sun get in?"),
       ]),
       tell("Now be the plant in your question. What would you call for?"),
     ],

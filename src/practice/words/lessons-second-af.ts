@@ -244,7 +244,7 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     ),
     tell("Nou jy. Word die hitte aangegee, deur iets saamgedra, of oorgegooi?"),
   ],
-  "Hoekom is dit in Februarie warm in Suid-Afrika, maar koud in Frankryk?": [
+  "Hoekom is dit in Februarie warm in Suid-Afrika, maar koel in Augustus?": [
     tell(
       "Nog 'n manier: sit papier plat neer. Skyn met 'n flits reguit af daarop, en dan skuins.",
       "Reguit af: 'n klein, helder kol",
@@ -256,7 +256,7 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
         true,
         "Ja. Dieselfde lig op minder grond, dus word dit warmer.",
       ),
-      card("die lang, flou kol", false, "So val die lig in Februarie op Frankryk."),
+      card("die lang, flou kol", false, "So val die lig in Augustus op ons."),
     ]),
     tell("Nou jy. Is die lig daar soos die klein kol, of soos die lang kol?"),
   ],
@@ -276,13 +276,10 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     tell("Nou jy. Watter een is warmer? Dit is jou vol fles. Wanneer sal dit ophou?"),
   ],
   "Trek 'n potlood aan jou?": [
-    tryOut(
-      "Nog 'n manier: gaan na Mars. Daar is amper geen lug nie, maar 'n klip val. Wat kan dit trek?",
-      [
-        card("Mars self", true, "Ja. Mars het massa, dus trek dit."),
-        card("niks", false, "Dan sou dit bly waar jy dit los."),
-      ],
-    ),
+    tryOut("Nog 'n manier: gaan na Mars. Jy los 'n klip, en dit val. Wat trek dit?", [
+      card("Mars self", true, "Ja. Mars het massa, dus trek dit."),
+      card("niks", false, "Dan sou dit bly waar jy dit los."),
+    ]),
     tell(
       "Die klip val daar stadiger as hier.",
       "Mars: minder massa, 'n swakker trekkrag",

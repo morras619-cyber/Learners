@@ -145,9 +145,9 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     "Swael is 'n geel vaste stof. Is dit 'n metaal?",
     tell(
       "Sit die leidrade bymekaar. Een leidraad, soos kleur, kan jou flous.",
-      "Metale: blink, buig, gelei; links op die Periodieke Tabel",
-      "Nie-metale: dikwels dof en bros, of gasse; regterkant",
-      "Semi-metale, tussenin: party leidrade van elk",
+      "Metale: blink, buig, gelei",
+      "Nie-metale: dikwels dof en bros, of gasse",
+      "Semi-metale, tussenin: een leidraad alleen is nie genoeg nie",
     ),
     tryOut("Watter leidraad oor swael help jou die meeste?", [
       card(
@@ -228,24 +228,20 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     tell(
       "Vra een ding: as ons dit gebruik, maak die natuur gou weer daarvan?",
       "Wind: dit waai môre weer",
-      "Steenkool: dit het miljoene jare geneem om te vorm",
+      "Ons steenkool: ouer as die dinosourusse",
     ),
-    tryOut("'n Kragstasie verbrand 'n vrag steenkool. Wat dan?", [
+    tryOut("Ons verbrand vandag 'n vrag steenkool. Wanneer het die natuur weer 'n vrag gemaak?", [
       card(
-        "Daardie steenkool is vir altyd weg.",
+        "lank, lank ná ons",
         true,
-        "Nuwe steenkool neem miljoene jare. Dit is nie-hernubaar: dit kan opraak.",
+        "Ja. Die natuur maak dit veels te stadig vir ons. Dit kan dus eendag opraak.",
       ),
       card(
-        "Volgende jaar is daar nuwe steenkool.",
+        "teen volgende jaar",
         false,
-        "Dit is heeltemal te gou. Dink aan miljoene jare.",
+        "Ons steenkool is ouer as die dinosourusse. Is een jaar dan genoeg?",
       ),
-      card(
-        "Die as word weer steenkool.",
-        false,
-        "Die as is net wat oorbly. Dit word nie weer steenkool nie.",
-      ),
+      card("sodra dit reën", false, "Reën maak 'n dam vol. Dit maak nie steenkool nie."),
     ]),
     tell("Nou jy. Maak die natuur gou weer daarvan, of nie?"),
   ),
@@ -263,7 +259,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       card(
         "Modder en grond druk miljoene jare lank daarop.",
         true,
-        "Meer lae druk harder. Stadig verander die oorblyfsels.",
+        "Stadig verander die oorblyfsels in steenkool.",
         "Waarop sou dit druk? Iets moet eers begrawe wees.",
       ),
       card(
@@ -361,7 +357,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       "Hitte beweeg op drie maniere. Vra wat tussen die warm ding en die ander een is.",
       "Deur 'n vaste stof, of waar dinge raak: [geleiding]",
       "Warm vloeistof of gas beweeg saam: [konveksie]",
-      "Niks is tussen hulle nodig nie: [straling]",
+      "Reguit oor 'n gaping: [straling]",
     ),
     tryOut("Jou voete raak aan die sak. Watter manier is dit?", [
       card(
@@ -373,11 +369,11 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       card(
         "straling",
         false,
-        "Daardie manier werk sonder aanraking. Hier raak jou voete wel aan die sak.",
+        "Daardie manier gaan oor 'n gaping. Hier raak jou voete wel aan die sak.",
       ),
     ]),
     tell(
-      "Nou jy. Raak dinge aan mekaar? Dra lug of water wat beweeg die hitte daarheen? Of is niks nodig nie?",
+      "Nou jy. Raak dinge? Dra lug of water wat beweeg die hitte daarheen? Of gaan dit oor 'n gaping?",
     ),
   ),
   idea(
@@ -394,7 +390,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       card("Dit laat hitte vinnig deur.", false, "Dan sou jy gou koud kry. Metale doen dit."),
     ]),
     tell(
-      "'n Isolator werk in albei rigtings: warm bly warm, en koud bly koud.",
+      "'n Isolator vertraag hitte in albei rigtings: in en uit.",
       "Vinnig (goeie geleiers): die meeste metale",
       "Stadig (isolators): wol, hout, skuim en stil lug",
     ),
@@ -449,7 +445,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
   ),
   idea(
     "idea-seasons",
-    "Hoekom is dit in Februarie warm in Suid-Afrika, maar koud in Frankryk?",
+    "Hoekom is dit in Februarie warm in Suid-Afrika, maar koel in Augustus?",
     tell(
       "Die Aarde se as is gekantel, dus leun een helfte van die Aarde na die Son toe.",
       "Februarie: ons helfte leun na die Son toe",
@@ -457,16 +453,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     ),
     tryOut("Hoekom word dit warm op die helfte wat na die Son toe leun?", [
       card("Die lig val meer direk.", true, "Ja. Dan kry elke stukkie grond meer."),
-      card(
-        "Daardie helfte is baie nader aan die Son.",
-        false,
-        "Frankryk is op dieselfde Aarde, byna presies ewe ver van die Son af. Tog is dit dan winter daar.",
-      ),
-      card(
-        "Die Son brand dan warmer.",
-        false,
-        "Dan sou dit in Februarie ook in Frankryk warm wees.",
-      ),
+      card("Die Son brand dan warmer.", false, "Die Son skyn heeljaar omtrent ewe sterk."),
     ]),
     tell(
       "Lig wat skuins val, word oor meer grond versprei.",
@@ -495,7 +482,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     "idea-gravity",
     "Trek 'n potlood aan jou?",
     tell(
-      "Alle dinge trek mekaar aan, met of sonder lug. Ons noem dit swaartekrag.",
+      "Alle dinge trek mekaar aan. Ons noem dit swaartekrag.",
       "Meer massa: 'n sterker trekkrag",
       "Verder uitmekaar: 'n swakker trekkrag",
     ),
@@ -506,13 +493,9 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
         "Dit trek wel, maar so swak dat jy dit nooit agterkom nie.",
       ),
       card("'n Potlood trek glad nie.", false, "Dit trek wel. Alles wat massa het, trek."),
-      card(
-        "Die lug keer die trekkrag.",
-        false,
-        "Lug keer dit nie. Dit werk selfs deur leë ruimte.",
-      ),
+      card("Dit is te ver van my af.", false, "Dit lê in jou hand. Dit is baie naby. Wat tel nog?"),
     ]),
-    tell("Nou jy. Wat trek aan wat? Dink aan massa en aan afstand, nie aan lug nie."),
+    tell("Nou jy. Wat trek aan wat? Dink aan massa en aan afstand."),
   ),
   idea(
     "idea-tides",
@@ -533,8 +516,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     ]),
     tell(
       "By Nuwemaan en Volmaan trek die Son en die Maan in een lyn: springgety.",
-      "Hoogwater ekstra hoog, laagwater ekstra laag",
-      "In elke seisoen van die jaar",
+      "Die trekkragte werk saam: 'n groter styging en daling",
     ),
     tell("Nou jy. Wat trek die water? Is dit 'n gewone dag, of Nuwemaan of Volmaan?"),
   ),

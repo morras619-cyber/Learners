@@ -202,11 +202,7 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
         false,
         "Daar is geen tin daarin nie. Dit is 'n element op sy eie.",
       ),
-      card(
-        "iets tussenin",
-        true,
-        "Ja. Dit het leidrade van albei kante, en staan ook tussen hulle.",
-      ),
+      card("iets tussenin", true, "Ja. Kyk ook waar dit in die ry staan."),
     ]),
     tell("Nou jy. Waar in die ry sou dit staan? Soos watter bure lyk dit?"),
   ],
@@ -335,26 +331,18 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
   ],
   "Party boere kweek slaai in water, sonder enige grond. Hoe kan dit groei?": [
     tryOut(
-      "Nog 'n manier: lank gelede laat 'n man 'n boom vyf jaar in 'n pot groei. En die grond?",
+      "Nog 'n manier: 'n boer ry 100 vragte pampoene van een land af. Wat gebeur met die grond?",
       [
-        card(
-          "Die boom het die meeste geëet.",
-          false,
-          "Hy het dit geweeg. Die pot was nog vol grond.",
-        ),
-        card("Amper alles was nog daar.", true, "Ja. Hy het dit geweeg: minder as 100 g was weg."),
+        card("Daar is 'n groot gat.", false, "Kyk na 'n land ná die oes. Is daar 'n gat?"),
+        card("Dit is nog daar.", true, "Ja. Net 'n klein bietjie is weg."),
       ],
     ),
-    see(
-      ["die boom: 74 kg swaarder", "die grond: minder as 100 g ligter"],
-      "Waaruit is die meeste van die nuwe boom dan gemaak?",
-      [
-        card("water en lug", true, "Ja. Die blare bou voedsel daaruit, en lig gee die energie."),
-        card("grond", false, "Kyk na die getalle. 100 g grond kan nie 74 kg boom word nie."),
-      ],
-    ),
+    tryOut("Waaruit is die meeste van die pampoene dan gemaak?", [
+      card("water en lug", true, "Ja. Die blare bou voedsel daaruit, en lig gee die energie."),
+      card("grond", false, "Dan sou daar 'n groot gat in die land wees."),
+    ]),
     tell(
-      "En daardie paar gram? Dit is minerale, soos 'n knypie sout in die kos.",
+      "En daardie bietjie? Dit is minerale, soos 'n knypie sout in die kos.",
       "'n knypie is nodig, maar dit is nie die ete nie",
     ),
     tell("Nou jy. Gaan dit oor die ete, of oor die knypie? Waar word die ete gemaak?"),
@@ -457,7 +445,11 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
     tryOut(
       "Wat doen modder bo-op? Tien swaar komberse lê op 'n hoop. Watter een is die platste gedruk?",
       [
-        card("die een heel onder", true, "Ja. Meer modder bo-op pers die blare dus harder saam."),
+        card(
+          "die een heel onder",
+          true,
+          "Ja. Dit dra al die ander. Blare onder modder is 'n bietjie so.",
+        ),
         card("die een heel bo", false, "Niks lê daarop nie. Watter een dra al die ander?"),
       ],
     ),
@@ -534,7 +526,7 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
       ),
     ]),
     tell(
-      "Die natuur drup wel bietjies in die groot bottel. Maar een druppel neem miljoene jare.",
+      "Die natuur drup wel bietjies in die groot bottel. Maar een druppel duur langer as die mens bestaan.",
       "'n stroompie: [hernubaar]",
       "'n bottel: [nie-hernubaar]",
     ),
@@ -628,5 +620,24 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
     tell(
       "Nou jy. Moet dit so wees, of is dit net gewoonlik so? Nie seker nie? Soek een wat anders is.",
     ),
+  ],
+  "'n Winkel maak 08:00 oop en 17:00 toe. Hoe is 'n dag soos 'n winkel?": [
+    tell(
+      "Nog 'n manier: 'n lamp is die Son en 'n bal is die Aarde. Plak 'n kol daarop.",
+      "die kol: tussen die middel en die bokant",
+    ),
+    tryOut("Die bokant leun na die lamp toe. Draai die bal een keer. Waar is die kol die meeste?", [
+      card("in die lig", true, "Ja. Die kleiner deel van die draai is in die donker."),
+      card("in die donker", false, "Draai dit stadig. Wanneer skyn die lamp op die kol?"),
+    ]),
+    tryOut("Laat die bokant nou van die lamp af weg leun. Draai weer een keer. Wat verander?", [
+      card("die bal draai vinniger", false, "Jy draai dit net soos voorheen. Kyk na die kol."),
+      card(
+        "meer van die draai is donker",
+        true,
+        "Ja. Die bal draai net so vinnig. Net die kant waarheen dit leun, is anders.",
+      ),
+    ]),
+    tell("Nou jy. Ons helfte leun ook. Is dit dan na die Son toe, of weg daarvan?"),
   ],
 };

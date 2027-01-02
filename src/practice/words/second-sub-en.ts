@@ -132,9 +132,9 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       "backwards → was it ever alive, or part of a living thing?",
       "forwards → can it still grow or hatch?",
     ),
-    tryOut("Play the film of a wooden ruler backwards. What do you see?", [
-      card("a tree in a wood", true, "Yes. So it was once part of something alive."),
-      card("a ruler in a mine", false, "Nobody digs up wood. Where does it come from?"),
+    tryOut("Play the film of a woollen sock backwards. What do you see?", [
+      card("a sheep in a field", true, "Yes. So it was once part of something alive."),
+      card("a sock in a mine", false, "Nobody digs up wool. Where does it come from?"),
     ]),
     tryOut("Play the film of a sunflower pip forwards, with rain. What do you see?", [
       card("a green shoot", true, "Yes. It was only waiting. It is still alive."),

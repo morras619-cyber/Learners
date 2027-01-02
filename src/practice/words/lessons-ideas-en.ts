@@ -137,9 +137,9 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     "Sulfur is a yellow solid. Is it a metal?",
     tell(
       "Put the clues together. One clue, like colour, can trick you.",
-      "Metals: shiny, bend, conduct; left of the Periodic Table",
-      "Non-metals: often dull and brittle, or gases; right side",
-      "Semi-metals, in between: some clues of each",
+      "Metals: shiny, bend, conduct",
+      "Non-metals: often dull and brittle, or gases",
+      "Semi-metals, in between: one clue alone is not enough",
     ),
     tryOut("Which clue about sulfur helps you most?", [
       card(
@@ -210,24 +210,16 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     tell(
       "Ask one thing: when we use it, does nature soon make more?",
       "Wind: it blows again tomorrow",
-      "Coal: it took millions of years to form",
+      "Our coal: older than the dinosaurs",
     ),
-    tryOut("A power station burns a truck full of coal. What then?", [
+    tryOut("We burn a truck full of coal today. When has nature made another truck full?", [
       card(
-        "That coal is gone for good.",
+        "long, long after us",
         true,
-        "New coal takes millions of years. So coal is non-renewable: it can run out.",
+        "Yes. Nature makes it far too slowly for us. So one day it can run out.",
       ),
-      card(
-        "New coal is there next year.",
-        false,
-        "That is far too soon. Think of millions of years.",
-      ),
-      card(
-        "The ash turns into coal again.",
-        false,
-        "Ash is what is left. It does not become coal again.",
-      ),
+      card("by next year", false, "Our coal is older than the dinosaurs. So is one year enough?"),
+      card("as soon as it rains", false, "Rain fills a dam. It does not make coal."),
     ]),
     tell("Now you. Does nature soon make more of it, or not?"),
   ),
@@ -245,7 +237,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       card(
         "Mud and soil press on it for millions of years.",
         true,
-        "More layers press harder. Slowly the remains change.",
+        "Slowly the remains change into coal.",
         "What is there to press on? Something must be buried first.",
       ),
       card(
@@ -341,7 +333,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       "Heat travels in three ways. Ask what is between the hot thing and the other.",
       "Through a solid, or where things touch: [conduction]",
       "Warm liquid or gas moves along: [convection]",
-      "Nothing is needed between them: [radiation]",
+      "Straight across a gap: [radiation]",
     ),
     tryOut("Your feet touch the bottle. Which way is it?", [
       card("conduction", true, "They touch, so the heat passes straight from one to the other."),
@@ -350,10 +342,10 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
         false,
         "Then warm air or water would have to carry the heat to your feet.",
       ),
-      card("radiation", false, "That way needs no touching. Here your feet do touch the bottle."),
+      card("radiation", false, "That way crosses a gap. Here your feet do touch the bottle."),
     ]),
     tell(
-      "Now you. Do things touch? Does moving air or water carry the heat there? Or is nothing needed?",
+      "Now you. Do things touch? Does moving air or water carry the heat there? Or does it cross a gap?",
     ),
   ),
   idea(
@@ -370,7 +362,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       card("It lets heat through quickly.", false, "Then you would soon be cold. Metals do that."),
     ]),
     tell(
-      "An insulator works both ways: hot stays hot, and cold stays cold.",
+      "An insulator slows heat both ways: going in and going out.",
       "Quick (good conductors): most metals",
       "Slow (insulators): wool, wood, foam and still air",
     ),
@@ -424,7 +416,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
   ),
   idea(
     "idea-seasons",
-    "Why is it hot in South Africa in February, but cold in France?",
+    "Why is it hot in South Africa in February, but cool in August?",
     tell(
       "The Earth's axis is tilted, so one half of the Earth leans towards the Sun.",
       "February: our half leans towards the Sun",
@@ -432,16 +424,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     ),
     tryOut("Why does it get hot on the half that leans towards the Sun?", [
       card("The light falls more directly.", true, "Yes. Then each piece of ground gets more."),
-      card(
-        "That half is much closer to the Sun.",
-        false,
-        "France is on the same Earth, almost exactly as far from the Sun. Yet it is winter there.",
-      ),
-      card(
-        "The Sun burns hotter then.",
-        false,
-        "If that were so, France would also be hot in February.",
-      ),
+      card("The Sun burns hotter then.", false, "The Sun shines about as strongly all year."),
     ]),
     tell(
       "Light that comes at a slant is spread out over more ground.",
@@ -470,7 +453,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     "idea-gravity",
     "Does a pencil pull on you?",
     tell(
-      "All things pull each other, with or without air. We call this pull gravity.",
+      "All things pull each other. We call this pull gravity.",
       "More mass: a stronger pull",
       "Further apart: a weaker pull",
     ),
@@ -482,12 +465,12 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       ),
       card("A pencil does not pull at all.", false, "It does. Everything that has mass pulls."),
       card(
-        "The air stops the pull.",
+        "It is too far away from me.",
         false,
-        "Air does not stop it. The pull even works through empty space.",
+        "It lies in your hand. That is very near. What else counts?",
       ),
     ]),
-    tell("Now you. What pulls on what? Think of mass and of distance, not of air."),
+    tell("Now you. What pulls on what? Think of mass and of distance."),
   ),
   idea(
     "idea-tides",
@@ -516,8 +499,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     ]),
     tell(
       "At New Moon and Full Moon, the Sun and the Moon pull in one line: spring tides.",
-      "High water extra high, low water extra low",
-      "In every season of the year",
+      "The pulls work together: a bigger rise and fall",
     ),
     tell("Now you. What pulls the water? Is it an ordinary day, or New or Full Moon?"),
   ),

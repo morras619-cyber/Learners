@@ -344,7 +344,7 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
     tell("Heat is not a ball. It is energy. Only the way it gets there is like the ball."),
     tell("Now you. Is the heat handed over, carried across, or thrown across?"),
   ],
-  "Why is it hot in South Africa in February, but cold in France?": [
+  "Why is it hot in South Africa in February, but cool in August?": [
     tell(
       "Another way: lay paper flat. Shine a torch straight down on it. Then tilt the torch.",
       "Straight down: a small, bright circle",
@@ -356,7 +356,7 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
         true,
         "Yes. The same light on less ground, so it heats more.",
       ),
-      card("the long, weak patch", false, "That is how the light falls on France in February."),
+      card("the long, weak patch", false, "That is how the light falls on us in August."),
     ]),
     tell("Now you. Is the light there like the small circle, or like the long patch?"),
   ],
@@ -380,13 +380,10 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
     tell("Now you. Which one is hotter? That is your full jar. When will it stop?"),
   ],
   "Does a pencil pull on you?": [
-    tryOut(
-      "Another way: go to Mars. There is almost no air, but a stone falls. What is there to pull it?",
-      [
-        card("Mars itself", true, "Yes. Mars has mass, so it pulls."),
-        card("nothing", false, "Then it would just stay where you let go."),
-      ],
-    ),
+    tryOut("Another way: go to Mars. You let go of a stone, and it falls. What pulls it?", [
+      card("Mars itself", true, "Yes. Mars has mass, so it pulls."),
+      card("nothing", false, "Then it would just stay where you let go."),
+    ]),
     tell(
       "The stone falls more slowly there than here.",
       "Mars: less mass, a weaker pull",

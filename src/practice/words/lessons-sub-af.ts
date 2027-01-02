@@ -620,7 +620,7 @@ const kuns: WordLesson[] = [
         ),
       ]),
       tryOut("Vou 'n tekening van 'n gesig in die middel af. Wat doen die helftes?", [
-        card("hulle pas bymekaar", true, "Ja. Dit is simmetrie: albei kante dieselfde."),
+        card("hulle pas bymekaar", true, "Ja. Dit noem ons simmetrie."),
         card("hulle baklei", false, "Kyk na die oë: een aan hierdie kant, een aan daardie kant."),
       ]),
       tell("Nou verander jy een ding in jou vraag. Wat verloor die prent?"),
@@ -940,7 +940,7 @@ const jonk: WordLesson[] = [
     prompt: "Mia het verkoue. Hoe kom die kieme by jou?",
     steps: [
       tell(
-        "Kieme is baie klein. Hulle ry saam op hande en goed.",
+        "Kieme ry saam op hande en goed.",
         "hand → potlood → hand → mond",
         "'n hoes of nies → die lug → jou neus",
         "Daarom drink elkeen uit sy eie beker.",
@@ -958,7 +958,7 @@ const jonk: WordLesson[] = [
     another: [
       tell("Nog 'n manier: speel dat kieme rooi verf is. Een vinger is vol verf."),
       tryOut("Jy vat aan die deur, jou neus en jou brood. Waar is die verf?", [
-        card("op al drie", true, "Ja. Kieme maak ook so, maar jy sien dit nie."),
+        card("op al drie", true, "Ja. Kieme maak ook so."),
         card("net op die deur", false, "Waaraan het jou vinger nog gevat?"),
       ]),
       tryOut("Jy wil nie verf op jou brood hê nie. Wat kom eerste?", [
@@ -1039,8 +1039,8 @@ const jonk: WordLesson[] = [
     steps: [
       tell("Wees 'n plantdokter. Kyk wat elkeen kry, en wat een nie kry nie."),
       {
-        ...tryOut("Een blik staan in 'n donker kas. Wat kort daar?", [
-          card("die Son", true, "Ja. In die donker word dit swak en bleek."),
+        ...tryOut("Een blik staan in 'n kas. Wat kort daar?", [
+          card("die Son", true, "Ja. Die Son kan nie daar inkom nie."),
           card("'n maat", false, "'n Plant soek nie geselskap nie. Wat kan dit nie kry nie?"),
         ]),
         show: ["blik 1: by die venster", "blik 2: in die kas"],
@@ -1059,7 +1059,7 @@ const jonk: WordLesson[] = [
       ]),
       tryOut("Jou eerste blaar kom op. Waarheen strek dit?", [
         card("op na die Son toe", true, "Ja. Daarmee maak dit sy kos."),
-        card("in 'n boks in", false, "Dit is donker daar. 'n Blaar kan nie daar werk nie."),
+        card("in 'n boks in", false, "Die boks is toe. Kan die Son inkom?"),
       ]),
       tell("Nou is jy die plant in jou vraag. Waarvoor sou jy roep?"),
     ],

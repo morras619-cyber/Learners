@@ -209,7 +209,7 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
       "en: himself": "ENGFAL-G5-T1-04-02-Q5",
       "en: theirs": "ENGHL-G6-T2-04-01-Q6",
     },
-  // 92 found
+  // 88 found
   "Names of groups in science: the child still has to see where the new example belongs.": {
     "af: angiosperm": "NS-G7-T1-02-13-Q8",
     "af: arthropoda": "NS-G7-T1-02-09-Q2",
@@ -243,7 +243,6 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "af: verdamping": "NS-G7-T2-03-04-Q6",
     "af: vloeistof": "NST-G4-T2-01-01-Q3 NST-G4-T2-01-01-Q7",
     "af: werweldier": "NS-G7-T1-02-07-Q1 NST-G5-T1-01-05-Q3",
-    "af: winter": "NS-G7-T4-01-08-Q7 NS-G7-T4-01-09-Q1",
     "en: angiosperm": "NS-G7-T1-02-13-Q8",
     "en: animal": "NS-G7-T1-01-03-Q4",
     "en: chromatography": "NS-G7-T2-03-04-Q6",
@@ -270,7 +269,6 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
       "NS-G7-T3-03-03-Q2 NS-G7-T3-03-03-Q4 NS-G7-T3-04-01-Q4 NS-G7-T3-04-02-Q4 NS-G7-T3-04-02-Q8",
     "en: vertebrate": "NS-G7-T1-02-07-Q1 NST-G5-T1-01-05-Q3",
     "en: whisper": "NST-G4-T3-04-03-Q2",
-    "en: winter": "NS-G7-T4-01-08-Q7 NS-G7-T4-01-09-Q1",
   },
   // 193 found
   "Names in art, music, Technology, EMS and Life Skills: the child applies them to a new case.": {
@@ -373,11 +371,10 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
     "en: clinic": "SSG-G4-T2-01-05-Q6",
     "en: d3": "SSG-G4-T2-01-04-Q6",
   },
-  // 57 found
+  // 55 found
   "Said in passing, in another sense or about another thing: nothing points to the answer.": {
     "af: bly": "AFRHL-G2-T2-03-11-Q6",
     "af: dan": "AFRFAL-G2-T4-02-28-Q5",
-    "af: donker": "LS-G1-T3-04-05-Q8",
     "af: durban": "SSG-G6-T3-01-08-Q2",
     "af: eerste": "AFRFAL-G2-T4-02-35-Q1",
     "af: elektrisiteit":
@@ -386,7 +383,6 @@ const KNOWN_OPTIONS: Record<string, Record<string, string>> = {
       "AFRFAL-G4-T1-02-02-Q2 AFRFAL-G4-T2-02-01-Q10 AFRFAL-G4-T4-02-01-Q3 AFRHL-G4-T4-02-02-Q3 AFRHL-G5-T1-02-01-Q3",
     "af: honger": "AFRHL-G2-T1-04-02-Q2",
     "af: krokodil": "AFRHL-G1-T3-04-18-Q8",
-    "af: laagwater": "NS-G7-T4-02-10-Q6",
     "af: leerders": "AFRFAL-G5-T1-02-04-Q5",
     "af: lekker": "AFRHL-G3-T2-02-05-Q1",
     "af: motor": "NS-G7-T3-05-01-Q1",

@@ -65,7 +65,7 @@ export const G5_IDEAS_EN: WordLesson[] = [
     "idea-bones-move",
     "Hold your leg straight and try to climb a step. Why is that so hard?",
     tell(
-      "A bone is stiff. It cannot bend, and it cannot move by itself.",
+      "Hard bones, and yet you can climb, wave and kick. Two things help.",
       "Joint: the place where two bones meet and can turn",
       "Muscle: joined to the bones, and pulls on them",
     ),
@@ -73,13 +73,12 @@ export const G5_IDEAS_EN: WordLesson[] = [
       card(
         "Muscles pull, and the leg bends at the knee.",
         true,
-        "The bones stay straight. Only the place between them bends.",
+        "Yes. The knee is where two bones meet.",
       ),
-      card("The long leg bone bends.", false, "A bone that bends like that would break."),
       card(
         "The bones push themselves up.",
         false,
-        "A bone cannot pull or push by itself. What is joined to it?",
+        "Try it with two sticks on the ground. Do they get up?",
       ),
     ]),
     tell("Now you. What pulls here, and at which place does it bend?"),

@@ -86,7 +86,7 @@ export const G7_LATER_IDEAS_EN: WordLesson[] = [
       card(
         "No, it is not an animal or a plant.",
         false,
-        "True, it is neither. But those are not the only groups of living things.",
+        "True, it is neither. Now look at what it does.",
       ),
     ]),
     tell("Now you. Does it feed and make more of itself? Do you need a microscope to see it?"),

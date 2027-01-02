@@ -69,7 +69,7 @@ export const G5_IDEAS_AF: WordLesson[] = [
     "idea-bones-move",
     "Hou jou knie reguit en probeer 'n trappie klim. Hoekom is dit so moeilik?",
     tell(
-      "'n Been in jou geraamte is styf. Dit kan nie buig of vanself beweeg nie.",
+      "Die bene in jou geraamte is hard. Tog kan jy klim en skop. Twee dinge help.",
       "Gewrig: die plek waar twee bene bymekaarkom en kan draai",
       "Spier: sit aan die bene vas en trek aan hulle",
     ),
@@ -77,13 +77,12 @@ export const G5_IDEAS_AF: WordLesson[] = [
       card(
         "Spiere trek, en jy buig by die knie.",
         true,
-        "Elke been in jou geraamte bly reguit. Net die plek tussen twee bene buig.",
+        "Ja. Die knie is waar twee bene bymekaarkom.",
       ),
-      card("Die dybeen self buig.", false, "Die dybeen is styf. As dit so buig, sal dit breek."),
       card(
         "Die bene in jou geraamte druk hulself op.",
         false,
-        "'n Been kan nie self trek of druk nie. Wat sit daaraan vas?",
+        "Probeer dit met twee stokke op die grond. Staan hulle op?",
       ),
     ]),
     tell("Nou jy. Wat trek hier, en by watter plek buig dit?"),

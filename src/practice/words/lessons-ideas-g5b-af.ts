@@ -37,8 +37,8 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
   ),
   idea(
     "idea-trace-back",
-    "'n Trui is van wol gemaak. Waar het dit begin?",
-    tell("Gaan stap vir stap terug. Vra elke keer: en waar kom dit vandaan?", "trui ← wol ← skaap"),
+    "Kaas word van melk gemaak. Waar het dit begin?",
+    tell("Gaan stap vir stap terug. Vra elke keer: en waar kom dit vandaan?", "kaas ← melk ← koei"),
     tryOut("Gaan terug van 'n pakkie slaptjips af. Waar het dit begin?", [
       card(
         "as 'n plant",

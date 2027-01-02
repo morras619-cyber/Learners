@@ -78,11 +78,7 @@ export const G7_LATER_IDEAS_AF: WordLesson[] = [
         "Dit is wat lewende dinge doen. Dit maak nie saak dat hulle piepklein is nie.",
       ),
       card("Nee, dit is te klein.", false, "Grootte besluit nie. Kyk wat dit met die suiker doen."),
-      card(
-        "Nee, dit is nie 'n dier of 'n plant nie.",
-        false,
-        "Dit is waar. Maar daar is meer groepe lewende dinge as net daardie twee.",
-      ),
+      card("Nee, dit is nie 'n dier of 'n plant nie.", false, "Dit is waar. Kyk nou wat dit doen."),
     ]),
     tell("Nou jy. Leef en vermeerder dit? Het jy 'n mikroskoop nodig om dit te sien?"),
   ),

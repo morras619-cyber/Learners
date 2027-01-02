@@ -144,9 +144,9 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       "agteruit → het dit geleef, of aan iets lewends behoort?",
       "vorentoe → kan dit nog groei of uitbroei?",
     ),
-    tryOut("Speel die film van 'n houtliniaal agteruit. Wat sien jy?", [
-      card("'n boom in 'n bos", true, "Ja. Dit was dus eers deel van iets wat leef."),
-      card("'n liniaal in 'n myn", false, "Niemand grawe hout uit nie. Waar kom dit vandaan?"),
+    tryOut("Speel die film van 'n wolsokkie agteruit. Wat sien jy?", [
+      card("'n skaap in die veld", true, "Ja. Dit was dus eers deel van iets wat leef."),
+      card("'n sokkie in 'n myn", false, "Niemand grawe wol uit nie. Waar kom dit vandaan?"),
     ]),
     tryOut("Speel die film van 'n sonneblompit vorentoe, met reën. Wat sien jy?", [
       card("'n groen spruitjie", true, "Ja. Dit het net gewag. Dit leef nog."),

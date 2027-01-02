@@ -41,10 +41,10 @@ export const G5_LATER_IDEAS_EN: WordLesson[] = [
   ),
   idea(
     "idea-trace-back",
-    "A jersey is made of wool. Where did it begin?",
+    "Cheese is made from milk. Where did it begin?",
     tell(
       "Go back one step at a time. Ask each time: and where did that come from?",
-      "jersey ← wool ← sheep",
+      "cheese ← milk ← cow",
     ),
     tryOut("Go back from a packet of hot chips. Where did it begin?", [
       card("as a plant", true, "Chips are cut from potatoes, and a potato grows on a plant."),
